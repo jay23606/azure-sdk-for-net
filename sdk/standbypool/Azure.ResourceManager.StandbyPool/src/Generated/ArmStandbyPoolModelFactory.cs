@@ -87,21 +87,12 @@ namespace Azure.ResourceManager.StandbyPool.Models
         }
 
         /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Name of the standby virtual machine. </param>
         /// <returns> A new <see cref="StandbyPool.StandbyVirtualMachineData"/> instance for mocking. </returns>
-        public static StandbyVirtualMachineData StandbyVirtualMachineData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, StandbyVirtualMachineProperties properties = default)
+        public static StandbyVirtualMachineData StandbyVirtualMachineData(StandbyVirtualMachineProperties properties = default, string name = default)
         {
-            return new StandbyVirtualMachineData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new StandbyVirtualMachineData(properties, name, default);
         }
 
         /// <summary> Details of the StandbyVirtualMachine. </summary>
@@ -114,21 +105,12 @@ namespace Azure.ResourceManager.StandbyPool.Models
         }
 
         /// <summary> Contains information about a standby virtual machine pool as last known by the StandbyPool resource provider. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The unique identifier for the runtime view. The input string should be the word 'latest', which will get the latest runtime view of the pool, otherwise the request will fail with NotFound exception. </param>
         /// <returns> A new <see cref="StandbyPool.StandbyVirtualMachinePoolRuntimeViewData"/> instance for mocking. </returns>
-        public static StandbyVirtualMachinePoolRuntimeViewData StandbyVirtualMachinePoolRuntimeViewData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, StandbyVirtualMachinePoolRuntimeViewProperties properties = default)
+        public static StandbyVirtualMachinePoolRuntimeViewData StandbyVirtualMachinePoolRuntimeViewData(StandbyVirtualMachinePoolRuntimeViewProperties properties = default, string name = default)
         {
-            return new StandbyVirtualMachinePoolRuntimeViewData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new StandbyVirtualMachinePoolRuntimeViewData(properties, name, default);
         }
 
         /// <summary> Contains information about a standby pool as last known by the StandbyPool resource provider. </summary>
@@ -261,21 +243,12 @@ namespace Azure.ResourceManager.StandbyPool.Models
         }
 
         /// <summary> Contains information about a standby container group pool as last known by the StandbyPool resource provider. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The unique identifier for the runtime view. The input string should be the word 'latest', which will get the latest runtime view of the pool, otherwise the request will fail with NotFound exception. </param>
         /// <returns> A new <see cref="StandbyPool.StandbyContainerGroupPoolRuntimeViewData"/> instance for mocking. </returns>
-        public static StandbyContainerGroupPoolRuntimeViewData StandbyContainerGroupPoolRuntimeViewData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, StandbyContainerGroupPoolRuntimeViewProperties properties = default)
+        public static StandbyContainerGroupPoolRuntimeViewData StandbyContainerGroupPoolRuntimeViewData(StandbyContainerGroupPoolRuntimeViewProperties properties = default, string name = default)
         {
-            return new StandbyContainerGroupPoolRuntimeViewData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new StandbyContainerGroupPoolRuntimeViewData(properties, name, default);
         }
 
         /// <summary> Contains information about a standby pool as last known by the StandbyPool resource provider. </summary>
@@ -318,6 +291,45 @@ namespace Azure.ResourceManager.StandbyPool.Models
         public static StandbyContainerGroupPoolPrediction StandbyContainerGroupPoolPrediction(IEnumerable<long> forecastValuesInstancesRequestedCount = default, DateTimeOffset forecastStartOn = default, string forecastInfo = default)
         {
             return new StandbyContainerGroupPoolPrediction(forecastValuesInstancesRequestedCount is null ? default : new StandbyContainerGroupPoolForecastValues((forecastValuesInstancesRequestedCount ?? new ChangeTrackingList<long>()).ToList(), default), forecastStartOn, forecastInfo, default);
+        }
+
+        /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the standby virtual machine. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="StandbyPool.StandbyVirtualMachineData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static StandbyVirtualMachineData StandbyVirtualMachineData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, StandbyVirtualMachineProperties properties)
+        {
+            return new StandbyVirtualMachineData(properties, name, default);
+        }
+
+        /// <summary> Contains information about a standby virtual machine pool as last known by the StandbyPool resource provider. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The unique identifier for the runtime view. The input string should be the word 'latest', which will get the latest runtime view of the pool, otherwise the request will fail with NotFound exception. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="StandbyPool.StandbyVirtualMachinePoolRuntimeViewData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static StandbyVirtualMachinePoolRuntimeViewData StandbyVirtualMachinePoolRuntimeViewData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, StandbyVirtualMachinePoolRuntimeViewProperties properties)
+        {
+            return new StandbyVirtualMachinePoolRuntimeViewData(properties, name, default);
+        }
+
+        /// <summary> Contains information about a standby container group pool as last known by the StandbyPool resource provider. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The unique identifier for the runtime view. The input string should be the word 'latest', which will get the latest runtime view of the pool, otherwise the request will fail with NotFound exception. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="StandbyPool.StandbyContainerGroupPoolRuntimeViewData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static StandbyContainerGroupPoolRuntimeViewData StandbyContainerGroupPoolRuntimeViewData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, StandbyContainerGroupPoolRuntimeViewProperties properties)
+        {
+            return new StandbyContainerGroupPoolRuntimeViewData(properties, name, default);
         }
 
         /// <summary> Contains the counts of VMs in each power state in a given zone, fault domain, as known by the StandbyPool resource provider. Note: any resources in the Running state may still be installing extensions / not fully provisioned. </summary>

@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using Azure.Core;
 using Azure.ResourceManager.Models;
@@ -68,30 +69,17 @@ namespace Azure.ResourceManager.Sphere.Models
             return new CountElementsResult(value, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="deploymentId"> Deployment ID. </param>
         /// <param name="deployedImages"> Images deployed. </param>
         /// <param name="deploymentDateUtc"> Deployment date UTC. </param>
         /// <param name="provisioningState"> The status of the last operation. </param>
+        /// <param name="name"> Deployment name. Use .default for deployment creation and to get the current deployment for the associated device group. </param>
         /// <returns> A new <see cref="Sphere.SphereDeploymentData"/> instance for mocking. </returns>
-        public static SphereDeploymentData SphereDeploymentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string deploymentId = default, IEnumerable<SphereImageData> deployedImages = default, DateTimeOffset? deploymentDateUtc = default, SphereProvisioningState? provisioningState = default)
+        public static SphereDeploymentData SphereDeploymentData(string deploymentId = default, IEnumerable<SphereImageData> deployedImages = default, DateTimeOffset? deploymentDateUtc = default, SphereProvisioningState? provisioningState = default, string name = default)
         {
-            return new SphereDeploymentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                deploymentId is null && deployedImages is null && deploymentDateUtc is null && provisioningState is null ? default : new DeploymentProperties(deploymentId, (deployedImages ?? new ChangeTrackingList<SphereImageData>()).ToList(), deploymentDateUtc, provisioningState, default),
-                default);
+            return new SphereDeploymentData(deploymentId is null && deployedImages is null && deploymentDateUtc is null && provisioningState is null ? default : new DeploymentProperties(deploymentId, (deployedImages ?? new ChangeTrackingList<SphereImageData>()).ToList(), deploymentDateUtc, provisioningState, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="image"> Image as a UTF-8 encoded base 64 string on image create. This field contains the image URI on image reads. </param>
         /// <param name="imageId"> Image ID. </param>
         /// <param name="imageName"> Image name. </param>
@@ -101,26 +89,21 @@ namespace Azure.ResourceManager.Sphere.Models
         /// <param name="componentId"> The image component id. </param>
         /// <param name="imageType"> The image type. </param>
         /// <param name="provisioningState"> The status of the last operation. </param>
+        /// <param name="name"> Image name. Use an image GUID for GA versions of the API. </param>
         /// <returns> A new <see cref="Sphere.SphereImageData"/> instance for mocking. </returns>
-        public static SphereImageData SphereImageData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string image = default, string imageId = default, string imageName = default, RegionalDataBoundary? regionalDataBoundary = default, Uri uri = default, string description = default, string componentId = default, SphereImageType? imageType = default, SphereProvisioningState? provisioningState = default)
+        public static SphereImageData SphereImageData(string image = default, string imageId = default, string imageName = default, RegionalDataBoundary? regionalDataBoundary = default, Uri uri = default, string description = default, string componentId = default, SphereImageType? imageType = default, SphereProvisioningState? provisioningState = default, string name = default)
         {
-            return new SphereImageData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                image is null && imageId is null && imageName is null && regionalDataBoundary is null && uri is null && description is null && componentId is null && imageType is null && provisioningState is null ? default : new ImageProperties(
-                    image,
-                    imageId,
-                    imageName,
-                    regionalDataBoundary,
-                    uri,
-                    description,
-                    componentId,
-                    imageType,
-                    provisioningState,
-                    default),
-                default);
+            return new SphereImageData(image is null && imageId is null && imageName is null && regionalDataBoundary is null && uri is null && description is null && componentId is null && imageType is null && provisioningState is null ? default : new ImageProperties(
+                image,
+                imageId,
+                imageName,
+                regionalDataBoundary,
+                uri,
+                description,
+                componentId,
+                imageType,
+                provisioningState,
+                default), name, default);
         }
 
         /// <summary> Request of the action to list device groups for a catalog. </summary>
@@ -131,10 +114,6 @@ namespace Azure.ResourceManager.Sphere.Models
             return new ListSphereDeviceGroupsContent(deviceGroupName, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="description"> Description of the device group. </param>
         /// <param name="osFeedType"> Operating system feed type of the device group. </param>
         /// <param name="updatePolicy"> Update policy of the device group. </param>
@@ -142,24 +121,19 @@ namespace Azure.ResourceManager.Sphere.Models
         /// <param name="regionalDataBoundary"> Regional data boundary for the device group. </param>
         /// <param name="hasDeployment"> Deployment status for the device group. </param>
         /// <param name="provisioningState"> The status of the last operation. </param>
+        /// <param name="name"> Name of device group. </param>
         /// <returns> A new <see cref="Sphere.SphereDeviceGroupData"/> instance for mocking. </returns>
-        public static SphereDeviceGroupData SphereDeviceGroupData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default, SphereOSFeedType? osFeedType = default, SphereUpdatePolicy? updatePolicy = default, SphereAllowCrashDumpCollectionStatus? allowCrashDumpsCollection = default, RegionalDataBoundary? regionalDataBoundary = default, bool? hasDeployment = default, SphereProvisioningState? provisioningState = default)
+        public static SphereDeviceGroupData SphereDeviceGroupData(string description = default, SphereOSFeedType? osFeedType = default, SphereUpdatePolicy? updatePolicy = default, SphereAllowCrashDumpCollectionStatus? allowCrashDumpsCollection = default, RegionalDataBoundary? regionalDataBoundary = default, bool? hasDeployment = default, SphereProvisioningState? provisioningState = default, string name = default)
         {
-            return new SphereDeviceGroupData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                description is null && osFeedType is null && updatePolicy is null && allowCrashDumpsCollection is null && regionalDataBoundary is null && hasDeployment is null && provisioningState is null ? default : new DeviceGroupProperties(
-                    description,
-                    osFeedType,
-                    updatePolicy,
-                    allowCrashDumpsCollection,
-                    regionalDataBoundary,
-                    hasDeployment,
-                    provisioningState,
-                    default),
-                default);
+            return new SphereDeviceGroupData(description is null && osFeedType is null && updatePolicy is null && allowCrashDumpsCollection is null && regionalDataBoundary is null && hasDeployment is null && provisioningState is null ? default : new DeviceGroupProperties(
+                description,
+                osFeedType,
+                updatePolicy,
+                allowCrashDumpsCollection,
+                regionalDataBoundary,
+                hasDeployment,
+                provisioningState,
+                default), name, default);
         }
 
         /// <summary> Device insight report. </summary>
@@ -186,10 +160,6 @@ namespace Azure.ResourceManager.Sphere.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="deviceId"> Device ID. </param>
         /// <param name="chipSku"> SKU of the chip. </param>
         /// <param name="lastAvailableOSVersion"> OS version available for installation when update requested. </param>
@@ -197,30 +167,21 @@ namespace Azure.ResourceManager.Sphere.Models
         /// <param name="lastOSUpdateUtc"> Time when update requested and new OS version available. </param>
         /// <param name="lastUpdateRequestUtc"> Time when update was last requested. </param>
         /// <param name="provisioningState"> The status of the last operation. </param>
+        /// <param name="name"> Device name. </param>
         /// <returns> A new <see cref="Sphere.SphereDeviceData"/> instance for mocking. </returns>
-        public static SphereDeviceData SphereDeviceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string deviceId = default, string chipSku = default, string lastAvailableOSVersion = default, string lastInstalledOSVersion = default, DateTimeOffset? lastOSUpdateUtc = default, DateTimeOffset? lastUpdateRequestUtc = default, SphereProvisioningState? provisioningState = default)
+        public static SphereDeviceData SphereDeviceData(string deviceId = default, string chipSku = default, string lastAvailableOSVersion = default, string lastInstalledOSVersion = default, DateTimeOffset? lastOSUpdateUtc = default, DateTimeOffset? lastUpdateRequestUtc = default, SphereProvisioningState? provisioningState = default, string name = default)
         {
-            return new SphereDeviceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                deviceId is null && chipSku is null && lastAvailableOSVersion is null && lastInstalledOSVersion is null && lastOSUpdateUtc is null && lastUpdateRequestUtc is null && provisioningState is null ? default : new DeviceProperties(
-                    deviceId,
-                    chipSku,
-                    lastAvailableOSVersion,
-                    lastInstalledOSVersion,
-                    lastOSUpdateUtc,
-                    lastUpdateRequestUtc,
-                    provisioningState,
-                    default),
-                default);
+            return new SphereDeviceData(deviceId is null && chipSku is null && lastAvailableOSVersion is null && lastInstalledOSVersion is null && lastOSUpdateUtc is null && lastUpdateRequestUtc is null && provisioningState is null ? default : new DeviceProperties(
+                deviceId,
+                chipSku,
+                lastAvailableOSVersion,
+                lastInstalledOSVersion,
+                lastOSUpdateUtc,
+                lastUpdateRequestUtc,
+                provisioningState,
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="certificate"> The certificate as a UTF-8 encoded base 64 string. </param>
         /// <param name="status"> The certificate status. </param>
         /// <param name="subject"> The certificate subject. </param>
@@ -228,24 +189,19 @@ namespace Azure.ResourceManager.Sphere.Models
         /// <param name="expiryUtc"> The certificate expiry date. </param>
         /// <param name="notBeforeUtc"> The certificate not before date. </param>
         /// <param name="provisioningState"> The status of the last operation. </param>
+        /// <param name="name"> Serial number of the certificate. Use '.default' to get current active certificate. </param>
         /// <returns> A new <see cref="Sphere.SphereCertificateData"/> instance for mocking. </returns>
-        public static SphereCertificateData SphereCertificateData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string certificate = default, SphereCertificateStatus? status = default, string subject = default, string thumbprint = default, DateTimeOffset? expiryUtc = default, DateTimeOffset? notBeforeUtc = default, SphereProvisioningState? provisioningState = default)
+        public static SphereCertificateData SphereCertificateData(string certificate = default, SphereCertificateStatus? status = default, string subject = default, string thumbprint = default, DateTimeOffset? expiryUtc = default, DateTimeOffset? notBeforeUtc = default, SphereProvisioningState? provisioningState = default, string name = default)
         {
-            return new SphereCertificateData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                certificate is null && status is null && subject is null && thumbprint is null && expiryUtc is null && notBeforeUtc is null && provisioningState is null ? default : new SphereCertificateProperties(
-                    certificate,
-                    status,
-                    subject,
-                    thumbprint,
-                    expiryUtc,
-                    notBeforeUtc,
-                    provisioningState,
-                    default),
-                default);
+            return new SphereCertificateData(certificate is null && status is null && subject is null && thumbprint is null && expiryUtc is null && notBeforeUtc is null && provisioningState is null ? default : new SphereCertificateProperties(
+                certificate,
+                status,
+                subject,
+                thumbprint,
+                expiryUtc,
+                notBeforeUtc,
+                provisioningState,
+                default), name, default);
         }
 
         /// <summary> The properties of certificate. </summary>
@@ -308,22 +264,13 @@ namespace Azure.ResourceManager.Sphere.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="description"> Description of the product. </param>
         /// <param name="provisioningState"> The status of the last operation. </param>
+        /// <param name="name"> Name of product. </param>
         /// <returns> A new <see cref="Sphere.SphereProductData"/> instance for mocking. </returns>
-        public static SphereProductData SphereProductData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default, SphereProvisioningState? provisioningState = default)
+        public static SphereProductData SphereProductData(string description = default, SphereProvisioningState? provisioningState = default, string name = default)
         {
-            return new SphereProductData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                description is null && provisioningState is null ? default : new ProductProperties(description, provisioningState, default),
-                default);
+            return new SphereProductData(description is null && provisioningState is null ? default : new ProductProperties(description, provisioningState, default), name, default);
         }
 
         /// <param name="description"> Description of the product. </param>
@@ -383,6 +330,148 @@ namespace Azure.ResourceManager.Sphere.Models
         public static SignedCapabilityImageResponse SignedCapabilityImageResponse(string image = default)
         {
             return new SignedCapabilityImageResponse(image, default);
+        }
+
+        /// <summary> A deployment resource belonging to a device group resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Deployment name. Use .default for deployment creation and to get the current deployment for the associated device group. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="deploymentId"> Deployment ID. </param>
+        /// <param name="deployedImages"> Images deployed. </param>
+        /// <param name="deploymentDateUtc"> Deployment date UTC. </param>
+        /// <param name="provisioningState"> The status of the last operation. </param>
+        /// <returns> A new <see cref="Sphere.SphereDeploymentData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SphereDeploymentData SphereDeploymentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string deploymentId, IEnumerable<SphereImageData> deployedImages, DateTimeOffset? deploymentDateUtc, SphereProvisioningState? provisioningState)
+        {
+            return new SphereDeploymentData(deploymentId is null && deployedImages is null && deploymentDateUtc is null && provisioningState is null ? default : new DeploymentProperties(deploymentId, (deployedImages ?? new ChangeTrackingList<SphereImageData>()).ToList(), deploymentDateUtc, provisioningState, default), name, default);
+        }
+
+        /// <summary> An image resource belonging to a catalog resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Image name. Use an image GUID for GA versions of the API. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="image"> Image as a UTF-8 encoded base 64 string on image create. This field contains the image URI on image reads. </param>
+        /// <param name="imageId"> Image ID. </param>
+        /// <param name="imageName"> Image name. </param>
+        /// <param name="regionalDataBoundary"> Regional data boundary for an image. </param>
+        /// <param name="uri"> Location the image. </param>
+        /// <param name="description"> The image description. </param>
+        /// <param name="componentId"> The image component id. </param>
+        /// <param name="imageType"> The image type. </param>
+        /// <param name="provisioningState"> The status of the last operation. </param>
+        /// <returns> A new <see cref="Sphere.SphereImageData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SphereImageData SphereImageData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string image, string imageId, string imageName, RegionalDataBoundary? regionalDataBoundary, Uri uri, string description, string componentId, SphereImageType? imageType, SphereProvisioningState? provisioningState)
+        {
+            return new SphereImageData(image is null && imageId is null && imageName is null && regionalDataBoundary is null && uri is null && description is null && componentId is null && imageType is null && provisioningState is null ? default : new ImageProperties(
+                image,
+                imageId,
+                imageName,
+                regionalDataBoundary,
+                uri,
+                description,
+                componentId,
+                imageType,
+                provisioningState,
+                default), name, default);
+        }
+
+        /// <summary> A device group resource belonging to a product resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of device group. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="description"> Description of the device group. </param>
+        /// <param name="osFeedType"> Operating system feed type of the device group. </param>
+        /// <param name="updatePolicy"> Update policy of the device group. </param>
+        /// <param name="allowCrashDumpsCollection"> Flag to define if the user allows for crash dump collection. </param>
+        /// <param name="regionalDataBoundary"> Regional data boundary for the device group. </param>
+        /// <param name="hasDeployment"> Deployment status for the device group. </param>
+        /// <param name="provisioningState"> The status of the last operation. </param>
+        /// <returns> A new <see cref="Sphere.SphereDeviceGroupData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SphereDeviceGroupData SphereDeviceGroupData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string description, SphereOSFeedType? osFeedType, SphereUpdatePolicy? updatePolicy, SphereAllowCrashDumpCollectionStatus? allowCrashDumpsCollection, RegionalDataBoundary? regionalDataBoundary, bool? hasDeployment, SphereProvisioningState? provisioningState)
+        {
+            return new SphereDeviceGroupData(description is null && osFeedType is null && updatePolicy is null && allowCrashDumpsCollection is null && regionalDataBoundary is null && hasDeployment is null && provisioningState is null ? default : new DeviceGroupProperties(
+                description,
+                osFeedType,
+                updatePolicy,
+                allowCrashDumpsCollection,
+                regionalDataBoundary,
+                hasDeployment,
+                provisioningState,
+                default), name, default);
+        }
+
+        /// <summary> A device resource belonging to a device group resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Device name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="deviceId"> Device ID. </param>
+        /// <param name="chipSku"> SKU of the chip. </param>
+        /// <param name="lastAvailableOSVersion"> OS version available for installation when update requested. </param>
+        /// <param name="lastInstalledOSVersion"> OS version running on device when update requested. </param>
+        /// <param name="lastOSUpdateUtc"> Time when update requested and new OS version available. </param>
+        /// <param name="lastUpdateRequestUtc"> Time when update was last requested. </param>
+        /// <param name="provisioningState"> The status of the last operation. </param>
+        /// <returns> A new <see cref="Sphere.SphereDeviceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SphereDeviceData SphereDeviceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string deviceId, string chipSku, string lastAvailableOSVersion, string lastInstalledOSVersion, DateTimeOffset? lastOSUpdateUtc, DateTimeOffset? lastUpdateRequestUtc, SphereProvisioningState? provisioningState)
+        {
+            return new SphereDeviceData(deviceId is null && chipSku is null && lastAvailableOSVersion is null && lastInstalledOSVersion is null && lastOSUpdateUtc is null && lastUpdateRequestUtc is null && provisioningState is null ? default : new DeviceProperties(
+                deviceId,
+                chipSku,
+                lastAvailableOSVersion,
+                lastInstalledOSVersion,
+                lastOSUpdateUtc,
+                lastUpdateRequestUtc,
+                provisioningState,
+                default), name, default);
+        }
+
+        /// <summary> A certificate resource belonging to a catalog resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Serial number of the certificate. Use '.default' to get current active certificate. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="certificate"> The certificate as a UTF-8 encoded base 64 string. </param>
+        /// <param name="status"> The certificate status. </param>
+        /// <param name="subject"> The certificate subject. </param>
+        /// <param name="thumbprint"> The certificate thumbprint. </param>
+        /// <param name="expiryUtc"> The certificate expiry date. </param>
+        /// <param name="notBeforeUtc"> The certificate not before date. </param>
+        /// <param name="provisioningState"> The status of the last operation. </param>
+        /// <returns> A new <see cref="Sphere.SphereCertificateData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SphereCertificateData SphereCertificateData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string certificate, SphereCertificateStatus? status, string subject, string thumbprint, DateTimeOffset? expiryUtc, DateTimeOffset? notBeforeUtc, SphereProvisioningState? provisioningState)
+        {
+            return new SphereCertificateData(certificate is null && status is null && subject is null && thumbprint is null && expiryUtc is null && notBeforeUtc is null && provisioningState is null ? default : new SphereCertificateProperties(
+                certificate,
+                status,
+                subject,
+                thumbprint,
+                expiryUtc,
+                notBeforeUtc,
+                provisioningState,
+                default), name, default);
+        }
+
+        /// <summary> A product resource belonging to a catalog resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of product. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="description"> Description of the product. </param>
+        /// <param name="provisioningState"> The status of the last operation. </param>
+        /// <returns> A new <see cref="Sphere.SphereProductData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SphereProductData SphereProductData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string description, SphereProvisioningState? provisioningState)
+        {
+            return new SphereProductData(description is null && provisioningState is null ? default : new ProductProperties(description, provisioningState, default), name, default);
         }
     }
 }

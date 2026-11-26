@@ -26,6 +26,21 @@ namespace Azure.ResourceManager.SqlVirtualMachine
         {
         }
 
+        /// <summary> Initializes a new instance of <see cref="SqlVmData"/>. </summary>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="properties"> Resource properties. </param>
+        /// <param name="sqlVmName"> Name of the SQL virtual machine. </param>
+        /// <param name="identity"> DO NOT USE. This value will be deprecated. Azure Active Directory identity of the server. </param>
+        /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
+        internal SqlVmData(IDictionary<string, string> tags, AzureLocation location, SqlVirtualMachineProperties properties, string sqlVmName, ManagedServiceIdentity identity, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(tags, location)
+        {
+            Properties = properties;
+            SqlVmName = sqlVmName;
+            Identity = identity;
+            _additionalBinaryDataProperties = additionalBinaryDataProperties;
+        }
+
         /// <summary> Resource properties. </summary>
         internal SqlVirtualMachineProperties Properties { get; set; }
 

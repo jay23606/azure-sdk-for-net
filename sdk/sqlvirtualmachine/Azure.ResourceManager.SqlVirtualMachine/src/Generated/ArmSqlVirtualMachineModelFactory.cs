@@ -20,10 +20,6 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
     public static partial class ArmSqlVirtualMachineModelFactory
     {
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> Provisioning state to track the async operation status. </param>
         /// <param name="availabilityGroupName"> Name of the availability group. </param>
         /// <param name="loadBalancerConfigurations"> List of load balancer configurations for an availability group listener. </param>
@@ -31,24 +27,19 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
         /// <param name="createDefaultAvailabilityGroupIfNotExist"> Create a default availability group if it does not exist. </param>
         /// <param name="port"> Listener port. </param>
         /// <param name="availabilityGroupReplicas"> Replica configurations. </param>
+        /// <param name="name"> Name of the availability group listener. </param>
         /// <returns> A new <see cref="SqlVirtualMachine.AvailabilityGroupListenerData"/> instance for mocking. </returns>
-        public static AvailabilityGroupListenerData AvailabilityGroupListenerData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string provisioningState = default, string availabilityGroupName = default, IEnumerable<AvailabilityGroupListenerLoadBalancerConfiguration> loadBalancerConfigurations = default, IEnumerable<MultiSubnetIPConfiguration> multiSubnetIPConfigurations = default, bool? createDefaultAvailabilityGroupIfNotExist = default, int? port = default, IEnumerable<AvailabilityGroupReplica> availabilityGroupReplicas = default)
+        public static AvailabilityGroupListenerData AvailabilityGroupListenerData(string provisioningState = default, string availabilityGroupName = default, IEnumerable<AvailabilityGroupListenerLoadBalancerConfiguration> loadBalancerConfigurations = default, IEnumerable<MultiSubnetIPConfiguration> multiSubnetIPConfigurations = default, bool? createDefaultAvailabilityGroupIfNotExist = default, int? port = default, IEnumerable<AvailabilityGroupReplica> availabilityGroupReplicas = default, string name = default)
         {
-            return new AvailabilityGroupListenerData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && availabilityGroupName is null && loadBalancerConfigurations is null && multiSubnetIPConfigurations is null && createDefaultAvailabilityGroupIfNotExist is null && port is null && availabilityGroupReplicas is null ? default : new AvailabilityGroupListenerProperties(
-                    provisioningState,
-                    availabilityGroupName,
-                    (loadBalancerConfigurations ?? new ChangeTrackingList<AvailabilityGroupListenerLoadBalancerConfiguration>()).ToList(),
-                    (multiSubnetIPConfigurations ?? new ChangeTrackingList<MultiSubnetIPConfiguration>()).ToList(),
-                    createDefaultAvailabilityGroupIfNotExist,
-                    port,
-                    availabilityGroupReplicas is null ? default : new AvailabilityGroupConfiguration((availabilityGroupReplicas ?? new ChangeTrackingList<AvailabilityGroupReplica>()).ToList(), default),
-                    default),
-                default);
+            return new AvailabilityGroupListenerData(provisioningState is null && availabilityGroupName is null && loadBalancerConfigurations is null && multiSubnetIPConfigurations is null && createDefaultAvailabilityGroupIfNotExist is null && port is null && availabilityGroupReplicas is null ? default : new AvailabilityGroupListenerProperties(
+                provisioningState,
+                availabilityGroupName,
+                (loadBalancerConfigurations ?? new ChangeTrackingList<AvailabilityGroupListenerLoadBalancerConfiguration>()).ToList(),
+                (multiSubnetIPConfigurations ?? new ChangeTrackingList<MultiSubnetIPConfiguration>()).ToList(),
+                createDefaultAvailabilityGroupIfNotExist,
+                port,
+                availabilityGroupReplicas is null ? default : new AvailabilityGroupConfiguration((availabilityGroupReplicas ?? new ChangeTrackingList<AvailabilityGroupReplica>()).ToList(), default),
+                default), name, default);
         }
 
         /// <summary> A load balancer configuration for an availability group listener. </summary>
@@ -391,12 +382,8 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
             return new SqlVmDiskConfigAssessmentContent(runDiskConfigRules, default);
         }
 
-        /// <param name="id"></param>
-        /// <param name="name"></param>
-        /// <param name="resourceType"></param>
-        /// <param name="systemData"></param>
-        /// <param name="tags"></param>
-        /// <param name="location"></param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="provisioningState"> Provisioning state to track the async operation status. </param>
         /// <param name="sqlImageOffer"> SQL image offer. Examples may include SQL2016-WS2016, SQL2017-WS2016. </param>
         /// <param name="sqlImageSku"> SQL image sku. </param>
@@ -404,30 +391,21 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
         /// <param name="clusterManagerType"> Type of cluster manager: Windows Server Failover Cluster (WSFC), implied by the scale type of the group and the OS type. </param>
         /// <param name="clusterConfiguration"> Cluster type. </param>
         /// <param name="windowsServerFailoverClusterDomainProfile"> Cluster Active Directory domain profile. </param>
-        /// <param name="sqlVmGroupName"></param>
+        /// <param name="sqlVmGroupName"> Name of the SQL virtual machine group. </param>
         /// <returns> A new <see cref="SqlVirtualMachine.SqlVmGroupData"/> instance for mocking. </returns>
-        public static SqlVmGroupData SqlVmGroupData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string provisioningState = default, string sqlImageOffer = default, SqlVmGroupImageSku? sqlImageSku = default, SqlVmGroupScaleType? scaleType = default, SqlVmClusterManagerType? clusterManagerType = default, SqlVmClusterConfiguration? clusterConfiguration = default, WindowsServerFailoverClusterDomainProfile windowsServerFailoverClusterDomainProfile = default, string sqlVmGroupName = default)
+        public static SqlVmGroupData SqlVmGroupData(IDictionary<string, string> tags = default, AzureLocation location = default, string provisioningState = default, string sqlImageOffer = default, SqlVmGroupImageSku? sqlImageSku = default, SqlVmGroupScaleType? scaleType = default, SqlVmClusterManagerType? clusterManagerType = default, SqlVmClusterConfiguration? clusterConfiguration = default, WindowsServerFailoverClusterDomainProfile windowsServerFailoverClusterDomainProfile = default, string sqlVmGroupName = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new SqlVmGroupData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                provisioningState is null && sqlImageOffer is null && sqlImageSku is null && scaleType is null && clusterManagerType is null && clusterConfiguration is null && windowsServerFailoverClusterDomainProfile is null ? default : new SqlVirtualMachineGroupProperties(
-                    provisioningState,
-                    sqlImageOffer,
-                    sqlImageSku,
-                    scaleType,
-                    clusterManagerType,
-                    clusterConfiguration,
-                    windowsServerFailoverClusterDomainProfile,
-                    default),
-                sqlVmGroupName,
-                default);
+            return new SqlVmGroupData(tags ?? new ChangeTrackingDictionary<string, string>(), location, provisioningState is null && sqlImageOffer is null && sqlImageSku is null && scaleType is null && clusterManagerType is null && clusterConfiguration is null && windowsServerFailoverClusterDomainProfile is null ? default : new SqlVirtualMachineGroupProperties(
+                provisioningState,
+                sqlImageOffer,
+                sqlImageSku,
+                scaleType,
+                clusterManagerType,
+                clusterConfiguration,
+                windowsServerFailoverClusterDomainProfile,
+                default), sqlVmGroupName, default);
         }
 
         /// <summary> Active Directory account details to operate Windows Server Failover Cluster. </summary>
@@ -485,11 +463,68 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
                 default);
         }
 
+        /// <summary> A SQL Server availability group listener. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the availability group listener. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="provisioningState"> Provisioning state to track the async operation status. </param>
+        /// <param name="availabilityGroupName"> Name of the availability group. </param>
+        /// <param name="loadBalancerConfigurations"> List of load balancer configurations for an availability group listener. </param>
+        /// <param name="multiSubnetIPConfigurations"> List of multi subnet IP configurations for an AG listener. </param>
+        /// <param name="createDefaultAvailabilityGroupIfNotExist"> Create a default availability group if it does not exist. </param>
+        /// <param name="port"> Listener port. </param>
+        /// <param name="availabilityGroupReplicas"> Replica configurations. </param>
+        /// <returns> A new <see cref="SqlVirtualMachine.AvailabilityGroupListenerData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AvailabilityGroupListenerData AvailabilityGroupListenerData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string provisioningState, string availabilityGroupName, IEnumerable<AvailabilityGroupListenerLoadBalancerConfiguration> loadBalancerConfigurations, IEnumerable<MultiSubnetIPConfiguration> multiSubnetIPConfigurations, bool? createDefaultAvailabilityGroupIfNotExist, int? port, IEnumerable<AvailabilityGroupReplica> availabilityGroupReplicas)
+        {
+            return new AvailabilityGroupListenerData(provisioningState is null && availabilityGroupName is null && loadBalancerConfigurations is null && multiSubnetIPConfigurations is null && createDefaultAvailabilityGroupIfNotExist is null && port is null && availabilityGroupReplicas is null ? default : new AvailabilityGroupListenerProperties(
+                provisioningState,
+                availabilityGroupName,
+                (loadBalancerConfigurations ?? new ChangeTrackingList<AvailabilityGroupListenerLoadBalancerConfiguration>()).ToList(),
+                (multiSubnetIPConfigurations ?? new ChangeTrackingList<MultiSubnetIPConfiguration>()).ToList(),
+                createDefaultAvailabilityGroupIfNotExist,
+                port,
+                availabilityGroupReplicas is null ? default : new AvailabilityGroupConfiguration((availabilityGroupReplicas ?? new ChangeTrackingList<AvailabilityGroupReplica>()).ToList(), default),
+                default), name, default);
+        }
+
         /// <summary> A SQL virtual machine group. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="provisioningState"> Provisioning state to track the async operation status. </param>
+        /// <param name="sqlImageOffer"> SQL image offer. Examples may include SQL2016-WS2016, SQL2017-WS2016. </param>
+        /// <param name="sqlImageSku"> SQL image sku. </param>
+        /// <param name="scaleType"> Scale type. </param>
+        /// <param name="clusterManagerType"> Type of cluster manager: Windows Server Failover Cluster (WSFC), implied by the scale type of the group and the OS type. </param>
+        /// <param name="clusterConfiguration"> Cluster type. </param>
+        /// <param name="windowsServerFailoverClusterDomainProfile"> Cluster Active Directory domain profile. </param>
+        /// <param name="sqlVmGroupName"> Name of the SQL virtual machine group. </param>
+        /// <returns> A new <see cref="SqlVirtualMachine.SqlVmGroupData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SqlVmGroupData SqlVmGroupData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, string provisioningState, string sqlImageOffer, SqlVmGroupImageSku? sqlImageSku, SqlVmGroupScaleType? scaleType, SqlVmClusterManagerType? clusterManagerType, SqlVmClusterConfiguration? clusterConfiguration, WindowsServerFailoverClusterDomainProfile windowsServerFailoverClusterDomainProfile, string sqlVmGroupName)
+        {
+            return new SqlVmGroupData(tags ?? new ChangeTrackingDictionary<string, string>(), location, provisioningState is null && sqlImageOffer is null && sqlImageSku is null && scaleType is null && clusterManagerType is null && clusterConfiguration is null && windowsServerFailoverClusterDomainProfile is null ? default : new SqlVirtualMachineGroupProperties(
+                provisioningState,
+                sqlImageOffer,
+                sqlImageSku,
+                scaleType,
+                clusterManagerType,
+                clusterConfiguration,
+                windowsServerFailoverClusterDomainProfile,
+                default), sqlVmGroupName, default);
+        }
+
+        /// <summary> A SQL virtual machine group. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="provisioningState"> Provisioning state to track the async operation status. </param>
@@ -503,31 +538,22 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static SqlVmGroupData SqlVmGroupData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, string provisioningState, string sqlImageOffer, SqlVmGroupImageSku? sqlImageSku, SqlVmGroupScaleType? scaleType, SqlVmClusterManagerType? clusterManagerType, SqlVmClusterConfiguration? clusterConfiguration, WindowsServerFailoverClusterDomainProfile windowsServerFailoverClusterDomainProfile)
         {
-            return new SqlVmGroupData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                provisioningState is null && sqlImageOffer is null && sqlImageSku is null && scaleType is null && clusterManagerType is null && clusterConfiguration is null && windowsServerFailoverClusterDomainProfile is null ? default : new SqlVirtualMachineGroupProperties(
-                    provisioningState,
-                    sqlImageOffer,
-                    sqlImageSku,
-                    scaleType,
-                    clusterManagerType,
-                    clusterConfiguration,
-                    windowsServerFailoverClusterDomainProfile,
-                    default),
-                default,
-                default);
+            return new SqlVmGroupData(tags ?? new ChangeTrackingDictionary<string, string>(), location, provisioningState is null && sqlImageOffer is null && sqlImageSku is null && scaleType is null && clusterManagerType is null && clusterConfiguration is null && windowsServerFailoverClusterDomainProfile is null ? default : new SqlVirtualMachineGroupProperties(
+                provisioningState,
+                sqlImageOffer,
+                sqlImageSku,
+                scaleType,
+                clusterManagerType,
+                clusterConfiguration,
+                windowsServerFailoverClusterDomainProfile,
+                default), default, default);
         }
 
         /// <summary> A SQL virtual machine. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="identity"> DO NOT USE. This value will be deprecated. Azure Active Directory identity of the server. </param>
@@ -551,10 +577,6 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
         public static SqlVmData SqlVmData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ManagedServiceIdentity identity, ResourceIdentifier virtualMachineResourceId, string provisioningState, string sqlImageOffer, SqlServerLicenseType? sqlServerLicenseType, SqlManagementMode? sqlManagement, SqlImageSku? sqlImageSku, ResourceIdentifier sqlVmGroupResourceId, WindowsServerFailoverClusterDomainCredentials windowsServerFailoverClusterDomainCredentials, IPAddress windowsServerFailoverClusterStaticIP, SqlVmAutoPatchingSettings autoPatchingSettings, SqlVmAutoBackupSettings autoBackupSettings, SqlVmKeyVaultCredentialSettings keyVaultCredentialSettings, SqlServerConfigurationsManagementSettings serverConfigurationsManagementSettings, SqlVmStorageConfigurationSettings storageConfigurationSettings, SqlVmAssessmentSettings assessmentSettings)
         {
             return new SqlVmData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 virtualMachineResourceId is null && provisioningState is null && sqlImageOffer is null && sqlServerLicenseType is null && sqlManagement is null && sqlImageSku is null && sqlVmGroupResourceId is null && windowsServerFailoverClusterDomainCredentials is null && windowsServerFailoverClusterStaticIP is null && autoPatchingSettings is null && autoBackupSettings is null && keyVaultCredentialSettings is null && serverConfigurationsManagementSettings is null && storageConfigurationSettings is null && assessmentSettings is null ? default : new SqlVirtualMachineProperties(

@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using Azure.Core;
 using Azure.ResourceManager.Models;
 using Azure.ResourceManager.SiteManager;
@@ -18,21 +19,12 @@ namespace Azure.ResourceManager.SiteManager.Models
     {
 
         /// <summary> Site as Extension Resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the Site. </param>
         /// <returns> A new <see cref="SiteManager.EdgeSiteData"/> instance for mocking. </returns>
-        public static EdgeSiteData EdgeSiteData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, EdgeSiteProperties properties = default)
+        public static EdgeSiteData EdgeSiteData(EdgeSiteProperties properties = default, string name = default)
         {
-            return new EdgeSiteData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new EdgeSiteData(properties, name, default);
         }
 
         /// <summary> Site properties. </summary>
@@ -94,6 +86,19 @@ namespace Azure.ResourceManager.SiteManager.Models
             labels ??= new ChangeTrackingDictionary<string, string>();
 
             return new EdgeSitePatchProperties(displayName, description, siteAddress, labels ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
+        /// <summary> Site as Extension Resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the Site. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="SiteManager.EdgeSiteData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static EdgeSiteData EdgeSiteData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, EdgeSiteProperties properties)
+        {
+            return new EdgeSiteData(properties, name, default);
         }
     }
 }

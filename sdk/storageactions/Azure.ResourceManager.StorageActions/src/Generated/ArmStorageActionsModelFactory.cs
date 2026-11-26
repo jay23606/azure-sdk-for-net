@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using Azure.Core;
 using Azure.ResourceManager.Models;
@@ -207,21 +208,11 @@ namespace Azure.ResourceManager.StorageActions.Models
         }
 
         /// <summary> Storage Tasks run report instance. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Storage task execution report for a run instance. </param>
         /// <returns> A new <see cref="Models.StorageTaskReportInstance"/> instance for mocking. </returns>
-        public static StorageTaskReportInstance StorageTaskReportInstance(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, StorageTaskReportProperties properties = default)
+        public static StorageTaskReportInstance StorageTaskReportInstance(StorageTaskReportProperties properties = default)
         {
-            return new StorageTaskReportInstance(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new StorageTaskReportInstance(properties, default);
         }
 
         /// <summary> Storage task execution report for a run instance. </summary>
@@ -258,6 +249,19 @@ namespace Azure.ResourceManager.StorageActions.Models
                 taskVersion,
                 runResult,
                 default);
+        }
+
+        /// <summary> Storage Tasks run report instance. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Storage task execution report for a run instance. </param>
+        /// <returns> A new <see cref="Models.StorageTaskReportInstance"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static StorageTaskReportInstance StorageTaskReportInstance(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, StorageTaskReportProperties properties)
+        {
+            return new StorageTaskReportInstance(properties, default);
         }
     }
 }

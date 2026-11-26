@@ -20,66 +20,38 @@ namespace Azure.ResourceManager.Sql.Models
     public static partial class ArmSqlModelFactory
     {
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="retentionDays"> The backup retention period in days. This is how many days Point-in-Time Restore will be supported. </param>
         /// <param name="diffBackupIntervalInHours"> The differential backup interval in hours. This is how many interval hours between each differential backup will be supported. This is only applicable to live databases but not dropped databases. </param>
         /// <param name="shouldLockImmutability"> Whether to lock the immutability of the backups governed by this short term retention policy. </param>
         /// <param name="immutabilityStatus"> The immutability status of the backups governed by this short term retention policy. </param>
+        /// <param name="name"> The policy name. Should always be default. </param>
         /// <returns> A new <see cref="Sql.BackupShortTermRetentionPolicyData"/> instance for mocking. </returns>
-        public static BackupShortTermRetentionPolicyData BackupShortTermRetentionPolicyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, int? retentionDays = default, DiffBackupIntervalInHours? diffBackupIntervalInHours = default, bool? shouldLockImmutability = default, ImmutabilityStatus? immutabilityStatus = default)
+        public static BackupShortTermRetentionPolicyData BackupShortTermRetentionPolicyData(int? retentionDays = default, DiffBackupIntervalInHours? diffBackupIntervalInHours = default, bool? shouldLockImmutability = default, ImmutabilityStatus? immutabilityStatus = default, ShortTermRetentionPolicyName name = default)
         {
-            return new BackupShortTermRetentionPolicyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                retentionDays is null && diffBackupIntervalInHours is null && shouldLockImmutability is null && immutabilityStatus is null ? default : new BackupShortTermRetentionPolicyProperties(retentionDays, diffBackupIntervalInHours, shouldLockImmutability, immutabilityStatus, default),
-                default);
+            return new BackupShortTermRetentionPolicyData(retentionDays is null && diffBackupIntervalInHours is null && shouldLockImmutability is null && immutabilityStatus is null ? default : new BackupShortTermRetentionPolicyProperties(retentionDays, diffBackupIntervalInHours, shouldLockImmutability, immutabilityStatus, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="columnType"> The column data type. </param>
         /// <param name="temporalType"> The table temporal type. </param>
         /// <param name="isMemoryOptimized"> Whether or not the column belongs to a memory optimized table. </param>
         /// <param name="isComputed"> Whether or not the column is computed. </param>
+        /// <param name="name"> The name of the column. </param>
         /// <returns> A new <see cref="Sql.DatabaseColumnData"/> instance for mocking. </returns>
-        public static DatabaseColumnData DatabaseColumnData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SqlColumnDataType? columnType = default, TableTemporalType? temporalType = default, bool? isMemoryOptimized = default, bool? isComputed = default)
+        public static DatabaseColumnData DatabaseColumnData(SqlColumnDataType? columnType = default, TableTemporalType? temporalType = default, bool? isMemoryOptimized = default, bool? isComputed = default, string name = default)
         {
-            return new DatabaseColumnData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                columnType is null && temporalType is null && isMemoryOptimized is null && isComputed is null ? default : new DatabaseColumnProperties(columnType, temporalType, isMemoryOptimized, isComputed, default),
-                default);
+            return new DatabaseColumnData(columnType is null && temporalType is null && isMemoryOptimized is null && isComputed is null ? default : new DatabaseColumnProperties(columnType, temporalType, isMemoryOptimized, isComputed, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="restorePointType"> The type of restore point. </param>
         /// <param name="earliestRestoreOn"> The earliest time to which this database can be restored. </param>
         /// <param name="restorePointCreatedOn"> The time the backup was taken. </param>
         /// <param name="restorePointLabel"> The label of restore point for backup request by user. </param>
+        /// <param name="name"> The name of the restore point. </param>
         /// <param name="location"> Resource location. </param>
         /// <returns> A new <see cref="Sql.SqlServerDatabaseRestorePointData"/> instance for mocking. </returns>
-        public static SqlServerDatabaseRestorePointData SqlServerDatabaseRestorePointData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, RestorePointType? restorePointType = default, DateTimeOffset? earliestRestoreOn = default, DateTimeOffset? restorePointCreatedOn = default, string restorePointLabel = default, AzureLocation? location = default)
+        public static SqlServerDatabaseRestorePointData SqlServerDatabaseRestorePointData(RestorePointType? restorePointType = default, DateTimeOffset? earliestRestoreOn = default, DateTimeOffset? restorePointCreatedOn = default, string restorePointLabel = default, string name = default, AzureLocation? location = default)
         {
-            return new SqlServerDatabaseRestorePointData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                restorePointType is null && earliestRestoreOn is null && restorePointCreatedOn is null && restorePointLabel is null ? default : new RestorePointProperties(restorePointType, earliestRestoreOn, restorePointCreatedOn, restorePointLabel, default),
-                location,
-                default);
+            return new SqlServerDatabaseRestorePointData(restorePointType is null && earliestRestoreOn is null && restorePointCreatedOn is null && restorePointLabel is null ? default : new RestorePointProperties(restorePointType, earliestRestoreOn, restorePointCreatedOn, restorePointLabel, default), name, location, default);
         }
 
         /// <summary> Contains the information necessary to perform a create database restore point operation. </summary>
@@ -90,10 +62,6 @@ namespace Azure.ResourceManager.Sql.Models
             return new CreateDatabaseRestorePointDefinition(restorePointLabel, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="schemaName"> The schema name. </param>
         /// <param name="tableName"> The table name. </param>
         /// <param name="columnName"> The column name. </param>
@@ -104,29 +72,23 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="isDisabled"> Is sensitivity recommendation disabled. Applicable for recommended sensitivity label only. Specifies whether the sensitivity recommendation on this column is disabled (dismissed) or not. </param>
         /// <param name="rank"> Gets or sets the Rank. </param>
         /// <param name="clientClassificationSource"> Gets or sets the ClientClassificationSource. </param>
+        /// <param name="name"> The source of the sensitivity label. </param>
         /// <param name="managedBy"> Resource that manages the sensitivity label. </param>
         /// <returns> A new <see cref="Sql.SensitivityLabelData"/> instance for mocking. </returns>
-        public static SensitivityLabelData SensitivityLabelData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string schemaName = default, string tableName = default, string columnName = default, string labelName = default, string labelId = default, string informationType = default, string informationTypeId = default, bool? isDisabled = default, SensitivityLabelRank? rank = default, ClientClassificationSource? clientClassificationSource = default, string managedBy = default)
+        public static SensitivityLabelData SensitivityLabelData(string schemaName = default, string tableName = default, string columnName = default, string labelName = default, string labelId = default, string informationType = default, string informationTypeId = default, bool? isDisabled = default, SensitivityLabelRank? rank = default, ClientClassificationSource? clientClassificationSource = default, string name = default, string managedBy = default)
         {
-            return new SensitivityLabelData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                schemaName is null && tableName is null && columnName is null && labelName is null && labelId is null && informationType is null && informationTypeId is null && isDisabled is null && rank is null && clientClassificationSource is null ? default : new SensitivityLabelProperties(
-                    schemaName,
-                    tableName,
-                    columnName,
-                    labelName,
-                    labelId,
-                    informationType,
-                    informationTypeId,
-                    isDisabled,
-                    rank,
-                    clientClassificationSource,
-                    default),
-                managedBy,
-                default);
+            return new SensitivityLabelData(schemaName is null && tableName is null && columnName is null && labelName is null && labelId is null && informationType is null && informationTypeId is null && isDisabled is null && rank is null && clientClassificationSource is null ? default : new SensitivityLabelProperties(
+                schemaName,
+                tableName,
+                columnName,
+                labelName,
+                labelId,
+                informationType,
+                informationTypeId,
+                isDisabled,
+                rank,
+                clientClassificationSource,
+                default), name, managedBy, default);
         }
 
         /// <summary> A list of sensitivity label update operations. </summary>
@@ -139,10 +101,6 @@ namespace Azure.ResourceManager.Sql.Models
             return new SensitivityLabelUpdateList((operations ?? new ChangeTrackingList<SensitivityLabelUpdate>()).ToList(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="createMode">
@@ -226,6 +184,7 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="availabilityZone"> Specifies the availability zone the database is pinned to. </param>
         /// <param name="encryptionProtectorAutoRotation"> The flag to enable or disable auto rotation of database encryption protector AKV key. </param>
         /// <param name="provisioningState"> Specifies the provisioning state for this resource. </param>
+        /// <param name="name"> The name of the database. </param>
         /// <param name="sku">
         /// The database SKU.
         /// The list of SKUs may vary by region and support offer. To determine the SKUs (including the SKU name, tier/edition, family, and capacity) that are available to your subscription in an Azure region, use the `Capabilities_ListByLocation` REST API or one of the following commands:
@@ -240,15 +199,11 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="managedBy"> Resource that manages the database. </param>
         /// <param name="identity"> The Azure Active Directory identity of the database. </param>
         /// <returns> A new <see cref="Sql.SqlDatabaseData"/> instance for mocking. </returns>
-        public static SqlDatabaseData SqlDatabaseData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, SqlDatabaseCreateMode? createMode = default, string collation = default, long? maxSizeBytes = default, SampleSchemaName? sampleName = default, ResourceIdentifier elasticPoolId = default, ResourceIdentifier sourceDatabaseId = default, SqlDatabaseStatus? status = default, Guid? databaseId = default, DateTimeOffset? createdOn = default, string currentServiceObjectiveName = default, string requestedServiceObjectiveName = default, AzureLocation? defaultSecondaryLocation = default, ResourceIdentifier failoverGroupId = default, DateTimeOffset? restorePointInTime = default, DateTimeOffset? sourceDatabaseDeletedOn = default, ResourceIdentifier recoveryServicesRecoveryPointId = default, ResourceIdentifier longTermRetentionBackupResourceId = default, ResourceIdentifier recoverableDatabaseId = default, ResourceIdentifier restorableDroppedDatabaseId = default, CatalogCollationType? catalogCollation = default, bool? isZoneRedundant = default, DatabaseLicenseType? licenseType = default, long? maxLogSizeBytes = default, DateTimeOffset? earliestRestoreOn = default, DatabaseReadScale? readScale = default, int? highAvailabilityReplicaCount = default, SecondaryType? secondaryType = default, SqlSku currentSku = default, int? autoPauseDelay = default, SqlBackupStorageRedundancy? currentBackupStorageRedundancy = default, SqlBackupStorageRedundancy? requestedBackupStorageRedundancy = default, double? minCapacity = default, DateTimeOffset? pausedOn = default, DateTimeOffset? resumedOn = default, ResourceIdentifier maintenanceConfigurationId = default, bool? isLedgerOn = default, bool? isInfraEncryptionEnabled = default, Guid? federatedClientId = default, IDictionary<string, SqlDatabaseKey> keys = default, string encryptionProtector = default, SqlAlwaysEncryptedEnclaveType? preferredEnclaveType = default, bool? useFreeLimit = default, FreeLimitExhaustionBehavior? freeLimitExhaustionBehavior = default, ResourceIdentifier sourceResourceId = default, bool? manualCutover = default, bool? performCutover = default, SqlAvailabilityZoneType? availabilityZone = default, bool? encryptionProtectorAutoRotation = default, string provisioningState = default, SqlSku sku = default, string kind = default, string managedBy = default, DatabaseIdentity identity = default)
+        public static SqlDatabaseData SqlDatabaseData(IDictionary<string, string> tags = default, AzureLocation location = default, SqlDatabaseCreateMode? createMode = default, string collation = default, long? maxSizeBytes = default, SampleSchemaName? sampleName = default, ResourceIdentifier elasticPoolId = default, ResourceIdentifier sourceDatabaseId = default, SqlDatabaseStatus? status = default, Guid? databaseId = default, DateTimeOffset? createdOn = default, string currentServiceObjectiveName = default, string requestedServiceObjectiveName = default, AzureLocation? defaultSecondaryLocation = default, ResourceIdentifier failoverGroupId = default, DateTimeOffset? restorePointInTime = default, DateTimeOffset? sourceDatabaseDeletedOn = default, ResourceIdentifier recoveryServicesRecoveryPointId = default, ResourceIdentifier longTermRetentionBackupResourceId = default, ResourceIdentifier recoverableDatabaseId = default, ResourceIdentifier restorableDroppedDatabaseId = default, CatalogCollationType? catalogCollation = default, bool? isZoneRedundant = default, DatabaseLicenseType? licenseType = default, long? maxLogSizeBytes = default, DateTimeOffset? earliestRestoreOn = default, DatabaseReadScale? readScale = default, int? highAvailabilityReplicaCount = default, SecondaryType? secondaryType = default, SqlSku currentSku = default, int? autoPauseDelay = default, SqlBackupStorageRedundancy? currentBackupStorageRedundancy = default, SqlBackupStorageRedundancy? requestedBackupStorageRedundancy = default, double? minCapacity = default, DateTimeOffset? pausedOn = default, DateTimeOffset? resumedOn = default, ResourceIdentifier maintenanceConfigurationId = default, bool? isLedgerOn = default, bool? isInfraEncryptionEnabled = default, Guid? federatedClientId = default, IDictionary<string, SqlDatabaseKey> keys = default, string encryptionProtector = default, SqlAlwaysEncryptedEnclaveType? preferredEnclaveType = default, bool? useFreeLimit = default, FreeLimitExhaustionBehavior? freeLimitExhaustionBehavior = default, ResourceIdentifier sourceResourceId = default, bool? manualCutover = default, bool? performCutover = default, SqlAvailabilityZoneType? availabilityZone = default, bool? encryptionProtectorAutoRotation = default, string provisioningState = default, string name = default, SqlSku sku = default, string kind = default, string managedBy = default, DatabaseIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new SqlDatabaseData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 createMode is null && collation is null && maxSizeBytes is null && sampleName is null && elasticPoolId is null && sourceDatabaseId is null && status is null && databaseId is null && createdOn is null && currentServiceObjectiveName is null && requestedServiceObjectiveName is null && defaultSecondaryLocation is null && failoverGroupId is null && restorePointInTime is null && sourceDatabaseDeletedOn is null && recoveryServicesRecoveryPointId is null && longTermRetentionBackupResourceId is null && recoverableDatabaseId is null && restorableDroppedDatabaseId is null && catalogCollation is null && isZoneRedundant is null && licenseType is null && maxLogSizeBytes is null && earliestRestoreOn is null && readScale is null && highAvailabilityReplicaCount is null && secondaryType is null && currentSku is null && autoPauseDelay is null && currentBackupStorageRedundancy is null && requestedBackupStorageRedundancy is null && minCapacity is null && pausedOn is null && resumedOn is null && maintenanceConfigurationId is null && isLedgerOn is null && isInfraEncryptionEnabled is null && federatedClientId is null && keys is null && encryptionProtector is null && preferredEnclaveType is null && useFreeLimit is null && freeLimitExhaustionBehavior is null && sourceResourceId is null && manualCutover is null && performCutover is null && availabilityZone is null && encryptionProtectorAutoRotation is null && provisioningState is null ? default : new DatabaseProperties(
@@ -302,6 +257,7 @@ namespace Azure.ResourceManager.Sql.Models
                     encryptionProtectorAutoRotation,
                     provisioningState,
                     default),
+                name,
                 sku,
                 kind,
                 managedBy,
@@ -626,10 +582,6 @@ namespace Azure.ResourceManager.Sql.Models
             return new ResourceWithWritableName(id, name, resourceType, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="partnerServer"> Resource partner server. </param>
         /// <param name="partnerDatabase"> Resource partner database. </param>
         /// <param name="partnerDatabaseId"> Resource partner database Id. </param>
@@ -642,29 +594,24 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="replicationState"> Replication state (PENDING, SEEDING, CATCHUP, SUSPENDED). </param>
         /// <param name="isTerminationAllowed"> Whether the user is currently allowed to terminate the link. </param>
         /// <param name="linkType"> Link type (GEO, NAMED, STANDBY). Update operation does not support NAMED. </param>
+        /// <param name="name"> The name of the replication link. </param>
         /// <returns> A new <see cref="Sql.SqlServerDatabaseReplicationLinkData"/> instance for mocking. </returns>
-        public static SqlServerDatabaseReplicationLinkData SqlServerDatabaseReplicationLinkData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string partnerServer = default, string partnerDatabase = default, string partnerDatabaseId = default, AzureLocation? partnerLocation = default, SqlServerDatabaseReplicationRole? role = default, SqlServerDatabaseReplicationRole? partnerRole = default, string replicationMode = default, DateTimeOffset? startOn = default, int? percentComplete = default, ReplicationLinkState? replicationState = default, bool? isTerminationAllowed = default, ReplicationLinkType? linkType = default)
+        public static SqlServerDatabaseReplicationLinkData SqlServerDatabaseReplicationLinkData(string partnerServer = default, string partnerDatabase = default, string partnerDatabaseId = default, AzureLocation? partnerLocation = default, SqlServerDatabaseReplicationRole? role = default, SqlServerDatabaseReplicationRole? partnerRole = default, string replicationMode = default, DateTimeOffset? startOn = default, int? percentComplete = default, ReplicationLinkState? replicationState = default, bool? isTerminationAllowed = default, ReplicationLinkType? linkType = default, string name = default)
         {
-            return new SqlServerDatabaseReplicationLinkData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                partnerServer is null && partnerDatabase is null && partnerDatabaseId is null && partnerLocation is null && role is null && partnerRole is null && replicationMode is null && startOn is null && percentComplete is null && replicationState is null && isTerminationAllowed is null && linkType is null ? default : new ReplicationLinkProperties(
-                    partnerServer,
-                    partnerDatabase,
-                    partnerDatabaseId,
-                    partnerLocation,
-                    role,
-                    partnerRole,
-                    replicationMode,
-                    startOn,
-                    percentComplete,
-                    replicationState,
-                    isTerminationAllowed,
-                    linkType,
-                    default),
-                default);
+            return new SqlServerDatabaseReplicationLinkData(partnerServer is null && partnerDatabase is null && partnerDatabaseId is null && partnerLocation is null && role is null && partnerRole is null && replicationMode is null && startOn is null && percentComplete is null && replicationState is null && isTerminationAllowed is null && linkType is null ? default : new ReplicationLinkProperties(
+                partnerServer,
+                partnerDatabase,
+                partnerDatabaseId,
+                partnerLocation,
+                role,
+                partnerRole,
+                replicationMode,
+                startOn,
+                percentComplete,
+                replicationState,
+                isTerminationAllowed,
+                linkType,
+                default), name, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -684,10 +631,6 @@ namespace Azure.ResourceManager.Sql.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="administratorLogin"> Administrator username for the server. Once created it cannot be changed. </param>
@@ -708,18 +651,15 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="externalGovernanceStatus"> Status of external governance. </param>
         /// <param name="retentionDays"> Number of days this server will stay soft-deleted. </param>
         /// <param name="createMode"> Create mode for server, only valid values for this are Normal and Restore. </param>
+        /// <param name="name"> The name of the server. </param>
         /// <param name="identity"> The Azure Active Directory identity of the server. </param>
         /// <param name="kind"> Kind of sql server. This is metadata used for the Azure portal experience. </param>
         /// <returns> A new <see cref="Sql.SqlServerData"/> instance for mocking. </returns>
-        public static SqlServerData SqlServerData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string administratorLogin = default, string administratorLoginPassword = default, string version = default, string state = default, string fullyQualifiedDomainName = default, IEnumerable<SqlServerPrivateEndpointConnection> privateEndpointConnections = default, SqlMinimalTlsVersion? minTlsVersion = default, ServerNetworkAccessFlag? publicNetworkAccess = default, ServerWorkspaceFeature? workspaceFeature = default, ResourceIdentifier primaryUserAssignedIdentityId = default, Guid? federatedClientId = default, Uri keyId = default, ServerExternalAdministrator administrators = default, ServerNetworkAccessFlag? restrictOutboundNetworkAccess = default, ServerNetworkAccessFlag? isIPv6Enabled = default, ExternalGovernanceStatus? externalGovernanceStatus = default, int? retentionDays = default, SqlServerCreateMode? createMode = default, ManagedServiceIdentity identity = default, string kind = default)
+        public static SqlServerData SqlServerData(IDictionary<string, string> tags = default, AzureLocation location = default, string administratorLogin = default, string administratorLoginPassword = default, string version = default, string state = default, string fullyQualifiedDomainName = default, IEnumerable<SqlServerPrivateEndpointConnection> privateEndpointConnections = default, SqlMinimalTlsVersion? minTlsVersion = default, ServerNetworkAccessFlag? publicNetworkAccess = default, ServerWorkspaceFeature? workspaceFeature = default, ResourceIdentifier primaryUserAssignedIdentityId = default, Guid? federatedClientId = default, Uri keyId = default, ServerExternalAdministrator administrators = default, ServerNetworkAccessFlag? restrictOutboundNetworkAccess = default, ServerNetworkAccessFlag? isIPv6Enabled = default, ExternalGovernanceStatus? externalGovernanceStatus = default, int? retentionDays = default, SqlServerCreateMode? createMode = default, string name = default, ManagedServiceIdentity identity = default, string kind = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new SqlServerData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 administratorLogin is null && administratorLoginPassword is null && version is null && state is null && fullyQualifiedDomainName is null && privateEndpointConnections is null && minTlsVersion is null && publicNetworkAccess is null && workspaceFeature is null && primaryUserAssignedIdentityId is null && federatedClientId is null && keyId is null && administrators is null && restrictOutboundNetworkAccess is null && isIPv6Enabled is null && externalGovernanceStatus is null && retentionDays is null && createMode is null ? default : new ServerProperties(
@@ -742,6 +682,7 @@ namespace Azure.ResourceManager.Sql.Models
                     retentionDays,
                     createMode,
                     default),
+                name,
                 identity,
                 kind,
                 default);
@@ -924,10 +865,6 @@ namespace Azure.ResourceManager.Sql.Models
             return new SqlNameAvailabilityResponse(name, isAvailable, reason, message, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="isDevopsAuditEnabled">
         /// <b>Note:</b> This field will soon be deprecated. Going forward, use the dedicated Server DevOps Audit Settings APIs to configure DevOps audit. See:
         /// <list type="bullet"><item><description>[Server DevOps Audit Settings - Create Or Update](https://learn.microsoft.com/en-us/rest/api/sql/server-devops-audit-settings/create-or-update)</description></item><item><description>[Server DevOps Audit Settings - Get](https://learn.microsoft.com/en-us/rest/api/sql/server-devops-audit-settings/get)</description></item></list>
@@ -1024,35 +961,26 @@ namespace Azure.ResourceManager.Sql.Models
         /// For more information, see [Auditing to storage using Managed Identity authentication](https://go.microsoft.com/fwlink/?linkid=2114355)
         /// </param>
         /// <param name="storageAccountSubscriptionId"> Specifies the blob storage subscription Id. </param>
+        /// <param name="name"></param>
         /// <returns> A new <see cref="Sql.SqlServerBlobAuditingPolicyData"/> instance for mocking. </returns>
-        public static SqlServerBlobAuditingPolicyData SqlServerBlobAuditingPolicyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, bool? isDevopsAuditEnabled = default, int? retentionDays = default, IEnumerable<string> auditActionsAndGroups = default, bool? isStorageSecondaryKeyInUse = default, bool? isAzureMonitorTargetEnabled = default, int? queueDelayMs = default, bool? isManagedIdentityInUse = default, IEnumerable<string> requiredFields = default, BlobAuditingPolicyState? state = default, string storageEndpoint = default, string storageAccountAccessKey = default, Guid? storageAccountSubscriptionId = default)
+        public static SqlServerBlobAuditingPolicyData SqlServerBlobAuditingPolicyData(bool? isDevopsAuditEnabled = default, int? retentionDays = default, IEnumerable<string> auditActionsAndGroups = default, bool? isStorageSecondaryKeyInUse = default, bool? isAzureMonitorTargetEnabled = default, int? queueDelayMs = default, bool? isManagedIdentityInUse = default, IEnumerable<string> requiredFields = default, BlobAuditingPolicyState? state = default, string storageEndpoint = default, string storageAccountAccessKey = default, Guid? storageAccountSubscriptionId = default, string name = default)
         {
-            return new SqlServerBlobAuditingPolicyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                isDevopsAuditEnabled is null && retentionDays is null && auditActionsAndGroups is null && isStorageSecondaryKeyInUse is null && isAzureMonitorTargetEnabled is null && queueDelayMs is null && isManagedIdentityInUse is null && requiredFields is null && state is null && storageEndpoint is null && storageAccountAccessKey is null && storageAccountSubscriptionId is null ? default : new ServerBlobAuditingPolicyProperties(
-                    isDevopsAuditEnabled,
-                    retentionDays,
-                    (auditActionsAndGroups ?? new ChangeTrackingList<string>()).ToList(),
-                    isStorageSecondaryKeyInUse,
-                    isAzureMonitorTargetEnabled,
-                    queueDelayMs,
-                    isManagedIdentityInUse,
-                    (requiredFields ?? new ChangeTrackingList<string>()).ToList(),
-                    state.GetValueOrDefault(),
-                    storageEndpoint,
-                    storageAccountAccessKey,
-                    storageAccountSubscriptionId,
-                    default),
-                default);
+            return new SqlServerBlobAuditingPolicyData(isDevopsAuditEnabled is null && retentionDays is null && auditActionsAndGroups is null && isStorageSecondaryKeyInUse is null && isAzureMonitorTargetEnabled is null && queueDelayMs is null && isManagedIdentityInUse is null && requiredFields is null && state is null && storageEndpoint is null && storageAccountAccessKey is null && storageAccountSubscriptionId is null ? default : new ServerBlobAuditingPolicyProperties(
+                isDevopsAuditEnabled,
+                retentionDays,
+                (auditActionsAndGroups ?? new ChangeTrackingList<string>()).ToList(),
+                isStorageSecondaryKeyInUse,
+                isAzureMonitorTargetEnabled,
+                queueDelayMs,
+                isManagedIdentityInUse,
+                (requiredFields ?? new ChangeTrackingList<string>()).ToList(),
+                state.GetValueOrDefault(),
+                storageEndpoint,
+                storageAccountAccessKey,
+                storageAccountSubscriptionId,
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="retentionDays"> Specifies the number of days to keep in the audit logs in the storage account. </param>
         /// <param name="auditActionsAndGroups">
         /// Specifies the Actions-Groups and Actions to audit.
@@ -1137,36 +1065,26 @@ namespace Azure.ResourceManager.Sql.Models
         /// For more information, see [Auditing to storage using Managed Identity authentication](https://go.microsoft.com/fwlink/?linkid=2114355)
         /// </param>
         /// <param name="storageAccountSubscriptionId"> Specifies the blob storage subscription Id. </param>
+        /// <param name="name"></param>
         /// <param name="kind"> Resource kind. </param>
         /// <returns> A new <see cref="Sql.SqlDatabaseBlobAuditingPolicyData"/> instance for mocking. </returns>
-        public static SqlDatabaseBlobAuditingPolicyData SqlDatabaseBlobAuditingPolicyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, int? retentionDays = default, IEnumerable<string> auditActionsAndGroups = default, bool? isStorageSecondaryKeyInUse = default, bool? isAzureMonitorTargetEnabled = default, int? queueDelayMs = default, bool? isManagedIdentityInUse = default, IEnumerable<string> requiredFields = default, BlobAuditingPolicyState? state = default, string storageEndpoint = default, string storageAccountAccessKey = default, Guid? storageAccountSubscriptionId = default, string kind = default)
+        public static SqlDatabaseBlobAuditingPolicyData SqlDatabaseBlobAuditingPolicyData(int? retentionDays = default, IEnumerable<string> auditActionsAndGroups = default, bool? isStorageSecondaryKeyInUse = default, bool? isAzureMonitorTargetEnabled = default, int? queueDelayMs = default, bool? isManagedIdentityInUse = default, IEnumerable<string> requiredFields = default, BlobAuditingPolicyState? state = default, string storageEndpoint = default, string storageAccountAccessKey = default, Guid? storageAccountSubscriptionId = default, string name = default, string kind = default)
         {
-            return new SqlDatabaseBlobAuditingPolicyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                retentionDays is null && auditActionsAndGroups is null && isStorageSecondaryKeyInUse is null && isAzureMonitorTargetEnabled is null && queueDelayMs is null && isManagedIdentityInUse is null && requiredFields is null && state is null && storageEndpoint is null && storageAccountAccessKey is null && storageAccountSubscriptionId is null ? default : new DatabaseBlobAuditingPolicyProperties(
-                    retentionDays,
-                    (auditActionsAndGroups ?? new ChangeTrackingList<string>()).ToList(),
-                    isStorageSecondaryKeyInUse,
-                    isAzureMonitorTargetEnabled,
-                    queueDelayMs,
-                    isManagedIdentityInUse,
-                    (requiredFields ?? new ChangeTrackingList<string>()).ToList(),
-                    state.GetValueOrDefault(),
-                    storageEndpoint,
-                    storageAccountAccessKey,
-                    storageAccountSubscriptionId,
-                    default),
-                kind,
-                default);
+            return new SqlDatabaseBlobAuditingPolicyData(retentionDays is null && auditActionsAndGroups is null && isStorageSecondaryKeyInUse is null && isAzureMonitorTargetEnabled is null && queueDelayMs is null && isManagedIdentityInUse is null && requiredFields is null && state is null && storageEndpoint is null && storageAccountAccessKey is null && storageAccountSubscriptionId is null ? default : new DatabaseBlobAuditingPolicyProperties(
+                retentionDays,
+                (auditActionsAndGroups ?? new ChangeTrackingList<string>()).ToList(),
+                isStorageSecondaryKeyInUse,
+                isAzureMonitorTargetEnabled,
+                queueDelayMs,
+                isManagedIdentityInUse,
+                (requiredFields ?? new ChangeTrackingList<string>()).ToList(),
+                state.GetValueOrDefault(),
+                storageEndpoint,
+                storageAccountAccessKey,
+                storageAccountSubscriptionId,
+                default), name, kind, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="predicateExpression"> Specifies condition of where clause when creating an audit. </param>
         /// <param name="retentionDays"> Specifies the number of days to keep in the audit logs in the storage account. </param>
         /// <param name="auditActionsAndGroups">
@@ -1252,35 +1170,26 @@ namespace Azure.ResourceManager.Sql.Models
         /// For more information, see [Auditing to storage using Managed Identity authentication](https://go.microsoft.com/fwlink/?linkid=2114355)
         /// </param>
         /// <param name="storageAccountSubscriptionId"> Specifies the blob storage subscription Id. </param>
+        /// <param name="name"></param>
         /// <returns> A new <see cref="Sql.ExtendedDatabaseBlobAuditingPolicyData"/> instance for mocking. </returns>
-        public static ExtendedDatabaseBlobAuditingPolicyData ExtendedDatabaseBlobAuditingPolicyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string predicateExpression = default, int? retentionDays = default, IEnumerable<string> auditActionsAndGroups = default, bool? isStorageSecondaryKeyInUse = default, bool? isAzureMonitorTargetEnabled = default, int? queueDelayMs = default, bool? isManagedIdentityInUse = default, IEnumerable<string> requiredFields = default, BlobAuditingPolicyState? state = default, string storageEndpoint = default, string storageAccountAccessKey = default, Guid? storageAccountSubscriptionId = default)
+        public static ExtendedDatabaseBlobAuditingPolicyData ExtendedDatabaseBlobAuditingPolicyData(string predicateExpression = default, int? retentionDays = default, IEnumerable<string> auditActionsAndGroups = default, bool? isStorageSecondaryKeyInUse = default, bool? isAzureMonitorTargetEnabled = default, int? queueDelayMs = default, bool? isManagedIdentityInUse = default, IEnumerable<string> requiredFields = default, BlobAuditingPolicyState? state = default, string storageEndpoint = default, string storageAccountAccessKey = default, Guid? storageAccountSubscriptionId = default, string name = default)
         {
-            return new ExtendedDatabaseBlobAuditingPolicyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                predicateExpression is null && retentionDays is null && auditActionsAndGroups is null && isStorageSecondaryKeyInUse is null && isAzureMonitorTargetEnabled is null && queueDelayMs is null && isManagedIdentityInUse is null && requiredFields is null && state is null && storageEndpoint is null && storageAccountAccessKey is null && storageAccountSubscriptionId is null ? default : new ExtendedDatabaseBlobAuditingPolicyProperties(
-                    predicateExpression,
-                    retentionDays,
-                    (auditActionsAndGroups ?? new ChangeTrackingList<string>()).ToList(),
-                    isStorageSecondaryKeyInUse,
-                    isAzureMonitorTargetEnabled,
-                    queueDelayMs,
-                    isManagedIdentityInUse,
-                    (requiredFields ?? new ChangeTrackingList<string>()).ToList(),
-                    state.GetValueOrDefault(),
-                    storageEndpoint,
-                    storageAccountAccessKey,
-                    storageAccountSubscriptionId,
-                    default),
-                default);
+            return new ExtendedDatabaseBlobAuditingPolicyData(predicateExpression is null && retentionDays is null && auditActionsAndGroups is null && isStorageSecondaryKeyInUse is null && isAzureMonitorTargetEnabled is null && queueDelayMs is null && isManagedIdentityInUse is null && requiredFields is null && state is null && storageEndpoint is null && storageAccountAccessKey is null && storageAccountSubscriptionId is null ? default : new ExtendedDatabaseBlobAuditingPolicyProperties(
+                predicateExpression,
+                retentionDays,
+                (auditActionsAndGroups ?? new ChangeTrackingList<string>()).ToList(),
+                isStorageSecondaryKeyInUse,
+                isAzureMonitorTargetEnabled,
+                queueDelayMs,
+                isManagedIdentityInUse,
+                (requiredFields ?? new ChangeTrackingList<string>()).ToList(),
+                state.GetValueOrDefault(),
+                storageEndpoint,
+                storageAccountAccessKey,
+                storageAccountSubscriptionId,
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="isDevopsAuditEnabled">
         /// <b>Note:</b> This field will soon be deprecated. Going forward, use the dedicated Server DevOps Audit Settings APIs to configure DevOps audit. See:
         /// <list type="bullet"><item><description>[Server DevOps Audit Settings - Create Or Update](https://learn.microsoft.com/en-us/rest/api/sql/server-devops-audit-settings/create-or-update)</description></item><item><description>[Server DevOps Audit Settings - Get](https://learn.microsoft.com/en-us/rest/api/sql/server-devops-audit-settings/get)</description></item></list>
@@ -1378,69 +1287,49 @@ namespace Azure.ResourceManager.Sql.Models
         /// For more information, see [Auditing to storage using Managed Identity authentication](https://go.microsoft.com/fwlink/?linkid=2114355)
         /// </param>
         /// <param name="storageAccountSubscriptionId"> Specifies the blob storage subscription Id. </param>
+        /// <param name="name"></param>
         /// <returns> A new <see cref="Sql.ExtendedServerBlobAuditingPolicyData"/> instance for mocking. </returns>
-        public static ExtendedServerBlobAuditingPolicyData ExtendedServerBlobAuditingPolicyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, bool? isDevopsAuditEnabled = default, string predicateExpression = default, int? retentionDays = default, IEnumerable<string> auditActionsAndGroups = default, bool? isStorageSecondaryKeyInUse = default, bool? isAzureMonitorTargetEnabled = default, int? queueDelayMs = default, bool? isManagedIdentityInUse = default, IEnumerable<string> requiredFields = default, BlobAuditingPolicyState? state = default, string storageEndpoint = default, string storageAccountAccessKey = default, Guid? storageAccountSubscriptionId = default)
+        public static ExtendedServerBlobAuditingPolicyData ExtendedServerBlobAuditingPolicyData(bool? isDevopsAuditEnabled = default, string predicateExpression = default, int? retentionDays = default, IEnumerable<string> auditActionsAndGroups = default, bool? isStorageSecondaryKeyInUse = default, bool? isAzureMonitorTargetEnabled = default, int? queueDelayMs = default, bool? isManagedIdentityInUse = default, IEnumerable<string> requiredFields = default, BlobAuditingPolicyState? state = default, string storageEndpoint = default, string storageAccountAccessKey = default, Guid? storageAccountSubscriptionId = default, string name = default)
         {
-            return new ExtendedServerBlobAuditingPolicyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                isDevopsAuditEnabled is null && predicateExpression is null && retentionDays is null && auditActionsAndGroups is null && isStorageSecondaryKeyInUse is null && isAzureMonitorTargetEnabled is null && queueDelayMs is null && isManagedIdentityInUse is null && requiredFields is null && state is null && storageEndpoint is null && storageAccountAccessKey is null && storageAccountSubscriptionId is null ? default : new ExtendedServerBlobAuditingPolicyProperties(
-                    isDevopsAuditEnabled,
-                    predicateExpression,
-                    retentionDays,
-                    (auditActionsAndGroups ?? new ChangeTrackingList<string>()).ToList(),
-                    isStorageSecondaryKeyInUse,
-                    isAzureMonitorTargetEnabled,
-                    queueDelayMs,
-                    isManagedIdentityInUse,
-                    (requiredFields ?? new ChangeTrackingList<string>()).ToList(),
-                    state.GetValueOrDefault(),
-                    storageEndpoint,
-                    storageAccountAccessKey,
-                    storageAccountSubscriptionId,
-                    default),
-                default);
+            return new ExtendedServerBlobAuditingPolicyData(isDevopsAuditEnabled is null && predicateExpression is null && retentionDays is null && auditActionsAndGroups is null && isStorageSecondaryKeyInUse is null && isAzureMonitorTargetEnabled is null && queueDelayMs is null && isManagedIdentityInUse is null && requiredFields is null && state is null && storageEndpoint is null && storageAccountAccessKey is null && storageAccountSubscriptionId is null ? default : new ExtendedServerBlobAuditingPolicyProperties(
+                isDevopsAuditEnabled,
+                predicateExpression,
+                retentionDays,
+                (auditActionsAndGroups ?? new ChangeTrackingList<string>()).ToList(),
+                isStorageSecondaryKeyInUse,
+                isAzureMonitorTargetEnabled,
+                queueDelayMs,
+                isManagedIdentityInUse,
+                (requiredFields ?? new ChangeTrackingList<string>()).ToList(),
+                state.GetValueOrDefault(),
+                storageEndpoint,
+                storageAccountAccessKey,
+                storageAccountSubscriptionId,
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="advisorStatus"> Gets the status of availability of this advisor to customers. Possible values are 'GA', 'PublicPreview', 'LimitedPublicPreview' and 'PrivatePreview'. </param>
         /// <param name="autoExecuteStatus"> Gets the auto-execute status (whether to let the system execute the recommendations) of this advisor. Possible values are 'Enabled' and 'Disabled'. </param>
         /// <param name="autoExecuteStatusInheritedFrom"> Gets the resource from which current value of auto-execute status is inherited. Auto-execute status can be set on (and inherited from) different levels in the resource hierarchy. Possible values are 'Subscription', 'Server', 'ElasticPool', 'Database' and 'Default' (when status is not explicitly set on any level). </param>
         /// <param name="recommendationsStatus"> Gets that status of recommendations for this advisor and reason for not having any recommendations. Possible values include, but are not limited to, 'Ok' (Recommendations available),LowActivity (not enough workload to analyze), 'DbSeemsTuned' (Database is doing well), etc. </param>
         /// <param name="lastCheckedOn"> Gets the time when the current resource was analyzed for recommendations by this advisor. </param>
         /// <param name="recommendedActions"> Gets the recommended actions for this advisor. </param>
+        /// <param name="name"> The name of the Database Advisor. </param>
         /// <param name="kind"> Resource kind. </param>
         /// <param name="location"> Resource location. </param>
         /// <returns> A new <see cref="Sql.SqlAdvisorData"/> instance for mocking. </returns>
-        public static SqlAdvisorData SqlAdvisorData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SqlAdvisorStatus? advisorStatus = default, AutoExecuteStatus? autoExecuteStatus = default, AutoExecuteStatusInheritedFrom? autoExecuteStatusInheritedFrom = default, string recommendationsStatus = default, DateTimeOffset? lastCheckedOn = default, IEnumerable<RecommendedActionData> recommendedActions = default, string kind = default, AzureLocation? location = default)
+        public static SqlAdvisorData SqlAdvisorData(SqlAdvisorStatus? advisorStatus = default, AutoExecuteStatus? autoExecuteStatus = default, AutoExecuteStatusInheritedFrom? autoExecuteStatusInheritedFrom = default, string recommendationsStatus = default, DateTimeOffset? lastCheckedOn = default, IEnumerable<RecommendedActionData> recommendedActions = default, string name = default, string kind = default, AzureLocation? location = default)
         {
-            return new SqlAdvisorData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                advisorStatus is null && autoExecuteStatus is null && autoExecuteStatusInheritedFrom is null && recommendationsStatus is null && lastCheckedOn is null && recommendedActions is null ? default : new AdvisorProperties(
-                    advisorStatus,
-                    autoExecuteStatus.GetValueOrDefault(),
-                    autoExecuteStatusInheritedFrom,
-                    recommendationsStatus,
-                    lastCheckedOn,
-                    (recommendedActions ?? new ChangeTrackingList<RecommendedActionData>()).ToList(),
-                    default),
-                kind,
-                location,
-                default);
+            return new SqlAdvisorData(advisorStatus is null && autoExecuteStatus is null && autoExecuteStatusInheritedFrom is null && recommendationsStatus is null && lastCheckedOn is null && recommendedActions is null ? default : new AdvisorProperties(
+                advisorStatus,
+                autoExecuteStatus.GetValueOrDefault(),
+                autoExecuteStatusInheritedFrom,
+                recommendationsStatus,
+                lastCheckedOn,
+                (recommendedActions ?? new ChangeTrackingList<RecommendedActionData>()).ToList(),
+                default), name, kind, location, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="recommendationReason"> Gets the reason for recommending this action. e.g., DuplicateIndex. </param>
         /// <param name="validSince"> Gets the time since when this recommended action is valid. </param>
         /// <param name="lastRefresh"> Gets time when this recommended action was last refreshed. </param>
@@ -1464,44 +1353,37 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="timeSeries"> Gets the time series info of metrics for this recommended action e.g., CPU consumption time series. </param>
         /// <param name="linkedObjects"> Gets the linked objects, if any. </param>
         /// <param name="actionDetails"> Gets additional details specific to this recommended action. </param>
+        /// <param name="name"> The name of Database Recommended Action. </param>
         /// <param name="kind"> Resource kind. </param>
         /// <param name="location"> Resource location. </param>
         /// <returns> A new <see cref="Sql.RecommendedActionData"/> instance for mocking. </returns>
-        public static RecommendedActionData RecommendedActionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string recommendationReason = default, DateTimeOffset? validSince = default, DateTimeOffset? lastRefresh = default, RecommendedActionStateInfo state = default, bool? isExecutableAction = default, bool? isRevertableAction = default, bool? isArchivedAction = default, DateTimeOffset? executeActionStartOn = default, TimeSpan? executeActionDuration = default, DateTimeOffset? revertActionStartOn = default, TimeSpan? revertActionDuration = default, RecommendedActionInitiatedBy? executeActionInitiatedBy = default, DateTimeOffset? executeActionInitiatedOn = default, RecommendedActionInitiatedBy? revertActionInitiatedBy = default, DateTimeOffset? revertActionInitiatedOn = default, int? score = default, RecommendedActionImplementationInfo implementationDetails = default, RecommendedActionErrorInfo errorDetails = default, IEnumerable<RecommendedActionImpactRecord> estimatedImpact = default, IEnumerable<RecommendedActionImpactRecord> observedImpact = default, IEnumerable<RecommendedActionMetricInfo> timeSeries = default, IEnumerable<string> linkedObjects = default, IReadOnlyDictionary<string, string> actionDetails = default, string kind = default, AzureLocation? location = default)
+        public static RecommendedActionData RecommendedActionData(string recommendationReason = default, DateTimeOffset? validSince = default, DateTimeOffset? lastRefresh = default, RecommendedActionStateInfo state = default, bool? isExecutableAction = default, bool? isRevertableAction = default, bool? isArchivedAction = default, DateTimeOffset? executeActionStartOn = default, TimeSpan? executeActionDuration = default, DateTimeOffset? revertActionStartOn = default, TimeSpan? revertActionDuration = default, RecommendedActionInitiatedBy? executeActionInitiatedBy = default, DateTimeOffset? executeActionInitiatedOn = default, RecommendedActionInitiatedBy? revertActionInitiatedBy = default, DateTimeOffset? revertActionInitiatedOn = default, int? score = default, RecommendedActionImplementationInfo implementationDetails = default, RecommendedActionErrorInfo errorDetails = default, IEnumerable<RecommendedActionImpactRecord> estimatedImpact = default, IEnumerable<RecommendedActionImpactRecord> observedImpact = default, IEnumerable<RecommendedActionMetricInfo> timeSeries = default, IEnumerable<string> linkedObjects = default, IReadOnlyDictionary<string, string> actionDetails = default, string name = default, string kind = default, AzureLocation? location = default)
         {
-            return new RecommendedActionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                recommendationReason is null && validSince is null && lastRefresh is null && state is null && isExecutableAction is null && isRevertableAction is null && isArchivedAction is null && executeActionStartOn is null && executeActionDuration is null && revertActionStartOn is null && revertActionDuration is null && executeActionInitiatedBy is null && executeActionInitiatedOn is null && revertActionInitiatedBy is null && revertActionInitiatedOn is null && score is null && implementationDetails is null && errorDetails is null && estimatedImpact is null && observedImpact is null && timeSeries is null && linkedObjects is null && actionDetails is null ? default : new RecommendedActionProperties(
-                    recommendationReason,
-                    validSince,
-                    lastRefresh,
-                    state,
-                    isExecutableAction,
-                    isRevertableAction,
-                    isArchivedAction,
-                    executeActionStartOn,
-                    executeActionDuration,
-                    revertActionStartOn,
-                    revertActionDuration,
-                    executeActionInitiatedBy,
-                    executeActionInitiatedOn,
-                    revertActionInitiatedBy,
-                    revertActionInitiatedOn,
-                    score,
-                    implementationDetails,
-                    errorDetails,
-                    (estimatedImpact ?? new ChangeTrackingList<RecommendedActionImpactRecord>()).ToList(),
-                    (observedImpact ?? new ChangeTrackingList<RecommendedActionImpactRecord>()).ToList(),
-                    (timeSeries ?? new ChangeTrackingList<RecommendedActionMetricInfo>()).ToList(),
-                    (linkedObjects ?? new ChangeTrackingList<string>()).ToList(),
-                    actionDetails ?? new ChangeTrackingDictionary<string, string>(),
-                    default),
-                kind,
-                location,
-                default);
+            return new RecommendedActionData(recommendationReason is null && validSince is null && lastRefresh is null && state is null && isExecutableAction is null && isRevertableAction is null && isArchivedAction is null && executeActionStartOn is null && executeActionDuration is null && revertActionStartOn is null && revertActionDuration is null && executeActionInitiatedBy is null && executeActionInitiatedOn is null && revertActionInitiatedBy is null && revertActionInitiatedOn is null && score is null && implementationDetails is null && errorDetails is null && estimatedImpact is null && observedImpact is null && timeSeries is null && linkedObjects is null && actionDetails is null ? default : new RecommendedActionProperties(
+                recommendationReason,
+                validSince,
+                lastRefresh,
+                state,
+                isExecutableAction,
+                isRevertableAction,
+                isArchivedAction,
+                executeActionStartOn,
+                executeActionDuration,
+                revertActionStartOn,
+                revertActionDuration,
+                executeActionInitiatedBy,
+                executeActionInitiatedOn,
+                revertActionInitiatedBy,
+                revertActionInitiatedOn,
+                score,
+                implementationDetails,
+                errorDetails,
+                (estimatedImpact ?? new ChangeTrackingList<RecommendedActionImpactRecord>()).ToList(),
+                (observedImpact ?? new ChangeTrackingList<RecommendedActionImpactRecord>()).ToList(),
+                (timeSeries ?? new ChangeTrackingList<RecommendedActionMetricInfo>()).ToList(),
+                (linkedObjects ?? new ChangeTrackingList<string>()).ToList(),
+                actionDetails ?? new ChangeTrackingDictionary<string, string>(),
+                default), name, kind, location, default);
         }
 
         /// <summary> Contains information of current state for an Azure SQL Database, Server or Elastic Pool Recommended Action. </summary>
@@ -1568,39 +1450,23 @@ namespace Azure.ResourceManager.Sql.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="temporalType"> The table temporal type. </param>
         /// <param name="isMemoryOptimized"> Whether or not the table is memory optimized. </param>
+        /// <param name="name"> The name of the table. </param>
         /// <returns> A new <see cref="Sql.DatabaseTableData"/> instance for mocking. </returns>
-        public static DatabaseTableData DatabaseTableData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, TableTemporalType? temporalType = default, bool? isMemoryOptimized = default)
+        public static DatabaseTableData DatabaseTableData(TableTemporalType? temporalType = default, bool? isMemoryOptimized = default, string name = default)
         {
-            return new DatabaseTableData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                temporalType is null && isMemoryOptimized is null ? default : new DatabaseTableProperties(temporalType, isMemoryOptimized, default),
-                default);
+            return new DatabaseTableData(temporalType is null && isMemoryOptimized is null ? default : new DatabaseTableProperties(temporalType, isMemoryOptimized, default), name, default);
         }
 
         /// <summary> A database schema resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> The name of the schema. </param>
         /// <returns> A new <see cref="Sql.DatabaseSchemaData"/> instance for mocking. </returns>
-        public static DatabaseSchemaData DatabaseSchemaData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default)
+        public static DatabaseSchemaData DatabaseSchemaData(string name = default)
         {
-            return new DatabaseSchemaData(id, name, resourceType, systemData, default);
+            return new DatabaseSchemaData(name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="state"> Specifies the state of the policy, whether it is enabled or disabled or a policy has not been applied yet on the specific database. </param>
         /// <param name="disabledAlerts"> Specifies an array of alerts that are disabled. Allowed values are: Sql_Injection, Sql_Injection_Vulnerability, Access_Anomaly, Data_Exfiltration, Unsafe_Action, Brute_Force. </param>
         /// <param name="emailAddresses"> Specifies an array of e-mail addresses to which the alert is sent. </param>
@@ -1609,82 +1475,46 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="storageAccountAccessKey"> Specifies the identifier key of the Threat Detection audit storage account. </param>
         /// <param name="retentionDays"> Specifies the number of days to keep in the Threat Detection audit logs. </param>
         /// <param name="createdOn"> Specifies the UTC creation time of the policy. </param>
+        /// <param name="name"> The name of the security alert policy. </param>
         /// <returns> A new <see cref="Sql.SqlDatabaseSecurityAlertPolicyData"/> instance for mocking. </returns>
-        public static SqlDatabaseSecurityAlertPolicyData SqlDatabaseSecurityAlertPolicyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SecurityAlertsPolicyState? state = default, IEnumerable<string> disabledAlerts = default, IEnumerable<string> emailAddresses = default, bool? sendToEmailAccountAdmins = default, string storageEndpoint = default, string storageAccountAccessKey = default, int? retentionDays = default, DateTimeOffset? createdOn = default)
+        public static SqlDatabaseSecurityAlertPolicyData SqlDatabaseSecurityAlertPolicyData(SecurityAlertsPolicyState? state = default, IEnumerable<string> disabledAlerts = default, IEnumerable<string> emailAddresses = default, bool? sendToEmailAccountAdmins = default, string storageEndpoint = default, string storageAccountAccessKey = default, int? retentionDays = default, DateTimeOffset? createdOn = default, SqlSecurityAlertPolicyName name = default)
         {
-            return new SqlDatabaseSecurityAlertPolicyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                state is null && disabledAlerts is null && emailAddresses is null && sendToEmailAccountAdmins is null && storageEndpoint is null && storageAccountAccessKey is null && retentionDays is null && createdOn is null ? default : new SecurityAlertsPolicyProperties(
-                    state.GetValueOrDefault(),
-                    (disabledAlerts ?? new ChangeTrackingList<string>()).ToList(),
-                    (emailAddresses ?? new ChangeTrackingList<string>()).ToList(),
-                    sendToEmailAccountAdmins,
-                    storageEndpoint,
-                    storageAccountAccessKey,
-                    retentionDays,
-                    createdOn,
-                    default),
-                default);
+            return new SqlDatabaseSecurityAlertPolicyData(state is null && disabledAlerts is null && emailAddresses is null && sendToEmailAccountAdmins is null && storageEndpoint is null && storageAccountAccessKey is null && retentionDays is null && createdOn is null ? default : new SecurityAlertsPolicyProperties(
+                state.GetValueOrDefault(),
+                (disabledAlerts ?? new ChangeTrackingList<string>()).ToList(),
+                (emailAddresses ?? new ChangeTrackingList<string>()).ToList(),
+                sendToEmailAccountAdmins,
+                storageEndpoint,
+                storageAccountAccessKey,
+                retentionDays,
+                createdOn,
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="results"> The baseline set result. </param>
+        /// <param name="name"></param>
         /// <returns> A new <see cref="Sql.SqlVulnerabilityAssessmentBaselineData"/> instance for mocking. </returns>
-        public static SqlVulnerabilityAssessmentBaselineData SqlVulnerabilityAssessmentBaselineData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, IList<IList<string>>> results = default)
+        public static SqlVulnerabilityAssessmentBaselineData SqlVulnerabilityAssessmentBaselineData(IDictionary<string, IList<IList<string>>> results = default, SqlVulnerabilityAssessmentBaselineName name = default)
         {
-            return new SqlVulnerabilityAssessmentBaselineData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                results is null ? default : new DatabaseSqlVulnerabilityAssessmentBaselineSetProperties(results ?? new ChangeTrackingDictionary<string, IList<IList<string>>>(), default),
-                default);
+            return new SqlVulnerabilityAssessmentBaselineData(results is null ? default : new DatabaseSqlVulnerabilityAssessmentBaselineSetProperties(results ?? new ChangeTrackingDictionary<string, IList<IList<string>>>(), default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="state"> Specifies the state of the SQL Vulnerability Assessment, whether it is enabled or disabled or a state has not been applied yet on the specific database or server. </param>
+        /// <param name="name"> The name of the SQL Vulnerability Assessment. </param>
         /// <returns> A new <see cref="Sql.SqlVulnerabilityAssessmentData"/> instance for mocking. </returns>
-        public static SqlVulnerabilityAssessmentData SqlVulnerabilityAssessmentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SqlVulnerabilityAssessmentState? state = default)
+        public static SqlVulnerabilityAssessmentData SqlVulnerabilityAssessmentData(SqlVulnerabilityAssessmentState? state = default, string name = default)
         {
-            return new SqlVulnerabilityAssessmentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                state is null ? default : new SqlVulnerabilityAssessmentPolicyProperties(state, default),
-                default);
+            return new SqlVulnerabilityAssessmentData(state is null ? default : new SqlVulnerabilityAssessmentPolicyProperties(state, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="results"> The rule baseline result. </param>
+        /// <param name="name"> The vulnerability assessment rule ID. </param>
         /// <returns> A new <see cref="Sql.SqlVulnerabilityAssessmentBaselineRuleData"/> instance for mocking. </returns>
-        public static SqlVulnerabilityAssessmentBaselineRuleData SqlVulnerabilityAssessmentBaselineRuleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<IList<string>> results = default)
+        public static SqlVulnerabilityAssessmentBaselineRuleData SqlVulnerabilityAssessmentBaselineRuleData(IEnumerable<IList<string>> results = default, string name = default)
         {
-            return new SqlVulnerabilityAssessmentBaselineRuleData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                results is null ? default : new DatabaseSqlVulnerabilityAssessmentRuleBaselineProperties((results ?? new ChangeTrackingList<IList<string>>()).ToList(), default),
-                default);
+            return new SqlVulnerabilityAssessmentBaselineRuleData(results is null ? default : new DatabaseSqlVulnerabilityAssessmentRuleBaselineProperties((results ?? new ChangeTrackingList<IList<string>>()).ToList(), default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="ruleId"> SQL Vulnerability Assessment rule Id. </param>
         /// <param name="status"> SQL Vulnerability Assessment rule result status. </param>
         /// <param name="errorMessage"> SQL Vulnerability Assessment error message. </param>
@@ -1693,25 +1523,20 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="remediation"> SQL Vulnerability Assessment the remediation details. </param>
         /// <param name="baselineAdjustedResult"> SQL Vulnerability Assessment rule result adjusted with baseline. </param>
         /// <param name="ruleMetadata"> SQL Vulnerability Assessment rule metadata. </param>
+        /// <param name="name"> The scan result id of the specific result to retrieve. </param>
         /// <returns> A new <see cref="Sql.SqlVulnerabilityAssessmentScanResultData"/> instance for mocking. </returns>
-        public static SqlVulnerabilityAssessmentScanResultData SqlVulnerabilityAssessmentScanResultData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string ruleId = default, SqlVulnerabilityAssessmentRuleStatus? status = default, string errorMessage = default, bool? isTrimmed = default, IEnumerable<IList<string>> queryResults = default, SqlVulnerabilityAssessmentRemediation remediation = default, SqlVulnerabilityAssessmentBaselineAdjustedResult baselineAdjustedResult = default, SqlVulnerabilityAssessmentRuleMetadata ruleMetadata = default)
+        public static SqlVulnerabilityAssessmentScanResultData SqlVulnerabilityAssessmentScanResultData(string ruleId = default, SqlVulnerabilityAssessmentRuleStatus? status = default, string errorMessage = default, bool? isTrimmed = default, IEnumerable<IList<string>> queryResults = default, SqlVulnerabilityAssessmentRemediation remediation = default, SqlVulnerabilityAssessmentBaselineAdjustedResult baselineAdjustedResult = default, SqlVulnerabilityAssessmentRuleMetadata ruleMetadata = default, string name = default)
         {
-            return new SqlVulnerabilityAssessmentScanResultData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                ruleId is null && status is null && errorMessage is null && isTrimmed is null && queryResults is null && remediation is null && baselineAdjustedResult is null && ruleMetadata is null ? default : new SqlVulnerabilityAssessmentScanResultProperties(
-                    ruleId,
-                    status,
-                    errorMessage,
-                    isTrimmed,
-                    (queryResults ?? new ChangeTrackingList<IList<string>>()).ToList(),
-                    remediation,
-                    baselineAdjustedResult,
-                    ruleMetadata,
-                    default),
-                default);
+            return new SqlVulnerabilityAssessmentScanResultData(ruleId is null && status is null && errorMessage is null && isTrimmed is null && queryResults is null && remediation is null && baselineAdjustedResult is null && ruleMetadata is null ? default : new SqlVulnerabilityAssessmentScanResultProperties(
+                ruleId,
+                status,
+                errorMessage,
+                isTrimmed,
+                (queryResults ?? new ChangeTrackingList<IList<string>>()).ToList(),
+                remediation,
+                baselineAdjustedResult,
+                ruleMetadata,
+                default), name, default);
         }
 
         /// <summary> SQL Vulnerability Assessment remediation Details. </summary>
@@ -1802,10 +1627,6 @@ namespace Azure.ResourceManager.Sql.Models
             return new SqlVulnerabilityAssessmentBenchmarkReference(benchmark, reference, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="scanId"> The scan ID. </param>
         /// <param name="triggerType"> The scan trigger type. </param>
         /// <param name="state"> The scan status. </param>
@@ -1823,34 +1644,29 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="totalRulesCount"> The number of total rules assessed. </param>
         /// <param name="isBaselineApplied"> Baseline created for this database, and has one or more rules. </param>
         /// <param name="lastScanOn"> The last scan time. </param>
+        /// <param name="name"> The vulnerability assessment scan Id of the scan to retrieve. </param>
         /// <returns> A new <see cref="Sql.SqlVulnerabilityAssessmentScanData"/> instance for mocking. </returns>
-        public static SqlVulnerabilityAssessmentScanData SqlVulnerabilityAssessmentScanData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string scanId = default, VulnerabilityAssessmentScanTriggerType? triggerType = default, VulnerabilityAssessmentScanState? state = default, DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, IEnumerable<SqlVulnerabilityAssessmentScanError> errors = default, string server = default, string database = default, string sqlVersion = default, int? highSeverityFailedRulesCount = default, int? mediumSeverityFailedRulesCount = default, int? lowSeverityFailedRulesCount = default, int? totalPassedRulesCount = default, int? totalFailedRulesCount = default, int? totalRulesCount = default, bool? isBaselineApplied = default, DateTimeOffset? lastScanOn = default)
+        public static SqlVulnerabilityAssessmentScanData SqlVulnerabilityAssessmentScanData(string scanId = default, VulnerabilityAssessmentScanTriggerType? triggerType = default, VulnerabilityAssessmentScanState? state = default, DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, IEnumerable<SqlVulnerabilityAssessmentScanError> errors = default, string server = default, string database = default, string sqlVersion = default, int? highSeverityFailedRulesCount = default, int? mediumSeverityFailedRulesCount = default, int? lowSeverityFailedRulesCount = default, int? totalPassedRulesCount = default, int? totalFailedRulesCount = default, int? totalRulesCount = default, bool? isBaselineApplied = default, DateTimeOffset? lastScanOn = default, string name = default)
         {
-            return new SqlVulnerabilityAssessmentScanData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                scanId is null && triggerType is null && state is null && startOn is null && endOn is null && errors is null && server is null && database is null && sqlVersion is null && highSeverityFailedRulesCount is null && mediumSeverityFailedRulesCount is null && lowSeverityFailedRulesCount is null && totalPassedRulesCount is null && totalFailedRulesCount is null && totalRulesCount is null && isBaselineApplied is null && lastScanOn is null ? default : new SqlVulnerabilityAssessmentScanRecordProperties(
-                    scanId,
-                    triggerType,
-                    state,
-                    startOn,
-                    endOn,
-                    (errors ?? new ChangeTrackingList<SqlVulnerabilityAssessmentScanError>()).ToList(),
-                    server,
-                    database,
-                    sqlVersion,
-                    highSeverityFailedRulesCount,
-                    mediumSeverityFailedRulesCount,
-                    lowSeverityFailedRulesCount,
-                    totalPassedRulesCount,
-                    totalFailedRulesCount,
-                    totalRulesCount,
-                    isBaselineApplied,
-                    lastScanOn,
-                    default),
-                default);
+            return new SqlVulnerabilityAssessmentScanData(scanId is null && triggerType is null && state is null && startOn is null && endOn is null && errors is null && server is null && database is null && sqlVersion is null && highSeverityFailedRulesCount is null && mediumSeverityFailedRulesCount is null && lowSeverityFailedRulesCount is null && totalPassedRulesCount is null && totalFailedRulesCount is null && totalRulesCount is null && isBaselineApplied is null && lastScanOn is null ? default : new SqlVulnerabilityAssessmentScanRecordProperties(
+                scanId,
+                triggerType,
+                state,
+                startOn,
+                endOn,
+                (errors ?? new ChangeTrackingList<SqlVulnerabilityAssessmentScanError>()).ToList(),
+                server,
+                database,
+                sqlVersion,
+                highSeverityFailedRulesCount,
+                mediumSeverityFailedRulesCount,
+                lowSeverityFailedRulesCount,
+                totalPassedRulesCount,
+                totalFailedRulesCount,
+                totalRulesCount,
+                isBaselineApplied,
+                lastScanOn,
+                default), name, default);
         }
 
         /// <summary> Properties of a vulnerability assessment scan error. </summary>
@@ -1862,21 +1678,12 @@ namespace Azure.ResourceManager.Sql.Models
             return new SqlVulnerabilityAssessmentScanError(code, message, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="baselineResults"> The rule baseline result. </param>
+        /// <param name="name"> The name of the vulnerability assessment rule baseline (default implies a baseline on a database level rule and master for server level rule). </param>
         /// <returns> A new <see cref="Sql.DatabaseVulnerabilityAssessmentRuleBaselineData"/> instance for mocking. </returns>
-        public static DatabaseVulnerabilityAssessmentRuleBaselineData DatabaseVulnerabilityAssessmentRuleBaselineData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<DatabaseVulnerabilityAssessmentRuleBaselineItem> baselineResults = default)
+        public static DatabaseVulnerabilityAssessmentRuleBaselineData DatabaseVulnerabilityAssessmentRuleBaselineData(IEnumerable<DatabaseVulnerabilityAssessmentRuleBaselineItem> baselineResults = default, string name = default)
         {
-            return new DatabaseVulnerabilityAssessmentRuleBaselineData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                baselineResults is null ? default : new DatabaseVulnerabilityAssessmentRuleBaselineProperties((baselineResults ?? new ChangeTrackingList<DatabaseVulnerabilityAssessmentRuleBaselineItem>()).ToList(), default),
-                default);
+            return new DatabaseVulnerabilityAssessmentRuleBaselineData(baselineResults is null ? default : new DatabaseVulnerabilityAssessmentRuleBaselineProperties((baselineResults ?? new ChangeTrackingList<DatabaseVulnerabilityAssessmentRuleBaselineItem>()).ToList(), default), name, default);
         }
 
         /// <summary> Properties for an Azure SQL Database Vulnerability Assessment rule baseline's result. </summary>
@@ -1889,24 +1696,15 @@ namespace Azure.ResourceManager.Sql.Models
             return new DatabaseVulnerabilityAssessmentRuleBaselineItem((result ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="storageContainerPath"> A blob storage container path to hold the scan results (e.g. https://myStorage.blob.core.windows.net/VaScans/).  It is required if server level vulnerability assessment policy doesn't set. </param>
         /// <param name="storageContainerSasKey"> A shared access signature (SAS Key) that has write access to the blob container specified in 'storageContainerPath' parameter. If 'storageAccountAccessKey' isn't specified, StorageContainerSasKey is required. Applies only if the storage account is not behind a Vnet or a firewall. </param>
         /// <param name="storageAccountAccessKey"> Specifies the identifier key of the storage account for vulnerability assessment scan results. If 'StorageContainerSasKey' isn't specified, storageAccountAccessKey is required. Applies only if the storage account is not behind a Vnet or a firewall. </param>
         /// <param name="recurringScans"> The recurring scans settings. </param>
+        /// <param name="name"> The name of the vulnerability assessment. </param>
         /// <returns> A new <see cref="Sql.DatabaseVulnerabilityAssessmentData"/> instance for mocking. </returns>
-        public static DatabaseVulnerabilityAssessmentData DatabaseVulnerabilityAssessmentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string storageContainerPath = default, string storageContainerSasKey = default, string storageAccountAccessKey = default, VulnerabilityAssessmentRecurringScansProperties recurringScans = default)
+        public static DatabaseVulnerabilityAssessmentData DatabaseVulnerabilityAssessmentData(string storageContainerPath = default, string storageContainerSasKey = default, string storageAccountAccessKey = default, VulnerabilityAssessmentRecurringScansProperties recurringScans = default, VulnerabilityAssessmentName name = default)
         {
-            return new DatabaseVulnerabilityAssessmentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                storageContainerPath is null && storageContainerSasKey is null && storageAccountAccessKey is null && recurringScans is null ? default : new DatabaseVulnerabilityAssessmentProperties(storageContainerPath, storageContainerSasKey, storageAccountAccessKey, recurringScans, default),
-                default);
+            return new DatabaseVulnerabilityAssessmentData(storageContainerPath is null && storageContainerSasKey is null && storageAccountAccessKey is null && recurringScans is null ? default : new DatabaseVulnerabilityAssessmentProperties(storageContainerPath, storageContainerSasKey, storageAccountAccessKey, recurringScans, default), name, default);
         }
 
         /// <summary> Properties of a Vulnerability Assessment recurring scans. </summary>
@@ -1921,10 +1719,6 @@ namespace Azure.ResourceManager.Sql.Models
             return new VulnerabilityAssessmentRecurringScansProperties(isEnabled, emailSubscriptionAdmins, (emails ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="scanId"> The scan ID. </param>
         /// <param name="triggerType"> The scan trigger type. </param>
         /// <param name="state"> The scan status. </param>
@@ -1933,25 +1727,20 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="errors"> The scan errors. </param>
         /// <param name="storageContainerPath"> The scan results storage container path. </param>
         /// <param name="numberOfFailedSecurityChecks"> The number of failed security checks. </param>
+        /// <param name="name"> The vulnerability assessment scan Id of the scan to retrieve. </param>
         /// <returns> A new <see cref="Sql.VulnerabilityAssessmentScanRecordData"/> instance for mocking. </returns>
-        public static VulnerabilityAssessmentScanRecordData VulnerabilityAssessmentScanRecordData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string scanId = default, VulnerabilityAssessmentScanTriggerType? triggerType = default, VulnerabilityAssessmentScanState? state = default, DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, IEnumerable<VulnerabilityAssessmentScanError> errors = default, string storageContainerPath = default, int? numberOfFailedSecurityChecks = default)
+        public static VulnerabilityAssessmentScanRecordData VulnerabilityAssessmentScanRecordData(string scanId = default, VulnerabilityAssessmentScanTriggerType? triggerType = default, VulnerabilityAssessmentScanState? state = default, DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, IEnumerable<VulnerabilityAssessmentScanError> errors = default, string storageContainerPath = default, int? numberOfFailedSecurityChecks = default, string name = default)
         {
-            return new VulnerabilityAssessmentScanRecordData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                scanId is null && triggerType is null && state is null && startOn is null && endOn is null && errors is null && storageContainerPath is null && numberOfFailedSecurityChecks is null ? default : new VulnerabilityAssessmentScanRecordProperties(
-                    scanId,
-                    triggerType,
-                    state,
-                    startOn,
-                    endOn,
-                    (errors ?? new ChangeTrackingList<VulnerabilityAssessmentScanError>()).ToList(),
-                    storageContainerPath,
-                    numberOfFailedSecurityChecks,
-                    default),
-                default);
+            return new VulnerabilityAssessmentScanRecordData(scanId is null && triggerType is null && state is null && startOn is null && endOn is null && errors is null && storageContainerPath is null && numberOfFailedSecurityChecks is null ? default : new VulnerabilityAssessmentScanRecordProperties(
+                scanId,
+                triggerType,
+                state,
+                startOn,
+                endOn,
+                (errors ?? new ChangeTrackingList<VulnerabilityAssessmentScanError>()).ToList(),
+                storageContainerPath,
+                numberOfFailedSecurityChecks,
+                default), name, default);
         }
 
         /// <summary> Properties of a vulnerability assessment scan error. </summary>
@@ -1963,80 +1752,46 @@ namespace Azure.ResourceManager.Sql.Models
             return new VulnerabilityAssessmentScanError(code, message, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="exportedReportLocation"> Location of the exported report (e.g. https://myStorage.blob.core.windows.net/VaScans/scans/serverName/databaseName/scan_scanId.xlsx). </param>
         /// <returns> A new <see cref="Models.DatabaseVulnerabilityAssessmentScansExport"/> instance for mocking. </returns>
-        public static DatabaseVulnerabilityAssessmentScansExport DatabaseVulnerabilityAssessmentScansExport(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string exportedReportLocation = default)
+        public static DatabaseVulnerabilityAssessmentScansExport DatabaseVulnerabilityAssessmentScansExport(string exportedReportLocation = default)
         {
-            return new DatabaseVulnerabilityAssessmentScansExport(
-                id,
-                name,
-                resourceType,
-                systemData,
-                exportedReportLocation is null ? default : new DatabaseVulnerabilityAssessmentScanExportProperties(exportedReportLocation, default),
-                default);
+            return new DatabaseVulnerabilityAssessmentScansExport(exportedReportLocation is null ? default : new DatabaseVulnerabilityAssessmentScanExportProperties(exportedReportLocation, default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="dataMaskingState"> The state of the data masking policy. </param>
         /// <param name="exemptPrincipals"> The list of the exempt principals. Specifies the semicolon-separated list of database users for which the data masking policy does not apply. The specified users receive data results without masking for all of the database queries. </param>
         /// <param name="applicationPrincipals"> The list of the application principals. This is a legacy parameter and is no longer used. </param>
         /// <param name="maskingLevel"> The masking level. This is a legacy parameter and is no longer used. </param>
+        /// <param name="name"> The name of the database for which the data masking policy applies. </param>
         /// <param name="location"> The location of the data masking policy. </param>
         /// <param name="kind"> The kind of Data Masking Policy. Metadata, used for Azure portal. </param>
         /// <returns> A new <see cref="Sql.DataMaskingPolicyData"/> instance for mocking. </returns>
-        public static DataMaskingPolicyData DataMaskingPolicyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DataMaskingState? dataMaskingState = default, string exemptPrincipals = default, string applicationPrincipals = default, string maskingLevel = default, AzureLocation? location = default, string kind = default)
+        public static DataMaskingPolicyData DataMaskingPolicyData(DataMaskingState? dataMaskingState = default, string exemptPrincipals = default, string applicationPrincipals = default, string maskingLevel = default, DataMaskingPolicyName name = default, AzureLocation? location = default, string kind = default)
         {
-            return new DataMaskingPolicyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                dataMaskingState is null && exemptPrincipals is null && applicationPrincipals is null && maskingLevel is null ? default : new DataMaskingPolicyProperties(dataMaskingState.GetValueOrDefault(), exemptPrincipals, applicationPrincipals, maskingLevel, default),
-                location,
-                kind,
-                default);
+            return new DataMaskingPolicyData(dataMaskingState is null && exemptPrincipals is null && applicationPrincipals is null && maskingLevel is null ? default : new DataMaskingPolicyProperties(dataMaskingState.GetValueOrDefault(), exemptPrincipals, applicationPrincipals, maskingLevel, default), name, location, kind, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="version"> The version of the deleted server. </param>
         /// <param name="deletedOn"> The deletion time of the deleted server. </param>
         /// <param name="originalId"> The original ID of the server before deletion. </param>
         /// <param name="originalResourceGroup"> The resource group of the original server before deletion. </param>
         /// <param name="fullyQualifiedDomainName"> The fully qualified domain name of the server. </param>
         /// <param name="scheduledPurgeOn"> The date and time when the deleted server will be permanently deleted (purged). </param>
+        /// <param name="name"> The name of the deleted server. </param>
         /// <returns> A new <see cref="Sql.DeletedServerData"/> instance for mocking. </returns>
-        public static DeletedServerData DeletedServerData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string version = default, DateTimeOffset? deletedOn = default, ResourceIdentifier originalId = default, string originalResourceGroup = default, string fullyQualifiedDomainName = default, DateTimeOffset? scheduledPurgeOn = default)
+        public static DeletedServerData DeletedServerData(string version = default, DateTimeOffset? deletedOn = default, ResourceIdentifier originalId = default, string originalResourceGroup = default, string fullyQualifiedDomainName = default, DateTimeOffset? scheduledPurgeOn = default, string name = default)
         {
-            return new DeletedServerData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                version is null && deletedOn is null && originalId is null && originalResourceGroup is null && fullyQualifiedDomainName is null && scheduledPurgeOn is null ? default : new DeletedServerProperties(
-                    version,
-                    deletedOn,
-                    originalId,
-                    originalResourceGroup,
-                    fullyQualifiedDomainName,
-                    scheduledPurgeOn,
-                    default),
-                default);
+            return new DeletedServerData(version is null && deletedOn is null && originalId is null && originalResourceGroup is null && fullyQualifiedDomainName is null && scheduledPurgeOn is null ? default : new DeletedServerProperties(
+                version,
+                deletedOn,
+                originalId,
+                originalResourceGroup,
+                fullyQualifiedDomainName,
+                scheduledPurgeOn,
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="distributedAvailabilityGroupName"> Name of the distributed availability group. </param>
         /// <param name="distributedAvailabilityGroupId"> ID of the distributed availability group. </param>
         /// <param name="replicationMode"> Replication mode of the link. </param>
@@ -2052,32 +1807,27 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="mostRecentErrorOn"> Time of the most recent error for the distributed availability group. </param>
         /// <param name="mostRecentErrorMessage"> Most recent error message for the distributed availability group. </param>
         /// <param name="databases"> Databases in the distributed availability group. </param>
+        /// <param name="name"> The distributed availability group name. </param>
         /// <returns> A new <see cref="Sql.SqlDistributedAvailabilityGroupData"/> instance for mocking. </returns>
-        public static SqlDistributedAvailabilityGroupData SqlDistributedAvailabilityGroupData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string distributedAvailabilityGroupName = default, Guid? distributedAvailabilityGroupId = default, SqlReplicationModeType? replicationMode = default, SqlServerSideLinkRole? partnerLinkRole = default, string partnerAvailabilityGroupName = default, string partnerEndpoint = default, SqlServerSideLinkRole? instanceLinkRole = default, string instanceAvailabilityGroupName = default, SqlServerFailoverModeType? failoverMode = default, SeedingModeType? seedingMode = default, LinkModeType? linkMode = default, string mostRecentErrorCode = default, DateTimeOffset? mostRecentErrorOn = default, string mostRecentErrorMessage = default, IEnumerable<DistributedAvailabilityGroupDatabase> databases = default)
+        public static SqlDistributedAvailabilityGroupData SqlDistributedAvailabilityGroupData(string distributedAvailabilityGroupName = default, Guid? distributedAvailabilityGroupId = default, SqlReplicationModeType? replicationMode = default, SqlServerSideLinkRole? partnerLinkRole = default, string partnerAvailabilityGroupName = default, string partnerEndpoint = default, SqlServerSideLinkRole? instanceLinkRole = default, string instanceAvailabilityGroupName = default, SqlServerFailoverModeType? failoverMode = default, SeedingModeType? seedingMode = default, LinkModeType? linkMode = default, string mostRecentErrorCode = default, DateTimeOffset? mostRecentErrorOn = default, string mostRecentErrorMessage = default, IEnumerable<DistributedAvailabilityGroupDatabase> databases = default, string name = default)
         {
-            return new SqlDistributedAvailabilityGroupData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                distributedAvailabilityGroupName is null && distributedAvailabilityGroupId is null && replicationMode is null && partnerLinkRole is null && partnerAvailabilityGroupName is null && partnerEndpoint is null && instanceLinkRole is null && instanceAvailabilityGroupName is null && failoverMode is null && seedingMode is null && linkMode is null && mostRecentErrorCode is null && mostRecentErrorOn is null && mostRecentErrorMessage is null && databases is null ? default : new DistributedAvailabilityGroupProperties(
-                    distributedAvailabilityGroupName,
-                    distributedAvailabilityGroupId,
-                    replicationMode,
-                    partnerLinkRole,
-                    partnerAvailabilityGroupName,
-                    partnerEndpoint,
-                    instanceLinkRole,
-                    instanceAvailabilityGroupName,
-                    failoverMode,
-                    seedingMode,
-                    linkMode,
-                    mostRecentErrorCode,
-                    mostRecentErrorOn,
-                    mostRecentErrorMessage,
-                    (databases ?? new ChangeTrackingList<DistributedAvailabilityGroupDatabase>()).ToList(),
-                    default),
-                default);
+            return new SqlDistributedAvailabilityGroupData(distributedAvailabilityGroupName is null && distributedAvailabilityGroupId is null && replicationMode is null && partnerLinkRole is null && partnerAvailabilityGroupName is null && partnerEndpoint is null && instanceLinkRole is null && instanceAvailabilityGroupName is null && failoverMode is null && seedingMode is null && linkMode is null && mostRecentErrorCode is null && mostRecentErrorOn is null && mostRecentErrorMessage is null && databases is null ? default : new DistributedAvailabilityGroupProperties(
+                distributedAvailabilityGroupName,
+                distributedAvailabilityGroupId,
+                replicationMode,
+                partnerLinkRole,
+                partnerAvailabilityGroupName,
+                partnerEndpoint,
+                instanceLinkRole,
+                instanceAvailabilityGroupName,
+                failoverMode,
+                seedingMode,
+                linkMode,
+                mostRecentErrorCode,
+                mostRecentErrorOn,
+                mostRecentErrorMessage,
+                (databases ?? new ChangeTrackingList<DistributedAvailabilityGroupDatabase>()).ToList(),
+                default), name, default);
         }
 
         /// <summary> Database specific information. </summary>
@@ -2156,10 +1906,6 @@ namespace Azure.ResourceManager.Sql.Models
             return new DistributedAvailabilityGroupSetRole(instanceRole, roleChangeType, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="collation"> Collation of the managed database. </param>
@@ -2185,44 +1931,37 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="crossSubscriptionTargetManagedInstanceId"> Target managed instance id used in cross-subscription restore. </param>
         /// <param name="isLedgerOn"> Whether or not this database is a ledger database, which means all tables in the database are ledger tables. Note: the value of this property cannot be changed after the database has been created. </param>
         /// <param name="extendedAccessibilityInfo"> Additional observability and troubleshooting information for databases in ‘Inaccessible’ state. </param>
+        /// <param name="name"> The name of the database. </param>
         /// <returns> A new <see cref="Sql.ManagedDatabaseData"/> instance for mocking. </returns>
-        public static ManagedDatabaseData ManagedDatabaseData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string collation = default, ManagedDatabaseStatus? status = default, DateTimeOffset? createdOn = default, DateTimeOffset? earliestRestorePoint = default, DateTimeOffset? restorePointInTime = default, AzureLocation? defaultSecondaryLocation = default, CatalogCollationType? catalogCollation = default, ManagedDatabaseCreateMode? createMode = default, Uri storageContainerUri = default, ResourceIdentifier sourceDatabaseId = default, ResourceIdentifier crossSubscriptionSourceDatabaseId = default, ResourceIdentifier restorableDroppedDatabaseId = default, ResourceIdentifier crossSubscriptionRestorableDroppedDatabaseId = default, string storageContainerIdentity = default, string storageContainerSasToken = default, ResourceIdentifier failoverGroupId = default, ResourceIdentifier recoverableDatabaseId = default, ResourceIdentifier longTermRetentionBackupResourceId = default, bool? allowAutoCompleteRestore = default, string lastBackupName = default, ResourceIdentifier crossSubscriptionTargetManagedInstanceId = default, bool? isLedgerOn = default, ManagedDatabaseExtendedAccessibilityInfo extendedAccessibilityInfo = default)
+        public static ManagedDatabaseData ManagedDatabaseData(IDictionary<string, string> tags = default, AzureLocation location = default, string collation = default, ManagedDatabaseStatus? status = default, DateTimeOffset? createdOn = default, DateTimeOffset? earliestRestorePoint = default, DateTimeOffset? restorePointInTime = default, AzureLocation? defaultSecondaryLocation = default, CatalogCollationType? catalogCollation = default, ManagedDatabaseCreateMode? createMode = default, Uri storageContainerUri = default, ResourceIdentifier sourceDatabaseId = default, ResourceIdentifier crossSubscriptionSourceDatabaseId = default, ResourceIdentifier restorableDroppedDatabaseId = default, ResourceIdentifier crossSubscriptionRestorableDroppedDatabaseId = default, string storageContainerIdentity = default, string storageContainerSasToken = default, ResourceIdentifier failoverGroupId = default, ResourceIdentifier recoverableDatabaseId = default, ResourceIdentifier longTermRetentionBackupResourceId = default, bool? allowAutoCompleteRestore = default, string lastBackupName = default, ResourceIdentifier crossSubscriptionTargetManagedInstanceId = default, bool? isLedgerOn = default, ManagedDatabaseExtendedAccessibilityInfo extendedAccessibilityInfo = default, string name = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new ManagedDatabaseData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                collation is null && status is null && createdOn is null && earliestRestorePoint is null && restorePointInTime is null && defaultSecondaryLocation is null && catalogCollation is null && createMode is null && storageContainerUri is null && sourceDatabaseId is null && crossSubscriptionSourceDatabaseId is null && restorableDroppedDatabaseId is null && crossSubscriptionRestorableDroppedDatabaseId is null && storageContainerIdentity is null && storageContainerSasToken is null && failoverGroupId is null && recoverableDatabaseId is null && longTermRetentionBackupResourceId is null && allowAutoCompleteRestore is null && lastBackupName is null && crossSubscriptionTargetManagedInstanceId is null && isLedgerOn is null && extendedAccessibilityInfo is null ? default : new ManagedDatabaseProperties(
-                    collation,
-                    status,
-                    createdOn,
-                    earliestRestorePoint,
-                    restorePointInTime,
-                    defaultSecondaryLocation,
-                    catalogCollation,
-                    createMode,
-                    storageContainerUri,
-                    sourceDatabaseId,
-                    crossSubscriptionSourceDatabaseId,
-                    restorableDroppedDatabaseId,
-                    crossSubscriptionRestorableDroppedDatabaseId,
-                    storageContainerIdentity,
-                    storageContainerSasToken,
-                    failoverGroupId,
-                    recoverableDatabaseId,
-                    longTermRetentionBackupResourceId,
-                    allowAutoCompleteRestore,
-                    lastBackupName,
-                    crossSubscriptionTargetManagedInstanceId,
-                    isLedgerOn,
-                    extendedAccessibilityInfo,
-                    default),
-                default);
+            return new ManagedDatabaseData(tags ?? new ChangeTrackingDictionary<string, string>(), location, collation is null && status is null && createdOn is null && earliestRestorePoint is null && restorePointInTime is null && defaultSecondaryLocation is null && catalogCollation is null && createMode is null && storageContainerUri is null && sourceDatabaseId is null && crossSubscriptionSourceDatabaseId is null && restorableDroppedDatabaseId is null && crossSubscriptionRestorableDroppedDatabaseId is null && storageContainerIdentity is null && storageContainerSasToken is null && failoverGroupId is null && recoverableDatabaseId is null && longTermRetentionBackupResourceId is null && allowAutoCompleteRestore is null && lastBackupName is null && crossSubscriptionTargetManagedInstanceId is null && isLedgerOn is null && extendedAccessibilityInfo is null ? default : new ManagedDatabaseProperties(
+                collation,
+                status,
+                createdOn,
+                earliestRestorePoint,
+                restorePointInTime,
+                defaultSecondaryLocation,
+                catalogCollation,
+                createMode,
+                storageContainerUri,
+                sourceDatabaseId,
+                crossSubscriptionSourceDatabaseId,
+                restorableDroppedDatabaseId,
+                crossSubscriptionRestorableDroppedDatabaseId,
+                storageContainerIdentity,
+                storageContainerSasToken,
+                failoverGroupId,
+                recoverableDatabaseId,
+                longTermRetentionBackupResourceId,
+                allowAutoCompleteRestore,
+                lastBackupName,
+                crossSubscriptionTargetManagedInstanceId,
+                isLedgerOn,
+                extendedAccessibilityInfo,
+                default), name, default);
         }
 
         /// <summary> Managed Database Extended Accessibility Information. </summary>
@@ -2317,22 +2056,13 @@ namespace Azure.ResourceManager.Sql.Models
             return new ManagedDatabaseStartMoveDefinition(destinationManagedDatabaseId, operationMode, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="groupMembers"> Group members information for the server trust group. </param>
         /// <param name="trustScopes"> Trust scope of the server trust group. </param>
+        /// <param name="name"> The name of the server trust group. </param>
         /// <returns> A new <see cref="Sql.SqlServerTrustGroupData"/> instance for mocking. </returns>
-        public static SqlServerTrustGroupData SqlServerTrustGroupData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<ServerTrustGroupServerInfo> groupMembers = default, IEnumerable<ServerTrustGroupPropertiesTrustScopesItem> trustScopes = default)
+        public static SqlServerTrustGroupData SqlServerTrustGroupData(IEnumerable<ServerTrustGroupServerInfo> groupMembers = default, IEnumerable<ServerTrustGroupPropertiesTrustScopesItem> trustScopes = default, string name = default)
         {
-            return new SqlServerTrustGroupData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                groupMembers is null && trustScopes is null ? default : new ServerTrustGroupProperties((groupMembers ?? new ChangeTrackingList<ServerTrustGroupServerInfo>()).ToList(), (trustScopes ?? new ChangeTrackingList<ServerTrustGroupPropertiesTrustScopesItem>()).ToList(), default),
-                default);
+            return new SqlServerTrustGroupData(groupMembers is null && trustScopes is null ? default : new ServerTrustGroupProperties((groupMembers ?? new ChangeTrackingList<ServerTrustGroupServerInfo>()).ToList(), (trustScopes ?? new ChangeTrackingList<ServerTrustGroupPropertiesTrustScopesItem>()).ToList(), default), name, default);
         }
 
         /// <summary> Server info for the server trust group. </summary>
@@ -2343,10 +2073,6 @@ namespace Azure.ResourceManager.Sql.Models
             return new ServerTrustGroupServerInfo(serverId, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="provisioningState"> Provisioning state of managed instance. </param>
@@ -2402,18 +2128,15 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="authenticationMetadata"> The managed instance's authentication metadata lookup mode. </param>
         /// <param name="databaseFormat"> Specifies the internal format of instance databases specific to the SQL engine version. </param>
         /// <param name="requestedLogicalAvailabilityZone"> Specifies the logical availability zone Managed Instance is pinned to. </param>
+        /// <param name="name"> The name of the managed instance. </param>
         /// <param name="identity"> The Azure Active Directory identity of the managed instance. </param>
         /// <param name="sku"> Managed instance SKU. Allowed values for sku.name: GP_Gen5 (General Purpose, Standard-series); GP_G8IM (General Purpose, Premium-series); GP_G8IH (General Purpose, Premium-series memory optimized); BC_Gen5 (Business Critical, Standard-Series); BC_G8IM (Business Critical, Premium-series); BC_G8IH (Business Critical, Premium-series memory optimized). </param>
         /// <returns> A new <see cref="Sql.ManagedInstanceData"/> instance for mocking. </returns>
-        public static ManagedInstanceData ManagedInstanceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ManagedInstancePropertiesProvisioningState? provisioningState = default, ManagedServerCreateMode? managedInstanceCreateMode = default, string fullyQualifiedDomainName = default, bool? isGeneralPurposeV2 = default, string administratorLogin = default, string administratorLoginPassword = default, ResourceIdentifier subnetId = default, string state = default, ManagedInstanceLicenseType? licenseType = default, HybridSecondaryUsage? hybridSecondaryUsage = default, HybridSecondaryUsageDetected? hybridSecondaryUsageDetected = default, int? vCores = default, int? storageSizeInGB = default, int? storageIOps = default, int? storageThroughputMBps = default, int? memorySizeInGB = default, string collation = default, string dnsZone = default, ResourceIdentifier managedDnsZonePartner = default, bool? isPublicDataEndpointEnabled = default, ResourceIdentifier sourceManagedInstanceId = default, DateTimeOffset? restorePointInTime = default, ManagedInstanceProxyOverride? proxyOverride = default, string timezoneId = default, ResourceIdentifier instancePoolId = default, ResourceIdentifier maintenanceConfigurationId = default, IEnumerable<ManagedInstancePecProperty> privateEndpointConnections = default, string minimalTlsVersion = default, SqlBackupStorageRedundancy? currentBackupStorageRedundancy = default, SqlBackupStorageRedundancy? requestedBackupStorageRedundancy = default, bool? isZoneRedundant = default, ResourceIdentifier primaryUserAssignedIdentityId = default, Uri keyId = default, ManagedInstanceExternalAdministrator administrators = default, SqlServicePrincipal servicePrincipal = default, ResourceIdentifier virtualClusterId = default, ExternalGovernanceStatus? externalGovernanceStatus = default, SqlManagedInstancePricingModel? pricingModel = default, DateTimeOffset? createOn = default, AuthMetadataLookupMode? authenticationMetadata = default, ManagedInstanceDatabaseFormat? databaseFormat = default, SqlAvailabilityZoneType? requestedLogicalAvailabilityZone = default, ManagedServiceIdentity identity = default, SqlSku sku = default)
+        public static ManagedInstanceData ManagedInstanceData(IDictionary<string, string> tags = default, AzureLocation location = default, ManagedInstancePropertiesProvisioningState? provisioningState = default, ManagedServerCreateMode? managedInstanceCreateMode = default, string fullyQualifiedDomainName = default, bool? isGeneralPurposeV2 = default, string administratorLogin = default, string administratorLoginPassword = default, ResourceIdentifier subnetId = default, string state = default, ManagedInstanceLicenseType? licenseType = default, HybridSecondaryUsage? hybridSecondaryUsage = default, HybridSecondaryUsageDetected? hybridSecondaryUsageDetected = default, int? vCores = default, int? storageSizeInGB = default, int? storageIOps = default, int? storageThroughputMBps = default, int? memorySizeInGB = default, string collation = default, string dnsZone = default, ResourceIdentifier managedDnsZonePartner = default, bool? isPublicDataEndpointEnabled = default, ResourceIdentifier sourceManagedInstanceId = default, DateTimeOffset? restorePointInTime = default, ManagedInstanceProxyOverride? proxyOverride = default, string timezoneId = default, ResourceIdentifier instancePoolId = default, ResourceIdentifier maintenanceConfigurationId = default, IEnumerable<ManagedInstancePecProperty> privateEndpointConnections = default, string minimalTlsVersion = default, SqlBackupStorageRedundancy? currentBackupStorageRedundancy = default, SqlBackupStorageRedundancy? requestedBackupStorageRedundancy = default, bool? isZoneRedundant = default, ResourceIdentifier primaryUserAssignedIdentityId = default, Uri keyId = default, ManagedInstanceExternalAdministrator administrators = default, SqlServicePrincipal servicePrincipal = default, ResourceIdentifier virtualClusterId = default, ExternalGovernanceStatus? externalGovernanceStatus = default, SqlManagedInstancePricingModel? pricingModel = default, DateTimeOffset? createOn = default, AuthMetadataLookupMode? authenticationMetadata = default, ManagedInstanceDatabaseFormat? databaseFormat = default, SqlAvailabilityZoneType? requestedLogicalAvailabilityZone = default, string name = default, ManagedServiceIdentity identity = default, SqlSku sku = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new ManagedInstanceData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 provisioningState is null && managedInstanceCreateMode is null && fullyQualifiedDomainName is null && isGeneralPurposeV2 is null && administratorLogin is null && administratorLoginPassword is null && subnetId is null && state is null && licenseType is null && hybridSecondaryUsage is null && hybridSecondaryUsageDetected is null && vCores is null && storageSizeInGB is null && storageIOps is null && storageThroughputMBps is null && memorySizeInGB is null && collation is null && dnsZone is null && managedDnsZonePartner is null && isPublicDataEndpointEnabled is null && sourceManagedInstanceId is null && restorePointInTime is null && proxyOverride is null && timezoneId is null && instancePoolId is null && maintenanceConfigurationId is null && privateEndpointConnections is null && minimalTlsVersion is null && currentBackupStorageRedundancy is null && requestedBackupStorageRedundancy is null && isZoneRedundant is null && primaryUserAssignedIdentityId is null && keyId is null && administrators is null && servicePrincipal is null && virtualClusterId is null && externalGovernanceStatus is null && pricingModel is null && createOn is null && authenticationMetadata is null && databaseFormat is null && requestedLogicalAvailabilityZone is null ? default : new ManagedInstanceProperties(
@@ -2460,6 +2183,7 @@ namespace Azure.ResourceManager.Sql.Models
                     databaseFormat,
                     requestedLogicalAvailabilityZone,
                     default),
+                name,
                 identity,
                 sku,
                 default);
@@ -2781,10 +2505,6 @@ namespace Azure.ResourceManager.Sql.Models
             return new ManagedInstanceValidateAzureKeyVaultEncryptionKeyContent(tdeKeyUri, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="state"> The state of the elastic pool. </param>
@@ -2800,6 +2520,7 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="preferredEnclaveType"> Type of enclave requested on the elastic pool. </param>
         /// <param name="availabilityZone"> Specifies the availability zone the pool's primary replica is pinned to. </param>
         /// <param name="currentSku"> The name and tier of the current SKU. </param>
+        /// <param name="name"> The name of the elastic pool. </param>
         /// <param name="sku">
         /// The elastic pool SKU.
         /// The list of SKUs may vary by region and support offer. To determine the SKUs (including the SKU name, tier/edition, family, and capacity) that are available to your subscription in an Azure region, use the `Capabilities_ListByLocation` REST API or the following command:
@@ -2809,15 +2530,11 @@ namespace Azure.ResourceManager.Sql.Models
         /// </param>
         /// <param name="kind"> Kind of elastic pool. This is metadata used for the Azure portal experience. </param>
         /// <returns> A new <see cref="Sql.ElasticPoolData"/> instance for mocking. </returns>
-        public static ElasticPoolData ElasticPoolData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ElasticPoolState? state = default, DateTimeOffset? createdOn = default, long? maxSizeBytes = default, double? minCapacity = default, ElasticPoolPerDatabaseSettings perDatabaseSettings = default, bool? isZoneRedundant = default, ElasticPoolLicenseType? licenseType = default, ResourceIdentifier maintenanceConfigurationId = default, int? highAvailabilityReplicaCount = default, int? autoPauseDelay = default, SqlAlwaysEncryptedEnclaveType? preferredEnclaveType = default, SqlAvailabilityZoneType? availabilityZone = default, SqlSku currentSku = default, SqlSku sku = default, string kind = default)
+        public static ElasticPoolData ElasticPoolData(IDictionary<string, string> tags = default, AzureLocation location = default, ElasticPoolState? state = default, DateTimeOffset? createdOn = default, long? maxSizeBytes = default, double? minCapacity = default, ElasticPoolPerDatabaseSettings perDatabaseSettings = default, bool? isZoneRedundant = default, ElasticPoolLicenseType? licenseType = default, ResourceIdentifier maintenanceConfigurationId = default, int? highAvailabilityReplicaCount = default, int? autoPauseDelay = default, SqlAlwaysEncryptedEnclaveType? preferredEnclaveType = default, SqlAvailabilityZoneType? availabilityZone = default, SqlSku currentSku = default, string name = default, SqlSku sku = default, string kind = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new ElasticPoolData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 state is null && createdOn is null && maxSizeBytes is null && minCapacity is null && perDatabaseSettings is null && isZoneRedundant is null && licenseType is null && maintenanceConfigurationId is null && highAvailabilityReplicaCount is null && autoPauseDelay is null && preferredEnclaveType is null && availabilityZone is null && currentSku is null ? default : new ElasticPoolProperties(
@@ -2835,6 +2552,7 @@ namespace Azure.ResourceManager.Sql.Models
                     availabilityZone,
                     currentSku,
                     default),
+                name,
                 sku,
                 kind,
                 default);
@@ -2883,10 +2601,6 @@ namespace Azure.ResourceManager.Sql.Models
                 default), tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="subregion"> Subregion of the encryption protector. </param>
         /// <param name="serverKeyName"> The name of the server key. </param>
         /// <param name="serverKeyType"> The encryption protector type like 'ServiceManaged', 'AzureKeyVault'. </param>
@@ -2894,46 +2608,30 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="thumbprint"> Thumbprint of the server key. </param>
         /// <param name="isAutoRotationEnabled"> Key auto rotation opt-in flag. Either true or false. </param>
         /// <param name="keyVersion"> The version of the server key being used as encryption protector. </param>
+        /// <param name="name"> The name of the encryption protector to be retrieved. </param>
         /// <param name="kind"> Kind of encryption protector. This is metadata used for the Azure portal experience. </param>
         /// <param name="location"> Resource location. </param>
         /// <returns> A new <see cref="Sql.EncryptionProtectorData"/> instance for mocking. </returns>
-        public static EncryptionProtectorData EncryptionProtectorData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string subregion = default, string serverKeyName = default, SqlServerKeyType? serverKeyType = default, Uri uri = default, string thumbprint = default, bool? isAutoRotationEnabled = default, string keyVersion = default, string kind = default, AzureLocation? location = default)
+        public static EncryptionProtectorData EncryptionProtectorData(string subregion = default, string serverKeyName = default, SqlServerKeyType? serverKeyType = default, Uri uri = default, string thumbprint = default, bool? isAutoRotationEnabled = default, string keyVersion = default, EncryptionProtectorName name = default, string kind = default, AzureLocation? location = default)
         {
-            return new EncryptionProtectorData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                subregion is null && serverKeyName is null && serverKeyType is null && uri is null && thumbprint is null && isAutoRotationEnabled is null && keyVersion is null ? default : new EncryptionProtectorProperties(
-                    subregion,
-                    serverKeyName,
-                    serverKeyType.GetValueOrDefault(),
-                    uri,
-                    thumbprint,
-                    isAutoRotationEnabled,
-                    keyVersion,
-                    default),
-                kind,
-                location,
-                default);
+            return new EncryptionProtectorData(subregion is null && serverKeyName is null && serverKeyType is null && uri is null && thumbprint is null && isAutoRotationEnabled is null && keyVersion is null ? default : new EncryptionProtectorProperties(
+                subregion,
+                serverKeyName,
+                serverKeyType.GetValueOrDefault(),
+                uri,
+                thumbprint,
+                isAutoRotationEnabled,
+                keyVersion,
+                default), name, kind, location, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="publicBlob"> The certificate public blob. </param>
         /// <param name="trustedRootCertificates"> Trusted root certificates required to validate the instance certificate. </param>
+        /// <param name="name"> Type of the endpoint whose certificate the customer is looking for. </param>
         /// <returns> A new <see cref="Sql.EndpointCertificateData"/> instance for mocking. </returns>
-        public static EndpointCertificateData EndpointCertificateData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string publicBlob = default, IEnumerable<EndpointTrustedRootCertificateInfo> trustedRootCertificates = default)
+        public static EndpointCertificateData EndpointCertificateData(string publicBlob = default, IEnumerable<EndpointTrustedRootCertificateInfo> trustedRootCertificates = default, string name = default)
         {
-            return new EndpointCertificateData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                publicBlob is null && trustedRootCertificates is null ? default : new EndpointCertificateProperties(publicBlob, (trustedRootCertificates ?? new ChangeTrackingList<EndpointTrustedRootCertificateInfo>()).ToList(), default),
-                default);
+            return new EndpointCertificateData(publicBlob is null && trustedRootCertificates is null ? default : new EndpointCertificateProperties(publicBlob, (trustedRootCertificates ?? new ChangeTrackingList<EndpointTrustedRootCertificateInfo>()).ToList(), default), name, default);
         }
 
         /// <summary> Trusted root certificate required to validate the instance certificate. </summary>
@@ -2945,10 +2643,6 @@ namespace Azure.ResourceManager.Sql.Models
             return new EndpointTrustedRootCertificateInfo(subject, publicBlob, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="readWriteEndpoint"> Read-write endpoint of the failover group instance. </param>
         /// <param name="readOnlyEndpoint"> Read-only endpoint of the failover group instance. </param>
         /// <param name="replicationRole"> Local replication role of the failover group instance. </param>
@@ -2956,30 +2650,23 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="partnerServers"> List of partner server information for the failover group. </param>
         /// <param name="failoverDatabases"> List of databases in the failover group. </param>
         /// <param name="secondaryType"> Databases secondary type on partner server. </param>
+        /// <param name="name"> The name of the failover group. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> Resource location. </param>
         /// <returns> A new <see cref="Sql.FailoverGroupData"/> instance for mocking. </returns>
-        public static FailoverGroupData FailoverGroupData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, FailoverGroupReadWriteEndpoint readWriteEndpoint = default, FailoverGroupReadOnlyEndpoint readOnlyEndpoint = default, FailoverGroupReplicationRole? replicationRole = default, string replicationState = default, IEnumerable<PartnerServerInfo> partnerServers = default, IEnumerable<ResourceIdentifier> failoverDatabases = default, FailoverGroupDatabasesSecondaryType? secondaryType = default, IDictionary<string, string> tags = default, AzureLocation? location = default)
+        public static FailoverGroupData FailoverGroupData(FailoverGroupReadWriteEndpoint readWriteEndpoint = default, FailoverGroupReadOnlyEndpoint readOnlyEndpoint = default, FailoverGroupReplicationRole? replicationRole = default, string replicationState = default, IEnumerable<PartnerServerInfo> partnerServers = default, IEnumerable<ResourceIdentifier> failoverDatabases = default, FailoverGroupDatabasesSecondaryType? secondaryType = default, string name = default, IDictionary<string, string> tags = default, AzureLocation? location = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new FailoverGroupData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                readWriteEndpoint is null && readOnlyEndpoint is null && replicationRole is null && replicationState is null && partnerServers is null && failoverDatabases is null && secondaryType is null ? default : new FailoverGroupProperties(
-                    readWriteEndpoint,
-                    readOnlyEndpoint,
-                    replicationRole,
-                    replicationState,
-                    (partnerServers ?? new ChangeTrackingList<PartnerServerInfo>()).ToList(),
-                    (failoverDatabases ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
-                    secondaryType,
-                    default),
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                default);
+            return new FailoverGroupData(readWriteEndpoint is null && readOnlyEndpoint is null && replicationRole is null && replicationState is null && partnerServers is null && failoverDatabases is null && secondaryType is null ? default : new FailoverGroupProperties(
+                readWriteEndpoint,
+                readOnlyEndpoint,
+                replicationRole,
+                replicationState,
+                (partnerServers ?? new ChangeTrackingList<PartnerServerInfo>()).ToList(),
+                (failoverDatabases ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
+                secondaryType,
+                default), name, tags ?? new ChangeTrackingDictionary<string, string>(), location, default);
         }
 
         /// <summary> Read-write endpoint of the failover group instance. </summary>
@@ -3030,32 +2717,17 @@ namespace Azure.ResourceManager.Sql.Models
                 default), tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="geoBackupPolicyState"> The state of the geo backup policy. </param>
         /// <param name="storageType"> The storage type of the geo backup policy. </param>
+        /// <param name="name"> The name of the Geo backup policy. This should always be 'Default'. </param>
         /// <param name="location"> Backup policy location. </param>
         /// <param name="kind"> Kind of geo backup policy.  This is metadata used for the Azure portal experience. </param>
         /// <returns> A new <see cref="Sql.GeoBackupPolicyData"/> instance for mocking. </returns>
-        public static GeoBackupPolicyData GeoBackupPolicyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, GeoBackupPolicyState? geoBackupPolicyState = default, string storageType = default, AzureLocation? location = default, string kind = default)
+        public static GeoBackupPolicyData GeoBackupPolicyData(GeoBackupPolicyState? geoBackupPolicyState = default, string storageType = default, GeoBackupPolicyName name = default, AzureLocation? location = default, string kind = default)
         {
-            return new GeoBackupPolicyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                geoBackupPolicyState is null && storageType is null ? default : new GeoBackupPolicyProperties(geoBackupPolicyState.GetValueOrDefault(), storageType, default),
-                location,
-                kind,
-                default);
+            return new GeoBackupPolicyData(geoBackupPolicyState is null && storageType is null ? default : new GeoBackupPolicyProperties(geoBackupPolicyState.GetValueOrDefault(), storageType, default), name, location, kind, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="secondaryType"> Type of the geo-secondary instance. Set 'Standby' if the instance is used as a DR option only. </param>
         /// <param name="readWriteEndpoint"> Read-write endpoint of the failover group instance. </param>
         /// <param name="replicationRole"> Local replication role of the failover group instance. </param>
@@ -3063,24 +2735,19 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="partnerRegions"> Partner region information for the failover group. </param>
         /// <param name="managedInstancePairs"> List of managed instance pairs in the failover group. </param>
         /// <param name="readOnlyEndpointFailoverPolicy"> Failover policy of the read-only endpoint for the failover group. </param>
+        /// <param name="name"> The name of the failover group. </param>
         /// <returns> A new <see cref="Sql.InstanceFailoverGroupData"/> instance for mocking. </returns>
-        public static InstanceFailoverGroupData InstanceFailoverGroupData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, GeoSecondaryInstanceType? secondaryType = default, InstanceFailoverGroupReadWriteEndpoint readWriteEndpoint = default, InstanceFailoverGroupReplicationRole? replicationRole = default, string replicationState = default, IEnumerable<PartnerRegionInfo> partnerRegions = default, IEnumerable<ManagedInstancePairInfo> managedInstancePairs = default, ReadOnlyEndpointFailoverPolicy? readOnlyEndpointFailoverPolicy = default)
+        public static InstanceFailoverGroupData InstanceFailoverGroupData(GeoSecondaryInstanceType? secondaryType = default, InstanceFailoverGroupReadWriteEndpoint readWriteEndpoint = default, InstanceFailoverGroupReplicationRole? replicationRole = default, string replicationState = default, IEnumerable<PartnerRegionInfo> partnerRegions = default, IEnumerable<ManagedInstancePairInfo> managedInstancePairs = default, ReadOnlyEndpointFailoverPolicy? readOnlyEndpointFailoverPolicy = default, string name = default)
         {
-            return new InstanceFailoverGroupData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                secondaryType is null && readWriteEndpoint is null && readOnlyEndpointFailoverPolicy is null && replicationRole is null && replicationState is null && partnerRegions is null && managedInstancePairs is null ? default : new InstanceFailoverGroupProperties(
-                    secondaryType,
-                    readWriteEndpoint,
-                    readOnlyEndpointFailoverPolicy is null ? default : new InstanceFailoverGroupReadOnlyEndpoint(readOnlyEndpointFailoverPolicy, default),
-                    replicationRole,
-                    replicationState,
-                    (partnerRegions ?? new ChangeTrackingList<PartnerRegionInfo>()).ToList(),
-                    (managedInstancePairs ?? new ChangeTrackingList<ManagedInstancePairInfo>()).ToList(),
-                    default),
-                default);
+            return new InstanceFailoverGroupData(secondaryType is null && readWriteEndpoint is null && readOnlyEndpointFailoverPolicy is null && replicationRole is null && replicationState is null && partnerRegions is null && managedInstancePairs is null ? default : new InstanceFailoverGroupProperties(
+                secondaryType,
+                readWriteEndpoint,
+                readOnlyEndpointFailoverPolicy is null ? default : new InstanceFailoverGroupReadOnlyEndpoint(readOnlyEndpointFailoverPolicy, default),
+                replicationRole,
+                replicationState,
+                (partnerRegions ?? new ChangeTrackingList<PartnerRegionInfo>()).ToList(),
+                (managedInstancePairs ?? new ChangeTrackingList<ManagedInstancePairInfo>()).ToList(),
+                default), name, default);
         }
 
         /// <summary> Read-write endpoint of the failover group instance. </summary>
@@ -3110,10 +2777,6 @@ namespace Azure.ResourceManager.Sql.Models
             return new ManagedInstancePairInfo(primaryManagedInstanceId, partnerManagedInstanceId, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="instancePoolName"> The name of the instance pool the operation is being performed on. </param>
         /// <param name="operation"> The name of operation. </param>
         /// <param name="operationFriendlyName"> The friendly name of operation. </param>
@@ -3127,36 +2790,27 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="estimatedCompleteOn"> The estimated completion time of the operation. </param>
         /// <param name="description"> The operation description. </param>
         /// <param name="isCancellable"> Whether the operation can be cancelled. </param>
+        /// <param name="name"></param>
         /// <returns> A new <see cref="Sql.SqlInstancePoolOperationData"/> instance for mocking. </returns>
-        public static SqlInstancePoolOperationData SqlInstancePoolOperationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string instancePoolName = default, string operation = default, string operationFriendlyName = default, int? percentComplete = default, DateTimeOffset? startOn = default, ManagementOperationState? state = default, int? errorCode = default, string errorDescription = default, int? errorSeverity = default, SqlInstancePoolOperationErrorType? errorType = default, DateTimeOffset? estimatedCompleteOn = default, string description = default, bool? isCancellable = default)
+        public static SqlInstancePoolOperationData SqlInstancePoolOperationData(string instancePoolName = default, string operation = default, string operationFriendlyName = default, int? percentComplete = default, DateTimeOffset? startOn = default, ManagementOperationState? state = default, int? errorCode = default, string errorDescription = default, int? errorSeverity = default, SqlInstancePoolOperationErrorType? errorType = default, DateTimeOffset? estimatedCompleteOn = default, string description = default, bool? isCancellable = default, Guid name = default)
         {
-            return new SqlInstancePoolOperationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                instancePoolName is null && operation is null && operationFriendlyName is null && percentComplete is null && startOn is null && state is null && errorCode is null && errorDescription is null && errorSeverity is null && errorType is null && estimatedCompleteOn is null && description is null && isCancellable is null ? default : new InstancePoolOperationProperties(
-                    instancePoolName,
-                    operation,
-                    operationFriendlyName,
-                    percentComplete,
-                    startOn,
-                    state,
-                    errorCode,
-                    errorDescription,
-                    errorSeverity,
-                    errorType,
-                    estimatedCompleteOn,
-                    description,
-                    isCancellable,
-                    default),
-                default);
+            return new SqlInstancePoolOperationData(instancePoolName is null && operation is null && operationFriendlyName is null && percentComplete is null && startOn is null && state is null && errorCode is null && errorDescription is null && errorSeverity is null && errorType is null && estimatedCompleteOn is null && description is null && isCancellable is null ? default : new InstancePoolOperationProperties(
+                instancePoolName,
+                operation,
+                operationFriendlyName,
+                percentComplete,
+                startOn,
+                state,
+                errorCode,
+                errorDescription,
+                errorSeverity,
+                errorType,
+                estimatedCompleteOn,
+                description,
+                isCancellable,
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="subnetId"> Resource ID of the subnet to place this instance pool in. </param>
@@ -3164,17 +2818,14 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="licenseType"> The license type. Possible values are 'LicenseIncluded' (price for SQL license is included) and 'BasePrice' (without SQL license price). </param>
         /// <param name="dnsZone"> The Dns Zone that the managed instance pool is in. </param>
         /// <param name="maintenanceConfigurationId"> Specifies maintenance configuration id to apply to this managed instance. </param>
+        /// <param name="name"> The name of the instance pool to be retrieved. </param>
         /// <param name="sku"> The name and tier of the SKU. </param>
         /// <returns> A new <see cref="Sql.InstancePoolData"/> instance for mocking. </returns>
-        public static InstancePoolData InstancePoolData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ResourceIdentifier subnetId = default, int? vCores = default, InstancePoolLicenseType? licenseType = default, string dnsZone = default, ResourceIdentifier maintenanceConfigurationId = default, SqlSku sku = default)
+        public static InstancePoolData InstancePoolData(IDictionary<string, string> tags = default, AzureLocation location = default, ResourceIdentifier subnetId = default, int? vCores = default, InstancePoolLicenseType? licenseType = default, string dnsZone = default, ResourceIdentifier maintenanceConfigurationId = default, string name = default, SqlSku sku = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new InstancePoolData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 subnetId is null && vCores is null && licenseType is null && dnsZone is null && maintenanceConfigurationId is null ? default : new InstancePoolProperties(
@@ -3184,6 +2835,7 @@ namespace Azure.ResourceManager.Sql.Models
                     dnsZone,
                     maintenanceConfigurationId,
                     default),
+                name,
                 sku,
                 default);
         }
@@ -3220,10 +2872,6 @@ namespace Azure.ResourceManager.Sql.Models
             return new IPv6FirewallRuleData(id, name, resourceType, default, startIPv6Address is null && endIPv6Address is null ? default : new IPv6ServerFirewallRuleProperties(startIPv6Address, endIPv6Address, default));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="jobVersion"> The job version number. </param>
         /// <param name="stepName"> The job step name. </param>
         /// <param name="stepId"> The job step id. </param>
@@ -3237,30 +2885,25 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="currentAttemptStartOn"> Start time of the current attempt. </param>
         /// <param name="lastMessage"> The last status or error message. </param>
         /// <param name="target"> The target that this execution is executed on. </param>
+        /// <param name="name"> The id of the job execution. </param>
         /// <returns> A new <see cref="Sql.SqlServerJobExecutionData"/> instance for mocking. </returns>
-        public static SqlServerJobExecutionData SqlServerJobExecutionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, int? jobVersion = default, string stepName = default, int? stepId = default, Guid? jobExecutionId = default, JobExecutionLifecycle? lifecycle = default, JobExecutionProvisioningState? provisioningState = default, DateTimeOffset? createOn = default, DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, int? currentAttempts = default, DateTimeOffset? currentAttemptStartOn = default, string lastMessage = default, JobExecutionTarget target = default)
+        public static SqlServerJobExecutionData SqlServerJobExecutionData(int? jobVersion = default, string stepName = default, int? stepId = default, Guid? jobExecutionId = default, JobExecutionLifecycle? lifecycle = default, JobExecutionProvisioningState? provisioningState = default, DateTimeOffset? createOn = default, DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, int? currentAttempts = default, DateTimeOffset? currentAttemptStartOn = default, string lastMessage = default, JobExecutionTarget target = default, string name = default)
         {
-            return new SqlServerJobExecutionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                jobVersion is null && stepName is null && stepId is null && jobExecutionId is null && lifecycle is null && provisioningState is null && createOn is null && startOn is null && endOn is null && currentAttempts is null && currentAttemptStartOn is null && lastMessage is null && target is null ? default : new JobExecutionProperties(
-                    jobVersion,
-                    stepName,
-                    stepId,
-                    jobExecutionId,
-                    lifecycle,
-                    provisioningState,
-                    createOn,
-                    startOn,
-                    endOn,
-                    currentAttempts,
-                    currentAttemptStartOn,
-                    lastMessage,
-                    target,
-                    default),
-                default);
+            return new SqlServerJobExecutionData(jobVersion is null && stepName is null && stepId is null && jobExecutionId is null && lifecycle is null && provisioningState is null && createOn is null && startOn is null && endOn is null && currentAttempts is null && currentAttemptStartOn is null && lastMessage is null && target is null ? default : new JobExecutionProperties(
+                jobVersion,
+                stepName,
+                stepId,
+                jobExecutionId,
+                lifecycle,
+                provisioningState,
+                createOn,
+                startOn,
+                endOn,
+                currentAttempts,
+                currentAttemptStartOn,
+                lastMessage,
+                target,
+                default), name, default);
         }
 
         /// <summary> The target that a job execution is executed on. </summary>
@@ -3273,29 +2916,23 @@ namespace Azure.ResourceManager.Sql.Models
             return new JobExecutionTarget(targetType, serverName, databaseName, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="databaseId"> Resource ID of the database to store job metadata in. </param>
         /// <param name="state"> The state of the job agent. </param>
+        /// <param name="name"> The name of the job agent to be retrieved. </param>
         /// <param name="sku"> The name and tier of the SKU. </param>
         /// <param name="identity"> The identity of the job agent. </param>
         /// <returns> A new <see cref="Sql.SqlServerJobAgentData"/> instance for mocking. </returns>
-        public static SqlServerJobAgentData SqlServerJobAgentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ResourceIdentifier databaseId = default, JobAgentState? state = default, SqlSku sku = default, JobAgentIdentity identity = default)
+        public static SqlServerJobAgentData SqlServerJobAgentData(IDictionary<string, string> tags = default, AzureLocation location = default, ResourceIdentifier databaseId = default, JobAgentState? state = default, string name = default, SqlSku sku = default, JobAgentIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new SqlServerJobAgentData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 databaseId is null && state is null ? default : new JobAgentProperties(databaseId, state, default),
+                name,
                 sku,
                 identity,
                 default);
@@ -3325,41 +2962,23 @@ namespace Azure.ResourceManager.Sql.Models
             return new SqlServerJobAgentPatch(identity, sku, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="username"> The credential user name. </param>
         /// <param name="password"> The credential password. </param>
+        /// <param name="name"> The name of the credential. </param>
         /// <returns> A new <see cref="Sql.SqlServerJobCredentialData"/> instance for mocking. </returns>
-        public static SqlServerJobCredentialData SqlServerJobCredentialData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string username = default, string password = default)
+        public static SqlServerJobCredentialData SqlServerJobCredentialData(string username = default, string password = default, string name = default)
         {
-            return new SqlServerJobCredentialData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                username is null && password is null ? default : new JobCredentialProperties(username, password, default),
-                default);
+            return new SqlServerJobCredentialData(username is null && password is null ? default : new JobCredentialProperties(username, password, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="description"> User-defined description of the job. </param>
         /// <param name="version"> The job version number. </param>
         /// <param name="schedule"> Schedule properties of the job. </param>
+        /// <param name="name"> The name of the job to get. </param>
         /// <returns> A new <see cref="Sql.SqlServerJobData"/> instance for mocking. </returns>
-        public static SqlServerJobData SqlServerJobData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default, int? version = default, SqlServerJobSchedule schedule = default)
+        public static SqlServerJobData SqlServerJobData(string description = default, int? version = default, SqlServerJobSchedule schedule = default, string name = default)
         {
-            return new SqlServerJobData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                description is null && version is null && schedule is null ? default : new JobProperties(description, version, schedule, default),
-                default);
+            return new SqlServerJobData(description is null && version is null && schedule is null ? default : new JobProperties(description, version, schedule, default), name, default);
         }
 
         /// <summary> Scheduling properties of a job. </summary>
@@ -3380,33 +2999,24 @@ namespace Azure.ResourceManager.Sql.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="stepId"> The job step's index within the job. If not specified when creating the job step, it will be created as the last step. If not specified when updating the job step, the step id is not modified. </param>
         /// <param name="targetGroup"> The resource ID of the target group that the job step will be executed on. </param>
         /// <param name="credential"> The resource ID of the job credential that will be used to connect to the targets. </param>
         /// <param name="action"> The action payload of the job step. </param>
         /// <param name="output"> Output destination properties of the job step. </param>
         /// <param name="executionOptions"> Execution options for the job step. </param>
+        /// <param name="name"> The name of the job step. </param>
         /// <returns> A new <see cref="Sql.SqlServerJobStepData"/> instance for mocking. </returns>
-        public static SqlServerJobStepData SqlServerJobStepData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, int? stepId = default, string targetGroup = default, string credential = default, JobStepAction action = default, JobStepOutput output = default, JobStepExecutionOptions executionOptions = default)
+        public static SqlServerJobStepData SqlServerJobStepData(int? stepId = default, string targetGroup = default, string credential = default, JobStepAction action = default, JobStepOutput output = default, JobStepExecutionOptions executionOptions = default, string name = default)
         {
-            return new SqlServerJobStepData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                stepId is null && targetGroup is null && credential is null && action is null && output is null && executionOptions is null ? default : new JobStepProperties(
-                    stepId,
-                    targetGroup,
-                    credential,
-                    action,
-                    output,
-                    executionOptions,
-                    default),
-                default);
+            return new SqlServerJobStepData(stepId is null && targetGroup is null && credential is null && action is null && output is null && executionOptions is null ? default : new JobStepProperties(
+                stepId,
+                targetGroup,
+                credential,
+                action,
+                output,
+                executionOptions,
+                default), name, default);
         }
 
         /// <summary> The action to be executed by a job step. </summary>
@@ -3461,21 +3071,12 @@ namespace Azure.ResourceManager.Sql.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="members"> Members of the target group. </param>
+        /// <param name="name"> The name of the target group. </param>
         /// <returns> A new <see cref="Sql.SqlServerJobTargetGroupData"/> instance for mocking. </returns>
-        public static SqlServerJobTargetGroupData SqlServerJobTargetGroupData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<JobTarget> members = default)
+        public static SqlServerJobTargetGroupData SqlServerJobTargetGroupData(IEnumerable<JobTarget> members = default, string name = default)
         {
-            return new SqlServerJobTargetGroupData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                members is null ? default : new JobTargetGroupProperties((members ?? new ChangeTrackingList<JobTarget>()).ToList(), default),
-                default);
+            return new SqlServerJobTargetGroupData(members is null ? default : new JobTargetGroupProperties((members ?? new ChangeTrackingList<JobTarget>()).ToList(), default), name, default);
         }
 
         /// <summary> A job target, for example a specific database or a container of databases that is evaluated during job execution. </summary>
@@ -3501,20 +3102,13 @@ namespace Azure.ResourceManager.Sql.Models
         }
 
         /// <summary> A job version. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> The version of the job to get. </param>
         /// <returns> A new <see cref="Sql.SqlServerJobVersionData"/> instance for mocking. </returns>
-        public static SqlServerJobVersionData SqlServerJobVersionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default)
+        public static SqlServerJobVersionData SqlServerJobVersionData(string name = default)
         {
-            return new SqlServerJobVersionData(id, name, resourceType, systemData, default);
+            return new SqlServerJobVersionData(name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="serverName"> The server name that the backup database belong to. </param>
         /// <param name="serverCreateOn"> The create time of the server. </param>
         /// <param name="databaseName"> The name of the database the backup belong to. </param>
@@ -3528,30 +3122,25 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="timeBasedImmutabilityMode"> The time-based immutability mode. Only applicable if time-based immutability is enabled. </param>
         /// <param name="legalHoldImmutability"> The setting for whether LegalHold is enabled or disabled on the LTR backup. When LegalHold is enabled, the backup cannot be deleted until the LegalHold is removed. </param>
         /// <param name="backupStorageAccessTier"> The BackupStorageAccessTier for the LTR backup. </param>
+        /// <param name="name"> The backup name. </param>
         /// <returns> A new <see cref="Sql.LongTermRetentionBackupData"/> instance for mocking. </returns>
-        public static LongTermRetentionBackupData LongTermRetentionBackupData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string serverName = default, DateTimeOffset? serverCreateOn = default, string databaseName = default, DateTimeOffset? databaseDeletedOn = default, DateTimeOffset? backupOn = default, DateTimeOffset? backupExpireOn = default, SqlBackupStorageRedundancy? backupStorageRedundancy = default, SqlBackupStorageRedundancy? requestedBackupStorageRedundancy = default, bool? isBackupImmutable = default, TimeBasedImmutability? timeBasedImmutability = default, TimeBasedImmutabilityMode? timeBasedImmutabilityMode = default, SetLegalHoldImmutability? legalHoldImmutability = default, SqlBackupStorageAccessTier? backupStorageAccessTier = default)
+        public static LongTermRetentionBackupData LongTermRetentionBackupData(string serverName = default, DateTimeOffset? serverCreateOn = default, string databaseName = default, DateTimeOffset? databaseDeletedOn = default, DateTimeOffset? backupOn = default, DateTimeOffset? backupExpireOn = default, SqlBackupStorageRedundancy? backupStorageRedundancy = default, SqlBackupStorageRedundancy? requestedBackupStorageRedundancy = default, bool? isBackupImmutable = default, TimeBasedImmutability? timeBasedImmutability = default, TimeBasedImmutabilityMode? timeBasedImmutabilityMode = default, SetLegalHoldImmutability? legalHoldImmutability = default, SqlBackupStorageAccessTier? backupStorageAccessTier = default, string name = default)
         {
-            return new LongTermRetentionBackupData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                serverName is null && serverCreateOn is null && databaseName is null && databaseDeletedOn is null && backupOn is null && backupExpireOn is null && backupStorageRedundancy is null && requestedBackupStorageRedundancy is null && isBackupImmutable is null && timeBasedImmutability is null && timeBasedImmutabilityMode is null && legalHoldImmutability is null && backupStorageAccessTier is null ? default : new LongTermRetentionBackupProperties(
-                    serverName,
-                    serverCreateOn,
-                    databaseName,
-                    databaseDeletedOn,
-                    backupOn,
-                    backupExpireOn,
-                    backupStorageRedundancy,
-                    requestedBackupStorageRedundancy,
-                    isBackupImmutable,
-                    timeBasedImmutability,
-                    timeBasedImmutabilityMode,
-                    legalHoldImmutability,
-                    backupStorageAccessTier,
-                    default),
-                default);
+            return new LongTermRetentionBackupData(serverName is null && serverCreateOn is null && databaseName is null && databaseDeletedOn is null && backupOn is null && backupExpireOn is null && backupStorageRedundancy is null && requestedBackupStorageRedundancy is null && isBackupImmutable is null && timeBasedImmutability is null && timeBasedImmutabilityMode is null && legalHoldImmutability is null && backupStorageAccessTier is null ? default : new LongTermRetentionBackupProperties(
+                serverName,
+                serverCreateOn,
+                databaseName,
+                databaseDeletedOn,
+                backupOn,
+                backupExpireOn,
+                backupStorageRedundancy,
+                requestedBackupStorageRedundancy,
+                isBackupImmutable,
+                timeBasedImmutability,
+                timeBasedImmutabilityMode,
+                legalHoldImmutability,
+                backupStorageAccessTier,
+                default), name, default);
         }
 
         /// <summary> Contains the information necessary to change long term retention backup access tier and related operation mode. </summary>
@@ -3620,10 +3209,6 @@ namespace Azure.ResourceManager.Sql.Models
             return new UpdateLongTermRetentionBackupContent(requestedBackupStorageRedundancy is null ? default : new UpdateLongTermRetentionBackupParametersProperties(requestedBackupStorageRedundancy, default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="managedInstanceName"> The managed instance that the backup database belongs to. </param>
         /// <param name="managedInstanceCreateOn"> The create time of the instance. </param>
         /// <param name="databaseName"> The name of the database the backup belong to. </param>
@@ -3636,83 +3221,56 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="timeBasedImmutability"> The setting for whether or not time-based immutability is enabled for the LTR backup. When time-based immutability is enabled and locked, the backup cannot be deleted until BackupExpirationTime. </param>
         /// <param name="timeBasedImmutabilityMode"> The time-based immutability mode. Only applicable if time-based immutability is enabled. </param>
         /// <param name="legalHoldImmutability"> The setting for whether LegalHold is enabled or disabled on the LTR backup. When LegalHold is enabled, the backup cannot be deleted until the LegalHold is removed. </param>
+        /// <param name="name"> The backup name. </param>
         /// <returns> A new <see cref="Sql.ManagedInstanceLongTermRetentionBackupData"/> instance for mocking. </returns>
-        public static ManagedInstanceLongTermRetentionBackupData ManagedInstanceLongTermRetentionBackupData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string managedInstanceName = default, DateTimeOffset? managedInstanceCreateOn = default, string databaseName = default, DateTimeOffset? databaseDeletedOn = default, DateTimeOffset? backupOn = default, DateTimeOffset? backupExpireOn = default, SqlBackupStorageRedundancy? backupStorageRedundancy = default, SqlBackupStorageAccessTier? backupStorageAccessTier = default, bool? isBackupImmutable = default, TimeBasedImmutability? timeBasedImmutability = default, TimeBasedImmutabilityMode? timeBasedImmutabilityMode = default, SetLegalHoldImmutability? legalHoldImmutability = default)
+        public static ManagedInstanceLongTermRetentionBackupData ManagedInstanceLongTermRetentionBackupData(string managedInstanceName = default, DateTimeOffset? managedInstanceCreateOn = default, string databaseName = default, DateTimeOffset? databaseDeletedOn = default, DateTimeOffset? backupOn = default, DateTimeOffset? backupExpireOn = default, SqlBackupStorageRedundancy? backupStorageRedundancy = default, SqlBackupStorageAccessTier? backupStorageAccessTier = default, bool? isBackupImmutable = default, TimeBasedImmutability? timeBasedImmutability = default, TimeBasedImmutabilityMode? timeBasedImmutabilityMode = default, SetLegalHoldImmutability? legalHoldImmutability = default, string name = default)
         {
-            return new ManagedInstanceLongTermRetentionBackupData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                managedInstanceName is null && managedInstanceCreateOn is null && databaseName is null && databaseDeletedOn is null && backupOn is null && backupExpireOn is null && backupStorageRedundancy is null && backupStorageAccessTier is null && isBackupImmutable is null && timeBasedImmutability is null && timeBasedImmutabilityMode is null && legalHoldImmutability is null ? default : new ManagedInstanceLongTermRetentionBackupProperties(
-                    managedInstanceName,
-                    managedInstanceCreateOn,
-                    databaseName,
-                    databaseDeletedOn,
-                    backupOn,
-                    backupExpireOn,
-                    backupStorageRedundancy,
-                    backupStorageAccessTier,
-                    isBackupImmutable,
-                    timeBasedImmutability,
-                    timeBasedImmutabilityMode,
-                    legalHoldImmutability,
-                    default),
-                default);
+            return new ManagedInstanceLongTermRetentionBackupData(managedInstanceName is null && managedInstanceCreateOn is null && databaseName is null && databaseDeletedOn is null && backupOn is null && backupExpireOn is null && backupStorageRedundancy is null && backupStorageAccessTier is null && isBackupImmutable is null && timeBasedImmutability is null && timeBasedImmutabilityMode is null && legalHoldImmutability is null ? default : new ManagedInstanceLongTermRetentionBackupProperties(
+                managedInstanceName,
+                managedInstanceCreateOn,
+                databaseName,
+                databaseDeletedOn,
+                backupOn,
+                backupExpireOn,
+                backupStorageRedundancy,
+                backupStorageAccessTier,
+                isBackupImmutable,
+                timeBasedImmutability,
+                timeBasedImmutabilityMode,
+                legalHoldImmutability,
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="timeBasedImmutability"> The setting for whether to enable time-based immutability for future backups. When set, future backups will have TimeBasedImmutability enabled. </param>
         /// <param name="timeBasedImmutabilityMode"> The setting for time-based immutability mode for future backup (Value can be either Locked or UnLocked. Only effective if TimeBasedImmutability is enabled). Caution: Immutability of LTR backup cannot be removed if TimeBasedImmutabilityMode is Locked. </param>
         /// <param name="weeklyRetention"> The weekly retention policy for an LTR backup in an ISO 8601 format. </param>
         /// <param name="monthlyRetention"> The monthly retention policy for an LTR backup in an ISO 8601 format. </param>
         /// <param name="yearlyRetention"> The yearly retention policy for an LTR backup in an ISO 8601 format. </param>
         /// <param name="weekOfYear"> The week of year to take the yearly backup in an ISO 8601 format. </param>
+        /// <param name="name"> The policy name. Should always be Default. </param>
         /// <returns> A new <see cref="Sql.LongTermRetentionPolicyData"/> instance for mocking. </returns>
-        public static LongTermRetentionPolicyData LongTermRetentionPolicyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, TimeBasedImmutability? timeBasedImmutability = default, TimeBasedImmutabilityMode? timeBasedImmutabilityMode = default, string weeklyRetention = default, string monthlyRetention = default, string yearlyRetention = default, int? weekOfYear = default)
+        public static LongTermRetentionPolicyData LongTermRetentionPolicyData(TimeBasedImmutability? timeBasedImmutability = default, TimeBasedImmutabilityMode? timeBasedImmutabilityMode = default, string weeklyRetention = default, string monthlyRetention = default, string yearlyRetention = default, int? weekOfYear = default, LongTermRetentionPolicyName name = default)
         {
-            return new LongTermRetentionPolicyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                timeBasedImmutability is null && timeBasedImmutabilityMode is null && weeklyRetention is null && monthlyRetention is null && yearlyRetention is null && weekOfYear is null ? default : new LongTermRetentionPolicyProperties(
-                    timeBasedImmutability,
-                    timeBasedImmutabilityMode,
-                    weeklyRetention,
-                    monthlyRetention,
-                    yearlyRetention,
-                    weekOfYear,
-                    default),
-                default);
+            return new LongTermRetentionPolicyData(timeBasedImmutability is null && timeBasedImmutabilityMode is null && weeklyRetention is null && monthlyRetention is null && yearlyRetention is null && weekOfYear is null ? default : new LongTermRetentionPolicyProperties(
+                timeBasedImmutability,
+                timeBasedImmutabilityMode,
+                weeklyRetention,
+                monthlyRetention,
+                yearlyRetention,
+                weekOfYear,
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="retentionDays"> The backup retention period in days. This is how many days Point-in-Time Restore will be supported. </param>
         /// <param name="shouldLockImmutability"> Whether to lock the immutability of the backups governed by this short term retention policy. </param>
         /// <param name="immutabilityStatus"> The immutability status of the backups governed by this short term retention policy. </param>
+        /// <param name="name"> The policy name. </param>
         /// <returns> A new <see cref="Sql.ManagedBackupShortTermRetentionPolicyData"/> instance for mocking. </returns>
-        public static ManagedBackupShortTermRetentionPolicyData ManagedBackupShortTermRetentionPolicyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, int? retentionDays = default, bool? shouldLockImmutability = default, ImmutabilityStatus? immutabilityStatus = default)
+        public static ManagedBackupShortTermRetentionPolicyData ManagedBackupShortTermRetentionPolicyData(int? retentionDays = default, bool? shouldLockImmutability = default, ImmutabilityStatus? immutabilityStatus = default, ManagedShortTermRetentionPolicyName name = default)
         {
-            return new ManagedBackupShortTermRetentionPolicyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                retentionDays is null && shouldLockImmutability is null && immutabilityStatus is null ? default : new ManagedBackupShortTermRetentionPolicyProperties(retentionDays, shouldLockImmutability, immutabilityStatus, default),
-                default);
+            return new ManagedBackupShortTermRetentionPolicyData(retentionDays is null && shouldLockImmutability is null && immutabilityStatus is null ? default : new ManagedBackupShortTermRetentionPolicyProperties(retentionDays, shouldLockImmutability, immutabilityStatus, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="state"> Specifies the state of the policy, whether it is enabled or disabled or a policy has not been applied yet on the specific database. </param>
         /// <param name="disabledAlerts"> Specifies an array of alerts that are disabled. Allowed values are: Sql_Injection, Sql_Injection_Vulnerability, Access_Anomaly, Data_Exfiltration, Unsafe_Action, Brute_Force. </param>
         /// <param name="emailAddresses"> Specifies an array of e-mail addresses to which the alert is sent. </param>
@@ -3721,98 +3279,66 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="storageAccountAccessKey"> Specifies the identifier key of the Threat Detection audit storage account. </param>
         /// <param name="retentionDays"> Specifies the number of days to keep in the Threat Detection audit logs. </param>
         /// <param name="createdOn"> Specifies the UTC creation time of the policy. </param>
+        /// <param name="name"> The name of the security alert policy. </param>
         /// <returns> A new <see cref="Sql.ManagedDatabaseSecurityAlertPolicyData"/> instance for mocking. </returns>
-        public static ManagedDatabaseSecurityAlertPolicyData ManagedDatabaseSecurityAlertPolicyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SecurityAlertPolicyState? state = default, IEnumerable<string> disabledAlerts = default, IEnumerable<string> emailAddresses = default, bool? sendToEmailAccountAdmins = default, string storageEndpoint = default, string storageAccountAccessKey = default, int? retentionDays = default, DateTimeOffset? createdOn = default)
+        public static ManagedDatabaseSecurityAlertPolicyData ManagedDatabaseSecurityAlertPolicyData(SecurityAlertPolicyState? state = default, IEnumerable<string> disabledAlerts = default, IEnumerable<string> emailAddresses = default, bool? sendToEmailAccountAdmins = default, string storageEndpoint = default, string storageAccountAccessKey = default, int? retentionDays = default, DateTimeOffset? createdOn = default, SqlSecurityAlertPolicyName name = default)
         {
-            return new ManagedDatabaseSecurityAlertPolicyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                state is null && disabledAlerts is null && emailAddresses is null && sendToEmailAccountAdmins is null && storageEndpoint is null && storageAccountAccessKey is null && retentionDays is null && createdOn is null ? default : new SecurityAlertPolicyProperties(
-                    state.GetValueOrDefault(),
-                    (disabledAlerts ?? new ChangeTrackingList<string>()).ToList(),
-                    (emailAddresses ?? new ChangeTrackingList<string>()).ToList(),
-                    sendToEmailAccountAdmins,
-                    storageEndpoint,
-                    storageAccountAccessKey,
-                    retentionDays,
-                    createdOn,
-                    default),
-                default);
+            return new ManagedDatabaseSecurityAlertPolicyData(state is null && disabledAlerts is null && emailAddresses is null && sendToEmailAccountAdmins is null && storageEndpoint is null && storageAccountAccessKey is null && retentionDays is null && createdOn is null ? default : new SecurityAlertPolicyProperties(
+                state.GetValueOrDefault(),
+                (disabledAlerts ?? new ChangeTrackingList<string>()).ToList(),
+                (emailAddresses ?? new ChangeTrackingList<string>()).ToList(),
+                sendToEmailAccountAdmins,
+                storageEndpoint,
+                storageAccountAccessKey,
+                retentionDays,
+                createdOn,
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="administratorType"> Type of the managed instance administrator. </param>
         /// <param name="login"> Login name of the managed instance administrator. </param>
         /// <param name="sid"> SID (object ID) of the managed instance administrator. </param>
         /// <param name="tenantId"> Tenant ID of the managed instance administrator. </param>
         /// <param name="principalType"> Principal type of the managed instance administrator. </param>
+        /// <param name="name"></param>
         /// <returns> A new <see cref="Sql.ManagedInstanceAdministratorData"/> instance for mocking. </returns>
-        public static ManagedInstanceAdministratorData ManagedInstanceAdministratorData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ManagedInstanceAdministratorType? administratorType = default, string login = default, Guid? sid = default, Guid? tenantId = default, ManagedInstanceAdministratorPrincipalType? principalType = default)
+        public static ManagedInstanceAdministratorData ManagedInstanceAdministratorData(ManagedInstanceAdministratorType? administratorType = default, string login = default, Guid? sid = default, Guid? tenantId = default, ManagedInstanceAdministratorPrincipalType? principalType = default, SqlAdministratorName name = default)
         {
-            return new ManagedInstanceAdministratorData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                administratorType is null && login is null && sid is null && tenantId is null && principalType is null ? default : new ManagedInstanceAdministratorProperties(
-                    administratorType.GetValueOrDefault(),
-                    login,
-                    sid.GetValueOrDefault(),
-                    tenantId,
-                    principalType,
-                    default),
-                default);
+            return new ManagedInstanceAdministratorData(administratorType is null && login is null && sid is null && tenantId is null && principalType is null ? default : new ManagedInstanceAdministratorProperties(
+                administratorType.GetValueOrDefault(),
+                login,
+                sid.GetValueOrDefault(),
+                tenantId,
+                principalType,
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="isAzureADOnlyAuthenticationEnabled"> Azure Active Directory only Authentication enabled. </param>
+        /// <param name="name"> The name of server azure active directory only authentication. </param>
         /// <returns> A new <see cref="Sql.ManagedInstanceAzureADOnlyAuthenticationData"/> instance for mocking. </returns>
-        public static ManagedInstanceAzureADOnlyAuthenticationData ManagedInstanceAzureADOnlyAuthenticationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, bool? isAzureADOnlyAuthenticationEnabled = default)
+        public static ManagedInstanceAzureADOnlyAuthenticationData ManagedInstanceAzureADOnlyAuthenticationData(bool? isAzureADOnlyAuthenticationEnabled = default, AuthenticationName name = default)
         {
-            return new ManagedInstanceAzureADOnlyAuthenticationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                isAzureADOnlyAuthenticationEnabled is null ? default : new ManagedInstanceAzureADOnlyAuthProperties(isAzureADOnlyAuthenticationEnabled.GetValueOrDefault(), default),
-                default);
+            return new ManagedInstanceAzureADOnlyAuthenticationData(isAzureADOnlyAuthenticationEnabled is null ? default : new ManagedInstanceAzureADOnlyAuthProperties(isAzureADOnlyAuthenticationEnabled.GetValueOrDefault(), default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="dtcEnabled"> Active status of managed instance DTC. </param>
         /// <param name="securitySettings"> Security settings of managed instance DTC. </param>
         /// <param name="externalDnsSuffixSearchList"> External dns suffix search list of managed instance DTC. </param>
         /// <param name="dtcHostNameDnsSuffix"> Host name dns suffix of managed instance DTC. </param>
         /// <param name="isFqdnEnabled"> Status of FQDN of managed instance DTC. Toggling this setting might trigger a restart of the managed instance. </param>
         /// <param name="provisioningState"> Provisioning state of managed instance DTC. </param>
+        /// <param name="name"> The name of the managed instance DTC. </param>
         /// <returns> A new <see cref="Sql.ManagedInstanceDtcData"/> instance for mocking. </returns>
-        public static ManagedInstanceDtcData ManagedInstanceDtcData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, bool? dtcEnabled = default, ManagedInstanceDtcSecuritySettings securitySettings = default, IEnumerable<string> externalDnsSuffixSearchList = default, string dtcHostNameDnsSuffix = default, bool? isFqdnEnabled = default, JobExecutionProvisioningState? provisioningState = default)
+        public static ManagedInstanceDtcData ManagedInstanceDtcData(bool? dtcEnabled = default, ManagedInstanceDtcSecuritySettings securitySettings = default, IEnumerable<string> externalDnsSuffixSearchList = default, string dtcHostNameDnsSuffix = default, bool? isFqdnEnabled = default, JobExecutionProvisioningState? provisioningState = default, DtcName name = default)
         {
-            return new ManagedInstanceDtcData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                dtcEnabled is null && securitySettings is null && externalDnsSuffixSearchList is null && dtcHostNameDnsSuffix is null && isFqdnEnabled is null && provisioningState is null ? default : new ManagedInstanceDtcProperties(
-                    dtcEnabled,
-                    securitySettings,
-                    (externalDnsSuffixSearchList ?? new ChangeTrackingList<string>()).ToList(),
-                    dtcHostNameDnsSuffix,
-                    isFqdnEnabled,
-                    provisioningState,
-                    default),
-                default);
+            return new ManagedInstanceDtcData(dtcEnabled is null && securitySettings is null && externalDnsSuffixSearchList is null && dtcHostNameDnsSuffix is null && isFqdnEnabled is null && provisioningState is null ? default : new ManagedInstanceDtcProperties(
+                dtcEnabled,
+                securitySettings,
+                (externalDnsSuffixSearchList ?? new ChangeTrackingList<string>()).ToList(),
+                dtcHostNameDnsSuffix,
+                isFqdnEnabled,
+                provisioningState,
+                default), name, default);
         }
 
         /// <summary> The Security Settings of managed instance DTC. </summary>
@@ -3843,68 +3369,44 @@ namespace Azure.ResourceManager.Sql.Models
             return new ManagedInstanceDtcTransactionManagerCommunicationSettings(allowInboundEnabled, allowOutboundEnabled, authentication, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="serverKeyName"> The name of the managed instance key. </param>
         /// <param name="serverKeyType"> The encryption protector type like 'ServiceManaged', 'AzureKeyVault'. </param>
         /// <param name="uri"> The URI of the server key. </param>
         /// <param name="thumbprint"> Thumbprint of the server key. </param>
         /// <param name="isAutoRotationEnabled"> Key auto rotation opt-in flag. Either true or false. </param>
+        /// <param name="name"> The name of the encryption protector to be retrieved. </param>
         /// <param name="kind"> Kind of encryption protector. This is metadata used for the Azure portal experience. </param>
         /// <returns> A new <see cref="Sql.ManagedInstanceEncryptionProtectorData"/> instance for mocking. </returns>
-        public static ManagedInstanceEncryptionProtectorData ManagedInstanceEncryptionProtectorData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string serverKeyName = default, SqlServerKeyType? serverKeyType = default, Uri uri = default, string thumbprint = default, bool? isAutoRotationEnabled = default, string kind = default)
+        public static ManagedInstanceEncryptionProtectorData ManagedInstanceEncryptionProtectorData(string serverKeyName = default, SqlServerKeyType? serverKeyType = default, Uri uri = default, string thumbprint = default, bool? isAutoRotationEnabled = default, EncryptionProtectorName name = default, string kind = default)
         {
-            return new ManagedInstanceEncryptionProtectorData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                serverKeyName is null && serverKeyType is null && uri is null && thumbprint is null && isAutoRotationEnabled is null ? default : new ManagedInstanceEncryptionProtectorProperties(
-                    serverKeyName,
-                    serverKeyType.GetValueOrDefault(),
-                    uri,
-                    thumbprint,
-                    isAutoRotationEnabled,
-                    default),
-                kind,
-                default);
+            return new ManagedInstanceEncryptionProtectorData(serverKeyName is null && serverKeyType is null && uri is null && thumbprint is null && isAutoRotationEnabled is null ? default : new ManagedInstanceEncryptionProtectorProperties(
+                serverKeyName,
+                serverKeyType.GetValueOrDefault(),
+                uri,
+                thumbprint,
+                isAutoRotationEnabled,
+                default), name, kind, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="serverKeyType"> The key type like 'ServiceManaged', 'AzureKeyVault'. </param>
         /// <param name="uri"> The URI of the key. If the ServerKeyType is AzureKeyVault, then the URI is required. </param>
         /// <param name="thumbprint"> Thumbprint of the key. </param>
         /// <param name="createdOn"> The key creation date. </param>
         /// <param name="isAutoRotationEnabled"> Key auto rotation opt-in flag. Either true or false. </param>
+        /// <param name="name"> The name of the managed instance key to be retrieved. </param>
         /// <param name="kind"> Kind of encryption protector. This is metadata used for the Azure portal experience. </param>
         /// <returns> A new <see cref="Sql.ManagedInstanceKeyData"/> instance for mocking. </returns>
-        public static ManagedInstanceKeyData ManagedInstanceKeyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SqlServerKeyType? serverKeyType = default, Uri uri = default, string thumbprint = default, DateTimeOffset? createdOn = default, bool? isAutoRotationEnabled = default, string kind = default)
+        public static ManagedInstanceKeyData ManagedInstanceKeyData(SqlServerKeyType? serverKeyType = default, Uri uri = default, string thumbprint = default, DateTimeOffset? createdOn = default, bool? isAutoRotationEnabled = default, string name = default, string kind = default)
         {
-            return new ManagedInstanceKeyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                serverKeyType is null && uri is null && thumbprint is null && createdOn is null && isAutoRotationEnabled is null ? default : new ManagedInstanceKeyProperties(
-                    serverKeyType.GetValueOrDefault(),
-                    uri,
-                    thumbprint,
-                    createdOn,
-                    isAutoRotationEnabled,
-                    default),
-                kind,
-                default);
+            return new ManagedInstanceKeyData(serverKeyType is null && uri is null && thumbprint is null && createdOn is null && isAutoRotationEnabled is null ? default : new ManagedInstanceKeyProperties(
+                serverKeyType.GetValueOrDefault(),
+                uri,
+                thumbprint,
+                createdOn,
+                isAutoRotationEnabled,
+                default), name, kind, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="backupStorageAccessTier"> The BackupStorageAccessTier for the LTR backups. </param>
         /// <param name="timeBasedImmutability"> The setting for whether to enable time-based immutability for future backups. When set, future backups will have TimeBasedImmutability enabled. </param>
         /// <param name="timeBasedImmutabilityMode"> The setting for time-based immutability mode for future backup (Value can be either Locked or Unlocked. Only effective if TimeBasedImmutability is enabled). Caution: Immutability of LTR backup cannot be removed if TimeBasedImmutabilityMode is Locked. </param>
@@ -3912,30 +3414,21 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="monthlyRetention"> The monthly retention policy for an LTR backup in an ISO 8601 format. </param>
         /// <param name="yearlyRetention"> The yearly retention policy for an LTR backup in an ISO 8601 format. </param>
         /// <param name="weekOfYear"> The week of year to take the yearly backup in an ISO 8601 format. </param>
+        /// <param name="name"> The policy name. Should always be Default. </param>
         /// <returns> A new <see cref="Sql.ManagedInstanceLongTermRetentionPolicyData"/> instance for mocking. </returns>
-        public static ManagedInstanceLongTermRetentionPolicyData ManagedInstanceLongTermRetentionPolicyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SqlBackupStorageAccessTier? backupStorageAccessTier = default, TimeBasedImmutability? timeBasedImmutability = default, TimeBasedImmutabilityMode? timeBasedImmutabilityMode = default, string weeklyRetention = default, string monthlyRetention = default, string yearlyRetention = default, int? weekOfYear = default)
+        public static ManagedInstanceLongTermRetentionPolicyData ManagedInstanceLongTermRetentionPolicyData(SqlBackupStorageAccessTier? backupStorageAccessTier = default, TimeBasedImmutability? timeBasedImmutability = default, TimeBasedImmutabilityMode? timeBasedImmutabilityMode = default, string weeklyRetention = default, string monthlyRetention = default, string yearlyRetention = default, int? weekOfYear = default, ManagedInstanceLongTermRetentionPolicyName name = default)
         {
-            return new ManagedInstanceLongTermRetentionPolicyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                backupStorageAccessTier is null && timeBasedImmutability is null && timeBasedImmutabilityMode is null && weeklyRetention is null && monthlyRetention is null && yearlyRetention is null && weekOfYear is null ? default : new ManagedInstanceLongTermRetentionPolicyProperties(
-                    backupStorageAccessTier,
-                    timeBasedImmutability,
-                    timeBasedImmutabilityMode,
-                    weeklyRetention,
-                    monthlyRetention,
-                    yearlyRetention,
-                    weekOfYear,
-                    default),
-                default);
+            return new ManagedInstanceLongTermRetentionPolicyData(backupStorageAccessTier is null && timeBasedImmutability is null && timeBasedImmutabilityMode is null && weeklyRetention is null && monthlyRetention is null && yearlyRetention is null && weekOfYear is null ? default : new ManagedInstanceLongTermRetentionPolicyProperties(
+                backupStorageAccessTier,
+                timeBasedImmutability,
+                timeBasedImmutabilityMode,
+                weeklyRetention,
+                monthlyRetention,
+                yearlyRetention,
+                weekOfYear,
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="managedInstanceName"> The name of the managed instance the operation is being performed on. </param>
         /// <param name="operation"> The name of operation. </param>
         /// <param name="operationFriendlyName"> The friendly name of operation. </param>
@@ -3951,32 +3444,27 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="isCancellable"> Whether the operation can be cancelled. </param>
         /// <param name="operationParameters"> The operation parameters. </param>
         /// <param name="operationSteps"> The operation steps. </param>
+        /// <param name="name"></param>
         /// <returns> A new <see cref="Sql.ManagedInstanceOperationData"/> instance for mocking. </returns>
-        public static ManagedInstanceOperationData ManagedInstanceOperationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string managedInstanceName = default, string operation = default, string operationFriendlyName = default, int? percentComplete = default, DateTimeOffset? startOn = default, ManagementOperationState? state = default, int? errorCode = default, string errorDescription = default, int? errorSeverity = default, bool? isUserError = default, DateTimeOffset? estimatedCompleteOn = default, string description = default, bool? isCancellable = default, ManagedInstanceOperationParametersPair operationParameters = default, ManagedInstanceOperationSteps operationSteps = default)
+        public static ManagedInstanceOperationData ManagedInstanceOperationData(string managedInstanceName = default, string operation = default, string operationFriendlyName = default, int? percentComplete = default, DateTimeOffset? startOn = default, ManagementOperationState? state = default, int? errorCode = default, string errorDescription = default, int? errorSeverity = default, bool? isUserError = default, DateTimeOffset? estimatedCompleteOn = default, string description = default, bool? isCancellable = default, ManagedInstanceOperationParametersPair operationParameters = default, ManagedInstanceOperationSteps operationSteps = default, Guid name = default)
         {
-            return new ManagedInstanceOperationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                managedInstanceName is null && operation is null && operationFriendlyName is null && percentComplete is null && startOn is null && state is null && errorCode is null && errorDescription is null && errorSeverity is null && isUserError is null && estimatedCompleteOn is null && description is null && isCancellable is null && operationParameters is null && operationSteps is null ? default : new ManagedInstanceOperationProperties(
-                    managedInstanceName,
-                    operation,
-                    operationFriendlyName,
-                    percentComplete,
-                    startOn,
-                    state,
-                    errorCode,
-                    errorDescription,
-                    errorSeverity,
-                    isUserError,
-                    estimatedCompleteOn,
-                    description,
-                    isCancellable,
-                    operationParameters,
-                    operationSteps,
-                    default),
-                default);
+            return new ManagedInstanceOperationData(managedInstanceName is null && operation is null && operationFriendlyName is null && percentComplete is null && startOn is null && state is null && errorCode is null && errorDescription is null && errorSeverity is null && isUserError is null && estimatedCompleteOn is null && description is null && isCancellable is null && operationParameters is null && operationSteps is null ? default : new ManagedInstanceOperationProperties(
+                managedInstanceName,
+                operation,
+                operationFriendlyName,
+                percentComplete,
+                startOn,
+                state,
+                errorCode,
+                errorDescription,
+                errorSeverity,
+                isUserError,
+                estimatedCompleteOn,
+                description,
+                isCancellable,
+                operationParameters,
+                operationSteps,
+                default), name, default);
         }
 
         /// <summary> The parameters of a managed instance operation. </summary>
@@ -4031,61 +3519,34 @@ namespace Azure.ResourceManager.Sql.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="privateLinkServiceConnectionState"> Connection State of the Private Endpoint Connection. </param>
         /// <param name="provisioningState"> State of the Private Endpoint Connection. </param>
         /// <param name="privateEndpointId"> Resource id of the private endpoint. </param>
+        /// <param name="name"> The name of the private endpoint connection. </param>
         /// <returns> A new <see cref="Sql.ManagedInstancePrivateEndpointConnectionData"/> instance for mocking. </returns>
-        public static ManagedInstancePrivateEndpointConnectionData ManagedInstancePrivateEndpointConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ManagedInstancePrivateLinkServiceConnectionStateProperty privateLinkServiceConnectionState = default, string provisioningState = default, ResourceIdentifier privateEndpointId = default)
+        public static ManagedInstancePrivateEndpointConnectionData ManagedInstancePrivateEndpointConnectionData(ManagedInstancePrivateLinkServiceConnectionStateProperty privateLinkServiceConnectionState = default, string provisioningState = default, ResourceIdentifier privateEndpointId = default, string name = default)
         {
-            return new ManagedInstancePrivateEndpointConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                privateEndpointId is null && privateLinkServiceConnectionState is null && provisioningState is null ? default : new ManagedInstancePrivateEndpointConnectionProperties(privateEndpointId is null ? default : new ManagedInstancePrivateEndpointProperty(privateEndpointId, default), privateLinkServiceConnectionState, provisioningState, default),
-                default);
+            return new ManagedInstancePrivateEndpointConnectionData(privateEndpointId is null && privateLinkServiceConnectionState is null && provisioningState is null ? default : new ManagedInstancePrivateEndpointConnectionProperties(privateEndpointId is null ? default : new ManagedInstancePrivateEndpointProperty(privateEndpointId, default), privateLinkServiceConnectionState, provisioningState, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="storageContainerPath"> A blob storage container path to hold the scan results (e.g. https://myStorage.blob.core.windows.net/VaScans/). </param>
         /// <param name="storageContainerSasKey"> A shared access signature (SAS Key) that has write access to the blob container specified in 'storageContainerPath' parameter. If 'storageAccountAccessKey' isn't specified, StorageContainerSasKey is required. Applies only if the storage account is not behind a Vnet or a firewall. </param>
         /// <param name="storageAccountAccessKey"> Specifies the identifier key of the storage account for vulnerability assessment scan results. If 'StorageContainerSasKey' isn't specified, storageAccountAccessKey is required. Applies only if the storage account is not behind a Vnet or a firewall. </param>
         /// <param name="recurringScans"> The recurring scans settings. </param>
+        /// <param name="name"> The name of the vulnerability assessment. </param>
         /// <returns> A new <see cref="Sql.ManagedInstanceVulnerabilityAssessmentData"/> instance for mocking. </returns>
-        public static ManagedInstanceVulnerabilityAssessmentData ManagedInstanceVulnerabilityAssessmentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string storageContainerPath = default, string storageContainerSasKey = default, string storageAccountAccessKey = default, VulnerabilityAssessmentRecurringScansProperties recurringScans = default)
+        public static ManagedInstanceVulnerabilityAssessmentData ManagedInstanceVulnerabilityAssessmentData(string storageContainerPath = default, string storageContainerSasKey = default, string storageAccountAccessKey = default, VulnerabilityAssessmentRecurringScansProperties recurringScans = default, VulnerabilityAssessmentName name = default)
         {
-            return new ManagedInstanceVulnerabilityAssessmentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                storageContainerPath is null && storageContainerSasKey is null && storageAccountAccessKey is null && recurringScans is null ? default : new ManagedInstanceVulnerabilityAssessmentProperties(storageContainerPath, storageContainerSasKey, storageAccountAccessKey, recurringScans, default),
-                default);
+            return new ManagedInstanceVulnerabilityAssessmentData(storageContainerPath is null && storageContainerSasKey is null && storageAccountAccessKey is null && recurringScans is null ? default : new ManagedInstanceVulnerabilityAssessmentProperties(storageContainerPath, storageContainerSasKey, storageAccountAccessKey, recurringScans, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="azureDnsRecord"> The fully qualified DNS record for managed server alias. </param>
         /// <param name="publicAzureDnsRecord"> The fully qualified public DNS record for managed server alias. </param>
+        /// <param name="name"></param>
         /// <returns> A new <see cref="Sql.ManagedServerDnsAliasData"/> instance for mocking. </returns>
-        public static ManagedServerDnsAliasData ManagedServerDnsAliasData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string azureDnsRecord = default, string publicAzureDnsRecord = default)
+        public static ManagedServerDnsAliasData ManagedServerDnsAliasData(string azureDnsRecord = default, string publicAzureDnsRecord = default, string name = default)
         {
-            return new ManagedServerDnsAliasData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                azureDnsRecord is null && publicAzureDnsRecord is null ? default : new ManagedServerDnsAliasProperties(azureDnsRecord, publicAzureDnsRecord, default),
-                default);
+            return new ManagedServerDnsAliasData(azureDnsRecord is null && publicAzureDnsRecord is null ? default : new ManagedServerDnsAliasProperties(azureDnsRecord, publicAzureDnsRecord, default), name, default);
         }
 
         /// <summary> A managed server dns alias creation request. </summary>
@@ -4104,10 +3565,6 @@ namespace Azure.ResourceManager.Sql.Models
             return new ManagedServerDnsAliasAcquisition(oldManagedServerDnsAliasResourceId, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="state"> Specifies the state of the policy, whether it is enabled or disabled or a policy has not been applied yet on the specific database. </param>
         /// <param name="disabledAlerts"> Specifies an array of alerts that are disabled. Allowed values are: Sql_Injection, Sql_Injection_Vulnerability, Access_Anomaly, Data_Exfiltration, Unsafe_Action, Brute_Force. </param>
         /// <param name="emailAddresses"> Specifies an array of e-mail addresses to which the alert is sent. </param>
@@ -4116,52 +3573,38 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="storageAccountAccessKey"> Specifies the identifier key of the Threat Detection audit storage account. </param>
         /// <param name="retentionDays"> Specifies the number of days to keep in the Threat Detection audit logs. </param>
         /// <param name="createdOn"> Specifies the UTC creation time of the policy. </param>
+        /// <param name="name"> The name of the security alert policy. </param>
         /// <returns> A new <see cref="Sql.ManagedServerSecurityAlertPolicyData"/> instance for mocking. </returns>
-        public static ManagedServerSecurityAlertPolicyData ManagedServerSecurityAlertPolicyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SecurityAlertsPolicyState? state = default, IEnumerable<string> disabledAlerts = default, IEnumerable<string> emailAddresses = default, bool? sendToEmailAccountAdmins = default, string storageEndpoint = default, string storageAccountAccessKey = default, int? retentionDays = default, DateTimeOffset? createdOn = default)
+        public static ManagedServerSecurityAlertPolicyData ManagedServerSecurityAlertPolicyData(SecurityAlertsPolicyState? state = default, IEnumerable<string> disabledAlerts = default, IEnumerable<string> emailAddresses = default, bool? sendToEmailAccountAdmins = default, string storageEndpoint = default, string storageAccountAccessKey = default, int? retentionDays = default, DateTimeOffset? createdOn = default, SqlSecurityAlertPolicyName name = default)
         {
-            return new ManagedServerSecurityAlertPolicyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                state is null && disabledAlerts is null && emailAddresses is null && sendToEmailAccountAdmins is null && storageEndpoint is null && storageAccountAccessKey is null && retentionDays is null && createdOn is null ? default : new SecurityAlertsPolicyProperties(
-                    state.GetValueOrDefault(),
-                    (disabledAlerts ?? new ChangeTrackingList<string>()).ToList(),
-                    (emailAddresses ?? new ChangeTrackingList<string>()).ToList(),
-                    sendToEmailAccountAdmins,
-                    storageEndpoint,
-                    storageAccountAccessKey,
-                    retentionDays,
-                    createdOn,
-                    default),
-                default);
+            return new ManagedServerSecurityAlertPolicyData(state is null && disabledAlerts is null && emailAddresses is null && sendToEmailAccountAdmins is null && storageEndpoint is null && storageAccountAccessKey is null && retentionDays is null && createdOn is null ? default : new SecurityAlertsPolicyProperties(
+                state.GetValueOrDefault(),
+                (disabledAlerts ?? new ChangeTrackingList<string>()).ToList(),
+                (emailAddresses ?? new ChangeTrackingList<string>()).ToList(),
+                sendToEmailAccountAdmins,
+                storageEndpoint,
+                storageAccountAccessKey,
+                retentionDays,
+                createdOn,
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> Gets the ProvisioningState. </param>
         /// <param name="networkSecurityPerimeter"> Gets or sets the NetworkSecurityPerimeter. </param>
         /// <param name="resourceAssociation"> Gets or sets the ResourceAssociation. </param>
         /// <param name="profile"> Gets or sets the Profile. </param>
         /// <param name="provisioningIssues"> Gets the ProvisioningIssues. </param>
+        /// <param name="name"></param>
         /// <returns> A new <see cref="Sql.SqlNetworkSecurityPerimeterConfigurationData"/> instance for mocking. </returns>
-        public static SqlNetworkSecurityPerimeterConfigurationData SqlNetworkSecurityPerimeterConfigurationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string provisioningState = default, SqlNetworkSecurityPerimeterConfigPerimeter networkSecurityPerimeter = default, SqlNetworkSecurityPerimeterConfigAssociation resourceAssociation = default, SqlNetworkSecurityPerimeterConfigProfile profile = default, IEnumerable<SqlNetworkSecurityPerimeterProvisioningIssue> provisioningIssues = default)
+        public static SqlNetworkSecurityPerimeterConfigurationData SqlNetworkSecurityPerimeterConfigurationData(string provisioningState = default, SqlNetworkSecurityPerimeterConfigPerimeter networkSecurityPerimeter = default, SqlNetworkSecurityPerimeterConfigAssociation resourceAssociation = default, SqlNetworkSecurityPerimeterConfigProfile profile = default, IEnumerable<SqlNetworkSecurityPerimeterProvisioningIssue> provisioningIssues = default, string name = default)
         {
-            return new SqlNetworkSecurityPerimeterConfigurationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && networkSecurityPerimeter is null && resourceAssociation is null && profile is null && provisioningIssues is null ? default : new NetworkSecurityPerimeterConfigurationProperties(
-                    provisioningState,
-                    networkSecurityPerimeter,
-                    resourceAssociation,
-                    profile,
-                    (provisioningIssues ?? new ChangeTrackingList<SqlNetworkSecurityPerimeterProvisioningIssue>()).ToList(),
-                    default),
-                default);
+            return new SqlNetworkSecurityPerimeterConfigurationData(provisioningState is null && networkSecurityPerimeter is null && resourceAssociation is null && profile is null && provisioningIssues is null ? default : new NetworkSecurityPerimeterConfigurationProperties(
+                provisioningState,
+                networkSecurityPerimeter,
+                resourceAssociation,
+                profile,
+                (provisioningIssues ?? new ChangeTrackingList<SqlNetworkSecurityPerimeterProvisioningIssue>()).ToList(),
+                default), name, default);
         }
 
         /// <summary> The SqlNetworkSecurityPerimeterConfigPerimeter. </summary>
@@ -4270,59 +3713,32 @@ namespace Azure.ResourceManager.Sql.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> The state of the outbound rule. </param>
+        /// <param name="name"></param>
         /// <returns> A new <see cref="Sql.OutboundFirewallRuleData"/> instance for mocking. </returns>
-        public static OutboundFirewallRuleData OutboundFirewallRuleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string provisioningState = default)
+        public static OutboundFirewallRuleData OutboundFirewallRuleData(string provisioningState = default, string name = default)
         {
-            return new OutboundFirewallRuleData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null ? default : new OutboundFirewallRuleProperties(provisioningState, default),
-                default);
+            return new OutboundFirewallRuleData(provisioningState is null ? default : new OutboundFirewallRuleProperties(provisioningState, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="groupIds"> Group IDs. </param>
         /// <param name="connectionState"> Connection state of the private endpoint connection. </param>
         /// <param name="provisioningState"> State of the private endpoint connection. </param>
         /// <param name="privateEndpointId"> Resource id of the private endpoint. </param>
+        /// <param name="name"> The name of the private endpoint connection. </param>
         /// <returns> A new <see cref="Sql.SqlPrivateEndpointConnectionData"/> instance for mocking. </returns>
-        public static SqlPrivateEndpointConnectionData SqlPrivateEndpointConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<string> groupIds = default, SqlPrivateLinkServiceConnectionStateProperty connectionState = default, SqlPrivateEndpointProvisioningState? provisioningState = default, ResourceIdentifier privateEndpointId = default)
+        public static SqlPrivateEndpointConnectionData SqlPrivateEndpointConnectionData(IEnumerable<string> groupIds = default, SqlPrivateLinkServiceConnectionStateProperty connectionState = default, SqlPrivateEndpointProvisioningState? provisioningState = default, ResourceIdentifier privateEndpointId = default, string name = default)
         {
-            return new SqlPrivateEndpointConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                privateEndpointId is null && groupIds is null && connectionState is null && provisioningState is null ? default : new ServerPrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpointProperty(privateEndpointId, default), (groupIds ?? new ChangeTrackingList<string>()).ToList(), connectionState, provisioningState, default),
-                default);
+            return new SqlPrivateEndpointConnectionData(privateEndpointId is null && groupIds is null && connectionState is null && provisioningState is null ? default : new ServerPrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpointProperty(privateEndpointId, default), (groupIds ?? new ChangeTrackingList<string>()).ToList(), connectionState, provisioningState, default), name, default);
         }
 
         /// <summary> A private link resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The private link resource group id. </param>
+        /// <param name="name"> The name of the private link resource. </param>
         /// <returns> A new <see cref="Sql.SqlPrivateLinkResourceData"/> instance for mocking. </returns>
-        public static SqlPrivateLinkResourceData SqlPrivateLinkResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SqlPrivateLinkResourceProperties properties = default)
+        public static SqlPrivateLinkResourceData SqlPrivateLinkResourceData(SqlPrivateLinkResourceProperties properties = default, string name = default)
         {
-            return new SqlPrivateLinkResourceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new SqlPrivateLinkResourceData(properties, name, default);
         }
 
         /// <summary> Properties of a private link resource. </summary>
@@ -4338,54 +3754,32 @@ namespace Azure.ResourceManager.Sql.Models
             return new SqlPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="edition"> The edition of the database. </param>
         /// <param name="serviceLevelObjective"> The service level objective name of the database. </param>
         /// <param name="elasticPoolName"> The elastic pool name of the database. </param>
         /// <param name="lastAvailableBackupOn"> The last available backup date. </param>
         /// <param name="keys"> The resource ids of the user assigned identities to use. </param>
+        /// <param name="name"> The name of the database. </param>
         /// <returns> A new <see cref="Sql.RecoverableDatabaseData"/> instance for mocking. </returns>
-        public static RecoverableDatabaseData RecoverableDatabaseData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string edition = default, string serviceLevelObjective = default, string elasticPoolName = default, DateTimeOffset? lastAvailableBackupOn = default, IDictionary<string, SqlDatabaseKey> keys = default)
+        public static RecoverableDatabaseData RecoverableDatabaseData(string edition = default, string serviceLevelObjective = default, string elasticPoolName = default, DateTimeOffset? lastAvailableBackupOn = default, IDictionary<string, SqlDatabaseKey> keys = default, string name = default)
         {
-            return new RecoverableDatabaseData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                edition is null && serviceLevelObjective is null && elasticPoolName is null && lastAvailableBackupOn is null && keys is null ? default : new RecoverableDatabaseProperties(
-                    edition,
-                    serviceLevelObjective,
-                    elasticPoolName,
-                    lastAvailableBackupOn,
-                    keys ?? new ChangeTrackingDictionary<string, SqlDatabaseKey>(),
-                    default),
-                default);
+            return new RecoverableDatabaseData(edition is null && serviceLevelObjective is null && elasticPoolName is null && lastAvailableBackupOn is null && keys is null ? default : new RecoverableDatabaseProperties(
+                edition,
+                serviceLevelObjective,
+                elasticPoolName,
+                lastAvailableBackupOn,
+                keys ?? new ChangeTrackingDictionary<string, SqlDatabaseKey>(),
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="lastAvailableBackupDate"> The last available backup date. </param>
+        /// <param name="name"></param>
         /// <returns> A new <see cref="Sql.RecoverableManagedDatabaseData"/> instance for mocking. </returns>
-        public static RecoverableManagedDatabaseData RecoverableManagedDatabaseData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string lastAvailableBackupDate = default)
+        public static RecoverableManagedDatabaseData RecoverableManagedDatabaseData(string lastAvailableBackupDate = default, string name = default)
         {
-            return new RecoverableManagedDatabaseData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                lastAvailableBackupDate is null ? default : new RecoverableManagedDatabaseProperties(lastAvailableBackupDate, default),
-                default);
+            return new RecoverableManagedDatabaseData(lastAvailableBackupDate is null ? default : new RecoverableManagedDatabaseProperties(lastAvailableBackupDate, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="databaseName"> The name of the database. </param>
@@ -4397,143 +3791,81 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="keys"> The resource ids of the user assigned identities to use. </param>
         /// <param name="sku"> The name and tier of the SKU. </param>
         /// <returns> A new <see cref="Sql.RestorableDroppedDatabaseData"/> instance for mocking. </returns>
-        public static RestorableDroppedDatabaseData RestorableDroppedDatabaseData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string databaseName = default, long? maxSizeBytes = default, DateTimeOffset? createdOn = default, DateTimeOffset? deletedOn = default, DateTimeOffset? earliestRestoreOn = default, SqlBackupStorageRedundancy? backupStorageRedundancy = default, IDictionary<string, SqlDatabaseKey> keys = default, SqlSku sku = default)
+        public static RestorableDroppedDatabaseData RestorableDroppedDatabaseData(IDictionary<string, string> tags = default, AzureLocation location = default, string databaseName = default, long? maxSizeBytes = default, DateTimeOffset? createdOn = default, DateTimeOffset? deletedOn = default, DateTimeOffset? earliestRestoreOn = default, SqlBackupStorageRedundancy? backupStorageRedundancy = default, IDictionary<string, SqlDatabaseKey> keys = default, SqlSku sku = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new RestorableDroppedDatabaseData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                databaseName is null && maxSizeBytes is null && createdOn is null && deletedOn is null && earliestRestoreOn is null && backupStorageRedundancy is null && keys is null ? default : new RestorableDroppedDatabaseProperties(
-                    databaseName,
-                    maxSizeBytes,
-                    createdOn,
-                    deletedOn,
-                    earliestRestoreOn,
-                    backupStorageRedundancy,
-                    keys ?? new ChangeTrackingDictionary<string, SqlDatabaseKey>(),
-                    default),
-                sku,
-                default);
+            return new RestorableDroppedDatabaseData(tags ?? new ChangeTrackingDictionary<string, string>(), location, databaseName is null && maxSizeBytes is null && createdOn is null && deletedOn is null && earliestRestoreOn is null && backupStorageRedundancy is null && keys is null ? default : new RestorableDroppedDatabaseProperties(
+                databaseName,
+                maxSizeBytes,
+                createdOn,
+                deletedOn,
+                earliestRestoreOn,
+                backupStorageRedundancy,
+                keys ?? new ChangeTrackingDictionary<string, SqlDatabaseKey>(),
+                default), sku, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="databaseName"> The name of the database. </param>
         /// <param name="createdOn"> The creation date of the database (ISO8601 format). </param>
         /// <param name="deletedOn"> The deletion date of the database (ISO8601 format). </param>
         /// <param name="earliestRestoreOn"> The earliest restore date of the database (ISO8601 format). </param>
+        /// <param name="name"></param>
         /// <returns> A new <see cref="Sql.RestorableDroppedManagedDatabaseData"/> instance for mocking. </returns>
-        public static RestorableDroppedManagedDatabaseData RestorableDroppedManagedDatabaseData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string databaseName = default, DateTimeOffset? createdOn = default, DateTimeOffset? deletedOn = default, DateTimeOffset? earliestRestoreOn = default)
+        public static RestorableDroppedManagedDatabaseData RestorableDroppedManagedDatabaseData(IDictionary<string, string> tags = default, AzureLocation location = default, string databaseName = default, DateTimeOffset? createdOn = default, DateTimeOffset? deletedOn = default, DateTimeOffset? earliestRestoreOn = default, string name = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new RestorableDroppedManagedDatabaseData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                databaseName is null && createdOn is null && deletedOn is null && earliestRestoreOn is null ? default : new RestorableDroppedManagedDatabaseProperties(databaseName, createdOn, deletedOn, earliestRestoreOn, default),
-                default);
+            return new RestorableDroppedManagedDatabaseData(tags ?? new ChangeTrackingDictionary<string, string>(), location, databaseName is null && createdOn is null && deletedOn is null && earliestRestoreOn is null ? default : new RestorableDroppedManagedDatabaseProperties(databaseName, createdOn, deletedOn, earliestRestoreOn, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="administratorType"> Type of the sever administrator. </param>
         /// <param name="login"> Login name of the server administrator. </param>
         /// <param name="sid"> SID (object ID) of the server administrator. </param>
         /// <param name="tenantId"> Tenant ID of the administrator. </param>
         /// <param name="isAzureADOnlyAuthenticationEnabled"> Azure Active Directory only Authentication enabled. </param>
+        /// <param name="name"> The name of server active directory administrator. </param>
         /// <returns> A new <see cref="Sql.SqlServerAzureADAdministratorData"/> instance for mocking. </returns>
-        public static SqlServerAzureADAdministratorData SqlServerAzureADAdministratorData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SqlAdministratorType? administratorType = default, string login = default, Guid? sid = default, Guid? tenantId = default, bool? isAzureADOnlyAuthenticationEnabled = default)
+        public static SqlServerAzureADAdministratorData SqlServerAzureADAdministratorData(SqlAdministratorType? administratorType = default, string login = default, Guid? sid = default, Guid? tenantId = default, bool? isAzureADOnlyAuthenticationEnabled = default, SqlAdministratorName name = default)
         {
-            return new SqlServerAzureADAdministratorData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                administratorType is null && login is null && sid is null && tenantId is null && isAzureADOnlyAuthenticationEnabled is null ? default : new AdministratorProperties(
-                    administratorType,
-                    login,
-                    sid.GetValueOrDefault(),
-                    tenantId,
-                    isAzureADOnlyAuthenticationEnabled,
-                    default),
-                default);
+            return new SqlServerAzureADAdministratorData(administratorType is null && login is null && sid is null && tenantId is null && isAzureADOnlyAuthenticationEnabled is null ? default : new AdministratorProperties(
+                administratorType,
+                login,
+                sid.GetValueOrDefault(),
+                tenantId,
+                isAzureADOnlyAuthenticationEnabled,
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="isAzureADOnlyAuthenticationEnabled"> Azure Active Directory only Authentication enabled. </param>
+        /// <param name="name"> The name of server azure active directory only authentication. </param>
         /// <returns> A new <see cref="Sql.SqlServerAzureADOnlyAuthenticationData"/> instance for mocking. </returns>
-        public static SqlServerAzureADOnlyAuthenticationData SqlServerAzureADOnlyAuthenticationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, bool? isAzureADOnlyAuthenticationEnabled = default)
+        public static SqlServerAzureADOnlyAuthenticationData SqlServerAzureADOnlyAuthenticationData(bool? isAzureADOnlyAuthenticationEnabled = default, AuthenticationName name = default)
         {
-            return new SqlServerAzureADOnlyAuthenticationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                isAzureADOnlyAuthenticationEnabled is null ? default : new AzureADOnlyAuthProperties(isAzureADOnlyAuthenticationEnabled.GetValueOrDefault(), default),
-                default);
+            return new SqlServerAzureADOnlyAuthenticationData(isAzureADOnlyAuthenticationEnabled is null ? default : new AzureADOnlyAuthProperties(isAzureADOnlyAuthenticationEnabled.GetValueOrDefault(), default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="serverConfigurationOptionValue"> Value of the server configuration option. </param>
         /// <param name="provisioningState"> Provisioning state of server configuration option. </param>
+        /// <param name="name"> The name of the server configuration option. </param>
         /// <returns> A new <see cref="Sql.ManagedInstanceServerConfigurationOptionData"/> instance for mocking. </returns>
-        public static ManagedInstanceServerConfigurationOptionData ManagedInstanceServerConfigurationOptionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, int? serverConfigurationOptionValue = default, JobExecutionProvisioningState? provisioningState = default)
+        public static ManagedInstanceServerConfigurationOptionData ManagedInstanceServerConfigurationOptionData(int? serverConfigurationOptionValue = default, JobExecutionProvisioningState? provisioningState = default, ManagedInstanceServerConfigurationOptionName name = default)
         {
-            return new ManagedInstanceServerConfigurationOptionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                serverConfigurationOptionValue is null && provisioningState is null ? default : new ServerConfigurationOptionProperties(serverConfigurationOptionValue.GetValueOrDefault(), provisioningState, default),
-                default);
+            return new ManagedInstanceServerConfigurationOptionData(serverConfigurationOptionValue is null && provisioningState is null ? default : new ServerConfigurationOptionProperties(serverConfigurationOptionValue.GetValueOrDefault(), provisioningState, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="connectionType"> The server connection type. </param>
+        /// <param name="name"> The name of the connection policy. </param>
         /// <param name="location"> Resource location. </param>
         /// <param name="kind"> Metadata used for the Azure portal experience. </param>
         /// <returns> A new <see cref="Sql.SqlServerConnectionPolicyData"/> instance for mocking. </returns>
-        public static SqlServerConnectionPolicyData SqlServerConnectionPolicyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ServerConnectionType? connectionType = default, AzureLocation? location = default, string kind = default)
+        public static SqlServerConnectionPolicyData SqlServerConnectionPolicyData(ServerConnectionType? connectionType = default, ConnectionPolicyName name = default, AzureLocation? location = default, string kind = default)
         {
-            return new SqlServerConnectionPolicyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                connectionType is null ? default : new ServerConnectionPolicyProperties(connectionType.GetValueOrDefault(), default),
-                location,
-                kind,
-                default);
+            return new SqlServerConnectionPolicyData(connectionType is null ? default : new ServerConnectionPolicyProperties(connectionType.GetValueOrDefault(), default), name, location, kind, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="isAzureMonitorTargetEnabled">
         /// Specifies whether DevOps audit events are sent to Azure Monitor.
         /// In order to send the events to Azure Monitor, specify 'State' as 'Enabled' and 'IsAzureMonitorTargetEnabled' as true.
@@ -4554,40 +3886,26 @@ namespace Azure.ResourceManager.Sql.Models
         /// For more information, see [Auditing to storage using Managed Identity authentication](https://go.microsoft.com/fwlink/?linkid=2114355)
         /// </param>
         /// <param name="storageAccountSubscriptionId"> Specifies the blob storage subscription Id. </param>
+        /// <param name="name"></param>
         /// <returns> A new <see cref="Sql.SqlServerDevOpsAuditingSettingData"/> instance for mocking. </returns>
-        public static SqlServerDevOpsAuditingSettingData SqlServerDevOpsAuditingSettingData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, bool? isAzureMonitorTargetEnabled = default, bool? isManagedIdentityInUse = default, BlobAuditingPolicyState? state = default, string storageEndpoint = default, string storageAccountAccessKey = default, Guid? storageAccountSubscriptionId = default)
+        public static SqlServerDevOpsAuditingSettingData SqlServerDevOpsAuditingSettingData(bool? isAzureMonitorTargetEnabled = default, bool? isManagedIdentityInUse = default, BlobAuditingPolicyState? state = default, string storageEndpoint = default, string storageAccountAccessKey = default, Guid? storageAccountSubscriptionId = default, DevOpsAuditingSettingsName name = default)
         {
-            return new SqlServerDevOpsAuditingSettingData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                isAzureMonitorTargetEnabled is null && isManagedIdentityInUse is null && state is null && storageEndpoint is null && storageAccountAccessKey is null && storageAccountSubscriptionId is null ? default : new ServerDevOpsAuditSettingsProperties(
-                    isAzureMonitorTargetEnabled,
-                    isManagedIdentityInUse,
-                    state.GetValueOrDefault(),
-                    storageEndpoint,
-                    storageAccountAccessKey,
-                    storageAccountSubscriptionId,
-                    default),
-                default);
+            return new SqlServerDevOpsAuditingSettingData(isAzureMonitorTargetEnabled is null && isManagedIdentityInUse is null && state is null && storageEndpoint is null && storageAccountAccessKey is null && storageAccountSubscriptionId is null ? default : new ServerDevOpsAuditSettingsProperties(
+                isAzureMonitorTargetEnabled,
+                isManagedIdentityInUse,
+                state.GetValueOrDefault(),
+                storageEndpoint,
+                storageAccountAccessKey,
+                storageAccountSubscriptionId,
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="azureDnsRecord"> The fully qualified DNS record for alias. </param>
+        /// <param name="name"> The name of the server dns alias. </param>
         /// <returns> A new <see cref="Sql.SqlServerDnsAliasData"/> instance for mocking. </returns>
-        public static SqlServerDnsAliasData SqlServerDnsAliasData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string azureDnsRecord = default)
+        public static SqlServerDnsAliasData SqlServerDnsAliasData(string azureDnsRecord = default, string name = default)
         {
-            return new SqlServerDnsAliasData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                azureDnsRecord is null ? default : new ServerDnsAliasProperties(azureDnsRecord, default),
-                default);
+            return new SqlServerDnsAliasData(azureDnsRecord is null ? default : new ServerDnsAliasProperties(azureDnsRecord, default), name, default);
         }
 
         /// <summary> A server dns alias acquisition request. </summary>
@@ -4598,10 +3916,6 @@ namespace Azure.ResourceManager.Sql.Models
             return new ServerDnsAliasAcquisition(oldServerDnsAliasId, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="subregion"> Subregion of the server key. </param>
         /// <param name="serverKeyType"> The server key type like 'ServiceManaged', 'AzureKeyVault'. </param>
         /// <param name="uri"> The URI of the server key. If the ServerKeyType is AzureKeyVault, then the URI is required. The AKV URI is required to be in this format: 'https://YourVaultName.vault.azure.net/keys/YourKeyName/YourKeyVersion' or can be 'https://YourVaultName.vault.azure.net/keys/YourKeyName'. </param>
@@ -4609,34 +3923,23 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="createdOn"> The server key creation date. </param>
         /// <param name="isAutoRotationEnabled"> Key auto rotation opt-in flag. Either true or false. </param>
         /// <param name="keyVersion"> The version of the server key. </param>
+        /// <param name="name"> The name of the server key to be retrieved. </param>
         /// <param name="kind"> Kind of encryption protector. This is metadata used for the Azure portal experience. </param>
         /// <param name="location"> Resource location. </param>
         /// <returns> A new <see cref="Sql.SqlServerKeyData"/> instance for mocking. </returns>
-        public static SqlServerKeyData SqlServerKeyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string subregion = default, SqlServerKeyType? serverKeyType = default, Uri uri = default, string thumbprint = default, DateTimeOffset? createdOn = default, bool? isAutoRotationEnabled = default, string keyVersion = default, string kind = default, AzureLocation? location = default)
+        public static SqlServerKeyData SqlServerKeyData(string subregion = default, SqlServerKeyType? serverKeyType = default, Uri uri = default, string thumbprint = default, DateTimeOffset? createdOn = default, bool? isAutoRotationEnabled = default, string keyVersion = default, string name = default, string kind = default, AzureLocation? location = default)
         {
-            return new SqlServerKeyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                subregion is null && serverKeyType is null && uri is null && thumbprint is null && createdOn is null && isAutoRotationEnabled is null && keyVersion is null ? default : new ServerKeyProperties(
-                    subregion,
-                    serverKeyType.GetValueOrDefault(),
-                    uri,
-                    thumbprint,
-                    createdOn,
-                    isAutoRotationEnabled,
-                    keyVersion,
-                    default),
-                kind,
-                location,
-                default);
+            return new SqlServerKeyData(subregion is null && serverKeyType is null && uri is null && thumbprint is null && createdOn is null && isAutoRotationEnabled is null && keyVersion is null ? default : new ServerKeyProperties(
+                subregion,
+                serverKeyType.GetValueOrDefault(),
+                uri,
+                thumbprint,
+                createdOn,
+                isAutoRotationEnabled,
+                keyVersion,
+                default), name, kind, location, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="state"> Specifies the state of the policy, whether it is enabled or disabled or a policy has not been applied yet on the specific database. </param>
         /// <param name="disabledAlerts"> Specifies an array of alerts that are disabled. Allowed values are: Sql_Injection, Sql_Injection_Vulnerability, Access_Anomaly, Data_Exfiltration, Unsafe_Action, Brute_Force. </param>
         /// <param name="emailAddresses"> Specifies an array of e-mail addresses to which the alert is sent. </param>
@@ -4645,91 +3948,59 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="storageAccountAccessKey"> Specifies the identifier key of the Threat Detection audit storage account. </param>
         /// <param name="retentionDays"> Specifies the number of days to keep in the Threat Detection audit logs. </param>
         /// <param name="createdOn"> Specifies the UTC creation time of the policy. </param>
+        /// <param name="name"> The name of the security alert policy. </param>
         /// <returns> A new <see cref="Sql.SqlServerSecurityAlertPolicyData"/> instance for mocking. </returns>
-        public static SqlServerSecurityAlertPolicyData SqlServerSecurityAlertPolicyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SecurityAlertsPolicyState? state = default, IEnumerable<string> disabledAlerts = default, IEnumerable<string> emailAddresses = default, bool? sendToEmailAccountAdmins = default, string storageEndpoint = default, string storageAccountAccessKey = default, int? retentionDays = default, DateTimeOffset? createdOn = default)
+        public static SqlServerSecurityAlertPolicyData SqlServerSecurityAlertPolicyData(SecurityAlertsPolicyState? state = default, IEnumerable<string> disabledAlerts = default, IEnumerable<string> emailAddresses = default, bool? sendToEmailAccountAdmins = default, string storageEndpoint = default, string storageAccountAccessKey = default, int? retentionDays = default, DateTimeOffset? createdOn = default, SqlSecurityAlertPolicyName name = default)
         {
-            return new SqlServerSecurityAlertPolicyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                state is null && disabledAlerts is null && emailAddresses is null && sendToEmailAccountAdmins is null && storageEndpoint is null && storageAccountAccessKey is null && retentionDays is null && createdOn is null ? default : new SecurityAlertsPolicyProperties(
-                    state.GetValueOrDefault(),
-                    (disabledAlerts ?? new ChangeTrackingList<string>()).ToList(),
-                    (emailAddresses ?? new ChangeTrackingList<string>()).ToList(),
-                    sendToEmailAccountAdmins,
-                    storageEndpoint,
-                    storageAccountAccessKey,
-                    retentionDays,
-                    createdOn,
-                    default),
-                default);
+            return new SqlServerSecurityAlertPolicyData(state is null && disabledAlerts is null && emailAddresses is null && sendToEmailAccountAdmins is null && storageEndpoint is null && storageAccountAccessKey is null && retentionDays is null && createdOn is null ? default : new SecurityAlertsPolicyProperties(
+                state.GetValueOrDefault(),
+                (disabledAlerts ?? new ChangeTrackingList<string>()).ToList(),
+                (emailAddresses ?? new ChangeTrackingList<string>()).ToList(),
+                sendToEmailAccountAdmins,
+                storageEndpoint,
+                storageAccountAccessKey,
+                retentionDays,
+                createdOn,
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="publicBlob"> The certificate public blob. </param>
         /// <param name="thumbprint"> The certificate thumbprint. </param>
         /// <param name="certificateName"> The certificate name. </param>
+        /// <param name="name"> Name of of the certificate to get. </param>
         /// <returns> A new <see cref="Sql.ServerTrustCertificateData"/> instance for mocking. </returns>
-        public static ServerTrustCertificateData ServerTrustCertificateData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string publicBlob = default, string thumbprint = default, string certificateName = default)
+        public static ServerTrustCertificateData ServerTrustCertificateData(string publicBlob = default, string thumbprint = default, string certificateName = default, string name = default)
         {
-            return new ServerTrustCertificateData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                publicBlob is null && thumbprint is null && certificateName is null ? default : new ServerTrustCertificateProperties(publicBlob, thumbprint, certificateName, default),
-                default);
+            return new ServerTrustCertificateData(publicBlob is null && thumbprint is null && certificateName is null ? default : new ServerTrustCertificateProperties(publicBlob, thumbprint, certificateName, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="storageContainerPath"> A blob storage container path to hold the scan results (e.g. https://myStorage.blob.core.windows.net/VaScans/). </param>
         /// <param name="storageContainerSasKey"> A shared access signature (SAS Key) that has write access to the blob container specified in 'storageContainerPath' parameter. If 'storageAccountAccessKey' isn't specified, StorageContainerSasKey is required. Applies only if the storage account is not behind a Vnet or a firewall. </param>
         /// <param name="storageAccountAccessKey"> Specifies the identifier key of the storage account for vulnerability assessment scan results. If 'StorageContainerSasKey' isn't specified, storageAccountAccessKey is required. Applies only if the storage account is not behind a Vnet or a firewall. </param>
         /// <param name="recurringScans"> The recurring scans settings. </param>
+        /// <param name="name"> The name of the vulnerability assessment. </param>
         /// <returns> A new <see cref="Sql.SqlServerVulnerabilityAssessmentData"/> instance for mocking. </returns>
-        public static SqlServerVulnerabilityAssessmentData SqlServerVulnerabilityAssessmentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string storageContainerPath = default, string storageContainerSasKey = default, string storageAccountAccessKey = default, VulnerabilityAssessmentRecurringScansProperties recurringScans = default)
+        public static SqlServerVulnerabilityAssessmentData SqlServerVulnerabilityAssessmentData(string storageContainerPath = default, string storageContainerSasKey = default, string storageAccountAccessKey = default, VulnerabilityAssessmentRecurringScansProperties recurringScans = default, VulnerabilityAssessmentName name = default)
         {
-            return new SqlServerVulnerabilityAssessmentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                storageContainerPath is null && storageContainerSasKey is null && storageAccountAccessKey is null && recurringScans is null ? default : new ServerVulnerabilityAssessmentProperties(storageContainerPath, storageContainerSasKey, storageAccountAccessKey, recurringScans, default),
-                default);
+            return new SqlServerVulnerabilityAssessmentData(storageContainerPath is null && storageContainerSasKey is null && storageAccountAccessKey is null && recurringScans is null ? default : new ServerVulnerabilityAssessmentProperties(storageContainerPath, storageContainerSasKey, storageAccountAccessKey, recurringScans, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="description"> The description of the schedule. </param>
         /// <param name="timeZoneId"> The time zone of the schedule. </param>
         /// <param name="scheduleList"> Schedule list. </param>
         /// <param name="nextRunAction"> Next action to be executed (Start or Stop). </param>
         /// <param name="nextExecutionTime"> Timestamp when the next action will be executed in the corresponding schedule time zone. </param>
+        /// <param name="name"> Name of the managed instance Start/Stop schedule. </param>
         /// <returns> A new <see cref="Sql.ManagedInstanceStartStopScheduleData"/> instance for mocking. </returns>
-        public static ManagedInstanceStartStopScheduleData ManagedInstanceStartStopScheduleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default, string timeZoneId = default, IEnumerable<SqlScheduleItem> scheduleList = default, string nextRunAction = default, string nextExecutionTime = default)
+        public static ManagedInstanceStartStopScheduleData ManagedInstanceStartStopScheduleData(string description = default, string timeZoneId = default, IEnumerable<SqlScheduleItem> scheduleList = default, string nextRunAction = default, string nextExecutionTime = default, ManagedInstanceStartStopScheduleName name = default)
         {
-            return new ManagedInstanceStartStopScheduleData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                description is null && timeZoneId is null && scheduleList is null && nextRunAction is null && nextExecutionTime is null ? default : new StartStopManagedInstanceScheduleProperties(
-                    description,
-                    timeZoneId,
-                    (scheduleList ?? new ChangeTrackingList<SqlScheduleItem>()).ToList(),
-                    nextRunAction,
-                    nextExecutionTime,
-                    default),
-                default);
+            return new ManagedInstanceStartStopScheduleData(description is null && timeZoneId is null && scheduleList is null && nextRunAction is null && nextExecutionTime is null ? default : new StartStopManagedInstanceScheduleProperties(
+                description,
+                timeZoneId,
+                (scheduleList ?? new ChangeTrackingList<SqlScheduleItem>()).ToList(),
+                nextRunAction,
+                nextExecutionTime,
+                default), name, default);
         }
 
         /// <summary> Schedule info describing when the server should be started or stopped. </summary>
@@ -4743,30 +4014,17 @@ namespace Azure.ResourceManager.Sql.Models
             return new SqlScheduleItem(startDay, startTime, stopDay, stopTime, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="displayName"> User-readable name of the metric. </param>
         /// <param name="currentValue"> Current value of the metric. </param>
         /// <param name="limit"> Boundary value of the metric. </param>
         /// <param name="unit"> Unit of the metric. </param>
+        /// <param name="name"> Name of usage metric to return. </param>
         /// <returns> A new <see cref="Sql.SubscriptionUsageData"/> instance for mocking. </returns>
-        public static SubscriptionUsageData SubscriptionUsageData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string displayName = default, double? currentValue = default, double? limit = default, string unit = default)
+        public static SubscriptionUsageData SubscriptionUsageData(string displayName = default, double? currentValue = default, double? limit = default, string unit = default, string name = default)
         {
-            return new SubscriptionUsageData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                displayName is null && currentValue is null && limit is null && unit is null ? default : new SubscriptionUsageProperties(displayName, currentValue, limit, unit, default),
-                default);
+            return new SubscriptionUsageData(displayName is null && currentValue is null && limit is null && unit is null ? default : new SubscriptionUsageProperties(displayName, currentValue, limit, unit, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="syncAgentName"> Name of the sync agent. </param>
         /// <param name="syncDatabaseId"> ARM resource id of the sync database in the sync agent. </param>
         /// <param name="lastAliveOn"> Last alive time of the sync agent. </param>
@@ -4774,24 +4032,19 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="isUpToDate"> If the sync agent version is up to date. </param>
         /// <param name="expireOn"> Expiration time of the sync agent version. </param>
         /// <param name="version"> Version of the sync agent. </param>
+        /// <param name="name"> The name of the sync agent. </param>
         /// <returns> A new <see cref="Sql.SyncAgentData"/> instance for mocking. </returns>
-        public static SyncAgentData SyncAgentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string syncAgentName = default, ResourceIdentifier syncDatabaseId = default, DateTimeOffset? lastAliveOn = default, SyncAgentState? state = default, bool? isUpToDate = default, DateTimeOffset? expireOn = default, string version = default)
+        public static SyncAgentData SyncAgentData(string syncAgentName = default, ResourceIdentifier syncDatabaseId = default, DateTimeOffset? lastAliveOn = default, SyncAgentState? state = default, bool? isUpToDate = default, DateTimeOffset? expireOn = default, string version = default, string name = default)
         {
-            return new SyncAgentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                syncAgentName is null && syncDatabaseId is null && lastAliveOn is null && state is null && isUpToDate is null && expireOn is null && version is null ? default : new SyncAgentProperties(
-                    syncAgentName,
-                    syncDatabaseId,
-                    lastAliveOn,
-                    state,
-                    isUpToDate,
-                    expireOn,
-                    version,
-                    default),
-                default);
+            return new SyncAgentData(syncAgentName is null && syncDatabaseId is null && lastAliveOn is null && state is null && isUpToDate is null && expireOn is null && version is null ? default : new SyncAgentProperties(
+                syncAgentName,
+                syncDatabaseId,
+                lastAliveOn,
+                state,
+                isUpToDate,
+                expireOn,
+                version,
+                default), name, default);
         }
 
         /// <summary> Properties of an Azure SQL Database sync agent key. </summary>
@@ -4831,10 +4084,6 @@ namespace Azure.ResourceManager.Sql.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="interval"> Sync interval of the sync group. </param>
         /// <param name="lastSyncOn"> Last sync time of the sync group. </param>
         /// <param name="conflictResolutionPolicy"> Conflict resolution policy of the sync group. </param>
@@ -4847,33 +4096,26 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="conflictLoggingRetentionInDays"> Conflict logging retention period. </param>
         /// <param name="usePrivateLinkConnection"> If use private link connection is enabled. </param>
         /// <param name="privateEndpointName"> Private endpoint name of the sync group if use private link connection is enabled. </param>
+        /// <param name="name"> The name of the sync group. </param>
         /// <param name="sku"> The name and capacity of the SKU. </param>
         /// <param name="identity"> Sync group authentication information. </param>
         /// <returns> A new <see cref="Sql.SyncGroupData"/> instance for mocking. </returns>
-        public static SyncGroupData SyncGroupData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, int? interval = default, DateTimeOffset? lastSyncOn = default, SyncConflictResolutionPolicy? conflictResolutionPolicy = default, ResourceIdentifier syncDatabaseId = default, string hubDatabaseUserName = default, string hubDatabasePassword = default, SyncGroupState? syncState = default, SyncGroupSchema schema = default, bool? isConflictLoggingEnabled = default, int? conflictLoggingRetentionInDays = default, bool? usePrivateLinkConnection = default, string privateEndpointName = default, SqlSku sku = default, DataSyncParticipantIdentity identity = default)
+        public static SyncGroupData SyncGroupData(int? interval = default, DateTimeOffset? lastSyncOn = default, SyncConflictResolutionPolicy? conflictResolutionPolicy = default, ResourceIdentifier syncDatabaseId = default, string hubDatabaseUserName = default, string hubDatabasePassword = default, SyncGroupState? syncState = default, SyncGroupSchema schema = default, bool? isConflictLoggingEnabled = default, int? conflictLoggingRetentionInDays = default, bool? usePrivateLinkConnection = default, string privateEndpointName = default, string name = default, SqlSku sku = default, DataSyncParticipantIdentity identity = default)
         {
-            return new SyncGroupData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                interval is null && lastSyncOn is null && conflictResolutionPolicy is null && syncDatabaseId is null && hubDatabaseUserName is null && hubDatabasePassword is null && syncState is null && schema is null && isConflictLoggingEnabled is null && conflictLoggingRetentionInDays is null && usePrivateLinkConnection is null && privateEndpointName is null ? default : new SyncGroupProperties(
-                    interval,
-                    lastSyncOn,
-                    conflictResolutionPolicy,
-                    syncDatabaseId,
-                    hubDatabaseUserName,
-                    hubDatabasePassword,
-                    syncState,
-                    schema,
-                    isConflictLoggingEnabled,
-                    conflictLoggingRetentionInDays,
-                    usePrivateLinkConnection,
-                    privateEndpointName,
-                    default),
-                sku,
-                identity,
-                default);
+            return new SyncGroupData(interval is null && lastSyncOn is null && conflictResolutionPolicy is null && syncDatabaseId is null && hubDatabaseUserName is null && hubDatabasePassword is null && syncState is null && schema is null && isConflictLoggingEnabled is null && conflictLoggingRetentionInDays is null && usePrivateLinkConnection is null && privateEndpointName is null ? default : new SyncGroupProperties(
+                interval,
+                lastSyncOn,
+                conflictResolutionPolicy,
+                syncDatabaseId,
+                hubDatabaseUserName,
+                hubDatabasePassword,
+                syncState,
+                schema,
+                isConflictLoggingEnabled,
+                conflictLoggingRetentionInDays,
+                usePrivateLinkConnection,
+                privateEndpointName,
+                default), name, sku, identity, default);
         }
 
         /// <summary> Properties of sync group schema. </summary>
@@ -5002,10 +4244,6 @@ namespace Azure.ResourceManager.Sql.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="databaseType"> Database type of the sync member. </param>
         /// <param name="syncAgentId"> ARM resource id of the sync agent in the sync member. </param>
         /// <param name="sqlServerDatabaseId"> SQL Server database id of the sync member. </param>
@@ -5018,74 +4256,48 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="password"> Password of the member database in the sync member. </param>
         /// <param name="syncDirection"> Sync direction of the sync member. </param>
         /// <param name="syncState"> Sync state of the sync member. </param>
+        /// <param name="name"> The name of the sync member. </param>
         /// <param name="identity"> Sync member authentication information. </param>
         /// <returns> A new <see cref="Sql.SyncMemberData"/> instance for mocking. </returns>
-        public static SyncMemberData SyncMemberData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SyncMemberDbType? databaseType = default, ResourceIdentifier syncAgentId = default, Guid? sqlServerDatabaseId = default, ResourceIdentifier syncMemberAzureDatabaseResourceId = default, bool? usePrivateLinkConnection = default, string privateEndpointName = default, string serverName = default, string databaseName = default, string userName = default, string password = default, SyncDirection? syncDirection = default, SyncMemberState? syncState = default, DataSyncParticipantIdentity identity = default)
+        public static SyncMemberData SyncMemberData(SyncMemberDbType? databaseType = default, ResourceIdentifier syncAgentId = default, Guid? sqlServerDatabaseId = default, ResourceIdentifier syncMemberAzureDatabaseResourceId = default, bool? usePrivateLinkConnection = default, string privateEndpointName = default, string serverName = default, string databaseName = default, string userName = default, string password = default, SyncDirection? syncDirection = default, SyncMemberState? syncState = default, string name = default, DataSyncParticipantIdentity identity = default)
         {
-            return new SyncMemberData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                databaseType is null && syncAgentId is null && sqlServerDatabaseId is null && syncMemberAzureDatabaseResourceId is null && usePrivateLinkConnection is null && privateEndpointName is null && serverName is null && databaseName is null && userName is null && password is null && syncDirection is null && syncState is null ? default : new SyncMemberProperties(
-                    databaseType,
-                    syncAgentId,
-                    sqlServerDatabaseId,
-                    syncMemberAzureDatabaseResourceId,
-                    usePrivateLinkConnection,
-                    privateEndpointName,
-                    serverName,
-                    databaseName,
-                    userName,
-                    password,
-                    syncDirection,
-                    syncState,
-                    default),
-                identity,
-                default);
+            return new SyncMemberData(databaseType is null && syncAgentId is null && sqlServerDatabaseId is null && syncMemberAzureDatabaseResourceId is null && usePrivateLinkConnection is null && privateEndpointName is null && serverName is null && databaseName is null && userName is null && password is null && syncDirection is null && syncState is null ? default : new SyncMemberProperties(
+                databaseType,
+                syncAgentId,
+                sqlServerDatabaseId,
+                syncMemberAzureDatabaseResourceId,
+                usePrivateLinkConnection,
+                privateEndpointName,
+                serverName,
+                databaseName,
+                userName,
+                password,
+                syncDirection,
+                syncState,
+                default), name, identity, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="timeZoneId"> The time zone id. </param>
         /// <param name="displayName"> The time zone display name. </param>
+        /// <param name="name"></param>
         /// <returns> A new <see cref="Sql.SqlTimeZoneData"/> instance for mocking. </returns>
-        public static SqlTimeZoneData SqlTimeZoneData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string timeZoneId = default, string displayName = default)
+        public static SqlTimeZoneData SqlTimeZoneData(string timeZoneId = default, string displayName = default, string name = default)
         {
-            return new SqlTimeZoneData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                timeZoneId is null && displayName is null ? default : new TimeZoneProperties(timeZoneId, displayName, default),
-                default);
+            return new SqlTimeZoneData(timeZoneId is null && displayName is null ? default : new TimeZoneProperties(timeZoneId, displayName, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="subnetId"> Subnet resource ID for the virtual cluster. </param>
         /// <param name="version"> Virtual cluster version. </param>
         /// <param name="childResources"> List of resources in this virtual cluster. </param>
+        /// <param name="name"> The name of the virtual cluster. </param>
         /// <returns> A new <see cref="Sql.VirtualClusterData"/> instance for mocking. </returns>
-        public static VirtualClusterData VirtualClusterData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ResourceIdentifier subnetId = default, string version = default, IEnumerable<string> childResources = default)
+        public static VirtualClusterData VirtualClusterData(IDictionary<string, string> tags = default, AzureLocation location = default, ResourceIdentifier subnetId = default, string version = default, IEnumerable<string> childResources = default, string name = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new VirtualClusterData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                subnetId is null && version is null && childResources is null ? default : new VirtualClusterProperties(subnetId, version, (childResources ?? new ChangeTrackingList<string>()).ToList(), default),
-                default);
+            return new VirtualClusterData(tags ?? new ChangeTrackingDictionary<string, string>(), location, subnetId is null && version is null && childResources is null ? default : new VirtualClusterProperties(subnetId, version, (childResources ?? new ChangeTrackingList<string>()).ToList(), default), name, default);
         }
 
         /// <param name="subnetId"> Subnet resource ID for the virtual cluster. </param>
@@ -5117,81 +4329,54 @@ namespace Azure.ResourceManager.Sql.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="virtualNetworkSubnetId"> The ARM resource id of the virtual network subnet. </param>
         /// <param name="ignoreMissingVnetServiceEndpoint"> Create firewall rule before the virtual network has vnet service endpoint enabled. </param>
         /// <param name="state"> Virtual Network Rule State. </param>
+        /// <param name="name"> The name of the virtual network rule. </param>
         /// <returns> A new <see cref="Sql.SqlServerVirtualNetworkRuleData"/> instance for mocking. </returns>
-        public static SqlServerVirtualNetworkRuleData SqlServerVirtualNetworkRuleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ResourceIdentifier virtualNetworkSubnetId = default, bool? ignoreMissingVnetServiceEndpoint = default, SqlServerVirtualNetworkRuleState? state = default)
+        public static SqlServerVirtualNetworkRuleData SqlServerVirtualNetworkRuleData(ResourceIdentifier virtualNetworkSubnetId = default, bool? ignoreMissingVnetServiceEndpoint = default, SqlServerVirtualNetworkRuleState? state = default, string name = default)
         {
-            return new SqlServerVirtualNetworkRuleData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                virtualNetworkSubnetId is null && ignoreMissingVnetServiceEndpoint is null && state is null ? default : new VirtualNetworkRuleProperties(virtualNetworkSubnetId, ignoreMissingVnetServiceEndpoint, state, default),
-                default);
+            return new SqlServerVirtualNetworkRuleData(virtualNetworkSubnetId is null && ignoreMissingVnetServiceEndpoint is null && state is null ? default : new VirtualNetworkRuleProperties(virtualNetworkSubnetId, ignoreMissingVnetServiceEndpoint, state, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="memberName"> The workload classifier member name. </param>
         /// <param name="label"> The workload classifier label. </param>
         /// <param name="context"> The workload classifier context. </param>
         /// <param name="startTime"> The workload classifier start time for classification. </param>
         /// <param name="endTime"> The workload classifier end time for classification. </param>
         /// <param name="importance"> The workload classifier importance. </param>
+        /// <param name="name"> The name of the workload classifier. </param>
         /// <returns> A new <see cref="Sql.WorkloadClassifierData"/> instance for mocking. </returns>
-        public static WorkloadClassifierData WorkloadClassifierData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string memberName = default, string label = default, string context = default, string startTime = default, string endTime = default, string importance = default)
+        public static WorkloadClassifierData WorkloadClassifierData(string memberName = default, string label = default, string context = default, string startTime = default, string endTime = default, string importance = default, string name = default)
         {
-            return new WorkloadClassifierData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                memberName is null && label is null && context is null && startTime is null && endTime is null && importance is null ? default : new WorkloadClassifierProperties(
-                    memberName,
-                    label,
-                    context,
-                    startTime,
-                    endTime,
-                    importance,
-                    default),
-                default);
+            return new WorkloadClassifierData(memberName is null && label is null && context is null && startTime is null && endTime is null && importance is null ? default : new WorkloadClassifierProperties(
+                memberName,
+                label,
+                context,
+                startTime,
+                endTime,
+                importance,
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="minResourcePercent"> The workload group minimum percentage resource. </param>
         /// <param name="maxResourcePercent"> The workload group cap percentage resource. </param>
         /// <param name="minResourcePercentPerRequest"> The workload group request minimum grant percentage. </param>
         /// <param name="maxResourcePercentPerRequest"> The workload group request maximum grant percentage. </param>
         /// <param name="importance"> The workload group importance level. </param>
         /// <param name="queryExecutionTimeout"> The workload group query execution timeout. </param>
+        /// <param name="name"> The name of the workload group. </param>
         /// <returns> A new <see cref="Sql.WorkloadGroupData"/> instance for mocking. </returns>
-        public static WorkloadGroupData WorkloadGroupData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, int? minResourcePercent = default, int? maxResourcePercent = default, double? minResourcePercentPerRequest = default, double? maxResourcePercentPerRequest = default, string importance = default, int? queryExecutionTimeout = default)
+        public static WorkloadGroupData WorkloadGroupData(int? minResourcePercent = default, int? maxResourcePercent = default, double? minResourcePercentPerRequest = default, double? maxResourcePercentPerRequest = default, string importance = default, int? queryExecutionTimeout = default, string name = default)
         {
-            return new WorkloadGroupData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                minResourcePercent is null && maxResourcePercent is null && minResourcePercentPerRequest is null && maxResourcePercentPerRequest is null && importance is null && queryExecutionTimeout is null ? default : new WorkloadGroupProperties(
-                    minResourcePercent.GetValueOrDefault(),
-                    maxResourcePercent.GetValueOrDefault(),
-                    minResourcePercentPerRequest.GetValueOrDefault(),
-                    maxResourcePercentPerRequest,
-                    importance,
-                    queryExecutionTimeout,
-                    default),
-                default);
+            return new WorkloadGroupData(minResourcePercent is null && maxResourcePercent is null && minResourcePercentPerRequest is null && maxResourcePercentPerRequest is null && importance is null && queryExecutionTimeout is null ? default : new WorkloadGroupProperties(
+                minResourcePercent.GetValueOrDefault(),
+                maxResourcePercent.GetValueOrDefault(),
+                minResourcePercentPerRequest.GetValueOrDefault(),
+                maxResourcePercentPerRequest,
+                importance,
+                queryExecutionTimeout,
+                default), name, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -5407,41 +4592,23 @@ namespace Azure.ResourceManager.Sql.Models
             return new TdeCertificateProperties(privateBlob, certPassword, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="state"> Specifies the state of the Advanced Threat Protection, whether it is enabled or disabled or a state has not been applied yet on the specific database or server. </param>
         /// <param name="createdOn"> Specifies the UTC creation time of the policy. </param>
+        /// <param name="name"> The name of the Advanced Threat Protection state. </param>
         /// <returns> A new <see cref="Sql.DatabaseAdvancedThreatProtectionData"/> instance for mocking. </returns>
-        public static DatabaseAdvancedThreatProtectionData DatabaseAdvancedThreatProtectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AdvancedThreatProtectionState? state = default, DateTimeOffset? createdOn = default)
+        public static DatabaseAdvancedThreatProtectionData DatabaseAdvancedThreatProtectionData(AdvancedThreatProtectionState? state = default, DateTimeOffset? createdOn = default, AdvancedThreatProtectionName name = default)
         {
-            return new DatabaseAdvancedThreatProtectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                state is null && createdOn is null ? default : new AdvancedThreatProtectionProperties(state.GetValueOrDefault(), createdOn, default),
-                default);
+            return new DatabaseAdvancedThreatProtectionData(state is null && createdOn is null ? default : new AdvancedThreatProtectionProperties(state.GetValueOrDefault(), createdOn, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="desiredState"> Automatic tuning desired state. </param>
         /// <param name="actualState"> Automatic tuning actual state. </param>
         /// <param name="options"> Automatic tuning options definition. </param>
+        /// <param name="name"></param>
         /// <returns> A new <see cref="Sql.SqlDatabaseAutomaticTuningData"/> instance for mocking. </returns>
-        public static SqlDatabaseAutomaticTuningData SqlDatabaseAutomaticTuningData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AutomaticTuningMode? desiredState = default, AutomaticTuningMode? actualState = default, IDictionary<string, AutomaticTuningOptions> options = default)
+        public static SqlDatabaseAutomaticTuningData SqlDatabaseAutomaticTuningData(AutomaticTuningMode? desiredState = default, AutomaticTuningMode? actualState = default, IDictionary<string, AutomaticTuningOptions> options = default, string name = default)
         {
-            return new SqlDatabaseAutomaticTuningData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                desiredState is null && actualState is null && options is null ? default : new DatabaseAutomaticTuningProperties(desiredState, actualState, options ?? new ChangeTrackingDictionary<string, AutomaticTuningOptions>(), default),
-                default);
+            return new SqlDatabaseAutomaticTuningData(desiredState is null && actualState is null && options is null ? default : new DatabaseAutomaticTuningProperties(desiredState, actualState, options ?? new ChangeTrackingDictionary<string, AutomaticTuningOptions>(), default), name, default);
         }
 
         /// <summary> Automatic tuning properties for individual advisors. </summary>
@@ -5492,10 +4659,6 @@ namespace Azure.ResourceManager.Sql.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="location"> The location of the data masking rule. </param>
         /// <param name="kind"> The kind of Data Masking Rule. Metadata, used for Azure portal. </param>
         /// <param name="ruleId"> The rule Id. </param>
@@ -5511,47 +4674,30 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="suffixSize"> If maskingFunction is set to Text, the number of characters to show unmasked at the end of the string. Otherwise, this parameter will be ignored. </param>
         /// <param name="replacementString"> If maskingFunction is set to Text, the character to use for masking the unexposed part of the string. Otherwise, this parameter will be ignored. </param>
         /// <returns> A new <see cref="Models.DataMaskingRule"/> instance for mocking. </returns>
-        public static DataMaskingRule DataMaskingRule(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AzureLocation? location = default, string kind = default, string ruleId = default, SqlDataMaskingRuleState? dataMaskingRuleState = default, string schemaName = default, string tableName = default, string columnName = default, string aliasName = default, SqlDataMaskingFunction? dataMaskingFunction = default, string numberFrom = default, string numberTo = default, string prefixSize = default, string suffixSize = default, string replacementString = default)
+        public static DataMaskingRule DataMaskingRule(AzureLocation? location = default, string kind = default, string ruleId = default, SqlDataMaskingRuleState? dataMaskingRuleState = default, string schemaName = default, string tableName = default, string columnName = default, string aliasName = default, SqlDataMaskingFunction? dataMaskingFunction = default, string numberFrom = default, string numberTo = default, string prefixSize = default, string suffixSize = default, string replacementString = default)
         {
-            return new DataMaskingRule(
-                id,
-                name,
-                resourceType,
-                systemData,
-                location,
-                kind,
-                ruleId is null && dataMaskingRuleState is null && schemaName is null && tableName is null && columnName is null && aliasName is null && dataMaskingFunction is null && numberFrom is null && numberTo is null && prefixSize is null && suffixSize is null && replacementString is null ? default : new DataMaskingRuleProperties(
-                    ruleId,
-                    dataMaskingRuleState,
-                    schemaName,
-                    tableName,
-                    columnName,
-                    aliasName,
-                    dataMaskingFunction.GetValueOrDefault(),
-                    numberFrom,
-                    numberTo,
-                    prefixSize,
-                    suffixSize,
-                    replacementString,
-                    default),
-                default);
+            return new DataMaskingRule(location, kind, ruleId is null && dataMaskingRuleState is null && schemaName is null && tableName is null && columnName is null && aliasName is null && dataMaskingFunction is null && numberFrom is null && numberTo is null && prefixSize is null && suffixSize is null && replacementString is null ? default : new DataMaskingRuleProperties(
+                ruleId,
+                dataMaskingRuleState,
+                schemaName,
+                tableName,
+                columnName,
+                aliasName,
+                dataMaskingFunction.GetValueOrDefault(),
+                numberFrom,
+                numberTo,
+                prefixSize,
+                suffixSize,
+                replacementString,
+                default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="activeQueriesCount"> Count of running and suspended queries. </param>
+        /// <param name="name"> The activity name of the data warehouse. . </param>
         /// <returns> A new <see cref="Sql.DataWarehouseUserActivityData"/> instance for mocking. </returns>
-        public static DataWarehouseUserActivityData DataWarehouseUserActivityData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, int? activeQueriesCount = default)
+        public static DataWarehouseUserActivityData DataWarehouseUserActivityData(int? activeQueriesCount = default, DataWarehouseUserActivityName name = default)
         {
-            return new DataWarehouseUserActivityData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                activeQueriesCount is null ? default : new DataWarehouseUserActivitiesProperties(activeQueriesCount, default),
-                default);
+            return new DataWarehouseUserActivityData(activeQueriesCount is null ? default : new DataWarehouseUserActivitiesProperties(activeQueriesCount, default), name, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -5687,28 +4833,15 @@ namespace Azure.ResourceManager.Sql.Models
             return new InstancePoolUsageName(value, localizedValue, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="digestStorageEndpoint"> The digest storage endpoint, which must be either an Azure blob storage endpoint or an URI for Azure Confidential Ledger. </param>
         /// <param name="state"> Specifies the state of ledger digest upload. </param>
+        /// <param name="name"></param>
         /// <returns> A new <see cref="Sql.LedgerDigestUploadData"/> instance for mocking. </returns>
-        public static LedgerDigestUploadData LedgerDigestUploadData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string digestStorageEndpoint = default, LedgerDigestUploadsState? state = default)
+        public static LedgerDigestUploadData LedgerDigestUploadData(string digestStorageEndpoint = default, LedgerDigestUploadsState? state = default, LedgerDigestUploadsName name = default)
         {
-            return new LedgerDigestUploadData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                digestStorageEndpoint is null && state is null ? default : new LedgerDigestUploadsProperties(digestStorageEndpoint, state, default),
-                default);
+            return new LedgerDigestUploadData(digestStorageEndpoint is null && state is null ? default : new LedgerDigestUploadsProperties(digestStorageEndpoint, state, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="isEnabled"> Whether maintenance windows are enabled for the database. </param>
         /// <param name="maintenanceWindowCycles"> Available maintenance cycles e.g. {Saturday, 0, 48<i>60}, {Wednesday, 0, 24</i>60}. </param>
         /// <param name="minDurationInMinutes"> Minimum duration of maintenance window. </param>
@@ -5716,24 +4849,19 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="minCycles"> Minimum number of maintenance windows cycles to be set on the database. </param>
         /// <param name="timeGranularityInMinutes"> Time granularity in minutes for maintenance windows. </param>
         /// <param name="allowMultipleMaintenanceWindowsPerCycle"> Whether we allow multiple maintenance windows per cycle. </param>
+        /// <param name="name"></param>
         /// <returns> A new <see cref="Sql.MaintenanceWindowOptionData"/> instance for mocking. </returns>
-        public static MaintenanceWindowOptionData MaintenanceWindowOptionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, bool? isEnabled = default, IEnumerable<MaintenanceWindowTimeRange> maintenanceWindowCycles = default, int? minDurationInMinutes = default, int? defaultDurationInMinutes = default, int? minCycles = default, int? timeGranularityInMinutes = default, bool? allowMultipleMaintenanceWindowsPerCycle = default)
+        public static MaintenanceWindowOptionData MaintenanceWindowOptionData(bool? isEnabled = default, IEnumerable<MaintenanceWindowTimeRange> maintenanceWindowCycles = default, int? minDurationInMinutes = default, int? defaultDurationInMinutes = default, int? minCycles = default, int? timeGranularityInMinutes = default, bool? allowMultipleMaintenanceWindowsPerCycle = default, string name = default)
         {
-            return new MaintenanceWindowOptionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                isEnabled is null && maintenanceWindowCycles is null && minDurationInMinutes is null && defaultDurationInMinutes is null && minCycles is null && timeGranularityInMinutes is null && allowMultipleMaintenanceWindowsPerCycle is null ? default : new MaintenanceWindowOptionsProperties(
-                    isEnabled,
-                    (maintenanceWindowCycles ?? new ChangeTrackingList<MaintenanceWindowTimeRange>()).ToList(),
-                    minDurationInMinutes,
-                    defaultDurationInMinutes,
-                    minCycles,
-                    timeGranularityInMinutes,
-                    allowMultipleMaintenanceWindowsPerCycle,
-                    default),
-                default);
+            return new MaintenanceWindowOptionData(isEnabled is null && maintenanceWindowCycles is null && minDurationInMinutes is null && defaultDurationInMinutes is null && minCycles is null && timeGranularityInMinutes is null && allowMultipleMaintenanceWindowsPerCycle is null ? default : new MaintenanceWindowOptionsProperties(
+                isEnabled,
+                (maintenanceWindowCycles ?? new ChangeTrackingList<MaintenanceWindowTimeRange>()).ToList(),
+                minDurationInMinutes,
+                defaultDurationInMinutes,
+                minCycles,
+                timeGranularityInMinutes,
+                allowMultipleMaintenanceWindowsPerCycle,
+                default), name, default);
         }
 
         /// <summary> Maintenance window time range. </summary>
@@ -5746,56 +4874,29 @@ namespace Azure.ResourceManager.Sql.Models
             return new MaintenanceWindowTimeRange(dayOfWeek, startTime, duration, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="timeRanges"> Gets the TimeRanges. </param>
+        /// <param name="name"></param>
         /// <returns> A new <see cref="Sql.MaintenanceWindowsData"/> instance for mocking. </returns>
-        public static MaintenanceWindowsData MaintenanceWindowsData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<MaintenanceWindowTimeRange> timeRanges = default)
+        public static MaintenanceWindowsData MaintenanceWindowsData(IEnumerable<MaintenanceWindowTimeRange> timeRanges = default, string name = default)
         {
-            return new MaintenanceWindowsData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                timeRanges is null ? default : new MaintenanceWindowsProperties((timeRanges ?? new ChangeTrackingList<MaintenanceWindowTimeRange>()).ToList(), default),
-                default);
+            return new MaintenanceWindowsData(timeRanges is null ? default : new MaintenanceWindowsProperties((timeRanges ?? new ChangeTrackingList<MaintenanceWindowTimeRange>()).ToList(), default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="state"> Specifies the state of the Advanced Threat Protection, whether it is enabled or disabled or a state has not been applied yet on the specific database or server. </param>
         /// <param name="createdOn"> Specifies the UTC creation time of the policy. </param>
+        /// <param name="name"> The name of the Advanced Threat Protection state. </param>
         /// <returns> A new <see cref="Sql.ManagedDatabaseAdvancedThreatProtectionData"/> instance for mocking. </returns>
-        public static ManagedDatabaseAdvancedThreatProtectionData ManagedDatabaseAdvancedThreatProtectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AdvancedThreatProtectionState? state = default, DateTimeOffset? createdOn = default)
+        public static ManagedDatabaseAdvancedThreatProtectionData ManagedDatabaseAdvancedThreatProtectionData(AdvancedThreatProtectionState? state = default, DateTimeOffset? createdOn = default, AdvancedThreatProtectionName name = default)
         {
-            return new ManagedDatabaseAdvancedThreatProtectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                state is null && createdOn is null ? default : new AdvancedThreatProtectionProperties(state.GetValueOrDefault(), createdOn, default),
-                default);
+            return new ManagedDatabaseAdvancedThreatProtectionData(state is null && createdOn is null ? default : new AdvancedThreatProtectionProperties(state.GetValueOrDefault(), createdOn, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="queryText"> Query text. </param>
+        /// <param name="name"></param>
         /// <returns> A new <see cref="Sql.ManagedInstanceQueryData"/> instance for mocking. </returns>
-        public static ManagedInstanceQueryData ManagedInstanceQueryData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string queryText = default)
+        public static ManagedInstanceQueryData ManagedInstanceQueryData(string queryText = default, string name = default)
         {
-            return new ManagedInstanceQueryData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                queryText is null ? default : new QueryProperties(queryText, default),
-                default);
+            return new ManagedInstanceQueryData(queryText is null ? default : new QueryProperties(queryText, default), name, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -5825,10 +4926,6 @@ namespace Azure.ResourceManager.Sql.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="restoreType"> Restore type. </param>
         /// <param name="status"> Restore status. </param>
         /// <param name="blockReason"> The reason why restore is in Blocked state. </param>
@@ -5851,39 +4948,34 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="diffBackupSets"> Diff backup sets. </param>
         /// <param name="logBackupSets"> Log backup sets. </param>
         /// <param name="unrestorableFileList"> Unrestorable files. </param>
+        /// <param name="name"> The name of the restore details to retrieve. </param>
         /// <returns> A new <see cref="Sql.ManagedDatabaseRestoreDetailData"/> instance for mocking. </returns>
-        public static ManagedDatabaseRestoreDetailData ManagedDatabaseRestoreDetailData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string restoreType = default, string status = default, string blockReason = default, string lastUploadedFileName = default, DateTimeOffset? lastUploadedFileOn = default, string lastRestoredFileName = default, DateTimeOffset? lastRestoredFileOn = default, int? completedPercent = default, int? currentRestoredSizeInMB = default, int? currentRestorePlanSizeInMB = default, string currentBackupType = default, string currentRestoringFileName = default, int? numberOfFilesFound = default, int? numberOfFilesQueued = default, int? numberOfFilesSkipped = default, int? numberOfFilesRestoring = default, int? numberOfFilesRestored = default, int? numberOfFilesUnrestorable = default, IEnumerable<ManagedDatabaseRestoreDetailBackupSetProperties> fullBackupSets = default, IEnumerable<ManagedDatabaseRestoreDetailBackupSetProperties> diffBackupSets = default, IEnumerable<ManagedDatabaseRestoreDetailBackupSetProperties> logBackupSets = default, IEnumerable<ManagedDatabaseRestoreDetailUnrestorableFileProperties> unrestorableFileList = default)
+        public static ManagedDatabaseRestoreDetailData ManagedDatabaseRestoreDetailData(string restoreType = default, string status = default, string blockReason = default, string lastUploadedFileName = default, DateTimeOffset? lastUploadedFileOn = default, string lastRestoredFileName = default, DateTimeOffset? lastRestoredFileOn = default, int? completedPercent = default, int? currentRestoredSizeInMB = default, int? currentRestorePlanSizeInMB = default, string currentBackupType = default, string currentRestoringFileName = default, int? numberOfFilesFound = default, int? numberOfFilesQueued = default, int? numberOfFilesSkipped = default, int? numberOfFilesRestoring = default, int? numberOfFilesRestored = default, int? numberOfFilesUnrestorable = default, IEnumerable<ManagedDatabaseRestoreDetailBackupSetProperties> fullBackupSets = default, IEnumerable<ManagedDatabaseRestoreDetailBackupSetProperties> diffBackupSets = default, IEnumerable<ManagedDatabaseRestoreDetailBackupSetProperties> logBackupSets = default, IEnumerable<ManagedDatabaseRestoreDetailUnrestorableFileProperties> unrestorableFileList = default, RestoreDetailsName name = default)
         {
-            return new ManagedDatabaseRestoreDetailData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                restoreType is null && status is null && blockReason is null && lastUploadedFileName is null && lastUploadedFileOn is null && lastRestoredFileName is null && lastRestoredFileOn is null && completedPercent is null && currentRestoredSizeInMB is null && currentRestorePlanSizeInMB is null && currentBackupType is null && currentRestoringFileName is null && numberOfFilesFound is null && numberOfFilesQueued is null && numberOfFilesSkipped is null && numberOfFilesRestoring is null && numberOfFilesRestored is null && numberOfFilesUnrestorable is null && fullBackupSets is null && diffBackupSets is null && logBackupSets is null && unrestorableFileList is null ? default : new ManagedDatabaseRestoreDetailsProperties(
-                    restoreType,
-                    status,
-                    blockReason,
-                    lastUploadedFileName,
-                    lastUploadedFileOn,
-                    lastRestoredFileName,
-                    lastRestoredFileOn,
-                    completedPercent,
-                    currentRestoredSizeInMB,
-                    currentRestorePlanSizeInMB,
-                    currentBackupType,
-                    currentRestoringFileName,
-                    numberOfFilesFound,
-                    numberOfFilesQueued,
-                    numberOfFilesSkipped,
-                    numberOfFilesRestoring,
-                    numberOfFilesRestored,
-                    numberOfFilesUnrestorable,
-                    (fullBackupSets ?? new ChangeTrackingList<ManagedDatabaseRestoreDetailBackupSetProperties>()).ToList(),
-                    (diffBackupSets ?? new ChangeTrackingList<ManagedDatabaseRestoreDetailBackupSetProperties>()).ToList(),
-                    (logBackupSets ?? new ChangeTrackingList<ManagedDatabaseRestoreDetailBackupSetProperties>()).ToList(),
-                    (unrestorableFileList ?? new ChangeTrackingList<ManagedDatabaseRestoreDetailUnrestorableFileProperties>()).ToList(),
-                    default),
-                default);
+            return new ManagedDatabaseRestoreDetailData(restoreType is null && status is null && blockReason is null && lastUploadedFileName is null && lastUploadedFileOn is null && lastRestoredFileName is null && lastRestoredFileOn is null && completedPercent is null && currentRestoredSizeInMB is null && currentRestorePlanSizeInMB is null && currentBackupType is null && currentRestoringFileName is null && numberOfFilesFound is null && numberOfFilesQueued is null && numberOfFilesSkipped is null && numberOfFilesRestoring is null && numberOfFilesRestored is null && numberOfFilesUnrestorable is null && fullBackupSets is null && diffBackupSets is null && logBackupSets is null && unrestorableFileList is null ? default : new ManagedDatabaseRestoreDetailsProperties(
+                restoreType,
+                status,
+                blockReason,
+                lastUploadedFileName,
+                lastUploadedFileOn,
+                lastRestoredFileName,
+                lastRestoredFileOn,
+                completedPercent,
+                currentRestoredSizeInMB,
+                currentRestorePlanSizeInMB,
+                currentBackupType,
+                currentRestoringFileName,
+                numberOfFilesFound,
+                numberOfFilesQueued,
+                numberOfFilesSkipped,
+                numberOfFilesRestoring,
+                numberOfFilesRestored,
+                numberOfFilesUnrestorable,
+                (fullBackupSets ?? new ChangeTrackingList<ManagedDatabaseRestoreDetailBackupSetProperties>()).ToList(),
+                (diffBackupSets ?? new ChangeTrackingList<ManagedDatabaseRestoreDetailBackupSetProperties>()).ToList(),
+                (logBackupSets ?? new ChangeTrackingList<ManagedDatabaseRestoreDetailBackupSetProperties>()).ToList(),
+                (unrestorableFileList ?? new ChangeTrackingList<ManagedDatabaseRestoreDetailUnrestorableFileProperties>()).ToList(),
+                default), name, default);
         }
 
         /// <summary> The managed database's restore details backup set properties. </summary>
@@ -5914,57 +5006,30 @@ namespace Azure.ResourceManager.Sql.Models
             return new ManagedDatabaseRestoreDetailUnrestorableFileProperties(name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="state"> Specifies the state of the transparent data encryption. </param>
+        /// <param name="name"> The name of the transparent data encryption configuration. </param>
         /// <returns> A new <see cref="Sql.ManagedTransparentDataEncryptionData"/> instance for mocking. </returns>
-        public static ManagedTransparentDataEncryptionData ManagedTransparentDataEncryptionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, TransparentDataEncryptionState? state = default)
+        public static ManagedTransparentDataEncryptionData ManagedTransparentDataEncryptionData(TransparentDataEncryptionState? state = default, TransparentDataEncryptionName name = default)
         {
-            return new ManagedTransparentDataEncryptionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                state is null ? default : new ManagedTransparentDataEncryptionProperties(state.GetValueOrDefault(), default),
-                default);
+            return new ManagedTransparentDataEncryptionData(state is null ? default : new ManagedTransparentDataEncryptionProperties(state.GetValueOrDefault(), default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="state"> Specifies the state of the Advanced Threat Protection, whether it is enabled or disabled or a state has not been applied yet on the specific database or server. </param>
         /// <param name="createdOn"> Specifies the UTC creation time of the policy. </param>
+        /// <param name="name"> The name of the Advanced Threat Protection state. </param>
         /// <returns> A new <see cref="Sql.ManagedInstanceAdvancedThreatProtectionData"/> instance for mocking. </returns>
-        public static ManagedInstanceAdvancedThreatProtectionData ManagedInstanceAdvancedThreatProtectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AdvancedThreatProtectionState? state = default, DateTimeOffset? createdOn = default)
+        public static ManagedInstanceAdvancedThreatProtectionData ManagedInstanceAdvancedThreatProtectionData(AdvancedThreatProtectionState? state = default, DateTimeOffset? createdOn = default, AdvancedThreatProtectionName name = default)
         {
-            return new ManagedInstanceAdvancedThreatProtectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                state is null && createdOn is null ? default : new AdvancedThreatProtectionProperties(state.GetValueOrDefault(), createdOn, default),
-                default);
+            return new ManagedInstanceAdvancedThreatProtectionData(state is null && createdOn is null ? default : new AdvancedThreatProtectionProperties(state.GetValueOrDefault(), createdOn, default), name, default);
         }
 
         /// <summary> A private link resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The private link resource group id. </param>
+        /// <param name="name"> The name of the private link resource. </param>
         /// <returns> A new <see cref="Sql.ManagedInstancePrivateLinkData"/> instance for mocking. </returns>
-        public static ManagedInstancePrivateLinkData ManagedInstancePrivateLinkData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ManagedInstancePrivateLinkProperties properties = default)
+        public static ManagedInstancePrivateLinkData ManagedInstancePrivateLinkData(ManagedInstancePrivateLinkProperties properties = default, string name = default)
         {
-            return new ManagedInstancePrivateLinkData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ManagedInstancePrivateLinkData(properties, name, default);
         }
 
         /// <summary> Properties of a private link resource. </summary>
@@ -5980,59 +5045,32 @@ namespace Azure.ResourceManager.Sql.Models
             return new ManagedInstancePrivateLinkProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="digestStorageEndpoint"> The digest storage endpoint, which must be either an Azure blob storage endpoint or an URI for Azure Confidential Ledger. </param>
         /// <param name="state"> Specifies the state of ledger digest upload. </param>
+        /// <param name="name"></param>
         /// <returns> A new <see cref="Sql.ManagedLedgerDigestUploadData"/> instance for mocking. </returns>
-        public static ManagedLedgerDigestUploadData ManagedLedgerDigestUploadData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string digestStorageEndpoint = default, ManagedLedgerDigestUploadsState? state = default)
+        public static ManagedLedgerDigestUploadData ManagedLedgerDigestUploadData(string digestStorageEndpoint = default, ManagedLedgerDigestUploadsState? state = default, ManagedLedgerDigestUploadsName name = default)
         {
-            return new ManagedLedgerDigestUploadData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                digestStorageEndpoint is null && state is null ? default : new ManagedLedgerDigestUploadsProperties(digestStorageEndpoint, state, default),
-                default);
+            return new ManagedLedgerDigestUploadData(digestStorageEndpoint is null && state is null ? default : new ManagedLedgerDigestUploadsProperties(digestStorageEndpoint, state, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="state"> Specifies the state of the Advanced Threat Protection, whether it is enabled or disabled or a state has not been applied yet on the specific database or server. </param>
         /// <param name="createdOn"> Specifies the UTC creation time of the policy. </param>
+        /// <param name="name"> The name of the Advanced Threat Protection state. </param>
         /// <returns> A new <see cref="Sql.ServerAdvancedThreatProtectionData"/> instance for mocking. </returns>
-        public static ServerAdvancedThreatProtectionData ServerAdvancedThreatProtectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AdvancedThreatProtectionState? state = default, DateTimeOffset? createdOn = default)
+        public static ServerAdvancedThreatProtectionData ServerAdvancedThreatProtectionData(AdvancedThreatProtectionState? state = default, DateTimeOffset? createdOn = default, AdvancedThreatProtectionName name = default)
         {
-            return new ServerAdvancedThreatProtectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                state is null && createdOn is null ? default : new AdvancedThreatProtectionProperties(state.GetValueOrDefault(), createdOn, default),
-                default);
+            return new ServerAdvancedThreatProtectionData(state is null && createdOn is null ? default : new AdvancedThreatProtectionProperties(state.GetValueOrDefault(), createdOn, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="desiredState"> Automatic tuning desired state. </param>
         /// <param name="actualState"> Automatic tuning actual state. </param>
         /// <param name="options"> Automatic tuning options definition. </param>
+        /// <param name="name"></param>
         /// <returns> A new <see cref="Sql.SqlServerAutomaticTuningData"/> instance for mocking. </returns>
-        public static SqlServerAutomaticTuningData SqlServerAutomaticTuningData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AutomaticTuningServerMode? desiredState = default, AutomaticTuningServerMode? actualState = default, IDictionary<string, AutomaticTuningServerOptions> options = default)
+        public static SqlServerAutomaticTuningData SqlServerAutomaticTuningData(AutomaticTuningServerMode? desiredState = default, AutomaticTuningServerMode? actualState = default, IDictionary<string, AutomaticTuningServerOptions> options = default, string name = default)
         {
-            return new SqlServerAutomaticTuningData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                desiredState is null && actualState is null && options is null ? default : new AutomaticTuningServerProperties(desiredState, actualState, options ?? new ChangeTrackingDictionary<string, AutomaticTuningServerOptions>(), default),
-                default);
+            return new SqlServerAutomaticTuningData(desiredState is null && actualState is null && options is null ? default : new AutomaticTuningServerProperties(desiredState, actualState, options ?? new ChangeTrackingDictionary<string, AutomaticTuningServerOptions>(), default), name, default);
         }
 
         /// <summary> Automatic tuning properties for individual advisors. </summary>
@@ -6046,39 +5084,21 @@ namespace Azure.ResourceManager.Sql.Models
             return new AutomaticTuningServerOptions(desiredState, actualState, reasonCode, reasonDesc, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="state"> The state of Sql Agent. </param>
+        /// <param name="name"></param>
         /// <returns> A new <see cref="Sql.SqlAgentConfigurationData"/> instance for mocking. </returns>
-        public static SqlAgentConfigurationData SqlAgentConfigurationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SqlAgentConfigurationPropertiesState? state = default)
+        public static SqlAgentConfigurationData SqlAgentConfigurationData(SqlAgentConfigurationPropertiesState? state = default, string name = default)
         {
-            return new SqlAgentConfigurationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                state is null ? default : new SqlAgentConfigurationProperties(state, default),
-                default);
+            return new SqlAgentConfigurationData(state is null ? default : new SqlAgentConfigurationProperties(state, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="state"> Specifies the state of the transparent data encryption. </param>
         /// <param name="scanState"> Specifies the encryption scan state of the transparent data encryption. </param>
+        /// <param name="name"> The name of the transparent data encryption configuration. </param>
         /// <returns> A new <see cref="Sql.LogicalDatabaseTransparentDataEncryptionData"/> instance for mocking. </returns>
-        public static LogicalDatabaseTransparentDataEncryptionData LogicalDatabaseTransparentDataEncryptionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, TransparentDataEncryptionState? state = default, TransparentDataEncryptionScanState? scanState = default)
+        public static LogicalDatabaseTransparentDataEncryptionData LogicalDatabaseTransparentDataEncryptionData(TransparentDataEncryptionState? state = default, TransparentDataEncryptionScanState? scanState = default, TransparentDataEncryptionName name = default)
         {
-            return new LogicalDatabaseTransparentDataEncryptionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                state is null && scanState is null ? default : new TransparentDataEncryptionProperties(state.GetValueOrDefault(), scanState, default),
-                default);
+            return new LogicalDatabaseTransparentDataEncryptionData(state is null && scanState is null ? default : new TransparentDataEncryptionProperties(state.GetValueOrDefault(), scanState, default), name, default);
         }
 
         /// <summary> The location capability. </summary>
@@ -6698,10 +5718,10 @@ namespace Azure.ResourceManager.Sql.Models
         }
 
         /// <summary> Database, Server or Elastic Pool Recommended Action. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of Database Recommended Action. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Resource kind. </param>
         /// <param name="location"> Resource location. </param>
         /// <param name="recommendationReason"> Gets the reason for recommending this action. e.g., DuplicateIndex. </param>
@@ -6731,39 +5751,31 @@ namespace Azure.ResourceManager.Sql.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static RecommendedActionData RecommendedActionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, AzureLocation? location, string recommendationReason, DateTimeOffset? validSince, DateTimeOffset? lastRefresh, RecommendedActionStateInfo state, bool? isExecutableAction, bool? isRevertableAction, bool? isArchivedAction, DateTimeOffset? executeActionStartOn, TimeSpan? executeActionDuration, DateTimeOffset? revertActionStartOn, TimeSpan? revertActionDuration, RecommendedActionInitiatedBy? executeActionInitiatedBy, DateTimeOffset? executeActionInitiatedOn, RecommendedActionInitiatedBy? revertActionInitiatedBy, DateTimeOffset? revertActionInitiatedOn, int? score, RecommendedActionImplementationInfo implementationDetails, RecommendedActionErrorInfo errorDetails, IEnumerable<RecommendedActionImpactRecord> estimatedImpact, IEnumerable<RecommendedActionImpactRecord> observedImpact, IEnumerable<RecommendedActionMetricInfo> timeSeries, IEnumerable<string> linkedObjects, IReadOnlyDictionary<string, string> additionalDetails)
         {
-            return new RecommendedActionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                recommendationReason is null && validSince is null && lastRefresh is null && state is null && isExecutableAction is null && isRevertableAction is null && isArchivedAction is null && executeActionDuration is null && revertActionDuration is null && executeActionInitiatedBy is null && executeActionInitiatedOn is null && revertActionInitiatedBy is null && revertActionInitiatedOn is null && score is null && implementationDetails is null && errorDetails is null && estimatedImpact is null && observedImpact is null && timeSeries is null && linkedObjects is null ? default : new RecommendedActionProperties(
-                    recommendationReason,
-                    validSince,
-                    lastRefresh,
-                    state,
-                    isExecutableAction,
-                    isRevertableAction,
-                    isArchivedAction,
-                    default,
-                    executeActionDuration,
-                    default,
-                    revertActionDuration,
-                    executeActionInitiatedBy,
-                    executeActionInitiatedOn,
-                    revertActionInitiatedBy,
-                    revertActionInitiatedOn,
-                    score,
-                    implementationDetails,
-                    errorDetails,
-                    (estimatedImpact ?? new ChangeTrackingList<RecommendedActionImpactRecord>()).ToList(),
-                    (observedImpact ?? new ChangeTrackingList<RecommendedActionImpactRecord>()).ToList(),
-                    (timeSeries ?? new ChangeTrackingList<RecommendedActionMetricInfo>()).ToList(),
-                    (linkedObjects ?? new ChangeTrackingList<string>()).ToList(),
-                    default,
-                    default),
-                kind,
-                location,
-                default);
+            return new RecommendedActionData(recommendationReason is null && validSince is null && lastRefresh is null && state is null && isExecutableAction is null && isRevertableAction is null && isArchivedAction is null && executeActionDuration is null && revertActionDuration is null && executeActionInitiatedBy is null && executeActionInitiatedOn is null && revertActionInitiatedBy is null && revertActionInitiatedOn is null && score is null && implementationDetails is null && errorDetails is null && estimatedImpact is null && observedImpact is null && timeSeries is null && linkedObjects is null ? default : new RecommendedActionProperties(
+                recommendationReason,
+                validSince,
+                lastRefresh,
+                state,
+                isExecutableAction,
+                isRevertableAction,
+                isArchivedAction,
+                default,
+                executeActionDuration,
+                default,
+                revertActionDuration,
+                executeActionInitiatedBy,
+                executeActionInitiatedOn,
+                revertActionInitiatedBy,
+                revertActionInitiatedOn,
+                score,
+                implementationDetails,
+                errorDetails,
+                (estimatedImpact ?? new ChangeTrackingList<RecommendedActionImpactRecord>()).ToList(),
+                (observedImpact ?? new ChangeTrackingList<RecommendedActionImpactRecord>()).ToList(),
+                (timeSeries ?? new ChangeTrackingList<RecommendedActionMetricInfo>()).ToList(),
+                (linkedObjects ?? new ChangeTrackingList<string>()).ToList(),
+                default,
+                default), name, kind, location, default);
         }
 
         /// <summary> The managed instance virtual cores capability. </summary>
@@ -6813,30 +5825,24 @@ namespace Azure.ResourceManager.Sql.Models
         }
 
         /// <summary> A short term retention policy. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="retentionDays"> The backup retention period in days. This is how many days Point-in-Time Restore will be supported. </param>
         /// <param name="diffBackupIntervalInHours"> The differential backup interval in hours. This is how many interval hours between each differential backup will be supported. This is only applicable to live databases but not dropped databases. </param>
         /// <returns> A new <see cref="Sql.BackupShortTermRetentionPolicyData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static BackupShortTermRetentionPolicyData BackupShortTermRetentionPolicyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, int? retentionDays, DiffBackupIntervalInHours? diffBackupIntervalInHours)
         {
-            return new BackupShortTermRetentionPolicyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                retentionDays is null && diffBackupIntervalInHours is null ? default : new BackupShortTermRetentionPolicyProperties(retentionDays, diffBackupIntervalInHours, default, default, default),
-                default);
+            return new BackupShortTermRetentionPolicyData(retentionDays is null && diffBackupIntervalInHours is null ? default : new BackupShortTermRetentionPolicyProperties(retentionDays, diffBackupIntervalInHours, default, default, default), default, default);
         }
 
         /// <summary> A server blob auditing policy. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="isDevopsAuditEnabled">
         /// <b>Note:</b> This field will soon be deprecated. Going forward, use the dedicated Server DevOps Audit Settings APIs to configure DevOps audit. See:
         /// <list type="bullet"><item><description>[Server DevOps Audit Settings - Create Or Update](https://learn.microsoft.com/en-us/rest/api/sql/server-devops-audit-settings/create-or-update)</description></item><item><description>[Server DevOps Audit Settings - Get](https://learn.microsoft.com/en-us/rest/api/sql/server-devops-audit-settings/get)</description></item></list>
@@ -6931,33 +5937,27 @@ namespace Azure.ResourceManager.Sql.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static SqlServerBlobAuditingPolicyData SqlServerBlobAuditingPolicyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, bool? isDevopsAuditEnabled, int? retentionDays, IEnumerable<string> auditActionsAndGroups, bool? isStorageSecondaryKeyInUse, bool? isAzureMonitorTargetEnabled, int? queueDelayMs, bool? isManagedIdentityInUse, BlobAuditingPolicyState? state, string storageEndpoint, string storageAccountAccessKey, Guid? storageAccountSubscriptionId)
         {
-            return new SqlServerBlobAuditingPolicyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                isDevopsAuditEnabled is null && retentionDays is null && auditActionsAndGroups is null && isStorageSecondaryKeyInUse is null && isAzureMonitorTargetEnabled is null && queueDelayMs is null && isManagedIdentityInUse is null && state is null && storageEndpoint is null && storageAccountAccessKey is null && storageAccountSubscriptionId is null ? default : new ServerBlobAuditingPolicyProperties(
-                    isDevopsAuditEnabled,
-                    retentionDays,
-                    (auditActionsAndGroups ?? new ChangeTrackingList<string>()).ToList(),
-                    isStorageSecondaryKeyInUse,
-                    isAzureMonitorTargetEnabled,
-                    queueDelayMs,
-                    isManagedIdentityInUse,
-                    default,
-                    state.GetValueOrDefault(),
-                    storageEndpoint,
-                    storageAccountAccessKey,
-                    storageAccountSubscriptionId,
-                    default),
-                default);
+            return new SqlServerBlobAuditingPolicyData(isDevopsAuditEnabled is null && retentionDays is null && auditActionsAndGroups is null && isStorageSecondaryKeyInUse is null && isAzureMonitorTargetEnabled is null && queueDelayMs is null && isManagedIdentityInUse is null && state is null && storageEndpoint is null && storageAccountAccessKey is null && storageAccountSubscriptionId is null ? default : new ServerBlobAuditingPolicyProperties(
+                isDevopsAuditEnabled,
+                retentionDays,
+                (auditActionsAndGroups ?? new ChangeTrackingList<string>()).ToList(),
+                isStorageSecondaryKeyInUse,
+                isAzureMonitorTargetEnabled,
+                queueDelayMs,
+                isManagedIdentityInUse,
+                default,
+                state.GetValueOrDefault(),
+                storageEndpoint,
+                storageAccountAccessKey,
+                storageAccountSubscriptionId,
+                default), name, default);
         }
 
         /// <summary> A database blob auditing policy. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Resource kind. </param>
         /// <param name="retentionDays"> Specifies the number of days to keep in the audit logs in the storage account. </param>
         /// <param name="auditActionsAndGroups">
@@ -7041,33 +6041,26 @@ namespace Azure.ResourceManager.Sql.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static SqlDatabaseBlobAuditingPolicyData SqlDatabaseBlobAuditingPolicyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, int? retentionDays, IEnumerable<string> auditActionsAndGroups, bool? isStorageSecondaryKeyInUse, bool? isAzureMonitorTargetEnabled, int? queueDelayMs, bool? isManagedIdentityInUse, BlobAuditingPolicyState? state, string storageEndpoint, string storageAccountAccessKey, Guid? storageAccountSubscriptionId)
         {
-            return new SqlDatabaseBlobAuditingPolicyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                retentionDays is null && auditActionsAndGroups is null && isStorageSecondaryKeyInUse is null && isAzureMonitorTargetEnabled is null && queueDelayMs is null && isManagedIdentityInUse is null && state is null && storageEndpoint is null && storageAccountAccessKey is null && storageAccountSubscriptionId is null ? default : new DatabaseBlobAuditingPolicyProperties(
-                    retentionDays,
-                    (auditActionsAndGroups ?? new ChangeTrackingList<string>()).ToList(),
-                    isStorageSecondaryKeyInUse,
-                    isAzureMonitorTargetEnabled,
-                    queueDelayMs,
-                    isManagedIdentityInUse,
-                    default,
-                    state.GetValueOrDefault(),
-                    storageEndpoint,
-                    storageAccountAccessKey,
-                    storageAccountSubscriptionId,
-                    default),
-                kind,
-                default);
+            return new SqlDatabaseBlobAuditingPolicyData(retentionDays is null && auditActionsAndGroups is null && isStorageSecondaryKeyInUse is null && isAzureMonitorTargetEnabled is null && queueDelayMs is null && isManagedIdentityInUse is null && state is null && storageEndpoint is null && storageAccountAccessKey is null && storageAccountSubscriptionId is null ? default : new DatabaseBlobAuditingPolicyProperties(
+                retentionDays,
+                (auditActionsAndGroups ?? new ChangeTrackingList<string>()).ToList(),
+                isStorageSecondaryKeyInUse,
+                isAzureMonitorTargetEnabled,
+                queueDelayMs,
+                isManagedIdentityInUse,
+                default,
+                state.GetValueOrDefault(),
+                storageEndpoint,
+                storageAccountAccessKey,
+                storageAccountSubscriptionId,
+                default), name, kind, default);
         }
 
         /// <summary> An extended database blob auditing policy. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="predicateExpression"> Specifies condition of where clause when creating an audit. </param>
         /// <param name="retentionDays"> Specifies the number of days to keep in the audit logs in the storage account. </param>
         /// <param name="auditActionsAndGroups">
@@ -7151,33 +6144,27 @@ namespace Azure.ResourceManager.Sql.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static ExtendedDatabaseBlobAuditingPolicyData ExtendedDatabaseBlobAuditingPolicyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string predicateExpression, int? retentionDays, IEnumerable<string> auditActionsAndGroups, bool? isStorageSecondaryKeyInUse, bool? isAzureMonitorTargetEnabled, int? queueDelayMs, bool? isManagedIdentityInUse, BlobAuditingPolicyState? state, string storageEndpoint, string storageAccountAccessKey, Guid? storageAccountSubscriptionId)
         {
-            return new ExtendedDatabaseBlobAuditingPolicyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                predicateExpression is null && retentionDays is null && auditActionsAndGroups is null && isStorageSecondaryKeyInUse is null && isAzureMonitorTargetEnabled is null && queueDelayMs is null && isManagedIdentityInUse is null && state is null && storageEndpoint is null && storageAccountAccessKey is null && storageAccountSubscriptionId is null ? default : new ExtendedDatabaseBlobAuditingPolicyProperties(
-                    predicateExpression,
-                    retentionDays,
-                    (auditActionsAndGroups ?? new ChangeTrackingList<string>()).ToList(),
-                    isStorageSecondaryKeyInUse,
-                    isAzureMonitorTargetEnabled,
-                    queueDelayMs,
-                    isManagedIdentityInUse,
-                    default,
-                    state.GetValueOrDefault(),
-                    storageEndpoint,
-                    storageAccountAccessKey,
-                    storageAccountSubscriptionId,
-                    default),
-                default);
+            return new ExtendedDatabaseBlobAuditingPolicyData(predicateExpression is null && retentionDays is null && auditActionsAndGroups is null && isStorageSecondaryKeyInUse is null && isAzureMonitorTargetEnabled is null && queueDelayMs is null && isManagedIdentityInUse is null && state is null && storageEndpoint is null && storageAccountAccessKey is null && storageAccountSubscriptionId is null ? default : new ExtendedDatabaseBlobAuditingPolicyProperties(
+                predicateExpression,
+                retentionDays,
+                (auditActionsAndGroups ?? new ChangeTrackingList<string>()).ToList(),
+                isStorageSecondaryKeyInUse,
+                isAzureMonitorTargetEnabled,
+                queueDelayMs,
+                isManagedIdentityInUse,
+                default,
+                state.GetValueOrDefault(),
+                storageEndpoint,
+                storageAccountAccessKey,
+                storageAccountSubscriptionId,
+                default), name, default);
         }
 
         /// <summary> An extended server blob auditing policy. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="isDevopsAuditEnabled">
         /// <b>Note:</b> This field will soon be deprecated. Going forward, use the dedicated Server DevOps Audit Settings APIs to configure DevOps audit. See:
         /// <list type="bullet"><item><description>[Server DevOps Audit Settings - Create Or Update](https://learn.microsoft.com/en-us/rest/api/sql/server-devops-audit-settings/create-or-update)</description></item><item><description>[Server DevOps Audit Settings - Get](https://learn.microsoft.com/en-us/rest/api/sql/server-devops-audit-settings/get)</description></item></list>
@@ -7273,34 +6260,42 @@ namespace Azure.ResourceManager.Sql.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static ExtendedServerBlobAuditingPolicyData ExtendedServerBlobAuditingPolicyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, bool? isDevopsAuditEnabled, string predicateExpression, int? retentionDays, IEnumerable<string> auditActionsAndGroups, bool? isStorageSecondaryKeyInUse, bool? isAzureMonitorTargetEnabled, int? queueDelayMs, bool? isManagedIdentityInUse, BlobAuditingPolicyState? state, string storageEndpoint, string storageAccountAccessKey, Guid? storageAccountSubscriptionId)
         {
-            return new ExtendedServerBlobAuditingPolicyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                isDevopsAuditEnabled is null && predicateExpression is null && retentionDays is null && auditActionsAndGroups is null && isStorageSecondaryKeyInUse is null && isAzureMonitorTargetEnabled is null && queueDelayMs is null && isManagedIdentityInUse is null && state is null && storageEndpoint is null && storageAccountAccessKey is null && storageAccountSubscriptionId is null ? default : new ExtendedServerBlobAuditingPolicyProperties(
-                    isDevopsAuditEnabled,
-                    predicateExpression,
-                    retentionDays,
-                    (auditActionsAndGroups ?? new ChangeTrackingList<string>()).ToList(),
-                    isStorageSecondaryKeyInUse,
-                    isAzureMonitorTargetEnabled,
-                    queueDelayMs,
-                    isManagedIdentityInUse,
-                    default,
-                    state.GetValueOrDefault(),
-                    storageEndpoint,
-                    storageAccountAccessKey,
-                    storageAccountSubscriptionId,
-                    default),
-                default);
+            return new ExtendedServerBlobAuditingPolicyData(isDevopsAuditEnabled is null && predicateExpression is null && retentionDays is null && auditActionsAndGroups is null && isStorageSecondaryKeyInUse is null && isAzureMonitorTargetEnabled is null && queueDelayMs is null && isManagedIdentityInUse is null && state is null && storageEndpoint is null && storageAccountAccessKey is null && storageAccountSubscriptionId is null ? default : new ExtendedServerBlobAuditingPolicyProperties(
+                isDevopsAuditEnabled,
+                predicateExpression,
+                retentionDays,
+                (auditActionsAndGroups ?? new ChangeTrackingList<string>()).ToList(),
+                isStorageSecondaryKeyInUse,
+                isAzureMonitorTargetEnabled,
+                queueDelayMs,
+                isManagedIdentityInUse,
+                default,
+                state.GetValueOrDefault(),
+                storageEndpoint,
+                storageAccountAccessKey,
+                storageAccountSubscriptionId,
+                default), name, default);
+        }
+
+        /// <summary> A database Advanced Threat Protection. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="state"> Specifies the state of the Advanced Threat Protection, whether it is enabled or disabled or a state has not been applied yet on the specific database or server. </param>
+        /// <param name="createdOn"> Specifies the UTC creation time of the policy. </param>
+        /// <returns> A new <see cref="Sql.DatabaseAdvancedThreatProtectionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DatabaseAdvancedThreatProtectionData DatabaseAdvancedThreatProtectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AdvancedThreatProtectionState? state, DateTimeOffset? createdOn)
+        {
+            return new DatabaseAdvancedThreatProtectionData(state is null && createdOn is null ? default : new AdvancedThreatProtectionProperties(state.GetValueOrDefault(), createdOn, default), default, default);
         }
 
         /// <summary> Database, Server or Elastic Pool Advisor. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the Database Advisor. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Resource kind. </param>
         /// <param name="location"> Resource location. </param>
         /// <param name="advisorStatus"> Gets the status of availability of this advisor to customers. Possible values are 'GA', 'PublicPreview', 'LimitedPublicPreview' and 'PrivatePreview'. </param>
@@ -7313,22 +6308,45 @@ namespace Azure.ResourceManager.Sql.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static SqlAdvisorData SqlAdvisorData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, AzureLocation? location, SqlAdvisorStatus? advisorStatus, AutoExecuteStatus? autoExecuteStatus, AutoExecuteStatusInheritedFrom? autoExecuteStatusInheritedFrom, string recommendationsStatus, DateTimeOffset? lastCheckedOn, IEnumerable<RecommendedActionData> recommendedActions)
         {
-            return new SqlAdvisorData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                advisorStatus is null && autoExecuteStatus is null && autoExecuteStatusInheritedFrom is null && recommendationsStatus is null && lastCheckedOn is null && recommendedActions is null ? default : new AdvisorProperties(
-                    advisorStatus,
-                    autoExecuteStatus.GetValueOrDefault(),
-                    autoExecuteStatusInheritedFrom,
-                    recommendationsStatus,
-                    lastCheckedOn,
-                    (recommendedActions ?? new ChangeTrackingList<RecommendedActionData>()).ToList(),
-                    default),
-                kind,
-                location,
-                default);
+            return new SqlAdvisorData(advisorStatus is null && autoExecuteStatus is null && autoExecuteStatusInheritedFrom is null && recommendationsStatus is null && lastCheckedOn is null && recommendedActions is null ? default : new AdvisorProperties(
+                advisorStatus,
+                autoExecuteStatus.GetValueOrDefault(),
+                autoExecuteStatusInheritedFrom,
+                recommendationsStatus,
+                lastCheckedOn,
+                (recommendedActions ?? new ChangeTrackingList<RecommendedActionData>()).ToList(),
+                default), name, kind, location, default);
+        }
+
+        /// <summary> Database-level Automatic Tuning. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="desiredState"> Automatic tuning desired state. </param>
+        /// <param name="actualState"> Automatic tuning actual state. </param>
+        /// <param name="options"> Automatic tuning options definition. </param>
+        /// <returns> A new <see cref="Sql.SqlDatabaseAutomaticTuningData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SqlDatabaseAutomaticTuningData SqlDatabaseAutomaticTuningData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AutomaticTuningMode? desiredState, AutomaticTuningMode? actualState, IDictionary<string, AutomaticTuningOptions> options)
+        {
+            return new SqlDatabaseAutomaticTuningData(desiredState is null && actualState is null && options is null ? default : new DatabaseAutomaticTuningProperties(desiredState, actualState, options ?? new ChangeTrackingDictionary<string, AutomaticTuningOptions>(), default), name, default);
+        }
+
+        /// <summary> A database column resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the column. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="columnType"> The column data type. </param>
+        /// <param name="temporalType"> The table temporal type. </param>
+        /// <param name="isMemoryOptimized"> Whether or not the column belongs to a memory optimized table. </param>
+        /// <param name="isComputed"> Whether or not the column is computed. </param>
+        /// <returns> A new <see cref="Sql.DatabaseColumnData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DatabaseColumnData DatabaseColumnData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SqlColumnDataType? columnType, TableTemporalType? temporalType, bool? isMemoryOptimized, bool? isComputed)
+        {
+            return new DatabaseColumnData(columnType is null && temporalType is null && isMemoryOptimized is null && isComputed is null ? default : new DatabaseColumnProperties(columnType, temporalType, isMemoryOptimized, isComputed, default), name, default);
         }
 
         /// <summary> An Import, Export, or PolybaseImport resource. </summary>
@@ -7373,10 +6391,10 @@ namespace Azure.ResourceManager.Sql.Models
         }
 
         /// <summary> A database resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the database. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="sku">
@@ -7477,10 +6495,6 @@ namespace Azure.ResourceManager.Sql.Models
         public static SqlDatabaseData SqlDatabaseData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, SqlSku sku, string kind, string managedBy, DatabaseIdentity identity, SqlDatabaseCreateMode? createMode, string collation, long? maxSizeBytes, SampleSchemaName? sampleName, ResourceIdentifier elasticPoolId, ResourceIdentifier sourceDatabaseId, SqlDatabaseStatus? status, Guid? databaseId, DateTimeOffset? createdOn, string currentServiceObjectiveName, string requestedServiceObjectiveName, AzureLocation? defaultSecondaryLocation, ResourceIdentifier failoverGroupId, DateTimeOffset? restorePointInTime, DateTimeOffset? sourceDatabaseDeletedOn, ResourceIdentifier recoveryServicesRecoveryPointId, ResourceIdentifier longTermRetentionBackupResourceId, ResourceIdentifier recoverableDatabaseId, ResourceIdentifier restorableDroppedDatabaseId, CatalogCollationType? catalogCollation, bool? isZoneRedundant, DatabaseLicenseType? licenseType, long? maxLogSizeBytes, DateTimeOffset? earliestRestoreOn, DatabaseReadScale? readScale, int? highAvailabilityReplicaCount, SecondaryType? secondaryType, SqlSku currentSku, int? autoPauseDelay, SqlBackupStorageRedundancy? currentBackupStorageRedundancy, SqlBackupStorageRedundancy? requestedBackupStorageRedundancy, double? minCapacity, DateTimeOffset? pausedOn, DateTimeOffset? resumedOn, ResourceIdentifier maintenanceConfigurationId, bool? isLedgerOn, bool? isInfraEncryptionEnabled, Guid? federatedClientId, IDictionary<string, SqlDatabaseKey> keys, string encryptionProtector, SqlAlwaysEncryptedEnclaveType? preferredEnclaveType, bool? useFreeLimit, FreeLimitExhaustionBehavior? freeLimitExhaustionBehavior, ResourceIdentifier sourceResourceId, bool? manualCutover, bool? performCutover, SqlAvailabilityZoneType? availabilityZone, bool? encryptionProtectorAutoRotation)
         {
             return new SqlDatabaseData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 createMode is null && collation is null && maxSizeBytes is null && sampleName is null && elasticPoolId is null && sourceDatabaseId is null && status is null && databaseId is null && createdOn is null && currentServiceObjectiveName is null && requestedServiceObjectiveName is null && defaultSecondaryLocation is null && failoverGroupId is null && restorePointInTime is null && sourceDatabaseDeletedOn is null && recoveryServicesRecoveryPointId is null && longTermRetentionBackupResourceId is null && recoverableDatabaseId is null && restorableDroppedDatabaseId is null && catalogCollation is null && isZoneRedundant is null && licenseType is null && maxLogSizeBytes is null && earliestRestoreOn is null && readScale is null && highAvailabilityReplicaCount is null && secondaryType is null && currentSku is null && autoPauseDelay is null && currentBackupStorageRedundancy is null && requestedBackupStorageRedundancy is null && minCapacity is null && pausedOn is null && resumedOn is null && maintenanceConfigurationId is null && isLedgerOn is null && isInfraEncryptionEnabled is null && federatedClientId is null && keys is null && encryptionProtector is null && preferredEnclaveType is null && useFreeLimit is null && freeLimitExhaustionBehavior is null && sourceResourceId is null && manualCutover is null && performCutover is null && availabilityZone is null && encryptionProtectorAutoRotation is null ? default : new DatabaseProperties(
@@ -7534,6 +6548,7 @@ namespace Azure.ResourceManager.Sql.Models
                     encryptionProtectorAutoRotation,
                     default,
                     default),
+                name,
                 sku,
                 kind,
                 managedBy,
@@ -7670,6 +6685,60 @@ namespace Azure.ResourceManager.Sql.Models
                 default), tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
+        /// <summary> A database schema resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the schema. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <returns> A new <see cref="Sql.DatabaseSchemaData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DatabaseSchemaData DatabaseSchemaData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData)
+        {
+            return new DatabaseSchemaData(name, default);
+        }
+
+        /// <summary> A database security alert policy. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="state"> Specifies the state of the policy, whether it is enabled or disabled or a policy has not been applied yet on the specific database. </param>
+        /// <param name="disabledAlerts"> Specifies an array of alerts that are disabled. Allowed values are: Sql_Injection, Sql_Injection_Vulnerability, Access_Anomaly, Data_Exfiltration, Unsafe_Action, Brute_Force. </param>
+        /// <param name="emailAddresses"> Specifies an array of e-mail addresses to which the alert is sent. </param>
+        /// <param name="sendToEmailAccountAdmins"> Specifies that the alert is sent to the account administrators. </param>
+        /// <param name="storageEndpoint"> Specifies the blob storage endpoint (e.g. https://MyAccount.blob.core.windows.net). This blob storage will hold all Threat Detection audit logs. </param>
+        /// <param name="storageAccountAccessKey"> Specifies the identifier key of the Threat Detection audit storage account. </param>
+        /// <param name="retentionDays"> Specifies the number of days to keep in the Threat Detection audit logs. </param>
+        /// <param name="createdOn"> Specifies the UTC creation time of the policy. </param>
+        /// <returns> A new <see cref="Sql.SqlDatabaseSecurityAlertPolicyData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SqlDatabaseSecurityAlertPolicyData SqlDatabaseSecurityAlertPolicyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SecurityAlertsPolicyState? state, IEnumerable<string> disabledAlerts, IEnumerable<string> emailAddresses, bool? sendToEmailAccountAdmins, string storageEndpoint, string storageAccountAccessKey, int? retentionDays, DateTimeOffset? createdOn)
+        {
+            return new SqlDatabaseSecurityAlertPolicyData(state is null && disabledAlerts is null && emailAddresses is null && sendToEmailAccountAdmins is null && storageEndpoint is null && storageAccountAccessKey is null && retentionDays is null && createdOn is null ? default : new SecurityAlertsPolicyProperties(
+                state.GetValueOrDefault(),
+                (disabledAlerts ?? new ChangeTrackingList<string>()).ToList(),
+                (emailAddresses ?? new ChangeTrackingList<string>()).ToList(),
+                sendToEmailAccountAdmins,
+                storageEndpoint,
+                storageAccountAccessKey,
+                retentionDays,
+                createdOn,
+                default), default, default);
+        }
+
+        /// <summary> A database sql vulnerability assessment baseline set. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="results"> The baseline set result. </param>
+        /// <returns> A new <see cref="Sql.SqlVulnerabilityAssessmentBaselineData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SqlVulnerabilityAssessmentBaselineData SqlVulnerabilityAssessmentBaselineData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, IList<IList<string>>> results)
+        {
+            return new SqlVulnerabilityAssessmentBaselineData(results is null ? default : new DatabaseSqlVulnerabilityAssessmentBaselineSetProperties(results ?? new ChangeTrackingDictionary<string, IList<IList<string>>>(), default), default, default);
+        }
+
         /// <summary> A database sql vulnerability assessment rule baseline list input. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
@@ -7688,6 +6757,19 @@ namespace Azure.ResourceManager.Sql.Models
                 systemData,
                 isLatestScan is null && results is null ? default : new DatabaseSqlVulnerabilityAssessmentRuleBaselineListInputProperties(isLatestScan.GetValueOrDefault(), results ?? new ChangeTrackingDictionary<string, IList<IList<string>>>(), default),
                 default);
+        }
+
+        /// <summary> A database sql vulnerability assessment rule baseline. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The vulnerability assessment rule ID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="results"> The rule baseline result. </param>
+        /// <returns> A new <see cref="Sql.SqlVulnerabilityAssessmentBaselineRuleData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SqlVulnerabilityAssessmentBaselineRuleData SqlVulnerabilityAssessmentBaselineRuleData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IEnumerable<IList<string>> results)
+        {
+            return new SqlVulnerabilityAssessmentBaselineRuleData(results is null ? default : new DatabaseSqlVulnerabilityAssessmentRuleBaselineProperties((results ?? new ChangeTrackingList<IList<string>>()).ToList(), default), name, default);
         }
 
         /// <summary> A database sql vulnerability assessment rule baseline input. </summary>
@@ -7710,11 +6792,185 @@ namespace Azure.ResourceManager.Sql.Models
                 default);
         }
 
+        /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The scan result id of the specific result to retrieve. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="ruleId"> SQL Vulnerability Assessment rule Id. </param>
+        /// <param name="status"> SQL Vulnerability Assessment rule result status. </param>
+        /// <param name="errorMessage"> SQL Vulnerability Assessment error message. </param>
+        /// <param name="isTrimmed"> SQL Vulnerability Assessment is the query results trimmed. </param>
+        /// <param name="queryResults"> SQL Vulnerability Assessment query results that was run. </param>
+        /// <param name="remediation"> SQL Vulnerability Assessment the remediation details. </param>
+        /// <param name="baselineAdjustedResult"> SQL Vulnerability Assessment rule result adjusted with baseline. </param>
+        /// <param name="ruleMetadata"> SQL Vulnerability Assessment rule metadata. </param>
+        /// <returns> A new <see cref="Sql.SqlVulnerabilityAssessmentScanResultData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SqlVulnerabilityAssessmentScanResultData SqlVulnerabilityAssessmentScanResultData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string ruleId, SqlVulnerabilityAssessmentRuleStatus? status, string errorMessage, bool? isTrimmed, IEnumerable<IList<string>> queryResults, SqlVulnerabilityAssessmentRemediation remediation, SqlVulnerabilityAssessmentBaselineAdjustedResult baselineAdjustedResult, SqlVulnerabilityAssessmentRuleMetadata ruleMetadata)
+        {
+            return new SqlVulnerabilityAssessmentScanResultData(ruleId is null && status is null && errorMessage is null && isTrimmed is null && queryResults is null && remediation is null && baselineAdjustedResult is null && ruleMetadata is null ? default : new SqlVulnerabilityAssessmentScanResultProperties(
+                ruleId,
+                status,
+                errorMessage,
+                isTrimmed,
+                (queryResults ?? new ChangeTrackingList<IList<string>>()).ToList(),
+                remediation,
+                baselineAdjustedResult,
+                ruleMetadata,
+                default), name, default);
+        }
+
+        /// <summary> A vulnerability assessment scan record. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The vulnerability assessment scan Id of the scan to retrieve. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="scanId"> The scan ID. </param>
+        /// <param name="triggerType"> The scan trigger type. </param>
+        /// <param name="state"> The scan status. </param>
+        /// <param name="startOn"></param>
+        /// <param name="endOn"></param>
+        /// <param name="errors"> The scan errors. </param>
+        /// <param name="server"> The server name. </param>
+        /// <param name="database"> The database name. </param>
+        /// <param name="sqlVersion"> The SQL version. </param>
+        /// <param name="highSeverityFailedRulesCount"> The number of failed rules with high severity. </param>
+        /// <param name="mediumSeverityFailedRulesCount"> The number of failed rules with medium severity. </param>
+        /// <param name="lowSeverityFailedRulesCount"> The number of failed rules with low severity. </param>
+        /// <param name="totalPassedRulesCount"> The number of total passed rules. </param>
+        /// <param name="totalFailedRulesCount"> The number of total failed rules. </param>
+        /// <param name="totalRulesCount"> The number of total rules assessed. </param>
+        /// <param name="isBaselineApplied"> Baseline created for this database, and has one or more rules. </param>
+        /// <param name="lastScanOn"> The last scan time. </param>
+        /// <returns> A new <see cref="Sql.SqlVulnerabilityAssessmentScanData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SqlVulnerabilityAssessmentScanData SqlVulnerabilityAssessmentScanData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string scanId, VulnerabilityAssessmentScanTriggerType? triggerType, VulnerabilityAssessmentScanState? state, DateTimeOffset? startOn, DateTimeOffset? endOn, IEnumerable<SqlVulnerabilityAssessmentScanError> errors, string server, string database, string sqlVersion, int? highSeverityFailedRulesCount, int? mediumSeverityFailedRulesCount, int? lowSeverityFailedRulesCount, int? totalPassedRulesCount, int? totalFailedRulesCount, int? totalRulesCount, bool? isBaselineApplied, DateTimeOffset? lastScanOn)
+        {
+            return new SqlVulnerabilityAssessmentScanData(scanId is null && triggerType is null && state is null && errors is null && server is null && database is null && sqlVersion is null && highSeverityFailedRulesCount is null && mediumSeverityFailedRulesCount is null && lowSeverityFailedRulesCount is null && totalPassedRulesCount is null && totalFailedRulesCount is null && totalRulesCount is null && isBaselineApplied is null && lastScanOn is null ? default : new SqlVulnerabilityAssessmentScanRecordProperties(
+                scanId,
+                triggerType,
+                state,
+                default,
+                default,
+                (errors ?? new ChangeTrackingList<SqlVulnerabilityAssessmentScanError>()).ToList(),
+                server,
+                database,
+                sqlVersion,
+                highSeverityFailedRulesCount,
+                mediumSeverityFailedRulesCount,
+                lowSeverityFailedRulesCount,
+                totalPassedRulesCount,
+                totalFailedRulesCount,
+                totalRulesCount,
+                isBaselineApplied,
+                lastScanOn,
+                default), name, default);
+        }
+
+        /// <summary> A SQL Vulnerability Assessment. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the SQL Vulnerability Assessment. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="state"> Specifies the state of the SQL Vulnerability Assessment, whether it is enabled or disabled or a state has not been applied yet on the specific database or server. </param>
+        /// <returns> A new <see cref="Sql.SqlVulnerabilityAssessmentData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SqlVulnerabilityAssessmentData SqlVulnerabilityAssessmentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SqlVulnerabilityAssessmentState? state)
+        {
+            return new SqlVulnerabilityAssessmentData(state is null ? default : new SqlVulnerabilityAssessmentPolicyProperties(state, default), name, default);
+        }
+
+        /// <summary> A database table resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the table. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="temporalType"> The table temporal type. </param>
+        /// <param name="isMemoryOptimized"> Whether or not the table is memory optimized. </param>
+        /// <returns> A new <see cref="Sql.DatabaseTableData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DatabaseTableData DatabaseTableData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, TableTemporalType? temporalType, bool? isMemoryOptimized)
+        {
+            return new DatabaseTableData(temporalType is null && isMemoryOptimized is null ? default : new DatabaseTableProperties(temporalType, isMemoryOptimized, default), name, default);
+        }
+
+        /// <summary> A database vulnerability assessment rule baseline. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the vulnerability assessment rule baseline (default implies a baseline on a database level rule and master for server level rule). </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="baselineResults"> The rule baseline result. </param>
+        /// <returns> A new <see cref="Sql.DatabaseVulnerabilityAssessmentRuleBaselineData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DatabaseVulnerabilityAssessmentRuleBaselineData DatabaseVulnerabilityAssessmentRuleBaselineData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IEnumerable<DatabaseVulnerabilityAssessmentRuleBaselineItem> baselineResults)
+        {
+            return new DatabaseVulnerabilityAssessmentRuleBaselineData(baselineResults is null ? default : new DatabaseVulnerabilityAssessmentRuleBaselineProperties((baselineResults ?? new ChangeTrackingList<DatabaseVulnerabilityAssessmentRuleBaselineItem>()).ToList(), default), name, default);
+        }
+
+        /// <summary> A database vulnerability assessment. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="storageContainerPath"> A blob storage container path to hold the scan results (e.g. https://myStorage.blob.core.windows.net/VaScans/).  It is required if server level vulnerability assessment policy doesn't set. </param>
+        /// <param name="storageContainerSasKey"> A shared access signature (SAS Key) that has write access to the blob container specified in 'storageContainerPath' parameter. If 'storageAccountAccessKey' isn't specified, StorageContainerSasKey is required. Applies only if the storage account is not behind a Vnet or a firewall. </param>
+        /// <param name="storageAccountAccessKey"> Specifies the identifier key of the storage account for vulnerability assessment scan results. If 'StorageContainerSasKey' isn't specified, storageAccountAccessKey is required. Applies only if the storage account is not behind a Vnet or a firewall. </param>
+        /// <param name="recurringScans"> The recurring scans settings. </param>
+        /// <returns> A new <see cref="Sql.DatabaseVulnerabilityAssessmentData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DatabaseVulnerabilityAssessmentData DatabaseVulnerabilityAssessmentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string storageContainerPath, string storageContainerSasKey, string storageAccountAccessKey, VulnerabilityAssessmentRecurringScansProperties recurringScans)
+        {
+            return new DatabaseVulnerabilityAssessmentData(storageContainerPath is null && storageContainerSasKey is null && storageAccountAccessKey is null && recurringScans is null ? default : new DatabaseVulnerabilityAssessmentProperties(storageContainerPath, storageContainerSasKey, storageAccountAccessKey, recurringScans, default), default, default);
+        }
+
+        /// <summary> A vulnerability assessment scan record. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The vulnerability assessment scan Id of the scan to retrieve. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="scanId"> The scan ID. </param>
+        /// <param name="triggerType"> The scan trigger type. </param>
+        /// <param name="state"> The scan status. </param>
+        /// <param name="startOn"></param>
+        /// <param name="endOn"></param>
+        /// <param name="errors"> The scan errors. </param>
+        /// <param name="storageContainerPath"> The scan results storage container path. </param>
+        /// <param name="numberOfFailedSecurityChecks"> The number of failed security checks. </param>
+        /// <returns> A new <see cref="Sql.VulnerabilityAssessmentScanRecordData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static VulnerabilityAssessmentScanRecordData VulnerabilityAssessmentScanRecordData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string scanId, VulnerabilityAssessmentScanTriggerType? triggerType, VulnerabilityAssessmentScanState? state, DateTimeOffset? startOn, DateTimeOffset? endOn, IEnumerable<VulnerabilityAssessmentScanError> errors, string storageContainerPath, int? numberOfFailedSecurityChecks)
+        {
+            return new VulnerabilityAssessmentScanRecordData(scanId is null && triggerType is null && state is null && errors is null && storageContainerPath is null && numberOfFailedSecurityChecks is null ? default : new VulnerabilityAssessmentScanRecordProperties(
+                scanId,
+                triggerType,
+                state,
+                default,
+                default,
+                (errors ?? new ChangeTrackingList<VulnerabilityAssessmentScanError>()).ToList(),
+                storageContainerPath,
+                numberOfFailedSecurityChecks,
+                default), name, default);
+        }
+
+        /// <summary> A database Vulnerability Assessment scan export resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="exportedReportLocation"> Location of the exported report (e.g. https://myStorage.blob.core.windows.net/VaScans/scans/serverName/databaseName/scan_scanId.xlsx). </param>
+        /// <returns> A new <see cref="Models.DatabaseVulnerabilityAssessmentScansExport"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DatabaseVulnerabilityAssessmentScansExport DatabaseVulnerabilityAssessmentScansExport(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string exportedReportLocation)
+        {
+            return new DatabaseVulnerabilityAssessmentScansExport(exportedReportLocation is null ? default : new DatabaseVulnerabilityAssessmentScanExportProperties(exportedReportLocation, default), default);
+        }
+
         /// <summary> A database data masking policy. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="location"> The location of the data masking policy. </param>
         /// <param name="kind"> The kind of Data Masking Policy. Metadata, used for Azure portal. </param>
         /// <param name="dataMaskingState"> The state of the data masking policy. </param>
@@ -7725,22 +6981,14 @@ namespace Azure.ResourceManager.Sql.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static DataMaskingPolicyData DataMaskingPolicyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AzureLocation? location, string kind, DataMaskingState? dataMaskingState, string exemptPrincipals, string applicationPrincipals, string maskingLevel)
         {
-            return new DataMaskingPolicyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                dataMaskingState is null && exemptPrincipals is null && applicationPrincipals is null && maskingLevel is null ? default : new DataMaskingPolicyProperties(dataMaskingState.GetValueOrDefault(), exemptPrincipals, applicationPrincipals, maskingLevel, default),
-                location,
-                kind,
-                default);
+            return new DataMaskingPolicyData(dataMaskingState is null && exemptPrincipals is null && applicationPrincipals is null && maskingLevel is null ? default : new DataMaskingPolicyProperties(dataMaskingState.GetValueOrDefault(), exemptPrincipals, applicationPrincipals, maskingLevel, default), default, location, kind, default);
         }
 
         /// <summary> A database data masking rule. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="location"> The location of the data masking rule. </param>
         /// <param name="kind"> The kind of Data Masking Rule. Metadata, used for Azure portal. </param>
         /// <param name="ruleId"> The rule Id. </param>
@@ -7759,35 +7007,40 @@ namespace Azure.ResourceManager.Sql.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static DataMaskingRule DataMaskingRule(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AzureLocation? location, string kind, string ruleId, DataMaskingRuleState? ruleState, string schemaName, string tableName, string columnName, string aliasName, DataMaskingFunction? maskingFunction, string numberFrom, string numberTo, string prefixSize, string suffixSize, string replacementString)
         {
-            return new DataMaskingRule(
-                id,
-                name,
-                resourceType,
-                systemData,
-                location,
-                kind,
-                ruleId is null && schemaName is null && tableName is null && columnName is null && aliasName is null && numberFrom is null && numberTo is null && prefixSize is null && suffixSize is null && replacementString is null ? default : new DataMaskingRuleProperties(
-                    ruleId,
-                    default,
-                    schemaName,
-                    tableName,
-                    columnName,
-                    aliasName,
-                    default,
-                    numberFrom,
-                    numberTo,
-                    prefixSize,
-                    suffixSize,
-                    replacementString,
-                    default),
-                default);
+            return new DataMaskingRule(location, kind, ruleId is null && schemaName is null && tableName is null && columnName is null && aliasName is null && numberFrom is null && numberTo is null && prefixSize is null && suffixSize is null && replacementString is null ? default : new DataMaskingRuleProperties(
+                ruleId,
+                default,
+                schemaName,
+                tableName,
+                columnName,
+                aliasName,
+                default,
+                numberFrom,
+                numberTo,
+                prefixSize,
+                suffixSize,
+                replacementString,
+                default), default);
+        }
+
+        /// <summary> User activities of a data warehouse. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="activeQueriesCount"> Count of running and suspended queries. </param>
+        /// <returns> A new <see cref="Sql.DataWarehouseUserActivityData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DataWarehouseUserActivityData DataWarehouseUserActivityData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, int? activeQueriesCount)
+        {
+            return new DataWarehouseUserActivityData(activeQueriesCount is null ? default : new DataWarehouseUserActivitiesProperties(activeQueriesCount, default), default, default);
         }
 
         /// <summary> A deleted server. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the deleted server. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="version"> The version of the deleted server. </param>
         /// <param name="deletedOn"> The deletion time of the deleted server. </param>
         /// <param name="originalId"> The original ID of the server before deletion. </param>
@@ -7796,27 +7049,21 @@ namespace Azure.ResourceManager.Sql.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static DeletedServerData DeletedServerData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string version, DateTimeOffset? deletedOn, ResourceIdentifier originalId, string fullyQualifiedDomainName)
         {
-            return new DeletedServerData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                version is null && deletedOn is null && originalId is null && fullyQualifiedDomainName is null ? default : new DeletedServerProperties(
-                    version,
-                    deletedOn,
-                    originalId,
-                    default,
-                    fullyQualifiedDomainName,
-                    default,
-                    default),
-                default);
+            return new DeletedServerData(version is null && deletedOn is null && originalId is null && fullyQualifiedDomainName is null ? default : new DeletedServerProperties(
+                version,
+                deletedOn,
+                originalId,
+                default,
+                fullyQualifiedDomainName,
+                default,
+                default), name, default);
         }
 
         /// <summary> Distributed availability group between box and Sql Managed Instance. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The distributed availability group name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="distributedAvailabilityGroupName"> Name of the distributed availability group. </param>
         /// <param name="distributedAvailabilityGroupId"> ID of the distributed availability group. </param>
         /// <param name="replicationMode"> Replication mode of the link. </param>
@@ -7832,36 +7079,30 @@ namespace Azure.ResourceManager.Sql.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static SqlDistributedAvailabilityGroupData SqlDistributedAvailabilityGroupData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string distributedAvailabilityGroupName, Guid? distributedAvailabilityGroupId, SqlReplicationModeType? replicationMode, SqlServerSideLinkRole? partnerLinkRole, string partnerAvailabilityGroupName, string partnerEndpoint, SqlServerSideLinkRole? instanceLinkRole, string instanceAvailabilityGroupName, SqlServerFailoverModeType? failoverMode, SeedingModeType? seedingMode, IEnumerable<DistributedAvailabilityGroupDatabase> databases)
         {
-            return new SqlDistributedAvailabilityGroupData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                distributedAvailabilityGroupName is null && distributedAvailabilityGroupId is null && replicationMode is null && partnerLinkRole is null && partnerAvailabilityGroupName is null && partnerEndpoint is null && instanceLinkRole is null && instanceAvailabilityGroupName is null && failoverMode is null && seedingMode is null && databases is null ? default : new DistributedAvailabilityGroupProperties(
-                    distributedAvailabilityGroupName,
-                    distributedAvailabilityGroupId,
-                    replicationMode,
-                    partnerLinkRole,
-                    partnerAvailabilityGroupName,
-                    partnerEndpoint,
-                    instanceLinkRole,
-                    instanceAvailabilityGroupName,
-                    failoverMode,
-                    seedingMode,
-                    default,
-                    default,
-                    default,
-                    default,
-                    (databases ?? new ChangeTrackingList<DistributedAvailabilityGroupDatabase>()).ToList(),
-                    default),
-                default);
+            return new SqlDistributedAvailabilityGroupData(distributedAvailabilityGroupName is null && distributedAvailabilityGroupId is null && replicationMode is null && partnerLinkRole is null && partnerAvailabilityGroupName is null && partnerEndpoint is null && instanceLinkRole is null && instanceAvailabilityGroupName is null && failoverMode is null && seedingMode is null && databases is null ? default : new DistributedAvailabilityGroupProperties(
+                distributedAvailabilityGroupName,
+                distributedAvailabilityGroupId,
+                replicationMode,
+                partnerLinkRole,
+                partnerAvailabilityGroupName,
+                partnerEndpoint,
+                instanceLinkRole,
+                instanceAvailabilityGroupName,
+                failoverMode,
+                seedingMode,
+                default,
+                default,
+                default,
+                default,
+                (databases ?? new ChangeTrackingList<DistributedAvailabilityGroupDatabase>()).ToList(),
+                default), name, default);
         }
 
         /// <summary> An elastic pool. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the elastic pool. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="sku">
@@ -7889,10 +7130,6 @@ namespace Azure.ResourceManager.Sql.Models
         public static ElasticPoolData ElasticPoolData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, SqlSku sku, string kind, ElasticPoolState? state, DateTimeOffset? createdOn, long? maxSizeBytes, double? minCapacity, ElasticPoolPerDatabaseSettings perDatabaseSettings, bool? isZoneRedundant, ElasticPoolLicenseType? licenseType, ResourceIdentifier maintenanceConfigurationId, int? highAvailabilityReplicaCount, int? autoPauseDelay, SqlAlwaysEncryptedEnclaveType? preferredEnclaveType, SqlAvailabilityZoneType? availabilityZone)
         {
             return new ElasticPoolData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 state is null && createdOn is null && maxSizeBytes is null && minCapacity is null && perDatabaseSettings is null && isZoneRedundant is null && licenseType is null && maintenanceConfigurationId is null && highAvailabilityReplicaCount is null && autoPauseDelay is null && preferredEnclaveType is null && availabilityZone is null ? default : new ElasticPoolProperties(
@@ -7910,16 +7147,17 @@ namespace Azure.ResourceManager.Sql.Models
                     availabilityZone,
                     default,
                     default),
+                name,
                 sku,
                 kind,
                 default);
         }
 
         /// <summary> The server encryption protector. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Kind of encryption protector. This is metadata used for the Azure portal experience. </param>
         /// <param name="location"> Resource location. </param>
         /// <param name="subregion"> Subregion of the encryption protector. </param>
@@ -7933,49 +7171,35 @@ namespace Azure.ResourceManager.Sql.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static EncryptionProtectorData EncryptionProtectorData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, AzureLocation? location, string subregion, string serverKeyName, SqlServerKeyType? serverKeyType, Uri uri, string thumbprint, bool? isAutoRotationEnabled, string keyVersion)
         {
-            return new EncryptionProtectorData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                subregion is null && serverKeyName is null && serverKeyType is null && uri is null && thumbprint is null && isAutoRotationEnabled is null && keyVersion is null ? default : new EncryptionProtectorProperties(
-                    subregion,
-                    serverKeyName,
-                    serverKeyType.GetValueOrDefault(),
-                    uri,
-                    thumbprint,
-                    isAutoRotationEnabled,
-                    keyVersion,
-                    default),
-                kind,
-                location,
-                default);
+            return new EncryptionProtectorData(subregion is null && serverKeyName is null && serverKeyType is null && uri is null && thumbprint is null && isAutoRotationEnabled is null && keyVersion is null ? default : new EncryptionProtectorProperties(
+                subregion,
+                serverKeyName,
+                serverKeyType.GetValueOrDefault(),
+                uri,
+                thumbprint,
+                isAutoRotationEnabled,
+                keyVersion,
+                default), default, kind, location, default);
         }
 
         /// <summary> Certificate used on an endpoint on the Managed Instance. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Type of the endpoint whose certificate the customer is looking for. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="publicBlob"> The certificate public blob. </param>
         /// <returns> A new <see cref="Sql.EndpointCertificateData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static EndpointCertificateData EndpointCertificateData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string publicBlob)
         {
-            return new EndpointCertificateData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                publicBlob is null ? default : new EndpointCertificateProperties(publicBlob, default, default),
-                default);
+            return new EndpointCertificateData(publicBlob is null ? default : new EndpointCertificateProperties(publicBlob, default, default), name, default);
         }
 
         /// <summary> A failover group. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the failover group. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="location"> Resource location. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="readWriteEndpoint"> Read-write endpoint of the failover group instance. </param>
@@ -7989,30 +7213,22 @@ namespace Azure.ResourceManager.Sql.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static FailoverGroupData FailoverGroupData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AzureLocation? location, IDictionary<string, string> tags, FailoverGroupReadWriteEndpoint readWriteEndpoint, FailoverGroupReadOnlyEndpoint readOnlyEndpoint, FailoverGroupReplicationRole? replicationRole, string replicationState, IEnumerable<PartnerServerInfo> partnerServers, IEnumerable<ResourceIdentifier> failoverDatabases, FailoverGroupDatabasesSecondaryType? secondaryType)
         {
-            return new FailoverGroupData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                readWriteEndpoint is null && readOnlyEndpoint is null && replicationRole is null && replicationState is null && partnerServers is null && failoverDatabases is null && secondaryType is null ? default : new FailoverGroupProperties(
-                    readWriteEndpoint,
-                    readOnlyEndpoint,
-                    replicationRole,
-                    replicationState,
-                    (partnerServers ?? new ChangeTrackingList<PartnerServerInfo>()).ToList(),
-                    (failoverDatabases ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
-                    secondaryType,
-                    default),
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                default);
+            return new FailoverGroupData(readWriteEndpoint is null && readOnlyEndpoint is null && replicationRole is null && replicationState is null && partnerServers is null && failoverDatabases is null && secondaryType is null ? default : new FailoverGroupProperties(
+                readWriteEndpoint,
+                readOnlyEndpoint,
+                replicationRole,
+                replicationState,
+                (partnerServers ?? new ChangeTrackingList<PartnerServerInfo>()).ToList(),
+                (failoverDatabases ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
+                secondaryType,
+                default), name, tags ?? new ChangeTrackingDictionary<string, string>(), location, default);
         }
 
         /// <summary> A Geo backup policy. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="location"> Backup policy location. </param>
         /// <param name="kind"> Kind of geo backup policy.  This is metadata used for the Azure portal experience. </param>
         /// <param name="geoBackupPolicyState"> The state of the geo backup policy. </param>
@@ -8021,22 +7237,14 @@ namespace Azure.ResourceManager.Sql.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static GeoBackupPolicyData GeoBackupPolicyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AzureLocation? location, string kind, GeoBackupPolicyState? geoBackupPolicyState, string storageType)
         {
-            return new GeoBackupPolicyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                geoBackupPolicyState is null && storageType is null ? default : new GeoBackupPolicyProperties(geoBackupPolicyState.GetValueOrDefault(), storageType, default),
-                location,
-                kind,
-                default);
+            return new GeoBackupPolicyData(geoBackupPolicyState is null && storageType is null ? default : new GeoBackupPolicyProperties(geoBackupPolicyState.GetValueOrDefault(), storageType, default), default, location, kind, default);
         }
 
         /// <summary> An instance failover group. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the failover group. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="secondaryType"> Type of the geo-secondary instance. Set 'Standby' if the instance is used as a DR option only. </param>
         /// <param name="readWriteEndpoint"> Read-write endpoint of the failover group instance. </param>
         /// <param name="readOnlyEndpointFailoverPolicy"> Failover policy of the read-only endpoint for the failover group. </param>
@@ -8048,28 +7256,61 @@ namespace Azure.ResourceManager.Sql.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static InstanceFailoverGroupData InstanceFailoverGroupData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, GeoSecondaryInstanceType? secondaryType, InstanceFailoverGroupReadWriteEndpoint readWriteEndpoint, ReadOnlyEndpointFailoverPolicy? readOnlyEndpointFailoverPolicy, InstanceFailoverGroupReplicationRole? replicationRole, string replicationState, IEnumerable<PartnerRegionInfo> partnerRegions, IEnumerable<ManagedInstancePairInfo> managedInstancePairs)
         {
-            return new InstanceFailoverGroupData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                secondaryType is null && readWriteEndpoint is null && readOnlyEndpointFailoverPolicy is null && replicationRole is null && replicationState is null && partnerRegions is null && managedInstancePairs is null ? default : new InstanceFailoverGroupProperties(
-                    secondaryType,
-                    readWriteEndpoint,
-                    readOnlyEndpointFailoverPolicy is null ? default : new InstanceFailoverGroupReadOnlyEndpoint(readOnlyEndpointFailoverPolicy, default),
-                    replicationRole,
-                    replicationState,
-                    (partnerRegions ?? new ChangeTrackingList<PartnerRegionInfo>()).ToList(),
-                    (managedInstancePairs ?? new ChangeTrackingList<ManagedInstancePairInfo>()).ToList(),
-                    default),
-                default);
+            return new InstanceFailoverGroupData(secondaryType is null && readWriteEndpoint is null && readOnlyEndpointFailoverPolicy is null && replicationRole is null && replicationState is null && partnerRegions is null && managedInstancePairs is null ? default : new InstanceFailoverGroupProperties(
+                secondaryType,
+                readWriteEndpoint,
+                readOnlyEndpointFailoverPolicy is null ? default : new InstanceFailoverGroupReadOnlyEndpoint(readOnlyEndpointFailoverPolicy, default),
+                replicationRole,
+                replicationState,
+                (partnerRegions ?? new ChangeTrackingList<PartnerRegionInfo>()).ToList(),
+                (managedInstancePairs ?? new ChangeTrackingList<ManagedInstancePairInfo>()).ToList(),
+                default), name, default);
+        }
+
+        /// <summary> A instance pool operation. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="instancePoolName"> The name of the instance pool the operation is being performed on. </param>
+        /// <param name="operation"> The name of operation. </param>
+        /// <param name="operationFriendlyName"> The friendly name of operation. </param>
+        /// <param name="percentComplete"> The percentage of the operation completed. </param>
+        /// <param name="startOn"></param>
+        /// <param name="state"> The operation state. </param>
+        /// <param name="errorCode"> The operation error code. </param>
+        /// <param name="errorDescription"> The operation error description. </param>
+        /// <param name="errorSeverity"> The operation error severity. </param>
+        /// <param name="errorType"> Error type (e.g. None, User). </param>
+        /// <param name="estimatedCompleteOn"> The estimated completion time of the operation. </param>
+        /// <param name="description"> The operation description. </param>
+        /// <param name="isCancellable"> Whether the operation can be cancelled. </param>
+        /// <returns> A new <see cref="Sql.SqlInstancePoolOperationData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SqlInstancePoolOperationData SqlInstancePoolOperationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string instancePoolName, string operation, string operationFriendlyName, int? percentComplete, DateTimeOffset? startOn, ManagementOperationState? state, int? errorCode, string errorDescription, int? errorSeverity, SqlInstancePoolOperationErrorType? errorType, DateTimeOffset? estimatedCompleteOn, string description, bool? isCancellable)
+        {
+            return new SqlInstancePoolOperationData(instancePoolName is null && operation is null && operationFriendlyName is null && percentComplete is null && state is null && errorCode is null && errorDescription is null && errorSeverity is null && errorType is null && estimatedCompleteOn is null && description is null && isCancellable is null ? default : new InstancePoolOperationProperties(
+                instancePoolName,
+                operation,
+                operationFriendlyName,
+                percentComplete,
+                default,
+                state,
+                errorCode,
+                errorDescription,
+                errorSeverity,
+                errorType,
+                estimatedCompleteOn,
+                description,
+                isCancellable,
+                default), default, default);
         }
 
         /// <summary> An Azure SQL instance pool. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the instance pool to be retrieved. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="sku"> The name and tier of the SKU. </param>
@@ -8083,10 +7324,6 @@ namespace Azure.ResourceManager.Sql.Models
         public static InstancePoolData InstancePoolData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, SqlSku sku, ResourceIdentifier subnetId, int? vCores, InstancePoolLicenseType? licenseType, string dnsZone, ResourceIdentifier maintenanceConfigurationId)
         {
             return new InstancePoolData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 subnetId is null && vCores is null && licenseType is null && dnsZone is null && maintenanceConfigurationId is null ? default : new InstancePoolProperties(
@@ -8096,6 +7333,7 @@ namespace Azure.ResourceManager.Sql.Models
                     dnsZone,
                     maintenanceConfigurationId,
                     default),
+                name,
                 sku,
                 default);
         }
@@ -8122,10 +7360,10 @@ namespace Azure.ResourceManager.Sql.Models
         }
 
         /// <summary> An Azure SQL job agent. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the job agent to be retrieved. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="sku"> The name and tier of the SKU. </param>
@@ -8137,23 +7375,191 @@ namespace Azure.ResourceManager.Sql.Models
         public static SqlServerJobAgentData SqlServerJobAgentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, SqlSku sku, JobAgentIdentity identity, ResourceIdentifier databaseId, JobAgentState? state)
         {
             return new SqlServerJobAgentData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 databaseId is null && state is null ? default : new JobAgentProperties(databaseId, state, default),
+                name,
                 sku,
                 identity,
                 default);
         }
 
+        /// <summary> A stored credential that can be used by a job to connect to target databases. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the credential. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="username"> The credential user name. </param>
+        /// <param name="password"> The credential password. </param>
+        /// <returns> A new <see cref="Sql.SqlServerJobCredentialData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SqlServerJobCredentialData SqlServerJobCredentialData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string username, string password)
+        {
+            return new SqlServerJobCredentialData(username is null && password is null ? default : new JobCredentialProperties(username, password, default), name, default);
+        }
+
+        /// <summary> An execution of a job. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The id of the job execution. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="jobVersion"> The job version number. </param>
+        /// <param name="stepName"> The job step name. </param>
+        /// <param name="stepId"> The job step id. </param>
+        /// <param name="jobExecutionId"> The unique identifier of the job execution. </param>
+        /// <param name="lifecycle"> The detailed state of the job execution. </param>
+        /// <param name="provisioningState"> The ARM provisioning state of the job execution. </param>
+        /// <param name="createOn"> The time that the job execution was created. </param>
+        /// <param name="startOn"></param>
+        /// <param name="endOn"></param>
+        /// <param name="currentAttempts"> Number of times the job execution has been attempted. </param>
+        /// <param name="currentAttemptStartOn"></param>
+        /// <param name="lastMessage"> The last status or error message. </param>
+        /// <param name="target"> The target that this execution is executed on. </param>
+        /// <returns> A new <see cref="Sql.SqlServerJobExecutionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SqlServerJobExecutionData SqlServerJobExecutionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, int? jobVersion, string stepName, int? stepId, Guid? jobExecutionId, JobExecutionLifecycle? lifecycle, JobExecutionProvisioningState? provisioningState, DateTimeOffset? createOn, DateTimeOffset? startOn, DateTimeOffset? endOn, int? currentAttempts, DateTimeOffset? currentAttemptStartOn, string lastMessage, JobExecutionTarget target)
+        {
+            return new SqlServerJobExecutionData(jobVersion is null && stepName is null && stepId is null && jobExecutionId is null && lifecycle is null && provisioningState is null && createOn is null && currentAttempts is null && lastMessage is null && target is null ? default : new JobExecutionProperties(
+                jobVersion,
+                stepName,
+                stepId,
+                jobExecutionId,
+                lifecycle,
+                provisioningState,
+                createOn,
+                default,
+                default,
+                currentAttempts,
+                default,
+                lastMessage,
+                target,
+                default), name, default);
+        }
+
+        /// <summary> A job. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the job to get. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="description"> User-defined description of the job. </param>
+        /// <param name="version"> The job version number. </param>
+        /// <param name="schedule"> Schedule properties of the job. </param>
+        /// <returns> A new <see cref="Sql.SqlServerJobData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SqlServerJobData SqlServerJobData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string description, int? version, SqlServerJobSchedule schedule)
+        {
+            return new SqlServerJobData(description is null && version is null && schedule is null ? default : new JobProperties(description, version, schedule, default), name, default);
+        }
+
+        /// <summary> A job step. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the job step. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="stepId"> The job step's index within the job. If not specified when creating the job step, it will be created as the last step. If not specified when updating the job step, the step id is not modified. </param>
+        /// <param name="targetGroup"> The resource ID of the target group that the job step will be executed on. </param>
+        /// <param name="credential"> The resource ID of the job credential that will be used to connect to the targets. </param>
+        /// <param name="action"> The action payload of the job step. </param>
+        /// <param name="output"> Output destination properties of the job step. </param>
+        /// <param name="executionOptions"> Execution options for the job step. </param>
+        /// <returns> A new <see cref="Sql.SqlServerJobStepData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SqlServerJobStepData SqlServerJobStepData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, int? stepId, string targetGroup, string credential, JobStepAction action, JobStepOutput output, JobStepExecutionOptions executionOptions)
+        {
+            return new SqlServerJobStepData(stepId is null && targetGroup is null && credential is null && action is null && output is null && executionOptions is null ? default : new JobStepProperties(
+                stepId,
+                targetGroup,
+                credential,
+                action,
+                output,
+                executionOptions,
+                default), name, default);
+        }
+
+        /// <summary> A group of job targets. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the target group. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="members"> Members of the target group. </param>
+        /// <returns> A new <see cref="Sql.SqlServerJobTargetGroupData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SqlServerJobTargetGroupData SqlServerJobTargetGroupData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IEnumerable<JobTarget> members)
+        {
+            return new SqlServerJobTargetGroupData(members is null ? default : new JobTargetGroupProperties((members ?? new ChangeTrackingList<JobTarget>()).ToList(), default), name, default);
+        }
+
+        /// <summary> A job version. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The version of the job to get. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <returns> A new <see cref="Sql.SqlServerJobVersionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SqlServerJobVersionData SqlServerJobVersionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData)
+        {
+            return new SqlServerJobVersionData(name, default);
+        }
+
+        /// <summary> Azure SQL Database ledger digest upload settings. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="digestStorageEndpoint"> The digest storage endpoint, which must be either an Azure blob storage endpoint or an URI for Azure Confidential Ledger. </param>
+        /// <param name="state"> Specifies the state of ledger digest upload. </param>
+        /// <returns> A new <see cref="Sql.LedgerDigestUploadData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static LedgerDigestUploadData LedgerDigestUploadData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string digestStorageEndpoint, LedgerDigestUploadsState? state)
+        {
+            return new LedgerDigestUploadData(digestStorageEndpoint is null && state is null ? default : new LedgerDigestUploadsProperties(digestStorageEndpoint, state, default), default, default);
+        }
+
+        /// <summary> A long term retention backup. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The backup name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="serverName"> The server name that the backup database belong to. </param>
+        /// <param name="serverCreateOn"> The create time of the server. </param>
+        /// <param name="databaseName"> The name of the database the backup belong to. </param>
+        /// <param name="databaseDeletedOn"> The delete time of the database. </param>
+        /// <param name="backupOn"> The time the backup was taken. </param>
+        /// <param name="backupExpireOn"></param>
+        /// <param name="backupStorageRedundancy"> The storage redundancy type of the backup. </param>
+        /// <param name="requestedBackupStorageRedundancy"> The storage redundancy type of the backup. </param>
+        /// <param name="isBackupImmutable"> The setting whether the LTR backup is immutable. </param>
+        /// <param name="timeBasedImmutability"> The setting for whether or not time-based immutability is enabled for the LTR backup. When time-based immutability is enabled and locked, the backup cannot be deleted until BackupExpirationTime. </param>
+        /// <param name="timeBasedImmutabilityMode"> The time-based immutability mode. Only applicable if time-based immutability is enabled. </param>
+        /// <param name="legalHoldImmutability"> The setting for whether LegalHold is enabled or disabled on the LTR backup. When LegalHold is enabled, the backup cannot be deleted until the LegalHold is removed. </param>
+        /// <param name="backupStorageAccessTier"> The BackupStorageAccessTier for the LTR backup. </param>
+        /// <returns> A new <see cref="Sql.LongTermRetentionBackupData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static LongTermRetentionBackupData LongTermRetentionBackupData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string serverName, DateTimeOffset? serverCreateOn, string databaseName, DateTimeOffset? databaseDeletedOn, DateTimeOffset? backupOn, DateTimeOffset? backupExpireOn, SqlBackupStorageRedundancy? backupStorageRedundancy, SqlBackupStorageRedundancy? requestedBackupStorageRedundancy, bool? isBackupImmutable, TimeBasedImmutability? timeBasedImmutability, TimeBasedImmutabilityMode? timeBasedImmutabilityMode, SetLegalHoldImmutability? legalHoldImmutability, SqlBackupStorageAccessTier? backupStorageAccessTier)
+        {
+            return new LongTermRetentionBackupData(serverName is null && serverCreateOn is null && databaseName is null && databaseDeletedOn is null && backupOn is null && backupStorageRedundancy is null && requestedBackupStorageRedundancy is null && isBackupImmutable is null && timeBasedImmutability is null && timeBasedImmutabilityMode is null && legalHoldImmutability is null && backupStorageAccessTier is null ? default : new LongTermRetentionBackupProperties(
+                serverName,
+                serverCreateOn,
+                databaseName,
+                databaseDeletedOn,
+                backupOn,
+                default,
+                backupStorageRedundancy,
+                requestedBackupStorageRedundancy,
+                isBackupImmutable,
+                timeBasedImmutability,
+                timeBasedImmutabilityMode,
+                legalHoldImmutability,
+                backupStorageAccessTier,
+                default), name, default);
+        }
+
         /// <summary> A long term retention backup for a managed database. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The backup name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="managedInstanceName"> The managed instance that the backup database belongs to. </param>
         /// <param name="managedInstanceCreateOn"> The create time of the instance. </param>
         /// <param name="databaseName"> The name of the database the backup belong to. </param>
@@ -8166,45 +7572,230 @@ namespace Azure.ResourceManager.Sql.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static ManagedInstanceLongTermRetentionBackupData ManagedInstanceLongTermRetentionBackupData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string managedInstanceName, DateTimeOffset? managedInstanceCreateOn, string databaseName, DateTimeOffset? databaseDeletedOn, DateTimeOffset? backupOn, DateTimeOffset? backupExpireOn, SqlBackupStorageRedundancy? backupStorageRedundancy, SqlBackupStorageAccessTier? backupStorageAccessTier)
         {
-            return new ManagedInstanceLongTermRetentionBackupData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                managedInstanceName is null && managedInstanceCreateOn is null && databaseName is null && databaseDeletedOn is null && backupOn is null && backupStorageRedundancy is null && backupStorageAccessTier is null ? default : new ManagedInstanceLongTermRetentionBackupProperties(
-                    managedInstanceName,
-                    managedInstanceCreateOn,
-                    databaseName,
-                    databaseDeletedOn,
-                    backupOn,
-                    default,
-                    backupStorageRedundancy,
-                    backupStorageAccessTier,
-                    default,
-                    default,
-                    default,
-                    default,
-                    default),
-                default);
+            return new ManagedInstanceLongTermRetentionBackupData(managedInstanceName is null && managedInstanceCreateOn is null && databaseName is null && databaseDeletedOn is null && backupOn is null && backupStorageRedundancy is null && backupStorageAccessTier is null ? default : new ManagedInstanceLongTermRetentionBackupProperties(
+                managedInstanceName,
+                managedInstanceCreateOn,
+                databaseName,
+                databaseDeletedOn,
+                backupOn,
+                default,
+                backupStorageRedundancy,
+                backupStorageAccessTier,
+                default,
+                default,
+                default,
+                default,
+                default), name, default);
+        }
+
+        /// <summary> A long term retention policy. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="timeBasedImmutability"> The setting for whether to enable time-based immutability for future backups. When set, future backups will have TimeBasedImmutability enabled. </param>
+        /// <param name="timeBasedImmutabilityMode"> The setting for time-based immutability mode for future backup (Value can be either Locked or UnLocked. Only effective if TimeBasedImmutability is enabled). Caution: Immutability of LTR backup cannot be removed if TimeBasedImmutabilityMode is Locked. </param>
+        /// <param name="weeklyRetention"> The weekly retention policy for an LTR backup in an ISO 8601 format. </param>
+        /// <param name="monthlyRetention"> The monthly retention policy for an LTR backup in an ISO 8601 format. </param>
+        /// <param name="yearlyRetention"> The yearly retention policy for an LTR backup in an ISO 8601 format. </param>
+        /// <param name="weekOfYear"> The week of year to take the yearly backup in an ISO 8601 format. </param>
+        /// <returns> A new <see cref="Sql.LongTermRetentionPolicyData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static LongTermRetentionPolicyData LongTermRetentionPolicyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, TimeBasedImmutability? timeBasedImmutability, TimeBasedImmutabilityMode? timeBasedImmutabilityMode, string weeklyRetention, string monthlyRetention, string yearlyRetention, int? weekOfYear)
+        {
+            return new LongTermRetentionPolicyData(timeBasedImmutability is null && timeBasedImmutabilityMode is null && weeklyRetention is null && monthlyRetention is null && yearlyRetention is null && weekOfYear is null ? default : new LongTermRetentionPolicyProperties(
+                timeBasedImmutability,
+                timeBasedImmutabilityMode,
+                weeklyRetention,
+                monthlyRetention,
+                yearlyRetention,
+                weekOfYear,
+                default), default, default);
+        }
+
+        /// <summary> Maintenance window options. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="isEnabled"> Whether maintenance windows are enabled for the database. </param>
+        /// <param name="maintenanceWindowCycles"> Available maintenance cycles e.g. {Saturday, 0, 48<i>60}, {Wednesday, 0, 24</i>60}. </param>
+        /// <param name="minDurationInMinutes"> Minimum duration of maintenance window. </param>
+        /// <param name="defaultDurationInMinutes"> Default duration for maintenance window. </param>
+        /// <param name="minCycles"> Minimum number of maintenance windows cycles to be set on the database. </param>
+        /// <param name="timeGranularityInMinutes"> Time granularity in minutes for maintenance windows. </param>
+        /// <param name="allowMultipleMaintenanceWindowsPerCycle"> Whether we allow multiple maintenance windows per cycle. </param>
+        /// <returns> A new <see cref="Sql.MaintenanceWindowOptionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static MaintenanceWindowOptionData MaintenanceWindowOptionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, bool? isEnabled, IEnumerable<MaintenanceWindowTimeRange> maintenanceWindowCycles, int? minDurationInMinutes, int? defaultDurationInMinutes, int? minCycles, int? timeGranularityInMinutes, bool? allowMultipleMaintenanceWindowsPerCycle)
+        {
+            return new MaintenanceWindowOptionData(isEnabled is null && maintenanceWindowCycles is null && minDurationInMinutes is null && defaultDurationInMinutes is null && minCycles is null && timeGranularityInMinutes is null && allowMultipleMaintenanceWindowsPerCycle is null ? default : new MaintenanceWindowOptionsProperties(
+                isEnabled,
+                (maintenanceWindowCycles ?? new ChangeTrackingList<MaintenanceWindowTimeRange>()).ToList(),
+                minDurationInMinutes,
+                defaultDurationInMinutes,
+                minCycles,
+                timeGranularityInMinutes,
+                allowMultipleMaintenanceWindowsPerCycle,
+                default), name, default);
+        }
+
+        /// <summary> Maintenance windows. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="timeRanges"></param>
+        /// <returns> A new <see cref="Sql.MaintenanceWindowsData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static MaintenanceWindowsData MaintenanceWindowsData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IEnumerable<MaintenanceWindowTimeRange> timeRanges)
+        {
+            return new MaintenanceWindowsData(timeRanges is null ? default : new MaintenanceWindowsProperties((timeRanges ?? new ChangeTrackingList<MaintenanceWindowTimeRange>()).ToList(), default), name, default);
         }
 
         /// <summary> A short term retention policy. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="retentionDays"> The backup retention period in days. This is how many days Point-in-Time Restore will be supported. </param>
         /// <returns> A new <see cref="Sql.ManagedBackupShortTermRetentionPolicyData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static ManagedBackupShortTermRetentionPolicyData ManagedBackupShortTermRetentionPolicyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, int? retentionDays)
         {
-            return new ManagedBackupShortTermRetentionPolicyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                retentionDays is null ? default : new ManagedBackupShortTermRetentionPolicyProperties(retentionDays, default, default, default),
-                default);
+            return new ManagedBackupShortTermRetentionPolicyData(retentionDays is null ? default : new ManagedBackupShortTermRetentionPolicyProperties(retentionDays, default, default, default), default, default);
+        }
+
+        /// <summary> A managed database Advanced Threat Protection. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="state"> Specifies the state of the Advanced Threat Protection, whether it is enabled or disabled or a state has not been applied yet on the specific database or server. </param>
+        /// <param name="createdOn"> Specifies the UTC creation time of the policy. </param>
+        /// <returns> A new <see cref="Sql.ManagedDatabaseAdvancedThreatProtectionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ManagedDatabaseAdvancedThreatProtectionData ManagedDatabaseAdvancedThreatProtectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AdvancedThreatProtectionState? state, DateTimeOffset? createdOn)
+        {
+            return new ManagedDatabaseAdvancedThreatProtectionData(state is null && createdOn is null ? default : new AdvancedThreatProtectionProperties(state.GetValueOrDefault(), createdOn, default), default, default);
+        }
+
+        /// <summary> A managed database restore details. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="restoreType"> Restore type. </param>
+        /// <param name="status"> Restore status. </param>
+        /// <param name="blockReason"> The reason why restore is in Blocked state. </param>
+        /// <param name="lastUploadedFileName"> Last uploaded file name. </param>
+        /// <param name="lastUploadedFileOn"> Last uploaded file time. </param>
+        /// <param name="lastRestoredFileName"> Last restored file name. </param>
+        /// <param name="lastRestoredFileOn"> Last restored file time. </param>
+        /// <param name="completedPercent"> Percent completed. </param>
+        /// <param name="currentRestoredSizeInMB"> Current restored size MB. </param>
+        /// <param name="currentRestorePlanSizeInMB"> Current restore plan size MB. </param>
+        /// <param name="currentBackupType"> Current backup type. </param>
+        /// <param name="currentRestoringFileName"> Current restoring file name. </param>
+        /// <param name="numberOfFilesFound"> Number of files detected. </param>
+        /// <param name="numberOfFilesQueued"> Number of files queued. </param>
+        /// <param name="numberOfFilesSkipped"> Number of files skipped. </param>
+        /// <param name="numberOfFilesRestoring"> Number of files restoring. </param>
+        /// <param name="numberOfFilesRestored"> Number of files restored. </param>
+        /// <param name="numberOfFilesUnrestorable"> Number of files unrestorable. </param>
+        /// <param name="fullBackupSets"> Full backup sets. </param>
+        /// <param name="diffBackupSets"> Diff backup sets. </param>
+        /// <param name="logBackupSets"> Log backup sets. </param>
+        /// <param name="unrestorableFileList"> Unrestorable files. </param>
+        /// <returns> A new <see cref="Sql.ManagedDatabaseRestoreDetailData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ManagedDatabaseRestoreDetailData ManagedDatabaseRestoreDetailData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string restoreType, string status, string blockReason, string lastUploadedFileName, DateTimeOffset? lastUploadedFileOn, string lastRestoredFileName, DateTimeOffset? lastRestoredFileOn, int? completedPercent, int? currentRestoredSizeInMB, int? currentRestorePlanSizeInMB, string currentBackupType, string currentRestoringFileName, int? numberOfFilesFound, int? numberOfFilesQueued, int? numberOfFilesSkipped, int? numberOfFilesRestoring, int? numberOfFilesRestored, int? numberOfFilesUnrestorable, IEnumerable<ManagedDatabaseRestoreDetailBackupSetProperties> fullBackupSets, IEnumerable<ManagedDatabaseRestoreDetailBackupSetProperties> diffBackupSets, IEnumerable<ManagedDatabaseRestoreDetailBackupSetProperties> logBackupSets, IEnumerable<ManagedDatabaseRestoreDetailUnrestorableFileProperties> unrestorableFileList)
+        {
+            return new ManagedDatabaseRestoreDetailData(restoreType is null && status is null && blockReason is null && lastUploadedFileName is null && lastUploadedFileOn is null && lastRestoredFileName is null && lastRestoredFileOn is null && completedPercent is null && currentRestoredSizeInMB is null && currentRestorePlanSizeInMB is null && currentBackupType is null && currentRestoringFileName is null && numberOfFilesFound is null && numberOfFilesQueued is null && numberOfFilesSkipped is null && numberOfFilesRestoring is null && numberOfFilesRestored is null && numberOfFilesUnrestorable is null && fullBackupSets is null && diffBackupSets is null && logBackupSets is null && unrestorableFileList is null ? default : new ManagedDatabaseRestoreDetailsProperties(
+                restoreType,
+                status,
+                blockReason,
+                lastUploadedFileName,
+                lastUploadedFileOn,
+                lastRestoredFileName,
+                lastRestoredFileOn,
+                completedPercent,
+                currentRestoredSizeInMB,
+                currentRestorePlanSizeInMB,
+                currentBackupType,
+                currentRestoringFileName,
+                numberOfFilesFound,
+                numberOfFilesQueued,
+                numberOfFilesSkipped,
+                numberOfFilesRestoring,
+                numberOfFilesRestored,
+                numberOfFilesUnrestorable,
+                (fullBackupSets ?? new ChangeTrackingList<ManagedDatabaseRestoreDetailBackupSetProperties>()).ToList(),
+                (diffBackupSets ?? new ChangeTrackingList<ManagedDatabaseRestoreDetailBackupSetProperties>()).ToList(),
+                (logBackupSets ?? new ChangeTrackingList<ManagedDatabaseRestoreDetailBackupSetProperties>()).ToList(),
+                (unrestorableFileList ?? new ChangeTrackingList<ManagedDatabaseRestoreDetailUnrestorableFileProperties>()).ToList(),
+                default), default, default);
+        }
+
+        /// <summary> A managed database resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the database. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="collation"> Collation of the managed database. </param>
+        /// <param name="status"> Status of the database. </param>
+        /// <param name="createdOn"> Creation date of the database. </param>
+        /// <param name="earliestRestorePoint"> Earliest restore point in time for point in time restore. </param>
+        /// <param name="restorePointInTime"> Conditional. If createMode is PointInTimeRestore, this value is required. Specifies the point in time (ISO8601 format) of the source database that will be restored to create the new database. </param>
+        /// <param name="defaultSecondaryLocation"> Geo paired region. </param>
+        /// <param name="catalogCollation"> Collation of the metadata catalog. </param>
+        /// <param name="createMode"> Managed database create mode. PointInTimeRestore: Create a database by restoring a point in time backup of an existing database. SourceDatabaseName, SourceManagedInstanceName and PointInTime must be specified. RestoreExternalBackup: Create a database by restoring from external backup files. Collation, StorageContainerUri and StorageContainerSasToken must be specified. Recovery: Creates a database by restoring a geo-replicated backup. RecoverableDatabaseId must be specified as the recoverable database resource ID to restore. RestoreLongTermRetentionBackup: Create a database by restoring from a long term retention backup (longTermRetentionBackupResourceId required). </param>
+        /// <param name="storageContainerUri"> Conditional. If createMode is RestoreExternalBackup, this value is required. Specifies the uri of the storage container where backups for this restore are stored. </param>
+        /// <param name="sourceDatabaseId"> The resource identifier of the source database associated with create operation of this database. </param>
+        /// <param name="crossSubscriptionSourceDatabaseId"> The resource identifier of the cross-subscription source database associated with create operation of this database. </param>
+        /// <param name="restorableDroppedDatabaseId"> The restorable dropped database resource id to restore when creating this database. </param>
+        /// <param name="crossSubscriptionRestorableDroppedDatabaseId"> The restorable cross-subscription dropped database resource id to restore when creating this database. </param>
+        /// <param name="storageContainerIdentity"> Conditional. If createMode is RestoreExternalBackup, this value is used. Specifies the identity used for storage container authentication. Can be 'SharedAccessSignature' or 'ManagedIdentity'; if not specified 'SharedAccessSignature' is assumed. </param>
+        /// <param name="storageContainerSasToken"> Conditional. If createMode is RestoreExternalBackup and storageContainerIdentity is not ManagedIdentity, this value is required. Specifies the storage container sas token. </param>
+        /// <param name="failoverGroupId"> Instance Failover Group resource identifier that this managed database belongs to. </param>
+        /// <param name="recoverableDatabaseId"> The resource identifier of the recoverable database associated with create operation of this database. </param>
+        /// <param name="longTermRetentionBackupResourceId"> The name of the Long Term Retention backup to be used for restore of this managed database. </param>
+        /// <param name="allowAutoCompleteRestore"> Whether to auto complete restore of this managed database. </param>
+        /// <param name="lastBackupName"> Last backup file name for restore of this managed database. </param>
+        /// <param name="crossSubscriptionTargetManagedInstanceId"> Target managed instance id used in cross-subscription restore. </param>
+        /// <param name="isLedgerOn"> Whether or not this database is a ledger database, which means all tables in the database are ledger tables. Note: the value of this property cannot be changed after the database has been created. </param>
+        /// <param name="extendedAccessibilityInfo"> Additional observability and troubleshooting information for databases in ‘Inaccessible’ state. </param>
+        /// <returns> A new <see cref="Sql.ManagedDatabaseData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ManagedDatabaseData ManagedDatabaseData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, string collation, ManagedDatabaseStatus? status, DateTimeOffset? createdOn, DateTimeOffset? earliestRestorePoint, DateTimeOffset? restorePointInTime, AzureLocation? defaultSecondaryLocation, CatalogCollationType? catalogCollation, ManagedDatabaseCreateMode? createMode, Uri storageContainerUri, ResourceIdentifier sourceDatabaseId, ResourceIdentifier crossSubscriptionSourceDatabaseId, ResourceIdentifier restorableDroppedDatabaseId, ResourceIdentifier crossSubscriptionRestorableDroppedDatabaseId, string storageContainerIdentity, string storageContainerSasToken, ResourceIdentifier failoverGroupId, ResourceIdentifier recoverableDatabaseId, ResourceIdentifier longTermRetentionBackupResourceId, bool? allowAutoCompleteRestore, string lastBackupName, ResourceIdentifier crossSubscriptionTargetManagedInstanceId, bool? isLedgerOn, ManagedDatabaseExtendedAccessibilityInfo extendedAccessibilityInfo)
+        {
+            return new ManagedDatabaseData(tags ?? new ChangeTrackingDictionary<string, string>(), location, collation is null && status is null && createdOn is null && earliestRestorePoint is null && restorePointInTime is null && defaultSecondaryLocation is null && catalogCollation is null && createMode is null && storageContainerUri is null && sourceDatabaseId is null && crossSubscriptionSourceDatabaseId is null && restorableDroppedDatabaseId is null && crossSubscriptionRestorableDroppedDatabaseId is null && storageContainerIdentity is null && storageContainerSasToken is null && failoverGroupId is null && recoverableDatabaseId is null && longTermRetentionBackupResourceId is null && allowAutoCompleteRestore is null && lastBackupName is null && crossSubscriptionTargetManagedInstanceId is null && isLedgerOn is null && extendedAccessibilityInfo is null ? default : new ManagedDatabaseProperties(
+                collation,
+                status,
+                createdOn,
+                earliestRestorePoint,
+                restorePointInTime,
+                defaultSecondaryLocation,
+                catalogCollation,
+                createMode,
+                storageContainerUri,
+                sourceDatabaseId,
+                crossSubscriptionSourceDatabaseId,
+                restorableDroppedDatabaseId,
+                crossSubscriptionRestorableDroppedDatabaseId,
+                storageContainerIdentity,
+                storageContainerSasToken,
+                failoverGroupId,
+                recoverableDatabaseId,
+                longTermRetentionBackupResourceId,
+                allowAutoCompleteRestore,
+                lastBackupName,
+                crossSubscriptionTargetManagedInstanceId,
+                isLedgerOn,
+                extendedAccessibilityInfo,
+                default), name, default);
         }
 
         /// <summary> An managed database update. </summary>
@@ -8263,11 +7854,40 @@ namespace Azure.ResourceManager.Sql.Models
                 default), tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
+        /// <summary> A managed database security alert policy. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="state"> Specifies the state of the policy, whether it is enabled or disabled or a policy has not been applied yet on the specific database. </param>
+        /// <param name="disabledAlerts"> Specifies an array of alerts that are disabled. Allowed values are: Sql_Injection, Sql_Injection_Vulnerability, Access_Anomaly, Data_Exfiltration, Unsafe_Action, Brute_Force. </param>
+        /// <param name="emailAddresses"> Specifies an array of e-mail addresses to which the alert is sent. </param>
+        /// <param name="sendToEmailAccountAdmins"> Specifies that the alert is sent to the account administrators. </param>
+        /// <param name="storageEndpoint"> Specifies the blob storage endpoint (e.g. https://MyAccount.blob.core.windows.net). This blob storage will hold all Threat Detection audit logs. </param>
+        /// <param name="storageAccountAccessKey"> Specifies the identifier key of the Threat Detection audit storage account. </param>
+        /// <param name="retentionDays"> Specifies the number of days to keep in the Threat Detection audit logs. </param>
+        /// <param name="createdOn"> Specifies the UTC creation time of the policy. </param>
+        /// <returns> A new <see cref="Sql.ManagedDatabaseSecurityAlertPolicyData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ManagedDatabaseSecurityAlertPolicyData ManagedDatabaseSecurityAlertPolicyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SecurityAlertPolicyState? state, IEnumerable<string> disabledAlerts, IEnumerable<string> emailAddresses, bool? sendToEmailAccountAdmins, string storageEndpoint, string storageAccountAccessKey, int? retentionDays, DateTimeOffset? createdOn)
+        {
+            return new ManagedDatabaseSecurityAlertPolicyData(state is null && disabledAlerts is null && emailAddresses is null && sendToEmailAccountAdmins is null && storageEndpoint is null && storageAccountAccessKey is null && retentionDays is null && createdOn is null ? default : new SecurityAlertPolicyProperties(
+                state.GetValueOrDefault(),
+                (disabledAlerts ?? new ChangeTrackingList<string>()).ToList(),
+                (emailAddresses ?? new ChangeTrackingList<string>()).ToList(),
+                sendToEmailAccountAdmins,
+                storageEndpoint,
+                storageAccountAccessKey,
+                retentionDays,
+                createdOn,
+                default), default, default);
+        }
+
         /// <summary> A sensitivity label. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The source of the sensitivity label. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="managedBy"> Resource that manages the sensitivity label. </param>
         /// <param name="schemaName"> The schema name. </param>
         /// <param name="tableName"> The table name. </param>
@@ -8283,25 +7903,18 @@ namespace Azure.ResourceManager.Sql.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static SensitivityLabelData SensitivityLabelData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string managedBy, string schemaName, string tableName, string columnName, string labelName, string labelId, string informationType, string informationTypeId, bool? isDisabled, SensitivityLabelRank? rank, ClientClassificationSource? clientClassificationSource)
         {
-            return new SensitivityLabelData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                schemaName is null && tableName is null && columnName is null && labelName is null && labelId is null && informationType is null && informationTypeId is null && isDisabled is null && rank is null && clientClassificationSource is null ? default : new SensitivityLabelProperties(
-                    schemaName,
-                    tableName,
-                    columnName,
-                    labelName,
-                    labelId,
-                    informationType,
-                    informationTypeId,
-                    isDisabled,
-                    rank,
-                    clientClassificationSource,
-                    default),
-                managedBy,
-                default);
+            return new SensitivityLabelData(schemaName is null && tableName is null && columnName is null && labelName is null && labelId is null && informationType is null && informationTypeId is null && isDisabled is null && rank is null && clientClassificationSource is null ? default : new SensitivityLabelProperties(
+                schemaName,
+                tableName,
+                columnName,
+                labelName,
+                labelId,
+                informationType,
+                informationTypeId,
+                isDisabled,
+                rank,
+                clientClassificationSource,
+                default), name, managedBy, default);
         }
 
         /// <summary> A sensitivity label update operation. </summary>
@@ -8355,11 +7968,24 @@ namespace Azure.ResourceManager.Sql.Models
                 default);
         }
 
+        /// <summary> A managed database transparent data encryption state. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="state"> Specifies the state of the transparent data encryption. </param>
+        /// <returns> A new <see cref="Sql.ManagedTransparentDataEncryptionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ManagedTransparentDataEncryptionData ManagedTransparentDataEncryptionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, TransparentDataEncryptionState? state)
+        {
+            return new ManagedTransparentDataEncryptionData(state is null ? default : new ManagedTransparentDataEncryptionProperties(state.GetValueOrDefault(), default), default, default);
+        }
+
         /// <summary> An Azure SQL managed instance administrator. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="administratorType"> Type of the managed instance administrator. </param>
         /// <param name="login"> Login name of the managed instance administrator. </param>
         /// <param name="sid"> SID (object ID) of the managed instance administrator. </param>
@@ -8368,26 +7994,47 @@ namespace Azure.ResourceManager.Sql.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static ManagedInstanceAdministratorData ManagedInstanceAdministratorData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ManagedInstanceAdministratorType? administratorType, string login, Guid? sid, Guid? tenantId)
         {
-            return new ManagedInstanceAdministratorData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                administratorType is null && login is null && sid is null && tenantId is null ? default : new ManagedInstanceAdministratorProperties(
-                    administratorType.GetValueOrDefault(),
-                    login,
-                    sid.GetValueOrDefault(),
-                    tenantId,
-                    default,
-                    default),
-                default);
+            return new ManagedInstanceAdministratorData(administratorType is null && login is null && sid is null && tenantId is null ? default : new ManagedInstanceAdministratorProperties(
+                administratorType.GetValueOrDefault(),
+                login,
+                sid.GetValueOrDefault(),
+                tenantId,
+                default,
+                default), default, default);
+        }
+
+        /// <summary> A managed instance Advanced Threat Protection. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="state"> Specifies the state of the Advanced Threat Protection, whether it is enabled or disabled or a state has not been applied yet on the specific database or server. </param>
+        /// <param name="createdOn"> Specifies the UTC creation time of the policy. </param>
+        /// <returns> A new <see cref="Sql.ManagedInstanceAdvancedThreatProtectionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ManagedInstanceAdvancedThreatProtectionData ManagedInstanceAdvancedThreatProtectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AdvancedThreatProtectionState? state, DateTimeOffset? createdOn)
+        {
+            return new ManagedInstanceAdvancedThreatProtectionData(state is null && createdOn is null ? default : new AdvancedThreatProtectionProperties(state.GetValueOrDefault(), createdOn, default), default, default);
+        }
+
+        /// <summary> Azure Active Directory only authentication. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="isAzureADOnlyAuthenticationEnabled"> Azure Active Directory only Authentication enabled. </param>
+        /// <returns> A new <see cref="Sql.ManagedInstanceAzureADOnlyAuthenticationData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ManagedInstanceAzureADOnlyAuthenticationData ManagedInstanceAzureADOnlyAuthenticationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, bool? isAzureADOnlyAuthenticationEnabled)
+        {
+            return new ManagedInstanceAzureADOnlyAuthenticationData(isAzureADOnlyAuthenticationEnabled is null ? default : new ManagedInstanceAzureADOnlyAuthProperties(isAzureADOnlyAuthenticationEnabled.GetValueOrDefault(), default), default, default);
         }
 
         /// <summary> SQL Managed Instance DTC. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="dtcEnabled"> Active status of managed instance DTC. </param>
         /// <param name="securitySettings"> Security settings of managed instance DTC. </param>
         /// <param name="externalDnsSuffixSearchList"> External dns suffix search list of managed instance DTC. </param>
@@ -8397,27 +8044,21 @@ namespace Azure.ResourceManager.Sql.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static ManagedInstanceDtcData ManagedInstanceDtcData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, bool? dtcEnabled, ManagedInstanceDtcSecuritySettings securitySettings, IEnumerable<string> externalDnsSuffixSearchList, string dtcHostNameDnsSuffix, JobExecutionProvisioningState? provisioningState)
         {
-            return new ManagedInstanceDtcData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                dtcEnabled is null && securitySettings is null && externalDnsSuffixSearchList is null && dtcHostNameDnsSuffix is null && provisioningState is null ? default : new ManagedInstanceDtcProperties(
-                    dtcEnabled,
-                    securitySettings,
-                    (externalDnsSuffixSearchList ?? new ChangeTrackingList<string>()).ToList(),
-                    dtcHostNameDnsSuffix,
-                    default,
-                    provisioningState,
-                    default),
-                default);
+            return new ManagedInstanceDtcData(dtcEnabled is null && securitySettings is null && externalDnsSuffixSearchList is null && dtcHostNameDnsSuffix is null && provisioningState is null ? default : new ManagedInstanceDtcProperties(
+                dtcEnabled,
+                securitySettings,
+                (externalDnsSuffixSearchList ?? new ChangeTrackingList<string>()).ToList(),
+                dtcHostNameDnsSuffix,
+                default,
+                provisioningState,
+                default), default, default);
         }
 
         /// <summary> The managed instance encryption protector. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Kind of encryption protector. This is metadata used for the Azure portal experience. </param>
         /// <param name="serverKeyName"> The name of the managed instance key. </param>
         /// <param name="serverKeyType"> The encryption protector type like 'ServiceManaged', 'AzureKeyVault'. </param>
@@ -8428,27 +8069,20 @@ namespace Azure.ResourceManager.Sql.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static ManagedInstanceEncryptionProtectorData ManagedInstanceEncryptionProtectorData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, string serverKeyName, SqlServerKeyType? serverKeyType, Uri uri, string thumbprint, bool? isAutoRotationEnabled)
         {
-            return new ManagedInstanceEncryptionProtectorData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                serverKeyName is null && serverKeyType is null && uri is null && thumbprint is null && isAutoRotationEnabled is null ? default : new ManagedInstanceEncryptionProtectorProperties(
-                    serverKeyName,
-                    serverKeyType.GetValueOrDefault(),
-                    uri,
-                    thumbprint,
-                    isAutoRotationEnabled,
-                    default),
-                kind,
-                default);
+            return new ManagedInstanceEncryptionProtectorData(serverKeyName is null && serverKeyType is null && uri is null && thumbprint is null && isAutoRotationEnabled is null ? default : new ManagedInstanceEncryptionProtectorProperties(
+                serverKeyName,
+                serverKeyType.GetValueOrDefault(),
+                uri,
+                thumbprint,
+                isAutoRotationEnabled,
+                default), default, kind, default);
         }
 
         /// <summary> A managed instance key. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the managed instance key to be retrieved. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Kind of encryption protector. This is metadata used for the Azure portal experience. </param>
         /// <param name="serverKeyType"> The key type like 'ServiceManaged', 'AzureKeyVault'. </param>
         /// <param name="uri"> The URI of the key. If the ServerKeyType is AzureKeyVault, then the URI is required. </param>
@@ -8459,27 +8093,20 @@ namespace Azure.ResourceManager.Sql.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static ManagedInstanceKeyData ManagedInstanceKeyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, SqlServerKeyType? serverKeyType, Uri uri, string thumbprint, DateTimeOffset? createdOn, bool? isAutoRotationEnabled)
         {
-            return new ManagedInstanceKeyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                serverKeyType is null && uri is null && thumbprint is null && createdOn is null && isAutoRotationEnabled is null ? default : new ManagedInstanceKeyProperties(
-                    serverKeyType.GetValueOrDefault(),
-                    uri,
-                    thumbprint,
-                    createdOn,
-                    isAutoRotationEnabled,
-                    default),
-                kind,
-                default);
+            return new ManagedInstanceKeyData(serverKeyType is null && uri is null && thumbprint is null && createdOn is null && isAutoRotationEnabled is null ? default : new ManagedInstanceKeyProperties(
+                serverKeyType.GetValueOrDefault(),
+                uri,
+                thumbprint,
+                createdOn,
+                isAutoRotationEnabled,
+                default), name, kind, default);
         }
 
         /// <summary> A long term retention policy. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="backupStorageAccessTier"> The BackupStorageAccessTier for the LTR backups. </param>
         /// <param name="weeklyRetention"> The weekly retention policy for an LTR backup in an ISO 8601 format. </param>
         /// <param name="monthlyRetention"> The monthly retention policy for an LTR backup in an ISO 8601 format. </param>
@@ -8489,28 +8116,65 @@ namespace Azure.ResourceManager.Sql.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static ManagedInstanceLongTermRetentionPolicyData ManagedInstanceLongTermRetentionPolicyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SqlBackupStorageAccessTier? backupStorageAccessTier, string weeklyRetention, string monthlyRetention, string yearlyRetention, int? weekOfYear)
         {
-            return new ManagedInstanceLongTermRetentionPolicyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                backupStorageAccessTier is null && weeklyRetention is null && monthlyRetention is null && yearlyRetention is null && weekOfYear is null ? default : new ManagedInstanceLongTermRetentionPolicyProperties(
-                    backupStorageAccessTier,
-                    default,
-                    default,
-                    weeklyRetention,
-                    monthlyRetention,
-                    yearlyRetention,
-                    weekOfYear,
-                    default),
-                default);
+            return new ManagedInstanceLongTermRetentionPolicyData(backupStorageAccessTier is null && weeklyRetention is null && monthlyRetention is null && yearlyRetention is null && weekOfYear is null ? default : new ManagedInstanceLongTermRetentionPolicyProperties(
+                backupStorageAccessTier,
+                default,
+                default,
+                weeklyRetention,
+                monthlyRetention,
+                yearlyRetention,
+                weekOfYear,
+                default), default, default);
+        }
+
+        /// <summary> A managed instance operation. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="managedInstanceName"> The name of the managed instance the operation is being performed on. </param>
+        /// <param name="operation"> The name of operation. </param>
+        /// <param name="operationFriendlyName"> The friendly name of operation. </param>
+        /// <param name="percentComplete"> The percentage of the operation completed. </param>
+        /// <param name="startOn"></param>
+        /// <param name="state"> The operation state. </param>
+        /// <param name="errorCode"> The operation error code. </param>
+        /// <param name="errorDescription"> The operation error description. </param>
+        /// <param name="errorSeverity"> The operation error severity. </param>
+        /// <param name="isUserError"> Whether or not the error is a user error. </param>
+        /// <param name="estimatedCompleteOn"> The estimated completion time of the operation. </param>
+        /// <param name="description"> The operation description. </param>
+        /// <param name="isCancellable"> Whether the operation can be cancelled. </param>
+        /// <param name="operationParameters"> The operation parameters. </param>
+        /// <param name="operationSteps"> The operation steps. </param>
+        /// <returns> A new <see cref="Sql.ManagedInstanceOperationData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ManagedInstanceOperationData ManagedInstanceOperationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string managedInstanceName, string operation, string operationFriendlyName, int? percentComplete, DateTimeOffset? startOn, ManagementOperationState? state, int? errorCode, string errorDescription, int? errorSeverity, bool? isUserError, DateTimeOffset? estimatedCompleteOn, string description, bool? isCancellable, ManagedInstanceOperationParametersPair operationParameters, ManagedInstanceOperationSteps operationSteps)
+        {
+            return new ManagedInstanceOperationData(managedInstanceName is null && operation is null && operationFriendlyName is null && percentComplete is null && state is null && errorCode is null && errorDescription is null && errorSeverity is null && isUserError is null && estimatedCompleteOn is null && description is null && isCancellable is null && operationParameters is null && operationSteps is null ? default : new ManagedInstanceOperationProperties(
+                managedInstanceName,
+                operation,
+                operationFriendlyName,
+                percentComplete,
+                default,
+                state,
+                errorCode,
+                errorDescription,
+                errorSeverity,
+                isUserError,
+                estimatedCompleteOn,
+                description,
+                isCancellable,
+                operationParameters,
+                operationSteps,
+                default), default, default);
         }
 
         /// <summary> A private endpoint connection. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the private endpoint connection. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="privateEndpointId"> Resource id of the private endpoint. </param>
         /// <param name="connectionState"></param>
         /// <param name="provisioningState"> State of the Private Endpoint Connection. </param>
@@ -8518,20 +8182,27 @@ namespace Azure.ResourceManager.Sql.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static ManagedInstancePrivateEndpointConnectionData ManagedInstancePrivateEndpointConnectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ResourceIdentifier privateEndpointId, ManagedInstancePrivateLinkServiceConnectionStateProperty connectionState, string provisioningState)
         {
-            return new ManagedInstancePrivateEndpointConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                privateEndpointId is null && provisioningState is null ? default : new ManagedInstancePrivateEndpointConnectionProperties(privateEndpointId is null ? default : new ManagedInstancePrivateEndpointProperty(privateEndpointId, default), default, provisioningState, default),
-                default);
+            return new ManagedInstancePrivateEndpointConnectionData(privateEndpointId is null && provisioningState is null ? default : new ManagedInstancePrivateEndpointConnectionProperties(privateEndpointId is null ? default : new ManagedInstancePrivateEndpointProperty(privateEndpointId, default), default, provisioningState, default), name, default);
+        }
+
+        /// <summary> A private link resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the private link resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The private link resource group id. </param>
+        /// <returns> A new <see cref="Sql.ManagedInstancePrivateLinkData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ManagedInstancePrivateLinkData ManagedInstancePrivateLinkData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ManagedInstancePrivateLinkProperties properties)
+        {
+            return new ManagedInstancePrivateLinkData(properties, name, default);
         }
 
         /// <summary> An Azure SQL managed instance. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the managed instance. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="identity"> The Azure Active Directory identity of the managed instance. </param>
@@ -8594,10 +8265,6 @@ namespace Azure.ResourceManager.Sql.Models
         public static ManagedInstanceData ManagedInstanceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ManagedServiceIdentity identity, SqlSku sku, ManagedInstancePropertiesProvisioningState? provisioningState, ManagedServerCreateMode? managedInstanceCreateMode, string fullyQualifiedDomainName, bool? isGeneralPurposeV2, string administratorLogin, string administratorLoginPassword, ResourceIdentifier subnetId, string state, ManagedInstanceLicenseType? licenseType, HybridSecondaryUsage? hybridSecondaryUsage, HybridSecondaryUsageDetected? hybridSecondaryUsageDetected, int? vCores, int? storageSizeInGB, int? storageIOps, int? storageThroughputMBps, int? memorySizeInGB, string collation, string dnsZone, ResourceIdentifier managedDnsZonePartner, bool? isPublicDataEndpointEnabled, ResourceIdentifier sourceManagedInstanceId, DateTimeOffset? restorePointInTime, ManagedInstanceProxyOverride? proxyOverride, string timezoneId, ResourceIdentifier instancePoolId, ResourceIdentifier maintenanceConfigurationId, IEnumerable<ManagedInstancePecProperty> privateEndpointConnections, string minimalTlsVersion, SqlBackupStorageRedundancy? currentBackupStorageRedundancy, SqlBackupStorageRedundancy? requestedBackupStorageRedundancy, bool? isZoneRedundant, ResourceIdentifier primaryUserAssignedIdentityId, Uri keyId, ManagedInstanceExternalAdministrator administrators, SqlServicePrincipal servicePrincipal, ResourceIdentifier virtualClusterId, ExternalGovernanceStatus? externalGovernanceStatus, SqlManagedInstancePricingModel? pricingModel, DateTimeOffset? createOn, AuthMetadataLookupMode? authenticationMetadata, ManagedInstanceDatabaseFormat? databaseFormat, SqlAvailabilityZoneType? requestedLogicalAvailabilityZone)
         {
             return new ManagedInstanceData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 provisioningState is null && managedInstanceCreateMode is null && fullyQualifiedDomainName is null && isGeneralPurposeV2 is null && administratorLogin is null && administratorLoginPassword is null && subnetId is null && state is null && licenseType is null && hybridSecondaryUsage is null && hybridSecondaryUsageDetected is null && vCores is null && storageSizeInGB is null && storageIOps is null && storageThroughputMBps is null && memorySizeInGB is null && collation is null && dnsZone is null && managedDnsZonePartner is null && isPublicDataEndpointEnabled is null && sourceManagedInstanceId is null && restorePointInTime is null && proxyOverride is null && timezoneId is null && instancePoolId is null && maintenanceConfigurationId is null && privateEndpointConnections is null && minimalTlsVersion is null && currentBackupStorageRedundancy is null && requestedBackupStorageRedundancy is null && isZoneRedundant is null && primaryUserAssignedIdentityId is null && keyId is null && administrators is null && servicePrincipal is null && virtualClusterId is null && externalGovernanceStatus is null && pricingModel is null && createOn is null && authenticationMetadata is null && databaseFormat is null && requestedLogicalAvailabilityZone is null ? default : new ManagedInstanceProperties(
@@ -8644,6 +8311,7 @@ namespace Azure.ResourceManager.Sql.Models
                     databaseFormat,
                     requestedLogicalAvailabilityZone,
                     default),
+                name,
                 identity,
                 sku,
                 default);
@@ -8756,11 +8424,120 @@ namespace Azure.ResourceManager.Sql.Models
                 default), tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
+        /// <summary> A managed instance vulnerability assessment. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="storageContainerPath"> A blob storage container path to hold the scan results (e.g. https://myStorage.blob.core.windows.net/VaScans/). </param>
+        /// <param name="storageContainerSasKey"> A shared access signature (SAS Key) that has write access to the blob container specified in 'storageContainerPath' parameter. If 'storageAccountAccessKey' isn't specified, StorageContainerSasKey is required. Applies only if the storage account is not behind a Vnet or a firewall. </param>
+        /// <param name="storageAccountAccessKey"> Specifies the identifier key of the storage account for vulnerability assessment scan results. If 'StorageContainerSasKey' isn't specified, storageAccountAccessKey is required. Applies only if the storage account is not behind a Vnet or a firewall. </param>
+        /// <param name="recurringScans"> The recurring scans settings. </param>
+        /// <returns> A new <see cref="Sql.ManagedInstanceVulnerabilityAssessmentData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ManagedInstanceVulnerabilityAssessmentData ManagedInstanceVulnerabilityAssessmentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string storageContainerPath, string storageContainerSasKey, string storageAccountAccessKey, VulnerabilityAssessmentRecurringScansProperties recurringScans)
+        {
+            return new ManagedInstanceVulnerabilityAssessmentData(storageContainerPath is null && storageContainerSasKey is null && storageAccountAccessKey is null && recurringScans is null ? default : new ManagedInstanceVulnerabilityAssessmentProperties(storageContainerPath, storageContainerSasKey, storageAccountAccessKey, recurringScans, default), default, default);
+        }
+
+        /// <summary> Azure SQL Database ledger digest upload settings. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="digestStorageEndpoint"> The digest storage endpoint, which must be either an Azure blob storage endpoint or an URI for Azure Confidential Ledger. </param>
+        /// <param name="state"> Specifies the state of ledger digest upload. </param>
+        /// <returns> A new <see cref="Sql.ManagedLedgerDigestUploadData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ManagedLedgerDigestUploadData ManagedLedgerDigestUploadData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string digestStorageEndpoint, ManagedLedgerDigestUploadsState? state)
+        {
+            return new ManagedLedgerDigestUploadData(digestStorageEndpoint is null && state is null ? default : new ManagedLedgerDigestUploadsProperties(digestStorageEndpoint, state, default), default, default);
+        }
+
+        /// <summary> A managed server DNS alias. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="azureDnsRecord"> The fully qualified DNS record for managed server alias. </param>
+        /// <param name="publicAzureDnsRecord"> The fully qualified public DNS record for managed server alias. </param>
+        /// <returns> A new <see cref="Sql.ManagedServerDnsAliasData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ManagedServerDnsAliasData ManagedServerDnsAliasData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string azureDnsRecord, string publicAzureDnsRecord)
+        {
+            return new ManagedServerDnsAliasData(azureDnsRecord is null && publicAzureDnsRecord is null ? default : new ManagedServerDnsAliasProperties(azureDnsRecord, publicAzureDnsRecord, default), name, default);
+        }
+
+        /// <summary> A managed server security alert policy. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="state"> Specifies the state of the policy, whether it is enabled or disabled or a policy has not been applied yet on the specific database. </param>
+        /// <param name="disabledAlerts"> Specifies an array of alerts that are disabled. Allowed values are: Sql_Injection, Sql_Injection_Vulnerability, Access_Anomaly, Data_Exfiltration, Unsafe_Action, Brute_Force. </param>
+        /// <param name="emailAddresses"> Specifies an array of e-mail addresses to which the alert is sent. </param>
+        /// <param name="sendToEmailAccountAdmins"> Specifies that the alert is sent to the account administrators. </param>
+        /// <param name="storageEndpoint"> Specifies the blob storage endpoint (e.g. https://MyAccount.blob.core.windows.net). This blob storage will hold all Threat Detection audit logs. </param>
+        /// <param name="storageAccountAccessKey"> Specifies the identifier key of the Threat Detection audit storage account. </param>
+        /// <param name="retentionDays"> Specifies the number of days to keep in the Threat Detection audit logs. </param>
+        /// <param name="createdOn"> Specifies the UTC creation time of the policy. </param>
+        /// <returns> A new <see cref="Sql.ManagedServerSecurityAlertPolicyData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ManagedServerSecurityAlertPolicyData ManagedServerSecurityAlertPolicyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SecurityAlertsPolicyState? state, IEnumerable<string> disabledAlerts, IEnumerable<string> emailAddresses, bool? sendToEmailAccountAdmins, string storageEndpoint, string storageAccountAccessKey, int? retentionDays, DateTimeOffset? createdOn)
+        {
+            return new ManagedServerSecurityAlertPolicyData(state is null && disabledAlerts is null && emailAddresses is null && sendToEmailAccountAdmins is null && storageEndpoint is null && storageAccountAccessKey is null && retentionDays is null && createdOn is null ? default : new SecurityAlertsPolicyProperties(
+                state.GetValueOrDefault(),
+                (disabledAlerts ?? new ChangeTrackingList<string>()).ToList(),
+                (emailAddresses ?? new ChangeTrackingList<string>()).ToList(),
+                sendToEmailAccountAdmins,
+                storageEndpoint,
+                storageAccountAccessKey,
+                retentionDays,
+                createdOn,
+                default), default, default);
+        }
+
+        /// <summary> NSP Configuration for a server. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="provisioningState"></param>
+        /// <param name="networkSecurityPerimeter"></param>
+        /// <param name="resourceAssociation"></param>
+        /// <param name="profile"></param>
+        /// <param name="provisioningIssues"></param>
+        /// <returns> A new <see cref="Sql.SqlNetworkSecurityPerimeterConfigurationData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SqlNetworkSecurityPerimeterConfigurationData SqlNetworkSecurityPerimeterConfigurationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string provisioningState, SqlNetworkSecurityPerimeterConfigPerimeter networkSecurityPerimeter, SqlNetworkSecurityPerimeterConfigAssociation resourceAssociation, SqlNetworkSecurityPerimeterConfigProfile profile, IEnumerable<SqlNetworkSecurityPerimeterProvisioningIssue> provisioningIssues)
+        {
+            return new SqlNetworkSecurityPerimeterConfigurationData(provisioningState is null && networkSecurityPerimeter is null && resourceAssociation is null && profile is null && provisioningIssues is null ? default : new NetworkSecurityPerimeterConfigurationProperties(
+                provisioningState,
+                networkSecurityPerimeter,
+                resourceAssociation,
+                profile,
+                (provisioningIssues ?? new ChangeTrackingList<SqlNetworkSecurityPerimeterProvisioningIssue>()).ToList(),
+                default), name, default);
+        }
+
+        /// <summary> An Azure SQL DB Server Outbound Firewall Rule. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="provisioningState"> The state of the outbound rule. </param>
+        /// <returns> A new <see cref="Sql.OutboundFirewallRuleData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static OutboundFirewallRuleData OutboundFirewallRuleData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string provisioningState)
+        {
+            return new OutboundFirewallRuleData(provisioningState is null ? default : new OutboundFirewallRuleProperties(provisioningState, default), name, default);
+        }
+
         /// <summary> A private endpoint connection. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the private endpoint connection. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="privateEndpointId"> Resource id of the private endpoint. </param>
         /// <param name="groupIds"> Group IDs. </param>
         /// <param name="connectionState"> Connection state of the private endpoint connection. </param>
@@ -8769,20 +8546,100 @@ namespace Azure.ResourceManager.Sql.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static SqlPrivateEndpointConnectionData SqlPrivateEndpointConnectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ResourceIdentifier privateEndpointId, IEnumerable<string> groupIds, SqlPrivateLinkServiceConnectionStateProperty connectionState, SqlPrivateEndpointProvisioningState? provisioningState)
         {
-            return new SqlPrivateEndpointConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                privateEndpointId is null && groupIds is null && connectionState is null && provisioningState is null ? default : new ServerPrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpointProperty(privateEndpointId, default), (groupIds ?? new ChangeTrackingList<string>()).ToList(), connectionState, provisioningState, default),
-                default);
+            return new SqlPrivateEndpointConnectionData(privateEndpointId is null && groupIds is null && connectionState is null && provisioningState is null ? default : new ServerPrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpointProperty(privateEndpointId, default), (groupIds ?? new ChangeTrackingList<string>()).ToList(), connectionState, provisioningState, default), name, default);
+        }
+
+        /// <summary> A private link resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the private link resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The private link resource group id. </param>
+        /// <returns> A new <see cref="Sql.SqlPrivateLinkResourceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SqlPrivateLinkResourceData SqlPrivateLinkResourceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SqlPrivateLinkResourceProperties properties)
+        {
+            return new SqlPrivateLinkResourceData(properties, name, default);
+        }
+
+        /// <summary> A recoverable database resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the database. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="edition"> The edition of the database. </param>
+        /// <param name="serviceLevelObjective"> The service level objective name of the database. </param>
+        /// <param name="elasticPoolName"> The elastic pool name of the database. </param>
+        /// <param name="lastAvailableBackupOn"> The last available backup date. </param>
+        /// <param name="keys"> The resource ids of the user assigned identities to use. </param>
+        /// <returns> A new <see cref="Sql.RecoverableDatabaseData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RecoverableDatabaseData RecoverableDatabaseData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string edition, string serviceLevelObjective, string elasticPoolName, DateTimeOffset? lastAvailableBackupOn, IDictionary<string, SqlDatabaseKey> keys)
+        {
+            return new RecoverableDatabaseData(edition is null && serviceLevelObjective is null && elasticPoolName is null && lastAvailableBackupOn is null && keys is null ? default : new RecoverableDatabaseProperties(
+                edition,
+                serviceLevelObjective,
+                elasticPoolName,
+                lastAvailableBackupOn,
+                keys ?? new ChangeTrackingDictionary<string, SqlDatabaseKey>(),
+                default), name, default);
+        }
+
+        /// <summary> A recoverable managed database resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="lastAvailableBackupDate"> The last available backup date. </param>
+        /// <returns> A new <see cref="Sql.RecoverableManagedDatabaseData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RecoverableManagedDatabaseData RecoverableManagedDatabaseData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string lastAvailableBackupDate)
+        {
+            return new RecoverableManagedDatabaseData(lastAvailableBackupDate is null ? default : new RecoverableManagedDatabaseProperties(lastAvailableBackupDate, default), name, default);
+        }
+
+        /// <summary> A replication link. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the replication link. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="partnerServer"> Resource partner server. </param>
+        /// <param name="partnerDatabase"> Resource partner database. </param>
+        /// <param name="partnerDatabaseId"> Resource partner database Id. </param>
+        /// <param name="partnerLocation"> Resource partner location. </param>
+        /// <param name="role"> Local replication role. </param>
+        /// <param name="partnerRole"> Partner replication role. </param>
+        /// <param name="replicationMode"> Replication mode. </param>
+        /// <param name="startOn"></param>
+        /// <param name="percentComplete"> Seeding completion percentage for the link. </param>
+        /// <param name="replicationState"> Replication state (PENDING, SEEDING, CATCHUP, SUSPENDED). </param>
+        /// <param name="isTerminationAllowed"> Whether the user is currently allowed to terminate the link. </param>
+        /// <param name="linkType"> Link type (GEO, NAMED, STANDBY). Update operation does not support NAMED. </param>
+        /// <returns> A new <see cref="Sql.SqlServerDatabaseReplicationLinkData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SqlServerDatabaseReplicationLinkData SqlServerDatabaseReplicationLinkData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string partnerServer, string partnerDatabase, string partnerDatabaseId, AzureLocation? partnerLocation, SqlServerDatabaseReplicationRole? role, SqlServerDatabaseReplicationRole? partnerRole, string replicationMode, DateTimeOffset? startOn, int? percentComplete, ReplicationLinkState? replicationState, bool? isTerminationAllowed, ReplicationLinkType? linkType)
+        {
+            return new SqlServerDatabaseReplicationLinkData(partnerServer is null && partnerDatabase is null && partnerDatabaseId is null && partnerLocation is null && role is null && partnerRole is null && replicationMode is null && percentComplete is null && replicationState is null && isTerminationAllowed is null && linkType is null ? default : new ReplicationLinkProperties(
+                partnerServer,
+                partnerDatabase,
+                partnerDatabaseId,
+                partnerLocation,
+                role,
+                partnerRole,
+                replicationMode,
+                default,
+                percentComplete,
+                replicationState,
+                isTerminationAllowed,
+                linkType,
+                default), name, default);
         }
 
         /// <summary> A restorable dropped database resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="sku"> The name and tier of the SKU. </param>
@@ -8797,31 +8654,40 @@ namespace Azure.ResourceManager.Sql.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static RestorableDroppedDatabaseData RestorableDroppedDatabaseData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, SqlSku sku, string databaseName, long? maxSizeBytes, DateTimeOffset? createdOn, DateTimeOffset? deletedOn, DateTimeOffset? earliestRestoreOn, SqlBackupStorageRedundancy? backupStorageRedundancy, IDictionary<string, SqlDatabaseKey> keys)
         {
-            return new RestorableDroppedDatabaseData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                databaseName is null && maxSizeBytes is null && createdOn is null && deletedOn is null && earliestRestoreOn is null && backupStorageRedundancy is null && keys is null ? default : new RestorableDroppedDatabaseProperties(
-                    databaseName,
-                    maxSizeBytes,
-                    createdOn,
-                    deletedOn,
-                    earliestRestoreOn,
-                    backupStorageRedundancy,
-                    keys ?? new ChangeTrackingDictionary<string, SqlDatabaseKey>(),
-                    default),
-                sku,
-                default);
+            return new RestorableDroppedDatabaseData(tags ?? new ChangeTrackingDictionary<string, string>(), location, databaseName is null && maxSizeBytes is null && createdOn is null && deletedOn is null && earliestRestoreOn is null && backupStorageRedundancy is null && keys is null ? default : new RestorableDroppedDatabaseProperties(
+                databaseName,
+                maxSizeBytes,
+                createdOn,
+                deletedOn,
+                earliestRestoreOn,
+                backupStorageRedundancy,
+                keys ?? new ChangeTrackingDictionary<string, SqlDatabaseKey>(),
+                default), sku, default);
+        }
+
+        /// <summary> A restorable dropped managed database resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="databaseName"> The name of the database. </param>
+        /// <param name="createdOn"> The creation date of the database (ISO8601 format). </param>
+        /// <param name="deletedOn"> The deletion date of the database (ISO8601 format). </param>
+        /// <param name="earliestRestoreOn"> The earliest restore date of the database (ISO8601 format). </param>
+        /// <returns> A new <see cref="Sql.RestorableDroppedManagedDatabaseData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RestorableDroppedManagedDatabaseData RestorableDroppedManagedDatabaseData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, string databaseName, DateTimeOffset? createdOn, DateTimeOffset? deletedOn, DateTimeOffset? earliestRestoreOn)
+        {
+            return new RestorableDroppedManagedDatabaseData(tags ?? new ChangeTrackingDictionary<string, string>(), location, databaseName is null && createdOn is null && deletedOn is null && earliestRestoreOn is null ? default : new RestorableDroppedManagedDatabaseProperties(databaseName, createdOn, deletedOn, earliestRestoreOn, default), name, default);
         }
 
         /// <summary> Database restore points. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the restore point. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="location"> Resource location. </param>
         /// <param name="restorePointType"> The type of restore point. </param>
         /// <param name="earliestRestoreOn"> The earliest time to which this database can be restored. </param>
@@ -8831,21 +8697,93 @@ namespace Azure.ResourceManager.Sql.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static SqlServerDatabaseRestorePointData SqlServerDatabaseRestorePointData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AzureLocation? location, RestorePointType? restorePointType, DateTimeOffset? earliestRestoreOn, DateTimeOffset? restorePointCreatedOn, string restorePointLabel)
         {
-            return new SqlServerDatabaseRestorePointData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                restorePointType is null && earliestRestoreOn is null && restorePointCreatedOn is null && restorePointLabel is null ? default : new RestorePointProperties(restorePointType, earliestRestoreOn, restorePointCreatedOn, restorePointLabel, default),
-                location,
-                default);
+            return new SqlServerDatabaseRestorePointData(restorePointType is null && earliestRestoreOn is null && restorePointCreatedOn is null && restorePointLabel is null ? default : new RestorePointProperties(restorePointType, earliestRestoreOn, restorePointCreatedOn, restorePointLabel, default), name, location, default);
+        }
+
+        /// <summary> A server Advanced Threat Protection. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="state"> Specifies the state of the Advanced Threat Protection, whether it is enabled or disabled or a state has not been applied yet on the specific database or server. </param>
+        /// <param name="createdOn"> Specifies the UTC creation time of the policy. </param>
+        /// <returns> A new <see cref="Sql.ServerAdvancedThreatProtectionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ServerAdvancedThreatProtectionData ServerAdvancedThreatProtectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AdvancedThreatProtectionState? state, DateTimeOffset? createdOn)
+        {
+            return new ServerAdvancedThreatProtectionData(state is null && createdOn is null ? default : new AdvancedThreatProtectionProperties(state.GetValueOrDefault(), createdOn, default), default, default);
+        }
+
+        /// <summary> Server-level Automatic Tuning. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="desiredState"> Automatic tuning desired state. </param>
+        /// <param name="actualState"> Automatic tuning actual state. </param>
+        /// <param name="options"> Automatic tuning options definition. </param>
+        /// <returns> A new <see cref="Sql.SqlServerAutomaticTuningData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SqlServerAutomaticTuningData SqlServerAutomaticTuningData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AutomaticTuningServerMode? desiredState, AutomaticTuningServerMode? actualState, IDictionary<string, AutomaticTuningServerOptions> options)
+        {
+            return new SqlServerAutomaticTuningData(desiredState is null && actualState is null && options is null ? default : new AutomaticTuningServerProperties(desiredState, actualState, options ?? new ChangeTrackingDictionary<string, AutomaticTuningServerOptions>(), default), name, default);
+        }
+
+        /// <summary> Azure Active Directory administrator. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="administratorType"> Type of the sever administrator. </param>
+        /// <param name="login"> Login name of the server administrator. </param>
+        /// <param name="sid"> SID (object ID) of the server administrator. </param>
+        /// <param name="tenantId"> Tenant ID of the administrator. </param>
+        /// <param name="isAzureADOnlyAuthenticationEnabled"> Azure Active Directory only Authentication enabled. </param>
+        /// <returns> A new <see cref="Sql.SqlServerAzureADAdministratorData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SqlServerAzureADAdministratorData SqlServerAzureADAdministratorData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SqlAdministratorType? administratorType, string login, Guid? sid, Guid? tenantId, bool? isAzureADOnlyAuthenticationEnabled)
+        {
+            return new SqlServerAzureADAdministratorData(administratorType is null && login is null && sid is null && tenantId is null && isAzureADOnlyAuthenticationEnabled is null ? default : new AdministratorProperties(
+                administratorType,
+                login,
+                sid.GetValueOrDefault(),
+                tenantId,
+                isAzureADOnlyAuthenticationEnabled,
+                default), default, default);
+        }
+
+        /// <summary> Azure Active Directory only authentication. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="isAzureADOnlyAuthenticationEnabled"> Azure Active Directory only Authentication enabled. </param>
+        /// <returns> A new <see cref="Sql.SqlServerAzureADOnlyAuthenticationData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SqlServerAzureADOnlyAuthenticationData SqlServerAzureADOnlyAuthenticationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, bool? isAzureADOnlyAuthenticationEnabled)
+        {
+            return new SqlServerAzureADOnlyAuthenticationData(isAzureADOnlyAuthenticationEnabled is null ? default : new AzureADOnlyAuthProperties(isAzureADOnlyAuthenticationEnabled.GetValueOrDefault(), default), default, default);
+        }
+
+        /// <summary> A server configuration option. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="serverConfigurationOptionValue"> Value of the server configuration option. </param>
+        /// <param name="provisioningState"> Provisioning state of server configuration option. </param>
+        /// <returns> A new <see cref="Sql.ManagedInstanceServerConfigurationOptionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ManagedInstanceServerConfigurationOptionData ManagedInstanceServerConfigurationOptionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, int? serverConfigurationOptionValue, JobExecutionProvisioningState? provisioningState)
+        {
+            return new ManagedInstanceServerConfigurationOptionData(serverConfigurationOptionValue is null && provisioningState is null ? default : new ServerConfigurationOptionProperties(serverConfigurationOptionValue.GetValueOrDefault(), provisioningState, default), default, default);
         }
 
         /// <summary> A server connection policy. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="location"> Resource location. </param>
         /// <param name="kind"> Metadata used for the Azure portal experience. </param>
         /// <param name="connectionType"> The server connection type. </param>
@@ -8853,22 +8791,66 @@ namespace Azure.ResourceManager.Sql.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static SqlServerConnectionPolicyData SqlServerConnectionPolicyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AzureLocation? location, string kind, ServerConnectionType? connectionType)
         {
-            return new SqlServerConnectionPolicyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                connectionType is null ? default : new ServerConnectionPolicyProperties(connectionType.GetValueOrDefault(), default),
-                location,
-                kind,
-                default);
+            return new SqlServerConnectionPolicyData(connectionType is null ? default : new ServerConnectionPolicyProperties(connectionType.GetValueOrDefault(), default), default, location, kind, default);
+        }
+
+        /// <summary> A server DevOps auditing settings. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="isAzureMonitorTargetEnabled">
+        /// Specifies whether DevOps audit events are sent to Azure Monitor.
+        /// In order to send the events to Azure Monitor, specify 'State' as 'Enabled' and 'IsAzureMonitorTargetEnabled' as true.
+        /// When using REST API to configure DevOps audit, Diagnostic Settings with 'DevOpsOperationsAudit' diagnostic logs category on the master database should be also created.
+        /// Diagnostic Settings URI format:
+        /// PUT https://management.azure.com/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.Sql/servers/{serverName}/databases/master/providers/microsoft.insights/diagnosticSettings/{settingsName}?api-version=2017-05-01-preview
+        /// For more information, see [Diagnostic Settings REST API](https://go.microsoft.com/fwlink/?linkid=2033207)
+        /// or [Diagnostic Settings PowerShell](https://go.microsoft.com/fwlink/?linkid=2033043)
+        /// </param>
+        /// <param name="isManagedIdentityInUse"> Specifies whether Managed Identity is used to access blob storage. </param>
+        /// <param name="state"> Specifies the state of the audit. If state is Enabled, storageEndpoint or isAzureMonitorTargetEnabled are required. </param>
+        /// <param name="storageEndpoint"> Specifies the blob storage endpoint (e.g. https://MyAccount.blob.core.windows.net). If state is Enabled, storageEndpoint or isAzureMonitorTargetEnabled is required. </param>
+        /// <param name="storageAccountAccessKey">
+        /// Specifies the identifier key of the auditing storage account.
+        /// If state is Enabled and storageEndpoint is specified, not specifying the storageAccountAccessKey will use SQL server system-assigned managed identity to access the storage.
+        /// Prerequisites for using managed identity authentication:
+        /// <list type="number"><item><description>Assign SQL Server a system-assigned managed identity in Azure Active Directory (AAD).</description></item><item><description>Grant SQL Server identity access to the storage account by adding 'Storage Blob Data Contributor' RBAC role to the server identity.</description></item></list>
+        /// For more information, see [Auditing to storage using Managed Identity authentication](https://go.microsoft.com/fwlink/?linkid=2114355)
+        /// </param>
+        /// <param name="storageAccountSubscriptionId"> Specifies the blob storage subscription Id. </param>
+        /// <returns> A new <see cref="Sql.SqlServerDevOpsAuditingSettingData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SqlServerDevOpsAuditingSettingData SqlServerDevOpsAuditingSettingData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, bool? isAzureMonitorTargetEnabled, bool? isManagedIdentityInUse, BlobAuditingPolicyState? state, string storageEndpoint, string storageAccountAccessKey, Guid? storageAccountSubscriptionId)
+        {
+            return new SqlServerDevOpsAuditingSettingData(isAzureMonitorTargetEnabled is null && isManagedIdentityInUse is null && state is null && storageEndpoint is null && storageAccountAccessKey is null && storageAccountSubscriptionId is null ? default : new ServerDevOpsAuditSettingsProperties(
+                isAzureMonitorTargetEnabled,
+                isManagedIdentityInUse,
+                state.GetValueOrDefault(),
+                storageEndpoint,
+                storageAccountAccessKey,
+                storageAccountSubscriptionId,
+                default), default, default);
+        }
+
+        /// <summary> A server DNS alias. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the server dns alias. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="azureDnsRecord"> The fully qualified DNS record for alias. </param>
+        /// <returns> A new <see cref="Sql.SqlServerDnsAliasData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SqlServerDnsAliasData SqlServerDnsAliasData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string azureDnsRecord)
+        {
+            return new SqlServerDnsAliasData(azureDnsRecord is null ? default : new ServerDnsAliasProperties(azureDnsRecord, default), name, default);
         }
 
         /// <summary> A server key. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the server key to be retrieved. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Kind of encryption protector. This is metadata used for the Azure portal experience. </param>
         /// <param name="location"> Resource location. </param>
         /// <param name="subregion"> Subregion of the server key. </param>
@@ -8882,30 +8864,22 @@ namespace Azure.ResourceManager.Sql.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static SqlServerKeyData SqlServerKeyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, AzureLocation? location, string subregion, SqlServerKeyType? serverKeyType, Uri uri, string thumbprint, DateTimeOffset? createdOn, bool? isAutoRotationEnabled, string keyVersion)
         {
-            return new SqlServerKeyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                subregion is null && serverKeyType is null && uri is null && thumbprint is null && createdOn is null && isAutoRotationEnabled is null && keyVersion is null ? default : new ServerKeyProperties(
-                    subregion,
-                    serverKeyType.GetValueOrDefault(),
-                    uri,
-                    thumbprint,
-                    createdOn,
-                    isAutoRotationEnabled,
-                    keyVersion,
-                    default),
-                kind,
-                location,
-                default);
+            return new SqlServerKeyData(subregion is null && serverKeyType is null && uri is null && thumbprint is null && createdOn is null && isAutoRotationEnabled is null && keyVersion is null ? default : new ServerKeyProperties(
+                subregion,
+                serverKeyType.GetValueOrDefault(),
+                uri,
+                thumbprint,
+                createdOn,
+                isAutoRotationEnabled,
+                keyVersion,
+                default), name, kind, location, default);
         }
 
         /// <summary> An Azure SQL Database server. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the server. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="identity"> The Azure Active Directory identity of the server. </param>
@@ -8933,10 +8907,6 @@ namespace Azure.ResourceManager.Sql.Models
         public static SqlServerData SqlServerData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ManagedServiceIdentity identity, string kind, string administratorLogin, string administratorLoginPassword, string version, string state, string fullyQualifiedDomainName, IEnumerable<SqlServerPrivateEndpointConnection> privateEndpointConnections, SqlMinimalTlsVersion? minTlsVersion, ServerNetworkAccessFlag? publicNetworkAccess, ServerWorkspaceFeature? workspaceFeature, ResourceIdentifier primaryUserAssignedIdentityId, Guid? federatedClientId, Uri keyId, ServerExternalAdministrator administrators, ServerNetworkAccessFlag? restrictOutboundNetworkAccess, ServerNetworkAccessFlag? isIPv6Enabled, ExternalGovernanceStatus? externalGovernanceStatus, int? retentionDays, SqlServerCreateMode? createMode)
         {
             return new SqlServerData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 administratorLogin is null && administratorLoginPassword is null && version is null && state is null && fullyQualifiedDomainName is null && privateEndpointConnections is null && minTlsVersion is null && publicNetworkAccess is null && workspaceFeature is null && primaryUserAssignedIdentityId is null && federatedClientId is null && keyId is null && administrators is null && restrictOutboundNetworkAccess is null && isIPv6Enabled is null && externalGovernanceStatus is null && retentionDays is null && createMode is null ? default : new ServerProperties(
@@ -8959,6 +8929,7 @@ namespace Azure.ResourceManager.Sql.Models
                     retentionDays,
                     createMode,
                     default),
+                name,
                 identity,
                 kind,
                 default);
@@ -9011,11 +8982,137 @@ namespace Azure.ResourceManager.Sql.Models
                 default), tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
+        /// <summary> A server security alert policy. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="state"> Specifies the state of the policy, whether it is enabled or disabled or a policy has not been applied yet on the specific database. </param>
+        /// <param name="disabledAlerts"> Specifies an array of alerts that are disabled. Allowed values are: Sql_Injection, Sql_Injection_Vulnerability, Access_Anomaly, Data_Exfiltration, Unsafe_Action, Brute_Force. </param>
+        /// <param name="emailAddresses"> Specifies an array of e-mail addresses to which the alert is sent. </param>
+        /// <param name="sendToEmailAccountAdmins"> Specifies that the alert is sent to the account administrators. </param>
+        /// <param name="storageEndpoint"> Specifies the blob storage endpoint (e.g. https://MyAccount.blob.core.windows.net). This blob storage will hold all Threat Detection audit logs. </param>
+        /// <param name="storageAccountAccessKey"> Specifies the identifier key of the Threat Detection audit storage account. </param>
+        /// <param name="retentionDays"> Specifies the number of days to keep in the Threat Detection audit logs. </param>
+        /// <param name="createdOn"> Specifies the UTC creation time of the policy. </param>
+        /// <returns> A new <see cref="Sql.SqlServerSecurityAlertPolicyData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SqlServerSecurityAlertPolicyData SqlServerSecurityAlertPolicyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SecurityAlertsPolicyState? state, IEnumerable<string> disabledAlerts, IEnumerable<string> emailAddresses, bool? sendToEmailAccountAdmins, string storageEndpoint, string storageAccountAccessKey, int? retentionDays, DateTimeOffset? createdOn)
+        {
+            return new SqlServerSecurityAlertPolicyData(state is null && disabledAlerts is null && emailAddresses is null && sendToEmailAccountAdmins is null && storageEndpoint is null && storageAccountAccessKey is null && retentionDays is null && createdOn is null ? default : new SecurityAlertsPolicyProperties(
+                state.GetValueOrDefault(),
+                (disabledAlerts ?? new ChangeTrackingList<string>()).ToList(),
+                (emailAddresses ?? new ChangeTrackingList<string>()).ToList(),
+                sendToEmailAccountAdmins,
+                storageEndpoint,
+                storageAccountAccessKey,
+                retentionDays,
+                createdOn,
+                default), default, default);
+        }
+
+        /// <summary> Server trust certificate imported from box to enable connection between box and Sql Managed Instance. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of of the certificate to get. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="publicBlob"> The certificate public blob. </param>
+        /// <param name="thumbprint"> The certificate thumbprint. </param>
+        /// <param name="certificateName"> The certificate name. </param>
+        /// <returns> A new <see cref="Sql.ServerTrustCertificateData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ServerTrustCertificateData ServerTrustCertificateData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string publicBlob, string thumbprint, string certificateName)
+        {
+            return new ServerTrustCertificateData(publicBlob is null && thumbprint is null && certificateName is null ? default : new ServerTrustCertificateProperties(publicBlob, thumbprint, certificateName, default), name, default);
+        }
+
+        /// <summary> A server trust group. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the server trust group. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="groupMembers"> Group members information for the server trust group. </param>
+        /// <param name="trustScopes"> Trust scope of the server trust group. </param>
+        /// <returns> A new <see cref="Sql.SqlServerTrustGroupData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SqlServerTrustGroupData SqlServerTrustGroupData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IEnumerable<ServerTrustGroupServerInfo> groupMembers, IEnumerable<ServerTrustGroupPropertiesTrustScopesItem> trustScopes)
+        {
+            return new SqlServerTrustGroupData(groupMembers is null && trustScopes is null ? default : new ServerTrustGroupProperties((groupMembers ?? new ChangeTrackingList<ServerTrustGroupServerInfo>()).ToList(), (trustScopes ?? new ChangeTrackingList<ServerTrustGroupPropertiesTrustScopesItem>()).ToList(), default), name, default);
+        }
+
+        /// <summary> A server vulnerability assessment. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="storageContainerPath"> A blob storage container path to hold the scan results (e.g. https://myStorage.blob.core.windows.net/VaScans/). </param>
+        /// <param name="storageContainerSasKey"> A shared access signature (SAS Key) that has write access to the blob container specified in 'storageContainerPath' parameter. If 'storageAccountAccessKey' isn't specified, StorageContainerSasKey is required. Applies only if the storage account is not behind a Vnet or a firewall. </param>
+        /// <param name="storageAccountAccessKey"> Specifies the identifier key of the storage account for vulnerability assessment scan results. If 'StorageContainerSasKey' isn't specified, storageAccountAccessKey is required. Applies only if the storage account is not behind a Vnet or a firewall. </param>
+        /// <param name="recurringScans"> The recurring scans settings. </param>
+        /// <returns> A new <see cref="Sql.SqlServerVulnerabilityAssessmentData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SqlServerVulnerabilityAssessmentData SqlServerVulnerabilityAssessmentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string storageContainerPath, string storageContainerSasKey, string storageAccountAccessKey, VulnerabilityAssessmentRecurringScansProperties recurringScans)
+        {
+            return new SqlServerVulnerabilityAssessmentData(storageContainerPath is null && storageContainerSasKey is null && storageAccountAccessKey is null && recurringScans is null ? default : new ServerVulnerabilityAssessmentProperties(storageContainerPath, storageContainerSasKey, storageAccountAccessKey, recurringScans, default), default, default);
+        }
+
+        /// <summary> A recoverable managed database resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="state"> The state of Sql Agent. </param>
+        /// <returns> A new <see cref="Sql.SqlAgentConfigurationData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SqlAgentConfigurationData SqlAgentConfigurationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SqlAgentConfigurationPropertiesState? state)
+        {
+            return new SqlAgentConfigurationData(state is null ? default : new SqlAgentConfigurationProperties(state, default), name, default);
+        }
+
+        /// <summary> Managed instance's Start/Stop schedule. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="description"> The description of the schedule. </param>
+        /// <param name="timeZoneId"> The time zone of the schedule. </param>
+        /// <param name="scheduleList"> Schedule list. </param>
+        /// <param name="nextRunAction"> Next action to be executed (Start or Stop). </param>
+        /// <param name="nextExecutionTime"> Timestamp when the next action will be executed in the corresponding schedule time zone. </param>
+        /// <returns> A new <see cref="Sql.ManagedInstanceStartStopScheduleData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ManagedInstanceStartStopScheduleData ManagedInstanceStartStopScheduleData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string description, string timeZoneId, IEnumerable<SqlScheduleItem> scheduleList, string nextRunAction, string nextExecutionTime)
+        {
+            return new ManagedInstanceStartStopScheduleData(description is null && timeZoneId is null && scheduleList is null && nextRunAction is null && nextExecutionTime is null ? default : new StartStopManagedInstanceScheduleProperties(
+                description,
+                timeZoneId,
+                (scheduleList ?? new ChangeTrackingList<SqlScheduleItem>()).ToList(),
+                nextRunAction,
+                nextExecutionTime,
+                default), default, default);
+        }
+
+        /// <summary> Usage Metric of a Subscription in a Location. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of usage metric to return. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="displayName"> User-readable name of the metric. </param>
+        /// <param name="currentValue"> Current value of the metric. </param>
+        /// <param name="limit"> Boundary value of the metric. </param>
+        /// <param name="unit"> Unit of the metric. </param>
+        /// <returns> A new <see cref="Sql.SubscriptionUsageData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SubscriptionUsageData SubscriptionUsageData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string displayName, double? currentValue, double? limit, string unit)
+        {
+            return new SubscriptionUsageData(displayName is null && currentValue is null && limit is null && unit is null ? default : new SubscriptionUsageProperties(displayName, currentValue, limit, unit, default), name, default);
+        }
+
         /// <summary> An Azure SQL Database sync agent. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the sync agent. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="syncDatabaseId"> ARM resource id of the sync database in the sync agent. </param>
         /// <param name="lastAliveOn"> Last alive time of the sync agent. </param>
         /// <param name="state"> State of the sync agent. </param>
@@ -9026,28 +9123,22 @@ namespace Azure.ResourceManager.Sql.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static SyncAgentData SyncAgentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ResourceIdentifier syncDatabaseId, DateTimeOffset? lastAliveOn, SyncAgentState? state, bool? isUpToDate, DateTimeOffset? expireOn, string version)
         {
-            return new SyncAgentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                syncDatabaseId is null && lastAliveOn is null && state is null && isUpToDate is null && version is null ? default : new SyncAgentProperties(
-                    default,
-                    syncDatabaseId,
-                    lastAliveOn,
-                    state,
-                    isUpToDate,
-                    default,
-                    version,
-                    default),
-                default);
+            return new SyncAgentData(syncDatabaseId is null && lastAliveOn is null && state is null && isUpToDate is null && version is null ? default : new SyncAgentProperties(
+                default,
+                syncDatabaseId,
+                lastAliveOn,
+                state,
+                isUpToDate,
+                default,
+                version,
+                default), name, default);
         }
 
         /// <summary> An Azure SQL Database sync group. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the sync group. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="sku"> The name and capacity of the SKU. </param>
         /// <param name="interval"> Sync interval of the sync group. </param>
         /// <param name="lastSyncOn"> Last sync time of the sync group. </param>
@@ -9065,35 +9156,27 @@ namespace Azure.ResourceManager.Sql.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static SyncGroupData SyncGroupData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SqlSku sku, int? interval, DateTimeOffset? lastSyncOn, SyncConflictResolutionPolicy? conflictResolutionPolicy, ResourceIdentifier syncDatabaseId, string hubDatabaseUserName, string hubDatabasePassword, SyncGroupState? syncState, SyncGroupSchema schema, bool? isConflictLoggingEnabled, int? conflictLoggingRetentionInDays, bool? usePrivateLinkConnection, string privateEndpointName)
         {
-            return new SyncGroupData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                interval is null && lastSyncOn is null && conflictResolutionPolicy is null && syncDatabaseId is null && hubDatabaseUserName is null && hubDatabasePassword is null && syncState is null && schema is null && isConflictLoggingEnabled is null && conflictLoggingRetentionInDays is null && usePrivateLinkConnection is null && privateEndpointName is null ? default : new SyncGroupProperties(
-                    interval,
-                    lastSyncOn,
-                    conflictResolutionPolicy,
-                    syncDatabaseId,
-                    hubDatabaseUserName,
-                    hubDatabasePassword,
-                    syncState,
-                    schema,
-                    isConflictLoggingEnabled,
-                    conflictLoggingRetentionInDays,
-                    usePrivateLinkConnection,
-                    privateEndpointName,
-                    default),
-                sku,
-                default,
-                default);
+            return new SyncGroupData(interval is null && lastSyncOn is null && conflictResolutionPolicy is null && syncDatabaseId is null && hubDatabaseUserName is null && hubDatabasePassword is null && syncState is null && schema is null && isConflictLoggingEnabled is null && conflictLoggingRetentionInDays is null && usePrivateLinkConnection is null && privateEndpointName is null ? default : new SyncGroupProperties(
+                interval,
+                lastSyncOn,
+                conflictResolutionPolicy,
+                syncDatabaseId,
+                hubDatabaseUserName,
+                hubDatabasePassword,
+                syncState,
+                schema,
+                isConflictLoggingEnabled,
+                conflictLoggingRetentionInDays,
+                usePrivateLinkConnection,
+                privateEndpointName,
+                default), name, sku, default, default);
         }
 
         /// <summary> An Azure SQL Database sync member. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the sync member. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="databaseType"> Database type of the sync member. </param>
         /// <param name="syncAgentId"> ARM resource id of the sync agent in the sync member. </param>
         /// <param name="sqlServerDatabaseId"> SQL Server database id of the sync member. </param>
@@ -9110,27 +9193,65 @@ namespace Azure.ResourceManager.Sql.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static SyncMemberData SyncMemberData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SyncMemberDbType? databaseType, ResourceIdentifier syncAgentId, Guid? sqlServerDatabaseId, ResourceIdentifier syncMemberAzureDatabaseResourceId, bool? usePrivateLinkConnection, string privateEndpointName, string serverName, string databaseName, string userName, string password, SyncDirection? syncDirection, SyncMemberState? syncState)
         {
-            return new SyncMemberData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                databaseType is null && syncAgentId is null && sqlServerDatabaseId is null && syncMemberAzureDatabaseResourceId is null && usePrivateLinkConnection is null && privateEndpointName is null && serverName is null && databaseName is null && userName is null && password is null && syncDirection is null && syncState is null ? default : new SyncMemberProperties(
-                    databaseType,
-                    syncAgentId,
-                    sqlServerDatabaseId,
-                    syncMemberAzureDatabaseResourceId,
-                    usePrivateLinkConnection,
-                    privateEndpointName,
-                    serverName,
-                    databaseName,
-                    userName,
-                    password,
-                    syncDirection,
-                    syncState,
-                    default),
-                default,
-                default);
+            return new SyncMemberData(databaseType is null && syncAgentId is null && sqlServerDatabaseId is null && syncMemberAzureDatabaseResourceId is null && usePrivateLinkConnection is null && privateEndpointName is null && serverName is null && databaseName is null && userName is null && password is null && syncDirection is null && syncState is null ? default : new SyncMemberProperties(
+                databaseType,
+                syncAgentId,
+                sqlServerDatabaseId,
+                syncMemberAzureDatabaseResourceId,
+                usePrivateLinkConnection,
+                privateEndpointName,
+                serverName,
+                databaseName,
+                userName,
+                password,
+                syncDirection,
+                syncState,
+                default), name, default, default);
+        }
+
+        /// <summary> Time Zone property. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="timeZoneId"> The time zone id. </param>
+        /// <param name="displayName"> The time zone display name. </param>
+        /// <returns> A new <see cref="Sql.SqlTimeZoneData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SqlTimeZoneData SqlTimeZoneData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string timeZoneId, string displayName)
+        {
+            return new SqlTimeZoneData(timeZoneId is null && displayName is null ? default : new TimeZoneProperties(timeZoneId, displayName, default), name, default);
+        }
+
+        /// <summary> A logical database transparent data encryption scan state. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="state"> Specifies the state of the transparent data encryption. </param>
+        /// <param name="scanState"> Specifies the encryption scan state of the transparent data encryption. </param>
+        /// <returns> A new <see cref="Sql.LogicalDatabaseTransparentDataEncryptionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static LogicalDatabaseTransparentDataEncryptionData LogicalDatabaseTransparentDataEncryptionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, TransparentDataEncryptionState? state, TransparentDataEncryptionScanState? scanState)
+        {
+            return new LogicalDatabaseTransparentDataEncryptionData(state is null && scanState is null ? default : new TransparentDataEncryptionProperties(state.GetValueOrDefault(), scanState, default), default, default);
+        }
+
+        /// <summary> An Azure SQL virtual cluster. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the virtual cluster. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="subnetId"> Subnet resource ID for the virtual cluster. </param>
+        /// <param name="version"> Virtual cluster version. </param>
+        /// <param name="childResources"> List of resources in this virtual cluster. </param>
+        /// <returns> A new <see cref="Sql.VirtualClusterData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static VirtualClusterData VirtualClusterData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ResourceIdentifier subnetId, string version, IEnumerable<string> childResources)
+        {
+            return new VirtualClusterData(tags ?? new ChangeTrackingDictionary<string, string>(), location, subnetId is null && version is null && childResources is null ? default : new VirtualClusterProperties(subnetId, version, (childResources ?? new ChangeTrackingList<string>()).ToList(), default), name, default);
         }
 
         /// <summary> An update request for virtual cluster. </summary>
@@ -9143,6 +9264,71 @@ namespace Azure.ResourceManager.Sql.Models
         public static VirtualClusterPatch VirtualClusterPatch(IDictionary<string, string> tags, ResourceIdentifier subnetId, string version, IEnumerable<string> childResources)
         {
             return new VirtualClusterPatch(subnetId is null && version is null && childResources is null ? default : new VirtualClusterProperties(subnetId, version, (childResources ?? new ChangeTrackingList<string>()).ToList(), default), tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
+        /// <summary> A virtual network rule. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the virtual network rule. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="virtualNetworkSubnetId"> The ARM resource id of the virtual network subnet. </param>
+        /// <param name="ignoreMissingVnetServiceEndpoint"> Create firewall rule before the virtual network has vnet service endpoint enabled. </param>
+        /// <param name="state"> Virtual Network Rule State. </param>
+        /// <returns> A new <see cref="Sql.SqlServerVirtualNetworkRuleData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SqlServerVirtualNetworkRuleData SqlServerVirtualNetworkRuleData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ResourceIdentifier virtualNetworkSubnetId, bool? ignoreMissingVnetServiceEndpoint, SqlServerVirtualNetworkRuleState? state)
+        {
+            return new SqlServerVirtualNetworkRuleData(virtualNetworkSubnetId is null && ignoreMissingVnetServiceEndpoint is null && state is null ? default : new VirtualNetworkRuleProperties(virtualNetworkSubnetId, ignoreMissingVnetServiceEndpoint, state, default), name, default);
+        }
+
+        /// <summary> Workload classifier operations for a data warehouse. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the workload classifier. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="memberName"> The workload classifier member name. </param>
+        /// <param name="label"> The workload classifier label. </param>
+        /// <param name="context"> The workload classifier context. </param>
+        /// <param name="startTime"> The workload classifier start time for classification. </param>
+        /// <param name="endTime"> The workload classifier end time for classification. </param>
+        /// <param name="importance"> The workload classifier importance. </param>
+        /// <returns> A new <see cref="Sql.WorkloadClassifierData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static WorkloadClassifierData WorkloadClassifierData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string memberName, string label, string context, string startTime, string endTime, string importance)
+        {
+            return new WorkloadClassifierData(memberName is null && label is null && context is null && startTime is null && endTime is null && importance is null ? default : new WorkloadClassifierProperties(
+                memberName,
+                label,
+                context,
+                startTime,
+                endTime,
+                importance,
+                default), name, default);
+        }
+
+        /// <summary> Workload group operations for a data warehouse. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the workload group. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="minResourcePercent"> The workload group minimum percentage resource. </param>
+        /// <param name="maxResourcePercent"> The workload group cap percentage resource. </param>
+        /// <param name="minResourcePercentPerRequest"> The workload group request minimum grant percentage. </param>
+        /// <param name="maxResourcePercentPerRequest"> The workload group request maximum grant percentage. </param>
+        /// <param name="importance"> The workload group importance level. </param>
+        /// <param name="queryExecutionTimeout"> The workload group query execution timeout. </param>
+        /// <returns> A new <see cref="Sql.WorkloadGroupData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static WorkloadGroupData WorkloadGroupData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, int? minResourcePercent, int? maxResourcePercent, double? minResourcePercentPerRequest, double? maxResourcePercentPerRequest, string importance, int? queryExecutionTimeout)
+        {
+            return new WorkloadGroupData(minResourcePercent is null && maxResourcePercent is null && minResourcePercentPerRequest is null && maxResourcePercentPerRequest is null && importance is null && queryExecutionTimeout is null ? default : new WorkloadGroupProperties(
+                minResourcePercent.GetValueOrDefault(),
+                maxResourcePercent.GetValueOrDefault(),
+                minResourcePercentPerRequest.GetValueOrDefault(),
+                maxResourcePercentPerRequest,
+                importance,
+                queryExecutionTimeout,
+                default), name, default);
         }
 
         /// <summary> Database level key used for encryption at rest. </summary>
@@ -9164,10 +9350,10 @@ namespace Azure.ResourceManager.Sql.Models
         }
 
         /// <summary> The server encryption protector. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Kind of encryption protector. This is metadata used for the Azure portal experience. </param>
         /// <param name="location"> Resource location. </param>
         /// <param name="subregion"> Subregion of the encryption protector. </param>
@@ -9180,23 +9366,15 @@ namespace Azure.ResourceManager.Sql.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static EncryptionProtectorData EncryptionProtectorData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, AzureLocation? location, string subregion, string serverKeyName, SqlServerKeyType? serverKeyType, Uri uri, string thumbprint, bool? isAutoRotationEnabled)
         {
-            return new EncryptionProtectorData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                subregion is null && serverKeyName is null && serverKeyType is null && uri is null && thumbprint is null && isAutoRotationEnabled is null ? default : new EncryptionProtectorProperties(
-                    subregion,
-                    serverKeyName,
-                    serverKeyType.GetValueOrDefault(),
-                    uri,
-                    thumbprint,
-                    isAutoRotationEnabled,
-                    default,
-                    default),
-                kind,
-                location,
-                default);
+            return new EncryptionProtectorData(subregion is null && serverKeyName is null && serverKeyType is null && uri is null && thumbprint is null && isAutoRotationEnabled is null ? default : new EncryptionProtectorProperties(
+                subregion,
+                serverKeyName,
+                serverKeyType.GetValueOrDefault(),
+                uri,
+                thumbprint,
+                isAutoRotationEnabled,
+                default,
+                default), default, kind, location, default);
         }
 
         /// <summary> The location capability. </summary>
@@ -9222,10 +9400,10 @@ namespace Azure.ResourceManager.Sql.Models
         }
 
         /// <summary> A long term retention backup. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The backup name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="serverName"> The server name that the backup database belong to. </param>
         /// <param name="serverCreateOn"> The create time of the server. </param>
         /// <param name="databaseName"> The name of the database the backup belong to. </param>
@@ -9240,34 +9418,28 @@ namespace Azure.ResourceManager.Sql.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static LongTermRetentionBackupData LongTermRetentionBackupData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string serverName, DateTimeOffset? serverCreateOn, string databaseName, DateTimeOffset? databaseDeletedOn, DateTimeOffset? backupOn, DateTimeOffset? backupExpireOn, SqlBackupStorageRedundancy? backupStorageRedundancy, SqlBackupStorageRedundancy? requestedBackupStorageRedundancy, bool? isBackupImmutable, SqlBackupStorageAccessTier? backupStorageAccessTier)
         {
-            return new LongTermRetentionBackupData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                serverName is null && serverCreateOn is null && databaseName is null && databaseDeletedOn is null && backupOn is null && backupStorageRedundancy is null && requestedBackupStorageRedundancy is null && isBackupImmutable is null && backupStorageAccessTier is null ? default : new LongTermRetentionBackupProperties(
-                    serverName,
-                    serverCreateOn,
-                    databaseName,
-                    databaseDeletedOn,
-                    backupOn,
-                    default,
-                    backupStorageRedundancy,
-                    requestedBackupStorageRedundancy,
-                    isBackupImmutable,
-                    default,
-                    default,
-                    default,
-                    backupStorageAccessTier,
-                    default),
-                default);
+            return new LongTermRetentionBackupData(serverName is null && serverCreateOn is null && databaseName is null && databaseDeletedOn is null && backupOn is null && backupStorageRedundancy is null && requestedBackupStorageRedundancy is null && isBackupImmutable is null && backupStorageAccessTier is null ? default : new LongTermRetentionBackupProperties(
+                serverName,
+                serverCreateOn,
+                databaseName,
+                databaseDeletedOn,
+                backupOn,
+                default,
+                backupStorageRedundancy,
+                requestedBackupStorageRedundancy,
+                isBackupImmutable,
+                default,
+                default,
+                default,
+                backupStorageAccessTier,
+                default), name, default);
         }
 
         /// <summary> A long term retention policy. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="weeklyRetention"> The weekly retention policy for an LTR backup in an ISO 8601 format. </param>
         /// <param name="monthlyRetention"> The monthly retention policy for an LTR backup in an ISO 8601 format. </param>
         /// <param name="yearlyRetention"> The yearly retention policy for an LTR backup in an ISO 8601 format. </param>
@@ -9276,27 +9448,21 @@ namespace Azure.ResourceManager.Sql.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static LongTermRetentionPolicyData LongTermRetentionPolicyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string weeklyRetention, string monthlyRetention, string yearlyRetention, int? weekOfYear)
         {
-            return new LongTermRetentionPolicyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                weeklyRetention is null && monthlyRetention is null && yearlyRetention is null && weekOfYear is null ? default : new LongTermRetentionPolicyProperties(
-                    default,
-                    default,
-                    weeklyRetention,
-                    monthlyRetention,
-                    yearlyRetention,
-                    weekOfYear,
-                    default),
-                default);
+            return new LongTermRetentionPolicyData(weeklyRetention is null && monthlyRetention is null && yearlyRetention is null && weekOfYear is null ? default : new LongTermRetentionPolicyProperties(
+                default,
+                default,
+                weeklyRetention,
+                monthlyRetention,
+                yearlyRetention,
+                weekOfYear,
+                default), default, default);
         }
 
         /// <summary> A managed database resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the database. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="collation"> Collation of the managed database. </param>
@@ -9325,39 +9491,31 @@ namespace Azure.ResourceManager.Sql.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static ManagedDatabaseData ManagedDatabaseData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, string collation, ManagedDatabaseStatus? status, DateTimeOffset? createdOn, DateTimeOffset? earliestRestorePoint, DateTimeOffset? restorePointInTime, AzureLocation? defaultSecondaryLocation, CatalogCollationType? catalogCollation, ManagedDatabaseCreateMode? createMode, Uri storageContainerUri, ResourceIdentifier sourceDatabaseId, ResourceIdentifier crossSubscriptionSourceDatabaseId, ResourceIdentifier restorableDroppedDatabaseId, ResourceIdentifier crossSubscriptionRestorableDroppedDatabaseId, string storageContainerIdentity, string storageContainerSasToken, ResourceIdentifier failoverGroupId, ResourceIdentifier recoverableDatabaseId, ResourceIdentifier longTermRetentionBackupResourceId, bool? allowAutoCompleteRestore, string lastBackupName, ResourceIdentifier crossSubscriptionTargetManagedInstanceId, bool? isLedgerOn)
         {
-            return new ManagedDatabaseData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                collation is null && status is null && createdOn is null && earliestRestorePoint is null && restorePointInTime is null && defaultSecondaryLocation is null && catalogCollation is null && createMode is null && storageContainerUri is null && sourceDatabaseId is null && crossSubscriptionSourceDatabaseId is null && restorableDroppedDatabaseId is null && crossSubscriptionRestorableDroppedDatabaseId is null && storageContainerIdentity is null && storageContainerSasToken is null && failoverGroupId is null && recoverableDatabaseId is null && longTermRetentionBackupResourceId is null && allowAutoCompleteRestore is null && lastBackupName is null && crossSubscriptionTargetManagedInstanceId is null && isLedgerOn is null ? default : new ManagedDatabaseProperties(
-                    collation,
-                    status,
-                    createdOn,
-                    earliestRestorePoint,
-                    restorePointInTime,
-                    defaultSecondaryLocation,
-                    catalogCollation,
-                    createMode,
-                    storageContainerUri,
-                    sourceDatabaseId,
-                    crossSubscriptionSourceDatabaseId,
-                    restorableDroppedDatabaseId,
-                    crossSubscriptionRestorableDroppedDatabaseId,
-                    storageContainerIdentity,
-                    storageContainerSasToken,
-                    failoverGroupId,
-                    recoverableDatabaseId,
-                    longTermRetentionBackupResourceId,
-                    allowAutoCompleteRestore,
-                    lastBackupName,
-                    crossSubscriptionTargetManagedInstanceId,
-                    isLedgerOn,
-                    default,
-                    default),
-                default);
+            return new ManagedDatabaseData(tags ?? new ChangeTrackingDictionary<string, string>(), location, collation is null && status is null && createdOn is null && earliestRestorePoint is null && restorePointInTime is null && defaultSecondaryLocation is null && catalogCollation is null && createMode is null && storageContainerUri is null && sourceDatabaseId is null && crossSubscriptionSourceDatabaseId is null && restorableDroppedDatabaseId is null && crossSubscriptionRestorableDroppedDatabaseId is null && storageContainerIdentity is null && storageContainerSasToken is null && failoverGroupId is null && recoverableDatabaseId is null && longTermRetentionBackupResourceId is null && allowAutoCompleteRestore is null && lastBackupName is null && crossSubscriptionTargetManagedInstanceId is null && isLedgerOn is null ? default : new ManagedDatabaseProperties(
+                collation,
+                status,
+                createdOn,
+                earliestRestorePoint,
+                restorePointInTime,
+                defaultSecondaryLocation,
+                catalogCollation,
+                createMode,
+                storageContainerUri,
+                sourceDatabaseId,
+                crossSubscriptionSourceDatabaseId,
+                restorableDroppedDatabaseId,
+                crossSubscriptionRestorableDroppedDatabaseId,
+                storageContainerIdentity,
+                storageContainerSasToken,
+                failoverGroupId,
+                recoverableDatabaseId,
+                longTermRetentionBackupResourceId,
+                allowAutoCompleteRestore,
+                lastBackupName,
+                crossSubscriptionTargetManagedInstanceId,
+                isLedgerOn,
+                default,
+                default), name, default);
         }
 
         /// <summary> An managed database update. </summary>
@@ -9416,10 +9574,10 @@ namespace Azure.ResourceManager.Sql.Models
         }
 
         /// <summary> An Azure SQL managed instance. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the managed instance. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="identity"> The Azure Active Directory identity of the managed instance. </param>
@@ -9480,10 +9638,6 @@ namespace Azure.ResourceManager.Sql.Models
         public static ManagedInstanceData ManagedInstanceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ManagedServiceIdentity identity, SqlSku sku, ManagedInstancePropertiesProvisioningState? provisioningState, ManagedServerCreateMode? managedInstanceCreateMode, string fullyQualifiedDomainName, bool? isGeneralPurposeV2, string administratorLogin, string administratorLoginPassword, ResourceIdentifier subnetId, string state, ManagedInstanceLicenseType? licenseType, HybridSecondaryUsage? hybridSecondaryUsage, HybridSecondaryUsageDetected? hybridSecondaryUsageDetected, int? vCores, int? storageSizeInGB, int? storageIOps, int? storageThroughputMBps, string collation, string dnsZone, ResourceIdentifier managedDnsZonePartner, bool? isPublicDataEndpointEnabled, ResourceIdentifier sourceManagedInstanceId, DateTimeOffset? restorePointInTime, ManagedInstanceProxyOverride? proxyOverride, string timezoneId, ResourceIdentifier instancePoolId, ResourceIdentifier maintenanceConfigurationId, IEnumerable<ManagedInstancePecProperty> privateEndpointConnections, string minimalTlsVersion, SqlBackupStorageRedundancy? currentBackupStorageRedundancy, SqlBackupStorageRedundancy? requestedBackupStorageRedundancy, bool? isZoneRedundant, ResourceIdentifier primaryUserAssignedIdentityId, Uri keyId, ManagedInstanceExternalAdministrator administrators, SqlServicePrincipal servicePrincipal, ResourceIdentifier virtualClusterId, ExternalGovernanceStatus? externalGovernanceStatus, SqlManagedInstancePricingModel? pricingModel, DateTimeOffset? createOn, AuthMetadataLookupMode? authenticationMetadata, ManagedInstanceDatabaseFormat? databaseFormat)
         {
             return new ManagedInstanceData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 provisioningState is null && managedInstanceCreateMode is null && fullyQualifiedDomainName is null && isGeneralPurposeV2 is null && administratorLogin is null && administratorLoginPassword is null && subnetId is null && state is null && licenseType is null && hybridSecondaryUsage is null && hybridSecondaryUsageDetected is null && vCores is null && storageSizeInGB is null && storageIOps is null && storageThroughputMBps is null && collation is null && dnsZone is null && managedDnsZonePartner is null && isPublicDataEndpointEnabled is null && sourceManagedInstanceId is null && restorePointInTime is null && proxyOverride is null && timezoneId is null && instancePoolId is null && maintenanceConfigurationId is null && privateEndpointConnections is null && minimalTlsVersion is null && currentBackupStorageRedundancy is null && requestedBackupStorageRedundancy is null && isZoneRedundant is null && primaryUserAssignedIdentityId is null && keyId is null && administrators is null && servicePrincipal is null && virtualClusterId is null && externalGovernanceStatus is null && pricingModel is null && createOn is null && authenticationMetadata is null && databaseFormat is null ? default : new ManagedInstanceProperties(
@@ -9530,6 +9684,7 @@ namespace Azure.ResourceManager.Sql.Models
                     databaseFormat,
                     default,
                     default),
+                name,
                 identity,
                 sku,
                 default);
@@ -9641,10 +9796,10 @@ namespace Azure.ResourceManager.Sql.Models
         }
 
         /// <summary> A server key. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the server key to be retrieved. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Kind of encryption protector. This is metadata used for the Azure portal experience. </param>
         /// <param name="location"> Resource location. </param>
         /// <param name="subregion"> Subregion of the server key. </param>
@@ -9657,30 +9812,22 @@ namespace Azure.ResourceManager.Sql.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static SqlServerKeyData SqlServerKeyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, AzureLocation? location, string subregion, SqlServerKeyType? serverKeyType, Uri uri, string thumbprint, DateTimeOffset? createdOn, bool? isAutoRotationEnabled)
         {
-            return new SqlServerKeyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                subregion is null && serverKeyType is null && uri is null && thumbprint is null && createdOn is null && isAutoRotationEnabled is null ? default : new ServerKeyProperties(
-                    subregion,
-                    serverKeyType.GetValueOrDefault(),
-                    uri,
-                    thumbprint,
-                    createdOn,
-                    isAutoRotationEnabled,
-                    default,
-                    default),
-                kind,
-                location,
-                default);
+            return new SqlServerKeyData(subregion is null && serverKeyType is null && uri is null && thumbprint is null && createdOn is null && isAutoRotationEnabled is null ? default : new ServerKeyProperties(
+                subregion,
+                serverKeyType.GetValueOrDefault(),
+                uri,
+                thumbprint,
+                createdOn,
+                isAutoRotationEnabled,
+                default,
+                default), name, kind, location, default);
         }
 
         /// <summary> An Azure SQL Database server. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the server. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="identity"> The Azure Active Directory identity of the server. </param>
@@ -9706,10 +9853,6 @@ namespace Azure.ResourceManager.Sql.Models
         public static SqlServerData SqlServerData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ManagedServiceIdentity identity, string kind, string administratorLogin, string administratorLoginPassword, string version, string state, string fullyQualifiedDomainName, IEnumerable<SqlServerPrivateEndpointConnection> privateEndpointConnections, SqlMinimalTlsVersion? minTlsVersion, ServerNetworkAccessFlag? publicNetworkAccess, ServerWorkspaceFeature? workspaceFeature, ResourceIdentifier primaryUserAssignedIdentityId, Guid? federatedClientId, Uri keyId, ServerExternalAdministrator administrators, ServerNetworkAccessFlag? restrictOutboundNetworkAccess, ServerNetworkAccessFlag? isIPv6Enabled, ExternalGovernanceStatus? externalGovernanceStatus)
         {
             return new SqlServerData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 administratorLogin is null && administratorLoginPassword is null && version is null && state is null && fullyQualifiedDomainName is null && privateEndpointConnections is null && minTlsVersion is null && publicNetworkAccess is null && workspaceFeature is null && primaryUserAssignedIdentityId is null && federatedClientId is null && keyId is null && administrators is null && restrictOutboundNetworkAccess is null && isIPv6Enabled is null && externalGovernanceStatus is null ? default : new ServerProperties(
@@ -9732,6 +9875,7 @@ namespace Azure.ResourceManager.Sql.Models
                     default,
                     default,
                     default),
+                name,
                 identity,
                 kind,
                 default);
@@ -9783,22 +9927,16 @@ namespace Azure.ResourceManager.Sql.Models
         }
 
         /// <summary> A logical database transparent data encryption scan state. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="state"> Specifies the state of the transparent data encryption. </param>
         /// <returns> A new <see cref="Sql.LogicalDatabaseTransparentDataEncryptionData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static LogicalDatabaseTransparentDataEncryptionData LogicalDatabaseTransparentDataEncryptionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, TransparentDataEncryptionState? state)
         {
-            return new LogicalDatabaseTransparentDataEncryptionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                state is null ? default : new TransparentDataEncryptionProperties(state.GetValueOrDefault(), default, default),
-                default);
+            return new LogicalDatabaseTransparentDataEncryptionData(state is null ? default : new TransparentDataEncryptionProperties(state.GetValueOrDefault(), default, default), default, default);
         }
     }
 }

@@ -26,17 +26,15 @@ namespace Azure.ResourceManager.Sql
         }
 
         /// <summary> Initializes a new instance of <see cref="FailoverGroupData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Resource properties. </param>
+        /// <param name="name"> The name of the failover group. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> Resource location. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal FailoverGroupData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, FailoverGroupProperties properties, IDictionary<string, string> tags, AzureLocation? location, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal FailoverGroupData(FailoverGroupProperties properties, string name, IDictionary<string, string> tags, AzureLocation? location, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             Tags = tags;
             Location = location;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -45,6 +43,10 @@ namespace Azure.ResourceManager.Sql
         /// <summary> Resource properties. </summary>
         [WirePath("properties")]
         internal FailoverGroupProperties Properties { get; set; }
+
+        /// <summary> The name of the failover group. </summary>
+        [WirePath("name")]
+        public string Name { get; }
 
         /// <summary> Resource tags. </summary>
         [WirePath("tags")]

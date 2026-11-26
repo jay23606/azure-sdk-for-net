@@ -26,19 +26,17 @@ namespace Azure.ResourceManager.Sql
         }
 
         /// <summary> Initializes a new instance of <see cref="SqlServerData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> Resource properties. </param>
+        /// <param name="name"> The name of the server. </param>
         /// <param name="identity"> The Azure Active Directory identity of the server. </param>
         /// <param name="kind"> Kind of sql server. This is metadata used for the Azure portal experience. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SqlServerData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ServerProperties properties, ManagedServiceIdentity identity, string kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, tags, location)
+        internal SqlServerData(IDictionary<string, string> tags, AzureLocation location, ServerProperties properties, string name, ManagedServiceIdentity identity, string kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(tags, location)
         {
             Properties = properties;
+            Name = name;
             Identity = identity;
             Kind = kind;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -47,6 +45,10 @@ namespace Azure.ResourceManager.Sql
         /// <summary> Resource properties. </summary>
         [WirePath("properties")]
         internal ServerProperties Properties { get; set; }
+
+        /// <summary> The name of the server. </summary>
+        [WirePath("name")]
+        public string Name { get; }
 
         /// <summary> The Azure Active Directory identity of the server. </summary>
         [WirePath("identity")]

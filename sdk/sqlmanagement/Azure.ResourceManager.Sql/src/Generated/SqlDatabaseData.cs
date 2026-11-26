@@ -26,13 +26,10 @@ namespace Azure.ResourceManager.Sql
         }
 
         /// <summary> Initializes a new instance of <see cref="SqlDatabaseData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> Resource properties. </param>
+        /// <param name="name"> The name of the database. </param>
         /// <param name="sku">
         /// The database SKU.
         /// The list of SKUs may vary by region and support offer. To determine the SKUs (including the SKU name, tier/edition, family, and capacity) that are available to your subscription in an Azure region, use the `Capabilities_ListByLocation` REST API or one of the following commands:
@@ -47,9 +44,10 @@ namespace Azure.ResourceManager.Sql
         /// <param name="managedBy"> Resource that manages the database. </param>
         /// <param name="identity"> The Azure Active Directory identity of the database. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SqlDatabaseData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, DatabaseProperties properties, SqlSku sku, string kind, string managedBy, DatabaseIdentity identity, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, tags, location)
+        internal SqlDatabaseData(IDictionary<string, string> tags, AzureLocation location, DatabaseProperties properties, string name, SqlSku sku, string kind, string managedBy, DatabaseIdentity identity, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(tags, location)
         {
             Properties = properties;
+            Name = name;
             Sku = sku;
             Kind = kind;
             ManagedBy = managedBy;
@@ -60,6 +58,10 @@ namespace Azure.ResourceManager.Sql
         /// <summary> Resource properties. </summary>
         [WirePath("properties")]
         internal DatabaseProperties Properties { get; set; }
+
+        /// <summary> The name of the database. </summary>
+        [WirePath("name")]
+        public string Name { get; }
 
         /// <summary>
         /// The database SKU.

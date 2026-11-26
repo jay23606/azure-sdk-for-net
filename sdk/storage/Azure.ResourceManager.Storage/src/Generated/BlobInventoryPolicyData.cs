@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.Models;
 using Azure.ResourceManager.Storage.Models;
 
@@ -25,21 +24,23 @@ namespace Azure.ResourceManager.Storage
         }
 
         /// <summary> Initializes a new instance of <see cref="BlobInventoryPolicyData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Returns the storage account blob inventory policy rules. </param>
+        /// <param name="name"> The name of the storage account blob inventory policy. It should always be 'default'. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal BlobInventoryPolicyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, BlobInventoryPolicyProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal BlobInventoryPolicyData(BlobInventoryPolicyProperties properties, BlobInventoryPolicyName name, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Returns the storage account blob inventory policy rules. </summary>
         [WirePath("properties")]
         internal BlobInventoryPolicyProperties Properties { get; set; }
+
+        /// <summary> The name of the storage account blob inventory policy. It should always be 'default'. </summary>
+        [WirePath("name")]
+        public BlobInventoryPolicyName Name { get; }
 
         /// <summary> Returns the last modified date and time of the blob inventory policy. </summary>
         [WirePath("properties.lastModifiedTime")]

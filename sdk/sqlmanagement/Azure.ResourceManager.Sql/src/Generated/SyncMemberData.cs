@@ -25,16 +25,14 @@ namespace Azure.ResourceManager.Sql
         }
 
         /// <summary> Initializes a new instance of <see cref="SyncMemberData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Resource properties. </param>
+        /// <param name="name"> The name of the sync member. </param>
         /// <param name="identity"> Sync member authentication information. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SyncMemberData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SyncMemberProperties properties, DataSyncParticipantIdentity identity, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal SyncMemberData(SyncMemberProperties properties, string name, DataSyncParticipantIdentity identity, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             Identity = identity;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -42,6 +40,10 @@ namespace Azure.ResourceManager.Sql
         /// <summary> Resource properties. </summary>
         [WirePath("properties")]
         internal SyncMemberProperties Properties { get; set; }
+
+        /// <summary> The name of the sync member. </summary>
+        [WirePath("name")]
+        public string Name { get; }
 
         /// <summary> Sync member authentication information. </summary>
         [WirePath("identity")]

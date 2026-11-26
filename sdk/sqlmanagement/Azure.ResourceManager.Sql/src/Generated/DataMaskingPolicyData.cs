@@ -25,17 +25,15 @@ namespace Azure.ResourceManager.Sql
         }
 
         /// <summary> Initializes a new instance of <see cref="DataMaskingPolicyData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Resource properties. </param>
+        /// <param name="name"> The name of the database for which the data masking policy applies. </param>
         /// <param name="location"> The location of the data masking policy. </param>
         /// <param name="kind"> The kind of Data Masking Policy. Metadata, used for Azure portal. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DataMaskingPolicyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DataMaskingPolicyProperties properties, AzureLocation? location, string kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal DataMaskingPolicyData(DataMaskingPolicyProperties properties, DataMaskingPolicyName name, AzureLocation? location, string kind, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             Location = location;
             Kind = kind;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -44,6 +42,10 @@ namespace Azure.ResourceManager.Sql
         /// <summary> Resource properties. </summary>
         [WirePath("properties")]
         internal DataMaskingPolicyProperties Properties { get; set; }
+
+        /// <summary> The name of the database for which the data masking policy applies. </summary>
+        [WirePath("name")]
+        public DataMaskingPolicyName Name { get; }
 
         /// <summary> The location of the data masking policy. </summary>
         [WirePath("location")]

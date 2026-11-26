@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.Models;
 using Azure.ResourceManager.Storage.Models;
 
@@ -25,21 +24,23 @@ namespace Azure.ResourceManager.Storage
         }
 
         /// <summary> Initializes a new instance of <see cref="TableServiceData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tableServiceProperties"> The properties of a storage account’s Table service. </param>
+        /// <param name="name"></param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal TableServiceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, TableServicePropertiesProperties tableServiceProperties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal TableServiceData(TableServicePropertiesProperties tableServiceProperties, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             TableServiceProperties = tableServiceProperties;
+            Name = name;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The properties of a storage account’s Table service. </summary>
         [WirePath("properties")]
         internal TableServicePropertiesProperties TableServiceProperties { get; set; }
+
+        /// <summary> Gets the Name. </summary>
+        [WirePath("name")]
+        public string Name { get; }
 
         /// <summary> The List of CORS rules. You can include up to five CorsRule elements in the request. </summary>
         [WirePath("properties.cors.corsRules")]

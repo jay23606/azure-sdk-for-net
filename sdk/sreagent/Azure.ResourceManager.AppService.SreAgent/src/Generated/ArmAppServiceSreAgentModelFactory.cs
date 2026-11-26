@@ -177,21 +177,12 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
         }
 
         /// <summary> Agent Connector used to connect to data sources. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the AgentConnector. </param>
         /// <returns> A new <see cref="SreAgent.AgentConnectorData"/> instance for mocking. </returns>
-        public static AgentConnectorData AgentConnectorData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AgentConnectorProperties properties = default)
+        public static AgentConnectorData AgentConnectorData(AgentConnectorProperties properties = default, string name = default)
         {
-            return new AgentConnectorData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new AgentConnectorData(properties, name, default);
         }
 
         /// <summary> Agent Connector Properties. </summary>
@@ -387,21 +378,12 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
         }
 
         /// <summary> Agent Space Connector used to connect to data sources. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the AgentSpaceConnector. </param>
         /// <returns> A new <see cref="SreAgent.AgentSpaceConnectorData"/> instance for mocking. </returns>
-        public static AgentSpaceConnectorData AgentSpaceConnectorData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AgentSpaceConnectorProperties properties = default)
+        public static AgentSpaceConnectorData AgentSpaceConnectorData(AgentSpaceConnectorProperties properties = default, string name = default)
         {
-            return new AgentSpaceConnectorData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new AgentSpaceConnectorData(properties, name, default);
         }
 
         /// <summary> Agent Space Connector Properties. </summary>
@@ -440,21 +422,12 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
         }
 
         /// <summary> Collection of supported AI models. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the SupportedAgentModel. </param>
         /// <returns> A new <see cref="Models.SupportedAgentModel"/> instance for mocking. </returns>
-        public static SupportedAgentModel SupportedAgentModel(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SupportedAgentModelProperties properties = default)
+        public static SupportedAgentModel SupportedAgentModel(SupportedAgentModelProperties properties = default, string name = default)
         {
-            return new SupportedAgentModel(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new SupportedAgentModel(properties, name, default);
         }
 
         /// <summary> Supported AI model properties. </summary>

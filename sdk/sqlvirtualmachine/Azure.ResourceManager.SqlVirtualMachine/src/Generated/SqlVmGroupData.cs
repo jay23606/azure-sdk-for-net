@@ -25,6 +25,19 @@ namespace Azure.ResourceManager.SqlVirtualMachine
         {
         }
 
+        /// <summary> Initializes a new instance of <see cref="SqlVmGroupData"/>. </summary>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="properties"> Resource properties. </param>
+        /// <param name="sqlVmGroupName"> Name of the SQL virtual machine group. </param>
+        /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
+        internal SqlVmGroupData(IDictionary<string, string> tags, AzureLocation location, SqlVirtualMachineGroupProperties properties, string sqlVmGroupName, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(tags, location)
+        {
+            Properties = properties;
+            SqlVmGroupName = sqlVmGroupName;
+            _additionalBinaryDataProperties = additionalBinaryDataProperties;
+        }
+
         /// <summary> Resource properties. </summary>
         internal SqlVirtualMachineGroupProperties Properties { get; set; }
 
