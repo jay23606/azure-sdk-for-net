@@ -36,19 +36,17 @@ namespace Azure.ResourceManager.NetApp
         }
 
         /// <summary> Initializes a new instance of <see cref="NetAppVolumeData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> Volume properties. </param>
+        /// <param name="name"> The name of the volume. </param>
         /// <param name="eTag"> "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields."). </param>
         /// <param name="zones"> The availability zones. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal NetAppVolumeData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, VolumeProperties properties, ETag? eTag, IList<string> zones, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, tags, location)
+        internal NetAppVolumeData(IDictionary<string, string> tags, AzureLocation location, VolumeProperties properties, string name, ETag? eTag, IList<string> zones, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(tags, location)
         {
             Properties = properties;
+            Name = name;
             ETag = eTag;
             Zones = zones;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -56,6 +54,9 @@ namespace Azure.ResourceManager.NetApp
 
         /// <summary> Volume properties. </summary>
         internal VolumeProperties Properties { get; set; }
+
+        /// <summary> The name of the volume. </summary>
+        public string Name { get; }
 
         /// <summary> "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields."). </summary>
         public ETag? ETag { get; }

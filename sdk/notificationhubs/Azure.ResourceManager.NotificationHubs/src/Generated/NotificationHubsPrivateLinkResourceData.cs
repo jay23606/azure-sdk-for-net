@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.Models;
 using Azure.ResourceManager.NotificationHubs.Models;
 
@@ -25,19 +24,20 @@ namespace Azure.ResourceManager.NotificationHubs
         }
 
         /// <summary> Initializes a new instance of <see cref="NotificationHubsPrivateLinkResourceData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Represents properties of Private Link Resource. </param>
+        /// <param name="name"> Name of the Private Link sub-resource. The only supported sub-resource is "namespace". </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal NotificationHubsPrivateLinkResourceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, NotificationHubsPrivateLinkResourceProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal NotificationHubsPrivateLinkResourceData(NotificationHubsPrivateLinkResourceProperties properties, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Represents properties of Private Link Resource. </summary>
         public NotificationHubsPrivateLinkResourceProperties Properties { get; set; }
+
+        /// <summary> Name of the Private Link sub-resource. The only supported sub-resource is "namespace". </summary>
+        public string Name { get; }
     }
 }

@@ -26,19 +26,17 @@ namespace Azure.ResourceManager.Nginx
         }
 
         /// <summary> Initializes a new instance of <see cref="NginxDeploymentData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> Nginx Deployment Properties. </param>
+        /// <param name="name"> The name of targeted NGINX deployment. </param>
         /// <param name="identity"> Identity Properties. </param>
         /// <param name="sku"> Resource Sku. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal NginxDeploymentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, NginxDeploymentProperties properties, ManagedServiceIdentity identity, NginxResourceSku sku, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, tags, location)
+        internal NginxDeploymentData(IDictionary<string, string> tags, AzureLocation location, NginxDeploymentProperties properties, string name, ManagedServiceIdentity identity, NginxResourceSku sku, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(tags, location)
         {
             Properties = properties;
+            Name = name;
             Identity = identity;
             Sku = sku;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -46,6 +44,9 @@ namespace Azure.ResourceManager.Nginx
 
         /// <summary> Nginx Deployment Properties. </summary>
         public NginxDeploymentProperties Properties { get; set; }
+
+        /// <summary> The name of targeted NGINX deployment. </summary>
+        public string Name { get; }
 
         /// <summary> Identity Properties. </summary>
         public ManagedServiceIdentity Identity { get; set; }

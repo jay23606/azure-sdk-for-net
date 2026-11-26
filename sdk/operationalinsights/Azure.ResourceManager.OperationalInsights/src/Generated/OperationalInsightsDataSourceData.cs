@@ -9,7 +9,6 @@ using System;
 using System.Collections.Generic;
 using System.Text.Json;
 using Azure;
-using Azure.Core;
 using Azure.ResourceManager.Models;
 using Azure.ResourceManager.OperationalInsights.Models;
 
@@ -35,18 +34,16 @@ namespace Azure.ResourceManager.OperationalInsights
         }
 
         /// <summary> Initializes a new instance of <see cref="OperationalInsightsDataSourceData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The data source properties in raw json format, each kind of data source have it's own schema. </param>
+        /// <param name="name"> Name of the datasource. </param>
         /// <param name="eTag"> The ETag of the data source. </param>
         /// <param name="kind"> The kind of the DataSource. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal OperationalInsightsDataSourceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, BinaryData properties, ETag? eTag, OperationalInsightsDataSourceKind kind, IDictionary<string, string> tags, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal OperationalInsightsDataSourceData(BinaryData properties, string name, ETag? eTag, OperationalInsightsDataSourceKind kind, IDictionary<string, string> tags, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             ETag = eTag;
             Kind = kind;
             Tags = tags;
@@ -81,6 +78,10 @@ namespace Azure.ResourceManager.OperationalInsights
         /// </summary>
         [WirePath("properties")]
         public BinaryData Properties { get; set; }
+
+        /// <summary> Name of the datasource. </summary>
+        [WirePath("name")]
+        public string Name { get; }
 
         /// <summary> The ETag of the data source. </summary>
         [WirePath("etag")]

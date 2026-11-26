@@ -624,21 +624,12 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         }
 
         /// <summary> Represents a Private Endpoint Connection ARM resource - a sub-resource of Notification Hubs namespace. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Private Endpoint Connection properties. </param>
+        /// <param name="name"> Private Endpoint Connection Name. </param>
         /// <returns> A new <see cref="NotificationHubs.NotificationHubPrivateEndpointConnectionData"/> instance for mocking. </returns>
-        public static NotificationHubPrivateEndpointConnectionData NotificationHubPrivateEndpointConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, NotificationHubPrivateEndpointConnectionProperties properties = default)
+        public static NotificationHubPrivateEndpointConnectionData NotificationHubPrivateEndpointConnectionData(NotificationHubPrivateEndpointConnectionProperties properties = default, string name = default)
         {
-            return new NotificationHubPrivateEndpointConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new NotificationHubPrivateEndpointConnectionData(properties, name, default);
         }
 
         /// <param name="provisioningState"> State of Private Endpoint Connection. </param>
@@ -734,21 +725,12 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         }
 
         /// <summary> A Private Link Arm Resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Represents properties of Private Link Resource. </param>
+        /// <param name="name"> Name of the Private Link sub-resource. The only supported sub-resource is "namespace". </param>
         /// <returns> A new <see cref="NotificationHubs.NotificationHubsPrivateLinkResourceData"/> instance for mocking. </returns>
-        public static NotificationHubsPrivateLinkResourceData NotificationHubsPrivateLinkResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, NotificationHubsPrivateLinkResourceProperties properties = default)
+        public static NotificationHubsPrivateLinkResourceData NotificationHubsPrivateLinkResourceData(NotificationHubsPrivateLinkResourceProperties properties = default, string name = default)
         {
-            return new NotificationHubsPrivateLinkResourceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new NotificationHubsPrivateLinkResourceData(properties, name, default);
         }
 
         /// <summary> Represents properties of Private Link Resource. </summary>

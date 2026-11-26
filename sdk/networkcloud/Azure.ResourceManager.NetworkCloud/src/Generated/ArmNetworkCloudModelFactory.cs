@@ -1858,10 +1858,6 @@ namespace Azure.ResourceManager.NetworkCloud.Models
             return new NetworkCloudL3NetworkPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="computeMachines"> The list of machine SKUs and associated rack slot for the compute-dedicated machines in this rack model. </param>
         /// <param name="controllerMachines"> The list of machine SKUs and associated rack slot for the control-plane dedicated machines in this rack model. </param>
         /// <param name="deploymentType"> The deployment type supported by the rack SKU. </param>
@@ -1871,26 +1867,21 @@ namespace Azure.ResourceManager.NetworkCloud.Models
         /// <param name="rackType"> The type of the rack. </param>
         /// <param name="storageAppliances"> The list of appliance SKUs and associated rack slot for the storage appliance(s) in this rack model. </param>
         /// <param name="supportedRackSkuIds"> The list of supported SKUs if the rack is an aggregator. </param>
+        /// <param name="name"> The name of the rack SKU. </param>
         /// <returns> A new <see cref="NetworkCloud.NetworkCloudRackSkuData"/> instance for mocking. </returns>
-        public static NetworkCloudRackSkuData NetworkCloudRackSkuData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<MachineSkuSlot> computeMachines = default, IEnumerable<MachineSkuSlot> controllerMachines = default, NetworkCloudDeploymentType? deploymentType = default, string description = default, long? maxClusterSlots = default, RackSkuProvisioningState? provisioningState = default, RackSkuType? rackType = default, IEnumerable<StorageApplianceSkuSlot> storageAppliances = default, IEnumerable<string> supportedRackSkuIds = default)
+        public static NetworkCloudRackSkuData NetworkCloudRackSkuData(IEnumerable<MachineSkuSlot> computeMachines = default, IEnumerable<MachineSkuSlot> controllerMachines = default, NetworkCloudDeploymentType? deploymentType = default, string description = default, long? maxClusterSlots = default, RackSkuProvisioningState? provisioningState = default, RackSkuType? rackType = default, IEnumerable<StorageApplianceSkuSlot> storageAppliances = default, IEnumerable<string> supportedRackSkuIds = default, string name = default)
         {
-            return new NetworkCloudRackSkuData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                computeMachines is null && controllerMachines is null && deploymentType is null && description is null && maxClusterSlots is null && provisioningState is null && rackType is null && storageAppliances is null && supportedRackSkuIds is null ? default : new RackSkuProperties(
-                    (computeMachines ?? new ChangeTrackingList<MachineSkuSlot>()).ToList(),
-                    (controllerMachines ?? new ChangeTrackingList<MachineSkuSlot>()).ToList(),
-                    deploymentType,
-                    description,
-                    maxClusterSlots,
-                    provisioningState,
-                    rackType,
-                    (storageAppliances ?? new ChangeTrackingList<StorageApplianceSkuSlot>()).ToList(),
-                    (supportedRackSkuIds ?? new ChangeTrackingList<string>()).ToList(),
-                    default),
-                default);
+            return new NetworkCloudRackSkuData(computeMachines is null && controllerMachines is null && deploymentType is null && description is null && maxClusterSlots is null && provisioningState is null && rackType is null && storageAppliances is null && supportedRackSkuIds is null ? default : new RackSkuProperties(
+                (computeMachines ?? new ChangeTrackingList<MachineSkuSlot>()).ToList(),
+                (controllerMachines ?? new ChangeTrackingList<MachineSkuSlot>()).ToList(),
+                deploymentType,
+                description,
+                maxClusterSlots,
+                provisioningState,
+                rackType,
+                (storageAppliances ?? new ChangeTrackingList<StorageApplianceSkuSlot>()).ToList(),
+                (supportedRackSkuIds ?? new ChangeTrackingList<string>()).ToList(),
+                default), name, default);
         }
 
         /// <param name="bootstrapProtocol"> The type of bootstrap protocol used. </param>
@@ -2794,6 +2785,37 @@ namespace Azure.ResourceManager.NetworkCloud.Models
             return new NetworkCloudVirtualMachineConsolePatch(enabled is null && expireOn is null && keyData is null ? default : new ConsolePatchProperties(enabled, expireOn, keyData is null ? default : new NetworkCloudSshPublicKeyPatch(keyData, default), default), tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
+        /// <summary> RackSku represents the SKU information of the rack. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the rack SKU. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="computeMachines"> The list of machine SKUs and associated rack slot for the compute-dedicated machines in this rack model. </param>
+        /// <param name="controllerMachines"> The list of machine SKUs and associated rack slot for the control-plane dedicated machines in this rack model. </param>
+        /// <param name="deploymentType"> The deployment type supported by the rack SKU. </param>
+        /// <param name="description"> The free-form text describing the rack. </param>
+        /// <param name="maxClusterSlots"> The maximum number of compute racks supported by an aggregator rack. 0 if this is a compute rack or a rack for a single rack cluster(rackType="Single"). </param>
+        /// <param name="provisioningState"> The provisioning state of the rack SKU resource. </param>
+        /// <param name="rackType"> The type of the rack. </param>
+        /// <param name="storageAppliances"> The list of appliance SKUs and associated rack slot for the storage appliance(s) in this rack model. </param>
+        /// <param name="supportedRackSkuIds"> The list of supported SKUs if the rack is an aggregator. </param>
+        /// <returns> A new <see cref="NetworkCloud.NetworkCloudRackSkuData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static NetworkCloudRackSkuData NetworkCloudRackSkuData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IEnumerable<MachineSkuSlot> computeMachines, IEnumerable<MachineSkuSlot> controllerMachines, NetworkCloudDeploymentType? deploymentType, string description, long? maxClusterSlots, RackSkuProvisioningState? provisioningState, RackSkuType? rackType, IEnumerable<StorageApplianceSkuSlot> storageAppliances, IEnumerable<string> supportedRackSkuIds)
+        {
+            return new NetworkCloudRackSkuData(computeMachines is null && controllerMachines is null && deploymentType is null && description is null && maxClusterSlots is null && provisioningState is null && rackType is null && storageAppliances is null && supportedRackSkuIds is null ? default : new RackSkuProperties(
+                (computeMachines ?? new ChangeTrackingList<MachineSkuSlot>()).ToList(),
+                (controllerMachines ?? new ChangeTrackingList<MachineSkuSlot>()).ToList(),
+                deploymentType,
+                description,
+                maxClusterSlots,
+                provisioningState,
+                rackType,
+                (storageAppliances ?? new ChangeTrackingList<StorageApplianceSkuSlot>()).ToList(),
+                (supportedRackSkuIds ?? new ChangeTrackingList<string>()).ToList(),
+                default), name, default);
+        }
+
         /// <summary> KubernetesClusterNode represents the details of a node in a Kubernetes cluster. </summary>
         /// <param name="agentPoolId"></param>
         /// <param name="availabilityZone"> The availability zone this node is running within. </param>
@@ -3400,10 +3422,10 @@ namespace Azure.ResourceManager.NetworkCloud.Models
         }
 
         /// <summary> RackSku represents the SKU information of the rack. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the rack SKU. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="computeMachines"> The list of machine SKUs and associated rack slot for the compute-dedicated machines in this rack model. </param>
         /// <param name="controllerMachines"> The list of machine SKUs and associated rack slot for the control-plane dedicated machines in this rack model. </param>
         /// <param name="description"> The free-form text describing the rack. </param>
@@ -3416,23 +3438,17 @@ namespace Azure.ResourceManager.NetworkCloud.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static NetworkCloudRackSkuData NetworkCloudRackSkuData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IEnumerable<MachineSkuSlot> computeMachines, IEnumerable<MachineSkuSlot> controllerMachines, string description, long? maxClusterSlots, RackSkuProvisioningState? provisioningState, RackSkuType? rackType, IEnumerable<StorageApplianceSkuSlot> storageAppliances, IEnumerable<string> supportedRackSkuIds)
         {
-            return new NetworkCloudRackSkuData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                computeMachines is null && controllerMachines is null && description is null && maxClusterSlots is null && provisioningState is null && rackType is null && storageAppliances is null && supportedRackSkuIds is null ? default : new RackSkuProperties(
-                    (computeMachines ?? new ChangeTrackingList<MachineSkuSlot>()).ToList(),
-                    (controllerMachines ?? new ChangeTrackingList<MachineSkuSlot>()).ToList(),
-                    default,
-                    description,
-                    maxClusterSlots,
-                    provisioningState,
-                    rackType,
-                    (storageAppliances ?? new ChangeTrackingList<StorageApplianceSkuSlot>()).ToList(),
-                    (supportedRackSkuIds ?? new ChangeTrackingList<string>()).ToList(),
-                    default),
-                default);
+            return new NetworkCloudRackSkuData(computeMachines is null && controllerMachines is null && description is null && maxClusterSlots is null && provisioningState is null && rackType is null && storageAppliances is null && supportedRackSkuIds is null ? default : new RackSkuProperties(
+                (computeMachines ?? new ChangeTrackingList<MachineSkuSlot>()).ToList(),
+                (controllerMachines ?? new ChangeTrackingList<MachineSkuSlot>()).ToList(),
+                default,
+                description,
+                maxClusterSlots,
+                provisioningState,
+                rackType,
+                (storageAppliances ?? new ChangeTrackingList<StorageApplianceSkuSlot>()).ToList(),
+                (supportedRackSkuIds ?? new ChangeTrackingList<string>()).ToList(),
+                default), name, default);
         }
 
         /// <summary> MachineSkuSlot represents a single SKU and rack slot associated with the machine. </summary>

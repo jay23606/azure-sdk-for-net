@@ -22,21 +22,12 @@ namespace Azure.ResourceManager.Nginx.Models
     {
 
         /// <summary> Nginx Deployment Api Key Response. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Nginx Deployment Api Key Response Properties. </param>
+        /// <param name="name"> The resource name of the API key. </param>
         /// <returns> A new <see cref="Nginx.NginxDeploymentApiKeyData"/> instance for mocking. </returns>
-        public static NginxDeploymentApiKeyData NginxDeploymentApiKeyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, NginxDeploymentApiKeyProperties properties = default)
+        public static NginxDeploymentApiKeyData NginxDeploymentApiKeyData(NginxDeploymentApiKeyProperties properties = default, string name = default)
         {
-            return new NginxDeploymentApiKeyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new NginxDeploymentApiKeyData(properties, name, default);
         }
 
         /// <summary> Nginx Deployment Api Key Response Properties. </summary>
@@ -75,28 +66,22 @@ namespace Azure.ResourceManager.Nginx.Models
             return new NginxDeploymentApiKeyRequestProperties(secretText, endOn, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> Nginx Deployment Properties. </param>
+        /// <param name="name"> The name of targeted NGINX deployment. </param>
         /// <param name="identity"> Identity Properties. </param>
         /// <param name="skuName"> Name of the SKU. </param>
         /// <returns> A new <see cref="Nginx.NginxDeploymentData"/> instance for mocking. </returns>
-        public static NginxDeploymentData NginxDeploymentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, NginxDeploymentProperties properties = default, ManagedServiceIdentity identity = default, string skuName = default)
+        public static NginxDeploymentData NginxDeploymentData(IDictionary<string, string> tags = default, AzureLocation location = default, NginxDeploymentProperties properties = default, string name = default, ManagedServiceIdentity identity = default, string skuName = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new NginxDeploymentData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 properties,
+                name,
                 identity,
                 skuName is null ? default : new NginxResourceSku(skuName, default),
                 default);
@@ -350,23 +335,13 @@ namespace Azure.ResourceManager.Nginx.Models
         }
 
         /// <summary> Nginx Certificate. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Nginx Certificate Properties. </param>
+        /// <param name="name"> The name of certificate. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <returns> A new <see cref="Nginx.NginxCertificateData"/> instance for mocking. </returns>
-        public static NginxCertificateData NginxCertificateData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, NginxCertificateProperties properties = default, AzureLocation? location = default)
+        public static NginxCertificateData NginxCertificateData(NginxCertificateProperties properties = default, string name = default, AzureLocation? location = default)
         {
-            return new NginxCertificateData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                location,
-                default);
+            return new NginxCertificateData(properties, name, location, default);
         }
 
         /// <summary> Nginx Certificate Properties. </summary>
@@ -403,21 +378,12 @@ namespace Azure.ResourceManager.Nginx.Models
         }
 
         /// <summary> Nginx Configuration Response. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Nginx Configuration Response Properties. </param>
+        /// <param name="name"> The name of configuration, only 'default' is supported value due to the singleton of NGINX conf. </param>
         /// <returns> A new <see cref="Nginx.NginxConfigurationData"/> instance for mocking. </returns>
-        public static NginxConfigurationData NginxConfigurationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, NginxConfigurationProperties properties = default)
+        public static NginxConfigurationData NginxConfigurationData(NginxConfigurationProperties properties = default, string name = default)
         {
-            return new NginxConfigurationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new NginxConfigurationData(properties, name, default);
         }
 
         /// <summary> Nginx Configuration Response Properties. </summary>
@@ -603,21 +569,12 @@ namespace Azure.ResourceManager.Nginx.Models
         }
 
         /// <summary> Nginx Deployment Waf Policy. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Nginx Deployment Waf Policy Properties. </param>
+        /// <param name="name"> The name of Waf Policy. </param>
         /// <returns> A new <see cref="Nginx.NginxDeploymentWafPolicyData"/> instance for mocking. </returns>
-        public static NginxDeploymentWafPolicyData NginxDeploymentWafPolicyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, NginxDeploymentWafPolicyProperties properties = default)
+        public static NginxDeploymentWafPolicyData NginxDeploymentWafPolicyData(NginxDeploymentWafPolicyProperties properties = default, string name = default)
         {
-            return new NginxDeploymentWafPolicyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new NginxDeploymentWafPolicyData(properties, name, default);
         }
 
         /// <summary> Nginx Deployment Waf Policy Properties. </summary>
@@ -666,30 +623,24 @@ namespace Azure.ResourceManager.Nginx.Models
         }
 
         /// <summary> Nginx Configuration Response. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of configuration, only 'default' is supported value due to the singleton of NGINX conf. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="properties"> Nginx Configuration Response Properties. </param>
         /// <param name="location"></param>
         /// <returns> A new <see cref="Nginx.NginxConfigurationData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static NginxConfigurationData NginxConfigurationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, NginxConfigurationProperties properties, AzureLocation? location)
         {
-            return new NginxConfigurationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new NginxConfigurationData(properties, name, default);
         }
 
         /// <summary> Nginx Deployment. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of targeted NGINX deployment. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="identity"> Identity Properties. </param>
@@ -700,13 +651,10 @@ namespace Azure.ResourceManager.Nginx.Models
         public static NginxDeploymentData NginxDeploymentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ManagedServiceIdentity identity, NginxDeploymentProperties properties, string skuName)
         {
             return new NginxDeploymentData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 properties,
+                name,
                 identity,
                 skuName is null ? default : new NginxResourceSku(skuName, default),
                 default);
@@ -760,6 +708,83 @@ namespace Azure.ResourceManager.Nginx.Models
                 default,
                 default,
                 default);
+        }
+
+        /// <summary> Nginx Deployment Api Key Response. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The resource name of the API key. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Nginx Deployment Api Key Response Properties. </param>
+        /// <returns> A new <see cref="Nginx.NginxDeploymentApiKeyData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static NginxDeploymentApiKeyData NginxDeploymentApiKeyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, NginxDeploymentApiKeyProperties properties)
+        {
+            return new NginxDeploymentApiKeyData(properties, name, default);
+        }
+
+        /// <summary> Nginx Deployment. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of targeted NGINX deployment. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="properties"> Nginx Deployment Properties. </param>
+        /// <param name="identity"> Identity Properties. </param>
+        /// <param name="skuName"> Name of the SKU. </param>
+        /// <returns> A new <see cref="Nginx.NginxDeploymentData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static NginxDeploymentData NginxDeploymentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, NginxDeploymentProperties properties, ManagedServiceIdentity identity, string skuName)
+        {
+            return new NginxDeploymentData(
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                properties,
+                name,
+                identity,
+                skuName is null ? default : new NginxResourceSku(skuName, default),
+                default);
+        }
+
+        /// <summary> Nginx Certificate. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of certificate. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Nginx Certificate Properties. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <returns> A new <see cref="Nginx.NginxCertificateData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static NginxCertificateData NginxCertificateData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, NginxCertificateProperties properties, AzureLocation? location)
+        {
+            return new NginxCertificateData(properties, name, location, default);
+        }
+
+        /// <summary> Nginx Configuration Response. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of configuration, only 'default' is supported value due to the singleton of NGINX conf. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Nginx Configuration Response Properties. </param>
+        /// <returns> A new <see cref="Nginx.NginxConfigurationData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static NginxConfigurationData NginxConfigurationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, NginxConfigurationProperties properties)
+        {
+            return new NginxConfigurationData(properties, name, default);
+        }
+
+        /// <summary> Nginx Deployment Waf Policy. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of Waf Policy. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Nginx Deployment Waf Policy Properties. </param>
+        /// <returns> A new <see cref="Nginx.NginxDeploymentWafPolicyData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static NginxDeploymentWafPolicyData NginxDeploymentWafPolicyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, NginxDeploymentWafPolicyProperties properties)
+        {
+            return new NginxDeploymentWafPolicyData(properties, name, default);
         }
     }
 }

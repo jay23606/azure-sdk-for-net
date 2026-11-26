@@ -659,21 +659,12 @@ namespace Azure.ResourceManager.OracleDatabase.Models
         }
 
         /// <summary> Virtual IP resource belonging to a vm cluster resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Virtual IP address hostname. </param>
         /// <returns> A new <see cref="OracleDatabase.CloudVmClusterVirtualNetworkAddressData"/> instance for mocking. </returns>
-        public static CloudVmClusterVirtualNetworkAddressData CloudVmClusterVirtualNetworkAddressData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, CloudVmClusterVirtualNetworkAddressProperties properties = default)
+        public static CloudVmClusterVirtualNetworkAddressData CloudVmClusterVirtualNetworkAddressData(CloudVmClusterVirtualNetworkAddressProperties properties = default, string name = default)
         {
-            return new CloudVmClusterVirtualNetworkAddressData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new CloudVmClusterVirtualNetworkAddressData(properties, name, default);
         }
 
         /// <summary> virtualNetworkAddress resource properties. </summary>
@@ -700,41 +691,22 @@ namespace Azure.ResourceManager.OracleDatabase.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="oracleSystemVersion"> A valid Oracle System Version. </param>
+        /// <param name="name"> SystemVersion name. </param>
         /// <returns> A new <see cref="OracleDatabase.OracleSystemVersionData"/> instance for mocking. </returns>
-        public static OracleSystemVersionData OracleSystemVersionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string oracleSystemVersion = default)
+        public static OracleSystemVersionData OracleSystemVersionData(string oracleSystemVersion = default, string name = default)
         {
-            return new OracleSystemVersionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                oracleSystemVersion is null ? default : new OracleSystemVersionProperties(oracleSystemVersion, default),
-                default);
+            return new OracleSystemVersionData(oracleSystemVersion is null ? default : new OracleSystemVersionProperties(oracleSystemVersion, default), name, default);
         }
 
         /// <summary> OracleSubscription resource definition. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> OracleSubscription name. </param>
         /// <param name="plan"> Details of the resource plan. </param>
         /// <returns> A new <see cref="OracleDatabase.OracleSubscriptionData"/> instance for mocking. </returns>
-        public static OracleSubscriptionData OracleSubscriptionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, OracleSubscriptionProperties properties = default, ArmPlan plan = default)
+        public static OracleSubscriptionData OracleSubscriptionData(OracleSubscriptionProperties properties = default, string name = default, ArmPlan plan = default)
         {
-            return new OracleSubscriptionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                plan,
-                default);
+            return new OracleSubscriptionData(properties, name, plan, default);
         }
 
         /// <summary> Oracle Subscription resource model. </summary>
@@ -846,21 +818,12 @@ namespace Azure.ResourceManager.OracleDatabase.Models
         }
 
         /// <summary> The DbNode resource belonging to vmCluster. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> DbNode OCID. </param>
         /// <returns> A new <see cref="OracleDatabase.CloudVmClusterDBNodeData"/> instance for mocking. </returns>
-        public static CloudVmClusterDBNodeData CloudVmClusterDBNodeData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, CloudVmClusterDBNodeProperties properties = default)
+        public static CloudVmClusterDBNodeData CloudVmClusterDBNodeData(CloudVmClusterDBNodeProperties properties = default, string name = default)
         {
-            return new CloudVmClusterDBNodeData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new CloudVmClusterDBNodeData(properties, name, default);
         }
 
         /// <summary> The properties of DbNodeResource. </summary>
@@ -925,39 +888,21 @@ namespace Azure.ResourceManager.OracleDatabase.Models
             return new DBNodeAction(action, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="oracleGIVersion"> A valid Oracle Grid Infrastructure (GI) software version. </param>
+        /// <param name="name"> GiVersion name. </param>
         /// <returns> A new <see cref="OracleDatabase.OracleGIVersionData"/> instance for mocking. </returns>
-        public static OracleGIVersionData OracleGIVersionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string oracleGIVersion = default)
+        public static OracleGIVersionData OracleGIVersionData(string oracleGIVersion = default, string name = default)
         {
-            return new OracleGIVersionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                oracleGIVersion is null ? default : new OracleGIVersionProperties(oracleGIVersion, default),
-                default);
+            return new OracleGIVersionData(oracleGIVersion is null ? default : new OracleGIVersionProperties(oracleGIVersion, default), name, default);
         }
 
         /// <summary> The Oracle Grid Infrastructure (GI) minor version resource definition. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the GiMinorVersion. </param>
         /// <returns> A new <see cref="OracleDatabase.OracleGIMinorVersionData"/> instance for mocking. </returns>
-        public static OracleGIMinorVersionData OracleGIMinorVersionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, OracleGIMinorVersionProperties properties = default)
+        public static OracleGIMinorVersionData OracleGIMinorVersionData(OracleGIMinorVersionProperties properties = default, string name = default)
         {
-            return new OracleGIMinorVersionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new OracleGIMinorVersionData(properties, name, default);
         }
 
         /// <summary> The Oracle Grid Infrastructure (GI) minor version properties. </summary>
@@ -970,21 +915,12 @@ namespace Azure.ResourceManager.OracleDatabase.Models
         }
 
         /// <summary> DbSystemShape resource definition. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> DbSystemShape name. </param>
         /// <returns> A new <see cref="OracleDatabase.OracleDBSystemShapeData"/> instance for mocking. </returns>
-        public static OracleDBSystemShapeData OracleDBSystemShapeData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, OracleDBSystemShapeProperties properties = default)
+        public static OracleDBSystemShapeData OracleDBSystemShapeData(OracleDBSystemShapeProperties properties = default, string name = default)
         {
-            return new OracleDBSystemShapeData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new OracleDBSystemShapeData(properties, name, default);
         }
 
         /// <summary> DbSystemShape resource model. </summary>
@@ -1048,21 +984,12 @@ namespace Azure.ResourceManager.OracleDatabase.Models
         }
 
         /// <summary> DnsPrivateView resource definition. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> DnsPrivateView OCID. </param>
         /// <returns> A new <see cref="OracleDatabase.OracleDnsPrivateViewData"/> instance for mocking. </returns>
-        public static OracleDnsPrivateViewData OracleDnsPrivateViewData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, OracleDnsPrivateViewProperties properties = default)
+        public static OracleDnsPrivateViewData OracleDnsPrivateViewData(OracleDnsPrivateViewProperties properties = default, string name = default)
         {
-            return new OracleDnsPrivateViewData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new OracleDnsPrivateViewData(properties, name, default);
         }
 
         /// <summary> Views resource model. </summary>
@@ -1090,21 +1017,12 @@ namespace Azure.ResourceManager.OracleDatabase.Models
         }
 
         /// <summary> DnsPrivateZone resource definition. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> DnsPrivateZone name. </param>
         /// <returns> A new <see cref="OracleDatabase.OracleDnsPrivateZoneData"/> instance for mocking. </returns>
-        public static OracleDnsPrivateZoneData OracleDnsPrivateZoneData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, OracleDnsPrivateZoneProperties properties = default)
+        public static OracleDnsPrivateZoneData OracleDnsPrivateZoneData(OracleDnsPrivateZoneProperties properties = default, string name = default)
         {
-            return new OracleDnsPrivateZoneData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new OracleDnsPrivateZoneData(properties, name, default);
         }
 
         /// <summary> Zones resource model. </summary>
@@ -1136,21 +1054,12 @@ namespace Azure.ResourceManager.OracleDatabase.Models
         }
 
         /// <summary> FlexComponent Resource Definition. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the FlexComponent. </param>
         /// <returns> A new <see cref="OracleDatabase.OracleFlexComponentData"/> instance for mocking. </returns>
-        public static OracleFlexComponentData OracleFlexComponentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, OracleFlexComponentProperties properties = default)
+        public static OracleFlexComponentData OracleFlexComponentData(OracleFlexComponentProperties properties = default, string name = default)
         {
-            return new OracleFlexComponentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new OracleFlexComponentData(properties, name, default);
         }
 
         /// <summary> FlexComponent resource model. </summary>
@@ -2419,21 +2328,12 @@ namespace Azure.ResourceManager.OracleDatabase.Models
         }
 
         /// <summary> AutonomousDatabaseBackup resource definition. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> AutonomousDatabaseBackup id. </param>
         /// <returns> A new <see cref="OracleDatabase.AutonomousDatabaseBackupData"/> instance for mocking. </returns>
-        public static AutonomousDatabaseBackupData AutonomousDatabaseBackupData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AutonomousDatabaseBackupProperties properties = default)
+        public static AutonomousDatabaseBackupData AutonomousDatabaseBackupData(AutonomousDatabaseBackupProperties properties = default, string name = default)
         {
-            return new AutonomousDatabaseBackupData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new AutonomousDatabaseBackupData(properties, name, default);
         }
 
         /// <summary> AutonomousDatabaseBackup resource model. </summary>
@@ -2485,56 +2385,29 @@ namespace Azure.ResourceManager.OracleDatabase.Models
             return new AutonomousDatabaseBackupPatch(autonomousDatabaseBackupUpdateRetentionPeriodInDays is null ? default : new AutonomousDatabaseBackupUpdateProperties(autonomousDatabaseBackupUpdateRetentionPeriodInDays, default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="autonomousDatabaseCharacterSet"> The Oracle Autonomous Database supported character sets. </param>
+        /// <param name="name"> AutonomousDatabaseCharacterSet name. </param>
         /// <returns> A new <see cref="OracleDatabase.AutonomousDatabaseCharacterSetData"/> instance for mocking. </returns>
-        public static AutonomousDatabaseCharacterSetData AutonomousDatabaseCharacterSetData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string autonomousDatabaseCharacterSet = default)
+        public static AutonomousDatabaseCharacterSetData AutonomousDatabaseCharacterSetData(string autonomousDatabaseCharacterSet = default, string name = default)
         {
-            return new AutonomousDatabaseCharacterSetData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                autonomousDatabaseCharacterSet is null ? default : new AutonomousDatabaseCharacterSetProperties(autonomousDatabaseCharacterSet, default),
-                default);
+            return new AutonomousDatabaseCharacterSetData(autonomousDatabaseCharacterSet is null ? default : new AutonomousDatabaseCharacterSetProperties(autonomousDatabaseCharacterSet, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="autonomousDatabaseNationalCharacterSet"> The Oracle Autonomous Database supported national character sets. </param>
+        /// <param name="name"> AutonomousDatabaseNationalCharacterSets name. </param>
         /// <returns> A new <see cref="OracleDatabase.AutonomousDatabaseNationalCharacterSetData"/> instance for mocking. </returns>
-        public static AutonomousDatabaseNationalCharacterSetData AutonomousDatabaseNationalCharacterSetData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string autonomousDatabaseNationalCharacterSet = default)
+        public static AutonomousDatabaseNationalCharacterSetData AutonomousDatabaseNationalCharacterSetData(string autonomousDatabaseNationalCharacterSet = default, string name = default)
         {
-            return new AutonomousDatabaseNationalCharacterSetData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                autonomousDatabaseNationalCharacterSet is null ? default : new AutonomousDatabaseNationalCharacterSetProperties(autonomousDatabaseNationalCharacterSet, default),
-                default);
+            return new AutonomousDatabaseNationalCharacterSetData(autonomousDatabaseNationalCharacterSet is null ? default : new AutonomousDatabaseNationalCharacterSetProperties(autonomousDatabaseNationalCharacterSet, default), name, default);
         }
 
         /// <summary> AutonomousDbVersion resource definition. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> AutonomousDbVersion name. </param>
         /// <returns> A new <see cref="OracleDatabase.AutonomousDBVersionData"/> instance for mocking. </returns>
-        public static AutonomousDBVersionData AutonomousDBVersionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AutonomousDBVersionProperties properties = default)
+        public static AutonomousDBVersionData AutonomousDBVersionData(AutonomousDBVersionProperties properties = default, string name = default)
         {
-            return new AutonomousDBVersionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new AutonomousDBVersionData(properties, name, default);
         }
 
         /// <summary> ExadbVmCluster resource definition. </summary>
@@ -2603,21 +2476,12 @@ namespace Azure.ResourceManager.OracleDatabase.Models
         }
 
         /// <summary> The DbNode resource belonging to ExadbVmCluster. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the ExascaleDbNode. </param>
         /// <returns> A new <see cref="OracleDatabase.ExascaleDBNodeData"/> instance for mocking. </returns>
-        public static ExascaleDBNodeData ExascaleDBNodeData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ExascaleDBNodeProperties properties = default)
+        public static ExascaleDBNodeData ExascaleDBNodeData(ExascaleDBNodeProperties properties = default, string name = default)
         {
-            return new ExascaleDBNodeData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ExascaleDBNodeData(properties, name, default);
         }
 
         /// <summary> The properties of DbNodeResource. </summary>
@@ -3109,21 +2973,12 @@ namespace Azure.ResourceManager.OracleDatabase.Models
         }
 
         /// <summary> Oracle Database DbVersion resource definition. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> DbVersion name. </param>
         /// <returns> A new <see cref="OracleDatabase.OracleDBVersionData"/> instance for mocking. </returns>
-        public static OracleDBVersionData OracleDBVersionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, OracleDBVersionProperties properties = default)
+        public static OracleDBVersionData OracleDBVersionData(OracleDBVersionProperties properties = default, string name = default)
         {
-            return new OracleDBVersionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new OracleDBVersionData(properties, name, default);
         }
 
         /// <summary> DbVersion resource model. </summary>
@@ -3144,39 +2999,21 @@ namespace Azure.ResourceManager.OracleDatabase.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="databaseEdition"> The Oracle database edition. </param>
+        /// <param name="name"> DatabaseEdition name. </param>
         /// <returns> A new <see cref="OracleDatabase.DatabaseEditionData"/> instance for mocking. </returns>
-        public static DatabaseEditionData DatabaseEditionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DBSystemDatabaseEditionType? databaseEdition = default)
+        public static DatabaseEditionData DatabaseEditionData(DBSystemDatabaseEditionType? databaseEdition = default, string name = default)
         {
-            return new DatabaseEditionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                databaseEdition is null ? default : new DatabaseEditionProperties(databaseEdition.GetValueOrDefault(), default),
-                default);
+            return new DatabaseEditionData(databaseEdition is null ? default : new DatabaseEditionProperties(databaseEdition.GetValueOrDefault(), default), name, default);
         }
 
         /// <summary> DatabaseSystemShape resource definition. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> DatabaseSystemShape name. </param>
         /// <returns> A new <see cref="OracleDatabase.DatabaseSystemShapeData"/> instance for mocking. </returns>
-        public static DatabaseSystemShapeData DatabaseSystemShapeData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DatabaseSystemShapeProperties properties = default)
+        public static DatabaseSystemShapeData DatabaseSystemShapeData(DatabaseSystemShapeProperties properties = default, string name = default)
         {
-            return new DatabaseSystemShapeData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new DatabaseSystemShapeData(properties, name, default);
         }
 
         /// <summary> DatabaseSystemShape resource model. </summary>
@@ -3529,21 +3366,12 @@ namespace Azure.ResourceManager.OracleDatabase.Models
         }
 
         /// <summary> Assigned Deployment resource belonging to GoldenGate Connection. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Assigned Deployment assignment OCID. </param>
         /// <returns> A new <see cref="OracleDatabase.AssignedDeploymentData"/> instance for mocking. </returns>
-        public static AssignedDeploymentData AssignedDeploymentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DeploymentConnectionAssignmentProperties properties = default)
+        public static AssignedDeploymentData AssignedDeploymentData(DeploymentConnectionAssignmentProperties properties = default, string name = default)
         {
-            return new AssignedDeploymentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new AssignedDeploymentData(properties, name, default);
         }
 
         /// <summary> Deployment-connection assignment properties. </summary>
@@ -3798,21 +3626,273 @@ namespace Azure.ResourceManager.OracleDatabase.Models
         }
 
         /// <summary> Assigned Connection resource belonging to GoldenGate Deployment. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Assigned Connection assignment OCID. </param>
+        /// <returns> A new <see cref="OracleDatabase.AssignedConnectionData"/> instance for mocking. </returns>
+        public static AssignedConnectionData AssignedConnectionData(DeploymentConnectionAssignmentProperties properties = default, string name = default)
+        {
+            return new AssignedConnectionData(properties, name, default);
+        }
+
+        /// <summary> Virtual IP resource belonging to a vm cluster resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Virtual IP address hostname. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="OracleDatabase.CloudVmClusterVirtualNetworkAddressData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CloudVmClusterVirtualNetworkAddressData CloudVmClusterVirtualNetworkAddressData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, CloudVmClusterVirtualNetworkAddressProperties properties)
+        {
+            return new CloudVmClusterVirtualNetworkAddressData(properties, name, default);
+        }
+
+        /// <summary> SystemVersion resource Definition. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> SystemVersion name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="oracleSystemVersion"> A valid Oracle System Version. </param>
+        /// <returns> A new <see cref="OracleDatabase.OracleSystemVersionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static OracleSystemVersionData OracleSystemVersionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string oracleSystemVersion)
+        {
+            return new OracleSystemVersionData(oracleSystemVersion is null ? default : new OracleSystemVersionProperties(oracleSystemVersion, default), name, default);
+        }
+
+        /// <summary> OracleSubscription resource definition. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> OracleSubscription name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="plan"> Details of the resource plan. </param>
+        /// <returns> A new <see cref="OracleDatabase.OracleSubscriptionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static OracleSubscriptionData OracleSubscriptionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, OracleSubscriptionProperties properties, ArmPlan plan)
+        {
+            return new OracleSubscriptionData(properties, name, plan, default);
+        }
+
+        /// <summary> The DbNode resource belonging to vmCluster. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> DbNode OCID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="OracleDatabase.CloudVmClusterDBNodeData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CloudVmClusterDBNodeData CloudVmClusterDBNodeData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, CloudVmClusterDBNodeProperties properties)
+        {
+            return new CloudVmClusterDBNodeData(properties, name, default);
+        }
+
+        /// <summary> GiVersion resource definition. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> GiVersion name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="oracleGIVersion"> A valid Oracle Grid Infrastructure (GI) software version. </param>
+        /// <returns> A new <see cref="OracleDatabase.OracleGIVersionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static OracleGIVersionData OracleGIVersionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string oracleGIVersion)
+        {
+            return new OracleGIVersionData(oracleGIVersion is null ? default : new OracleGIVersionProperties(oracleGIVersion, default), name, default);
+        }
+
+        /// <summary> The Oracle Grid Infrastructure (GI) minor version resource definition. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the GiMinorVersion. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="OracleDatabase.OracleGIMinorVersionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static OracleGIMinorVersionData OracleGIMinorVersionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, OracleGIMinorVersionProperties properties)
+        {
+            return new OracleGIMinorVersionData(properties, name, default);
+        }
+
+        /// <summary> DbSystemShape resource definition. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> DbSystemShape name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="OracleDatabase.OracleDBSystemShapeData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static OracleDBSystemShapeData OracleDBSystemShapeData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, OracleDBSystemShapeProperties properties)
+        {
+            return new OracleDBSystemShapeData(properties, name, default);
+        }
+
+        /// <summary> DnsPrivateView resource definition. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> DnsPrivateView OCID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="OracleDatabase.OracleDnsPrivateViewData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static OracleDnsPrivateViewData OracleDnsPrivateViewData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, OracleDnsPrivateViewProperties properties)
+        {
+            return new OracleDnsPrivateViewData(properties, name, default);
+        }
+
+        /// <summary> DnsPrivateZone resource definition. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> DnsPrivateZone name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="OracleDatabase.OracleDnsPrivateZoneData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static OracleDnsPrivateZoneData OracleDnsPrivateZoneData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, OracleDnsPrivateZoneProperties properties)
+        {
+            return new OracleDnsPrivateZoneData(properties, name, default);
+        }
+
+        /// <summary> FlexComponent Resource Definition. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the FlexComponent. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="OracleDatabase.OracleFlexComponentData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static OracleFlexComponentData OracleFlexComponentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, OracleFlexComponentProperties properties)
+        {
+            return new OracleFlexComponentData(properties, name, default);
+        }
+
+        /// <summary> AutonomousDatabaseBackup resource definition. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> AutonomousDatabaseBackup id. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="OracleDatabase.AutonomousDatabaseBackupData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AutonomousDatabaseBackupData AutonomousDatabaseBackupData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AutonomousDatabaseBackupProperties properties)
+        {
+            return new AutonomousDatabaseBackupData(properties, name, default);
+        }
+
+        /// <summary> AutonomousDatabaseCharacterSets resource definition. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> AutonomousDatabaseCharacterSet name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="autonomousDatabaseCharacterSet"> The Oracle Autonomous Database supported character sets. </param>
+        /// <returns> A new <see cref="OracleDatabase.AutonomousDatabaseCharacterSetData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AutonomousDatabaseCharacterSetData AutonomousDatabaseCharacterSetData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string autonomousDatabaseCharacterSet)
+        {
+            return new AutonomousDatabaseCharacterSetData(autonomousDatabaseCharacterSet is null ? default : new AutonomousDatabaseCharacterSetProperties(autonomousDatabaseCharacterSet, default), name, default);
+        }
+
+        /// <summary> AutonomousDatabaseNationalCharacterSets resource definition. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> AutonomousDatabaseNationalCharacterSets name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="autonomousDatabaseNationalCharacterSet"> The Oracle Autonomous Database supported national character sets. </param>
+        /// <returns> A new <see cref="OracleDatabase.AutonomousDatabaseNationalCharacterSetData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AutonomousDatabaseNationalCharacterSetData AutonomousDatabaseNationalCharacterSetData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string autonomousDatabaseNationalCharacterSet)
+        {
+            return new AutonomousDatabaseNationalCharacterSetData(autonomousDatabaseNationalCharacterSet is null ? default : new AutonomousDatabaseNationalCharacterSetProperties(autonomousDatabaseNationalCharacterSet, default), name, default);
+        }
+
+        /// <summary> AutonomousDbVersion resource definition. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> AutonomousDbVersion name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="OracleDatabase.AutonomousDBVersionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AutonomousDBVersionData AutonomousDBVersionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AutonomousDBVersionProperties properties)
+        {
+            return new AutonomousDBVersionData(properties, name, default);
+        }
+
+        /// <summary> The DbNode resource belonging to ExadbVmCluster. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the ExascaleDbNode. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="OracleDatabase.ExascaleDBNodeData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ExascaleDBNodeData ExascaleDBNodeData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ExascaleDBNodeProperties properties)
+        {
+            return new ExascaleDBNodeData(properties, name, default);
+        }
+
+        /// <summary> Oracle Database DbVersion resource definition. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> DbVersion name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="OracleDatabase.OracleDBVersionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static OracleDBVersionData OracleDBVersionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, OracleDBVersionProperties properties)
+        {
+            return new OracleDBVersionData(properties, name, default);
+        }
+
+        /// <summary> DatabaseEdition resource definition. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> DatabaseEdition name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="databaseEdition"> The Oracle database edition. </param>
+        /// <returns> A new <see cref="OracleDatabase.DatabaseEditionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DatabaseEditionData DatabaseEditionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DBSystemDatabaseEditionType? databaseEdition)
+        {
+            return new DatabaseEditionData(databaseEdition is null ? default : new DatabaseEditionProperties(databaseEdition.GetValueOrDefault(), default), name, default);
+        }
+
+        /// <summary> DatabaseSystemShape resource definition. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> DatabaseSystemShape name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="OracleDatabase.DatabaseSystemShapeData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DatabaseSystemShapeData DatabaseSystemShapeData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DatabaseSystemShapeProperties properties)
+        {
+            return new DatabaseSystemShapeData(properties, name, default);
+        }
+
+        /// <summary> Assigned Deployment resource belonging to GoldenGate Connection. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Assigned Deployment assignment OCID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="OracleDatabase.AssignedDeploymentData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AssignedDeploymentData AssignedDeploymentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DeploymentConnectionAssignmentProperties properties)
+        {
+            return new AssignedDeploymentData(properties, name, default);
+        }
+
+        /// <summary> Assigned Connection resource belonging to GoldenGate Deployment. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Assigned Connection assignment OCID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <returns> A new <see cref="OracleDatabase.AssignedConnectionData"/> instance for mocking. </returns>
-        public static AssignedConnectionData AssignedConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DeploymentConnectionAssignmentProperties properties = default)
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AssignedConnectionData AssignedConnectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DeploymentConnectionAssignmentProperties properties)
         {
-            return new AssignedConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new AssignedConnectionData(properties, name, default);
         }
 
         /// <summary> CloudExadataInfrastructure resource model. </summary>

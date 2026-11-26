@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using Azure.Core;
 using Azure.ResourceManager.Models;
@@ -18,23 +19,14 @@ namespace Azure.ResourceManager.NewRelicObservability.Models
     public static partial class ArmNewRelicObservabilityModelFactory
     {
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> Provisioning State of the resource. </param>
         /// <param name="logRules"> Set of rules for sending logs for the Monitor resource. </param>
         /// <param name="metricRules"> Set of rules for sending metrics for the Monitor resource. </param>
+        /// <param name="name"> Name of the TagRule. </param>
         /// <returns> A new <see cref="NewRelicObservability.NewRelicObservabilityTagRuleData"/> instance for mocking. </returns>
-        public static NewRelicObservabilityTagRuleData NewRelicObservabilityTagRuleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, NewRelicProvisioningState? provisioningState = default, NewRelicObservabilityLogRules logRules = default, NewRelicObservabilityMetricRules metricRules = default)
+        public static NewRelicObservabilityTagRuleData NewRelicObservabilityTagRuleData(NewRelicProvisioningState? provisioningState = default, NewRelicObservabilityLogRules logRules = default, NewRelicObservabilityMetricRules metricRules = default, string name = default)
         {
-            return new NewRelicObservabilityTagRuleData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && logRules is null && metricRules is null ? default : new NewRelicMonitoringTagRules(provisioningState, logRules, metricRules, default),
-                default);
+            return new NewRelicObservabilityTagRuleData(provisioningState is null && logRules is null && metricRules is null ? default : new NewRelicMonitoringTagRules(provisioningState, logRules, metricRules, default), name, default);
         }
 
         /// <summary> The resource-specific properties for this resource. </summary>
@@ -94,21 +86,12 @@ namespace Azure.ResourceManager.NewRelicObservability.Models
         }
 
         /// <summary> The request to update subscriptions needed to be monitored by the NewRelic monitor resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The request to update subscriptions needed to be monitored by the NewRelic monitor resource. </param>
+        /// <param name="name"> The configuration name. Only 'default' value is supported. </param>
         /// <returns> A new <see cref="NewRelicObservability.NewRelicMonitoredSubscriptionData"/> instance for mocking. </returns>
-        public static NewRelicMonitoredSubscriptionData NewRelicMonitoredSubscriptionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, NewRelicMonitoredSubscriptionProperties properties = default)
+        public static NewRelicMonitoredSubscriptionData NewRelicMonitoredSubscriptionData(NewRelicMonitoredSubscriptionProperties properties = default, MonitoredSubscriptionConfigurationName name = default)
         {
-            return new NewRelicMonitoredSubscriptionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new NewRelicMonitoredSubscriptionData(properties, name, default);
         }
 
         /// <summary> The request to update subscriptions needed to be monitored by the NewRelic monitor resource. </summary>
@@ -134,10 +117,6 @@ namespace Azure.ResourceManager.NewRelicObservability.Models
             return new NewRelicMonitoredSubscriptionInfo(subscriptionId, status, error, tagRules, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="provisioningState"> Provisioning State of the resource. </param>
@@ -154,17 +133,14 @@ namespace Azure.ResourceManager.NewRelicObservability.Models
         /// <param name="subscriptionState"> State of the Azure Subscription containing the monitor resource. </param>
         /// <param name="saaSAzureSubscriptionStatus"> Status of Azure Subscription where Marketplace SaaS is located. </param>
         /// <param name="saaSResourceId"> SaaS resource id. </param>
+        /// <param name="name"> Name of the Monitors resource. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <returns> A new <see cref="NewRelicObservability.NewRelicMonitorResourceData"/> instance for mocking. </returns>
-        public static NewRelicMonitorResourceData NewRelicMonitorResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, NewRelicProvisioningState? provisioningState = default, NewRelicObservabilityMonitoringStatus? monitoringStatus = default, NewRelicObservabilityMarketplaceSubscriptionStatus? marketplaceSubscriptionStatus = default, string marketplaceSubscriptionId = default, NewRelicAccountProperties newRelicAccountProperties = default, NewRelicObservabilityUserInfo userInfo = default, NewRelicPlanDetails planData = default, NewRelicLiftrResourceCategory? liftrResourceCategory = default, int? liftrResourcePreference = default, NewRelicObservabilityOrgCreationSource? orgCreationSource = default, NewRelicObservabilityAccountCreationSource? accountCreationSource = default, string subscriptionState = default, string saaSAzureSubscriptionStatus = default, string saaSResourceId = default, ManagedServiceIdentity identity = default)
+        public static NewRelicMonitorResourceData NewRelicMonitorResourceData(IDictionary<string, string> tags, AzureLocation location, NewRelicProvisioningState? provisioningState = default, NewRelicObservabilityMonitoringStatus? monitoringStatus = default, NewRelicObservabilityMarketplaceSubscriptionStatus? marketplaceSubscriptionStatus = default, string marketplaceSubscriptionId = default, NewRelicAccountProperties newRelicAccountProperties = default, NewRelicObservabilityUserInfo userInfo = default, NewRelicPlanDetails planData = default, NewRelicLiftrResourceCategory? liftrResourceCategory = default, int? liftrResourcePreference = default, NewRelicObservabilityOrgCreationSource? orgCreationSource = default, NewRelicObservabilityAccountCreationSource? accountCreationSource = default, string subscriptionState = default, string saaSAzureSubscriptionStatus = default, string saaSResourceId = default, string name = default, ManagedServiceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new NewRelicMonitorResourceData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 provisioningState is null && monitoringStatus is null && marketplaceSubscriptionStatus is null && marketplaceSubscriptionId is null && newRelicAccountProperties is null && userInfo is null && planData is null && saaSResourceId is null && liftrResourceCategory is null && liftrResourcePreference is null && orgCreationSource is null && accountCreationSource is null && subscriptionState is null && saaSAzureSubscriptionStatus is null ? default : new MonitorProperties(
@@ -183,6 +159,7 @@ namespace Azure.ResourceManager.NewRelicObservability.Models
                     subscriptionState,
                     saaSAzureSubscriptionStatus,
                     default),
+                name,
                 identity,
                 default);
         }
@@ -486,21 +463,102 @@ namespace Azure.ResourceManager.NewRelicObservability.Models
         }
 
         /// <summary> Marketplace SaaS resource details. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="saasId"> Id of the Marketplace SaaS Resource. </param>
         /// <returns> A new <see cref="Models.NewRelicObservabilitySaaSResourceDetailsResult"/> instance for mocking. </returns>
-        public static NewRelicObservabilitySaaSResourceDetailsResult NewRelicObservabilitySaaSResourceDetailsResult(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string saasId = default)
+        public static NewRelicObservabilitySaaSResourceDetailsResult NewRelicObservabilitySaaSResourceDetailsResult(string saasId = default)
         {
-            return new NewRelicObservabilitySaaSResourceDetailsResult(
-                id,
+            return new NewRelicObservabilitySaaSResourceDetailsResult(saasId, default);
+        }
+
+        /// <summary> A tag rule belonging to NewRelic account. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the TagRule. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="provisioningState"> Provisioning State of the resource. </param>
+        /// <param name="logRules"> Set of rules for sending logs for the Monitor resource. </param>
+        /// <param name="metricRules"> Set of rules for sending metrics for the Monitor resource. </param>
+        /// <returns> A new <see cref="NewRelicObservability.NewRelicObservabilityTagRuleData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static NewRelicObservabilityTagRuleData NewRelicObservabilityTagRuleData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, NewRelicProvisioningState? provisioningState, NewRelicObservabilityLogRules logRules, NewRelicObservabilityMetricRules metricRules)
+        {
+            return new NewRelicObservabilityTagRuleData(provisioningState is null && logRules is null && metricRules is null ? default : new NewRelicMonitoringTagRules(provisioningState, logRules, metricRules, default), name, default);
+        }
+
+        /// <summary> The request to update subscriptions needed to be monitored by the NewRelic monitor resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The request to update subscriptions needed to be monitored by the NewRelic monitor resource. </param>
+        /// <returns> A new <see cref="NewRelicObservability.NewRelicMonitoredSubscriptionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static NewRelicMonitoredSubscriptionData NewRelicMonitoredSubscriptionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, NewRelicMonitoredSubscriptionProperties properties)
+        {
+            return new NewRelicMonitoredSubscriptionData(properties, default, default);
+        }
+
+        /// <summary> A Monitor Resource by NewRelic. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the Monitors resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="provisioningState"> Provisioning State of the resource. </param>
+        /// <param name="monitoringStatus"> MonitoringStatus of the resource. </param>
+        /// <param name="marketplaceSubscriptionStatus"> NewRelic Organization properties of the resource. </param>
+        /// <param name="marketplaceSubscriptionId"> Marketplace Subscription Id. </param>
+        /// <param name="newRelicAccountProperties"> MarketplaceSubscriptionStatus of the resource. </param>
+        /// <param name="userInfo"> User Info. </param>
+        /// <param name="planData"> Plan details. </param>
+        /// <param name="liftrResourceCategory"> Liftr resource category. </param>
+        /// <param name="liftrResourcePreference"> Liftr resource preference. The priority of the resource. </param>
+        /// <param name="orgCreationSource"> Source of org creation. </param>
+        /// <param name="accountCreationSource"> Source of account creation. </param>
+        /// <param name="subscriptionState"> State of the Azure Subscription containing the monitor resource. </param>
+        /// <param name="saaSAzureSubscriptionStatus"> Status of Azure Subscription where Marketplace SaaS is located. </param>
+        /// <param name="saaSResourceId"> SaaS resource id. </param>
+        /// <param name="identity"> The managed service identities assigned to this resource. </param>
+        /// <returns> A new <see cref="NewRelicObservability.NewRelicMonitorResourceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static NewRelicMonitorResourceData NewRelicMonitorResourceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, NewRelicProvisioningState? provisioningState, NewRelicObservabilityMonitoringStatus? monitoringStatus, NewRelicObservabilityMarketplaceSubscriptionStatus? marketplaceSubscriptionStatus, string marketplaceSubscriptionId, NewRelicAccountProperties newRelicAccountProperties, NewRelicObservabilityUserInfo userInfo, NewRelicPlanDetails planData, NewRelicLiftrResourceCategory? liftrResourceCategory, int? liftrResourcePreference, NewRelicObservabilityOrgCreationSource? orgCreationSource, NewRelicObservabilityAccountCreationSource? accountCreationSource, string subscriptionState, string saaSAzureSubscriptionStatus, string saaSResourceId, ManagedServiceIdentity identity)
+        {
+            return new NewRelicMonitorResourceData(
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                provisioningState is null && monitoringStatus is null && marketplaceSubscriptionStatus is null && marketplaceSubscriptionId is null && newRelicAccountProperties is null && userInfo is null && planData is null && saaSResourceId is null && liftrResourceCategory is null && liftrResourcePreference is null && orgCreationSource is null && accountCreationSource is null && subscriptionState is null && saaSAzureSubscriptionStatus is null ? default : new MonitorProperties(
+                    provisioningState,
+                    monitoringStatus,
+                    marketplaceSubscriptionStatus,
+                    marketplaceSubscriptionId,
+                    newRelicAccountProperties,
+                    userInfo,
+                    planData,
+                    saaSResourceId is null ? default : new NewRelicObservabilitySaaSInfo(saaSResourceId, default),
+                    liftrResourceCategory,
+                    liftrResourcePreference,
+                    orgCreationSource,
+                    accountCreationSource,
+                    subscriptionState,
+                    saaSAzureSubscriptionStatus,
+                    default),
                 name,
-                resourceType,
-                systemData,
-                saasId,
+                identity,
                 default);
+        }
+
+        /// <summary> Marketplace SaaS resource details. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="saasId"> Id of the Marketplace SaaS Resource. </param>
+        /// <returns> A new <see cref="Models.NewRelicObservabilitySaaSResourceDetailsResult"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static NewRelicObservabilitySaaSResourceDetailsResult NewRelicObservabilitySaaSResourceDetailsResult(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string saasId)
+        {
+            return new NewRelicObservabilitySaaSResourceDetailsResult(saasId, default);
         }
     }
 }

@@ -97,21 +97,12 @@ namespace Azure.ResourceManager.OnlineExperimentation.Models
         }
 
         /// <summary> Private endpoint connection resource for an online experimentation workspace resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the PrivateEndpointConnection. </param>
         /// <returns> A new <see cref="OnlineExperimentation.OnlineExperimentationPrivateEndpointConnectionData"/> instance for mocking. </returns>
-        public static OnlineExperimentationPrivateEndpointConnectionData OnlineExperimentationPrivateEndpointConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, PrivateEndpointConnectionProperties properties = default)
+        public static OnlineExperimentationPrivateEndpointConnectionData OnlineExperimentationPrivateEndpointConnectionData(PrivateEndpointConnectionProperties properties = default, string name = default)
         {
-            return new OnlineExperimentationPrivateEndpointConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new OnlineExperimentationPrivateEndpointConnectionData(properties, name, default);
         }
 
         /// <summary> Properties of the private endpoint connection. </summary>
@@ -173,21 +164,12 @@ namespace Azure.ResourceManager.OnlineExperimentation.Models
         }
 
         /// <summary> A private link resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the PrivateLinkResource. </param>
         /// <returns> A new <see cref="OnlineExperimentation.OnlineExperimentationPrivateLinkData"/> instance for mocking. </returns>
-        public static OnlineExperimentationPrivateLinkData OnlineExperimentationPrivateLinkData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, OnlineExperimentationPrivateLinkResourceProperties properties = default)
+        public static OnlineExperimentationPrivateLinkData OnlineExperimentationPrivateLinkData(OnlineExperimentationPrivateLinkResourceProperties properties = default, string name = default)
         {
-            return new OnlineExperimentationPrivateLinkData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new OnlineExperimentationPrivateLinkData(properties, name, default);
         }
 
         /// <summary> Properties of a private link resource. </summary>

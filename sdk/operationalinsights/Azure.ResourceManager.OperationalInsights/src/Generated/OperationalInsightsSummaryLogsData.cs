@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.Models;
 using Azure.ResourceManager.OperationalInsights.Models;
 
@@ -25,16 +24,14 @@ namespace Azure.ResourceManager.OperationalInsights
         }
 
         /// <summary> Initializes a new instance of <see cref="OperationalInsightsSummaryLogsData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Summary rule properties. </param>
+        /// <param name="name"> The name of the summary logs. Must not contain '/'. </param>
         /// <param name="identity"> The managed identity of the summary logs resource. Only user-assigned identity is supported. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal OperationalInsightsSummaryLogsData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SummaryLogsProperties properties, SummaryLogsIdentity identity, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal OperationalInsightsSummaryLogsData(SummaryLogsProperties properties, string name, SummaryLogsIdentity identity, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             Identity = identity;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -42,6 +39,10 @@ namespace Azure.ResourceManager.OperationalInsights
         /// <summary> Summary rule properties. </summary>
         [WirePath("properties")]
         internal SummaryLogsProperties Properties { get; set; }
+
+        /// <summary> The name of the summary logs. Must not contain '/'. </summary>
+        [WirePath("name")]
+        public string Name { get; }
 
         /// <summary> The managed identity of the summary logs resource. Only user-assigned identity is supported. </summary>
         [WirePath("identity")]

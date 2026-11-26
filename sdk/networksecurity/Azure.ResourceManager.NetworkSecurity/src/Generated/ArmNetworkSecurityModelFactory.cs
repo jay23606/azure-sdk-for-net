@@ -104,21 +104,12 @@ namespace Azure.ResourceManager.NetworkSecurity.Models
         }
 
         /// <summary> Azure Resource Manager read-only singleton proxy child resource exposing the aggregate fleet overview for a NeuroShield resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the NeuroShieldSummary. </param>
         /// <returns> A new <see cref="NetworkSecurity.NeuroShieldSummaryData"/> instance for mocking. </returns>
-        public static NeuroShieldSummaryData NeuroShieldSummaryData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, NeuroShieldSummaryProperties properties = default)
+        public static NeuroShieldSummaryData NeuroShieldSummaryData(NeuroShieldSummaryProperties properties = default, string name = default)
         {
-            return new NeuroShieldSummaryData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new NeuroShieldSummaryData(properties, name, default);
         }
 
         /// <summary> Aggregate fleet overview counts for a NeuroShield resource. </summary>
@@ -163,21 +154,12 @@ namespace Azure.ResourceManager.NetworkSecurity.Models
         }
 
         /// <summary> Azure Resource Manager proxy child resource representing a protected resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Properties of the protected resource. </param>
+        /// <param name="name"> The name of the protected resource. </param>
         /// <returns> A new <see cref="NetworkSecurity.NeuroShieldProtectedResourceData"/> instance for mocking. </returns>
-        public static NeuroShieldProtectedResourceData NeuroShieldProtectedResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, NeuroShieldProtectedResourceProperties properties = default)
+        public static NeuroShieldProtectedResourceData NeuroShieldProtectedResourceData(NeuroShieldProtectedResourceProperties properties = default, string name = default)
         {
-            return new NeuroShieldProtectedResourceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new NeuroShieldProtectedResourceData(properties, name, default);
         }
 
         /// <param name="provisioningState"> Provisioning state of the protected resource. </param>
@@ -274,21 +256,12 @@ namespace Azure.ResourceManager.NetworkSecurity.Models
         }
 
         /// <summary> Azure Resource Manager proxy child resource representing a finding. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Properties of the finding resource. </param>
+        /// <param name="name"> The system-generated identifier of the finding. </param>
         /// <returns> A new <see cref="NetworkSecurity.NeuroShieldFindingData"/> instance for mocking. </returns>
-        public static NeuroShieldFindingData NeuroShieldFindingData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, NeuroShieldFindingProperties properties = default)
+        public static NeuroShieldFindingData NeuroShieldFindingData(NeuroShieldFindingProperties properties = default, string name = default)
         {
-            return new NeuroShieldFindingData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new NeuroShieldFindingData(properties, name, default);
         }
 
         /// <summary> Properties of a finding resource. </summary>
@@ -329,21 +302,12 @@ namespace Azure.ResourceManager.NetworkSecurity.Models
         }
 
         /// <summary> Azure Resource Manager proxy child resource representing a mitigation. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Properties of the mitigation resource. </param>
+        /// <param name="name"> The system-generated identifier of the mitigation. </param>
         /// <returns> A new <see cref="NetworkSecurity.NeuroShieldMitigationData"/> instance for mocking. </returns>
-        public static NeuroShieldMitigationData NeuroShieldMitigationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, NeuroShieldMitigationProperties properties = default)
+        public static NeuroShieldMitigationData NeuroShieldMitigationData(NeuroShieldMitigationProperties properties = default, string name = default)
         {
-            return new NeuroShieldMitigationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new NeuroShieldMitigationData(properties, name, default);
         }
 
         /// <summary> Properties of a mitigation resource. </summary>

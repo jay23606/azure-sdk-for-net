@@ -142,10 +142,6 @@ namespace Azure.ResourceManager.OperationalInsights.Models
             return new OperationalInsightsClusterPatch(keyVaultProperties is null && billingType is null ? default : new ClusterPatchProperties(keyVaultProperties, billingType, default), identity, sku, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="dataExportId"> The data export rule ID. </param>
         /// <param name="tableNames"> An array of tables to export, for example: [“Heartbeat, SecurityEvent”]. </param>
         /// <param name="isEnabled"> Active when enabled. </param>
@@ -154,23 +150,18 @@ namespace Azure.ResourceManager.OperationalInsights.Models
         /// <param name="resourceId"> The destination resource ID. This can be copied from the Properties entry of the destination resource in Azure. </param>
         /// <param name="destinationType"> The type of the destination resource. </param>
         /// <param name="eventHubName"> Optional. Allows to define an Event Hub name. Not applicable when destination is Storage Account. </param>
+        /// <param name="name"> The data export rule name. </param>
         /// <returns> A new <see cref="OperationalInsights.OperationalInsightsDataExportData"/> instance for mocking. </returns>
-        public static OperationalInsightsDataExportData OperationalInsightsDataExportData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, Guid? dataExportId = default, IEnumerable<string> tableNames = default, bool? isEnabled = default, DateTimeOffset? createdOn = default, DateTimeOffset? lastModifiedOn = default, ResourceIdentifier resourceId = default, OperationalInsightsDataExportDestinationType? destinationType = default, string eventHubName = default)
+        public static OperationalInsightsDataExportData OperationalInsightsDataExportData(Guid? dataExportId = default, IEnumerable<string> tableNames = default, bool? isEnabled = default, DateTimeOffset? createdOn = default, DateTimeOffset? lastModifiedOn = default, ResourceIdentifier resourceId = default, OperationalInsightsDataExportDestinationType? destinationType = default, string eventHubName = default, string name = default)
         {
-            return new OperationalInsightsDataExportData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                dataExportId is null && tableNames is null && resourceId is null && destinationType is null && eventHubName is null && isEnabled is null && createdOn is null && lastModifiedOn is null ? default : new DataExportProperties(
-                    dataExportId,
-                    (tableNames ?? new ChangeTrackingList<string>()).ToList(),
-                    resourceId is null && destinationType is null && eventHubName is null ? default : new Destination(resourceId, destinationType, eventHubName is null ? default : new DestinationMetaData(eventHubName, default), default),
-                    isEnabled,
-                    createdOn,
-                    lastModifiedOn,
-                    default),
-                default);
+            return new OperationalInsightsDataExportData(dataExportId is null && tableNames is null && resourceId is null && destinationType is null && eventHubName is null && isEnabled is null && createdOn is null && lastModifiedOn is null ? default : new DataExportProperties(
+                dataExportId,
+                (tableNames ?? new ChangeTrackingList<string>()).ToList(),
+                resourceId is null && destinationType is null && eventHubName is null ? default : new Destination(resourceId, destinationType, eventHubName is null ? default : new DestinationMetaData(eventHubName, default), default),
+                isEnabled,
+                createdOn,
+                lastModifiedOn,
+                default), name, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -314,10 +305,6 @@ namespace Azure.ResourceManager.OperationalInsights.Models
             return new OperationalInsightsWorkspaceFailoverProperties(state, lastModifiedOn, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> The provisioning state of the workspace. </param>
         /// <param name="customerId"> This is a read-only property. Represents the ID associated with the workspace. </param>
         /// <param name="sku"> The SKU of the workspace. </param>
@@ -337,54 +324,35 @@ namespace Azure.ResourceManager.OperationalInsights.Models
         /// <param name="tags"> Resource tags. Optional. </param>
         /// <param name="eTag"></param>
         /// <returns> A new <see cref="Models.OperationalInsightsWorkspacePatch"/> instance for mocking. </returns>
-        public static OperationalInsightsWorkspacePatch OperationalInsightsWorkspacePatch(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, OperationalInsightsWorkspaceEntityStatus? provisioningState = default, Guid? customerId = default, OperationalInsightsWorkspaceSku sku = default, int? retentionInDays = default, OperationalInsightsWorkspaceCapping workspaceCapping = default, DateTimeOffset? createdOn = default, DateTimeOffset? modifiedOn = default, OperationalInsightsPublicNetworkAccessType? publicNetworkAccessForIngestion = default, OperationalInsightsPublicNetworkAccessType? publicNetworkAccessForQuery = default, bool? forceCmkForQuery = default, IEnumerable<OperationalInsightsPrivateLinkScopedResourceInfo> privateLinkScopedResources = default, OperationalInsightsWorkspaceFeatures features = default, ResourceIdentifier defaultDataCollectionRuleResourceId = default, OperationalInsightsWorkspaceReplicationProperties replication = default, OperationalInsightsWorkspaceFailoverProperties failover = default, ManagedServiceIdentity identity = default, IDictionary<string, string> tags = default, ETag? eTag = default)
+        public static OperationalInsightsWorkspacePatch OperationalInsightsWorkspacePatch(OperationalInsightsWorkspaceEntityStatus? provisioningState, Guid? customerId, OperationalInsightsWorkspaceSku sku, int? retentionInDays = default, OperationalInsightsWorkspaceCapping workspaceCapping = default, DateTimeOffset? createdOn = default, DateTimeOffset? modifiedOn = default, OperationalInsightsPublicNetworkAccessType? publicNetworkAccessForIngestion = default, OperationalInsightsPublicNetworkAccessType? publicNetworkAccessForQuery = default, bool? forceCmkForQuery = default, IEnumerable<OperationalInsightsPrivateLinkScopedResourceInfo> privateLinkScopedResources = default, OperationalInsightsWorkspaceFeatures features = default, ResourceIdentifier defaultDataCollectionRuleResourceId = default, OperationalInsightsWorkspaceReplicationProperties replication = default, OperationalInsightsWorkspaceFailoverProperties failover = default, ManagedServiceIdentity identity = default, IDictionary<string, string> tags = default, ETag? eTag = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new OperationalInsightsWorkspacePatch(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && customerId is null && sku is null && retentionInDays is null && workspaceCapping is null && createdOn is null && modifiedOn is null && publicNetworkAccessForIngestion is null && publicNetworkAccessForQuery is null && forceCmkForQuery is null && privateLinkScopedResources is null && features is null && defaultDataCollectionRuleResourceId is null && replication is null && failover is null ? default : new WorkspaceProperties(
-                    provisioningState,
-                    customerId,
-                    sku,
-                    retentionInDays,
-                    workspaceCapping,
-                    createdOn,
-                    modifiedOn,
-                    publicNetworkAccessForIngestion,
-                    publicNetworkAccessForQuery,
-                    forceCmkForQuery,
-                    (privateLinkScopedResources ?? new ChangeTrackingList<OperationalInsightsPrivateLinkScopedResourceInfo>()).ToList(),
-                    features,
-                    defaultDataCollectionRuleResourceId,
-                    replication,
-                    failover,
-                    default),
-                identity,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                eTag,
-                default);
+            return new OperationalInsightsWorkspacePatch(provisioningState is null && customerId is null && sku is null && retentionInDays is null && workspaceCapping is null && createdOn is null && modifiedOn is null && publicNetworkAccessForIngestion is null && publicNetworkAccessForQuery is null && forceCmkForQuery is null && privateLinkScopedResources is null && features is null && defaultDataCollectionRuleResourceId is null && replication is null && failover is null ? default : new WorkspaceProperties(
+                provisioningState,
+                customerId,
+                sku,
+                retentionInDays,
+                workspaceCapping,
+                createdOn,
+                modifiedOn,
+                publicNetworkAccessForIngestion,
+                publicNetworkAccessForQuery,
+                forceCmkForQuery,
+                (privateLinkScopedResources ?? new ChangeTrackingList<OperationalInsightsPrivateLinkScopedResourceInfo>()).ToList(),
+                features,
+                defaultDataCollectionRuleResourceId,
+                replication,
+                failover,
+                default), identity, tags ?? new ChangeTrackingDictionary<string, string>(), eTag, default);
         }
 
         /// <summary> Network security perimeter (NSP) configuration resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Network security configuration properties. </param>
         /// <returns> A new <see cref="Models.OperationalInsightsNetworkSecurityPerimeterConfiguration"/> instance for mocking. </returns>
-        public static OperationalInsightsNetworkSecurityPerimeterConfiguration OperationalInsightsNetworkSecurityPerimeterConfiguration(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, OperationalInsightsNetworkSecurityPerimeterConfigurationProperties properties = default)
+        public static OperationalInsightsNetworkSecurityPerimeterConfiguration OperationalInsightsNetworkSecurityPerimeterConfiguration(OperationalInsightsNetworkSecurityPerimeterConfigurationProperties properties = default)
         {
-            return new OperationalInsightsNetworkSecurityPerimeterConfiguration(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new OperationalInsightsNetworkSecurityPerimeterConfiguration(properties, default);
         }
 
         /// <summary> Network security configuration properties. </summary>
@@ -523,58 +491,39 @@ namespace Azure.ResourceManager.OperationalInsights.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <summary> Datasources under OMS Workspace. </summary>
         /// <param name="properties"> The data source properties in raw json format, each kind of data source have it's own schema. </param>
-        /// <param name="etag"> The ETag of the data source. </param>
+        /// <param name="name"> Name of the datasource. </param>
+        /// <param name="eTag"> The ETag of the data source. </param>
         /// <param name="kind"> The kind of the DataSource. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <returns> A new <see cref="OperationalInsights.OperationalInsightsDataSourceData"/> instance for mocking. </returns>
-        public static OperationalInsightsDataSourceData OperationalInsightsDataSourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, BinaryData properties = default, ETag? etag = default, OperationalInsightsDataSourceKind kind = default, IDictionary<string, string> tags = default)
+        public static OperationalInsightsDataSourceData OperationalInsightsDataSourceData(BinaryData properties = default, string name = default, ETag? eTag = default, OperationalInsightsDataSourceKind kind = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new OperationalInsightsDataSourceData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 properties,
-                etag,
+                name,
+                eTag,
                 kind,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="resourceId"> The resource id of the resource that will be linked to the workspace. This should be used for linking resources which require read access. </param>
         /// <param name="writeAccessResourceId"> The resource id of the resource that will be linked to the workspace. This should be used for linking resources which require write access. </param>
         /// <param name="provisioningState"> The provisioning state of the linked service. </param>
+        /// <param name="name"> Name of the linked service. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <returns> A new <see cref="OperationalInsights.OperationalInsightsLinkedServiceData"/> instance for mocking. </returns>
-        public static OperationalInsightsLinkedServiceData OperationalInsightsLinkedServiceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ResourceIdentifier resourceId = default, ResourceIdentifier writeAccessResourceId = default, OperationalInsightsLinkedServiceEntityStatus? provisioningState = default, IDictionary<string, string> tags = default)
+        public static OperationalInsightsLinkedServiceData OperationalInsightsLinkedServiceData(ResourceIdentifier resourceId = default, ResourceIdentifier writeAccessResourceId = default, OperationalInsightsLinkedServiceEntityStatus? provisioningState = default, string name = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new OperationalInsightsLinkedServiceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                resourceId is null && writeAccessResourceId is null && provisioningState is null ? default : new LinkedServiceProperties(resourceId, writeAccessResourceId, provisioningState, default),
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new OperationalInsightsLinkedServiceData(resourceId is null && writeAccessResourceId is null && provisioningState is null ? default : new LinkedServiceProperties(resourceId, writeAccessResourceId, provisioningState, default), name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="category"> The category of the saved search. This helps the user to find a saved search faster. </param>
         /// <param name="displayName"> Saved search display name. </param>
         /// <param name="query"> The query expression for the saved search. </param>
@@ -582,26 +531,20 @@ namespace Azure.ResourceManager.OperationalInsights.Models
         /// <param name="functionParameters"> The optional function parameters if query serves as a function. Value should be in the following format: 'param-name1:type1 = default_value1, param-name2:type2 = default_value2'. For more examples and proper syntax please refer to https://docs.microsoft.com/en-us/azure/kusto/query/functions/user-defined-functions. </param>
         /// <param name="version"> The version number of the query language. The current version is 2 and is the default. </param>
         /// <param name="tags"> The tags attached to the saved search. </param>
+        /// <param name="name"> The id of the saved search. </param>
         /// <param name="eTag"> The ETag of the saved search. To override an existing saved search, use "*" or specify the current Etag. </param>
         /// <returns> A new <see cref="OperationalInsights.OperationalInsightsSavedSearchData"/> instance for mocking. </returns>
-        public static OperationalInsightsSavedSearchData OperationalInsightsSavedSearchData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string category = default, string displayName = default, string query = default, string functionAlias = default, string functionParameters = default, long? version = default, IEnumerable<OperationalInsightsTag> tags = default, ETag? eTag = default)
+        public static OperationalInsightsSavedSearchData OperationalInsightsSavedSearchData(string category = default, string displayName = default, string query = default, string functionAlias = default, string functionParameters = default, long? version = default, IEnumerable<OperationalInsightsTag> tags = default, string name = default, ETag? eTag = default)
         {
-            return new OperationalInsightsSavedSearchData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                category is null && displayName is null && query is null && functionAlias is null && functionParameters is null && version is null && tags is null ? default : new SavedSearchProperties(
-                    category,
-                    displayName,
-                    query,
-                    functionAlias,
-                    functionParameters,
-                    version,
-                    (tags ?? new ChangeTrackingList<OperationalInsightsTag>()).ToList(),
-                    default),
-                eTag,
-                default);
+            return new OperationalInsightsSavedSearchData(category is null && displayName is null && query is null && functionAlias is null && functionParameters is null && version is null && tags is null ? default : new SavedSearchProperties(
+                category,
+                displayName,
+                query,
+                functionAlias,
+                functionParameters,
+                version,
+                (tags ?? new ChangeTrackingList<OperationalInsightsTag>()).ToList(),
+                default), name, eTag, default);
         }
 
         /// <summary> A tag of a saved search. </summary>
@@ -613,10 +556,6 @@ namespace Azure.ResourceManager.OperationalInsights.Models
             return new OperationalInsightsTag(name, value, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="retentionInDays"> In Analytics table: the tables analytics retention in days, between 4 and 730. Setting this property to -1 will default to the workspace retention. In Basic and Auxiliary table: read only property. </param>
         /// <param name="totalRetentionInDays"> The table total retention in days, between 4 and 4383. Setting this property to -1 will default to retentionInDays. </param>
         /// <param name="archiveRetentionInDays"> The tables long-term retention in days. Calculated as (totalRetentionInDays-retentionInDays). </param>
@@ -630,30 +569,25 @@ namespace Azure.ResourceManager.OperationalInsights.Models
         /// <param name="provisioningState"> Table's current provisioning state. If set to 'updating', indicates a resource lock due to ongoing operation, forbidding any update to the table until the ongoing operation is concluded. </param>
         /// <param name="isRetentionInDaysAsDefault"> True - Value originates from workspace retention in days, False - Customer specific. </param>
         /// <param name="isTotalRetentionInDaysAsDefault"> True - Value originates from retention in days, False - Customer specific. </param>
+        /// <param name="name"> The name of the table. </param>
         /// <returns> A new <see cref="OperationalInsights.OperationalInsightsTableData"/> instance for mocking. </returns>
-        public static OperationalInsightsTableData OperationalInsightsTableData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, int? retentionInDays = default, int? totalRetentionInDays = default, int? archiveRetentionInDays = default, OperationalInsightsTableSearchResults searchResults = default, OperationalInsightsTableRestoredLogs restoredLogs = default, OperationalInsightsTableResultStatistics resultStatistics = default, OperationalInsightsTablePlan? plan = default, TableProtectionLevelEnum? protectionLevel = default, string lastPlanModifiedDate = default, OperationalInsightsSchema schema = default, OperationalInsightsTableProvisioningState? provisioningState = default, bool? isRetentionInDaysAsDefault = default, bool? isTotalRetentionInDaysAsDefault = default)
+        public static OperationalInsightsTableData OperationalInsightsTableData(int? retentionInDays = default, int? totalRetentionInDays = default, int? archiveRetentionInDays = default, OperationalInsightsTableSearchResults searchResults = default, OperationalInsightsTableRestoredLogs restoredLogs = default, OperationalInsightsTableResultStatistics resultStatistics = default, OperationalInsightsTablePlan? plan = default, TableProtectionLevelEnum? protectionLevel = default, string lastPlanModifiedDate = default, OperationalInsightsSchema schema = default, OperationalInsightsTableProvisioningState? provisioningState = default, bool? isRetentionInDaysAsDefault = default, bool? isTotalRetentionInDaysAsDefault = default, string name = default)
         {
-            return new OperationalInsightsTableData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                retentionInDays is null && totalRetentionInDays is null && archiveRetentionInDays is null && searchResults is null && restoredLogs is null && resultStatistics is null && plan is null && protectionLevel is null && lastPlanModifiedDate is null && schema is null && provisioningState is null && isRetentionInDaysAsDefault is null && isTotalRetentionInDaysAsDefault is null ? default : new TableProperties(
-                    retentionInDays,
-                    totalRetentionInDays,
-                    archiveRetentionInDays,
-                    searchResults,
-                    restoredLogs,
-                    resultStatistics,
-                    plan,
-                    protectionLevel,
-                    lastPlanModifiedDate,
-                    schema,
-                    provisioningState,
-                    isRetentionInDaysAsDefault,
-                    isTotalRetentionInDaysAsDefault,
-                    default),
-                default);
+            return new OperationalInsightsTableData(retentionInDays is null && totalRetentionInDays is null && archiveRetentionInDays is null && searchResults is null && restoredLogs is null && resultStatistics is null && plan is null && protectionLevel is null && lastPlanModifiedDate is null && schema is null && provisioningState is null && isRetentionInDaysAsDefault is null && isTotalRetentionInDaysAsDefault is null ? default : new TableProperties(
+                retentionInDays,
+                totalRetentionInDays,
+                archiveRetentionInDays,
+                searchResults,
+                restoredLogs,
+                resultStatistics,
+                plan,
+                protectionLevel,
+                lastPlanModifiedDate,
+                schema,
+                provisioningState,
+                isRetentionInDaysAsDefault,
+                isTotalRetentionInDaysAsDefault,
+                default), name, default);
         }
 
         /// <summary> Parameters of the search job that initiated this table. </summary>
@@ -930,28 +864,15 @@ namespace Azure.ResourceManager.OperationalInsights.Models
             return new WorkspacePurgeLakeDataTimeRange(startsOn, endsOn, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="dataSourceType"> Linked storage accounts type. </param>
         /// <param name="storageAccountIds"> Linked storage accounts resources ids. </param>
+        /// <param name="name"> Linked storage accounts type. </param>
         /// <returns> A new <see cref="OperationalInsights.OperationalInsightsLinkedStorageAccountsData"/> instance for mocking. </returns>
-        public static OperationalInsightsLinkedStorageAccountsData OperationalInsightsLinkedStorageAccountsData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, OperationalInsightsDataSourceType? dataSourceType = default, IEnumerable<ResourceIdentifier> storageAccountIds = default)
+        public static OperationalInsightsLinkedStorageAccountsData OperationalInsightsLinkedStorageAccountsData(OperationalInsightsDataSourceType? dataSourceType = default, IEnumerable<ResourceIdentifier> storageAccountIds = default, string name = default)
         {
-            return new OperationalInsightsLinkedStorageAccountsData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                dataSourceType is null && storageAccountIds is null ? default : new LinkedStorageAccountsProperties(dataSourceType, (storageAccountIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(), default),
-                default);
+            return new OperationalInsightsLinkedStorageAccountsData(dataSourceType is null && storageAccountIds is null ? default : new LinkedStorageAccountsProperties(dataSourceType, (storageAccountIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(), default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="applicationId"> The unique ID of your application. This field cannot be changed. </param>
         /// <param name="displayName"> Unique display name for your query within the Query Pack. </param>
         /// <param name="createdOn"> Creation Date for the Log Analytics Query, in ISO 8601 format. </param>
@@ -962,27 +883,22 @@ namespace Azure.ResourceManager.OperationalInsights.Models
         /// <param name="related"> The related metadata items for the function. </param>
         /// <param name="tags"> Tags associated with the query. </param>
         /// <param name="properties"> Additional properties that can be set for the query. </param>
+        /// <param name="name"> The id of a specific query defined in the Log Analytics QueryPack. </param>
         /// <returns> A new <see cref="OperationalInsights.LogAnalyticsQueryData"/> instance for mocking. </returns>
-        public static LogAnalyticsQueryData LogAnalyticsQueryData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, Guid? applicationId = default, string displayName = default, DateTimeOffset? createdOn = default, DateTimeOffset? modifiedOn = default, string author = default, string description = default, string body = default, LogAnalyticsQueryRelatedMetadata related = default, IDictionary<string, IList<string>> tags = default, BinaryData properties = default)
+        public static LogAnalyticsQueryData LogAnalyticsQueryData(Guid? applicationId = default, string displayName = default, DateTimeOffset? createdOn = default, DateTimeOffset? modifiedOn = default, string author = default, string description = default, string body = default, LogAnalyticsQueryRelatedMetadata related = default, IDictionary<string, IList<string>> tags = default, BinaryData properties = default, string name = default)
         {
-            return new LogAnalyticsQueryData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                applicationId is null && displayName is null && createdOn is null && modifiedOn is null && author is null && description is null && body is null && related is null && tags is null && properties is null ? default : new LogAnalyticsQueryPackQueryProperties(
-                    applicationId,
-                    displayName,
-                    createdOn,
-                    modifiedOn,
-                    author,
-                    description,
-                    body,
-                    related,
-                    tags ?? new ChangeTrackingDictionary<string, IList<string>>(),
-                    properties,
-                    default),
-                default);
+            return new LogAnalyticsQueryData(applicationId is null && displayName is null && createdOn is null && modifiedOn is null && author is null && description is null && body is null && related is null && tags is null && properties is null ? default : new LogAnalyticsQueryPackQueryProperties(
+                applicationId,
+                displayName,
+                createdOn,
+                modifiedOn,
+                author,
+                description,
+                body,
+                related,
+                tags ?? new ChangeTrackingDictionary<string, IList<string>>(),
+                properties,
+                default), name, default);
         }
 
         /// <summary> The related metadata items for the function. </summary>
@@ -1060,30 +976,19 @@ namespace Azure.ResourceManager.OperationalInsights.Models
             return new LogAnalyticsQueryPackPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="containers"> The names of the blob containers that the workspace should read. </param>
         /// <param name="tables"> The names of the Azure tables that the workspace should read. </param>
         /// <param name="storageAccount"> The storage account connection details. </param>
         /// <param name="status"> The status of the storage insight. </param>
+        /// <param name="name"> Name of the storageInsightsConfigs resource. </param>
         /// <param name="eTag"> The ETag of the storage insight. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <returns> A new <see cref="OperationalInsights.StorageInsightData"/> instance for mocking. </returns>
-        public static StorageInsightData StorageInsightData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<string> containers = default, IEnumerable<string> tables = default, OperationalInsightsStorageAccount storageAccount = default, StorageInsightStatus status = default, ETag? eTag = default, IDictionary<string, string> tags = default)
+        public static StorageInsightData StorageInsightData(IEnumerable<string> containers = default, IEnumerable<string> tables = default, OperationalInsightsStorageAccount storageAccount = default, StorageInsightStatus status = default, string name = default, ETag? eTag = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new StorageInsightData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                containers is null && tables is null && storageAccount is null && status is null ? default : new StorageInsightProperties((containers ?? new ChangeTrackingList<string>()).ToList(), (tables ?? new ChangeTrackingList<string>()).ToList(), storageAccount, status, default),
-                eTag,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new StorageInsightData(containers is null && tables is null && storageAccount is null && status is null ? default : new StorageInsightProperties((containers ?? new ChangeTrackingList<string>()).ToList(), (tables ?? new ChangeTrackingList<string>()).ToList(), storageAccount, status, default), name, eTag, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> Describes a storage account connection. </summary>
@@ -1104,10 +1009,6 @@ namespace Azure.ResourceManager.OperationalInsights.Models
             return new StorageInsightStatus(state, description, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="summaryLogsRuleType"> SummaryRules rule type: User. </param>
         /// <param name="displayName"> The display name of the Summary rule. </param>
         /// <param name="description"> The description of the Summary rule. </param>
@@ -1115,26 +1016,20 @@ namespace Azure.ResourceManager.OperationalInsights.Models
         /// <param name="summaryLogsStatusCode"> Indicates the reason for rule deactivation. </param>
         /// <param name="summaryLogsProvisioningState"> Summary rule is in provisioning state. If set to 'updating' or 'deleting', indicates a resource lock due to an ongoing operation, preventing any update to the Summary rule until the operation is complete. </param>
         /// <param name="ruleDefinition"> Rule definition parameters. </param>
+        /// <param name="name"> The name of the summary logs. Must not contain '/'. </param>
         /// <param name="identity"> The managed identity of the summary logs resource. Only user-assigned identity is supported. </param>
         /// <returns> A new <see cref="OperationalInsights.OperationalInsightsSummaryLogsData"/> instance for mocking. </returns>
-        public static OperationalInsightsSummaryLogsData OperationalInsightsSummaryLogsData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, OperationalInsightsSummaryLogsRuleType? summaryLogsRuleType = default, string displayName = default, string description = default, bool? isActive = default, OperationalInsightsSummaryLogsStatusCode? summaryLogsStatusCode = default, OperationalInsightsSummaryLogsProvisioningState? summaryLogsProvisioningState = default, OperationalInsightsSummaryRule ruleDefinition = default, SummaryLogsIdentity identity = default)
+        public static OperationalInsightsSummaryLogsData OperationalInsightsSummaryLogsData(OperationalInsightsSummaryLogsRuleType? summaryLogsRuleType = default, string displayName = default, string description = default, bool? isActive = default, OperationalInsightsSummaryLogsStatusCode? summaryLogsStatusCode = default, OperationalInsightsSummaryLogsProvisioningState? summaryLogsProvisioningState = default, OperationalInsightsSummaryRule ruleDefinition = default, string name = default, SummaryLogsIdentity identity = default)
         {
-            return new OperationalInsightsSummaryLogsData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                summaryLogsRuleType is null && displayName is null && description is null && isActive is null && summaryLogsStatusCode is null && summaryLogsProvisioningState is null && ruleDefinition is null ? default : new SummaryLogsProperties(
-                    summaryLogsRuleType,
-                    displayName,
-                    description,
-                    isActive,
-                    summaryLogsStatusCode,
-                    summaryLogsProvisioningState,
-                    ruleDefinition,
-                    default),
-                identity,
-                default);
+            return new OperationalInsightsSummaryLogsData(summaryLogsRuleType is null && displayName is null && description is null && isActive is null && summaryLogsStatusCode is null && summaryLogsProvisioningState is null && ruleDefinition is null ? default : new SummaryLogsProperties(
+                summaryLogsRuleType,
+                displayName,
+                description,
+                isActive,
+                summaryLogsStatusCode,
+                summaryLogsProvisioningState,
+                ruleDefinition,
+                default), name, identity, default);
         }
 
         /// <summary> Rule definition parameters. </summary>
@@ -1205,6 +1100,290 @@ namespace Azure.ResourceManager.OperationalInsights.Models
                 default);
         }
 
+        /// <summary> The top level data export resource container. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The data export rule name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="dataExportId"> The data export rule ID. </param>
+        /// <param name="tableNames"> An array of tables to export, for example: [“Heartbeat, SecurityEvent”]. </param>
+        /// <param name="isEnabled"> Active when enabled. </param>
+        /// <param name="createdOn"> The latest data export rule modification time. </param>
+        /// <param name="lastModifiedOn"> Date and time when the export was last modified. </param>
+        /// <param name="resourceId"> The destination resource ID. This can be copied from the Properties entry of the destination resource in Azure. </param>
+        /// <param name="destinationType"> The type of the destination resource. </param>
+        /// <param name="eventHubName"> Optional. Allows to define an Event Hub name. Not applicable when destination is Storage Account. </param>
+        /// <returns> A new <see cref="OperationalInsights.OperationalInsightsDataExportData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static OperationalInsightsDataExportData OperationalInsightsDataExportData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, Guid? dataExportId, IEnumerable<string> tableNames, bool? isEnabled, DateTimeOffset? createdOn, DateTimeOffset? lastModifiedOn, ResourceIdentifier resourceId, OperationalInsightsDataExportDestinationType? destinationType, string eventHubName)
+        {
+            return new OperationalInsightsDataExportData(dataExportId is null && tableNames is null && resourceId is null && destinationType is null && eventHubName is null && isEnabled is null && createdOn is null && lastModifiedOn is null ? default : new DataExportProperties(
+                dataExportId,
+                (tableNames ?? new ChangeTrackingList<string>()).ToList(),
+                resourceId is null && destinationType is null && eventHubName is null ? default : new Destination(resourceId, destinationType, eventHubName is null ? default : new DestinationMetaData(eventHubName, default), default),
+                isEnabled,
+                createdOn,
+                lastModifiedOn,
+                default), name, default);
+        }
+
+        /// <summary> The top level Workspace resource container. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="provisioningState"> The provisioning state of the workspace. </param>
+        /// <param name="customerId"> This is a read-only property. Represents the ID associated with the workspace. </param>
+        /// <param name="sku"> The SKU of the workspace. </param>
+        /// <param name="retentionInDays"> The workspace data retention in days. Allowed values are per pricing plan. See pricing tiers documentation for details. </param>
+        /// <param name="workspaceCapping"> The daily volume cap for ingestion. </param>
+        /// <param name="createdOn"> Workspace creation date. </param>
+        /// <param name="modifiedOn"> Workspace modification date. </param>
+        /// <param name="publicNetworkAccessForIngestion"> The network access type for accessing Log Analytics ingestion. </param>
+        /// <param name="publicNetworkAccessForQuery"> The network access type for accessing Log Analytics query. </param>
+        /// <param name="forceCmkForQuery"> Indicates whether customer managed storage is mandatory for query management. </param>
+        /// <param name="privateLinkScopedResources"> List of linked private link scope resources. </param>
+        /// <param name="features"> Workspace features. </param>
+        /// <param name="defaultDataCollectionRuleResourceId"> The resource ID of the default Data Collection Rule to use for this workspace. Expected format is - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/dataCollectionRules/{dcrName}. </param>
+        /// <param name="replication"> workspace replication properties. </param>
+        /// <param name="failover"> workspace failover properties. </param>
+        /// <param name="identity"> The identity of the resource. </param>
+        /// <param name="tags"> Resource tags. Optional. </param>
+        /// <param name="eTag"></param>
+        /// <returns> A new <see cref="Models.OperationalInsightsWorkspacePatch"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static OperationalInsightsWorkspacePatch OperationalInsightsWorkspacePatch(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, OperationalInsightsWorkspaceEntityStatus? provisioningState, Guid? customerId, OperationalInsightsWorkspaceSku sku, int? retentionInDays, OperationalInsightsWorkspaceCapping workspaceCapping, DateTimeOffset? createdOn, DateTimeOffset? modifiedOn, OperationalInsightsPublicNetworkAccessType? publicNetworkAccessForIngestion, OperationalInsightsPublicNetworkAccessType? publicNetworkAccessForQuery, bool? forceCmkForQuery, IEnumerable<OperationalInsightsPrivateLinkScopedResourceInfo> privateLinkScopedResources, OperationalInsightsWorkspaceFeatures features, ResourceIdentifier defaultDataCollectionRuleResourceId, OperationalInsightsWorkspaceReplicationProperties replication, OperationalInsightsWorkspaceFailoverProperties failover, ManagedServiceIdentity identity, IDictionary<string, string> tags, ETag? eTag)
+        {
+            return new OperationalInsightsWorkspacePatch(provisioningState is null && customerId is null && sku is null && retentionInDays is null && workspaceCapping is null && createdOn is null && modifiedOn is null && publicNetworkAccessForIngestion is null && publicNetworkAccessForQuery is null && forceCmkForQuery is null && privateLinkScopedResources is null && features is null && defaultDataCollectionRuleResourceId is null && replication is null && failover is null ? default : new WorkspaceProperties(
+                provisioningState,
+                customerId,
+                sku,
+                retentionInDays,
+                workspaceCapping,
+                createdOn,
+                modifiedOn,
+                publicNetworkAccessForIngestion,
+                publicNetworkAccessForQuery,
+                forceCmkForQuery,
+                (privateLinkScopedResources ?? new ChangeTrackingList<OperationalInsightsPrivateLinkScopedResourceInfo>()).ToList(),
+                features,
+                defaultDataCollectionRuleResourceId,
+                replication,
+                failover,
+                default), identity, tags ?? new ChangeTrackingDictionary<string, string>(), eTag, default);
+        }
+
+        /// <summary> Network security perimeter (NSP) configuration resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Network security configuration properties. </param>
+        /// <returns> A new <see cref="Models.OperationalInsightsNetworkSecurityPerimeterConfiguration"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static OperationalInsightsNetworkSecurityPerimeterConfiguration OperationalInsightsNetworkSecurityPerimeterConfiguration(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, OperationalInsightsNetworkSecurityPerimeterConfigurationProperties properties)
+        {
+            return new OperationalInsightsNetworkSecurityPerimeterConfiguration(properties, default);
+        }
+
+        /// <summary> Datasources under OMS Workspace. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the datasource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The data source properties in raw json format, each kind of data source have it's own schema. </param>
+        /// <param name="etag"> The ETag of the data source. </param>
+        /// <param name="kind"> The kind of the DataSource. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <returns> A new <see cref="OperationalInsights.OperationalInsightsDataSourceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static OperationalInsightsDataSourceData OperationalInsightsDataSourceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, BinaryData properties, ETag? etag, OperationalInsightsDataSourceKind kind, IDictionary<string, string> tags)
+        {
+            return new OperationalInsightsDataSourceData(
+                properties,
+                name,
+                etag,
+                kind,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                default);
+        }
+
+        /// <summary> The top level Linked service resource container. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the linked service. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="resourceId"> The resource id of the resource that will be linked to the workspace. This should be used for linking resources which require read access. </param>
+        /// <param name="writeAccessResourceId"> The resource id of the resource that will be linked to the workspace. This should be used for linking resources which require write access. </param>
+        /// <param name="provisioningState"> The provisioning state of the linked service. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <returns> A new <see cref="OperationalInsights.OperationalInsightsLinkedServiceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static OperationalInsightsLinkedServiceData OperationalInsightsLinkedServiceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ResourceIdentifier resourceId, ResourceIdentifier writeAccessResourceId, OperationalInsightsLinkedServiceEntityStatus? provisioningState, IDictionary<string, string> tags)
+        {
+            return new OperationalInsightsLinkedServiceData(resourceId is null && writeAccessResourceId is null && provisioningState is null ? default : new LinkedServiceProperties(resourceId, writeAccessResourceId, provisioningState, default), name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
+        /// <summary> Value object for saved search results. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The id of the saved search. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="category"> The category of the saved search. This helps the user to find a saved search faster. </param>
+        /// <param name="displayName"> Saved search display name. </param>
+        /// <param name="query"> The query expression for the saved search. </param>
+        /// <param name="functionAlias"> The function alias if query serves as a function. </param>
+        /// <param name="functionParameters"> The optional function parameters if query serves as a function. Value should be in the following format: 'param-name1:type1 = default_value1, param-name2:type2 = default_value2'. For more examples and proper syntax please refer to https://docs.microsoft.com/en-us/azure/kusto/query/functions/user-defined-functions. </param>
+        /// <param name="version"> The version number of the query language. The current version is 2 and is the default. </param>
+        /// <param name="tags"> The tags attached to the saved search. </param>
+        /// <param name="eTag"> The ETag of the saved search. To override an existing saved search, use "*" or specify the current Etag. </param>
+        /// <returns> A new <see cref="OperationalInsights.OperationalInsightsSavedSearchData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static OperationalInsightsSavedSearchData OperationalInsightsSavedSearchData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string category, string displayName, string query, string functionAlias, string functionParameters, long? version, IEnumerable<OperationalInsightsTag> tags, ETag? eTag)
+        {
+            return new OperationalInsightsSavedSearchData(category is null && displayName is null && query is null && functionAlias is null && functionParameters is null && version is null && tags is null ? default : new SavedSearchProperties(
+                category,
+                displayName,
+                query,
+                functionAlias,
+                functionParameters,
+                version,
+                (tags ?? new ChangeTrackingList<OperationalInsightsTag>()).ToList(),
+                default), name, eTag, default);
+        }
+
+        /// <summary> Workspace data table definition. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the table. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="retentionInDays"> In Analytics table: the tables analytics retention in days, between 4 and 730. Setting this property to -1 will default to the workspace retention. In Basic and Auxiliary table: read only property. </param>
+        /// <param name="totalRetentionInDays"> The table total retention in days, between 4 and 4383. Setting this property to -1 will default to retentionInDays. </param>
+        /// <param name="archiveRetentionInDays"> The tables long-term retention in days. Calculated as (totalRetentionInDays-retentionInDays). </param>
+        /// <param name="searchResults"> Parameters of the search job that initiated this table. </param>
+        /// <param name="restoredLogs"> Parameters of the restore operation that initiated this table. </param>
+        /// <param name="resultStatistics"> Search job execution statistics. </param>
+        /// <param name="plan"> Instruct the system how to handle and charge the logs ingested to this table. </param>
+        /// <param name="protectionLevel"> The protection level of the table. Determines the default data access isolation behavior. </param>
+        /// <param name="lastPlanModifiedDate"> The timestamp that table plan was last modified (UTC). </param>
+        /// <param name="schema"> Table schema. </param>
+        /// <param name="provisioningState"> Table's current provisioning state. If set to 'updating', indicates a resource lock due to ongoing operation, forbidding any update to the table until the ongoing operation is concluded. </param>
+        /// <param name="isRetentionInDaysAsDefault"> True - Value originates from workspace retention in days, False - Customer specific. </param>
+        /// <param name="isTotalRetentionInDaysAsDefault"> True - Value originates from retention in days, False - Customer specific. </param>
+        /// <returns> A new <see cref="OperationalInsights.OperationalInsightsTableData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static OperationalInsightsTableData OperationalInsightsTableData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, int? retentionInDays, int? totalRetentionInDays, int? archiveRetentionInDays, OperationalInsightsTableSearchResults searchResults, OperationalInsightsTableRestoredLogs restoredLogs, OperationalInsightsTableResultStatistics resultStatistics, OperationalInsightsTablePlan? plan, TableProtectionLevelEnum? protectionLevel, string lastPlanModifiedDate, OperationalInsightsSchema schema, OperationalInsightsTableProvisioningState? provisioningState, bool? isRetentionInDaysAsDefault, bool? isTotalRetentionInDaysAsDefault)
+        {
+            return new OperationalInsightsTableData(retentionInDays is null && totalRetentionInDays is null && archiveRetentionInDays is null && searchResults is null && restoredLogs is null && resultStatistics is null && plan is null && protectionLevel is null && lastPlanModifiedDate is null && schema is null && provisioningState is null && isRetentionInDaysAsDefault is null && isTotalRetentionInDaysAsDefault is null ? default : new TableProperties(
+                retentionInDays,
+                totalRetentionInDays,
+                archiveRetentionInDays,
+                searchResults,
+                restoredLogs,
+                resultStatistics,
+                plan,
+                protectionLevel,
+                lastPlanModifiedDate,
+                schema,
+                provisioningState,
+                isRetentionInDaysAsDefault,
+                isTotalRetentionInDaysAsDefault,
+                default), name, default);
+        }
+
+        /// <summary> Linked storage accounts top level resource container. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Linked storage accounts type. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="dataSourceType"> Linked storage accounts type. </param>
+        /// <param name="storageAccountIds"> Linked storage accounts resources ids. </param>
+        /// <returns> A new <see cref="OperationalInsights.OperationalInsightsLinkedStorageAccountsData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static OperationalInsightsLinkedStorageAccountsData OperationalInsightsLinkedStorageAccountsData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, OperationalInsightsDataSourceType? dataSourceType, IEnumerable<ResourceIdentifier> storageAccountIds)
+        {
+            return new OperationalInsightsLinkedStorageAccountsData(dataSourceType is null && storageAccountIds is null ? default : new LinkedStorageAccountsProperties(dataSourceType, (storageAccountIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(), default), name, default);
+        }
+
+        /// <summary> A Log Analytics QueryPack-Query definition. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The id of a specific query defined in the Log Analytics QueryPack. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="applicationId"> The unique ID of your application. This field cannot be changed. </param>
+        /// <param name="displayName"> Unique display name for your query within the Query Pack. </param>
+        /// <param name="createdOn"> Creation Date for the Log Analytics Query, in ISO 8601 format. </param>
+        /// <param name="modifiedOn"> Last modified date of the Log Analytics Query, in ISO 8601 format. </param>
+        /// <param name="author"> Object Id of user creating the query. </param>
+        /// <param name="description"> Description of the query. </param>
+        /// <param name="body"> Body of the query. </param>
+        /// <param name="related"> The related metadata items for the function. </param>
+        /// <param name="tags"> Tags associated with the query. </param>
+        /// <param name="properties"> Additional properties that can be set for the query. </param>
+        /// <returns> A new <see cref="OperationalInsights.LogAnalyticsQueryData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static LogAnalyticsQueryData LogAnalyticsQueryData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, Guid? applicationId, string displayName, DateTimeOffset? createdOn, DateTimeOffset? modifiedOn, string author, string description, string body, LogAnalyticsQueryRelatedMetadata related, IDictionary<string, IList<string>> tags, BinaryData properties)
+        {
+            return new LogAnalyticsQueryData(applicationId is null && displayName is null && createdOn is null && modifiedOn is null && author is null && description is null && body is null && related is null && tags is null && properties is null ? default : new LogAnalyticsQueryPackQueryProperties(
+                applicationId,
+                displayName,
+                createdOn,
+                modifiedOn,
+                author,
+                description,
+                body,
+                related,
+                tags ?? new ChangeTrackingDictionary<string, IList<string>>(),
+                properties,
+                default), name, default);
+        }
+
+        /// <summary> The top level storage insight resource container. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the storageInsightsConfigs resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="containers"> The names of the blob containers that the workspace should read. </param>
+        /// <param name="tables"> The names of the Azure tables that the workspace should read. </param>
+        /// <param name="storageAccount"> The storage account connection details. </param>
+        /// <param name="status"> The status of the storage insight. </param>
+        /// <param name="eTag"> The ETag of the storage insight. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <returns> A new <see cref="OperationalInsights.StorageInsightData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static StorageInsightData StorageInsightData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IEnumerable<string> containers, IEnumerable<string> tables, OperationalInsightsStorageAccount storageAccount, StorageInsightStatus status, ETag? eTag, IDictionary<string, string> tags)
+        {
+            return new StorageInsightData(containers is null && tables is null && storageAccount is null && status is null ? default : new StorageInsightProperties((containers ?? new ChangeTrackingList<string>()).ToList(), (tables ?? new ChangeTrackingList<string>()).ToList(), storageAccount, status, default), name, eTag, tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
+        /// <summary> Workspace data summary rules definition. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the summary logs. Must not contain '/'. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="summaryLogsRuleType"> SummaryRules rule type: User. </param>
+        /// <param name="displayName"> The display name of the Summary rule. </param>
+        /// <param name="description"> The description of the Summary rule. </param>
+        /// <param name="isActive"> Indicates if Summary rule is active. If not, Summary rule execution stops. </param>
+        /// <param name="summaryLogsStatusCode"> Indicates the reason for rule deactivation. </param>
+        /// <param name="summaryLogsProvisioningState"> Summary rule is in provisioning state. If set to 'updating' or 'deleting', indicates a resource lock due to an ongoing operation, preventing any update to the Summary rule until the operation is complete. </param>
+        /// <param name="ruleDefinition"> Rule definition parameters. </param>
+        /// <param name="identity"> The managed identity of the summary logs resource. Only user-assigned identity is supported. </param>
+        /// <returns> A new <see cref="OperationalInsights.OperationalInsightsSummaryLogsData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static OperationalInsightsSummaryLogsData OperationalInsightsSummaryLogsData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, OperationalInsightsSummaryLogsRuleType? summaryLogsRuleType, string displayName, string description, bool? isActive, OperationalInsightsSummaryLogsStatusCode? summaryLogsStatusCode, OperationalInsightsSummaryLogsProvisioningState? summaryLogsProvisioningState, OperationalInsightsSummaryRule ruleDefinition, SummaryLogsIdentity identity)
+        {
+            return new OperationalInsightsSummaryLogsData(summaryLogsRuleType is null && displayName is null && description is null && isActive is null && summaryLogsStatusCode is null && summaryLogsProvisioningState is null && ruleDefinition is null ? default : new SummaryLogsProperties(
+                summaryLogsRuleType,
+                displayName,
+                description,
+                isActive,
+                summaryLogsStatusCode,
+                summaryLogsProvisioningState,
+                ruleDefinition,
+                default), name, identity, default);
+        }
+
         /// <summary> Workspace features. </summary>
         /// <param name="isDataExportEnabled"> Flag that indicate if data should be exported. </param>
         /// <param name="immediatePurgeDataOn30Days"> Flag that describes if we want to remove the data after 30 days. </param>
@@ -1231,10 +1410,10 @@ namespace Azure.ResourceManager.OperationalInsights.Models
         }
 
         /// <summary> Workspace data table definition. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the table. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="retentionInDays"> In Analytics table: the tables analytics retention in days, between 4 and 730. Setting this property to -1 will default to the workspace retention. In Basic and Auxiliary table: read only property. </param>
         /// <param name="totalRetentionInDays"> The table total retention in days, between 4 and 4383. Setting this property to -1 will default to retentionInDays. </param>
         /// <param name="archiveRetentionInDays"> The tables long-term retention in days. Calculated as (totalRetentionInDays-retentionInDays). </param>
@@ -1251,34 +1430,28 @@ namespace Azure.ResourceManager.OperationalInsights.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static OperationalInsightsTableData OperationalInsightsTableData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, int? retentionInDays, int? totalRetentionInDays, int? archiveRetentionInDays, OperationalInsightsTableSearchResults searchResults, OperationalInsightsTableRestoredLogs restoredLogs, OperationalInsightsTableResultStatistics resultStatistics, OperationalInsightsTablePlan? plan, string lastPlanModifiedDate, OperationalInsightsSchema schema, OperationalInsightsTableProvisioningState? provisioningState, bool? isRetentionInDaysAsDefault, bool? isTotalRetentionInDaysAsDefault)
         {
-            return new OperationalInsightsTableData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                retentionInDays is null && totalRetentionInDays is null && archiveRetentionInDays is null && searchResults is null && restoredLogs is null && resultStatistics is null && plan is null && lastPlanModifiedDate is null && schema is null && provisioningState is null && isRetentionInDaysAsDefault is null && isTotalRetentionInDaysAsDefault is null ? default : new TableProperties(
-                    retentionInDays,
-                    totalRetentionInDays,
-                    archiveRetentionInDays,
-                    searchResults,
-                    restoredLogs,
-                    resultStatistics,
-                    plan,
-                    default,
-                    lastPlanModifiedDate,
-                    schema,
-                    provisioningState,
-                    isRetentionInDaysAsDefault,
-                    isTotalRetentionInDaysAsDefault,
-                    default),
-                default);
+            return new OperationalInsightsTableData(retentionInDays is null && totalRetentionInDays is null && archiveRetentionInDays is null && searchResults is null && restoredLogs is null && resultStatistics is null && plan is null && lastPlanModifiedDate is null && schema is null && provisioningState is null && isRetentionInDaysAsDefault is null && isTotalRetentionInDaysAsDefault is null ? default : new TableProperties(
+                retentionInDays,
+                totalRetentionInDays,
+                archiveRetentionInDays,
+                searchResults,
+                restoredLogs,
+                resultStatistics,
+                plan,
+                default,
+                lastPlanModifiedDate,
+                schema,
+                provisioningState,
+                isRetentionInDaysAsDefault,
+                isTotalRetentionInDaysAsDefault,
+                default), name, default);
         }
 
         /// <summary> Workspace data table definition. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the table. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="retentionInDays"> In Analytics table: the tables analytics retention in days, between 4 and 730. Setting this property to -1 will default to the workspace retention. In Basic and Auxiliary table: read only property. </param>
         /// <param name="totalRetentionInDays"> The table total retention in days, between 4 and 4383. Setting this property to -1 will default to retentionInDays. </param>
         /// <param name="archiveRetentionInDays"> The tables long-term retention in days. Calculated as (totalRetentionInDays-retentionInDays). </param>
@@ -1295,27 +1468,21 @@ namespace Azure.ResourceManager.OperationalInsights.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static OperationalInsightsTableData OperationalInsightsTableData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, int? retentionInDays, int? totalRetentionInDays, int? archiveRetentionInDays, OperationalInsightsTableSearchResults searchResults, OperationalInsightsTableRestoredLogs restoredLogs, OperationalInsightsTableResultStatistics resultStatistics, OperationalInsightsTablePlan? plan, string lastPlanModifiedDate, OperationalInsightsSchema schema, OperationalInsightsTableProvisioningState? provisioningState, RetentionInDaysAsDefaultState? retentionInDaysAsDefault, TotalRetentionInDaysAsDefaultState? totalRetentionInDaysAsDefault)
         {
-            return new OperationalInsightsTableData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                retentionInDays is null && totalRetentionInDays is null && archiveRetentionInDays is null && searchResults is null && restoredLogs is null && resultStatistics is null && plan is null && lastPlanModifiedDate is null && schema is null && provisioningState is null ? default : new TableProperties(
-                    retentionInDays,
-                    totalRetentionInDays,
-                    archiveRetentionInDays,
-                    searchResults,
-                    restoredLogs,
-                    resultStatistics,
-                    plan,
-                    default,
-                    lastPlanModifiedDate,
-                    schema,
-                    provisioningState,
-                    default,
-                    default,
-                    default),
-                default);
+            return new OperationalInsightsTableData(retentionInDays is null && totalRetentionInDays is null && archiveRetentionInDays is null && searchResults is null && restoredLogs is null && resultStatistics is null && plan is null && lastPlanModifiedDate is null && schema is null && provisioningState is null ? default : new TableProperties(
+                retentionInDays,
+                totalRetentionInDays,
+                archiveRetentionInDays,
+                searchResults,
+                restoredLogs,
+                resultStatistics,
+                plan,
+                default,
+                lastPlanModifiedDate,
+                schema,
+                provisioningState,
+                default,
+                default,
+                default), name, default);
         }
 
         /// <summary> The top level Log Analytics cluster resource container. </summary>
@@ -1368,10 +1535,10 @@ namespace Azure.ResourceManager.OperationalInsights.Models
         }
 
         /// <summary> The top level Linked service resource container. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the linked service. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="resourceId"> The resource id of the resource that will be linked to the workspace. This should be used for linking resources which require read access. </param>
         /// <param name="writeAccessResourceId"> The resource id of the resource that will be linked to the workspace. This should be used for linking resources which require write access. </param>
@@ -1380,21 +1547,14 @@ namespace Azure.ResourceManager.OperationalInsights.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static OperationalInsightsLinkedServiceData OperationalInsightsLinkedServiceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, ResourceIdentifier resourceId, ResourceIdentifier writeAccessResourceId, OperationalInsightsLinkedServiceEntityStatus? provisioningState)
         {
-            return new OperationalInsightsLinkedServiceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                resourceId is null && writeAccessResourceId is null && provisioningState is null ? default : new LinkedServiceProperties(resourceId, writeAccessResourceId, provisioningState, default),
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new OperationalInsightsLinkedServiceData(resourceId is null && writeAccessResourceId is null && provisioningState is null ? default : new LinkedServiceProperties(resourceId, writeAccessResourceId, provisioningState, default), name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> Value object for saved search results. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The id of the saved search. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="etag"> The ETag of the saved search. To override an existing saved search, use "*" or specify the current Etag. </param>
         /// <param name="category"> The category of the saved search. This helps the user to find a saved search faster. </param>
         /// <param name="displayName"> Saved search display name. </param>
@@ -1407,29 +1567,22 @@ namespace Azure.ResourceManager.OperationalInsights.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static OperationalInsightsSavedSearchData OperationalInsightsSavedSearchData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ETag? etag, string category, string displayName, string query, string functionAlias, string functionParameters, long? version, IEnumerable<OperationalInsightsTag> tags)
         {
-            return new OperationalInsightsSavedSearchData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                category is null && displayName is null && query is null && functionAlias is null && functionParameters is null && version is null && tags is null ? default : new SavedSearchProperties(
-                    category,
-                    displayName,
-                    query,
-                    functionAlias,
-                    functionParameters,
-                    version,
-                    (tags ?? new ChangeTrackingList<OperationalInsightsTag>()).ToList(),
-                    default),
-                etag,
-                default);
+            return new OperationalInsightsSavedSearchData(category is null && displayName is null && query is null && functionAlias is null && functionParameters is null && version is null && tags is null ? default : new SavedSearchProperties(
+                category,
+                displayName,
+                query,
+                functionAlias,
+                functionParameters,
+                version,
+                (tags ?? new ChangeTrackingList<OperationalInsightsTag>()).ToList(),
+                default), name, etag, default);
         }
 
         /// <summary> The top level storage insight resource container. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the storageInsightsConfigs resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="etag"> The ETag of the storage insight. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="containers"> The names of the blob containers that the workspace should read. </param>
@@ -1440,15 +1593,7 @@ namespace Azure.ResourceManager.OperationalInsights.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static StorageInsightData StorageInsightData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ETag? etag, IDictionary<string, string> tags, IEnumerable<string> containers, IEnumerable<string> tables, OperationalInsightsStorageAccount storageAccount, StorageInsightStatus status)
         {
-            return new StorageInsightData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                containers is null && tables is null && storageAccount is null && status is null ? default : new StorageInsightProperties((containers ?? new ChangeTrackingList<string>()).ToList(), (tables ?? new ChangeTrackingList<string>()).ToList(), storageAccount, status, default),
-                etag,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new StorageInsightData(containers is null && tables is null && storageAccount is null && status is null ? default : new StorageInsightProperties((containers ?? new ChangeTrackingList<string>()).ToList(), (tables ?? new ChangeTrackingList<string>()).ToList(), storageAccount, status, default), name, etag, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> The top level Workspace resource container. </summary>
@@ -1533,10 +1678,10 @@ namespace Azure.ResourceManager.OperationalInsights.Models
         }
 
         /// <summary> The top level Workspace resource container. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="identity"> The identity of the resource. </param>
         /// <param name="tags"> Resource tags. Optional. </param>
         /// <param name="provisioningState"> The provisioning state of the workspace. </param>
@@ -1559,32 +1704,23 @@ namespace Azure.ResourceManager.OperationalInsights.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static OperationalInsightsWorkspacePatch OperationalInsightsWorkspacePatch(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ManagedServiceIdentity identity, IDictionary<string, string> tags, OperationalInsightsWorkspaceEntityStatus? provisioningState, Guid? customerId, OperationalInsightsWorkspaceSku sku, int? retentionInDays, OperationalInsightsWorkspaceCapping workspaceCapping, DateTimeOffset? createdOn, DateTimeOffset? modifiedOn, OperationalInsightsPublicNetworkAccessType? publicNetworkAccessForIngestion, OperationalInsightsPublicNetworkAccessType? publicNetworkAccessForQuery, bool? forceCmkForQuery, IEnumerable<OperationalInsightsPrivateLinkScopedResourceInfo> privateLinkScopedResources, OperationalInsightsWorkspaceFeatures features, ResourceIdentifier defaultDataCollectionRuleResourceId, OperationalInsightsWorkspaceReplicationProperties replication, OperationalInsightsWorkspaceFailoverProperties failover, ETag? etag)
         {
-            return new OperationalInsightsWorkspacePatch(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && customerId is null && sku is null && retentionInDays is null && workspaceCapping is null && createdOn is null && modifiedOn is null && publicNetworkAccessForIngestion is null && publicNetworkAccessForQuery is null && forceCmkForQuery is null && privateLinkScopedResources is null && features is null && defaultDataCollectionRuleResourceId is null && replication is null && failover is null ? default : new WorkspaceProperties(
-                    provisioningState,
-                    customerId,
-                    sku,
-                    retentionInDays,
-                    workspaceCapping,
-                    createdOn,
-                    modifiedOn,
-                    publicNetworkAccessForIngestion,
-                    publicNetworkAccessForQuery,
-                    forceCmkForQuery,
-                    (privateLinkScopedResources ?? new ChangeTrackingList<OperationalInsightsPrivateLinkScopedResourceInfo>()).ToList(),
-                    features,
-                    defaultDataCollectionRuleResourceId,
-                    replication,
-                    failover,
-                    default),
-                identity,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                etag,
-                default);
+            return new OperationalInsightsWorkspacePatch(provisioningState is null && customerId is null && sku is null && retentionInDays is null && workspaceCapping is null && createdOn is null && modifiedOn is null && publicNetworkAccessForIngestion is null && publicNetworkAccessForQuery is null && forceCmkForQuery is null && privateLinkScopedResources is null && features is null && defaultDataCollectionRuleResourceId is null && replication is null && failover is null ? default : new WorkspaceProperties(
+                provisioningState,
+                customerId,
+                sku,
+                retentionInDays,
+                workspaceCapping,
+                createdOn,
+                modifiedOn,
+                publicNetworkAccessForIngestion,
+                publicNetworkAccessForQuery,
+                forceCmkForQuery,
+                (privateLinkScopedResources ?? new ChangeTrackingList<OperationalInsightsPrivateLinkScopedResourceInfo>()).ToList(),
+                features,
+                defaultDataCollectionRuleResourceId,
+                replication,
+                failover,
+                default), identity, tags ?? new ChangeTrackingDictionary<string, string>(), etag, default);
         }
 
         /// <summary> The top level Log Analytics cluster resource container. </summary>
@@ -1704,10 +1840,10 @@ namespace Azure.ResourceManager.OperationalInsights.Models
         }
 
         /// <summary> The top level Workspace resource container. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="identity"> The identity of the resource. </param>
         /// <param name="tags"> Resource tags. Optional. </param>
         /// <param name="provisioningState"> The provisioning state of the workspace. </param>
@@ -1728,38 +1864,29 @@ namespace Azure.ResourceManager.OperationalInsights.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static OperationalInsightsWorkspacePatch OperationalInsightsWorkspacePatch(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ManagedServiceIdentity identity, IDictionary<string, string> tags, OperationalInsightsWorkspaceEntityStatus? provisioningState, Guid? customerId, OperationalInsightsWorkspaceSku sku, int? retentionInDays, OperationalInsightsWorkspaceCapping workspaceCapping, DateTimeOffset? createdOn, DateTimeOffset? modifiedOn, OperationalInsightsPublicNetworkAccessType? publicNetworkAccessForIngestion, OperationalInsightsPublicNetworkAccessType? publicNetworkAccessForQuery, bool? forceCmkForQuery, IEnumerable<OperationalInsightsPrivateLinkScopedResourceInfo> privateLinkScopedResources, OperationalInsightsWorkspaceFeatures features, ResourceIdentifier defaultDataCollectionRuleResourceId, ETag? etag)
         {
-            return new OperationalInsightsWorkspacePatch(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && customerId is null && sku is null && retentionInDays is null && workspaceCapping is null && createdOn is null && modifiedOn is null && publicNetworkAccessForIngestion is null && publicNetworkAccessForQuery is null && forceCmkForQuery is null && privateLinkScopedResources is null && features is null && defaultDataCollectionRuleResourceId is null && createdOn is null ? default : new WorkspaceProperties(
-                    provisioningState,
-                    customerId,
-                    sku,
-                    retentionInDays,
-                    workspaceCapping,
+            return new OperationalInsightsWorkspacePatch(provisioningState is null && customerId is null && sku is null && retentionInDays is null && workspaceCapping is null && createdOn is null && modifiedOn is null && publicNetworkAccessForIngestion is null && publicNetworkAccessForQuery is null && forceCmkForQuery is null && privateLinkScopedResources is null && features is null && defaultDataCollectionRuleResourceId is null && createdOn is null ? default : new WorkspaceProperties(
+                provisioningState,
+                customerId,
+                sku,
+                retentionInDays,
+                workspaceCapping,
+                createdOn,
+                modifiedOn,
+                publicNetworkAccessForIngestion,
+                publicNetworkAccessForQuery,
+                forceCmkForQuery,
+                (privateLinkScopedResources ?? new ChangeTrackingList<OperationalInsightsPrivateLinkScopedResourceInfo>()).ToList(),
+                features,
+                defaultDataCollectionRuleResourceId,
+                createdOn is null ? default : new OperationalInsightsWorkspaceReplicationProperties(
+                    default,
+                    default,
+                    default,
                     createdOn,
-                    modifiedOn,
-                    publicNetworkAccessForIngestion,
-                    publicNetworkAccessForQuery,
-                    forceCmkForQuery,
-                    (privateLinkScopedResources ?? new ChangeTrackingList<OperationalInsightsPrivateLinkScopedResourceInfo>()).ToList(),
-                    features,
-                    defaultDataCollectionRuleResourceId,
-                    createdOn is null ? default : new OperationalInsightsWorkspaceReplicationProperties(
-                        default,
-                        default,
-                        default,
-                        createdOn,
-                        default,
-                        default),
                     default,
                     default),
-                identity,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                etag,
-                default);
+                default,
+                default), identity, tags ?? new ChangeTrackingDictionary<string, string>(), etag, default);
         }
     }
 }

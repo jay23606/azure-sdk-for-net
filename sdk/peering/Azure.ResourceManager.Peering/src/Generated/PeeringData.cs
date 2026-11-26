@@ -33,19 +33,17 @@ namespace Azure.ResourceManager.Peering
         }
 
         /// <summary> Initializes a new instance of <see cref="PeeringData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The properties that define a peering. </param>
+        /// <param name="name"> The name of the peering. </param>
         /// <param name="sku"> The SKU that defines the tier and kind of the peering. </param>
         /// <param name="kind"> The kind of the peering. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PeeringData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, PeeringProperties properties, PeeringSku sku, PeeringKind kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, tags, location)
+        internal PeeringData(IDictionary<string, string> tags, AzureLocation location, PeeringProperties properties, string name, PeeringSku sku, PeeringKind kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(tags, location)
         {
             Properties = properties;
+            Name = name;
             Sku = sku;
             Kind = kind;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -53,6 +51,9 @@ namespace Azure.ResourceManager.Peering
 
         /// <summary> The properties that define a peering. </summary>
         internal PeeringProperties Properties { get; set; }
+
+        /// <summary> The name of the peering. </summary>
+        public string Name { get; }
 
         /// <summary> The SKU that defines the tier and kind of the peering. </summary>
         public PeeringSku Sku { get; set; }

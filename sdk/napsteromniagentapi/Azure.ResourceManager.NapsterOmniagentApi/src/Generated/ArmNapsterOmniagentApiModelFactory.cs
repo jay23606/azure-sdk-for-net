@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using Azure.Core;
 using Azure.ResourceManager.Models;
@@ -170,21 +171,24 @@ namespace Azure.ResourceManager.NapsterOmniagentApi.Models
         }
 
         /// <summary> Marketplace SaaS resource details. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="saaSId"> Id of the Marketplace SaaS Resource. </param>
         /// <returns> A new <see cref="Models.SaaSResourceDetailsData"/> instance for mocking. </returns>
-        public static SaaSResourceDetailsData SaaSResourceDetailsData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string saaSId = default)
+        public static SaaSResourceDetailsData SaaSResourceDetailsData(string saaSId = default)
         {
-            return new SaaSResourceDetailsData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                saaSId,
-                default);
+            return new SaaSResourceDetailsData(saaSId, default);
+        }
+
+        /// <summary> Marketplace SaaS resource details. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="saaSId"> Id of the Marketplace SaaS Resource. </param>
+        /// <returns> A new <see cref="Models.SaaSResourceDetailsData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SaaSResourceDetailsData SaaSResourceDetailsData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string saaSId)
+        {
+            return new SaaSResourceDetailsData(saaSId, default);
         }
     }
 }

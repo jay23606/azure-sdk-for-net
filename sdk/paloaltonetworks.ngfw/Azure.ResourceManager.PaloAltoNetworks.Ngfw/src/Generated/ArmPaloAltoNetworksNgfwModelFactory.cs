@@ -21,21 +21,12 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
     {
 
         /// <summary> Custom Capture Configuration on a firewall (singleton). Sync child resource — caller polls GET to track pcapStatus until terminal (Success / Failed). </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the CustomCaptureConfigurationsFirewallResource. </param>
         /// <returns> A new <see cref="Ngfw.CustomCaptureConfigurationsFirewallData"/> instance for mocking. </returns>
-        public static CustomCaptureConfigurationsFirewallData CustomCaptureConfigurationsFirewallData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, CustomCaptureConfigurationsProperties properties = default)
+        public static CustomCaptureConfigurationsFirewallData CustomCaptureConfigurationsFirewallData(CustomCaptureConfigurationsProperties properties = default, string name = default)
         {
-            return new CustomCaptureConfigurationsFirewallData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new CustomCaptureConfigurationsFirewallData(properties, name, default);
         }
 
         /// <summary> Properties of a Custom Capture Configuration. NOTE: this is a sync proxy resource, NOT an LRO — there is intentionally no provisioningState field. </summary>
@@ -84,21 +75,12 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
         }
 
         /// <summary> Log Ingestion Settings on a firewall (singleton — the name is always 'default'). This is the modern Azure Monitor Log Ingestion (Data Collection Rule based) surface that supersedes the legacy getLogProfile/saveLogProfile actions. Sync child resource — PUT/GET/DELETE forward to the partner synchronously; the caller does not poll a long-running operation. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the LogIngestionSettingsResource. </param>
         /// <returns> A new <see cref="Ngfw.LogIngestionSettingsData"/> instance for mocking. </returns>
-        public static LogIngestionSettingsData LogIngestionSettingsData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, LogIngestionSettingsProperties properties = default)
+        public static LogIngestionSettingsData LogIngestionSettingsData(LogIngestionSettingsProperties properties = default, string name = default)
         {
-            return new LogIngestionSettingsData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new LogIngestionSettingsData(properties, name, default);
         }
 
         /// <summary> Log Ingestion Settings for a firewall (Azure Monitor Log Ingestion / Data Collection Rule based). </summary>
@@ -185,10 +167,6 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
             return new PaloAltoNetworksMonitorDcrLog(dcrId, logIngestionEndpoint, dcrImmutableId, streamName, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="panETag"> PanEtag info. </param>
         /// <param name="panLocation"> Rulestack Location, Required for GlobalRulestacks, Not for LocalRulestacks. </param>
         /// <param name="scope"> Rulestack Type. </param>
@@ -198,30 +176,23 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
         /// <param name="minAppIdVersion"> minimum version. </param>
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
         /// <param name="securityServices"> Security Profile. </param>
+        /// <param name="name"> GlobalRulestack resource name. </param>
         /// <param name="location"> Global Location. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <returns> A new <see cref="Ngfw.GlobalRulestackData"/> instance for mocking. </returns>
-        public static GlobalRulestackData GlobalRulestackData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ETag? panETag = default, AzureLocation? panLocation = default, RulestackScopeType? scope = default, IEnumerable<string> associatedSubscriptions = default, string description = default, RuleCreationDefaultMode? defaultMode = default, string minAppIdVersion = default, FirewallProvisioningState? provisioningState = default, RulestackSecurityServices securityServices = default, AzureLocation location = default, ManagedServiceIdentity identity = default)
+        public static GlobalRulestackData GlobalRulestackData(ETag? panETag, AzureLocation? panLocation, RulestackScopeType? scope, IEnumerable<string> associatedSubscriptions = default, string description = default, RuleCreationDefaultMode? defaultMode = default, string minAppIdVersion = default, FirewallProvisioningState? provisioningState = default, RulestackSecurityServices securityServices = default, string name = default, AzureLocation location = default, ManagedServiceIdentity identity = default)
         {
-            return new GlobalRulestackData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                panETag is null && panLocation is null && scope is null && associatedSubscriptions is null && description is null && defaultMode is null && minAppIdVersion is null && provisioningState is null && securityServices is null ? default : new RulestackProperties(
-                    panETag,
-                    panLocation,
-                    scope,
-                    (associatedSubscriptions ?? new ChangeTrackingList<string>()).ToList(),
-                    description,
-                    defaultMode,
-                    minAppIdVersion,
-                    provisioningState,
-                    securityServices,
-                    default),
-                location,
-                identity,
-                default);
+            return new GlobalRulestackData(panETag is null && panLocation is null && scope is null && associatedSubscriptions is null && description is null && defaultMode is null && minAppIdVersion is null && provisioningState is null && securityServices is null ? default : new RulestackProperties(
+                panETag,
+                panLocation,
+                scope,
+                (associatedSubscriptions ?? new ChangeTrackingList<string>()).ToList(),
+                description,
+                defaultMode,
+                minAppIdVersion,
+                provisioningState,
+                securityServices,
+                default), name, location, identity, default);
         }
 
         /// <summary> security services. </summary>
@@ -363,39 +334,45 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
             return new RulestackSecurityServiceTypeList(securityServicesTypeListType, (entry ?? new ChangeTrackingList<NameDescriptionObject>()).ToList(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="description"> fqdn object description. </param>
-        /// <param name="fqdnList"> fqdn list. </param>
-        /// <param name="etag"> etag info. </param>
+        /// <param name="certificateSignerResourceId"> Resource Id of certificate signer, to be populated only when certificateSelfSigned is false. </param>
+        /// <param name="certificateSelfSigned"> use certificate self signed. </param>
         /// <param name="auditComment"> comment for this object. </param>
+        /// <param name="description"> user description for this object. </param>
+        /// <param name="eTag"> read only string representing last create or update. </param>
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="fqdnList"/> is null. </exception>
-        /// <returns> A new <see cref="Ngfw.GlobalRulestackFqdnData"/> instance for mocking. </returns>
-        public static GlobalRulestackFqdnData GlobalRulestackFqdnData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default, IEnumerable<string> fqdnList = default, ETag? etag = default, string auditComment = default, FirewallProvisioningState? provisioningState = default)
+        /// <param name="name"> certificate name. </param>
+        /// <returns> A new <see cref="Ngfw.GlobalRulestackCertificateObjectData"/> instance for mocking. </returns>
+        public static GlobalRulestackCertificateObjectData GlobalRulestackCertificateObjectData(string certificateSignerResourceId, FirewallBooleanType certificateSelfSigned, string auditComment = default, string description = default, ETag? eTag = default, FirewallProvisioningState? provisioningState = default, string name = default)
         {
-            return new GlobalRulestackFqdnData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                description is null && fqdnList is null && etag is null && auditComment is null && provisioningState is null ? default : new FqdnObject(
-                    description,
-                    (fqdnList ?? new ChangeTrackingList<string>()).ToList(),
-                    etag,
-                    auditComment,
-                    provisioningState,
-                    default),
-                default);
+            return new GlobalRulestackCertificateObjectData(new CertificateObject(
+                certificateSignerResourceId,
+                certificateSelfSigned,
+                auditComment,
+                description,
+                eTag,
+                provisioningState,
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="etag"> etag info. </param>
+        /// <param name="description"> fqdn object description. </param>
+        /// <param name="fqdnList"> fqdn list. </param>
+        /// <param name="eTag"> etag info. </param>
+        /// <param name="auditComment"> comment for this object. </param>
+        /// <param name="provisioningState"> Provisioning state of the resource. </param>
+        /// <param name="name"> fqdn list name. </param>
+        /// <returns> A new <see cref="Ngfw.GlobalRulestackFqdnData"/> instance for mocking. </returns>
+        public static GlobalRulestackFqdnData GlobalRulestackFqdnData(string description = default, IEnumerable<string> fqdnList = default, ETag? eTag = default, string auditComment = default, FirewallProvisioningState? provisioningState = default, string name = default)
+        {
+            return new GlobalRulestackFqdnData(description is null && fqdnList is null && eTag is null && auditComment is null && provisioningState is null ? default : new FqdnObject(
+                description,
+                (fqdnList ?? new ChangeTrackingList<string>()).ToList(),
+                eTag,
+                auditComment,
+                provisioningState,
+                default), name, default);
+        }
+
+        /// <param name="eTag"> etag info. </param>
         /// <param name="ruleName"> rule name. </param>
         /// <param name="priority"> Gets the Priority. </param>
         /// <param name="description"> rule description. </param>
@@ -415,38 +392,32 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
         /// <param name="decryptionRuleType"> enable or disable decryption. </param>
         /// <param name="tags"> tag for rule. </param>
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="ruleName"/> is null. </exception>
+        /// <param name="name"> Post Rule priority. </param>
         /// <returns> A new <see cref="Ngfw.PostRulestackRuleData"/> instance for mocking. </returns>
-        public static PostRulestackRuleData PostRulestackRuleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ETag? etag = default, string ruleName = default, int? priority = default, string description = default, RulestackStateType? ruleState = default, SourceAddressInfo source = default, FirewallBooleanType? negateSource = default, DestinationAddressInfo destination = default, FirewallBooleanType? negateDestination = default, IEnumerable<string> applications = default, EdlMatchCategory category = default, string protocol = default, IEnumerable<string> protocolPortList = default, string inboundInspectionCertificate = default, string auditComment = default, RulestackActionType? actionType = default, RulestackStateType? enableLogging = default, DecryptionRuleType? decryptionRuleType = default, IEnumerable<RulestackTagInfo> tags = default, FirewallProvisioningState? provisioningState = default)
+        public static PostRulestackRuleData PostRulestackRuleData(ETag? eTag = default, string ruleName = default, int? priority = default, string description = default, RulestackStateType? ruleState = default, SourceAddressInfo source = default, FirewallBooleanType? negateSource = default, DestinationAddressInfo destination = default, FirewallBooleanType? negateDestination = default, IEnumerable<string> applications = default, EdlMatchCategory category = default, string protocol = default, IEnumerable<string> protocolPortList = default, string inboundInspectionCertificate = default, string auditComment = default, RulestackActionType? actionType = default, RulestackStateType? enableLogging = default, DecryptionRuleType? decryptionRuleType = default, IEnumerable<RulestackTagInfo> tags = default, FirewallProvisioningState? provisioningState = default, string name = default)
         {
-            return new PostRulestackRuleData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                etag is null && ruleName is null && priority is null && description is null && ruleState is null && source is null && negateSource is null && destination is null && negateDestination is null && applications is null && category is null && protocol is null && protocolPortList is null && inboundInspectionCertificate is null && auditComment is null && actionType is null && enableLogging is null && decryptionRuleType is null && tags is null && provisioningState is null ? default : new RuleEntry(
-                    etag,
-                    ruleName,
-                    priority,
-                    description,
-                    ruleState,
-                    source,
-                    negateSource,
-                    destination,
-                    negateDestination,
-                    (applications ?? new ChangeTrackingList<string>()).ToList(),
-                    category,
-                    protocol,
-                    (protocolPortList ?? new ChangeTrackingList<string>()).ToList(),
-                    inboundInspectionCertificate,
-                    auditComment,
-                    actionType,
-                    enableLogging,
-                    decryptionRuleType,
-                    (tags ?? new ChangeTrackingList<RulestackTagInfo>()).ToList(),
-                    provisioningState,
-                    default),
-                default);
+            return new PostRulestackRuleData(eTag is null && ruleName is null && priority is null && description is null && ruleState is null && source is null && negateSource is null && destination is null && negateDestination is null && applications is null && category is null && protocol is null && protocolPortList is null && inboundInspectionCertificate is null && auditComment is null && actionType is null && enableLogging is null && decryptionRuleType is null && tags is null && provisioningState is null ? default : new RuleEntry(
+                eTag,
+                ruleName,
+                priority,
+                description,
+                ruleState,
+                source,
+                negateSource,
+                destination,
+                negateDestination,
+                (applications ?? new ChangeTrackingList<string>()).ToList(),
+                category,
+                protocol,
+                (protocolPortList ?? new ChangeTrackingList<string>()).ToList(),
+                inboundInspectionCertificate,
+                auditComment,
+                actionType,
+                enableLogging,
+                decryptionRuleType,
+                (tags ?? new ChangeTrackingList<RulestackTagInfo>()).ToList(),
+                provisioningState,
+                default), name, default);
         }
 
         /// <summary> Address properties. </summary>
@@ -589,39 +560,25 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="description"> prefix description. </param>
         /// <param name="prefixList"> prefix list. </param>
-        /// <param name="etag"> etag info. </param>
+        /// <param name="eTag"> etag info. </param>
         /// <param name="auditComment"> comment for this object. </param>
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="prefixList"/> is null. </exception>
+        /// <param name="name"> Local Rule priority. </param>
         /// <returns> A new <see cref="Ngfw.GlobalRulestackPrefixData"/> instance for mocking. </returns>
-        public static GlobalRulestackPrefixData GlobalRulestackPrefixData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default, IEnumerable<string> prefixList = default, ETag? etag = default, string auditComment = default, FirewallProvisioningState? provisioningState = default)
+        public static GlobalRulestackPrefixData GlobalRulestackPrefixData(string description = default, IEnumerable<string> prefixList = default, ETag? eTag = default, string auditComment = default, FirewallProvisioningState? provisioningState = default, string name = default)
         {
-            return new GlobalRulestackPrefixData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                description is null && prefixList is null && etag is null && auditComment is null && provisioningState is null ? default : new PrefixObject(
-                    description,
-                    (prefixList ?? new ChangeTrackingList<string>()).ToList(),
-                    etag,
-                    auditComment,
-                    provisioningState,
-                    default),
-                default);
+            return new GlobalRulestackPrefixData(description is null && prefixList is null && eTag is null && auditComment is null && provisioningState is null ? default : new PrefixObject(
+                description,
+                (prefixList ?? new ChangeTrackingList<string>()).ToList(),
+                eTag,
+                auditComment,
+                provisioningState,
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="etag"> etag info. </param>
+        /// <param name="eTag"> etag info. </param>
         /// <param name="ruleName"> rule name. </param>
         /// <param name="priority"> Gets the Priority. </param>
         /// <param name="description"> rule description. </param>
@@ -641,44 +598,34 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
         /// <param name="decryptionRuleType"> enable or disable decryption. </param>
         /// <param name="tags"> tag for rule. </param>
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="ruleName"/> is null. </exception>
+        /// <param name="name"> Pre Rule priority. </param>
         /// <returns> A new <see cref="Ngfw.PreRulestackRuleData"/> instance for mocking. </returns>
-        public static PreRulestackRuleData PreRulestackRuleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ETag? etag = default, string ruleName = default, int? priority = default, string description = default, RulestackStateType? ruleState = default, SourceAddressInfo source = default, FirewallBooleanType? negateSource = default, DestinationAddressInfo destination = default, FirewallBooleanType? negateDestination = default, IEnumerable<string> applications = default, EdlMatchCategory category = default, string protocol = default, IEnumerable<string> protocolPortList = default, string inboundInspectionCertificate = default, string auditComment = default, RulestackActionType? actionType = default, RulestackStateType? enableLogging = default, DecryptionRuleType? decryptionRuleType = default, IEnumerable<RulestackTagInfo> tags = default, FirewallProvisioningState? provisioningState = default)
+        public static PreRulestackRuleData PreRulestackRuleData(ETag? eTag = default, string ruleName = default, int? priority = default, string description = default, RulestackStateType? ruleState = default, SourceAddressInfo source = default, FirewallBooleanType? negateSource = default, DestinationAddressInfo destination = default, FirewallBooleanType? negateDestination = default, IEnumerable<string> applications = default, EdlMatchCategory category = default, string protocol = default, IEnumerable<string> protocolPortList = default, string inboundInspectionCertificate = default, string auditComment = default, RulestackActionType? actionType = default, RulestackStateType? enableLogging = default, DecryptionRuleType? decryptionRuleType = default, IEnumerable<RulestackTagInfo> tags = default, FirewallProvisioningState? provisioningState = default, string name = default)
         {
-            return new PreRulestackRuleData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                etag is null && ruleName is null && priority is null && description is null && ruleState is null && source is null && negateSource is null && destination is null && negateDestination is null && applications is null && category is null && protocol is null && protocolPortList is null && inboundInspectionCertificate is null && auditComment is null && actionType is null && enableLogging is null && decryptionRuleType is null && tags is null && provisioningState is null ? default : new RuleEntry(
-                    etag,
-                    ruleName,
-                    priority,
-                    description,
-                    ruleState,
-                    source,
-                    negateSource,
-                    destination,
-                    negateDestination,
-                    (applications ?? new ChangeTrackingList<string>()).ToList(),
-                    category,
-                    protocol,
-                    (protocolPortList ?? new ChangeTrackingList<string>()).ToList(),
-                    inboundInspectionCertificate,
-                    auditComment,
-                    actionType,
-                    enableLogging,
-                    decryptionRuleType,
-                    (tags ?? new ChangeTrackingList<RulestackTagInfo>()).ToList(),
-                    provisioningState,
-                    default),
-                default);
+            return new PreRulestackRuleData(eTag is null && ruleName is null && priority is null && description is null && ruleState is null && source is null && negateSource is null && destination is null && negateDestination is null && applications is null && category is null && protocol is null && protocolPortList is null && inboundInspectionCertificate is null && auditComment is null && actionType is null && enableLogging is null && decryptionRuleType is null && tags is null && provisioningState is null ? default : new RuleEntry(
+                eTag,
+                ruleName,
+                priority,
+                description,
+                ruleState,
+                source,
+                negateSource,
+                destination,
+                negateDestination,
+                (applications ?? new ChangeTrackingList<string>()).ToList(),
+                category,
+                protocol,
+                (protocolPortList ?? new ChangeTrackingList<string>()).ToList(),
+                inboundInspectionCertificate,
+                auditComment,
+                actionType,
+                enableLogging,
+                decryptionRuleType,
+                (tags ?? new ChangeTrackingList<RulestackTagInfo>()).ToList(),
+                provisioningState,
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="panETag"> panEtag info. </param>
@@ -694,17 +641,14 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
         /// <param name="planData"> Billing plan information. </param>
         /// <param name="marketplaceDetails"> Marketplace details. </param>
         /// <param name="cloudManagerName"> Strata Cloud Manager name which is intended to manage the policy for this firewall. </param>
+        /// <param name="name"> Firewall resource name. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <returns> A new <see cref="Ngfw.PaloAltoNetworksFirewallData"/> instance for mocking. </returns>
-        public static PaloAltoNetworksFirewallData PaloAltoNetworksFirewallData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ETag? panETag, string firewallSku, FirewallNetworkProfile networkProfile, FirewallBooleanType? isPanoramaManaged, FirewallBooleanType? isStrataCloudManaged, FirewallPanoramaConfiguration panoramaConfig, RulestackDetails associatedRulestack, FirewallDnsSettings dnsSettings, IEnumerable<FirewallFrontendSetting> frontEndSettings, FirewallProvisioningState? provisioningState, FirewallBillingPlanInfo planData, PanFirewallMarketplaceDetails marketplaceDetails, string cloudManagerName = default, ManagedServiceIdentity identity = default)
+        public static PaloAltoNetworksFirewallData PaloAltoNetworksFirewallData(IDictionary<string, string> tags, AzureLocation location, ETag? panETag = default, string firewallSku = default, FirewallNetworkProfile networkProfile = default, FirewallBooleanType? isPanoramaManaged = default, FirewallBooleanType? isStrataCloudManaged = default, FirewallPanoramaConfiguration panoramaConfig = default, RulestackDetails associatedRulestack = default, FirewallDnsSettings dnsSettings = default, IEnumerable<FirewallFrontendSetting> frontEndSettings = default, FirewallProvisioningState? provisioningState = default, FirewallBillingPlanInfo planData = default, PanFirewallMarketplaceDetails marketplaceDetails = default, string cloudManagerName = default, string name = default, ManagedServiceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new PaloAltoNetworksFirewallData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 panETag is null && firewallSku is null && networkProfile is null && isPanoramaManaged is null && isStrataCloudManaged is null && panoramaConfig is null && cloudManagerName is null && associatedRulestack is null && dnsSettings is null && frontEndSettings is null && provisioningState is null && planData is null && marketplaceDetails is null ? default : new FirewallDeploymentProperties(
@@ -722,6 +666,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
                     planData,
                     marketplaceDetails,
                     default),
+                name,
                 identity,
                 default);
         }
@@ -1023,10 +968,6 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="panETag"> PanEtag info. </param>
@@ -1038,17 +979,14 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
         /// <param name="minAppIdVersion"> minimum version. </param>
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
         /// <param name="securityServices"> Security Profile. </param>
+        /// <param name="name"> LocalRulestack resource name. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <returns> A new <see cref="Ngfw.LocalRulestackData"/> instance for mocking. </returns>
-        public static LocalRulestackData LocalRulestackData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ETag? panETag = default, AzureLocation? panLocation = default, RulestackScopeType? scope = default, IEnumerable<string> associatedSubscriptions = default, string description = default, RuleCreationDefaultMode? defaultMode = default, string minAppIdVersion = default, FirewallProvisioningState? provisioningState = default, RulestackSecurityServices securityServices = default, ManagedServiceIdentity identity = default)
+        public static LocalRulestackData LocalRulestackData(IDictionary<string, string> tags, AzureLocation location, ETag? panETag = default, AzureLocation? panLocation = default, RulestackScopeType? scope = default, IEnumerable<string> associatedSubscriptions = default, string description = default, RuleCreationDefaultMode? defaultMode = default, string minAppIdVersion = default, FirewallProvisioningState? provisioningState = default, RulestackSecurityServices securityServices = default, string name = default, ManagedServiceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new LocalRulestackData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 panETag is null && panLocation is null && scope is null && associatedSubscriptions is null && description is null && defaultMode is null && minAppIdVersion is null && provisioningState is null && securityServices is null ? default : new RulestackProperties(
@@ -1062,6 +1000,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
                     provisioningState,
                     securityServices,
                     default),
+                name,
                 identity,
                 default);
         }
@@ -1104,30 +1043,17 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="applicationInsightsResourceId"> Resource Id of application insights resource. </param>
         /// <param name="applicationInsightsConnectionString"> Connection string of application insights resource. </param>
         /// <param name="panETag"> read only string representing last create or update. </param>
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
+        /// <param name="name"></param>
         /// <returns> A new <see cref="Ngfw.MetricsObjectFirewallData"/> instance for mocking. </returns>
-        public static MetricsObjectFirewallData MetricsObjectFirewallData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string applicationInsightsResourceId = default, string applicationInsightsConnectionString = default, ETag? panETag = default, FirewallProvisioningState? provisioningState = default)
+        public static MetricsObjectFirewallData MetricsObjectFirewallData(string applicationInsightsResourceId = default, string applicationInsightsConnectionString = default, ETag? panETag = default, FirewallProvisioningState? provisioningState = default, string name = default)
         {
-            return new MetricsObjectFirewallData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                applicationInsightsResourceId is null && applicationInsightsConnectionString is null && panETag is null && provisioningState is null ? default : new MetricsObject(applicationInsightsResourceId, applicationInsightsConnectionString, panETag, provisioningState, default),
-                default);
+            return new MetricsObjectFirewallData(applicationInsightsResourceId is null && applicationInsightsConnectionString is null && panETag is null && provisioningState is null ? default : new MetricsObject(applicationInsightsResourceId, applicationInsightsConnectionString, panETag, provisioningState, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="isPanoramaManaged"> Panorama Managed: Default is False. Default will be CloudSec managed. </param>
         /// <param name="healthStatus"> Current status of the Firewall. </param>
         /// <param name="healthReason"> Detail description of current health of the Firewall. </param>
@@ -1135,24 +1061,19 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
         /// <param name="isStrataCloudManaged"> Strata Cloud Manager. </param>
         /// <param name="strataCloudManagerInfo"> This field is only present if Strata Cloud Manager is managing the policy for this firewall. </param>
+        /// <param name="name"></param>
         /// <returns> A new <see cref="Ngfw.PaloAltoNetworksFirewallStatusData"/> instance for mocking. </returns>
-        public static PaloAltoNetworksFirewallStatusData PaloAltoNetworksFirewallStatusData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, FirewallBooleanType? isPanoramaManaged = default, FirewallHealthStatus? healthStatus = default, string healthReason = default, FirewallPanoramaStatus panoramaStatus = default, FirewallProvisioningStateType? provisioningState = default, FirewallBooleanType? isStrataCloudManaged = default, StrataCloudManagerInfo strataCloudManagerInfo = default)
+        public static PaloAltoNetworksFirewallStatusData PaloAltoNetworksFirewallStatusData(FirewallBooleanType? isPanoramaManaged = default, FirewallHealthStatus? healthStatus = default, string healthReason = default, FirewallPanoramaStatus panoramaStatus = default, FirewallProvisioningStateType? provisioningState = default, FirewallBooleanType? isStrataCloudManaged = default, StrataCloudManagerInfo strataCloudManagerInfo = default, string name = default)
         {
-            return new PaloAltoNetworksFirewallStatusData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                isPanoramaManaged is null && healthStatus is null && healthReason is null && panoramaStatus is null && provisioningState is null && isStrataCloudManaged is null && strataCloudManagerInfo is null ? default : new FirewallStatusProperty(
-                    isPanoramaManaged,
-                    healthStatus,
-                    healthReason,
-                    panoramaStatus,
-                    provisioningState,
-                    isStrataCloudManaged,
-                    strataCloudManagerInfo,
-                    default),
-                default);
+            return new PaloAltoNetworksFirewallStatusData(isPanoramaManaged is null && healthStatus is null && healthReason is null && panoramaStatus is null && provisioningState is null && isStrataCloudManaged is null && strataCloudManagerInfo is null ? default : new FirewallStatusProperty(
+                isPanoramaManaged,
+                healthStatus,
+                healthReason,
+                panoramaStatus,
+                provisioningState,
+                isStrataCloudManaged,
+                strataCloudManagerInfo,
+                default), name, default);
         }
 
         /// <summary> Panorama connectivity information. </summary>
@@ -1173,39 +1094,45 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
             return new StrataCloudManagerInfo(folderName, hubUri, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="description"> fqdn object description. </param>
-        /// <param name="fqdnList"> fqdn list. </param>
-        /// <param name="etag"> etag info. </param>
+        /// <param name="certificateSignerResourceId"> Resource Id of certificate signer, to be populated only when certificateSelfSigned is false. </param>
+        /// <param name="certificateSelfSigned"> use certificate self signed. </param>
         /// <param name="auditComment"> comment for this object. </param>
+        /// <param name="description"> user description for this object. </param>
+        /// <param name="eTag"> read only string representing last create or update. </param>
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="fqdnList"/> is null. </exception>
-        /// <returns> A new <see cref="Ngfw.LocalRulestackFqdnData"/> instance for mocking. </returns>
-        public static LocalRulestackFqdnData LocalRulestackFqdnData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default, IEnumerable<string> fqdnList = default, ETag? etag = default, string auditComment = default, FirewallProvisioningState? provisioningState = default)
+        /// <param name="name"> certificate name. </param>
+        /// <returns> A new <see cref="Ngfw.LocalRulestackCertificateObjectData"/> instance for mocking. </returns>
+        public static LocalRulestackCertificateObjectData LocalRulestackCertificateObjectData(string certificateSignerResourceId, FirewallBooleanType certificateSelfSigned, string auditComment = default, string description = default, ETag? eTag = default, FirewallProvisioningState? provisioningState = default, string name = default)
         {
-            return new LocalRulestackFqdnData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                description is null && fqdnList is null && etag is null && auditComment is null && provisioningState is null ? default : new FqdnObject(
-                    description,
-                    (fqdnList ?? new ChangeTrackingList<string>()).ToList(),
-                    etag,
-                    auditComment,
-                    provisioningState,
-                    default),
-                default);
+            return new LocalRulestackCertificateObjectData(new CertificateObject(
+                certificateSignerResourceId,
+                certificateSelfSigned,
+                auditComment,
+                description,
+                eTag,
+                provisioningState,
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="etag"> etag info. </param>
+        /// <param name="description"> fqdn object description. </param>
+        /// <param name="fqdnList"> fqdn list. </param>
+        /// <param name="eTag"> etag info. </param>
+        /// <param name="auditComment"> comment for this object. </param>
+        /// <param name="provisioningState"> Provisioning state of the resource. </param>
+        /// <param name="name"> fqdn list name. </param>
+        /// <returns> A new <see cref="Ngfw.LocalRulestackFqdnData"/> instance for mocking. </returns>
+        public static LocalRulestackFqdnData LocalRulestackFqdnData(string description = default, IEnumerable<string> fqdnList = default, ETag? eTag = default, string auditComment = default, FirewallProvisioningState? provisioningState = default, string name = default)
+        {
+            return new LocalRulestackFqdnData(description is null && fqdnList is null && eTag is null && auditComment is null && provisioningState is null ? default : new FqdnObject(
+                description,
+                (fqdnList ?? new ChangeTrackingList<string>()).ToList(),
+                eTag,
+                auditComment,
+                provisioningState,
+                default), name, default);
+        }
+
+        /// <param name="eTag"> etag info. </param>
         /// <param name="ruleName"> rule name. </param>
         /// <param name="priority"> Gets the Priority. </param>
         /// <param name="description"> rule description. </param>
@@ -1225,66 +1152,50 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
         /// <param name="decryptionRuleType"> enable or disable decryption. </param>
         /// <param name="tags"> tag for rule. </param>
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="ruleName"/> is null. </exception>
+        /// <param name="name"> Local Rule priority. </param>
         /// <returns> A new <see cref="Ngfw.LocalRulestackRuleData"/> instance for mocking. </returns>
-        public static LocalRulestackRuleData LocalRulestackRuleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ETag? etag = default, string ruleName = default, int? priority = default, string description = default, RulestackStateType? ruleState = default, SourceAddressInfo source = default, FirewallBooleanType? negateSource = default, DestinationAddressInfo destination = default, FirewallBooleanType? negateDestination = default, IEnumerable<string> applications = default, EdlMatchCategory category = default, string protocol = default, IEnumerable<string> protocolPortList = default, string inboundInspectionCertificate = default, string auditComment = default, RulestackActionType? actionType = default, RulestackStateType? enableLogging = default, DecryptionRuleType? decryptionRuleType = default, IEnumerable<RulestackTagInfo> tags = default, FirewallProvisioningState? provisioningState = default)
+        public static LocalRulestackRuleData LocalRulestackRuleData(ETag? eTag = default, string ruleName = default, int? priority = default, string description = default, RulestackStateType? ruleState = default, SourceAddressInfo source = default, FirewallBooleanType? negateSource = default, DestinationAddressInfo destination = default, FirewallBooleanType? negateDestination = default, IEnumerable<string> applications = default, EdlMatchCategory category = default, string protocol = default, IEnumerable<string> protocolPortList = default, string inboundInspectionCertificate = default, string auditComment = default, RulestackActionType? actionType = default, RulestackStateType? enableLogging = default, DecryptionRuleType? decryptionRuleType = default, IEnumerable<RulestackTagInfo> tags = default, FirewallProvisioningState? provisioningState = default, string name = default)
         {
-            return new LocalRulestackRuleData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                etag is null && ruleName is null && priority is null && description is null && ruleState is null && source is null && negateSource is null && destination is null && negateDestination is null && applications is null && category is null && protocol is null && protocolPortList is null && inboundInspectionCertificate is null && auditComment is null && actionType is null && enableLogging is null && decryptionRuleType is null && tags is null && provisioningState is null ? default : new RuleEntry(
-                    etag,
-                    ruleName,
-                    priority,
-                    description,
-                    ruleState,
-                    source,
-                    negateSource,
-                    destination,
-                    negateDestination,
-                    (applications ?? new ChangeTrackingList<string>()).ToList(),
-                    category,
-                    protocol,
-                    (protocolPortList ?? new ChangeTrackingList<string>()).ToList(),
-                    inboundInspectionCertificate,
-                    auditComment,
-                    actionType,
-                    enableLogging,
-                    decryptionRuleType,
-                    (tags ?? new ChangeTrackingList<RulestackTagInfo>()).ToList(),
-                    provisioningState,
-                    default),
-                default);
+            return new LocalRulestackRuleData(eTag is null && ruleName is null && priority is null && description is null && ruleState is null && source is null && negateSource is null && destination is null && negateDestination is null && applications is null && category is null && protocol is null && protocolPortList is null && inboundInspectionCertificate is null && auditComment is null && actionType is null && enableLogging is null && decryptionRuleType is null && tags is null && provisioningState is null ? default : new RuleEntry(
+                eTag,
+                ruleName,
+                priority,
+                description,
+                ruleState,
+                source,
+                negateSource,
+                destination,
+                negateDestination,
+                (applications ?? new ChangeTrackingList<string>()).ToList(),
+                category,
+                protocol,
+                (protocolPortList ?? new ChangeTrackingList<string>()).ToList(),
+                inboundInspectionCertificate,
+                auditComment,
+                actionType,
+                enableLogging,
+                decryptionRuleType,
+                (tags ?? new ChangeTrackingList<RulestackTagInfo>()).ToList(),
+                provisioningState,
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="description"> prefix description. </param>
         /// <param name="prefixList"> prefix list. </param>
-        /// <param name="etag"> etag info. </param>
+        /// <param name="eTag"> etag info. </param>
         /// <param name="auditComment"> comment for this object. </param>
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="prefixList"/> is null. </exception>
+        /// <param name="name"> Local Rule priority. </param>
         /// <returns> A new <see cref="Ngfw.LocalRulestackPrefixData"/> instance for mocking. </returns>
-        public static LocalRulestackPrefixData LocalRulestackPrefixData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default, IEnumerable<string> prefixList = default, ETag? etag = default, string auditComment = default, FirewallProvisioningState? provisioningState = default)
+        public static LocalRulestackPrefixData LocalRulestackPrefixData(string description = default, IEnumerable<string> prefixList = default, ETag? eTag = default, string auditComment = default, FirewallProvisioningState? provisioningState = default, string name = default)
         {
-            return new LocalRulestackPrefixData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                description is null && prefixList is null && etag is null && auditComment is null && provisioningState is null ? default : new PrefixObject(
-                    description,
-                    (prefixList ?? new ChangeTrackingList<string>()).ToList(),
-                    etag,
-                    auditComment,
-                    provisioningState,
-                    default),
-                default);
+            return new LocalRulestackPrefixData(description is null && prefixList is null && eTag is null && auditComment is null && provisioningState is null ? default : new PrefixObject(
+                description,
+                (prefixList ?? new ChangeTrackingList<string>()).ToList(),
+                eTag,
+                auditComment,
+                provisioningState,
+                default), name, default);
         }
 
         /// <summary> Create Product Serial Number Request status. </summary>
@@ -1352,11 +1263,196 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
                 default);
         }
 
+        /// <summary> PaloAltoNetworks GlobalRulestack. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> GlobalRulestack resource name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="panETag"> PanEtag info. </param>
+        /// <param name="panLocation"> Rulestack Location, Required for GlobalRulestacks, Not for LocalRulestacks. </param>
+        /// <param name="scope"> Rulestack Type. </param>
+        /// <param name="associatedSubscriptions"> subscription scope of global rulestack. </param>
+        /// <param name="description"> rulestack description. </param>
+        /// <param name="defaultMode"> Mode for default rules creation. </param>
+        /// <param name="minAppIdVersion"> minimum version. </param>
+        /// <param name="provisioningState"> Provisioning state of the resource. </param>
+        /// <param name="securityServices"> Security Profile. </param>
+        /// <param name="location"> Global Location. </param>
+        /// <param name="identity"> The managed service identities assigned to this resource. </param>
+        /// <returns> A new <see cref="Ngfw.GlobalRulestackData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static GlobalRulestackData GlobalRulestackData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ETag? panETag, AzureLocation? panLocation, RulestackScopeType? scope, IEnumerable<string> associatedSubscriptions, string description, RuleCreationDefaultMode? defaultMode, string minAppIdVersion, FirewallProvisioningState? provisioningState, RulestackSecurityServices securityServices, AzureLocation location, ManagedServiceIdentity identity)
+        {
+            return new GlobalRulestackData(panETag is null && panLocation is null && scope is null && associatedSubscriptions is null && description is null && defaultMode is null && minAppIdVersion is null && provisioningState is null && securityServices is null ? default : new RulestackProperties(
+                panETag,
+                panLocation,
+                scope,
+                (associatedSubscriptions ?? new ChangeTrackingList<string>()).ToList(),
+                description,
+                defaultMode,
+                minAppIdVersion,
+                provisioningState,
+                securityServices,
+                default), name, location, identity, default);
+        }
+
+        /// <summary> GlobalRulestack fqdnList. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> fqdn list name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="description"> fqdn object description. </param>
+        /// <param name="fqdnList"> fqdn list. </param>
+        /// <param name="etag"> etag info. </param>
+        /// <param name="auditComment"> comment for this object. </param>
+        /// <param name="provisioningState"> Provisioning state of the resource. </param>
+        /// <returns> A new <see cref="Ngfw.GlobalRulestackFqdnData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static GlobalRulestackFqdnData GlobalRulestackFqdnData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string description, IEnumerable<string> fqdnList, ETag? etag, string auditComment, FirewallProvisioningState? provisioningState)
+        {
+            return new GlobalRulestackFqdnData(description is null && fqdnList is null && etag is null && auditComment is null && provisioningState is null ? default : new FqdnObject(
+                description,
+                (fqdnList ?? new ChangeTrackingList<string>()).ToList(),
+                etag,
+                auditComment,
+                provisioningState,
+                default), name, default);
+        }
+
+        /// <summary> PostRulestack rule list. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Post Rule priority. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="etag"> etag info. </param>
+        /// <param name="ruleName"> rule name. </param>
+        /// <param name="priority"></param>
+        /// <param name="description"> rule description. </param>
+        /// <param name="ruleState"> state of this rule. </param>
+        /// <param name="source"> source address. </param>
+        /// <param name="negateSource"> cidr should not be 'any'. </param>
+        /// <param name="destination"> destination address. </param>
+        /// <param name="negateDestination"> cidr should not be 'any'. </param>
+        /// <param name="applications"> array of rule applications. </param>
+        /// <param name="category"> rule category. </param>
+        /// <param name="protocol"> any, application-default, TCP:number, UDP:number. </param>
+        /// <param name="protocolPortList"> prot port list. </param>
+        /// <param name="inboundInspectionCertificate"> inbound Inspection Certificate. </param>
+        /// <param name="auditComment"> rule comment. </param>
+        /// <param name="actionType"> rule action. </param>
+        /// <param name="enableLogging"> enable or disable logging. </param>
+        /// <param name="decryptionRuleType"> enable or disable decryption. </param>
+        /// <param name="tags"> tag for rule. </param>
+        /// <param name="provisioningState"> Provisioning state of the resource. </param>
+        /// <returns> A new <see cref="Ngfw.PostRulestackRuleData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static PostRulestackRuleData PostRulestackRuleData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ETag? etag, string ruleName, int? priority, string description, RulestackStateType? ruleState, SourceAddressInfo source, FirewallBooleanType? negateSource, DestinationAddressInfo destination, FirewallBooleanType? negateDestination, IEnumerable<string> applications, EdlMatchCategory category, string protocol, IEnumerable<string> protocolPortList, string inboundInspectionCertificate, string auditComment, RulestackActionType? actionType, RulestackStateType? enableLogging, DecryptionRuleType? decryptionRuleType, IEnumerable<RulestackTagInfo> tags, FirewallProvisioningState? provisioningState)
+        {
+            return new PostRulestackRuleData(etag is null && ruleName is null && priority is null && description is null && ruleState is null && source is null && negateSource is null && destination is null && negateDestination is null && applications is null && category is null && protocol is null && protocolPortList is null && inboundInspectionCertificate is null && auditComment is null && actionType is null && enableLogging is null && decryptionRuleType is null && tags is null && provisioningState is null ? default : new RuleEntry(
+                etag,
+                ruleName,
+                priority,
+                description,
+                ruleState,
+                source,
+                negateSource,
+                destination,
+                negateDestination,
+                (applications ?? new ChangeTrackingList<string>()).ToList(),
+                category,
+                protocol,
+                (protocolPortList ?? new ChangeTrackingList<string>()).ToList(),
+                inboundInspectionCertificate,
+                auditComment,
+                actionType,
+                enableLogging,
+                decryptionRuleType,
+                (tags ?? new ChangeTrackingList<RulestackTagInfo>()).ToList(),
+                provisioningState,
+                default), name, default);
+        }
+
+        /// <summary> GlobalRulestack prefixList. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Local Rule priority. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="description"> prefix description. </param>
+        /// <param name="prefixList"> prefix list. </param>
+        /// <param name="etag"> etag info. </param>
+        /// <param name="auditComment"> comment for this object. </param>
+        /// <param name="provisioningState"> Provisioning state of the resource. </param>
+        /// <returns> A new <see cref="Ngfw.GlobalRulestackPrefixData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static GlobalRulestackPrefixData GlobalRulestackPrefixData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string description, IEnumerable<string> prefixList, ETag? etag, string auditComment, FirewallProvisioningState? provisioningState)
+        {
+            return new GlobalRulestackPrefixData(description is null && prefixList is null && etag is null && auditComment is null && provisioningState is null ? default : new PrefixObject(
+                description,
+                (prefixList ?? new ChangeTrackingList<string>()).ToList(),
+                etag,
+                auditComment,
+                provisioningState,
+                default), name, default);
+        }
+
+        /// <summary> PreRulestack rule list. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Pre Rule priority. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="etag"> etag info. </param>
+        /// <param name="ruleName"> rule name. </param>
+        /// <param name="priority"></param>
+        /// <param name="description"> rule description. </param>
+        /// <param name="ruleState"> state of this rule. </param>
+        /// <param name="source"> source address. </param>
+        /// <param name="negateSource"> cidr should not be 'any'. </param>
+        /// <param name="destination"> destination address. </param>
+        /// <param name="negateDestination"> cidr should not be 'any'. </param>
+        /// <param name="applications"> array of rule applications. </param>
+        /// <param name="category"> rule category. </param>
+        /// <param name="protocol"> any, application-default, TCP:number, UDP:number. </param>
+        /// <param name="protocolPortList"> prot port list. </param>
+        /// <param name="inboundInspectionCertificate"> inbound Inspection Certificate. </param>
+        /// <param name="auditComment"> rule comment. </param>
+        /// <param name="actionType"> rule action. </param>
+        /// <param name="enableLogging"> enable or disable logging. </param>
+        /// <param name="decryptionRuleType"> enable or disable decryption. </param>
+        /// <param name="tags"> tag for rule. </param>
+        /// <param name="provisioningState"> Provisioning state of the resource. </param>
+        /// <returns> A new <see cref="Ngfw.PreRulestackRuleData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static PreRulestackRuleData PreRulestackRuleData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ETag? etag, string ruleName, int? priority, string description, RulestackStateType? ruleState, SourceAddressInfo source, FirewallBooleanType? negateSource, DestinationAddressInfo destination, FirewallBooleanType? negateDestination, IEnumerable<string> applications, EdlMatchCategory category, string protocol, IEnumerable<string> protocolPortList, string inboundInspectionCertificate, string auditComment, RulestackActionType? actionType, RulestackStateType? enableLogging, DecryptionRuleType? decryptionRuleType, IEnumerable<RulestackTagInfo> tags, FirewallProvisioningState? provisioningState)
+        {
+            return new PreRulestackRuleData(etag is null && ruleName is null && priority is null && description is null && ruleState is null && source is null && negateSource is null && destination is null && negateDestination is null && applications is null && category is null && protocol is null && protocolPortList is null && inboundInspectionCertificate is null && auditComment is null && actionType is null && enableLogging is null && decryptionRuleType is null && tags is null && provisioningState is null ? default : new RuleEntry(
+                etag,
+                ruleName,
+                priority,
+                description,
+                ruleState,
+                source,
+                negateSource,
+                destination,
+                negateDestination,
+                (applications ?? new ChangeTrackingList<string>()).ToList(),
+                category,
+                protocol,
+                (protocolPortList ?? new ChangeTrackingList<string>()).ToList(),
+                inboundInspectionCertificate,
+                auditComment,
+                actionType,
+                enableLogging,
+                decryptionRuleType,
+                (tags ?? new ChangeTrackingList<RulestackTagInfo>()).ToList(),
+                provisioningState,
+                default), name, default);
+        }
+
         /// <summary> PaloAltoNetworks Firewall. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Firewall resource name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="panETag"> panEtag info. </param>
@@ -1377,10 +1473,6 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
         public static PaloAltoNetworksFirewallData PaloAltoNetworksFirewallData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ETag? panETag, FirewallNetworkProfile networkProfile, FirewallBooleanType? isPanoramaManaged, FirewallBooleanType? isStrataCloudManaged, FirewallPanoramaConfiguration panoramaConfig, RulestackDetails associatedRulestack, FirewallDnsSettings dnsSettings, IEnumerable<FirewallFrontendSetting> frontEndSettings, FirewallProvisioningState? provisioningState, FirewallBillingPlanInfo planData, PanFirewallMarketplaceDetails marketplaceDetails, string cloudManagerName, ManagedServiceIdentity identity)
         {
             return new PaloAltoNetworksFirewallData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 panETag is null && networkProfile is null && isPanoramaManaged is null && isStrataCloudManaged is null && panoramaConfig is null && cloudManagerName is null && associatedRulestack is null && dnsSettings is null && frontEndSettings is null && provisioningState is null && planData is null && marketplaceDetails is null ? default : new FirewallDeploymentProperties(
@@ -1398,8 +1490,191 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
                     planData,
                     marketplaceDetails,
                     default),
+                name,
                 identity,
                 default);
+        }
+
+        /// <summary> PaloAltoNetworks LocalRulestack. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> LocalRulestack resource name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="panETag"> PanEtag info. </param>
+        /// <param name="panLocation"> Rulestack Location, Required for GlobalRulestacks, Not for LocalRulestacks. </param>
+        /// <param name="scope"> Rulestack Type. </param>
+        /// <param name="associatedSubscriptions"> subscription scope of global rulestack. </param>
+        /// <param name="description"> rulestack description. </param>
+        /// <param name="defaultMode"> Mode for default rules creation. </param>
+        /// <param name="minAppIdVersion"> minimum version. </param>
+        /// <param name="provisioningState"> Provisioning state of the resource. </param>
+        /// <param name="securityServices"> Security Profile. </param>
+        /// <param name="identity"> The managed service identities assigned to this resource. </param>
+        /// <returns> A new <see cref="Ngfw.LocalRulestackData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static LocalRulestackData LocalRulestackData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ETag? panETag, AzureLocation? panLocation, RulestackScopeType? scope, IEnumerable<string> associatedSubscriptions, string description, RuleCreationDefaultMode? defaultMode, string minAppIdVersion, FirewallProvisioningState? provisioningState, RulestackSecurityServices securityServices, ManagedServiceIdentity identity)
+        {
+            return new LocalRulestackData(
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                panETag is null && panLocation is null && scope is null && associatedSubscriptions is null && description is null && defaultMode is null && minAppIdVersion is null && provisioningState is null && securityServices is null ? default : new RulestackProperties(
+                    panETag,
+                    panLocation,
+                    scope,
+                    (associatedSubscriptions ?? new ChangeTrackingList<string>()).ToList(),
+                    description,
+                    defaultMode,
+                    minAppIdVersion,
+                    provisioningState,
+                    securityServices,
+                    default),
+                name,
+                identity,
+                default);
+        }
+
+        /// <summary> Firewall Metrics Object. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="applicationInsightsResourceId"> Resource Id of application insights resource. </param>
+        /// <param name="applicationInsightsConnectionString"> Connection string of application insights resource. </param>
+        /// <param name="panETag"> read only string representing last create or update. </param>
+        /// <param name="provisioningState"> Provisioning state of the resource. </param>
+        /// <returns> A new <see cref="Ngfw.MetricsObjectFirewallData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static MetricsObjectFirewallData MetricsObjectFirewallData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string applicationInsightsResourceId, string applicationInsightsConnectionString, ETag? panETag, FirewallProvisioningState? provisioningState)
+        {
+            return new MetricsObjectFirewallData(applicationInsightsResourceId is null && applicationInsightsConnectionString is null && panETag is null && provisioningState is null ? default : new MetricsObject(applicationInsightsResourceId, applicationInsightsConnectionString, panETag, provisioningState, default), name, default);
+        }
+
+        /// <summary> Firewall Status. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="isPanoramaManaged"> Panorama Managed: Default is False. Default will be CloudSec managed. </param>
+        /// <param name="healthStatus"> Current status of the Firewall. </param>
+        /// <param name="healthReason"> Detail description of current health of the Firewall. </param>
+        /// <param name="panoramaStatus"> Panorama Status. </param>
+        /// <param name="provisioningState"> Provisioning state of the resource. </param>
+        /// <param name="isStrataCloudManaged"> Strata Cloud Manager. </param>
+        /// <param name="strataCloudManagerInfo"> This field is only present if Strata Cloud Manager is managing the policy for this firewall. </param>
+        /// <returns> A new <see cref="Ngfw.PaloAltoNetworksFirewallStatusData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static PaloAltoNetworksFirewallStatusData PaloAltoNetworksFirewallStatusData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, FirewallBooleanType? isPanoramaManaged, FirewallHealthStatus? healthStatus, string healthReason, FirewallPanoramaStatus panoramaStatus, FirewallProvisioningStateType? provisioningState, FirewallBooleanType? isStrataCloudManaged, StrataCloudManagerInfo strataCloudManagerInfo)
+        {
+            return new PaloAltoNetworksFirewallStatusData(isPanoramaManaged is null && healthStatus is null && healthReason is null && panoramaStatus is null && provisioningState is null && isStrataCloudManaged is null && strataCloudManagerInfo is null ? default : new FirewallStatusProperty(
+                isPanoramaManaged,
+                healthStatus,
+                healthReason,
+                panoramaStatus,
+                provisioningState,
+                isStrataCloudManaged,
+                strataCloudManagerInfo,
+                default), name, default);
+        }
+
+        /// <summary> LocalRulestack fqdnList. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> fqdn list name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="description"> fqdn object description. </param>
+        /// <param name="fqdnList"> fqdn list. </param>
+        /// <param name="etag"> etag info. </param>
+        /// <param name="auditComment"> comment for this object. </param>
+        /// <param name="provisioningState"> Provisioning state of the resource. </param>
+        /// <returns> A new <see cref="Ngfw.LocalRulestackFqdnData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static LocalRulestackFqdnData LocalRulestackFqdnData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string description, IEnumerable<string> fqdnList, ETag? etag, string auditComment, FirewallProvisioningState? provisioningState)
+        {
+            return new LocalRulestackFqdnData(description is null && fqdnList is null && etag is null && auditComment is null && provisioningState is null ? default : new FqdnObject(
+                description,
+                (fqdnList ?? new ChangeTrackingList<string>()).ToList(),
+                etag,
+                auditComment,
+                provisioningState,
+                default), name, default);
+        }
+
+        /// <summary> LocalRulestack rule list. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Local Rule priority. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="etag"> etag info. </param>
+        /// <param name="ruleName"> rule name. </param>
+        /// <param name="priority"></param>
+        /// <param name="description"> rule description. </param>
+        /// <param name="ruleState"> state of this rule. </param>
+        /// <param name="source"> source address. </param>
+        /// <param name="negateSource"> cidr should not be 'any'. </param>
+        /// <param name="destination"> destination address. </param>
+        /// <param name="negateDestination"> cidr should not be 'any'. </param>
+        /// <param name="applications"> array of rule applications. </param>
+        /// <param name="category"> rule category. </param>
+        /// <param name="protocol"> any, application-default, TCP:number, UDP:number. </param>
+        /// <param name="protocolPortList"> prot port list. </param>
+        /// <param name="inboundInspectionCertificate"> inbound Inspection Certificate. </param>
+        /// <param name="auditComment"> rule comment. </param>
+        /// <param name="actionType"> rule action. </param>
+        /// <param name="enableLogging"> enable or disable logging. </param>
+        /// <param name="decryptionRuleType"> enable or disable decryption. </param>
+        /// <param name="tags"> tag for rule. </param>
+        /// <param name="provisioningState"> Provisioning state of the resource. </param>
+        /// <returns> A new <see cref="Ngfw.LocalRulestackRuleData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static LocalRulestackRuleData LocalRulestackRuleData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ETag? etag, string ruleName, int? priority, string description, RulestackStateType? ruleState, SourceAddressInfo source, FirewallBooleanType? negateSource, DestinationAddressInfo destination, FirewallBooleanType? negateDestination, IEnumerable<string> applications, EdlMatchCategory category, string protocol, IEnumerable<string> protocolPortList, string inboundInspectionCertificate, string auditComment, RulestackActionType? actionType, RulestackStateType? enableLogging, DecryptionRuleType? decryptionRuleType, IEnumerable<RulestackTagInfo> tags, FirewallProvisioningState? provisioningState)
+        {
+            return new LocalRulestackRuleData(etag is null && ruleName is null && priority is null && description is null && ruleState is null && source is null && negateSource is null && destination is null && negateDestination is null && applications is null && category is null && protocol is null && protocolPortList is null && inboundInspectionCertificate is null && auditComment is null && actionType is null && enableLogging is null && decryptionRuleType is null && tags is null && provisioningState is null ? default : new RuleEntry(
+                etag,
+                ruleName,
+                priority,
+                description,
+                ruleState,
+                source,
+                negateSource,
+                destination,
+                negateDestination,
+                (applications ?? new ChangeTrackingList<string>()).ToList(),
+                category,
+                protocol,
+                (protocolPortList ?? new ChangeTrackingList<string>()).ToList(),
+                inboundInspectionCertificate,
+                auditComment,
+                actionType,
+                enableLogging,
+                decryptionRuleType,
+                (tags ?? new ChangeTrackingList<RulestackTagInfo>()).ToList(),
+                provisioningState,
+                default), name, default);
+        }
+
+        /// <summary> LocalRulestack prefixList. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Local Rule priority. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="description"> prefix description. </param>
+        /// <param name="prefixList"> prefix list. </param>
+        /// <param name="etag"> etag info. </param>
+        /// <param name="auditComment"> comment for this object. </param>
+        /// <param name="provisioningState"> Provisioning state of the resource. </param>
+        /// <returns> A new <see cref="Ngfw.LocalRulestackPrefixData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static LocalRulestackPrefixData LocalRulestackPrefixData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string description, IEnumerable<string> prefixList, ETag? etag, string auditComment, FirewallProvisioningState? provisioningState)
+        {
+            return new LocalRulestackPrefixData(description is null && prefixList is null && etag is null && auditComment is null && provisioningState is null ? default : new PrefixObject(
+                description,
+                (prefixList ?? new ChangeTrackingList<string>()).ToList(),
+                etag,
+                auditComment,
+                provisioningState,
+                default), name, default);
         }
     }
 }

@@ -8,7 +8,6 @@
 using System;
 using System.Collections.Generic;
 using Azure;
-using Azure.Core;
 using Azure.ResourceManager.Models;
 using Azure.ResourceManager.OperationalInsights.Models;
 
@@ -27,17 +26,15 @@ namespace Azure.ResourceManager.OperationalInsights
         }
 
         /// <summary> Initializes a new instance of <see cref="StorageInsightData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Storage insight properties. </param>
+        /// <param name="name"> Name of the storageInsightsConfigs resource. </param>
         /// <param name="eTag"> The ETag of the storage insight. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal StorageInsightData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, StorageInsightProperties properties, ETag? eTag, IDictionary<string, string> tags, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal StorageInsightData(StorageInsightProperties properties, string name, ETag? eTag, IDictionary<string, string> tags, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             ETag = eTag;
             Tags = tags;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -46,6 +43,10 @@ namespace Azure.ResourceManager.OperationalInsights
         /// <summary> Storage insight properties. </summary>
         [WirePath("properties")]
         internal StorageInsightProperties Properties { get; set; }
+
+        /// <summary> Name of the storageInsightsConfigs resource. </summary>
+        [WirePath("name")]
+        public string Name { get; }
 
         /// <summary> The ETag of the storage insight. </summary>
         [WirePath("eTag")]

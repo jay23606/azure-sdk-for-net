@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.Models;
 using Azure.ResourceManager.Peering.Models;
 
@@ -25,20 +24,21 @@ namespace Azure.ResourceManager.Peering
         }
 
         /// <summary> Initializes a new instance of <see cref="PeerAsnData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The properties that define a peer's ASN. </param>
+        /// <param name="name"> The peer ASN name. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PeerAsnData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, PeerAsnProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal PeerAsnData(PeerAsnProperties properties, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The properties that define a peer's ASN. </summary>
         internal PeerAsnProperties Properties { get; set; }
+
+        /// <summary> The peer ASN name. </summary>
+        public string Name { get; }
 
         /// <summary> The Autonomous System Number (ASN) of the peer. </summary>
         public int? PeerAsn

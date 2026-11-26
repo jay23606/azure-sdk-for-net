@@ -7,8 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
-using Azure.ResourceManager.Models;
 using Azure.ResourceManager.Network;
 
 namespace Azure.ResourceManager.Network.Models
@@ -25,14 +23,11 @@ namespace Azure.ResourceManager.Network.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="PLGatewayCapability"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the virtual network appliance capability. </param>
         /// <param name="kind"> The kind of capability (the top-level discriminator). </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PLGatewayCapability(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, VirtualNetworkApplianceCapabilityProperties properties, VirtualNetworkApplianceCapabilityKind kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, properties, kind, additionalBinaryDataProperties)
+        internal PLGatewayCapability(VirtualNetworkApplianceCapabilityProperties properties, string name, VirtualNetworkApplianceCapabilityKind kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(properties, name, kind, additionalBinaryDataProperties)
         {
         }
     }

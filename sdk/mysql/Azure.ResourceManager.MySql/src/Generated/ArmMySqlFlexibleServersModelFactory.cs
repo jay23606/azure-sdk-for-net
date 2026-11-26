@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Net;
 using Azure;
@@ -19,37 +20,24 @@ namespace Azure.ResourceManager.MySql.FlexibleServers.Models
     /// <summary> A factory class for creating instances of the models for mocking. </summary>
     public static partial class ArmMySqlFlexibleServersModelFactory
     {
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="administratorType"> Type of the sever administrator. </param>
         /// <param name="login"> Login name of the server administrator. </param>
         /// <param name="sid"> SID (object ID) of the server administrator. </param>
         /// <param name="tenantId"> Tenant ID of the administrator. </param>
         /// <param name="identityResourceId"> The resource id of the identity used for AAD Authentication. </param>
+        /// <param name="name"> The name of the Azure AD Administrator. </param>
         /// <returns> A new <see cref="FlexibleServers.MySqlFlexibleServerAadAdministratorData"/> instance for mocking. </returns>
-        public static MySqlFlexibleServerAadAdministratorData MySqlFlexibleServerAadAdministratorData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, MySqlFlexibleServerAdministratorType? administratorType = default, string login = default, string sid = default, Guid? tenantId = default, ResourceIdentifier identityResourceId = default)
+        public static MySqlFlexibleServerAadAdministratorData MySqlFlexibleServerAadAdministratorData(MySqlFlexibleServerAdministratorType? administratorType = default, string login = default, string sid = default, Guid? tenantId = default, ResourceIdentifier identityResourceId = default, MySqlFlexibleServerAdministratorName name = default)
         {
-            return new MySqlFlexibleServerAadAdministratorData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                administratorType is null && login is null && sid is null && tenantId is null && identityResourceId is null ? default : new AdministratorProperties(
-                    administratorType,
-                    login,
-                    sid,
-                    tenantId,
-                    identityResourceId,
-                    default),
-                default);
+            return new MySqlFlexibleServerAadAdministratorData(administratorType is null && login is null && sid is null && tenantId is null && identityResourceId is null ? default : new AdministratorProperties(
+                administratorType,
+                login,
+                sid,
+                tenantId,
+                identityResourceId,
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="administratorLogin"> The administrator's login name of a server. Can only be specified when the server is being created (and is required for creation). </param>
@@ -74,18 +62,15 @@ namespace Azure.ResourceManager.MySql.FlexibleServers.Models
         /// <param name="maintenanceWindow"> Maintenance window of a server. Known issue: cannot be set during server creation or updated with other properties during server update; must be updated separately. </param>
         /// <param name="importSourceProperties"> Source properties for import from storage. </param>
         /// <param name="maintenancePatchStrategy"> The patch strategy of this server. </param>
+        /// <param name="name"> The name of the server. </param>
         /// <param name="identity"> The cmk identity for the server. </param>
         /// <param name="sku"> The SKU (pricing tier) of the server. </param>
         /// <returns> A new <see cref="FlexibleServers.MySqlFlexibleServerData"/> instance for mocking. </returns>
-        public static MySqlFlexibleServerData MySqlFlexibleServerData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string administratorLogin = default, string administratorLoginPassword = default, MySqlFlexibleServerVersion? version = default, string fullVersion = default, string availabilityZone = default, MySqlFlexibleServerCreateMode? createMode = default, ResourceIdentifier sourceServerResourceId = default, DateTimeOffset? restorePointInOn = default, MySqlFlexibleServerReplicationRole? replicationRole = default, int? replicaCapacity = default, MySqlFlexibleServerDataEncryption dataEncryption = default, MySqlFlexibleServerState? state = default, string fullyQualifiedDomainName = default, int? databasePort = default, MySqlFlexibleServerStorage storage = default, MySqlFlexibleServerBackupProperties backup = default, MySqlFlexibleServerHighAvailability highAvailability = default, MySqlFlexibleServerNetwork network = default, IEnumerable<MySqlFlexibleServersPrivateEndpointConnectionData> serverPrivateEndpointConnections = default, MySqlFlexibleServerMaintenanceWindow maintenanceWindow = default, ImportSourceProperties importSourceProperties = default, MySqlFlexibleServerPatchStrategy? maintenancePatchStrategy = default, ManagedServiceIdentity identity = default, MySqlFlexibleServerSku sku = default)
+        public static MySqlFlexibleServerData MySqlFlexibleServerData(IDictionary<string, string> tags, AzureLocation location, string administratorLogin = default, string administratorLoginPassword = default, MySqlFlexibleServerVersion? version = default, string fullVersion = default, string availabilityZone = default, MySqlFlexibleServerCreateMode? createMode = default, ResourceIdentifier sourceServerResourceId = default, DateTimeOffset? restorePointInOn = default, MySqlFlexibleServerReplicationRole? replicationRole = default, int? replicaCapacity = default, MySqlFlexibleServerDataEncryption dataEncryption = default, MySqlFlexibleServerState? state = default, string fullyQualifiedDomainName = default, int? databasePort = default, MySqlFlexibleServerStorage storage = default, MySqlFlexibleServerBackupProperties backup = default, MySqlFlexibleServerHighAvailability highAvailability = default, MySqlFlexibleServerNetwork network = default, IEnumerable<MySqlFlexibleServersPrivateEndpointConnectionData> serverPrivateEndpointConnections = default, MySqlFlexibleServerMaintenanceWindow maintenanceWindow = default, ImportSourceProperties importSourceProperties = default, MySqlFlexibleServerPatchStrategy? maintenancePatchStrategy = default, string name = default, ManagedServiceIdentity identity = default, MySqlFlexibleServerSku sku = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new MySqlFlexibleServerData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 administratorLogin is null && administratorLoginPassword is null && version is null && fullVersion is null && availabilityZone is null && createMode is null && sourceServerResourceId is null && restorePointInOn is null && replicationRole is null && replicaCapacity is null && dataEncryption is null && state is null && fullyQualifiedDomainName is null && databasePort is null && storage is null && backup is null && highAvailability is null && network is null && serverPrivateEndpointConnections is null && maintenancePatchStrategy is null && maintenanceWindow is null && importSourceProperties is null ? default : new ServerProperties(
@@ -112,6 +97,7 @@ namespace Azure.ResourceManager.MySql.FlexibleServers.Models
                     maintenanceWindow,
                     importSourceProperties,
                     default),
+                name,
                 identity,
                 sku,
                 default);
@@ -433,56 +419,34 @@ namespace Azure.ResourceManager.MySql.FlexibleServers.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="backupType"> Backup type. </param>
         /// <param name="completedOn"> Backup completed time (ISO8601 format). </param>
         /// <param name="source"> Backup source. </param>
+        /// <param name="name"> The name of the backup. </param>
         /// <returns> A new <see cref="FlexibleServers.MySqlFlexibleServerBackupData"/> instance for mocking. </returns>
-        public static MySqlFlexibleServerBackupData MySqlFlexibleServerBackupData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string backupType = default, DateTimeOffset? completedOn = default, string source = default)
+        public static MySqlFlexibleServerBackupData MySqlFlexibleServerBackupData(string backupType = default, DateTimeOffset? completedOn = default, string source = default, string name = default)
         {
-            return new MySqlFlexibleServerBackupData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                backupType is null && completedOn is null && source is null ? default : new ServerBackupProperties(backupType, completedOn, source, default),
-                default);
+            return new MySqlFlexibleServerBackupData(backupType is null && completedOn is null && source is null ? default : new ServerBackupProperties(backupType, completedOn, source, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="backupNameV2"> Backup name. </param>
         /// <param name="backupType"> Gets or sets the BackupType. </param>
         /// <param name="completedOn"> Backup completed time (ISO8601 format). </param>
         /// <param name="source"> Backup source. </param>
         /// <param name="provisioningState"> The provisioning state of backup resource. </param>
+        /// <param name="name"> The name of the backup. </param>
         /// <returns> A new <see cref="FlexibleServers.MySqlFlexibleServerBackupV2Data"/> instance for mocking. </returns>
-        public static MySqlFlexibleServerBackupV2Data MySqlFlexibleServerBackupV2Data(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string backupNameV2 = default, MySqlFlexibleServerBackupType? backupType = default, DateTimeOffset? completedOn = default, string source = default, MySqlFlexibleServerBackupProvisioningState? provisioningState = default)
+        public static MySqlFlexibleServerBackupV2Data MySqlFlexibleServerBackupV2Data(string backupNameV2 = default, MySqlFlexibleServerBackupType? backupType = default, DateTimeOffset? completedOn = default, string source = default, MySqlFlexibleServerBackupProvisioningState? provisioningState = default, string name = default)
         {
-            return new MySqlFlexibleServerBackupV2Data(
-                id,
-                name,
-                resourceType,
-                systemData,
-                backupNameV2 is null && backupType is null && completedOn is null && source is null && provisioningState is null ? default : new ServerBackupPropertiesV2(
-                    backupNameV2,
-                    backupType,
-                    completedOn,
-                    source,
-                    provisioningState,
-                    default),
-                default);
+            return new MySqlFlexibleServerBackupV2Data(backupNameV2 is null && backupType is null && completedOn is null && source is null && provisioningState is null ? default : new ServerBackupPropertiesV2(
+                backupNameV2,
+                backupType,
+                completedOn,
+                source,
+                provisioningState,
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="value"> Value of the configuration. </param>
         /// <param name="currentValue"> Current value of the configuration. </param>
         /// <param name="description"> Description of the configuration. </param>
@@ -494,28 +458,23 @@ namespace Azure.ResourceManager.MySql.FlexibleServers.Models
         /// <param name="isReadOnly"> If is the configuration read only. </param>
         /// <param name="isConfigPendingRestart"> If is the configuration pending restart or not. </param>
         /// <param name="isDynamicConfig"> If is the configuration dynamic. </param>
+        /// <param name="name"> The name of the server configuration. </param>
         /// <returns> A new <see cref="FlexibleServers.MySqlFlexibleServerConfigurationData"/> instance for mocking. </returns>
-        public static MySqlFlexibleServerConfigurationData MySqlFlexibleServerConfigurationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string value = default, string currentValue = default, string description = default, string documentationLink = default, string defaultValue = default, string dataType = default, string allowedValues = default, MySqlFlexibleServerConfigurationSource? source = default, MySqlFlexibleServerConfigReadOnlyState? isReadOnly = default, MySqlFlexibleServerConfigPendingRestartState? isConfigPendingRestart = default, MySqlFlexibleServerConfigDynamicState? isDynamicConfig = default)
+        public static MySqlFlexibleServerConfigurationData MySqlFlexibleServerConfigurationData(string value = default, string currentValue = default, string description = default, string documentationLink = default, string defaultValue = default, string dataType = default, string allowedValues = default, MySqlFlexibleServerConfigurationSource? source = default, MySqlFlexibleServerConfigReadOnlyState? isReadOnly = default, MySqlFlexibleServerConfigPendingRestartState? isConfigPendingRestart = default, MySqlFlexibleServerConfigDynamicState? isDynamicConfig = default, string name = default)
         {
-            return new MySqlFlexibleServerConfigurationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                value is null && currentValue is null && description is null && documentationLink is null && defaultValue is null && dataType is null && allowedValues is null && source is null && isReadOnly is null && isConfigPendingRestart is null && isDynamicConfig is null ? default : new ConfigurationProperties(
-                    value,
-                    currentValue,
-                    description,
-                    documentationLink,
-                    defaultValue,
-                    dataType,
-                    allowedValues,
-                    source,
-                    isReadOnly,
-                    isConfigPendingRestart,
-                    isDynamicConfig,
-                    default),
-                default);
+            return new MySqlFlexibleServerConfigurationData(value is null && currentValue is null && description is null && documentationLink is null && defaultValue is null && dataType is null && allowedValues is null && source is null && isReadOnly is null && isConfigPendingRestart is null && isDynamicConfig is null ? default : new ConfigurationProperties(
+                value,
+                currentValue,
+                description,
+                documentationLink,
+                defaultValue,
+                dataType,
+                allowedValues,
+                source,
+                isReadOnly,
+                isConfigPendingRestart,
+                isDynamicConfig,
+                default), name, default);
         }
 
         /// <summary> The response of a Configuration list operation. </summary>
@@ -549,59 +508,32 @@ namespace Azure.ResourceManager.MySql.FlexibleServers.Models
             return new MySqlFlexibleServerConfigurationForBatchUpdate(name, value is null && source is null ? default : new ConfigurationForBatchUpdateProperties(value, source, default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="charset"> The charset of the database. </param>
         /// <param name="collation"> The collation of the database. </param>
+        /// <param name="name"> The name of the database. </param>
         /// <returns> A new <see cref="FlexibleServers.MySqlFlexibleServerDatabaseData"/> instance for mocking. </returns>
-        public static MySqlFlexibleServerDatabaseData MySqlFlexibleServerDatabaseData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string charset = default, string collation = default)
+        public static MySqlFlexibleServerDatabaseData MySqlFlexibleServerDatabaseData(string charset = default, string collation = default, string name = default)
         {
-            return new MySqlFlexibleServerDatabaseData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                charset is null && collation is null ? default : new DatabaseProperties(charset, collation, default),
-                default);
+            return new MySqlFlexibleServerDatabaseData(charset is null && collation is null ? default : new DatabaseProperties(charset, collation, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="startIPAddress"> The start IP address of the server firewall rule. Must be IPv4 format. </param>
         /// <param name="endIPAddress"> The end IP address of the server firewall rule. Must be IPv4 format. </param>
+        /// <param name="name"> The name of the server firewall rule. </param>
         /// <returns> A new <see cref="FlexibleServers.MySqlFlexibleServerFirewallRuleData"/> instance for mocking. </returns>
-        public static MySqlFlexibleServerFirewallRuleData MySqlFlexibleServerFirewallRuleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IPAddress startIPAddress = default, IPAddress endIPAddress = default)
+        public static MySqlFlexibleServerFirewallRuleData MySqlFlexibleServerFirewallRuleData(IPAddress startIPAddress = default, IPAddress endIPAddress = default, string name = default)
         {
-            return new MySqlFlexibleServerFirewallRuleData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                startIPAddress is null && endIPAddress is null ? default : new FirewallRuleProperties(startIPAddress, endIPAddress, default),
-                default);
+            return new MySqlFlexibleServerFirewallRuleData(startIPAddress is null && endIPAddress is null ? default : new FirewallRuleProperties(startIPAddress, endIPAddress, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="createdOn"> Specifies the UTC creation time of the policy. </param>
         /// <param name="state"> Specifies the state of the Advanced Threat Protection, whether it is enabled or disabled or a state has not been applied yet on the specific database or server. </param>
         /// <param name="provisioningState"> Provisioning state of the Threat Protection. </param>
+        /// <param name="name"> The name of the Advanced Threat Protection state. </param>
         /// <returns> A new <see cref="FlexibleServers.AdvancedThreatProtectionData"/> instance for mocking. </returns>
-        public static AdvancedThreatProtectionData AdvancedThreatProtectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DateTimeOffset? createdOn = default, AdvancedThreatProtectionState? state = default, AdvancedThreatProtectionProvisioningState? provisioningState = default)
+        public static AdvancedThreatProtectionData AdvancedThreatProtectionData(DateTimeOffset? createdOn = default, AdvancedThreatProtectionState? state = default, AdvancedThreatProtectionProvisioningState? provisioningState = default, AdvancedThreatProtectionName name = default)
         {
-            return new AdvancedThreatProtectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                createdOn is null && state is null && provisioningState is null ? default : new AdvancedThreatProtectionProperties(createdOn, state, provisioningState, default),
-                default);
+            return new AdvancedThreatProtectionData(createdOn is null && state is null && provisioningState is null ? default : new AdvancedThreatProtectionProperties(createdOn, state, provisioningState, default), name, default);
         }
 
         /// <param name="state"> Specifies the state of the Advanced Threat Protection, whether it is enabled or disabled or a state has not been applied yet on the specific database or server. </param>
@@ -611,24 +543,15 @@ namespace Azure.ResourceManager.MySql.FlexibleServers.Models
             return new AdvancedThreatProtectionPatch(state is null ? default : new AdvancedThreatProtectionUpdateProperties(state.GetValueOrDefault(), default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="supportedGeoBackupRegions"> supported geo backup regions. </param>
         /// <param name="supportedFlexibleServerEditions"> A list of supported flexible server editions. </param>
         /// <param name="supportedServerVersions"> A list of supported server versions. </param>
         /// <param name="supportedFeatures"> A list of supported features. </param>
+        /// <param name="name"> Name of capability set. </param>
         /// <returns> A new <see cref="FlexibleServers.MySqlFlexibleServersCapabilityData"/> instance for mocking. </returns>
-        public static MySqlFlexibleServersCapabilityData MySqlFlexibleServersCapabilityData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<string> supportedGeoBackupRegions = default, IEnumerable<ServerEditionCapabilityV2> supportedFlexibleServerEditions = default, IEnumerable<ServerVersionCapabilityV2> supportedServerVersions = default, IEnumerable<MySqlFlexibleServerFeatureProperty> supportedFeatures = default)
+        public static MySqlFlexibleServersCapabilityData MySqlFlexibleServersCapabilityData(IEnumerable<string> supportedGeoBackupRegions = default, IEnumerable<ServerEditionCapabilityV2> supportedFlexibleServerEditions = default, IEnumerable<ServerVersionCapabilityV2> supportedServerVersions = default, IEnumerable<MySqlFlexibleServerFeatureProperty> supportedFeatures = default, string name = default)
         {
-            return new MySqlFlexibleServersCapabilityData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                supportedGeoBackupRegions is null && supportedFlexibleServerEditions is null && supportedServerVersions is null && supportedFeatures is null ? default : new CapabilityPropertiesV2((supportedGeoBackupRegions ?? new ChangeTrackingList<string>()).ToList(), (supportedFlexibleServerEditions ?? new ChangeTrackingList<ServerEditionCapabilityV2>()).ToList(), (supportedServerVersions ?? new ChangeTrackingList<ServerVersionCapabilityV2>()).ToList(), (supportedFeatures ?? new ChangeTrackingList<MySqlFlexibleServerFeatureProperty>()).ToList(), default),
-                default);
+            return new MySqlFlexibleServersCapabilityData(supportedGeoBackupRegions is null && supportedFlexibleServerEditions is null && supportedServerVersions is null && supportedFeatures is null ? default : new CapabilityPropertiesV2((supportedGeoBackupRegions ?? new ChangeTrackingList<string>()).ToList(), (supportedFlexibleServerEditions ?? new ChangeTrackingList<ServerEditionCapabilityV2>()).ToList(), (supportedServerVersions ?? new ChangeTrackingList<ServerVersionCapabilityV2>()).ToList(), (supportedFeatures ?? new ChangeTrackingList<MySqlFlexibleServerFeatureProperty>()).ToList(), default), name, default);
         }
 
         /// <summary> Server edition capabilities. </summary>
@@ -714,10 +637,6 @@ namespace Azure.ResourceManager.MySql.FlexibleServers.Models
             return new MySqlFlexibleServerFeatureProperty(featureName, featureValue, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="maintenanceType"> A string defines maintenance type. </param>
         /// <param name="maintenanceState"> A string describes the maintenance status. </param>
         /// <param name="maintenanceStartOn"> The start time for a maintenance. </param>
@@ -729,28 +648,23 @@ namespace Azure.ResourceManager.MySql.FlexibleServers.Models
         /// <param name="maintenanceTitle"> The maintenance title. </param>
         /// <param name="maintenanceDescription"> The maintenance description. </param>
         /// <param name="provisioningState"> Provisioning state of the Maintenance. </param>
+        /// <param name="name"> The name of the maintenance. </param>
         /// <returns> A new <see cref="FlexibleServers.MySqlFlexibleServerMaintenanceData"/> instance for mocking. </returns>
-        public static MySqlFlexibleServerMaintenanceData MySqlFlexibleServerMaintenanceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, MySqlFlexibleServerMaintenanceType? maintenanceType = default, MySqlFlexibleServerMaintenanceState? maintenanceState = default, DateTimeOffset? maintenanceStartOn = default, DateTimeOffset? maintenanceEndOn = default, DateTimeOffset? maintenanceExecutionStartOn = default, DateTimeOffset? maintenanceExecutionEndOn = default, DateTimeOffset? maintenanceAvailableScheduleMinOn = default, DateTimeOffset? maintenanceAvailableScheduleMaxOn = default, string maintenanceTitle = default, string maintenanceDescription = default, MySqlFlexibleServerMaintenanceProvisioningState? provisioningState = default)
+        public static MySqlFlexibleServerMaintenanceData MySqlFlexibleServerMaintenanceData(MySqlFlexibleServerMaintenanceType? maintenanceType = default, MySqlFlexibleServerMaintenanceState? maintenanceState = default, DateTimeOffset? maintenanceStartOn = default, DateTimeOffset? maintenanceEndOn = default, DateTimeOffset? maintenanceExecutionStartOn = default, DateTimeOffset? maintenanceExecutionEndOn = default, DateTimeOffset? maintenanceAvailableScheduleMinOn = default, DateTimeOffset? maintenanceAvailableScheduleMaxOn = default, string maintenanceTitle = default, string maintenanceDescription = default, MySqlFlexibleServerMaintenanceProvisioningState? provisioningState = default, string name = default)
         {
-            return new MySqlFlexibleServerMaintenanceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                maintenanceType is null && maintenanceState is null && maintenanceStartOn is null && maintenanceEndOn is null && maintenanceExecutionStartOn is null && maintenanceExecutionEndOn is null && maintenanceAvailableScheduleMinOn is null && maintenanceAvailableScheduleMaxOn is null && maintenanceTitle is null && maintenanceDescription is null && provisioningState is null ? default : new MaintenanceProperties(
-                    maintenanceType,
-                    maintenanceState,
-                    maintenanceStartOn,
-                    maintenanceEndOn,
-                    maintenanceExecutionStartOn,
-                    maintenanceExecutionEndOn,
-                    maintenanceAvailableScheduleMinOn,
-                    maintenanceAvailableScheduleMaxOn,
-                    maintenanceTitle,
-                    maintenanceDescription,
-                    provisioningState,
-                    default),
-                default);
+            return new MySqlFlexibleServerMaintenanceData(maintenanceType is null && maintenanceState is null && maintenanceStartOn is null && maintenanceEndOn is null && maintenanceExecutionStartOn is null && maintenanceExecutionEndOn is null && maintenanceAvailableScheduleMinOn is null && maintenanceAvailableScheduleMaxOn is null && maintenanceTitle is null && maintenanceDescription is null && provisioningState is null ? default : new MaintenanceProperties(
+                maintenanceType,
+                maintenanceState,
+                maintenanceStartOn,
+                maintenanceEndOn,
+                maintenanceExecutionStartOn,
+                maintenanceExecutionEndOn,
+                maintenanceAvailableScheduleMinOn,
+                maintenanceAvailableScheduleMaxOn,
+                maintenanceTitle,
+                maintenanceDescription,
+                provisioningState,
+                default), name, default);
         }
 
         /// <param name="maintenanceStartOn"> The start time for a maintenance. </param>
@@ -864,6 +778,264 @@ namespace Azure.ResourceManager.MySql.FlexibleServers.Models
         public static MySqlFlexibleServerPrivateDnsZoneSuffixResponse MySqlFlexibleServerPrivateDnsZoneSuffixResponse(string privateDnsZoneSuffix = default)
         {
             return new MySqlFlexibleServerPrivateDnsZoneSuffixResponse(privateDnsZoneSuffix, default);
+        }
+
+        /// <summary> Represents a Administrator. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="administratorType"> Type of the sever administrator. </param>
+        /// <param name="login"> Login name of the server administrator. </param>
+        /// <param name="sid"> SID (object ID) of the server administrator. </param>
+        /// <param name="tenantId"> Tenant ID of the administrator. </param>
+        /// <param name="identityResourceId"> The resource id of the identity used for AAD Authentication. </param>
+        /// <returns> A new <see cref="FlexibleServers.MySqlFlexibleServerAadAdministratorData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static MySqlFlexibleServerAadAdministratorData MySqlFlexibleServerAadAdministratorData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, MySqlFlexibleServerAdministratorType? administratorType, string login, string sid, Guid? tenantId, ResourceIdentifier identityResourceId)
+        {
+            return new MySqlFlexibleServerAadAdministratorData(administratorType is null && login is null && sid is null && tenantId is null && identityResourceId is null ? default : new AdministratorProperties(
+                administratorType,
+                login,
+                sid,
+                tenantId,
+                identityResourceId,
+                default), default, default);
+        }
+
+        /// <summary> Represents a server. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the server. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="administratorLogin"> The administrator's login name of a server. Can only be specified when the server is being created (and is required for creation). </param>
+        /// <param name="administratorLoginPassword"> The password of the administrator login (required for server creation). </param>
+        /// <param name="version"> Major version of MySQL. 8.0.21 stands for MySQL 8.0, 5.7.44 stands for MySQL 5.7. </param>
+        /// <param name="fullVersion"> Major version and actual engine version. </param>
+        /// <param name="availabilityZone"> availability Zone information of the server. </param>
+        /// <param name="createMode"> The mode to create a new MySQL server. </param>
+        /// <param name="sourceServerResourceId"> The source MySQL server id. </param>
+        /// <param name="restorePointInOn"> Restore point creation time (ISO8601 format), specifying the time to restore from. </param>
+        /// <param name="replicationRole"> The replication role. </param>
+        /// <param name="replicaCapacity"> The maximum number of replicas that a primary server can have. </param>
+        /// <param name="dataEncryption"> The Data Encryption for CMK. </param>
+        /// <param name="state"> The state of a server. </param>
+        /// <param name="fullyQualifiedDomainName"> The fully qualified domain name of a server. </param>
+        /// <param name="databasePort"> The server database port. Can only be specified when the server is being created. </param>
+        /// <param name="storage"> Storage related properties of a server. </param>
+        /// <param name="backup"> Backup related properties of a server. </param>
+        /// <param name="highAvailability"> High availability related properties of a server. </param>
+        /// <param name="network"> Network related properties of a server. </param>
+        /// <param name="serverPrivateEndpointConnections"> PrivateEndpointConnections related properties of a server. </param>
+        /// <param name="maintenanceWindow"> Maintenance window of a server. Known issue: cannot be set during server creation or updated with other properties during server update; must be updated separately. </param>
+        /// <param name="importSourceProperties"> Source properties for import from storage. </param>
+        /// <param name="maintenancePatchStrategy"> The patch strategy of this server. </param>
+        /// <param name="identity"> The cmk identity for the server. </param>
+        /// <param name="sku"> The SKU (pricing tier) of the server. </param>
+        /// <returns> A new <see cref="FlexibleServers.MySqlFlexibleServerData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static MySqlFlexibleServerData MySqlFlexibleServerData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, string administratorLogin, string administratorLoginPassword, MySqlFlexibleServerVersion? version, string fullVersion, string availabilityZone, MySqlFlexibleServerCreateMode? createMode, ResourceIdentifier sourceServerResourceId, DateTimeOffset? restorePointInOn, MySqlFlexibleServerReplicationRole? replicationRole, int? replicaCapacity, MySqlFlexibleServerDataEncryption dataEncryption, MySqlFlexibleServerState? state, string fullyQualifiedDomainName, int? databasePort, MySqlFlexibleServerStorage storage, MySqlFlexibleServerBackupProperties backup, MySqlFlexibleServerHighAvailability highAvailability, MySqlFlexibleServerNetwork network, IEnumerable<MySqlFlexibleServersPrivateEndpointConnectionData> serverPrivateEndpointConnections, MySqlFlexibleServerMaintenanceWindow maintenanceWindow, ImportSourceProperties importSourceProperties, MySqlFlexibleServerPatchStrategy? maintenancePatchStrategy, ManagedServiceIdentity identity, MySqlFlexibleServerSku sku)
+        {
+            return new MySqlFlexibleServerData(
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                administratorLogin is null && administratorLoginPassword is null && version is null && fullVersion is null && availabilityZone is null && createMode is null && sourceServerResourceId is null && restorePointInOn is null && replicationRole is null && replicaCapacity is null && dataEncryption is null && state is null && fullyQualifiedDomainName is null && databasePort is null && storage is null && backup is null && highAvailability is null && network is null && serverPrivateEndpointConnections is null && maintenancePatchStrategy is null && maintenanceWindow is null && importSourceProperties is null ? default : new ServerProperties(
+                    administratorLogin,
+                    administratorLoginPassword,
+                    version,
+                    fullVersion,
+                    availabilityZone,
+                    createMode,
+                    sourceServerResourceId,
+                    restorePointInOn,
+                    replicationRole,
+                    replicaCapacity,
+                    dataEncryption,
+                    state,
+                    fullyQualifiedDomainName,
+                    databasePort,
+                    storage,
+                    backup,
+                    highAvailability,
+                    network,
+                    (serverPrivateEndpointConnections ?? new ChangeTrackingList<MySqlFlexibleServersPrivateEndpointConnectionData>()).ToList(),
+                    maintenancePatchStrategy is null ? default : new MaintenancePolicy(maintenancePatchStrategy, default),
+                    maintenanceWindow,
+                    importSourceProperties,
+                    default),
+                name,
+                identity,
+                sku,
+                default);
+        }
+
+        /// <summary> Server backup properties. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the backup. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="backupType"> Backup type. </param>
+        /// <param name="completedOn"> Backup completed time (ISO8601 format). </param>
+        /// <param name="source"> Backup source. </param>
+        /// <returns> A new <see cref="FlexibleServers.MySqlFlexibleServerBackupData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static MySqlFlexibleServerBackupData MySqlFlexibleServerBackupData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string backupType, DateTimeOffset? completedOn, string source)
+        {
+            return new MySqlFlexibleServerBackupData(backupType is null && completedOn is null && source is null ? default : new ServerBackupProperties(backupType, completedOn, source, default), name, default);
+        }
+
+        /// <summary> Server backup properties. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the backup. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="backupNameV2"> Backup name. </param>
+        /// <param name="backupType"></param>
+        /// <param name="completedOn"> Backup completed time (ISO8601 format). </param>
+        /// <param name="source"> Backup source. </param>
+        /// <param name="provisioningState"> The provisioning state of backup resource. </param>
+        /// <returns> A new <see cref="FlexibleServers.MySqlFlexibleServerBackupV2Data"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static MySqlFlexibleServerBackupV2Data MySqlFlexibleServerBackupV2Data(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string backupNameV2, MySqlFlexibleServerBackupType? backupType, DateTimeOffset? completedOn, string source, MySqlFlexibleServerBackupProvisioningState? provisioningState)
+        {
+            return new MySqlFlexibleServerBackupV2Data(backupNameV2 is null && backupType is null && completedOn is null && source is null && provisioningState is null ? default : new ServerBackupPropertiesV2(
+                backupNameV2,
+                backupType,
+                completedOn,
+                source,
+                provisioningState,
+                default), name, default);
+        }
+
+        /// <summary> Represents a Configuration. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the server configuration. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="value"> Value of the configuration. </param>
+        /// <param name="currentValue"> Current value of the configuration. </param>
+        /// <param name="description"> Description of the configuration. </param>
+        /// <param name="documentationLink"> The link used to get the document from community or Azure site. </param>
+        /// <param name="defaultValue"> Default value of the configuration. </param>
+        /// <param name="dataType"> Data type of the configuration. </param>
+        /// <param name="allowedValues"> Allowed values of the configuration. </param>
+        /// <param name="source"> Source of the configuration. </param>
+        /// <param name="isReadOnly"> If is the configuration read only. </param>
+        /// <param name="isConfigPendingRestart"> If is the configuration pending restart or not. </param>
+        /// <param name="isDynamicConfig"> If is the configuration dynamic. </param>
+        /// <returns> A new <see cref="FlexibleServers.MySqlFlexibleServerConfigurationData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static MySqlFlexibleServerConfigurationData MySqlFlexibleServerConfigurationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string value, string currentValue, string description, string documentationLink, string defaultValue, string dataType, string allowedValues, MySqlFlexibleServerConfigurationSource? source, MySqlFlexibleServerConfigReadOnlyState? isReadOnly, MySqlFlexibleServerConfigPendingRestartState? isConfigPendingRestart, MySqlFlexibleServerConfigDynamicState? isDynamicConfig)
+        {
+            return new MySqlFlexibleServerConfigurationData(value is null && currentValue is null && description is null && documentationLink is null && defaultValue is null && dataType is null && allowedValues is null && source is null && isReadOnly is null && isConfigPendingRestart is null && isDynamicConfig is null ? default : new ConfigurationProperties(
+                value,
+                currentValue,
+                description,
+                documentationLink,
+                defaultValue,
+                dataType,
+                allowedValues,
+                source,
+                isReadOnly,
+                isConfigPendingRestart,
+                isDynamicConfig,
+                default), name, default);
+        }
+
+        /// <summary> Represents a Database. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the database. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="charset"> The charset of the database. </param>
+        /// <param name="collation"> The collation of the database. </param>
+        /// <returns> A new <see cref="FlexibleServers.MySqlFlexibleServerDatabaseData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static MySqlFlexibleServerDatabaseData MySqlFlexibleServerDatabaseData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string charset, string collation)
+        {
+            return new MySqlFlexibleServerDatabaseData(charset is null && collation is null ? default : new DatabaseProperties(charset, collation, default), name, default);
+        }
+
+        /// <summary> Represents a server firewall rule. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the server firewall rule. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="startIPAddress"> The start IP address of the server firewall rule. Must be IPv4 format. </param>
+        /// <param name="endIPAddress"> The end IP address of the server firewall rule. Must be IPv4 format. </param>
+        /// <returns> A new <see cref="FlexibleServers.MySqlFlexibleServerFirewallRuleData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static MySqlFlexibleServerFirewallRuleData MySqlFlexibleServerFirewallRuleData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IPAddress startIPAddress, IPAddress endIPAddress)
+        {
+            return new MySqlFlexibleServerFirewallRuleData(startIPAddress is null && endIPAddress is null ? default : new FirewallRuleProperties(startIPAddress, endIPAddress, default), name, default);
+        }
+
+        /// <summary> A server's Advanced Threat Protection. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="createdOn"> Specifies the UTC creation time of the policy. </param>
+        /// <param name="state"> Specifies the state of the Advanced Threat Protection, whether it is enabled or disabled or a state has not been applied yet on the specific database or server. </param>
+        /// <param name="provisioningState"> Provisioning state of the Threat Protection. </param>
+        /// <returns> A new <see cref="FlexibleServers.AdvancedThreatProtectionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AdvancedThreatProtectionData AdvancedThreatProtectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DateTimeOffset? createdOn, AdvancedThreatProtectionState? state, AdvancedThreatProtectionProvisioningState? provisioningState)
+        {
+            return new AdvancedThreatProtectionData(createdOn is null && state is null && provisioningState is null ? default : new AdvancedThreatProtectionProperties(createdOn, state, provisioningState, default), default, default);
+        }
+
+        /// <summary> Represents a location capability set. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of capability set. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="supportedGeoBackupRegions"> supported geo backup regions. </param>
+        /// <param name="supportedFlexibleServerEditions"> A list of supported flexible server editions. </param>
+        /// <param name="supportedServerVersions"> A list of supported server versions. </param>
+        /// <param name="supportedFeatures"> A list of supported features. </param>
+        /// <returns> A new <see cref="FlexibleServers.MySqlFlexibleServersCapabilityData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static MySqlFlexibleServersCapabilityData MySqlFlexibleServersCapabilityData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IEnumerable<string> supportedGeoBackupRegions, IEnumerable<ServerEditionCapabilityV2> supportedFlexibleServerEditions, IEnumerable<ServerVersionCapabilityV2> supportedServerVersions, IEnumerable<MySqlFlexibleServerFeatureProperty> supportedFeatures)
+        {
+            return new MySqlFlexibleServersCapabilityData(supportedGeoBackupRegions is null && supportedFlexibleServerEditions is null && supportedServerVersions is null && supportedFeatures is null ? default : new CapabilityPropertiesV2((supportedGeoBackupRegions ?? new ChangeTrackingList<string>()).ToList(), (supportedFlexibleServerEditions ?? new ChangeTrackingList<ServerEditionCapabilityV2>()).ToList(), (supportedServerVersions ?? new ChangeTrackingList<ServerVersionCapabilityV2>()).ToList(), (supportedFeatures ?? new ChangeTrackingList<MySqlFlexibleServerFeatureProperty>()).ToList(), default), name, default);
+        }
+
+        /// <summary> Represents a maintenance. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the maintenance. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="maintenanceType"> A string defines maintenance type. </param>
+        /// <param name="maintenanceState"> A string describes the maintenance status. </param>
+        /// <param name="maintenanceStartOn"></param>
+        /// <param name="maintenanceEndOn"></param>
+        /// <param name="maintenanceExecutionStartOn"></param>
+        /// <param name="maintenanceExecutionEndOn"></param>
+        /// <param name="maintenanceAvailableScheduleMinOn"> The min time the maintenance can be rescheduled. </param>
+        /// <param name="maintenanceAvailableScheduleMaxOn"> The max time the maintenance can be rescheduled. </param>
+        /// <param name="maintenanceTitle"> The maintenance title. </param>
+        /// <param name="maintenanceDescription"> The maintenance description. </param>
+        /// <param name="provisioningState"> Provisioning state of the Maintenance. </param>
+        /// <returns> A new <see cref="FlexibleServers.MySqlFlexibleServerMaintenanceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static MySqlFlexibleServerMaintenanceData MySqlFlexibleServerMaintenanceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, MySqlFlexibleServerMaintenanceType? maintenanceType, MySqlFlexibleServerMaintenanceState? maintenanceState, DateTimeOffset? maintenanceStartOn, DateTimeOffset? maintenanceEndOn, DateTimeOffset? maintenanceExecutionStartOn, DateTimeOffset? maintenanceExecutionEndOn, DateTimeOffset? maintenanceAvailableScheduleMinOn, DateTimeOffset? maintenanceAvailableScheduleMaxOn, string maintenanceTitle, string maintenanceDescription, MySqlFlexibleServerMaintenanceProvisioningState? provisioningState)
+        {
+            return new MySqlFlexibleServerMaintenanceData(maintenanceType is null && maintenanceState is null && maintenanceAvailableScheduleMinOn is null && maintenanceAvailableScheduleMaxOn is null && maintenanceTitle is null && maintenanceDescription is null && provisioningState is null ? default : new MaintenanceProperties(
+                maintenanceType,
+                maintenanceState,
+                default,
+                default,
+                default,
+                default,
+                maintenanceAvailableScheduleMinOn,
+                maintenanceAvailableScheduleMaxOn,
+                maintenanceTitle,
+                maintenanceDescription,
+                provisioningState,
+                default), name, default);
         }
     }
 }

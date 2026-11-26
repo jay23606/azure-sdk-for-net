@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.Models;
 using Azure.ResourceManager.Peering.Models;
 
@@ -25,20 +24,21 @@ namespace Azure.ResourceManager.Peering
         }
 
         /// <summary> Initializes a new instance of <see cref="ConnectionMonitorTestData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The properties that define a Connection Monitor Test. </param>
+        /// <param name="name"> The name of the connection monitor test. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ConnectionMonitorTestData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ConnectionMonitorTestProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal ConnectionMonitorTestData(ConnectionMonitorTestProperties properties, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The properties that define a Connection Monitor Test. </summary>
         internal ConnectionMonitorTestProperties Properties { get; set; }
+
+        /// <summary> The name of the connection monitor test. </summary>
+        public string Name { get; }
 
         /// <summary> The Connection Monitor test source agent. </summary>
         public string SourceAgent
