@@ -24,6 +24,19 @@ namespace Azure.ResourceManager.Hci
         {
         }
 
+        /// <summary> Initializes a new instance of <see cref="HciClusterUpdateRunData"/>. </summary>
+        /// <param name="properties"> Describes Update Run Properties. </param>
+        /// <param name="updateRunName"> The name of the Update Run. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
+        internal HciClusterUpdateRunData(UpdateRunProperties properties, string updateRunName, AzureLocation? location, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        {
+            Properties = properties;
+            UpdateRunName = updateRunName;
+            Location = location;
+            _additionalBinaryDataProperties = additionalBinaryDataProperties;
+        }
+
         /// <summary> Describes Update Run Properties. </summary>
         [WirePath("properties")]
         internal UpdateRunProperties Properties { get; set; }

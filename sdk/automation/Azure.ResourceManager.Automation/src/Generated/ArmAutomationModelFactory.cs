@@ -20,10 +20,6 @@ namespace Azure.ResourceManager.Automation.Models
     public static partial class ArmAutomationModelFactory
     {
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="updateConfiguration"> update specific properties for the Software update configuration. </param>
         /// <param name="scheduleInfo"> Schedule information for the Software update configuration. </param>
         /// <param name="provisioningState"> Provisioning state for the software update configuration, which only appears in the response. </param>
@@ -33,26 +29,21 @@ namespace Azure.ResourceManager.Automation.Models
         /// <param name="lastModifiedOn"> Last time resource was modified, which only appears in the response. </param>
         /// <param name="lastModifiedBy"> LastModifiedBy property, which only appears in the response. </param>
         /// <param name="tasks"> Tasks information for the Software update configuration. </param>
+        /// <param name="name"> The name of the software update configuration to be created. </param>
         /// <returns> A new <see cref="Automation.SoftwareUpdateConfigurationData"/> instance for mocking. </returns>
-        public static SoftwareUpdateConfigurationData SoftwareUpdateConfigurationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SoftwareUpdateConfigurationSpecificProperties updateConfiguration = default, SoftwareUpdateConfigurationScheduleProperties scheduleInfo = default, string provisioningState = default, AutomationResponseError error = default, DateTimeOffset? createdOn = default, string createdBy = default, DateTimeOffset? lastModifiedOn = default, string lastModifiedBy = default, SoftwareUpdateConfigurationTasks tasks = default)
+        public static SoftwareUpdateConfigurationData SoftwareUpdateConfigurationData(SoftwareUpdateConfigurationSpecificProperties updateConfiguration = default, SoftwareUpdateConfigurationScheduleProperties scheduleInfo = default, string provisioningState = default, AutomationResponseError error = default, DateTimeOffset? createdOn = default, string createdBy = default, DateTimeOffset? lastModifiedOn = default, string lastModifiedBy = default, SoftwareUpdateConfigurationTasks tasks = default, string name = default)
         {
-            return new SoftwareUpdateConfigurationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                updateConfiguration is null && scheduleInfo is null && provisioningState is null && error is null && createdOn is null && createdBy is null && lastModifiedOn is null && lastModifiedBy is null && tasks is null ? default : new SoftwareUpdateConfigurationProperties(
-                    updateConfiguration,
-                    scheduleInfo,
-                    provisioningState,
-                    error,
-                    createdOn,
-                    createdBy,
-                    lastModifiedOn,
-                    lastModifiedBy,
-                    tasks,
-                    default),
-                default);
+            return new SoftwareUpdateConfigurationData(updateConfiguration is null && scheduleInfo is null && provisioningState is null && error is null && createdOn is null && createdBy is null && lastModifiedOn is null && lastModifiedBy is null && tasks is null ? default : new SoftwareUpdateConfigurationProperties(
+                updateConfiguration,
+                scheduleInfo,
+                provisioningState,
+                error,
+                createdOn,
+                createdBy,
+                lastModifiedOn,
+                lastModifiedBy,
+                tasks,
+                default), name, default);
         }
 
         /// <summary> Update specific properties of the software update configuration. </summary>
@@ -285,33 +276,24 @@ namespace Azure.ResourceManager.Automation.Models
             return new RawGraphicalRunbookContent(schemaVersion, runbookDefinition, runbookType, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="ip"> Gets or sets the assigned machine IP address. </param>
         /// <param name="registeredOn"> Gets or sets the registration time of the worker machine. </param>
         /// <param name="lastSeenOn"> Last Heartbeat from the Worker. </param>
         /// <param name="vmResourceId"> Azure Resource Manager Id for a virtual machine. </param>
         /// <param name="workerType"> Type of the HybridWorker. </param>
         /// <param name="workerName"> Name of the HybridWorker. </param>
+        /// <param name="name"> The hybrid runbook worker id. </param>
         /// <returns> A new <see cref="Automation.HybridRunbookWorkerData"/> instance for mocking. </returns>
-        public static HybridRunbookWorkerData HybridRunbookWorkerData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string ip = default, DateTimeOffset? registeredOn = default, DateTimeOffset? lastSeenOn = default, ResourceIdentifier vmResourceId = default, HybridWorkerType? workerType = default, string workerName = default)
+        public static HybridRunbookWorkerData HybridRunbookWorkerData(string ip = default, DateTimeOffset? registeredOn = default, DateTimeOffset? lastSeenOn = default, ResourceIdentifier vmResourceId = default, HybridWorkerType? workerType = default, string workerName = default, string name = default)
         {
-            return new HybridRunbookWorkerData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                ip is null && registeredOn is null && lastSeenOn is null && vmResourceId is null && workerType is null && workerName is null ? default : new HybridRunbookWorkerProperties(
-                    ip,
-                    registeredOn,
-                    lastSeenOn,
-                    vmResourceId,
-                    workerType,
-                    workerName,
-                    default),
-                default);
+            return new HybridRunbookWorkerData(ip is null && registeredOn is null && lastSeenOn is null && vmResourceId is null && workerType is null && workerName is null ? default : new HybridRunbookWorkerProperties(
+                ip,
+                registeredOn,
+                lastSeenOn,
+                vmResourceId,
+                workerType,
+                workerName,
+                default), name, default);
         }
 
         /// <param name="vmResourceId"> Azure Resource Manager Id for a virtual machine. </param>
@@ -330,10 +312,6 @@ namespace Azure.ResourceManager.Automation.Models
             return new HybridRunbookWorkerMoveContent(hybridRunbookWorkerGroupName, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="isGlobal"> Gets or sets the isGlobal flag of the module. </param>
@@ -347,17 +325,14 @@ namespace Azure.ResourceManager.Automation.Models
         /// <param name="lastModifiedOn"> Gets or sets the last modified time. </param>
         /// <param name="description"> Gets or sets the description. </param>
         /// <param name="isComposite"> Gets or sets type of module, if its composite or not. </param>
+        /// <param name="name"> The module name. </param>
         /// <param name="eTag"> Gets or sets the etag of the resource. </param>
         /// <returns> A new <see cref="Automation.AutomationModuleData"/> instance for mocking. </returns>
-        public static AutomationModuleData AutomationModuleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, bool? isGlobal = default, string version = default, long? sizeInBytes = default, int? activityCount = default, AutomationModuleProvisioningState? moduleProvisioningState = default, AutomationContentLink contentLink = default, AutomationModuleErrorInfo error = default, DateTimeOffset? createdOn = default, DateTimeOffset? lastModifiedOn = default, string description = default, bool? isComposite = default, ETag? eTag = default)
+        public static AutomationModuleData AutomationModuleData(IDictionary<string, string> tags = default, AzureLocation location = default, bool? isGlobal = default, string version = default, long? sizeInBytes = default, int? activityCount = default, AutomationModuleProvisioningState? moduleProvisioningState = default, AutomationContentLink contentLink = default, AutomationModuleErrorInfo error = default, DateTimeOffset? createdOn = default, DateTimeOffset? lastModifiedOn = default, string description = default, bool? isComposite = default, string name = default, ETag? eTag = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new AutomationModuleData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 isGlobal is null && version is null && sizeInBytes is null && activityCount is null && moduleProvisioningState is null && contentLink is null && error is null && createdOn is null && lastModifiedOn is null && description is null && isComposite is null ? default : new ModuleProperties(
@@ -373,6 +348,7 @@ namespace Azure.ResourceManager.Automation.Models
                     description,
                     isComposite,
                     default),
+                name,
                 eTag,
                 default);
         }
@@ -425,30 +401,19 @@ namespace Azure.ResourceManager.Automation.Models
             return new AutomationPythonPackagePatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="defaultPackages"> List of Default packages for Environment. </param>
         /// <param name="description"> Gets or sets the description. </param>
         /// <param name="language"> Language of Runtime Environment. </param>
         /// <param name="version"> Version of Language. </param>
+        /// <param name="name"> The name of the Runtime Environment. </param>
         /// <returns> A new <see cref="Automation.AutomationRuntimeEnvironmentData"/> instance for mocking. </returns>
-        public static AutomationRuntimeEnvironmentData AutomationRuntimeEnvironmentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, IDictionary<string, string> defaultPackages = default, string description = default, string language = default, string version = default)
+        public static AutomationRuntimeEnvironmentData AutomationRuntimeEnvironmentData(IDictionary<string, string> tags = default, AzureLocation location = default, IDictionary<string, string> defaultPackages = default, string description = default, string language = default, string version = default, string name = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new AutomationRuntimeEnvironmentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                language is null && version is null && defaultPackages is null && description is null ? default : new AutomationRuntimeEnvironmentProperties(language is null && version is null ? default : new RuntimeProperties(language, version, default), defaultPackages ?? new ChangeTrackingDictionary<string, string>(), description, default),
-                default);
+            return new AutomationRuntimeEnvironmentData(tags ?? new ChangeTrackingDictionary<string, string>(), location, language is null && version is null && defaultPackages is null && description is null ? default : new AutomationRuntimeEnvironmentProperties(language is null && version is null ? default : new RuntimeProperties(language, version, default), defaultPackages ?? new ChangeTrackingDictionary<string, string>(), description, default), name, default);
         }
 
         /// <param name="defaultPackages"> List of Default packages for Environment. </param>
@@ -459,23 +424,14 @@ namespace Azure.ResourceManager.Automation.Models
             return new AutomationRuntimeEnvironmentPatch(defaultPackages is null ? default : new RuntimeEnvironmentUpdateProperties(defaultPackages ?? new ChangeTrackingDictionary<string, string>(), default), systemData, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="groupIds"> Gets the groupIds. </param>
         /// <param name="connectionState"> Connection State of the Private Endpoint Connection. </param>
         /// <param name="privateEndpointId"> Resource id of the private endpoint. </param>
+        /// <param name="name"> The name of the private endpoint connection. </param>
         /// <returns> A new <see cref="Automation.AutomationPrivateEndpointConnectionData"/> instance for mocking. </returns>
-        public static AutomationPrivateEndpointConnectionData AutomationPrivateEndpointConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<string> groupIds = default, AutomationPrivateLinkServiceConnectionStateProperty connectionState = default, ResourceIdentifier privateEndpointId = default)
+        public static AutomationPrivateEndpointConnectionData AutomationPrivateEndpointConnectionData(IEnumerable<string> groupIds = default, AutomationPrivateLinkServiceConnectionStateProperty connectionState = default, ResourceIdentifier privateEndpointId = default, string name = default)
         {
-            return new AutomationPrivateEndpointConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                privateEndpointId is null && groupIds is null && connectionState is null ? default : new PrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpointProperty(privateEndpointId, default), (groupIds ?? new ChangeTrackingList<string>()).ToList(), connectionState, default),
-                default);
+            return new AutomationPrivateEndpointConnectionData(privateEndpointId is null && groupIds is null && connectionState is null ? default : new PrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpointProperty(privateEndpointId, default), (groupIds ?? new ChangeTrackingList<string>()).ToList(), connectionState, default), name, default);
         }
 
         /// <summary> Connection State of the Private Endpoint Connection. </summary>
@@ -488,10 +444,6 @@ namespace Azure.ResourceManager.Automation.Models
             return new AutomationPrivateLinkServiceConnectionStateProperty(status, description, actionsRequired, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="sku"> Gets or sets the SKU of account. </param>
@@ -505,18 +457,15 @@ namespace Azure.ResourceManager.Automation.Models
         /// <param name="isPublicNetworkAccessAllowed"> Indicates whether traffic on the non-ARM endpoint (Webhook/Agent) is allowed from the public internet. </param>
         /// <param name="isLocalAuthDisabled"> Indicates whether requests using non-AAD authentication are blocked. </param>
         /// <param name="automationHybridServiceUri"> URL of automation hybrid service which is used for hybrid worker on-boarding. </param>
+        /// <param name="name"> The name of the automation account. </param>
         /// <param name="eTag"> Gets or sets the etag of the resource. </param>
         /// <param name="identity"> Identity for the resource. </param>
         /// <returns> A new <see cref="Automation.AutomationAccountData"/> instance for mocking. </returns>
-        public static AutomationAccountData AutomationAccountData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, AutomationSku sku = default, string lastModifiedBy = default, AutomationAccountState? state = default, DateTimeOffset? createdOn = default, DateTimeOffset? lastModifiedOn = default, string description = default, AutomationEncryptionProperties encryption = default, IEnumerable<AutomationPrivateEndpointConnectionData> privateEndpointConnections = default, bool? isPublicNetworkAccessAllowed = default, bool? isLocalAuthDisabled = default, Uri automationHybridServiceUri = default, ETag? eTag = default, ManagedServiceIdentity identity = default)
+        public static AutomationAccountData AutomationAccountData(IDictionary<string, string> tags = default, AzureLocation location = default, AutomationSku sku = default, string lastModifiedBy = default, AutomationAccountState? state = default, DateTimeOffset? createdOn = default, DateTimeOffset? lastModifiedOn = default, string description = default, AutomationEncryptionProperties encryption = default, IEnumerable<AutomationPrivateEndpointConnectionData> privateEndpointConnections = default, bool? isPublicNetworkAccessAllowed = default, bool? isLocalAuthDisabled = default, Uri automationHybridServiceUri = default, string name = default, ETag? eTag = default, ManagedServiceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new AutomationAccountData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 sku is null && lastModifiedBy is null && state is null && createdOn is null && lastModifiedOn is null && description is null && encryption is null && privateEndpointConnections is null && isPublicNetworkAccessAllowed is null && isLocalAuthDisabled is null && automationHybridServiceUri is null ? default : new AutomationAccountProperties(
@@ -532,6 +481,7 @@ namespace Azure.ResourceManager.Automation.Models
                     isLocalAuthDisabled,
                     automationHybridServiceUri,
                     default),
+                name,
                 eTag,
                 identity,
                 default);
@@ -911,10 +861,6 @@ namespace Azure.ResourceManager.Automation.Models
             return new SoftwareUpdateConfigurationRunTaskProperties(status, source, jobId, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="isEnabled"> Gets or sets the value of the enabled flag of the webhook. </param>
         /// <param name="uri"> Gets or sets the webhook uri. </param>
         /// <param name="expireOn"> Gets or sets the expiry time. </param>
@@ -926,28 +872,23 @@ namespace Azure.ResourceManager.Automation.Models
         /// <param name="lastModifiedBy"> Details of the user who last modified the Webhook. </param>
         /// <param name="description"> Gets or sets the description. </param>
         /// <param name="runbookName"> Gets or sets the name of the runbook. </param>
+        /// <param name="name"> The webhook name. </param>
         /// <returns> A new <see cref="Automation.AutomationWebhookData"/> instance for mocking. </returns>
-        public static AutomationWebhookData AutomationWebhookData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, bool? isEnabled = default, Uri uri = default, DateTimeOffset? expireOn = default, DateTimeOffset? lastInvokedOn = default, IDictionary<string, string> parameters = default, string runOn = default, DateTimeOffset? createdOn = default, DateTimeOffset? lastModifiedOn = default, string lastModifiedBy = default, string description = default, string runbookName = default)
+        public static AutomationWebhookData AutomationWebhookData(bool? isEnabled = default, Uri uri = default, DateTimeOffset? expireOn = default, DateTimeOffset? lastInvokedOn = default, IDictionary<string, string> parameters = default, string runOn = default, DateTimeOffset? createdOn = default, DateTimeOffset? lastModifiedOn = default, string lastModifiedBy = default, string description = default, string runbookName = default, string name = default)
         {
-            return new AutomationWebhookData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                isEnabled is null && uri is null && expireOn is null && lastInvokedOn is null && parameters is null && runbookName is null && runOn is null && createdOn is null && lastModifiedOn is null && lastModifiedBy is null && description is null ? default : new WebhookProperties(
-                    isEnabled,
-                    uri,
-                    expireOn,
-                    lastInvokedOn,
-                    parameters ?? new ChangeTrackingDictionary<string, string>(),
-                    runbookName is null ? default : new RunbookAssociationProperty(runbookName, default),
-                    runOn,
-                    createdOn,
-                    lastModifiedOn,
-                    lastModifiedBy,
-                    description,
-                    default),
-                default);
+            return new AutomationWebhookData(isEnabled is null && uri is null && expireOn is null && lastInvokedOn is null && parameters is null && runbookName is null && runOn is null && createdOn is null && lastModifiedOn is null && lastModifiedBy is null && description is null ? default : new WebhookProperties(
+                isEnabled,
+                uri,
+                expireOn,
+                lastInvokedOn,
+                parameters ?? new ChangeTrackingDictionary<string, string>(),
+                runbookName is null ? default : new RunbookAssociationProperty(runbookName, default),
+                runOn,
+                createdOn,
+                lastModifiedOn,
+                lastModifiedBy,
+                description,
+                default), name, default);
         }
 
         /// <param name="name"> Gets or sets the name of the webhook. </param>
@@ -961,41 +902,32 @@ namespace Azure.ResourceManager.Automation.Models
             return new AutomationWebhookPatch(name, isEnabled is null && runOn is null && parameters is null && description is null ? default : new WebhookUpdateProperties(isEnabled, runOn, parameters ?? new ChangeTrackingDictionary<string, string>(), description, default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="lastSeenOn"> Gets or sets the last seen time of the node. </param>
         /// <param name="registrationOn"> Gets or sets the registration time of the node. </param>
         /// <param name="ip"> Gets or sets the ip of the node. </param>
         /// <param name="accountId"> Gets or sets the account id of the node. </param>
         /// <param name="status"> Gets or sets the status of the node. </param>
         /// <param name="nodeId"> Gets or sets the node id. </param>
-        /// <param name="etag"> Gets or sets the etag of the resource. </param>
+        /// <param name="eTag"> Gets or sets the etag of the resource. </param>
         /// <param name="totalCount"> Gets the total number of records matching filter criteria. </param>
         /// <param name="extensionHandler"> Gets or sets the list of extensionHandler properties for a Node. </param>
         /// <param name="namePropertiesNodeConfigurationName"> Gets or sets the name of the dsc node configuration. </param>
+        /// <param name="name"> The node id. </param>
         /// <returns> A new <see cref="Automation.DscNodeData"/> instance for mocking. </returns>
-        public static DscNodeData DscNodeData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DateTimeOffset? lastSeenOn = default, DateTimeOffset? registrationOn = default, string ip = default, string accountId = default, string status = default, string nodeId = default, ETag? etag = default, int? totalCount = default, IEnumerable<DscNodeExtensionHandlerAssociationProperty> extensionHandler = default, string namePropertiesNodeConfigurationName = default)
+        public static DscNodeData DscNodeData(DateTimeOffset? lastSeenOn = default, DateTimeOffset? registrationOn = default, string ip = default, string accountId = default, string status = default, string nodeId = default, ETag? eTag = default, int? totalCount = default, IEnumerable<DscNodeExtensionHandlerAssociationProperty> extensionHandler = default, string namePropertiesNodeConfigurationName = default, string name = default)
         {
-            return new DscNodeData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                lastSeenOn is null && registrationOn is null && ip is null && accountId is null && namePropertiesNodeConfigurationName is null && status is null && nodeId is null && etag is null && totalCount is null && extensionHandler is null ? default : new DscNodeProperties(
-                    lastSeenOn,
-                    registrationOn,
-                    ip,
-                    accountId,
-                    namePropertiesNodeConfigurationName is null ? default : new DscNodeConfigurationAssociationProperty(namePropertiesNodeConfigurationName, default),
-                    status,
-                    nodeId,
-                    etag,
-                    totalCount,
-                    (extensionHandler ?? new ChangeTrackingList<DscNodeExtensionHandlerAssociationProperty>()).ToList(),
-                    default),
-                default);
+            return new DscNodeData(lastSeenOn is null && registrationOn is null && ip is null && accountId is null && namePropertiesNodeConfigurationName is null && status is null && nodeId is null && eTag is null && totalCount is null && extensionHandler is null ? default : new DscNodeProperties(
+                lastSeenOn,
+                registrationOn,
+                ip,
+                accountId,
+                namePropertiesNodeConfigurationName is null ? default : new DscNodeConfigurationAssociationProperty(namePropertiesNodeConfigurationName, default),
+                status,
+                nodeId,
+                eTag,
+                totalCount,
+                (extensionHandler ?? new ChangeTrackingList<DscNodeExtensionHandlerAssociationProperty>()).ToList(),
+                default), name, default);
         }
 
         /// <summary> The dsc extensionHandler property associated with the node. </summary>
@@ -1146,33 +1078,24 @@ namespace Azure.ResourceManager.Automation.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="thumbprintString"> Gets the thumbprint of the certificate. </param>
         /// <param name="expireOn"> Gets the expiry time of the certificate. </param>
         /// <param name="isExportable"> Gets the is exportable flag of the certificate. </param>
         /// <param name="createdOn"> Gets the creation time. </param>
         /// <param name="lastModifiedOn"> Gets the last modified time. </param>
         /// <param name="description"> Gets or sets the description. </param>
+        /// <param name="name"> The name of certificate. </param>
         /// <returns> A new <see cref="Automation.AutomationCertificateData"/> instance for mocking. </returns>
-        public static AutomationCertificateData AutomationCertificateData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string thumbprintString = default, DateTimeOffset? expireOn = default, bool? isExportable = default, DateTimeOffset? createdOn = default, DateTimeOffset? lastModifiedOn = default, string description = default)
+        public static AutomationCertificateData AutomationCertificateData(string thumbprintString = default, DateTimeOffset? expireOn = default, bool? isExportable = default, DateTimeOffset? createdOn = default, DateTimeOffset? lastModifiedOn = default, string description = default, string name = default)
         {
-            return new AutomationCertificateData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                thumbprintString is null && expireOn is null && isExportable is null && createdOn is null && lastModifiedOn is null && description is null ? default : new CertificateProperties(
-                    thumbprintString,
-                    expireOn,
-                    isExportable,
-                    createdOn,
-                    lastModifiedOn,
-                    description,
-                    default),
-                default);
+            return new AutomationCertificateData(thumbprintString is null && expireOn is null && isExportable is null && createdOn is null && lastModifiedOn is null && description is null ? default : new CertificateProperties(
+                thumbprintString,
+                expireOn,
+                isExportable,
+                createdOn,
+                lastModifiedOn,
+                description,
+                default), name, default);
         }
 
         /// <param name="name"> Gets or sets the name of the certificate. </param>
@@ -1194,31 +1117,22 @@ namespace Azure.ResourceManager.Automation.Models
             return new AutomationCertificatePatch(name, description is null ? default : new CertificateUpdateProperties(description, default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="fieldDefinitionValues"> Gets the field definition values of the connection. </param>
         /// <param name="createdOn"> Gets the creation time. </param>
         /// <param name="lastModifiedOn"> Gets the last modified time. </param>
         /// <param name="description"> Gets or sets the description. </param>
         /// <param name="connectionTypeName"> Gets or sets the name of the connection type. </param>
+        /// <param name="name"> The name of connection. </param>
         /// <returns> A new <see cref="Automation.AutomationConnectionData"/> instance for mocking. </returns>
-        public static AutomationConnectionData AutomationConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IReadOnlyDictionary<string, string> fieldDefinitionValues = default, DateTimeOffset? createdOn = default, DateTimeOffset? lastModifiedOn = default, string description = default, string connectionTypeName = default)
+        public static AutomationConnectionData AutomationConnectionData(IReadOnlyDictionary<string, string> fieldDefinitionValues = default, DateTimeOffset? createdOn = default, DateTimeOffset? lastModifiedOn = default, string description = default, string connectionTypeName = default, string name = default)
         {
-            return new AutomationConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                connectionTypeName is null && fieldDefinitionValues is null && createdOn is null && lastModifiedOn is null && description is null ? default : new ConnectionProperties(
-                    connectionTypeName is null ? default : new ConnectionTypeAssociationProperty(connectionTypeName, default),
-                    fieldDefinitionValues ?? new ChangeTrackingDictionary<string, string>(),
-                    createdOn,
-                    lastModifiedOn,
-                    description,
-                    default),
-                default);
+            return new AutomationConnectionData(connectionTypeName is null && fieldDefinitionValues is null && createdOn is null && lastModifiedOn is null && description is null ? default : new ConnectionProperties(
+                connectionTypeName is null ? default : new ConnectionTypeAssociationProperty(connectionTypeName, default),
+                fieldDefinitionValues ?? new ChangeTrackingDictionary<string, string>(),
+                createdOn,
+                lastModifiedOn,
+                description,
+                default), name, default);
         }
 
         /// <summary> The connection type property associated with the entity. </summary>
@@ -1248,31 +1162,22 @@ namespace Azure.ResourceManager.Automation.Models
             return new AutomationConnectionPatch(name, description is null && fieldDefinitionValues is null ? default : new ConnectionUpdateProperties(description, fieldDefinitionValues ?? new ChangeTrackingDictionary<string, string>(), default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="isGlobal"> Gets or sets a Boolean value to indicate if the connection type is global. </param>
         /// <param name="fieldDefinitions"> Gets the field definitions of the connection type. </param>
         /// <param name="createdOn"> Gets the creation time. </param>
         /// <param name="lastModifiedOn"> Gets or sets the last modified time. </param>
         /// <param name="description"> Gets or sets the description. </param>
+        /// <param name="name"> The name of connection type. </param>
         /// <returns> A new <see cref="Automation.AutomationConnectionTypeData"/> instance for mocking. </returns>
-        public static AutomationConnectionTypeData AutomationConnectionTypeData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, bool? isGlobal = default, IReadOnlyDictionary<string, AutomationConnectionFieldDefinition> fieldDefinitions = default, DateTimeOffset? createdOn = default, DateTimeOffset? lastModifiedOn = default, string description = default)
+        public static AutomationConnectionTypeData AutomationConnectionTypeData(bool? isGlobal = default, IReadOnlyDictionary<string, AutomationConnectionFieldDefinition> fieldDefinitions = default, DateTimeOffset? createdOn = default, DateTimeOffset? lastModifiedOn = default, string description = default, string name = default)
         {
-            return new AutomationConnectionTypeData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                isGlobal is null && fieldDefinitions is null && createdOn is null && lastModifiedOn is null && description is null ? default : new ConnectionTypeProperties(
-                    isGlobal,
-                    fieldDefinitions ?? new ChangeTrackingDictionary<string, AutomationConnectionFieldDefinition>(),
-                    createdOn,
-                    lastModifiedOn,
-                    description,
-                    default),
-                default);
+            return new AutomationConnectionTypeData(isGlobal is null && fieldDefinitions is null && createdOn is null && lastModifiedOn is null && description is null ? default : new ConnectionTypeProperties(
+                isGlobal,
+                fieldDefinitions ?? new ChangeTrackingDictionary<string, AutomationConnectionFieldDefinition>(),
+                createdOn,
+                lastModifiedOn,
+                description,
+                default), name, default);
         }
 
         /// <summary> Definition of the connection fields. </summary>
@@ -1294,24 +1199,15 @@ namespace Azure.ResourceManager.Automation.Models
             return new AutomationConnectionTypeCreateOrUpdateContent(name, isGlobal is null && fieldDefinitions is null ? default : new ConnectionTypeCreateOrUpdateProperties(isGlobal, fieldDefinitions ?? new ChangeTrackingDictionary<string, AutomationConnectionFieldDefinition>(), default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="userName"> Gets the user name of the credential. </param>
         /// <param name="createdOn"> Gets the creation time. </param>
         /// <param name="lastModifiedOn"> Gets the last modified time. </param>
         /// <param name="description"> Gets or sets the description. </param>
+        /// <param name="name"> The name of credential. </param>
         /// <returns> A new <see cref="Automation.AutomationCredentialData"/> instance for mocking. </returns>
-        public static AutomationCredentialData AutomationCredentialData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string userName = default, DateTimeOffset? createdOn = default, DateTimeOffset? lastModifiedOn = default, string description = default)
+        public static AutomationCredentialData AutomationCredentialData(string userName = default, DateTimeOffset? createdOn = default, DateTimeOffset? lastModifiedOn = default, string description = default, string name = default)
         {
-            return new AutomationCredentialData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                userName is null && createdOn is null && lastModifiedOn is null && description is null ? default : new CredentialProperties(userName, createdOn, lastModifiedOn, description, default),
-                default);
+            return new AutomationCredentialData(userName is null && createdOn is null && lastModifiedOn is null && description is null ? default : new CredentialProperties(userName, createdOn, lastModifiedOn, description, default), name, default);
         }
 
         /// <param name="name"> Gets or sets the name of the credential. </param>
@@ -1334,10 +1230,6 @@ namespace Azure.ResourceManager.Automation.Models
             return new AutomationCredentialPatch(name, userName is null && password is null && description is null ? default : new CredentialUpdateProperties(userName, password, description, default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="provisioningState"> Gets or sets the provisioning state of the configuration. </param>
@@ -1350,17 +1242,14 @@ namespace Azure.ResourceManager.Automation.Models
         /// <param name="lastModifiedOn"> Gets or sets the last modified time. </param>
         /// <param name="nodeConfigurationCount"> Gets the number of compiled node configurations. </param>
         /// <param name="description"> Gets or sets the description. </param>
+        /// <param name="name"> The configuration name. </param>
         /// <param name="eTag"> Gets or sets the etag of the resource. </param>
         /// <returns> A new <see cref="Automation.DscConfigurationData"/> instance for mocking. </returns>
-        public static DscConfigurationData DscConfigurationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, DscConfigurationProvisioningState? provisioningState = default, int? jobCount = default, IDictionary<string, DscConfigurationParameterDefinition> parameters = default, AutomationContentSource source = default, DscConfigurationState? state = default, bool? isLogVerboseEnabled = default, DateTimeOffset? createdOn = default, DateTimeOffset? lastModifiedOn = default, int? nodeConfigurationCount = default, string description = default, ETag? eTag = default)
+        public static DscConfigurationData DscConfigurationData(IDictionary<string, string> tags = default, AzureLocation location = default, DscConfigurationProvisioningState? provisioningState = default, int? jobCount = default, IDictionary<string, DscConfigurationParameterDefinition> parameters = default, AutomationContentSource source = default, DscConfigurationState? state = default, bool? isLogVerboseEnabled = default, DateTimeOffset? createdOn = default, DateTimeOffset? lastModifiedOn = default, int? nodeConfigurationCount = default, string description = default, string name = default, ETag? eTag = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new DscConfigurationData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 provisioningState is null && jobCount is null && parameters is null && source is null && state is null && isLogVerboseEnabled is null && createdOn is null && lastModifiedOn is null && nodeConfigurationCount is null && description is null ? default : new DscConfigurationProperties(
@@ -1375,6 +1264,7 @@ namespace Azure.ResourceManager.Automation.Models
                     nodeConfigurationCount,
                     description,
                     default),
+                name,
                 eTag,
                 default);
         }
@@ -1444,33 +1334,24 @@ namespace Azure.ResourceManager.Automation.Models
                 default), name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="lastModifiedOn"> Gets or sets the last modified time. </param>
         /// <param name="createdOn"> Gets or sets creation time. </param>
         /// <param name="source"> Source of node configuration. </param>
         /// <param name="nodeCount"> Number of nodes with this node configuration assigned. </param>
         /// <param name="isIncrementNodeConfigurationBuildRequired"> If a new build version of NodeConfiguration is required. </param>
         /// <param name="configurationName"> Gets or sets the name of the Dsc configuration. </param>
+        /// <param name="name"> The Dsc node configuration name. </param>
         /// <returns> A new <see cref="Automation.DscNodeConfigurationData"/> instance for mocking. </returns>
-        public static DscNodeConfigurationData DscNodeConfigurationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DateTimeOffset? lastModifiedOn = default, DateTimeOffset? createdOn = default, string source = default, long? nodeCount = default, bool? isIncrementNodeConfigurationBuildRequired = default, string configurationName = default)
+        public static DscNodeConfigurationData DscNodeConfigurationData(DateTimeOffset? lastModifiedOn = default, DateTimeOffset? createdOn = default, string source = default, long? nodeCount = default, bool? isIncrementNodeConfigurationBuildRequired = default, string configurationName = default, string name = default)
         {
-            return new DscNodeConfigurationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                lastModifiedOn is null && createdOn is null && configurationName is null && source is null && nodeCount is null && isIncrementNodeConfigurationBuildRequired is null ? default : new DscNodeConfigurationProperties(
-                    lastModifiedOn,
-                    createdOn,
-                    configurationName is null ? default : new DscConfigurationAssociationProperty(configurationName, default),
-                    source,
-                    nodeCount,
-                    isIncrementNodeConfigurationBuildRequired,
-                    default),
-                default);
+            return new DscNodeConfigurationData(lastModifiedOn is null && createdOn is null && configurationName is null && source is null && nodeCount is null && isIncrementNodeConfigurationBuildRequired is null ? default : new DscNodeConfigurationProperties(
+                lastModifiedOn,
+                createdOn,
+                configurationName is null ? default : new DscConfigurationAssociationProperty(configurationName, default),
+                source,
+                nodeCount,
+                isIncrementNodeConfigurationBuildRequired,
+                default), name, default);
         }
 
         /// <summary> The Dsc configuration property associated with the entity. </summary>
@@ -1494,22 +1375,13 @@ namespace Azure.ResourceManager.Automation.Models
             return new DscNodeConfigurationCreateOrUpdateContent(source is null && configurationName is null && isIncrementNodeConfigurationBuildRequired is null ? default : new DscNodeConfigurationCreateOrUpdateParametersProperties(source, new DscConfigurationAssociationProperty(configurationName, default), isIncrementNodeConfigurationBuildRequired, default), name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="groupType"> Type of the HybridWorkerGroup. </param>
         /// <param name="credentialName"> Gets or sets the name of the credential. </param>
+        /// <param name="name"> The hybrid runbook worker group name. </param>
         /// <returns> A new <see cref="Automation.HybridRunbookWorkerGroupData"/> instance for mocking. </returns>
-        public static HybridRunbookWorkerGroupData HybridRunbookWorkerGroupData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, HybridWorkerGroup? groupType = default, string credentialName = default)
+        public static HybridRunbookWorkerGroupData HybridRunbookWorkerGroupData(HybridWorkerGroup? groupType = default, string credentialName = default, string name = default)
         {
-            return new HybridRunbookWorkerGroupData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                groupType is null && credentialName is null ? default : new HybridRunbookWorkerGroupProperties(groupType, credentialName is null ? default : new RunAsCredentialAssociationProperty(credentialName, default), default),
-                default);
+            return new HybridRunbookWorkerGroupData(groupType is null && credentialName is null ? default : new HybridRunbookWorkerGroupProperties(groupType, credentialName is null ? default : new RunAsCredentialAssociationProperty(credentialName, default), default), name, default);
         }
 
         /// <param name="credentialName"> Gets or sets the name of the credential. </param>
@@ -1540,31 +1412,22 @@ namespace Azure.ResourceManager.Automation.Models
                 default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="jobScheduleId"> Gets or sets the id of job schedule. </param>
         /// <param name="runOn"> Gets or sets the hybrid worker group that the scheduled job should run on. </param>
         /// <param name="parameters"> Gets or sets the parameters of the job schedule. </param>
         /// <param name="scheduleName"> Gets or sets the name of the Schedule. </param>
         /// <param name="runbookName"> Gets or sets the name of the runbook. </param>
+        /// <param name="name"> The job schedule name. </param>
         /// <returns> A new <see cref="Automation.AutomationJobScheduleData"/> instance for mocking. </returns>
-        public static AutomationJobScheduleData AutomationJobScheduleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, Guid? jobScheduleId = default, string runOn = default, IDictionary<string, string> parameters = default, string scheduleName = default, string runbookName = default)
+        public static AutomationJobScheduleData AutomationJobScheduleData(Guid? jobScheduleId = default, string runOn = default, IDictionary<string, string> parameters = default, string scheduleName = default, string runbookName = default, Guid name = default)
         {
-            return new AutomationJobScheduleData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                jobScheduleId is null && scheduleName is null && runbookName is null && runOn is null && parameters is null ? default : new JobScheduleProperties(
-                    jobScheduleId,
-                    scheduleName is null ? default : new ScheduleAssociationProperty(scheduleName, default),
-                    runbookName is null ? default : new RunbookAssociationProperty(runbookName, default),
-                    runOn,
-                    parameters ?? new ChangeTrackingDictionary<string, string>(),
-                    default),
-                default);
+            return new AutomationJobScheduleData(jobScheduleId is null && scheduleName is null && runbookName is null && runOn is null && parameters is null ? default : new JobScheduleProperties(
+                jobScheduleId,
+                scheduleName is null ? default : new ScheduleAssociationProperty(scheduleName, default),
+                runbookName is null ? default : new RunbookAssociationProperty(runbookName, default),
+                runOn,
+                parameters ?? new ChangeTrackingDictionary<string, string>(),
+                default), name, default);
         }
 
         /// <summary> The schedule property associated with the entity. </summary>
@@ -1688,10 +1551,6 @@ namespace Azure.ResourceManager.Automation.Models
             return new AutomationActivityOutputType(name, activityOutputType, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="isDefault"> Gets or sets the isGlobal flag of the package. </param>
@@ -1701,28 +1560,21 @@ namespace Azure.ResourceManager.Automation.Models
         /// <param name="contentLink"> Gets or sets the contentLink of the Package. </param>
         /// <param name="error"> Gets or sets the error info of the Package. </param>
         /// <param name="resourceSystemData"> Metadata pertaining to creation and last modification of the resource. </param>
+        /// <param name="name"> The Package name. </param>
         /// <returns> A new <see cref="Automation.AutomationPackageData"/> instance for mocking. </returns>
-        public static AutomationPackageData AutomationPackageData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, bool? isDefault = default, string version = default, long? sizeInBytes = default, AutomationPackageProvisioningState? provisioningState = default, AutomationContentLink contentLink = default, AutomationPackageErrorInfo error = default, SystemData resourceSystemData = default)
+        public static AutomationPackageData AutomationPackageData(IDictionary<string, string> tags = default, AzureLocation location = default, bool? isDefault = default, string version = default, long? sizeInBytes = default, AutomationPackageProvisioningState? provisioningState = default, AutomationContentLink contentLink = default, AutomationPackageErrorInfo error = default, SystemData resourceSystemData = default, string name = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new AutomationPackageData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                isDefault is null && version is null && sizeInBytes is null && provisioningState is null && contentLink is null && error is null && resourceSystemData is null ? default : new PackageProperties(
-                    isDefault,
-                    version,
-                    sizeInBytes,
-                    provisioningState,
-                    contentLink,
-                    error,
-                    resourceSystemData,
-                    default),
-                default);
+            return new AutomationPackageData(tags ?? new ChangeTrackingDictionary<string, string>(), location, isDefault is null && version is null && sizeInBytes is null && provisioningState is null && contentLink is null && error is null && resourceSystemData is null ? default : new PackageProperties(
+                isDefault,
+                version,
+                sizeInBytes,
+                provisioningState,
+                contentLink,
+                error,
+                resourceSystemData,
+                default), name, default);
         }
 
         /// <summary> Definition of the package error info type. </summary>
@@ -1750,10 +1602,6 @@ namespace Azure.ResourceManager.Automation.Models
             return new AutomationPackagePatch(contentLink is null ? default : new PackageUpdateProperties(contentLink, default), trackedResource, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="runtimeEnvironment"> Runtime Environment of the runbook execution. </param>
@@ -1772,17 +1620,14 @@ namespace Azure.ResourceManager.Automation.Models
         /// <param name="createdOn"> Gets or sets the creation time. </param>
         /// <param name="lastModifiedOn"> Gets or sets the last modified time. </param>
         /// <param name="description"> Gets or sets the description. </param>
+        /// <param name="name"> The runbook name. </param>
         /// <param name="eTag"> Gets or sets the etag of the resource. </param>
         /// <returns> A new <see cref="Automation.AutomationRunbookData"/> instance for mocking. </returns>
-        public static AutomationRunbookData AutomationRunbookData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string runtimeEnvironment = default, AutomationRunbookType? runbookType = default, AutomationContentLink publishContentLink = default, RunbookState? state = default, bool? isLogVerboseEnabled = default, bool? isLogProgressEnabled = default, int? logActivityTrace = default, int? jobCount = default, IDictionary<string, RunbookParameterDefinition> parameters = default, IEnumerable<string> outputTypes = default, AutomationRunbookDraft draft = default, RunbookProvisioningState? provisioningState = default, string lastModifiedBy = default, DateTimeOffset? createdOn = default, DateTimeOffset? lastModifiedOn = default, string description = default, ETag? eTag = default)
+        public static AutomationRunbookData AutomationRunbookData(IDictionary<string, string> tags = default, AzureLocation location = default, string runtimeEnvironment = default, AutomationRunbookType? runbookType = default, AutomationContentLink publishContentLink = default, RunbookState? state = default, bool? isLogVerboseEnabled = default, bool? isLogProgressEnabled = default, int? logActivityTrace = default, int? jobCount = default, IDictionary<string, RunbookParameterDefinition> parameters = default, IEnumerable<string> outputTypes = default, AutomationRunbookDraft draft = default, RunbookProvisioningState? provisioningState = default, string lastModifiedBy = default, DateTimeOffset? createdOn = default, DateTimeOffset? lastModifiedOn = default, string description = default, string name = default, ETag? eTag = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new AutomationRunbookData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 runtimeEnvironment is null && runbookType is null && publishContentLink is null && state is null && isLogVerboseEnabled is null && isLogProgressEnabled is null && logActivityTrace is null && jobCount is null && parameters is null && outputTypes is null && draft is null && provisioningState is null && lastModifiedBy is null && createdOn is null && lastModifiedOn is null && description is null ? default : new RunbookProperties(
@@ -1803,6 +1648,7 @@ namespace Azure.ResourceManager.Automation.Models
                     lastModifiedOn,
                     description,
                     default),
+                name,
                 eTag,
                 default);
         }
@@ -1937,10 +1783,6 @@ namespace Azure.ResourceManager.Automation.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="startOn"> Gets or sets the start time of the schedule. </param>
         /// <param name="startInMinutes"> Gets the start time's offset in minutes. </param>
         /// <param name="expireOn"> Gets or sets the end time of the schedule. </param>
@@ -1955,31 +1797,26 @@ namespace Azure.ResourceManager.Automation.Models
         /// <param name="createdOn"> Gets or sets the creation time. </param>
         /// <param name="lastModifiedOn"> Gets or sets the last modified time. </param>
         /// <param name="description"> Gets or sets the description. </param>
+        /// <param name="name"> The schedule name. </param>
         /// <returns> A new <see cref="Automation.AutomationScheduleData"/> instance for mocking. </returns>
-        public static AutomationScheduleData AutomationScheduleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DateTimeOffset? startOn = default, double? startInMinutes = default, DateTimeOffset? expireOn = default, double? expireInMinutes = default, bool? isEnabled = default, DateTimeOffset? nextRunOn = default, double? nextRunInMinutes = default, BinaryData interval = default, AutomationScheduleFrequency? frequency = default, string timeZone = default, AutomationAdvancedSchedule advancedSchedule = default, DateTimeOffset? createdOn = default, DateTimeOffset? lastModifiedOn = default, string description = default)
+        public static AutomationScheduleData AutomationScheduleData(DateTimeOffset? startOn = default, double? startInMinutes = default, DateTimeOffset? expireOn = default, double? expireInMinutes = default, bool? isEnabled = default, DateTimeOffset? nextRunOn = default, double? nextRunInMinutes = default, BinaryData interval = default, AutomationScheduleFrequency? frequency = default, string timeZone = default, AutomationAdvancedSchedule advancedSchedule = default, DateTimeOffset? createdOn = default, DateTimeOffset? lastModifiedOn = default, string description = default, string name = default)
         {
-            return new AutomationScheduleData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                startOn is null && startInMinutes is null && expireOn is null && expireInMinutes is null && isEnabled is null && nextRunOn is null && nextRunInMinutes is null && interval is null && frequency is null && timeZone is null && advancedSchedule is null && createdOn is null && lastModifiedOn is null && description is null ? default : new ScheduleProperties(
-                    startOn,
-                    startInMinutes,
-                    expireOn,
-                    expireInMinutes,
-                    isEnabled,
-                    nextRunOn,
-                    nextRunInMinutes,
-                    interval,
-                    frequency,
-                    timeZone,
-                    advancedSchedule,
-                    createdOn,
-                    lastModifiedOn,
-                    description,
-                    default),
-                default);
+            return new AutomationScheduleData(startOn is null && startInMinutes is null && expireOn is null && expireInMinutes is null && isEnabled is null && nextRunOn is null && nextRunInMinutes is null && interval is null && frequency is null && timeZone is null && advancedSchedule is null && createdOn is null && lastModifiedOn is null && description is null ? default : new ScheduleProperties(
+                startOn,
+                startInMinutes,
+                expireOn,
+                expireInMinutes,
+                isEnabled,
+                nextRunOn,
+                nextRunInMinutes,
+                interval,
+                frequency,
+                timeZone,
+                advancedSchedule,
+                createdOn,
+                lastModifiedOn,
+                description,
+                default), name, default);
         }
 
         /// <param name="name"> Gets or sets the name of the Schedule. </param>
@@ -2013,10 +1850,6 @@ namespace Azure.ResourceManager.Automation.Models
             return new AutomationSchedulePatch(name, description is null && isEnabled is null ? default : new ScheduleUpdateProperties(description, isEnabled, default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="repoUri"> The repo url of the source control. </param>
         /// <param name="branch"> The repo branch of the source control. Include branch as empty string for VsoTfvc. </param>
         /// <param name="folderPath"> The folder path of the source control. </param>
@@ -2026,26 +1859,21 @@ namespace Azure.ResourceManager.Automation.Models
         /// <param name="description"> The description. </param>
         /// <param name="createdOn"> The creation time. </param>
         /// <param name="lastModifiedOn"> The last modified time. </param>
+        /// <param name="name"> The name of source control. </param>
         /// <returns> A new <see cref="Automation.AutomationSourceControlData"/> instance for mocking. </returns>
-        public static AutomationSourceControlData AutomationSourceControlData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, Uri repoUri = default, string branch = default, string folderPath = default, bool? isAutoSyncEnabled = default, bool? isAutoPublishRunbookEnabled = default, SourceControlSourceType? sourceType = default, string description = default, DateTimeOffset? createdOn = default, DateTimeOffset? lastModifiedOn = default)
+        public static AutomationSourceControlData AutomationSourceControlData(Uri repoUri = default, string branch = default, string folderPath = default, bool? isAutoSyncEnabled = default, bool? isAutoPublishRunbookEnabled = default, SourceControlSourceType? sourceType = default, string description = default, DateTimeOffset? createdOn = default, DateTimeOffset? lastModifiedOn = default, string name = default)
         {
-            return new AutomationSourceControlData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                repoUri is null && branch is null && folderPath is null && isAutoSyncEnabled is null && isAutoPublishRunbookEnabled is null && sourceType is null && description is null && createdOn is null && lastModifiedOn is null ? default : new SourceControlProperties(
-                    repoUri,
-                    branch,
-                    folderPath,
-                    isAutoSyncEnabled,
-                    isAutoPublishRunbookEnabled,
-                    sourceType,
-                    description,
-                    createdOn,
-                    lastModifiedOn,
-                    default),
-                default);
+            return new AutomationSourceControlData(repoUri is null && branch is null && folderPath is null && isAutoSyncEnabled is null && isAutoPublishRunbookEnabled is null && sourceType is null && description is null && createdOn is null && lastModifiedOn is null ? default : new SourceControlProperties(
+                repoUri,
+                branch,
+                folderPath,
+                isAutoSyncEnabled,
+                isAutoPublishRunbookEnabled,
+                sourceType,
+                description,
+                createdOn,
+                lastModifiedOn,
+                default), name, default);
         }
 
         /// <param name="repoUri"> The repo url of the source control. </param>
@@ -2189,31 +2017,22 @@ namespace Azure.ResourceManager.Automation.Models
                 default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="value"> Gets or sets the value of the variable. </param>
         /// <param name="isEncrypted"> Gets or sets the encrypted flag of the variable. </param>
         /// <param name="createdOn"> Gets or sets the creation time. </param>
         /// <param name="lastModifiedOn"> Gets or sets the last modified time. </param>
         /// <param name="description"> Gets or sets the description. </param>
+        /// <param name="name"> The name of variable. </param>
         /// <returns> A new <see cref="Automation.AutomationVariableData"/> instance for mocking. </returns>
-        public static AutomationVariableData AutomationVariableData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string value = default, bool? isEncrypted = default, DateTimeOffset? createdOn = default, DateTimeOffset? lastModifiedOn = default, string description = default)
+        public static AutomationVariableData AutomationVariableData(string value = default, bool? isEncrypted = default, DateTimeOffset? createdOn = default, DateTimeOffset? lastModifiedOn = default, string description = default, string name = default)
         {
-            return new AutomationVariableData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                value is null && isEncrypted is null && createdOn is null && lastModifiedOn is null && description is null ? default : new VariableProperties(
-                    value,
-                    isEncrypted,
-                    createdOn,
-                    lastModifiedOn,
-                    description,
-                    default),
-                default);
+            return new AutomationVariableData(value is null && isEncrypted is null && createdOn is null && lastModifiedOn is null && description is null ? default : new VariableProperties(
+                value,
+                isEncrypted,
+                createdOn,
+                lastModifiedOn,
+                description,
+                default), name, default);
         }
 
         /// <param name="name"> Gets or sets the name of the variable. </param>
@@ -2235,10 +2054,6 @@ namespace Azure.ResourceManager.Automation.Models
             return new AutomationVariablePatch(name, value is null && description is null ? default : new VariableUpdateProperties(value, description, default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="executionFrequencyInSeconds"> Gets or sets the frequency at which the watcher is invoked. </param>
@@ -2252,30 +2067,21 @@ namespace Azure.ResourceManager.Automation.Models
         /// <param name="description"> Gets or sets the description. </param>
         /// <param name="eTag"> Gets or sets the etag of the resource. </param>
         /// <returns> A new <see cref="Automation.AutomationWatcherData"/> instance for mocking. </returns>
-        public static AutomationWatcherData AutomationWatcherData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, long? executionFrequencyInSeconds = default, string scriptName = default, IDictionary<string, string> scriptParameters = default, string scriptRunOn = default, string status = default, DateTimeOffset? createdOn = default, DateTimeOffset? lastModifiedOn = default, string lastModifiedBy = default, string description = default, ETag? eTag = default)
+        public static AutomationWatcherData AutomationWatcherData(IDictionary<string, string> tags = default, AzureLocation location = default, long? executionFrequencyInSeconds = default, string scriptName = default, IDictionary<string, string> scriptParameters = default, string scriptRunOn = default, string status = default, DateTimeOffset? createdOn = default, DateTimeOffset? lastModifiedOn = default, string lastModifiedBy = default, string description = default, ETag? eTag = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new AutomationWatcherData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                executionFrequencyInSeconds is null && scriptName is null && scriptParameters is null && scriptRunOn is null && status is null && createdOn is null && lastModifiedOn is null && lastModifiedBy is null && description is null ? default : new WatcherProperties(
-                    executionFrequencyInSeconds,
-                    scriptName,
-                    scriptParameters ?? new ChangeTrackingDictionary<string, string>(),
-                    scriptRunOn,
-                    status,
-                    createdOn,
-                    lastModifiedOn,
-                    lastModifiedBy,
-                    description,
-                    default),
-                eTag,
-                default);
+            return new AutomationWatcherData(tags ?? new ChangeTrackingDictionary<string, string>(), location, executionFrequencyInSeconds is null && scriptName is null && scriptParameters is null && scriptRunOn is null && status is null && createdOn is null && lastModifiedOn is null && lastModifiedBy is null && description is null ? default : new WatcherProperties(
+                executionFrequencyInSeconds,
+                scriptName,
+                scriptParameters ?? new ChangeTrackingDictionary<string, string>(),
+                scriptRunOn,
+                status,
+                createdOn,
+                lastModifiedOn,
+                lastModifiedBy,
+                description,
+                default), eTag, default);
         }
 
         /// <param name="executionFrequencyInSeconds"> Gets or sets the frequency at which the watcher is invoked. </param>
@@ -2309,10 +2115,10 @@ namespace Azure.ResourceManager.Automation.Models
         }
 
         /// <summary> A private endpoint connection. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the private endpoint connection. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="privateEndpointId"> Resource id of the private endpoint. </param>
         /// <param name="groupIds"> Gets the groupIds. </param>
         /// <param name="connectionState"> Connection State of the Private Endpoint Connection. </param>
@@ -2320,20 +2126,14 @@ namespace Azure.ResourceManager.Automation.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static AutomationPrivateEndpointConnectionData AutomationPrivateEndpointConnectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ResourceIdentifier privateEndpointId, IEnumerable<string> groupIds, AutomationPrivateLinkServiceConnectionStateProperty connectionState)
         {
-            return new AutomationPrivateEndpointConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                privateEndpointId is null && groupIds is null && connectionState is null ? default : new PrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpointProperty(privateEndpointId, default), (groupIds ?? new ChangeTrackingList<string>()).ToList(), connectionState, default),
-                default);
+            return new AutomationPrivateEndpointConnectionData(privateEndpointId is null && groupIds is null && connectionState is null ? default : new PrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpointProperty(privateEndpointId, default), (groupIds ?? new ChangeTrackingList<string>()).ToList(), connectionState, default), name, default);
         }
 
         /// <summary> Definition of the module type. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The module name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="etag"> Gets or sets the etag of the resource. </param>
@@ -2353,10 +2153,6 @@ namespace Azure.ResourceManager.Automation.Models
         public static AutomationModuleData AutomationModuleData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ETag? etag, bool? isGlobal, string version, long? sizeInBytes, int? activityCount, ModuleProvisioningState? provisioningState, AutomationContentLink contentLink, AutomationModuleErrorInfo error, DateTimeOffset? createdOn, DateTimeOffset? lastModifiedOn, string description, bool? isComposite)
         {
             return new AutomationModuleData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 isGlobal is null && version is null && sizeInBytes is null && activityCount is null && contentLink is null && error is null && createdOn is null && lastModifiedOn is null && description is null && isComposite is null ? default : new ModuleProperties(
@@ -2372,15 +2168,49 @@ namespace Azure.ResourceManager.Automation.Models
                     description,
                     isComposite,
                     default),
+                name,
                 etag,
                 default);
         }
 
+        /// <summary> Definition of a DscNode. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The node id. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="lastSeenOn"> Gets or sets the last seen time of the node. </param>
+        /// <param name="registrationOn"> Gets or sets the registration time of the node. </param>
+        /// <param name="ip"> Gets or sets the ip of the node. </param>
+        /// <param name="accountId"> Gets or sets the account id of the node. </param>
+        /// <param name="status"> Gets or sets the status of the node. </param>
+        /// <param name="nodeId"> Gets or sets the node id. </param>
+        /// <param name="etag"> Gets or sets the etag of the resource. </param>
+        /// <param name="totalCount"> Gets the total number of records matching filter criteria. </param>
+        /// <param name="extensionHandler"> Gets or sets the list of extensionHandler properties for a Node. </param>
+        /// <param name="namePropertiesNodeConfigurationName"> Gets or sets the name of the dsc node configuration. </param>
+        /// <returns> A new <see cref="Automation.DscNodeData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DscNodeData DscNodeData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DateTimeOffset? lastSeenOn, DateTimeOffset? registrationOn, string ip, string accountId, string status, string nodeId, ETag? etag, int? totalCount, IEnumerable<DscNodeExtensionHandlerAssociationProperty> extensionHandler, string namePropertiesNodeConfigurationName)
+        {
+            return new DscNodeData(lastSeenOn is null && registrationOn is null && ip is null && accountId is null && namePropertiesNodeConfigurationName is null && status is null && nodeId is null && etag is null && totalCount is null && extensionHandler is null ? default : new DscNodeProperties(
+                lastSeenOn,
+                registrationOn,
+                ip,
+                accountId,
+                namePropertiesNodeConfigurationName is null ? default : new DscNodeConfigurationAssociationProperty(namePropertiesNodeConfigurationName, default),
+                status,
+                nodeId,
+                etag,
+                totalCount,
+                (extensionHandler ?? new ChangeTrackingList<DscNodeExtensionHandlerAssociationProperty>()).ToList(),
+                default), name, default);
+        }
+
         /// <summary> Definition of the dsc node configuration. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The Dsc node configuration name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="lastModifiedOn"> Gets or sets the last modified time. </param>
         /// <param name="createdOn"> Gets or sets creation time. </param>
         /// <param name="configurationName"> Gets or sets the name of the Dsc configuration. </param>
@@ -2391,20 +2221,14 @@ namespace Azure.ResourceManager.Automation.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static DscNodeConfigurationData DscNodeConfigurationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DateTimeOffset? lastModifiedOn, DateTimeOffset? createdOn, string configurationName, string source, long? nodeCount, bool? isIncrementNodeConfigurationBuildRequired)
         {
-            return new DscNodeConfigurationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                lastModifiedOn is null && createdOn is null && configurationName is null && source is null && nodeCount is null && isIncrementNodeConfigurationBuildRequired is null ? default : new DscNodeConfigurationProperties(
-                    lastModifiedOn,
-                    createdOn,
-                    configurationName is null ? default : new DscConfigurationAssociationProperty(configurationName, default),
-                    source,
-                    nodeCount,
-                    isIncrementNodeConfigurationBuildRequired,
-                    default),
-                default);
+            return new DscNodeConfigurationData(lastModifiedOn is null && createdOn is null && configurationName is null && source is null && nodeCount is null && isIncrementNodeConfigurationBuildRequired is null ? default : new DscNodeConfigurationProperties(
+                lastModifiedOn,
+                createdOn,
+                configurationName is null ? default : new DscConfigurationAssociationProperty(configurationName, default),
+                source,
+                nodeCount,
+                isIncrementNodeConfigurationBuildRequired,
+                default), name, default);
         }
 
         /// <summary> Definition of the job stream. </summary>
@@ -2427,6 +2251,37 @@ namespace Azure.ResourceManager.Automation.Models
                 summary,
                 new ChangeTrackingDictionary<string, BinaryData>(value ?? new ChangeTrackingDictionary<string, BinaryData>()),
                 default), default);
+        }
+
+        /// <summary> Definition of the source control. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of source control. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="repoUri"> The repo url of the source control. </param>
+        /// <param name="branch"> The repo branch of the source control. Include branch as empty string for VsoTfvc. </param>
+        /// <param name="folderPath"> The folder path of the source control. </param>
+        /// <param name="isAutoSyncEnabled"> The auto sync of the source control. Default is false. </param>
+        /// <param name="isAutoPublishRunbookEnabled"> The auto publish of the source control. Default is true. </param>
+        /// <param name="sourceType"> The source type. Must be one of VsoGit, VsoTfvc, GitHub. </param>
+        /// <param name="description"> The description. </param>
+        /// <param name="createdOn"> The creation time. </param>
+        /// <param name="lastModifiedOn"> The last modified time. </param>
+        /// <returns> A new <see cref="Automation.AutomationSourceControlData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AutomationSourceControlData AutomationSourceControlData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, Uri repoUri, string branch, string folderPath, bool? isAutoSyncEnabled, bool? isAutoPublishRunbookEnabled, SourceControlSourceType? sourceType, string description, DateTimeOffset? createdOn, DateTimeOffset? lastModifiedOn)
+        {
+            return new AutomationSourceControlData(repoUri is null && branch is null && folderPath is null && isAutoSyncEnabled is null && isAutoPublishRunbookEnabled is null && sourceType is null && description is null && createdOn is null && lastModifiedOn is null ? default : new SourceControlProperties(
+                repoUri,
+                branch,
+                folderPath,
+                isAutoSyncEnabled,
+                isAutoPublishRunbookEnabled,
+                sourceType,
+                description,
+                createdOn,
+                lastModifiedOn,
+                default), name, default);
         }
 
         /// <summary> Definition of the source control sync job stream by id. </summary>
@@ -2452,10 +2307,10 @@ namespace Azure.ResourceManager.Automation.Models
         }
 
         /// <summary> Definition of the automation account type. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the automation account. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="etag"> Gets or sets the etag of the resource. </param>
@@ -2476,10 +2331,6 @@ namespace Azure.ResourceManager.Automation.Models
         public static AutomationAccountData AutomationAccountData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ETag? etag, ManagedServiceIdentity identity, AutomationSku sku, string lastModifiedBy, AutomationAccountState? state, DateTimeOffset? createdOn, DateTimeOffset? lastModifiedOn, string description, AutomationEncryptionProperties encryption, IEnumerable<AutomationPrivateEndpointConnectionData> privateEndpointConnections, bool? isPublicNetworkAccessAllowed, bool? isLocalAuthDisabled, Uri automationHybridServiceUri)
         {
             return new AutomationAccountData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 sku is null && lastModifiedBy is null && state is null && createdOn is null && lastModifiedOn is null && description is null && encryption is null && privateEndpointConnections is null && isPublicNetworkAccessAllowed is null && isLocalAuthDisabled is null && automationHybridServiceUri is null ? default : new AutomationAccountProperties(
@@ -2495,16 +2346,42 @@ namespace Azure.ResourceManager.Automation.Models
                     isLocalAuthDisabled,
                     automationHybridServiceUri,
                     default),
+                name,
                 etag,
                 identity,
                 default);
         }
 
+        /// <summary> Definition of the certificate. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of certificate. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="thumbprintString"> Gets the thumbprint of the certificate. </param>
+        /// <param name="expireOn"></param>
+        /// <param name="isExportable"> Gets the is exportable flag of the certificate. </param>
+        /// <param name="createdOn"> Gets the creation time. </param>
+        /// <param name="lastModifiedOn"> Gets the last modified time. </param>
+        /// <param name="description"> Gets or sets the description. </param>
+        /// <returns> A new <see cref="Automation.AutomationCertificateData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AutomationCertificateData AutomationCertificateData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string thumbprintString, DateTimeOffset? expireOn, bool? isExportable, DateTimeOffset? createdOn, DateTimeOffset? lastModifiedOn, string description)
+        {
+            return new AutomationCertificateData(thumbprintString is null && isExportable is null && createdOn is null && lastModifiedOn is null && description is null ? default : new CertificateProperties(
+                thumbprintString,
+                default,
+                isExportable,
+                createdOn,
+                lastModifiedOn,
+                description,
+                default), name, default);
+        }
+
         /// <summary> Definition of the connection. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of connection. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="connectionTypeName"> Gets or sets the name of the connection type. </param>
         /// <param name="fieldDefinitionValues"> Gets the field definition values of the connection. </param>
         /// <param name="createdOn"> Gets the creation time. </param>
@@ -2514,19 +2391,13 @@ namespace Azure.ResourceManager.Automation.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static AutomationConnectionData AutomationConnectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string connectionTypeName, IReadOnlyDictionary<string, string> fieldDefinitionValues, DateTimeOffset? createdOn, DateTimeOffset? lastModifiedOn, string description)
         {
-            return new AutomationConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                connectionTypeName is null && fieldDefinitionValues is null && createdOn is null && lastModifiedOn is null && description is null ? default : new ConnectionProperties(
-                    connectionTypeName is null ? default : new ConnectionTypeAssociationProperty(connectionTypeName, default),
-                    fieldDefinitionValues ?? new ChangeTrackingDictionary<string, string>(),
-                    createdOn,
-                    lastModifiedOn,
-                    description,
-                    default),
-                default);
+            return new AutomationConnectionData(connectionTypeName is null && fieldDefinitionValues is null && createdOn is null && lastModifiedOn is null && description is null ? default : new ConnectionProperties(
+                connectionTypeName is null ? default : new ConnectionTypeAssociationProperty(connectionTypeName, default),
+                fieldDefinitionValues ?? new ChangeTrackingDictionary<string, string>(),
+                createdOn,
+                lastModifiedOn,
+                description,
+                default), name, default);
         }
 
         /// <summary> The parameters supplied to the create or update connection operation. </summary>
@@ -2541,11 +2412,50 @@ namespace Azure.ResourceManager.Automation.Models
             return new AutomationConnectionCreateOrUpdateContent(name, description is null && connectionTypeName is null && fieldDefinitionValues is null ? default : new ConnectionCreateOrUpdateProperties(description, new ConnectionTypeAssociationProperty(connectionTypeName, default), fieldDefinitionValues ?? new ChangeTrackingDictionary<string, string>(), default), default);
         }
 
+        /// <summary> Definition of the connection type. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of connection type. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="isGlobal"> Gets or sets a Boolean value to indicate if the connection type is global. </param>
+        /// <param name="fieldDefinitions"> Gets the field definitions of the connection type. </param>
+        /// <param name="createdOn"> Gets the creation time. </param>
+        /// <param name="lastModifiedOn"> Gets or sets the last modified time. </param>
+        /// <param name="description"> Gets or sets the description. </param>
+        /// <returns> A new <see cref="Automation.AutomationConnectionTypeData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AutomationConnectionTypeData AutomationConnectionTypeData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, bool? isGlobal, IReadOnlyDictionary<string, AutomationConnectionFieldDefinition> fieldDefinitions, DateTimeOffset? createdOn, DateTimeOffset? lastModifiedOn, string description)
+        {
+            return new AutomationConnectionTypeData(isGlobal is null && fieldDefinitions is null && createdOn is null && lastModifiedOn is null && description is null ? default : new ConnectionTypeProperties(
+                isGlobal,
+                fieldDefinitions ?? new ChangeTrackingDictionary<string, AutomationConnectionFieldDefinition>(),
+                createdOn,
+                lastModifiedOn,
+                description,
+                default), name, default);
+        }
+
+        /// <summary> Definition of the credential. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of credential. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="userName"> Gets the user name of the credential. </param>
+        /// <param name="createdOn"> Gets the creation time. </param>
+        /// <param name="lastModifiedOn"> Gets the last modified time. </param>
+        /// <param name="description"> Gets or sets the description. </param>
+        /// <returns> A new <see cref="Automation.AutomationCredentialData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AutomationCredentialData AutomationCredentialData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string userName, DateTimeOffset? createdOn, DateTimeOffset? lastModifiedOn, string description)
+        {
+            return new AutomationCredentialData(userName is null && createdOn is null && lastModifiedOn is null && description is null ? default : new CredentialProperties(userName, createdOn, lastModifiedOn, description, default), name, default);
+        }
+
         /// <summary> Definition of the job schedule. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="jobScheduleId"> Gets or sets the id of job schedule. </param>
         /// <param name="scheduleName"> Gets or sets the name of the Schedule. </param>
         /// <param name="runbookName"> Gets or sets the name of the runbook. </param>
@@ -2555,19 +2465,13 @@ namespace Azure.ResourceManager.Automation.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static AutomationJobScheduleData AutomationJobScheduleData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, Guid? jobScheduleId, string scheduleName, string runbookName, string runOn, IReadOnlyDictionary<string, string> parameters)
         {
-            return new AutomationJobScheduleData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                jobScheduleId is null && scheduleName is null && runbookName is null && runOn is null && parameters is null ? default : new JobScheduleProperties(
-                    jobScheduleId,
-                    scheduleName is null ? default : new ScheduleAssociationProperty(scheduleName, default),
-                    runbookName is null ? default : new RunbookAssociationProperty(runbookName, default),
-                    runOn,
-                    new ChangeTrackingDictionary<string, string>(parameters ?? new ChangeTrackingDictionary<string, string>()),
-                    default),
-                default);
+            return new AutomationJobScheduleData(jobScheduleId is null && scheduleName is null && runbookName is null && runOn is null && parameters is null ? default : new JobScheduleProperties(
+                jobScheduleId,
+                scheduleName is null ? default : new ScheduleAssociationProperty(scheduleName, default),
+                runbookName is null ? default : new RunbookAssociationProperty(runbookName, default),
+                runOn,
+                new ChangeTrackingDictionary<string, string>(parameters ?? new ChangeTrackingDictionary<string, string>()),
+                default), default, default);
         }
 
         /// <summary> The parameters supplied to the create job schedule operation. </summary>
@@ -2594,11 +2498,75 @@ namespace Azure.ResourceManager.Automation.Models
             return new AutomationAccountModuleCreateOrUpdateContent(contentLink is null ? default : new ModuleCreateOrUpdateProperties(contentLink, default), name, location, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
+        /// <summary> Definition of the schedule. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The schedule name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="startOn"></param>
+        /// <param name="startInMinutes"> Gets the start time's offset in minutes. </param>
+        /// <param name="expireOn"></param>
+        /// <param name="expireInMinutes"> Gets or sets the expiry time's offset in minutes. </param>
+        /// <param name="isEnabled"> Gets or sets a value indicating whether this schedule is enabled. </param>
+        /// <param name="nextRunOn"> Gets or sets the next run time of the schedule. </param>
+        /// <param name="nextRunInMinutes"> Gets or sets the next run time's offset in minutes. </param>
+        /// <param name="interval"> Gets or sets the interval of the schedule. </param>
+        /// <param name="frequency"> Gets or sets the frequency of the schedule. </param>
+        /// <param name="timeZone"> Gets or sets the time zone of the schedule. </param>
+        /// <param name="advancedSchedule"> Gets or sets the advanced schedule. </param>
+        /// <param name="createdOn"> Gets or sets the creation time. </param>
+        /// <param name="lastModifiedOn"> Gets or sets the last modified time. </param>
+        /// <param name="description"> Gets or sets the description. </param>
+        /// <returns> A new <see cref="Automation.AutomationScheduleData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AutomationScheduleData AutomationScheduleData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DateTimeOffset? startOn, double? startInMinutes, DateTimeOffset? expireOn, double? expireInMinutes, bool? isEnabled, DateTimeOffset? nextRunOn, double? nextRunInMinutes, BinaryData interval, AutomationScheduleFrequency? frequency, string timeZone, AutomationAdvancedSchedule advancedSchedule, DateTimeOffset? createdOn, DateTimeOffset? lastModifiedOn, string description)
+        {
+            return new AutomationScheduleData(startInMinutes is null && expireInMinutes is null && isEnabled is null && nextRunOn is null && nextRunInMinutes is null && interval is null && frequency is null && timeZone is null && advancedSchedule is null && createdOn is null && lastModifiedOn is null && description is null ? default : new ScheduleProperties(
+                default,
+                startInMinutes,
+                default,
+                expireInMinutes,
+                isEnabled,
+                nextRunOn,
+                nextRunInMinutes,
+                interval,
+                frequency,
+                timeZone,
+                advancedSchedule,
+                createdOn,
+                lastModifiedOn,
+                description,
+                default), name, default);
+        }
+
+        /// <summary> Definition of the variable. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of variable. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="value"> Gets or sets the value of the variable. </param>
+        /// <param name="isEncrypted"> Gets or sets the encrypted flag of the variable. </param>
+        /// <param name="createdOn"> Gets or sets the creation time. </param>
+        /// <param name="lastModifiedOn"> Gets or sets the last modified time. </param>
+        /// <param name="description"> Gets or sets the description. </param>
+        /// <returns> A new <see cref="Automation.AutomationVariableData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AutomationVariableData AutomationVariableData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string value, bool? isEncrypted, DateTimeOffset? createdOn, DateTimeOffset? lastModifiedOn, string description)
+        {
+            return new AutomationVariableData(value is null && isEncrypted is null && createdOn is null && lastModifiedOn is null && description is null ? default : new VariableProperties(
+                value,
+                isEncrypted,
+                createdOn,
+                lastModifiedOn,
+                description,
+                default), name, default);
+        }
+
         /// <summary> Definition of the watcher type. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="etag"> Gets or sets the etag of the resource. </param>
@@ -2615,33 +2583,24 @@ namespace Azure.ResourceManager.Automation.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static AutomationWatcherData AutomationWatcherData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ETag? etag, long? executionFrequencyInSeconds, string scriptName, IDictionary<string, string> scriptParameters, string scriptRunOn, string status, DateTimeOffset? createdOn, DateTimeOffset? lastModifiedOn, string lastModifiedBy, string description)
         {
-            return new AutomationWatcherData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                executionFrequencyInSeconds is null && scriptName is null && scriptParameters is null && scriptRunOn is null && status is null && createdOn is null && lastModifiedOn is null && lastModifiedBy is null && description is null ? default : new WatcherProperties(
-                    executionFrequencyInSeconds,
-                    scriptName,
-                    scriptParameters ?? new ChangeTrackingDictionary<string, string>(),
-                    scriptRunOn,
-                    status,
-                    createdOn,
-                    lastModifiedOn,
-                    lastModifiedBy,
-                    description,
-                    default),
-                etag,
-                default);
+            return new AutomationWatcherData(tags ?? new ChangeTrackingDictionary<string, string>(), location, executionFrequencyInSeconds is null && scriptName is null && scriptParameters is null && scriptRunOn is null && status is null && createdOn is null && lastModifiedOn is null && lastModifiedBy is null && description is null ? default : new WatcherProperties(
+                executionFrequencyInSeconds,
+                scriptName,
+                scriptParameters ?? new ChangeTrackingDictionary<string, string>(),
+                scriptRunOn,
+                status,
+                createdOn,
+                lastModifiedOn,
+                lastModifiedBy,
+                description,
+                default), etag, default);
         }
 
         /// <summary> Definition of the configuration type. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The configuration name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="etag"> Gets or sets the etag of the resource. </param>
@@ -2660,10 +2619,6 @@ namespace Azure.ResourceManager.Automation.Models
         public static DscConfigurationData DscConfigurationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ETag? etag, DscConfigurationProvisioningState? provisioningState, int? jobCount, IDictionary<string, DscConfigurationParameterDefinition> parameters, AutomationContentSource source, DscConfigurationState? state, bool? isLogVerboseEnabled, DateTimeOffset? createdOn, DateTimeOffset? lastModifiedOn, int? nodeConfigurationCount, string description)
         {
             return new DscConfigurationData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 provisioningState is null && jobCount is null && parameters is null && source is null && state is null && isLogVerboseEnabled is null && createdOn is null && lastModifiedOn is null && nodeConfigurationCount is null && description is null ? default : new DscConfigurationProperties(
@@ -2678,6 +2633,7 @@ namespace Azure.ResourceManager.Automation.Models
                     nodeConfigurationCount,
                     description,
                     default),
+                name,
                 etag,
                 default);
         }
@@ -2705,10 +2661,10 @@ namespace Azure.ResourceManager.Automation.Models
         }
 
         /// <summary> Definition of the job. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The job name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="runbookName"> Gets or sets the name of the runbook. </param>
         /// <param name="startedBy"> Gets or sets the job started by. </param>
         /// <param name="runOn"> Gets or sets the runOn which specifies the group name where the job is to be executed. </param>
@@ -2727,29 +2683,23 @@ namespace Azure.ResourceManager.Automation.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static AutomationJobData AutomationJobData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string runbookName, string startedBy, string runOn, Guid? jobId, DateTimeOffset? createdOn, AutomationJobStatus? status, string statusDetails, DateTimeOffset? startOn, DateTimeOffset? endOn, string exception, DateTimeOffset? lastModifiedOn, DateTimeOffset? lastStatusModifiedOn, IDictionary<string, string> parameters, JobProvisioningState? provisioningState)
         {
-            return new AutomationJobData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                runbookName is null && startedBy is null && runOn is null && jobId is null && createdOn is null && status is null && statusDetails is null && exception is null && lastModifiedOn is null && lastStatusModifiedOn is null && parameters is null && provisioningState is null ? default : new JobProperties(
-                    runbookName is null ? default : new RunbookAssociationProperty(runbookName, default),
-                    startedBy,
-                    runOn,
-                    default,
-                    jobId,
-                    createdOn,
-                    status,
-                    statusDetails,
-                    default,
-                    default,
-                    exception,
-                    lastModifiedOn,
-                    lastStatusModifiedOn,
-                    parameters ?? new ChangeTrackingDictionary<string, string>(),
-                    provisioningState,
-                    default),
-                default);
+            return new AutomationJobData(runbookName is null && startedBy is null && runOn is null && jobId is null && createdOn is null && status is null && statusDetails is null && exception is null && lastModifiedOn is null && lastStatusModifiedOn is null && parameters is null && provisioningState is null ? default : new JobProperties(
+                runbookName is null ? default : new RunbookAssociationProperty(runbookName, default),
+                startedBy,
+                runOn,
+                default,
+                jobId,
+                createdOn,
+                status,
+                statusDetails,
+                default,
+                default,
+                exception,
+                lastModifiedOn,
+                lastStatusModifiedOn,
+                parameters ?? new ChangeTrackingDictionary<string, string>(),
+                provisioningState,
+                default), name, default);
         }
 
         /// <summary> Job collection item properties. </summary>
@@ -2789,6 +2739,37 @@ namespace Azure.ResourceManager.Automation.Models
                     runOn,
                     default),
                 default);
+        }
+
+        /// <summary> Software update configuration properties. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the software update configuration to be created. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="updateConfiguration"> update specific properties for the Software update configuration. </param>
+        /// <param name="scheduleInfo"> Schedule information for the Software update configuration. </param>
+        /// <param name="provisioningState"> Provisioning state for the software update configuration, which only appears in the response. </param>
+        /// <param name="error"> Details of provisioning error. </param>
+        /// <param name="createdOn"> Creation time of the resource, which only appears in the response. </param>
+        /// <param name="createdBy"> CreatedBy property, which only appears in the response. </param>
+        /// <param name="lastModifiedOn"> Last time resource was modified, which only appears in the response. </param>
+        /// <param name="lastModifiedBy"> LastModifiedBy property, which only appears in the response. </param>
+        /// <param name="tasks"> Tasks information for the Software update configuration. </param>
+        /// <returns> A new <see cref="Automation.SoftwareUpdateConfigurationData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SoftwareUpdateConfigurationData SoftwareUpdateConfigurationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SoftwareUpdateConfigurationSpecificProperties updateConfiguration, SoftwareUpdateConfigurationScheduleProperties scheduleInfo, string provisioningState, AutomationResponseError error, DateTimeOffset? createdOn, string createdBy, DateTimeOffset? lastModifiedOn, string lastModifiedBy, SoftwareUpdateConfigurationTasks tasks)
+        {
+            return new SoftwareUpdateConfigurationData(updateConfiguration is null && scheduleInfo is null && provisioningState is null && error is null && createdOn is null && createdBy is null && lastModifiedOn is null && lastModifiedBy is null && tasks is null ? default : new SoftwareUpdateConfigurationProperties(
+                updateConfiguration,
+                scheduleInfo,
+                provisioningState,
+                error,
+                createdOn,
+                createdBy,
+                lastModifiedOn,
+                lastModifiedBy,
+                tasks,
+                default), name, default);
         }
 
         /// <summary> Software update configuration Run properties. </summary>
@@ -2872,10 +2853,10 @@ namespace Azure.ResourceManager.Automation.Models
         }
 
         /// <summary> Definition of the runbook type. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The runbook name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="etag"> Gets or sets the etag of the resource. </param>
@@ -2899,10 +2880,6 @@ namespace Azure.ResourceManager.Automation.Models
         public static AutomationRunbookData AutomationRunbookData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ETag? etag, AutomationRunbookType? runbookType, AutomationContentLink publishContentLink, RunbookState? state, bool? isLogVerboseEnabled, bool? isLogProgressEnabled, int? logActivityTrace, int? jobCount, IDictionary<string, RunbookParameterDefinition> parameters, IEnumerable<string> outputTypes, AutomationRunbookDraft draft, RunbookProvisioningState? provisioningState, string lastModifiedBy, DateTimeOffset? createdOn, DateTimeOffset? lastModifiedOn, string description)
         {
             return new AutomationRunbookData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 runbookType is null && publishContentLink is null && state is null && isLogVerboseEnabled is null && isLogProgressEnabled is null && logActivityTrace is null && jobCount is null && parameters is null && outputTypes is null && draft is null && provisioningState is null && lastModifiedBy is null && createdOn is null && lastModifiedOn is null && description is null ? default : new RunbookProperties(
@@ -2923,6 +2900,7 @@ namespace Azure.ResourceManager.Automation.Models
                     lastModifiedOn,
                     description,
                     default),
+                name,
                 etag,
                 default);
         }
@@ -2955,10 +2933,10 @@ namespace Azure.ResourceManager.Automation.Models
         }
 
         /// <summary> Definition of the webhook type. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The webhook name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="isEnabled"> Gets or sets the value of the enabled flag of the webhook. </param>
         /// <param name="uri"> Gets or sets the webhook uri. </param>
         /// <param name="expireOn"></param>
@@ -2974,25 +2952,44 @@ namespace Azure.ResourceManager.Automation.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static AutomationWebhookData AutomationWebhookData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, bool? isEnabled, Uri uri, DateTimeOffset? expireOn, DateTimeOffset? lastInvokedOn, IDictionary<string, string> parameters, string runbookName, string runOn, DateTimeOffset? createdOn, DateTimeOffset? lastModifiedOn, string lastModifiedBy, string description)
         {
-            return new AutomationWebhookData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                isEnabled is null && uri is null && lastInvokedOn is null && parameters is null && runbookName is null && runOn is null && createdOn is null && lastModifiedOn is null && lastModifiedBy is null && description is null ? default : new WebhookProperties(
-                    isEnabled,
-                    uri,
-                    default,
-                    lastInvokedOn,
-                    parameters ?? new ChangeTrackingDictionary<string, string>(),
-                    runbookName is null ? default : new RunbookAssociationProperty(runbookName, default),
-                    runOn,
-                    createdOn,
-                    lastModifiedOn,
-                    lastModifiedBy,
-                    description,
-                    default),
-                default);
+            return new AutomationWebhookData(isEnabled is null && uri is null && lastInvokedOn is null && parameters is null && runbookName is null && runOn is null && createdOn is null && lastModifiedOn is null && lastModifiedBy is null && description is null ? default : new WebhookProperties(
+                isEnabled,
+                uri,
+                default,
+                lastInvokedOn,
+                parameters ?? new ChangeTrackingDictionary<string, string>(),
+                runbookName is null ? default : new RunbookAssociationProperty(runbookName, default),
+                runOn,
+                createdOn,
+                lastModifiedOn,
+                lastModifiedBy,
+                description,
+                default), name, default);
+        }
+
+        /// <summary> Definition of hybrid runbook worker. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The hybrid runbook worker id. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="ip"> Gets or sets the assigned machine IP address. </param>
+        /// <param name="registeredOn"> Gets or sets the registration time of the worker machine. </param>
+        /// <param name="lastSeenOn"> Last Heartbeat from the Worker. </param>
+        /// <param name="vmResourceId"> Azure Resource Manager Id for a virtual machine. </param>
+        /// <param name="workerType"> Type of the HybridWorker. </param>
+        /// <param name="workerName"> Name of the HybridWorker. </param>
+        /// <returns> A new <see cref="Automation.HybridRunbookWorkerData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static HybridRunbookWorkerData HybridRunbookWorkerData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string ip, DateTimeOffset? registeredOn, DateTimeOffset? lastSeenOn, ResourceIdentifier vmResourceId, HybridWorkerType? workerType, string workerName)
+        {
+            return new HybridRunbookWorkerData(ip is null && registeredOn is null && lastSeenOn is null && vmResourceId is null && workerType is null && workerName is null ? default : new HybridRunbookWorkerProperties(
+                ip,
+                registeredOn,
+                lastSeenOn,
+                vmResourceId,
+                workerType,
+                workerName,
+                default), name, default);
         }
 
         /// <summary> Definition of the deleted automation account type. </summary>
@@ -3017,6 +3014,20 @@ namespace Azure.ResourceManager.Automation.Models
                 automationAccountResourceId is null && automationAccountId is null && locationPropertiesLocation is null && deletedOn is null ? default : new DeletedAutomationAccountProperties(automationAccountResourceId, automationAccountId, locationPropertiesLocation, deletedOn, default),
                 location,
                 default);
+        }
+
+        /// <summary> Definition of hybrid runbook worker group. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The hybrid runbook worker group name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="groupType"> Type of the HybridWorkerGroup. </param>
+        /// <param name="credentialName"> Gets or sets the name of the credential. </param>
+        /// <returns> A new <see cref="Automation.HybridRunbookWorkerGroupData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static HybridRunbookWorkerGroupData HybridRunbookWorkerGroupData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, HybridWorkerGroup? groupType, string credentialName)
+        {
+            return new HybridRunbookWorkerGroupData(groupType is null && credentialName is null ? default : new HybridRunbookWorkerGroupProperties(groupType, credentialName is null ? default : new RunAsCredentialAssociationProperty(credentialName, default), default), name, default);
         }
     }
 }

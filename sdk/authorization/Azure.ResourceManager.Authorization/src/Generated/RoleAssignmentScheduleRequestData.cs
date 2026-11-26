@@ -25,21 +25,23 @@ namespace Azure.ResourceManager.Authorization
         }
 
         /// <summary> Initializes a new instance of <see cref="RoleAssignmentScheduleRequestData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Role assignment schedule request properties. </param>
+        /// <param name="name"> The name (guid) of the role assignment schedule request to get. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal RoleAssignmentScheduleRequestData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, RoleAssignmentScheduleRequestProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal RoleAssignmentScheduleRequestData(RoleAssignmentScheduleRequestProperties properties, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Role assignment schedule request properties. </summary>
         [WirePath("properties")]
         internal RoleAssignmentScheduleRequestProperties Properties { get; set; }
+
+        /// <summary> The name (guid) of the role assignment schedule request to get. </summary>
+        [WirePath("name")]
+        public string Name { get; }
 
         /// <summary> The role assignment schedule request scope. </summary>
         [WirePath("properties.scope")]

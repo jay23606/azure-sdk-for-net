@@ -72,6 +72,36 @@ namespace Azure.ResourceManager.ArtifactSigning.Models
             return new ArtifactSigningAccountNameAvailabilityResult(isNameAvailable, reason, message, default);
         }
 
+        /// <param name="certificateProfileType"> Profile type of the certificate. </param>
+        /// <param name="includeStreetAddress"> Whether to include STREET in the certificate subject name. </param>
+        /// <param name="includeCity"> Whether to include L in the certificate subject name. Applicable only for private trust, private trust ci profile types. </param>
+        /// <param name="includeState"> Whether to include S in the certificate subject name. Applicable only for private trust, private trust ci profile types. </param>
+        /// <param name="includeCountry"> Whether to include C in the certificate subject name. Applicable only for private trust, private trust ci profile types. </param>
+        /// <param name="includePostalCode"> Whether to include PC in the certificate subject name. </param>
+        /// <param name="identityValidationId"> Identity validation id used for the certificate subject name. </param>
+        /// <param name="programType"> Indicates whether the resource is intended for a specific usage scenario. </param>
+        /// <param name="provisioningState"> Status of the current operation on certificate profile. </param>
+        /// <param name="status"> Status of the certificate profile. </param>
+        /// <param name="certificates"> List of renewed certificates. </param>
+        /// <param name="name"> Certificate profile name. </param>
+        /// <returns> A new <see cref="ArtifactSigning.ArtifactSigningCertificateProfileData"/> instance for mocking. </returns>
+        public static ArtifactSigningCertificateProfileData ArtifactSigningCertificateProfileData(CertificateProfileType? certificateProfileType, bool? includeStreetAddress, bool? includeCity, bool? includeState = default, bool? includeCountry = default, bool? includePostalCode = default, string identityValidationId = default, string programType = default, ArtifactSigningProvisioningState? provisioningState = default, CertificateProfileStatus? status = default, IEnumerable<ArtifactSigningCertificate> certificates = default, string name = default)
+        {
+            return new ArtifactSigningCertificateProfileData(certificateProfileType is null && includeStreetAddress is null && includeCity is null && includeState is null && includeCountry is null && includePostalCode is null && identityValidationId is null && programType is null && provisioningState is null && status is null && certificates is null ? default : new CertificateProfileProperties(
+                certificateProfileType.GetValueOrDefault(),
+                includeStreetAddress,
+                includeCity,
+                includeState,
+                includeCountry,
+                includePostalCode,
+                identityValidationId,
+                programType,
+                provisioningState,
+                status,
+                (certificates ?? new ChangeTrackingList<ArtifactSigningCertificate>()).ToList(),
+                default), name, default);
+        }
+
         /// <param name="serialNumber"> Serial number of the certificate. </param>
         /// <param name="enhancedKeyUsage"> Enhanced key usage of the certificate. </param>
         /// <param name="subjectName"> Subject name of the certificate. </param>

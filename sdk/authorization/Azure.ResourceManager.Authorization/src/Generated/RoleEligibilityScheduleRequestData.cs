@@ -25,21 +25,23 @@ namespace Azure.ResourceManager.Authorization
         }
 
         /// <summary> Initializes a new instance of <see cref="RoleEligibilityScheduleRequestData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Role eligibility schedule request properties. </param>
+        /// <param name="name"> The name (guid) of the role eligibility schedule request to get. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal RoleEligibilityScheduleRequestData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, RoleEligibilityScheduleRequestProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal RoleEligibilityScheduleRequestData(RoleEligibilityScheduleRequestProperties properties, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Role eligibility schedule request properties. </summary>
         [WirePath("properties")]
         internal RoleEligibilityScheduleRequestProperties Properties { get; set; }
+
+        /// <summary> The name (guid) of the role eligibility schedule request to get. </summary>
+        [WirePath("name")]
+        public string Name { get; }
 
         /// <summary> The role eligibility schedule request scope. </summary>
         [WirePath("properties.scope")]

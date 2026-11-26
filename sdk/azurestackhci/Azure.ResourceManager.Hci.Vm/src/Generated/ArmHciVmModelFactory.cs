@@ -615,23 +615,13 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         }
 
         /// <summary> Security Rule resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Name of the security rule. </param>
         /// <param name="extendedLocation"> The extendedLocation of the resource. </param>
         /// <returns> A new <see cref="Vm.HciVmSecurityRuleData"/> instance for mocking. </returns>
-        public static HciVmSecurityRuleData HciVmSecurityRuleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, HciVmSecurityRuleProperties properties = default, HciVmExtendedLocation extendedLocation = default)
+        public static HciVmSecurityRuleData HciVmSecurityRuleData(HciVmSecurityRuleProperties properties = default, string name = default, HciVmExtendedLocation extendedLocation = default)
         {
-            return new HciVmSecurityRuleData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                extendedLocation,
-                default);
+            return new HciVmSecurityRuleData(properties, name, extendedLocation, default);
         }
 
         /// <summary> Security rule resource. </summary>
@@ -891,25 +881,14 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         }
 
         /// <summary> The virtual machine instance resource definition. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> name of virtual machine. </param>
         /// <param name="extendedLocation"> The extendedLocation of the resource. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <returns> A new <see cref="Vm.HciVmInstanceData"/> instance for mocking. </returns>
-        public static HciVmInstanceData HciVmInstanceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, HciVmInstanceProperties properties = default, HciVmExtendedLocation extendedLocation = default, ManagedServiceIdentity identity = default)
+        public static HciVmInstanceData HciVmInstanceData(HciVmInstanceProperties properties = default, string name = default, HciVmExtendedLocation extendedLocation = default, ManagedServiceIdentity identity = default)
         {
-            return new HciVmInstanceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                extendedLocation,
-                identity,
-                default);
+            return new HciVmInstanceData(properties, name, extendedLocation, identity, default);
         }
 
         /// <param name="hardwareProfile"> HardwareProfile - Specifies the hardware settings for the virtual machine instance. </param>
@@ -1239,21 +1218,12 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         }
 
         /// <summary> Defines the HybridIdentityMetadata. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Name of the hybrididentitymetadata. </param>
         /// <returns> A new <see cref="Vm.HciVmHybridIdentityMetadataData"/> instance for mocking. </returns>
-        public static HciVmHybridIdentityMetadataData HciVmHybridIdentityMetadataData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, HciVmHybridIdentityMetadataProperties properties = default)
+        public static HciVmHybridIdentityMetadataData HciVmHybridIdentityMetadataData(HciVmHybridIdentityMetadataProperties properties = default, string name = default)
         {
-            return new HciVmHybridIdentityMetadataData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new HciVmHybridIdentityMetadataData(properties, name, default);
         }
 
         /// <summary> Defines the resource properties. </summary>
@@ -1268,21 +1238,12 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         }
 
         /// <summary> The attestation status of the virtual machine. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Name of attestation status. </param>
         /// <returns> A new <see cref="Vm.HciVmAttestationStatusData"/> instance for mocking. </returns>
-        public static HciVmAttestationStatusData HciVmAttestationStatusData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, HciVmAttestationStatusProperties properties = default)
+        public static HciVmAttestationStatusData HciVmAttestationStatusData(HciVmAttestationStatusProperties properties = default, string name = default)
         {
-            return new HciVmAttestationStatusData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new HciVmAttestationStatusData(properties, name, default);
         }
 
         /// <summary> Defines the attestation status properties. </summary>
@@ -1314,21 +1275,12 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         }
 
         /// <summary> Defines the GuestAgent. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> guestAgent name. </param>
         /// <returns> A new <see cref="Vm.HciVmGuestAgentData"/> instance for mocking. </returns>
-        public static HciVmGuestAgentData HciVmGuestAgentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, HciVmGuestAgentProperties properties = default)
+        public static HciVmGuestAgentData HciVmGuestAgentData(HciVmGuestAgentProperties properties = default, string name = default)
         {
-            return new HciVmGuestAgentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new HciVmGuestAgentData(properties, name, default);
         }
 
         /// <summary> Defines the resource properties. </summary>
@@ -1417,23 +1369,13 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         }
 
         /// <summary> The virtual network resource definition. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Name of the virtual network subnet. </param>
         /// <param name="extendedLocation"> The extendedLocation of the resource. </param>
         /// <returns> A new <see cref="Vm.HciVmVirtualNetworkSubnetData"/> instance for mocking. </returns>
-        public static HciVmVirtualNetworkSubnetData HciVmVirtualNetworkSubnetData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, HciVmVirtualNetworkSubnetProperties properties = default, HciVmExtendedLocation extendedLocation = default)
+        public static HciVmVirtualNetworkSubnetData HciVmVirtualNetworkSubnetData(HciVmVirtualNetworkSubnetProperties properties = default, string name = default, HciVmExtendedLocation extendedLocation = default)
         {
-            return new HciVmVirtualNetworkSubnetData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                extendedLocation,
-                default);
+            return new HciVmVirtualNetworkSubnetData(properties, name, extendedLocation, default);
         }
 
         /// <param name="addressPrefix"> Subnet CIDR. </param>

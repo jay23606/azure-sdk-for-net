@@ -21,21 +21,12 @@ namespace Azure.ResourceManager.Avs.Models
     {
 
         /// <summary> An addon resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Name of the addon. </param>
         /// <returns> A new <see cref="Avs.AvsPrivateCloudAddonData"/> instance for mocking. </returns>
-        public static AvsPrivateCloudAddonData AvsPrivateCloudAddonData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AvsPrivateCloudAddonProperties properties = default)
+        public static AvsPrivateCloudAddonData AvsPrivateCloudAddonData(AvsPrivateCloudAddonProperties properties = default, string name = default)
         {
-            return new AvsPrivateCloudAddonData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new AvsPrivateCloudAddonData(properties, name, default);
         }
 
         /// <summary>
@@ -94,72 +85,44 @@ namespace Azure.ResourceManager.Avs.Models
             return new AddonArcProperties(AddonType.Arc, provisioningState, default, vCenter);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> The state of the ExpressRoute Circuit Authorization provisioning. </param>
         /// <param name="expressRouteAuthorizationId"> The ID of the ExpressRoute Circuit Authorization. </param>
         /// <param name="expressRouteAuthorizationKey"> The key of the ExpressRoute Circuit Authorization. </param>
         /// <param name="expressRouteId"> The ID of the ExpressRoute Circuit. </param>
+        /// <param name="name"> Name of the ExpressRoute Circuit Authorization. </param>
         /// <returns> A new <see cref="Avs.ExpressRouteAuthorizationData"/> instance for mocking. </returns>
-        public static ExpressRouteAuthorizationData ExpressRouteAuthorizationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ExpressRouteAuthorizationProvisioningState? provisioningState = default, ResourceIdentifier expressRouteAuthorizationId = default, string expressRouteAuthorizationKey = default, ResourceIdentifier expressRouteId = default)
+        public static ExpressRouteAuthorizationData ExpressRouteAuthorizationData(ExpressRouteAuthorizationProvisioningState? provisioningState = default, ResourceIdentifier expressRouteAuthorizationId = default, string expressRouteAuthorizationKey = default, ResourceIdentifier expressRouteId = default, string name = default)
         {
-            return new ExpressRouteAuthorizationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && expressRouteAuthorizationId is null && expressRouteAuthorizationKey is null && expressRouteId is null ? default : new ExpressRouteAuthorizationProperties(provisioningState, expressRouteAuthorizationId, expressRouteAuthorizationKey, expressRouteId, default),
-                default);
+            return new ExpressRouteAuthorizationData(provisioningState is null && expressRouteAuthorizationId is null && expressRouteAuthorizationKey is null && expressRouteId is null ? default : new ExpressRouteAuthorizationProperties(provisioningState, expressRouteAuthorizationId, expressRouteAuthorizationKey, expressRouteId, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> The provisioning state of the resource. </param>
         /// <param name="status"> The state of the cloud link. </param>
         /// <param name="linkedCloud"> Identifier of the other private cloud participating in the link. </param>
+        /// <param name="name"> Name of the cloud link. </param>
         /// <returns> A new <see cref="Avs.AvsCloudLinkData"/> instance for mocking. </returns>
-        public static AvsCloudLinkData AvsCloudLinkData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AvsCloudLinkProvisioningState? provisioningState = default, AvsCloudLinkStatus? status = default, ResourceIdentifier linkedCloud = default)
+        public static AvsCloudLinkData AvsCloudLinkData(AvsCloudLinkProvisioningState? provisioningState = default, AvsCloudLinkStatus? status = default, ResourceIdentifier linkedCloud = default, string name = default)
         {
-            return new AvsCloudLinkData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && status is null && linkedCloud is null ? default : new CloudLinkProperties(provisioningState, status, linkedCloud, default),
-                default);
+            return new AvsCloudLinkData(provisioningState is null && status is null && linkedCloud is null ? default : new CloudLinkProperties(provisioningState, status, linkedCloud, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="clusterSize"> The cluster size. </param>
         /// <param name="provisioningState"> The state of the cluster provisioning. </param>
         /// <param name="clusterId"> The identity. </param>
         /// <param name="hosts"> The hosts. </param>
         /// <param name="vsanDatastoreName"> Name of the vsan datastore associated with the cluster. </param>
         /// <param name="sku"> The SKU (Stock Keeping Unit) assigned to this resource. </param>
+        /// <param name="name"> Name of the cluster. </param>
         /// <returns> A new <see cref="Avs.AvsPrivateCloudClusterData"/> instance for mocking. </returns>
-        public static AvsPrivateCloudClusterData AvsPrivateCloudClusterData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, int? clusterSize = default, AvsPrivateCloudClusterProvisioningState? provisioningState = default, int? clusterId = default, IEnumerable<string> hosts = default, string vsanDatastoreName = default, AvsSku sku = default)
+        public static AvsPrivateCloudClusterData AvsPrivateCloudClusterData(int? clusterSize = default, AvsPrivateCloudClusterProvisioningState? provisioningState = default, int? clusterId = default, IEnumerable<string> hosts = default, string vsanDatastoreName = default, AvsSku sku = default, string name = default)
         {
-            return new AvsPrivateCloudClusterData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                clusterSize is null && provisioningState is null && clusterId is null && hosts is null && vsanDatastoreName is null ? default : new ClusterProperties(
-                    clusterSize,
-                    provisioningState,
-                    clusterId,
-                    (hosts ?? new ChangeTrackingList<string>()).ToList(),
-                    vsanDatastoreName,
-                    default),
-                sku,
-                default);
+            return new AvsPrivateCloudClusterData(clusterSize is null && provisioningState is null && clusterId is null && hosts is null && vsanDatastoreName is null ? default : new ClusterProperties(
+                clusterSize,
+                provisioningState,
+                clusterId,
+                (hosts ?? new ChangeTrackingList<string>()).ToList(),
+                vsanDatastoreName,
+                default), sku, name, default);
         }
 
         /// <summary> The resource model definition representing SKU. </summary>
@@ -210,33 +173,24 @@ namespace Azure.ResourceManager.Avs.Models
             return new AvsClusterZone((hosts ?? new ChangeTrackingList<string>()).ToList(), zone, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> The state of the datastore provisioning. </param>
         /// <param name="diskPoolVolume"> An iSCSI volume. </param>
         /// <param name="pureStorageVolume"> A Pure Storage volume. </param>
         /// <param name="status"> The operational status of the datastore. </param>
         /// <param name="netAppVolumeId"> Azure resource ID of the NetApp volume. </param>
         /// <param name="elasticSanVolumeTargetId"> Azure resource ID of the Elastic SAN Volume. </param>
+        /// <param name="name"> Name of the datastore. </param>
         /// <returns> A new <see cref="Avs.AvsPrivateCloudDatastoreData"/> instance for mocking. </returns>
-        public static AvsPrivateCloudDatastoreData AvsPrivateCloudDatastoreData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AvsPrivateCloudDatastoreProvisioningState? provisioningState = default, DiskPoolVolume diskPoolVolume = default, AvsPureStorageVolume pureStorageVolume = default, DatastoreStatus? status = default, ResourceIdentifier netAppVolumeId = default, ResourceIdentifier elasticSanVolumeTargetId = default)
+        public static AvsPrivateCloudDatastoreData AvsPrivateCloudDatastoreData(AvsPrivateCloudDatastoreProvisioningState? provisioningState = default, DiskPoolVolume diskPoolVolume = default, AvsPureStorageVolume pureStorageVolume = default, DatastoreStatus? status = default, ResourceIdentifier netAppVolumeId = default, ResourceIdentifier elasticSanVolumeTargetId = default, string name = default)
         {
-            return new AvsPrivateCloudDatastoreData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && netAppVolumeId is null && diskPoolVolume is null && elasticSanVolumeTargetId is null && pureStorageVolume is null && status is null ? default : new DatastoreProperties(
-                    provisioningState,
-                    netAppVolumeId is null ? default : new NetAppVolume(netAppVolumeId, default),
-                    diskPoolVolume,
-                    elasticSanVolumeTargetId is null ? default : new ElasticSanVolume(elasticSanVolumeTargetId, default),
-                    pureStorageVolume,
-                    status,
-                    default),
-                default);
+            return new AvsPrivateCloudDatastoreData(provisioningState is null && netAppVolumeId is null && diskPoolVolume is null && elasticSanVolumeTargetId is null && pureStorageVolume is null && status is null ? default : new DatastoreProperties(
+                provisioningState,
+                netAppVolumeId is null ? default : new NetAppVolume(netAppVolumeId, default),
+                diskPoolVolume,
+                elasticSanVolumeTargetId is null ? default : new ElasticSanVolume(elasticSanVolumeTargetId, default),
+                pureStorageVolume,
+                status,
+                default), name, default);
         }
 
         /// <summary> An iSCSI volume from Microsoft.StoragePool provider. </summary>
@@ -262,10 +216,6 @@ namespace Azure.ResourceManager.Avs.Models
             return new AvsPureStorageVolume(storagePoolId, sizeGb, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> The state of the  ExpressRoute Circuit Authorization provisioning. </param>
         /// <param name="addressPrefix">
         /// The network used for global reach carved out from the original network block
@@ -284,66 +234,41 @@ namespace Azure.ResourceManager.Avs.Models
         /// The ID of the Private Cloud's ExpressRoute Circuit that is participating in the
         /// global reach connection
         /// </param>
+        /// <param name="name"> Name of the global reach connection. </param>
         /// <returns> A new <see cref="Avs.GlobalReachConnectionData"/> instance for mocking. </returns>
-        public static GlobalReachConnectionData GlobalReachConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, GlobalReachConnectionProvisioningState? provisioningState = default, string addressPrefix = default, string authorizationKey = default, GlobalReachConnectionStatus? circuitConnectionStatus = default, ResourceIdentifier peerExpressRouteCircuit = default, ResourceIdentifier expressRouteId = default)
+        public static GlobalReachConnectionData GlobalReachConnectionData(GlobalReachConnectionProvisioningState? provisioningState = default, string addressPrefix = default, string authorizationKey = default, GlobalReachConnectionStatus? circuitConnectionStatus = default, ResourceIdentifier peerExpressRouteCircuit = default, ResourceIdentifier expressRouteId = default, string name = default)
         {
-            return new GlobalReachConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && addressPrefix is null && authorizationKey is null && circuitConnectionStatus is null && peerExpressRouteCircuit is null && expressRouteId is null ? default : new GlobalReachConnectionProperties(
-                    provisioningState,
-                    addressPrefix,
-                    authorizationKey,
-                    circuitConnectionStatus,
-                    peerExpressRouteCircuit,
-                    expressRouteId,
-                    default),
-                default);
+            return new GlobalReachConnectionData(provisioningState is null && addressPrefix is null && authorizationKey is null && circuitConnectionStatus is null && peerExpressRouteCircuit is null && expressRouteId is null ? default : new GlobalReachConnectionProperties(
+                provisioningState,
+                addressPrefix,
+                authorizationKey,
+                circuitConnectionStatus,
+                peerExpressRouteCircuit,
+                expressRouteId,
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> The provisioning state of the resource. </param>
         /// <param name="activationKey"> The activation key. </param>
         /// <param name="status"> The status of the HCX Enterprise Site. </param>
+        /// <param name="name"> Name of the HCX Enterprise Site. </param>
         /// <returns> A new <see cref="Avs.HcxEnterpriseSiteData"/> instance for mocking. </returns>
-        public static HcxEnterpriseSiteData HcxEnterpriseSiteData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, HcxEnterpriseSiteProvisioningState? provisioningState = default, string activationKey = default, HcxEnterpriseSiteStatus? status = default)
+        public static HcxEnterpriseSiteData HcxEnterpriseSiteData(HcxEnterpriseSiteProvisioningState? provisioningState = default, string activationKey = default, HcxEnterpriseSiteStatus? status = default, string name = default)
         {
-            return new HcxEnterpriseSiteData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && activationKey is null && status is null ? default : new HcxEnterpriseSiteProperties(provisioningState, activationKey, status, default),
-                default);
+            return new HcxEnterpriseSiteData(provisioningState is null && activationKey is null && status is null ? default : new HcxEnterpriseSiteProperties(provisioningState, activationKey, status, default), name, default);
         }
 
         /// <summary> A host resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <param name="zones"> The availability zones. </param>
         /// <param name="sku"> The SKU (Stock Keeping Unit) assigned to this resource. </param>
+        /// <param name="name"> The host identifier. </param>
         /// <returns> A new <see cref="Avs.AvsHostData"/> instance for mocking. </returns>
-        public static AvsHostData AvsHostData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AvsHostProperties properties = default, IEnumerable<string> zones = default, AvsSku sku = default)
+        public static AvsHostData AvsHostData(AvsHostProperties properties = default, IEnumerable<string> zones = default, AvsSku sku = default, string name = default)
         {
             zones ??= new ChangeTrackingList<string>();
 
-            return new AvsHostData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                (zones ?? new ChangeTrackingList<string>()).ToList(),
-                sku,
-                default);
+            return new AvsHostData(properties, (zones ?? new ChangeTrackingList<string>()).ToList(), sku, name, default);
         }
 
         /// <summary>
@@ -450,40 +375,22 @@ namespace Azure.ResourceManager.Avs.Models
             return new AvsHostPatch(hostUpdateLicenses is null ? default : new HostUpdateProperties((hostUpdateLicenses ?? new ChangeTrackingList<HostLicense>()).ToList(), default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> The state of the iSCSI path provisioning. </param>
         /// <param name="networkBlock"> CIDR Block for iSCSI path. </param>
+        /// <param name="name"> Name of the iSCSI path resource. </param>
         /// <returns> A new <see cref="Avs.IscsiPathData"/> instance for mocking. </returns>
-        public static IscsiPathData IscsiPathData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IscsiPathProvisioningState? provisioningState = default, string networkBlock = default)
+        public static IscsiPathData IscsiPathData(IscsiPathProvisioningState? provisioningState = default, string networkBlock = default, string name = default)
         {
-            return new IscsiPathData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && networkBlock is null ? default : new IscsiPathProperties(provisioningState, networkBlock, default),
-                default);
+            return new IscsiPathData(provisioningState is null && networkBlock is null ? default : new IscsiPathProperties(provisioningState, networkBlock, default), name, default);
         }
 
         /// <summary> A license resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Name of the license. </param>
         /// <returns> A new <see cref="Avs.AvsLicenseData"/> instance for mocking. </returns>
-        public static AvsLicenseData AvsLicenseData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AvsLicenseProperties properties = default)
+        public static AvsLicenseData AvsLicenseData(AvsLicenseProperties properties = default, AvsLicenseName name = default)
         {
-            return new AvsLicenseData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new AvsLicenseData(properties, name, default);
         }
 
         /// <summary>
@@ -553,21 +460,12 @@ namespace Azure.ResourceManager.Avs.Models
         }
 
         /// <summary> A cluster resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Name of the maintenance. </param>
         /// <returns> A new <see cref="Avs.AvsMaintenanceData"/> instance for mocking. </returns>
-        public static AvsMaintenanceData AvsMaintenanceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AvsMaintenanceProperties properties = default)
+        public static AvsMaintenanceData AvsMaintenanceData(AvsMaintenanceProperties properties = default, string name = default)
         {
-            return new AvsMaintenanceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new AvsMaintenanceData(properties, name, default);
         }
 
         /// <summary> properties of a maintenance. </summary>
@@ -926,21 +824,12 @@ namespace Azure.ResourceManager.Avs.Models
         }
 
         /// <summary> A vSphere Distributed Resource Scheduler (DRS) placement policy. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Name of the placement policy. </param>
         /// <returns> A new <see cref="Avs.PlacementPolicyData"/> instance for mocking. </returns>
-        public static PlacementPolicyData PlacementPolicyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, PlacementPolicyProperties properties = default)
+        public static PlacementPolicyData PlacementPolicyData(PlacementPolicyProperties properties = default, string name = default)
         {
-            return new PlacementPolicyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new PlacementPolicyData(properties, name, default);
         }
 
         /// <summary>
@@ -1023,10 +912,6 @@ namespace Azure.ResourceManager.Avs.Models
                 default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="managementCluster"> The default cluster used for management. </param>
@@ -1070,17 +955,14 @@ namespace Azure.ResourceManager.Avs.Models
         /// <param name="sku"> The SKU (Stock Keeping Unit) assigned to this resource. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <param name="zones"> The availability zones. </param>
+        /// <param name="name"> Name of the private cloud. </param>
         /// <returns> A new <see cref="Avs.AvsPrivateCloudData"/> instance for mocking. </returns>
-        public static AvsPrivateCloudData AvsPrivateCloudData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, AvsManagementCluster managementCluster = default, InternetConnectivityState? internet = default, IEnumerable<SingleSignOnIdentitySource> identitySources = default, PrivateCloudAvailabilityProperties availability = default, CustomerManagedEncryption encryption = default, IEnumerable<string> extendedNetworkBlocks = default, AvsPrivateCloudProvisioningState? provisioningState = default, ExpressRouteCircuit circuit = default, AvsPrivateCloudEndpoints endpoints = default, string networkBlock = default, string managementNetwork = default, string provisioningNetwork = default, string vMotionNetwork = default, string vCenterPassword = default, string nsxtPassword = default, string vCenterCertificateThumbprint = default, string nsxtCertificateThumbprint = default, IEnumerable<ResourceIdentifier> externalCloudLinks = default, ExpressRouteCircuit secondaryCircuit = default, NsxPublicIPQuotaRaisedEnum? nsxPublicIPQuotaRaised = default, ResourceIdentifier virtualNetworkId = default, AvsDnsZoneType? dnsZoneType = default, VcfLicense vcfLicense = default, AvsSku sku = default, ManagedServiceIdentity identity = default, IEnumerable<string> zones = default)
+        public static AvsPrivateCloudData AvsPrivateCloudData(IDictionary<string, string> tags = default, AzureLocation location = default, AvsManagementCluster managementCluster = default, InternetConnectivityState? internet = default, IEnumerable<SingleSignOnIdentitySource> identitySources = default, PrivateCloudAvailabilityProperties availability = default, CustomerManagedEncryption encryption = default, IEnumerable<string> extendedNetworkBlocks = default, AvsPrivateCloudProvisioningState? provisioningState = default, ExpressRouteCircuit circuit = default, AvsPrivateCloudEndpoints endpoints = default, string networkBlock = default, string managementNetwork = default, string provisioningNetwork = default, string vMotionNetwork = default, string vCenterPassword = default, string nsxtPassword = default, string vCenterCertificateThumbprint = default, string nsxtCertificateThumbprint = default, IEnumerable<ResourceIdentifier> externalCloudLinks = default, ExpressRouteCircuit secondaryCircuit = default, NsxPublicIPQuotaRaisedEnum? nsxPublicIPQuotaRaised = default, ResourceIdentifier virtualNetworkId = default, AvsDnsZoneType? dnsZoneType = default, VcfLicense vcfLicense = default, AvsSku sku = default, ManagedServiceIdentity identity = default, IEnumerable<string> zones = default, string name = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
             zones ??= new ChangeTrackingList<string>();
 
             return new AvsPrivateCloudData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 managementCluster is null && internet is null && identitySources is null && availability is null && encryption is null && extendedNetworkBlocks is null && provisioningState is null && circuit is null && endpoints is null && networkBlock is null && managementNetwork is null && provisioningNetwork is null && vMotionNetwork is null && vCenterPassword is null && nsxtPassword is null && vCenterCertificateThumbprint is null && nsxtCertificateThumbprint is null && externalCloudLinks is null && secondaryCircuit is null && nsxPublicIPQuotaRaised is null && virtualNetworkId is null && dnsZoneType is null && vcfLicense is null ? default : new PrivateCloudProperties(
@@ -1111,6 +993,7 @@ namespace Azure.ResourceManager.Avs.Models
                 sku,
                 identity,
                 (zones ?? new ChangeTrackingList<string>()).ToList(),
+                name,
                 default);
         }
 
@@ -1298,21 +1181,12 @@ namespace Azure.ResourceManager.Avs.Models
         }
 
         /// <summary> A provisioned network resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Name of the cloud link. </param>
         /// <returns> A new <see cref="Avs.AvsProvisionedNetworkData"/> instance for mocking. </returns>
-        public static AvsProvisionedNetworkData AvsProvisionedNetworkData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AvsProvisionedNetworkProperties properties = default)
+        public static AvsProvisionedNetworkData AvsProvisionedNetworkData(AvsProvisionedNetworkProperties properties = default, string name = default)
         {
-            return new AvsProvisionedNetworkData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new AvsProvisionedNetworkData(properties, name, default);
         }
 
         /// <summary> The properties of a provisioned network. </summary>
@@ -1326,21 +1200,12 @@ namespace Azure.ResourceManager.Avs.Models
         }
 
         /// <summary> An instance describing a Pure Storage Policy Based Management policy. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Name of the storage policy. </param>
         /// <returns> A new <see cref="Avs.AvsPureStoragePolicyData"/> instance for mocking. </returns>
-        public static AvsPureStoragePolicyData AvsPureStoragePolicyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AvsPureStoragePolicyProperties properties = default)
+        public static AvsPureStoragePolicyData AvsPureStoragePolicyData(AvsPureStoragePolicyProperties properties = default, string name = default)
         {
-            return new AvsPureStoragePolicyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new AvsPureStoragePolicyData(properties, name, default);
         }
 
         /// <summary> Properties of a Pure Storage Policy Based Management policy. </summary>
@@ -1353,31 +1218,22 @@ namespace Azure.ResourceManager.Avs.Models
             return new AvsPureStoragePolicyProperties(storagePolicyDefinition, storagePoolId, provisioningState, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> The provisioning state of the resource. </param>
         /// <param name="description"> Description of the scripts functionality. </param>
         /// <param name="timeout"> Recommended time limit for execution. </param>
         /// <param name="audience"> Specifies whether a script cmdlet is intended to be invoked only through automation or visible to customers. </param>
         /// <param name="parameters"> Parameters the script will accept. </param>
+        /// <param name="name"> Name of the script cmdlet. </param>
         /// <returns> A new <see cref="Avs.ScriptCmdletData"/> instance for mocking. </returns>
-        public static ScriptCmdletData ScriptCmdletData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ScriptCmdletProvisioningState? provisioningState = default, string description = default, TimeSpan? timeout = default, ScriptCmdletAudience? audience = default, IEnumerable<ScriptParameter> parameters = default)
+        public static ScriptCmdletData ScriptCmdletData(ScriptCmdletProvisioningState? provisioningState = default, string description = default, TimeSpan? timeout = default, ScriptCmdletAudience? audience = default, IEnumerable<ScriptParameter> parameters = default, string name = default)
         {
-            return new ScriptCmdletData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && description is null && timeout is null && audience is null && parameters is null ? default : new ScriptCmdletProperties(
-                    provisioningState,
-                    description,
-                    timeout,
-                    audience,
-                    (parameters ?? new ChangeTrackingList<ScriptParameter>()).ToList(),
-                    default),
-                default);
+            return new ScriptCmdletData(provisioningState is null && description is null && timeout is null && audience is null && parameters is null ? default : new ScriptCmdletProperties(
+                provisioningState,
+                description,
+                timeout,
+                audience,
+                (parameters ?? new ChangeTrackingList<ScriptParameter>()).ToList(),
+                default), name, default);
         }
 
         /// <summary> An parameter that the script will accept. </summary>
@@ -1404,10 +1260,6 @@ namespace Azure.ResourceManager.Avs.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="scriptCmdletId"> A reference to the script cmdlet resource if user is running a AVS script. </param>
         /// <param name="parameters"> Parameters the script will accept. </param>
         /// <param name="hiddenParameters">
@@ -1429,32 +1281,27 @@ namespace Azure.ResourceManager.Avs.Models
         /// <param name="information"> Standard information out stream from the powershell execution. </param>
         /// <param name="warnings"> Standard warning out stream from the powershell execution. </param>
         /// <param name="errors"> Standard error output stream from the powershell execution. </param>
+        /// <param name="name"> Name of the script cmdlet. </param>
         /// <returns> A new <see cref="Avs.ScriptExecutionData"/> instance for mocking. </returns>
-        public static ScriptExecutionData ScriptExecutionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ResourceIdentifier scriptCmdletId = default, IEnumerable<ScriptExecutionParameterDetails> parameters = default, IEnumerable<ScriptExecutionParameterDetails> hiddenParameters = default, string failureReason = default, string timeout = default, string retention = default, DateTimeOffset? submittedOn = default, DateTimeOffset? startedOn = default, DateTimeOffset? finishedOn = default, ScriptExecutionProvisioningState? provisioningState = default, IEnumerable<string> output = default, BinaryData namedOutputs = default, IEnumerable<string> information = default, IEnumerable<string> warnings = default, IEnumerable<string> errors = default)
+        public static ScriptExecutionData ScriptExecutionData(ResourceIdentifier scriptCmdletId = default, IEnumerable<ScriptExecutionParameterDetails> parameters = default, IEnumerable<ScriptExecutionParameterDetails> hiddenParameters = default, string failureReason = default, string timeout = default, string retention = default, DateTimeOffset? submittedOn = default, DateTimeOffset? startedOn = default, DateTimeOffset? finishedOn = default, ScriptExecutionProvisioningState? provisioningState = default, IEnumerable<string> output = default, BinaryData namedOutputs = default, IEnumerable<string> information = default, IEnumerable<string> warnings = default, IEnumerable<string> errors = default, string name = default)
         {
-            return new ScriptExecutionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                scriptCmdletId is null && parameters is null && hiddenParameters is null && failureReason is null && timeout is null && retention is null && submittedOn is null && startedOn is null && finishedOn is null && provisioningState is null && output is null && namedOutputs is null && information is null && warnings is null && errors is null ? default : new ScriptExecutionProperties(
-                    scriptCmdletId,
-                    (parameters ?? new ChangeTrackingList<ScriptExecutionParameterDetails>()).ToList(),
-                    (hiddenParameters ?? new ChangeTrackingList<ScriptExecutionParameterDetails>()).ToList(),
-                    failureReason,
-                    timeout,
-                    retention,
-                    submittedOn,
-                    startedOn,
-                    finishedOn,
-                    provisioningState,
-                    (output ?? new ChangeTrackingList<string>()).ToList(),
-                    namedOutputs,
-                    (information ?? new ChangeTrackingList<string>()).ToList(),
-                    (warnings ?? new ChangeTrackingList<string>()).ToList(),
-                    (errors ?? new ChangeTrackingList<string>()).ToList(),
-                    default),
-                default);
+            return new ScriptExecutionData(scriptCmdletId is null && parameters is null && hiddenParameters is null && failureReason is null && timeout is null && retention is null && submittedOn is null && startedOn is null && finishedOn is null && provisioningState is null && output is null && namedOutputs is null && information is null && warnings is null && errors is null ? default : new ScriptExecutionProperties(
+                scriptCmdletId,
+                (parameters ?? new ChangeTrackingList<ScriptExecutionParameterDetails>()).ToList(),
+                (hiddenParameters ?? new ChangeTrackingList<ScriptExecutionParameterDetails>()).ToList(),
+                failureReason,
+                timeout,
+                retention,
+                submittedOn,
+                startedOn,
+                finishedOn,
+                provisioningState,
+                (output ?? new ChangeTrackingList<string>()).ToList(),
+                namedOutputs,
+                (information ?? new ChangeTrackingList<string>()).ToList(),
+                (warnings ?? new ChangeTrackingList<string>()).ToList(),
+                (errors ?? new ChangeTrackingList<string>()).ToList(),
+                default), name, default);
         }
 
         /// <summary>
@@ -1497,31 +1344,22 @@ namespace Azure.ResourceManager.Avs.Models
             return new PSCredentialExecutionParameterDetails(ScriptExecutionParameterType.Credential, name, default, username, password);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> The provisioning state of the resource. </param>
         /// <param name="description"> User friendly description of the package. </param>
         /// <param name="version"> Module version. </param>
         /// <param name="company"> Company that created and supports the package. </param>
         /// <param name="uri"> Link to support by the package vendor. </param>
+        /// <param name="name"> Name of the script package. </param>
         /// <returns> A new <see cref="Avs.ScriptPackageData"/> instance for mocking. </returns>
-        public static ScriptPackageData ScriptPackageData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ScriptPackageProvisioningState? provisioningState = default, string description = default, string version = default, string company = default, Uri uri = default)
+        public static ScriptPackageData ScriptPackageData(ScriptPackageProvisioningState? provisioningState = default, string description = default, string version = default, string company = default, Uri uri = default, string name = default)
         {
-            return new ScriptPackageData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && description is null && version is null && company is null && uri is null ? default : new ScriptPackageProperties(
-                    provisioningState,
-                    description,
-                    version,
-                    company,
-                    uri,
-                    default),
-                default);
+            return new ScriptPackageData(provisioningState is null && description is null && version is null && company is null && uri is null ? default : new ScriptPackageProperties(
+                provisioningState,
+                description,
+                version,
+                company,
+                uri,
+                default), name, default);
         }
 
         /// <summary> A SKU for a resource. </summary>
@@ -1614,31 +1452,22 @@ namespace Azure.ResourceManager.Avs.Models
             return new AvsResourceSkuRestrictionInfo((locations ?? new ChangeTrackingList<AzureLocation>()).ToList(), (zones ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> The provisioning state of the resource. </param>
         /// <param name="displayName"> Display name of the VM. </param>
         /// <param name="moRefId"> vCenter managed object reference ID of the virtual machine. </param>
         /// <param name="folderPath"> Path to virtual machine's folder starting from datacenter virtual machine folder. </param>
         /// <param name="restrictMovement"> Whether VM DRS-driven movement is restricted (enabled) or not (disabled). </param>
+        /// <param name="name"> ID of the virtual machine. </param>
         /// <returns> A new <see cref="Avs.AvsPrivateCloudClusterVirtualMachineData"/> instance for mocking. </returns>
-        public static AvsPrivateCloudClusterVirtualMachineData AvsPrivateCloudClusterVirtualMachineData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AvsVirtualMachineProvisioningState? provisioningState = default, string displayName = default, string moRefId = default, string folderPath = default, VirtualMachineRestrictMovementState? restrictMovement = default)
+        public static AvsPrivateCloudClusterVirtualMachineData AvsPrivateCloudClusterVirtualMachineData(AvsVirtualMachineProvisioningState? provisioningState = default, string displayName = default, string moRefId = default, string folderPath = default, VirtualMachineRestrictMovementState? restrictMovement = default, string name = default)
         {
-            return new AvsPrivateCloudClusterVirtualMachineData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && displayName is null && moRefId is null && folderPath is null && restrictMovement is null ? default : new VirtualMachineProperties(
-                    provisioningState,
-                    displayName,
-                    moRefId,
-                    folderPath,
-                    restrictMovement,
-                    default),
-                default);
+            return new AvsPrivateCloudClusterVirtualMachineData(provisioningState is null && displayName is null && moRefId is null && folderPath is null && restrictMovement is null ? default : new VirtualMachineProperties(
+                provisioningState,
+                displayName,
+                moRefId,
+                folderPath,
+                restrictMovement,
+                default), name, default);
         }
 
         /// <summary> Set VM DRS-driven movement to restricted (enabled) or not (disabled). </summary>
@@ -1649,39 +1478,21 @@ namespace Azure.ResourceManager.Avs.Models
             return new AvsPrivateCloudClusterVirtualMachineRestrictMovement(restrictMovement, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> The provisioning state of the resource. </param>
+        /// <param name="name"> Name of the global reach connection. </param>
         /// <returns> A new <see cref="Avs.WorkloadNetworkData"/> instance for mocking. </returns>
-        public static WorkloadNetworkData WorkloadNetworkData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, WorkloadNetworkProvisioningState? provisioningState = default)
+        public static WorkloadNetworkData WorkloadNetworkData(WorkloadNetworkProvisioningState? provisioningState = default, string name = default)
         {
-            return new WorkloadNetworkData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null ? default : new WorkloadNetworkProperties(provisioningState, default),
-                default);
+            return new WorkloadNetworkData(provisioningState is null ? default : new WorkloadNetworkProperties(provisioningState, default), name, default);
         }
 
         /// <summary> NSX DHCP. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The ID of the DHCP configuration. </param>
         /// <returns> A new <see cref="Avs.WorkloadNetworkDhcpData"/> instance for mocking. </returns>
-        public static WorkloadNetworkDhcpData WorkloadNetworkDhcpData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, WorkloadNetworkDhcpEntity properties = default)
+        public static WorkloadNetworkDhcpData WorkloadNetworkDhcpData(WorkloadNetworkDhcpEntity properties = default, string name = default)
         {
-            return new WorkloadNetworkDhcpData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new WorkloadNetworkDhcpData(properties, name, default);
         }
 
         /// <summary>
@@ -1753,10 +1564,6 @@ namespace Azure.ResourceManager.Avs.Models
                 (serverAddresses ?? new ChangeTrackingList<string>()).ToList());
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="displayName"> Display name of the DNS Service. </param>
         /// <param name="dnsServiceIP"> DNS service IP of the DNS Service. </param>
         /// <param name="defaultDnsZone"> Default DNS zone of the DNS Service. </param>
@@ -1765,31 +1572,22 @@ namespace Azure.ResourceManager.Avs.Models
         /// <param name="status"> DNS Service status. </param>
         /// <param name="provisioningState"> The provisioning state. </param>
         /// <param name="revision"> NSX revision number. </param>
+        /// <param name="name"> ID of the DNS service. </param>
         /// <returns> A new <see cref="Avs.WorkloadNetworkDnsServiceData"/> instance for mocking. </returns>
-        public static WorkloadNetworkDnsServiceData WorkloadNetworkDnsServiceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string displayName = default, IPAddress dnsServiceIP = default, string defaultDnsZone = default, IEnumerable<string> fqdnZones = default, DnsServiceLogLevel? logLevel = default, DnsServiceStatus? status = default, WorkloadNetworkDnsServiceProvisioningState? provisioningState = default, long? revision = default)
+        public static WorkloadNetworkDnsServiceData WorkloadNetworkDnsServiceData(string displayName = default, IPAddress dnsServiceIP = default, string defaultDnsZone = default, IEnumerable<string> fqdnZones = default, DnsServiceLogLevel? logLevel = default, DnsServiceStatus? status = default, WorkloadNetworkDnsServiceProvisioningState? provisioningState = default, long? revision = default, string name = default)
         {
-            return new WorkloadNetworkDnsServiceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                displayName is null && dnsServiceIP is null && defaultDnsZone is null && fqdnZones is null && logLevel is null && status is null && provisioningState is null && revision is null ? default : new WorkloadNetworkDnsServiceProperties(
-                    displayName,
-                    dnsServiceIP,
-                    defaultDnsZone,
-                    (fqdnZones ?? new ChangeTrackingList<string>()).ToList(),
-                    logLevel,
-                    status,
-                    provisioningState,
-                    revision,
-                    default),
-                default);
+            return new WorkloadNetworkDnsServiceData(displayName is null && dnsServiceIP is null && defaultDnsZone is null && fqdnZones is null && logLevel is null && status is null && provisioningState is null && revision is null ? default : new WorkloadNetworkDnsServiceProperties(
+                displayName,
+                dnsServiceIP,
+                defaultDnsZone,
+                (fqdnZones ?? new ChangeTrackingList<string>()).ToList(),
+                logLevel,
+                status,
+                provisioningState,
+                revision,
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="displayName"> Display name of the DNS Zone. </param>
         /// <param name="domain"> Domain names of the DNS Zone. </param>
         /// <param name="dnsServerIPs"> DNS Server IP array of the DNS Zone. </param>
@@ -1797,49 +1595,31 @@ namespace Azure.ResourceManager.Avs.Models
         /// <param name="dnsServices"> Number of DNS Services using the DNS zone. </param>
         /// <param name="provisioningState"> The provisioning state. </param>
         /// <param name="revision"> NSX revision number. </param>
+        /// <param name="name"> ID of the DNS zone. </param>
         /// <returns> A new <see cref="Avs.WorkloadNetworkDnsZoneData"/> instance for mocking. </returns>
-        public static WorkloadNetworkDnsZoneData WorkloadNetworkDnsZoneData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string displayName = default, IEnumerable<string> domain = default, IEnumerable<IPAddress> dnsServerIPs = default, IPAddress sourceIP = default, long? dnsServices = default, WorkloadNetworkDnsZoneProvisioningState? provisioningState = default, long? revision = default)
+        public static WorkloadNetworkDnsZoneData WorkloadNetworkDnsZoneData(string displayName = default, IEnumerable<string> domain = default, IEnumerable<IPAddress> dnsServerIPs = default, IPAddress sourceIP = default, long? dnsServices = default, WorkloadNetworkDnsZoneProvisioningState? provisioningState = default, long? revision = default, string name = default)
         {
-            return new WorkloadNetworkDnsZoneData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                displayName is null && domain is null && dnsServerIPs is null && sourceIP is null && dnsServices is null && provisioningState is null && revision is null ? default : new WorkloadNetworkDnsZoneProperties(
-                    displayName,
-                    (domain ?? new ChangeTrackingList<string>()).ToList(),
-                    (dnsServerIPs ?? new ChangeTrackingList<IPAddress>()).ToList(),
-                    sourceIP,
-                    dnsServices,
-                    provisioningState,
-                    revision,
-                    default),
-                default);
+            return new WorkloadNetworkDnsZoneData(displayName is null && domain is null && dnsServerIPs is null && sourceIP is null && dnsServices is null && provisioningState is null && revision is null ? default : new WorkloadNetworkDnsZoneProperties(
+                displayName,
+                (domain ?? new ChangeTrackingList<string>()).ToList(),
+                (dnsServerIPs ?? new ChangeTrackingList<IPAddress>()).ToList(),
+                sourceIP,
+                dnsServices,
+                provisioningState,
+                revision,
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> The provisioning state of the resource. </param>
         /// <param name="displayName"> Display name of the DHCP entity. </param>
         /// <param name="path"> NSX Gateway Path. </param>
+        /// <param name="name"> The ID of the NSX Gateway. </param>
         /// <returns> A new <see cref="Avs.WorkloadNetworkGatewayData"/> instance for mocking. </returns>
-        public static WorkloadNetworkGatewayData WorkloadNetworkGatewayData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, WorkloadNetworkProvisioningState? provisioningState = default, string displayName = default, string path = default)
+        public static WorkloadNetworkGatewayData WorkloadNetworkGatewayData(WorkloadNetworkProvisioningState? provisioningState = default, string displayName = default, string path = default, string name = default)
         {
-            return new WorkloadNetworkGatewayData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && displayName is null && path is null ? default : new WorkloadNetworkGatewayProperties(provisioningState, displayName, path, default),
-                default);
+            return new WorkloadNetworkGatewayData(provisioningState is null && displayName is null && path is null ? default : new WorkloadNetworkGatewayProperties(provisioningState, displayName, path, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="displayName"> Display name of the port mirroring profile. </param>
         /// <param name="direction"> Direction of port mirroring profile. </param>
         /// <param name="source"> Source VM Group. </param>
@@ -1847,50 +1627,32 @@ namespace Azure.ResourceManager.Avs.Models
         /// <param name="status"> Port Mirroring Status. </param>
         /// <param name="provisioningState"> The provisioning state. </param>
         /// <param name="revision"> NSX revision number. </param>
+        /// <param name="name"> ID of the NSX port mirroring profile. </param>
         /// <returns> A new <see cref="Avs.WorkloadNetworkPortMirroringProfileData"/> instance for mocking. </returns>
-        public static WorkloadNetworkPortMirroringProfileData WorkloadNetworkPortMirroringProfileData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string displayName = default, PortMirroringProfileDirection? direction = default, string source = default, string destination = default, PortMirroringProfileStatus? status = default, WorkloadNetworkPortMirroringProfileProvisioningState? provisioningState = default, long? revision = default)
+        public static WorkloadNetworkPortMirroringProfileData WorkloadNetworkPortMirroringProfileData(string displayName = default, PortMirroringProfileDirection? direction = default, string source = default, string destination = default, PortMirroringProfileStatus? status = default, WorkloadNetworkPortMirroringProfileProvisioningState? provisioningState = default, long? revision = default, string name = default)
         {
-            return new WorkloadNetworkPortMirroringProfileData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                displayName is null && direction is null && source is null && destination is null && status is null && provisioningState is null && revision is null ? default : new WorkloadNetworkPortMirroringProperties(
-                    displayName,
-                    direction,
-                    source,
-                    destination,
-                    status,
-                    provisioningState,
-                    revision,
-                    default),
-                default);
+            return new WorkloadNetworkPortMirroringProfileData(displayName is null && direction is null && source is null && destination is null && status is null && provisioningState is null && revision is null ? default : new WorkloadNetworkPortMirroringProperties(
+                displayName,
+                direction,
+                source,
+                destination,
+                status,
+                provisioningState,
+                revision,
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="displayName"> Display name of the Public IP Block. </param>
         /// <param name="numberOfPublicIPs"> Number of Public IPs requested. </param>
         /// <param name="publicIPBlock"> CIDR Block of the Public IP Block. </param>
         /// <param name="provisioningState"> The provisioning state. </param>
+        /// <param name="name"> ID of the DNS zone. </param>
         /// <returns> A new <see cref="Avs.WorkloadNetworkPublicIPData"/> instance for mocking. </returns>
-        public static WorkloadNetworkPublicIPData WorkloadNetworkPublicIPData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string displayName = default, long? numberOfPublicIPs = default, string publicIPBlock = default, WorkloadNetworkPublicIPProvisioningState? provisioningState = default)
+        public static WorkloadNetworkPublicIPData WorkloadNetworkPublicIPData(string displayName = default, long? numberOfPublicIPs = default, string publicIPBlock = default, WorkloadNetworkPublicIPProvisioningState? provisioningState = default, string name = default)
         {
-            return new WorkloadNetworkPublicIPData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                displayName is null && numberOfPublicIPs is null && publicIPBlock is null && provisioningState is null ? default : new WorkloadNetworkPublicIPProperties(displayName, numberOfPublicIPs, publicIPBlock, provisioningState, default),
-                default);
+            return new WorkloadNetworkPublicIPData(displayName is null && numberOfPublicIPs is null && publicIPBlock is null && provisioningState is null ? default : new WorkloadNetworkPublicIPProperties(displayName, numberOfPublicIPs, publicIPBlock, provisioningState, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="displayName"> Display name of the segment. </param>
         /// <param name="connectedGateway"> Gateway which to connect segment to. </param>
         /// <param name="subnet"> Subnet which to connect segment to. </param>
@@ -1898,24 +1660,19 @@ namespace Azure.ResourceManager.Avs.Models
         /// <param name="status"> Segment status. </param>
         /// <param name="provisioningState"> The provisioning state. </param>
         /// <param name="revision"> NSX revision number. </param>
+        /// <param name="name"> The ID of the NSX Segment. </param>
         /// <returns> A new <see cref="Avs.WorkloadNetworkSegmentData"/> instance for mocking. </returns>
-        public static WorkloadNetworkSegmentData WorkloadNetworkSegmentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string displayName = default, string connectedGateway = default, WorkloadNetworkSegmentSubnet subnet = default, IEnumerable<WorkloadNetworkSegmentPortVif> portVif = default, WorkloadNetworkSegmentStatus? status = default, WorkloadNetworkSegmentProvisioningState? provisioningState = default, long? revision = default)
+        public static WorkloadNetworkSegmentData WorkloadNetworkSegmentData(string displayName = default, string connectedGateway = default, WorkloadNetworkSegmentSubnet subnet = default, IEnumerable<WorkloadNetworkSegmentPortVif> portVif = default, WorkloadNetworkSegmentStatus? status = default, WorkloadNetworkSegmentProvisioningState? provisioningState = default, long? revision = default, string name = default)
         {
-            return new WorkloadNetworkSegmentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                displayName is null && connectedGateway is null && subnet is null && portVif is null && status is null && provisioningState is null && revision is null ? default : new WorkloadNetworkSegmentProperties(
-                    displayName,
-                    connectedGateway,
-                    subnet,
-                    (portVif ?? new ChangeTrackingList<WorkloadNetworkSegmentPortVif>()).ToList(),
-                    status,
-                    provisioningState,
-                    revision,
-                    default),
-                default);
+            return new WorkloadNetworkSegmentData(displayName is null && connectedGateway is null && subnet is null && portVif is null && status is null && provisioningState is null && revision is null ? default : new WorkloadNetworkSegmentProperties(
+                displayName,
+                connectedGateway,
+                subnet,
+                (portVif ?? new ChangeTrackingList<WorkloadNetworkSegmentPortVif>()).ToList(),
+                status,
+                provisioningState,
+                revision,
+                default), name, default);
         }
 
         /// <summary> Subnet configuration for segment. </summary>
@@ -1937,30 +1694,21 @@ namespace Azure.ResourceManager.Avs.Models
             return new WorkloadNetworkSegmentPortVif(portName, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> The provisioning state of the resource. </param>
         /// <param name="displayName"> Display name of the VM. </param>
         /// <param name="vmType"> Virtual machine type. </param>
+        /// <param name="name"> ID of the virtual machine. </param>
         /// <returns> A new <see cref="Avs.WorkloadNetworkVirtualMachineData"/> instance for mocking. </returns>
-        public static WorkloadNetworkVirtualMachineData WorkloadNetworkVirtualMachineData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, WorkloadNetworkProvisioningState? provisioningState = default, string displayName = default, WorkloadNetworkVmType? vmType = default)
+        public static WorkloadNetworkVirtualMachineData WorkloadNetworkVirtualMachineData(WorkloadNetworkProvisioningState? provisioningState = default, string displayName = default, WorkloadNetworkVmType? vmType = default, string name = default)
         {
-            return new WorkloadNetworkVirtualMachineData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && displayName is null && vmType is null ? default : new WorkloadNetworkVirtualMachineProperties(provisioningState, displayName, vmType, default),
-                default);
+            return new WorkloadNetworkVirtualMachineData(provisioningState is null && displayName is null && vmType is null ? default : new WorkloadNetworkVirtualMachineProperties(provisioningState, displayName, vmType, default), name, default);
         }
 
         /// <summary> A private cloud resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the private cloud. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="skuName"> The name of the SKU. Ex - P3. It is typically a letter+number code. </param>
@@ -1999,10 +1747,6 @@ namespace Azure.ResourceManager.Avs.Models
         public static AvsPrivateCloudData AvsPrivateCloudData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, string skuName, ManagedServiceIdentity identity, AvsManagementCluster managementCluster, InternetConnectivityState? internet, IEnumerable<SingleSignOnIdentitySource> identitySources, PrivateCloudAvailabilityProperties availability, CustomerManagedEncryption encryption, AvsPrivateCloudProvisioningState? provisioningState, ExpressRouteCircuit circuit, AvsPrivateCloudEndpoints endpoints, string networkBlock, string managementNetwork, string provisioningNetwork, string vMotionNetwork, string vCenterPassword, string nsxtPassword, string vCenterCertificateThumbprint, string nsxtCertificateThumbprint, IEnumerable<ResourceIdentifier> externalCloudLinks, ExpressRouteCircuit secondaryCircuit, NsxPublicIPQuotaRaisedEnum? nsxPublicIPQuotaRaised)
         {
             return new AvsPrivateCloudData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 managementCluster is null && internet is null && identitySources is null && availability is null && encryption is null && provisioningState is null && circuit is null && endpoints is null && networkBlock is null && managementNetwork is null && provisioningNetwork is null && vMotionNetwork is null && vCenterPassword is null && nsxtPassword is null && vCenterCertificateThumbprint is null && nsxtCertificateThumbprint is null && externalCloudLinks is null && secondaryCircuit is null && nsxPublicIPQuotaRaised is null ? default : new PrivateCloudProperties(
@@ -2039,14 +1783,15 @@ namespace Azure.ResourceManager.Avs.Models
                     default),
                 identity,
                 default,
+                name,
                 default);
         }
 
         /// <summary> A private cloud resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the private cloud. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="sku"></param>
@@ -2091,10 +1836,6 @@ namespace Azure.ResourceManager.Avs.Models
         public static AvsPrivateCloudData AvsPrivateCloudData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, string sku, ManagedServiceIdentity identity, AvsManagementCluster managementCluster, InternetConnectivityState? internet, IEnumerable<SingleSignOnIdentitySource> identitySources, PrivateCloudAvailabilityProperties availability, CustomerManagedEncryption encryption, IEnumerable<string> extendedNetworkBlocks, AvsPrivateCloudProvisioningState? provisioningState, ExpressRouteCircuit circuit, AvsPrivateCloudEndpoints endpoints, string networkBlock, string managementNetwork, string provisioningNetwork, string vMotionNetwork, string vCenterPassword, string nsxtPassword, string vCenterCertificateThumbprint, string nsxtCertificateThumbprint, IEnumerable<ResourceIdentifier> externalCloudLinks, ExpressRouteCircuit secondaryCircuit, NsxPublicIPQuotaRaisedEnum? nsxPublicIPQuotaRaised)
         {
             return new AvsPrivateCloudData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 managementCluster is null && internet is null && identitySources is null && availability is null && encryption is null && extendedNetworkBlocks is null && provisioningState is null && circuit is null && endpoints is null && networkBlock is null && managementNetwork is null && provisioningNetwork is null && vMotionNetwork is null && vCenterPassword is null && nsxtPassword is null && vCenterCertificateThumbprint is null && nsxtCertificateThumbprint is null && externalCloudLinks is null && secondaryCircuit is null && nsxPublicIPQuotaRaised is null ? default : new PrivateCloudProperties(
@@ -2125,14 +1866,15 @@ namespace Azure.ResourceManager.Avs.Models
                 default,
                 identity,
                 default,
+                name,
                 default);
         }
 
         /// <summary> A cluster resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the cluster. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="sku"></param>
         /// <param name="clusterSize"> The cluster size. </param>
         /// <param name="provisioningState"> The state of the cluster provisioning. </param>
@@ -2142,27 +1884,44 @@ namespace Azure.ResourceManager.Avs.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static AvsPrivateCloudClusterData AvsPrivateCloudClusterData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string sku, int? clusterSize, AvsPrivateCloudClusterProvisioningState? provisioningState, int? clusterId, IEnumerable<string> hosts)
         {
-            return new AvsPrivateCloudClusterData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                clusterSize is null && provisioningState is null && clusterId is null && hosts is null ? default : new ClusterProperties(
-                    clusterSize,
-                    provisioningState,
-                    clusterId,
-                    (hosts ?? new ChangeTrackingList<string>()).ToList(),
-                    default,
-                    default),
+            return new AvsPrivateCloudClusterData(clusterSize is null && provisioningState is null && clusterId is null && hosts is null ? default : new ClusterProperties(
+                clusterSize,
+                provisioningState,
+                clusterId,
+                (hosts ?? new ChangeTrackingList<string>()).ToList(),
                 default,
-                default);
+                default), default, name, default);
+        }
+
+        /// <summary> A cluster resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the cluster. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="clusterSize"> The cluster size. </param>
+        /// <param name="provisioningState"> The state of the cluster provisioning. </param>
+        /// <param name="clusterId"> The identity. </param>
+        /// <param name="hosts"> The hosts. </param>
+        /// <param name="vsanDatastoreName"> Name of the vsan datastore associated with the cluster. </param>
+        /// <param name="sku"> The SKU (Stock Keeping Unit) assigned to this resource. </param>
+        /// <returns> A new <see cref="Avs.AvsPrivateCloudClusterData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AvsPrivateCloudClusterData AvsPrivateCloudClusterData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, int? clusterSize, AvsPrivateCloudClusterProvisioningState? provisioningState, int? clusterId, IEnumerable<string> hosts, string vsanDatastoreName, AvsSku sku)
+        {
+            return new AvsPrivateCloudClusterData(clusterSize is null && provisioningState is null && clusterId is null && hosts is null && vsanDatastoreName is null ? default : new ClusterProperties(
+                clusterSize,
+                provisioningState,
+                clusterId,
+                (hosts ?? new ChangeTrackingList<string>()).ToList(),
+                vsanDatastoreName,
+                default), sku, name, default);
         }
 
         /// <summary> A datastore resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the datastore. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="provisioningState"> The state of the datastore provisioning. </param>
         /// <param name="netAppVolumeId"> Azure resource ID of the NetApp volume. </param>
         /// <param name="diskPoolVolume"> An iSCSI volume. </param>
@@ -2171,27 +1930,21 @@ namespace Azure.ResourceManager.Avs.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static AvsPrivateCloudDatastoreData AvsPrivateCloudDatastoreData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AvsPrivateCloudDatastoreProvisioningState? provisioningState, ResourceIdentifier netAppVolumeId, DiskPoolVolume diskPoolVolume, DatastoreStatus? status)
         {
-            return new AvsPrivateCloudDatastoreData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && netAppVolumeId is null && diskPoolVolume is null && status is null ? default : new DatastoreProperties(
-                    provisioningState,
-                    netAppVolumeId is null ? default : new NetAppVolume(netAppVolumeId, default),
-                    diskPoolVolume,
-                    default,
-                    default,
-                    status,
-                    default),
-                default);
+            return new AvsPrivateCloudDatastoreData(provisioningState is null && netAppVolumeId is null && diskPoolVolume is null && status is null ? default : new DatastoreProperties(
+                provisioningState,
+                netAppVolumeId is null ? default : new NetAppVolume(netAppVolumeId, default),
+                diskPoolVolume,
+                default,
+                default,
+                status,
+                default), name, default);
         }
 
         /// <summary> A datastore resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the datastore. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="provisioningState"> The state of the datastore provisioning. </param>
         /// <param name="netAppVolumeId"> Azure resource ID of the NetApp volume. </param>
         /// <param name="diskPoolVolume"> An iSCSI volume. </param>
@@ -2201,20 +1954,616 @@ namespace Azure.ResourceManager.Avs.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static AvsPrivateCloudDatastoreData AvsPrivateCloudDatastoreData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AvsPrivateCloudDatastoreProvisioningState? provisioningState, ResourceIdentifier netAppVolumeId, DiskPoolVolume diskPoolVolume, ResourceIdentifier elasticSanVolumeTargetId, DatastoreStatus? status)
         {
-            return new AvsPrivateCloudDatastoreData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && netAppVolumeId is null && diskPoolVolume is null && elasticSanVolumeTargetId is null && status is null ? default : new DatastoreProperties(
+            return new AvsPrivateCloudDatastoreData(provisioningState is null && netAppVolumeId is null && diskPoolVolume is null && elasticSanVolumeTargetId is null && status is null ? default : new DatastoreProperties(
+                provisioningState,
+                netAppVolumeId is null ? default : new NetAppVolume(netAppVolumeId, default),
+                diskPoolVolume,
+                elasticSanVolumeTargetId is null ? default : new ElasticSanVolume(elasticSanVolumeTargetId, default),
+                default,
+                status,
+                default), name, default);
+        }
+
+        /// <summary> An addon resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the addon. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="Avs.AvsPrivateCloudAddonData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AvsPrivateCloudAddonData AvsPrivateCloudAddonData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AvsPrivateCloudAddonProperties properties)
+        {
+            return new AvsPrivateCloudAddonData(properties, name, default);
+        }
+
+        /// <summary> ExpressRoute Circuit Authorization. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the ExpressRoute Circuit Authorization. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="provisioningState"> The state of the ExpressRoute Circuit Authorization provisioning. </param>
+        /// <param name="expressRouteAuthorizationId"> The ID of the ExpressRoute Circuit Authorization. </param>
+        /// <param name="expressRouteAuthorizationKey"> The key of the ExpressRoute Circuit Authorization. </param>
+        /// <param name="expressRouteId"> The ID of the ExpressRoute Circuit. </param>
+        /// <returns> A new <see cref="Avs.ExpressRouteAuthorizationData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ExpressRouteAuthorizationData ExpressRouteAuthorizationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ExpressRouteAuthorizationProvisioningState? provisioningState, ResourceIdentifier expressRouteAuthorizationId, string expressRouteAuthorizationKey, ResourceIdentifier expressRouteId)
+        {
+            return new ExpressRouteAuthorizationData(provisioningState is null && expressRouteAuthorizationId is null && expressRouteAuthorizationKey is null && expressRouteId is null ? default : new ExpressRouteAuthorizationProperties(provisioningState, expressRouteAuthorizationId, expressRouteAuthorizationKey, expressRouteId, default), name, default);
+        }
+
+        /// <summary> A cloud link resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the cloud link. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="provisioningState"> The provisioning state of the resource. </param>
+        /// <param name="status"> The state of the cloud link. </param>
+        /// <param name="linkedCloud"> Identifier of the other private cloud participating in the link. </param>
+        /// <returns> A new <see cref="Avs.AvsCloudLinkData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AvsCloudLinkData AvsCloudLinkData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AvsCloudLinkProvisioningState? provisioningState, AvsCloudLinkStatus? status, ResourceIdentifier linkedCloud)
+        {
+            return new AvsCloudLinkData(provisioningState is null && status is null && linkedCloud is null ? default : new CloudLinkProperties(provisioningState, status, linkedCloud, default), name, default);
+        }
+
+        /// <summary> A datastore resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the datastore. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="provisioningState"> The state of the datastore provisioning. </param>
+        /// <param name="diskPoolVolume"> An iSCSI volume. </param>
+        /// <param name="pureStorageVolume"> A Pure Storage volume. </param>
+        /// <param name="status"> The operational status of the datastore. </param>
+        /// <param name="netAppVolumeId"> Azure resource ID of the NetApp volume. </param>
+        /// <param name="elasticSanVolumeTargetId"> Azure resource ID of the Elastic SAN Volume. </param>
+        /// <returns> A new <see cref="Avs.AvsPrivateCloudDatastoreData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AvsPrivateCloudDatastoreData AvsPrivateCloudDatastoreData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AvsPrivateCloudDatastoreProvisioningState? provisioningState, DiskPoolVolume diskPoolVolume, AvsPureStorageVolume pureStorageVolume, DatastoreStatus? status, ResourceIdentifier netAppVolumeId, ResourceIdentifier elasticSanVolumeTargetId)
+        {
+            return new AvsPrivateCloudDatastoreData(provisioningState is null && netAppVolumeId is null && diskPoolVolume is null && elasticSanVolumeTargetId is null && pureStorageVolume is null && status is null ? default : new DatastoreProperties(
+                provisioningState,
+                netAppVolumeId is null ? default : new NetAppVolume(netAppVolumeId, default),
+                diskPoolVolume,
+                elasticSanVolumeTargetId is null ? default : new ElasticSanVolume(elasticSanVolumeTargetId, default),
+                pureStorageVolume,
+                status,
+                default), name, default);
+        }
+
+        /// <summary> A global reach connection resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the global reach connection. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="provisioningState"> The state of the  ExpressRoute Circuit Authorization provisioning. </param>
+        /// <param name="addressPrefix">
+        /// The network used for global reach carved out from the original network block
+        /// provided for the private cloud
+        /// </param>
+        /// <param name="authorizationKey">
+        /// Authorization key from the peer express route used for the global reach
+        /// connection
+        /// </param>
+        /// <param name="circuitConnectionStatus"> The connection status of the global reach connection. </param>
+        /// <param name="peerExpressRouteCircuit">
+        /// Identifier of the ExpressRoute Circuit to peer with in the global reach
+        /// connection
+        /// </param>
+        /// <param name="expressRouteId">
+        /// The ID of the Private Cloud's ExpressRoute Circuit that is participating in the
+        /// global reach connection
+        /// </param>
+        /// <returns> A new <see cref="Avs.GlobalReachConnectionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static GlobalReachConnectionData GlobalReachConnectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, GlobalReachConnectionProvisioningState? provisioningState, string addressPrefix, string authorizationKey, GlobalReachConnectionStatus? circuitConnectionStatus, ResourceIdentifier peerExpressRouteCircuit, ResourceIdentifier expressRouteId)
+        {
+            return new GlobalReachConnectionData(provisioningState is null && addressPrefix is null && authorizationKey is null && circuitConnectionStatus is null && peerExpressRouteCircuit is null && expressRouteId is null ? default : new GlobalReachConnectionProperties(
+                provisioningState,
+                addressPrefix,
+                authorizationKey,
+                circuitConnectionStatus,
+                peerExpressRouteCircuit,
+                expressRouteId,
+                default), name, default);
+        }
+
+        /// <summary> An HCX Enterprise Site resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the HCX Enterprise Site. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="provisioningState"> The provisioning state of the resource. </param>
+        /// <param name="activationKey"> The activation key. </param>
+        /// <param name="status"> The status of the HCX Enterprise Site. </param>
+        /// <returns> A new <see cref="Avs.HcxEnterpriseSiteData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static HcxEnterpriseSiteData HcxEnterpriseSiteData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, HcxEnterpriseSiteProvisioningState? provisioningState, string activationKey, HcxEnterpriseSiteStatus? status)
+        {
+            return new HcxEnterpriseSiteData(provisioningState is null && activationKey is null && status is null ? default : new HcxEnterpriseSiteProperties(provisioningState, activationKey, status, default), name, default);
+        }
+
+        /// <summary> A host resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The host identifier. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="zones"> The availability zones. </param>
+        /// <param name="sku"> The SKU (Stock Keeping Unit) assigned to this resource. </param>
+        /// <returns> A new <see cref="Avs.AvsHostData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AvsHostData AvsHostData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AvsHostProperties properties, IEnumerable<string> zones, AvsSku sku)
+        {
+            return new AvsHostData(properties, (zones ?? new ChangeTrackingList<string>()).ToList(), sku, name, default);
+        }
+
+        /// <summary> An iSCSI path resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the iSCSI path resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="provisioningState"> The state of the iSCSI path provisioning. </param>
+        /// <param name="networkBlock"> CIDR Block for iSCSI path. </param>
+        /// <returns> A new <see cref="Avs.IscsiPathData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static IscsiPathData IscsiPathData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IscsiPathProvisioningState? provisioningState, string networkBlock)
+        {
+            return new IscsiPathData(provisioningState is null && networkBlock is null ? default : new IscsiPathProperties(provisioningState, networkBlock, default), name, default);
+        }
+
+        /// <summary> A license resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="Avs.AvsLicenseData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AvsLicenseData AvsLicenseData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AvsLicenseProperties properties)
+        {
+            return new AvsLicenseData(properties, default, default);
+        }
+
+        /// <summary> A cluster resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the maintenance. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="Avs.AvsMaintenanceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AvsMaintenanceData AvsMaintenanceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AvsMaintenanceProperties properties)
+        {
+            return new AvsMaintenanceData(properties, name, default);
+        }
+
+        /// <summary> A vSphere Distributed Resource Scheduler (DRS) placement policy. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the placement policy. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="Avs.PlacementPolicyData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static PlacementPolicyData PlacementPolicyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, PlacementPolicyProperties properties)
+        {
+            return new PlacementPolicyData(properties, name, default);
+        }
+
+        /// <summary> A private cloud resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the private cloud. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="managementCluster"> The default cluster used for management. </param>
+        /// <param name="internet"> Connectivity to internet is enabled or disabled. </param>
+        /// <param name="identitySources"> vCenter Single Sign On Identity Sources. </param>
+        /// <param name="availability"> Properties describing how the cloud is distributed across availability zones. </param>
+        /// <param name="encryption"> Customer managed key encryption, can be enabled or disabled. </param>
+        /// <param name="extendedNetworkBlocks">
+        /// Array of additional networks noncontiguous with networkBlock. Networks must be
+        /// unique and non-overlapping across VNet in your subscription, on-premise, and
+        /// this privateCloud networkBlock attribute. Make sure the CIDR format conforms to
+        /// (A.B.C.D/X).
+        /// </param>
+        /// <param name="provisioningState"> The provisioning state. </param>
+        /// <param name="circuit"> An ExpressRoute Circuit. </param>
+        /// <param name="endpoints"> The endpoints. </param>
+        /// <param name="networkBlock">
+        /// The block of addresses should be unique across VNet in your subscription as
+        /// well as on-premise. Make sure the CIDR format is conformed to (A.B.C.D/X) where
+        /// A,B,C,D are between 0 and 255, and X is between 0 and 22
+        /// </param>
+        /// <param name="managementNetwork"> Network used to access vCenter Server and NSX-T Manager. </param>
+        /// <param name="provisioningNetwork"> Used for virtual machine cold migration, cloning, and snapshot migration. </param>
+        /// <param name="vMotionNetwork"> Used for live migration of virtual machines. </param>
+        /// <param name="vCenterPassword"> Optionally, set the vCenter admin password when the private cloud is created. </param>
+        /// <param name="nsxtPassword"> Optionally, set the NSX-T Manager password when the private cloud is created. </param>
+        /// <param name="vCenterCertificateThumbprint"> Thumbprint of the vCenter Server SSL certificate. </param>
+        /// <param name="nsxtCertificateThumbprint"> Thumbprint of the NSX-T Manager SSL certificate. </param>
+        /// <param name="externalCloudLinks"> Array of cloud link IDs from other clouds that connect to this one. </param>
+        /// <param name="secondaryCircuit">
+        /// A secondary expressRoute circuit from a separate AZ. Only present in a
+        /// stretched private cloud
+        /// </param>
+        /// <param name="nsxPublicIPQuotaRaised">
+        /// Flag to indicate whether the private cloud has the quota for provisioned NSX
+        /// Public IP count raised from 64 to 1024
+        /// </param>
+        /// <param name="virtualNetworkId"> Azure resource ID of the virtual network. </param>
+        /// <param name="dnsZoneType"> The type of DNS zone to use. </param>
+        /// <param name="vcfLicense"> The private cloud license. </param>
+        /// <param name="sku"> The SKU (Stock Keeping Unit) assigned to this resource. </param>
+        /// <param name="identity"> The managed service identities assigned to this resource. </param>
+        /// <param name="zones"> The availability zones. </param>
+        /// <returns> A new <see cref="Avs.AvsPrivateCloudData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AvsPrivateCloudData AvsPrivateCloudData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, AvsManagementCluster managementCluster, InternetConnectivityState? internet, IEnumerable<SingleSignOnIdentitySource> identitySources, PrivateCloudAvailabilityProperties availability, CustomerManagedEncryption encryption, IEnumerable<string> extendedNetworkBlocks, AvsPrivateCloudProvisioningState? provisioningState, ExpressRouteCircuit circuit, AvsPrivateCloudEndpoints endpoints, string networkBlock, string managementNetwork, string provisioningNetwork, string vMotionNetwork, string vCenterPassword, string nsxtPassword, string vCenterCertificateThumbprint, string nsxtCertificateThumbprint, IEnumerable<ResourceIdentifier> externalCloudLinks, ExpressRouteCircuit secondaryCircuit, NsxPublicIPQuotaRaisedEnum? nsxPublicIPQuotaRaised, ResourceIdentifier virtualNetworkId, AvsDnsZoneType? dnsZoneType, VcfLicense vcfLicense, AvsSku sku, ManagedServiceIdentity identity, IEnumerable<string> zones)
+        {
+            return new AvsPrivateCloudData(
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                managementCluster is null && internet is null && identitySources is null && availability is null && encryption is null && extendedNetworkBlocks is null && provisioningState is null && circuit is null && endpoints is null && networkBlock is null && managementNetwork is null && provisioningNetwork is null && vMotionNetwork is null && vCenterPassword is null && nsxtPassword is null && vCenterCertificateThumbprint is null && nsxtCertificateThumbprint is null && externalCloudLinks is null && secondaryCircuit is null && nsxPublicIPQuotaRaised is null && virtualNetworkId is null && dnsZoneType is null && vcfLicense is null ? default : new PrivateCloudProperties(
+                    managementCluster,
+                    internet,
+                    (identitySources ?? new ChangeTrackingList<SingleSignOnIdentitySource>()).ToList(),
+                    availability,
+                    encryption,
+                    (extendedNetworkBlocks ?? new ChangeTrackingList<string>()).ToList(),
                     provisioningState,
-                    netAppVolumeId is null ? default : new NetAppVolume(netAppVolumeId, default),
-                    diskPoolVolume,
-                    elasticSanVolumeTargetId is null ? default : new ElasticSanVolume(elasticSanVolumeTargetId, default),
-                    default,
-                    status,
+                    circuit,
+                    endpoints,
+                    networkBlock,
+                    managementNetwork,
+                    provisioningNetwork,
+                    vMotionNetwork,
+                    vCenterPassword,
+                    nsxtPassword,
+                    vCenterCertificateThumbprint,
+                    nsxtCertificateThumbprint,
+                    (externalCloudLinks ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
+                    secondaryCircuit,
+                    nsxPublicIPQuotaRaised,
+                    virtualNetworkId,
+                    dnsZoneType,
+                    vcfLicense,
                     default),
+                sku,
+                identity,
+                (zones ?? new ChangeTrackingList<string>()).ToList(),
+                name,
                 default);
+        }
+
+        /// <summary> A provisioned network resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the cloud link. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="Avs.AvsProvisionedNetworkData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AvsProvisionedNetworkData AvsProvisionedNetworkData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AvsProvisionedNetworkProperties properties)
+        {
+            return new AvsProvisionedNetworkData(properties, name, default);
+        }
+
+        /// <summary> An instance describing a Pure Storage Policy Based Management policy. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the storage policy. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="Avs.AvsPureStoragePolicyData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AvsPureStoragePolicyData AvsPureStoragePolicyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AvsPureStoragePolicyProperties properties)
+        {
+            return new AvsPureStoragePolicyData(properties, name, default);
+        }
+
+        /// <summary> A cmdlet available for script execution. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the script cmdlet. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="provisioningState"> The provisioning state of the resource. </param>
+        /// <param name="description"> Description of the scripts functionality. </param>
+        /// <param name="timeout"> Recommended time limit for execution. </param>
+        /// <param name="audience"> Specifies whether a script cmdlet is intended to be invoked only through automation or visible to customers. </param>
+        /// <param name="parameters"> Parameters the script will accept. </param>
+        /// <returns> A new <see cref="Avs.ScriptCmdletData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ScriptCmdletData ScriptCmdletData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ScriptCmdletProvisioningState? provisioningState, string description, TimeSpan? timeout, ScriptCmdletAudience? audience, IEnumerable<ScriptParameter> parameters)
+        {
+            return new ScriptCmdletData(provisioningState is null && description is null && timeout is null && audience is null && parameters is null ? default : new ScriptCmdletProperties(
+                provisioningState,
+                description,
+                timeout,
+                audience,
+                (parameters ?? new ChangeTrackingList<ScriptParameter>()).ToList(),
+                default), name, default);
+        }
+
+        /// <summary> An instance of a script executed by a user - custom or AVS. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the script cmdlet. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="scriptCmdletId"> A reference to the script cmdlet resource if user is running a AVS script. </param>
+        /// <param name="parameters"> Parameters the script will accept. </param>
+        /// <param name="hiddenParameters">
+        /// Parameters that will be hidden/not visible to ARM, such as passwords and
+        /// credentials
+        /// </param>
+        /// <param name="failureReason">
+        /// Error message if the script was able to run, but if the script itself had
+        /// errors or powershell threw an exception
+        /// </param>
+        /// <param name="timeout"> Time limit for execution. </param>
+        /// <param name="retention"> Time to live for the resource. If not provided, will be available for 60 days. </param>
+        /// <param name="submittedOn"> Time the script execution was submitted. </param>
+        /// <param name="startedOn"> Time the script execution was started. </param>
+        /// <param name="finishedOn"> Time the script execution was finished. </param>
+        /// <param name="provisioningState"> The state of the script execution resource. </param>
+        /// <param name="output"> Standard output stream from the powershell execution. </param>
+        /// <param name="namedOutputs"> User-defined dictionary. </param>
+        /// <param name="information"> Standard information out stream from the powershell execution. </param>
+        /// <param name="warnings"> Standard warning out stream from the powershell execution. </param>
+        /// <param name="errors"> Standard error output stream from the powershell execution. </param>
+        /// <returns> A new <see cref="Avs.ScriptExecutionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ScriptExecutionData ScriptExecutionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ResourceIdentifier scriptCmdletId, IEnumerable<ScriptExecutionParameterDetails> parameters, IEnumerable<ScriptExecutionParameterDetails> hiddenParameters, string failureReason, string timeout, string retention, DateTimeOffset? submittedOn, DateTimeOffset? startedOn, DateTimeOffset? finishedOn, ScriptExecutionProvisioningState? provisioningState, IEnumerable<string> output, BinaryData namedOutputs, IEnumerable<string> information, IEnumerable<string> warnings, IEnumerable<string> errors)
+        {
+            return new ScriptExecutionData(scriptCmdletId is null && parameters is null && hiddenParameters is null && failureReason is null && timeout is null && retention is null && submittedOn is null && startedOn is null && finishedOn is null && provisioningState is null && output is null && namedOutputs is null && information is null && warnings is null && errors is null ? default : new ScriptExecutionProperties(
+                scriptCmdletId,
+                (parameters ?? new ChangeTrackingList<ScriptExecutionParameterDetails>()).ToList(),
+                (hiddenParameters ?? new ChangeTrackingList<ScriptExecutionParameterDetails>()).ToList(),
+                failureReason,
+                timeout,
+                retention,
+                submittedOn,
+                startedOn,
+                finishedOn,
+                provisioningState,
+                (output ?? new ChangeTrackingList<string>()).ToList(),
+                namedOutputs,
+                (information ?? new ChangeTrackingList<string>()).ToList(),
+                (warnings ?? new ChangeTrackingList<string>()).ToList(),
+                (errors ?? new ChangeTrackingList<string>()).ToList(),
+                default), name, default);
+        }
+
+        /// <summary> Script Package resources available for execution. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the script package. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="provisioningState"> The provisioning state of the resource. </param>
+        /// <param name="description"> User friendly description of the package. </param>
+        /// <param name="version"> Module version. </param>
+        /// <param name="company"> Company that created and supports the package. </param>
+        /// <param name="uri"> Link to support by the package vendor. </param>
+        /// <returns> A new <see cref="Avs.ScriptPackageData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ScriptPackageData ScriptPackageData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ScriptPackageProvisioningState? provisioningState, string description, string version, string company, Uri uri)
+        {
+            return new ScriptPackageData(provisioningState is null && description is null && version is null && company is null && uri is null ? default : new ScriptPackageProperties(
+                provisioningState,
+                description,
+                version,
+                company,
+                uri,
+                default), name, default);
+        }
+
+        /// <summary> Virtual Machine. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> ID of the virtual machine. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="provisioningState"> The provisioning state of the resource. </param>
+        /// <param name="displayName"> Display name of the VM. </param>
+        /// <param name="moRefId"> vCenter managed object reference ID of the virtual machine. </param>
+        /// <param name="folderPath"> Path to virtual machine's folder starting from datacenter virtual machine folder. </param>
+        /// <param name="restrictMovement"> Whether VM DRS-driven movement is restricted (enabled) or not (disabled). </param>
+        /// <returns> A new <see cref="Avs.AvsPrivateCloudClusterVirtualMachineData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AvsPrivateCloudClusterVirtualMachineData AvsPrivateCloudClusterVirtualMachineData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AvsVirtualMachineProvisioningState? provisioningState, string displayName, string moRefId, string folderPath, VirtualMachineRestrictMovementState? restrictMovement)
+        {
+            return new AvsPrivateCloudClusterVirtualMachineData(provisioningState is null && displayName is null && moRefId is null && folderPath is null && restrictMovement is null ? default : new VirtualMachineProperties(
+                provisioningState,
+                displayName,
+                moRefId,
+                folderPath,
+                restrictMovement,
+                default), name, default);
+        }
+
+        /// <summary> Workload Network. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the global reach connection. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="provisioningState"> The provisioning state of the resource. </param>
+        /// <returns> A new <see cref="Avs.WorkloadNetworkData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static WorkloadNetworkData WorkloadNetworkData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, WorkloadNetworkProvisioningState? provisioningState)
+        {
+            return new WorkloadNetworkData(provisioningState is null ? default : new WorkloadNetworkProperties(provisioningState, default), name, default);
+        }
+
+        /// <summary> NSX DHCP. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The ID of the DHCP configuration. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="Avs.WorkloadNetworkDhcpData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static WorkloadNetworkDhcpData WorkloadNetworkDhcpData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, WorkloadNetworkDhcpEntity properties)
+        {
+            return new WorkloadNetworkDhcpData(properties, name, default);
+        }
+
+        /// <summary> NSX DNS Service. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> ID of the DNS service. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="displayName"> Display name of the DNS Service. </param>
+        /// <param name="dnsServiceIP"> DNS service IP of the DNS Service. </param>
+        /// <param name="defaultDnsZone"> Default DNS zone of the DNS Service. </param>
+        /// <param name="fqdnZones"> FQDN zones of the DNS Service. </param>
+        /// <param name="logLevel"> DNS Service log level. </param>
+        /// <param name="status"> DNS Service status. </param>
+        /// <param name="provisioningState"> The provisioning state. </param>
+        /// <param name="revision"> NSX revision number. </param>
+        /// <returns> A new <see cref="Avs.WorkloadNetworkDnsServiceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static WorkloadNetworkDnsServiceData WorkloadNetworkDnsServiceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string displayName, IPAddress dnsServiceIP, string defaultDnsZone, IEnumerable<string> fqdnZones, DnsServiceLogLevel? logLevel, DnsServiceStatus? status, WorkloadNetworkDnsServiceProvisioningState? provisioningState, long? revision)
+        {
+            return new WorkloadNetworkDnsServiceData(displayName is null && dnsServiceIP is null && defaultDnsZone is null && fqdnZones is null && logLevel is null && status is null && provisioningState is null && revision is null ? default : new WorkloadNetworkDnsServiceProperties(
+                displayName,
+                dnsServiceIP,
+                defaultDnsZone,
+                (fqdnZones ?? new ChangeTrackingList<string>()).ToList(),
+                logLevel,
+                status,
+                provisioningState,
+                revision,
+                default), name, default);
+        }
+
+        /// <summary> NSX DNS Zone. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> ID of the DNS zone. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="displayName"> Display name of the DNS Zone. </param>
+        /// <param name="domain"> Domain names of the DNS Zone. </param>
+        /// <param name="dnsServerIPs"> DNS Server IP array of the DNS Zone. </param>
+        /// <param name="sourceIP"> Source IP of the DNS Zone. </param>
+        /// <param name="dnsServices"> Number of DNS Services using the DNS zone. </param>
+        /// <param name="provisioningState"> The provisioning state. </param>
+        /// <param name="revision"> NSX revision number. </param>
+        /// <returns> A new <see cref="Avs.WorkloadNetworkDnsZoneData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static WorkloadNetworkDnsZoneData WorkloadNetworkDnsZoneData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string displayName, IEnumerable<string> domain, IEnumerable<IPAddress> dnsServerIPs, IPAddress sourceIP, long? dnsServices, WorkloadNetworkDnsZoneProvisioningState? provisioningState, long? revision)
+        {
+            return new WorkloadNetworkDnsZoneData(displayName is null && domain is null && dnsServerIPs is null && sourceIP is null && dnsServices is null && provisioningState is null && revision is null ? default : new WorkloadNetworkDnsZoneProperties(
+                displayName,
+                (domain ?? new ChangeTrackingList<string>()).ToList(),
+                (dnsServerIPs ?? new ChangeTrackingList<IPAddress>()).ToList(),
+                sourceIP,
+                dnsServices,
+                provisioningState,
+                revision,
+                default), name, default);
+        }
+
+        /// <summary> NSX Gateway. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The ID of the NSX Gateway. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="provisioningState"> The provisioning state of the resource. </param>
+        /// <param name="displayName"> Display name of the DHCP entity. </param>
+        /// <param name="path"> NSX Gateway Path. </param>
+        /// <returns> A new <see cref="Avs.WorkloadNetworkGatewayData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static WorkloadNetworkGatewayData WorkloadNetworkGatewayData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, WorkloadNetworkProvisioningState? provisioningState, string displayName, string path)
+        {
+            return new WorkloadNetworkGatewayData(provisioningState is null && displayName is null && path is null ? default : new WorkloadNetworkGatewayProperties(provisioningState, displayName, path, default), name, default);
+        }
+
+        /// <summary> NSX Port Mirroring. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> ID of the NSX port mirroring profile. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="displayName"> Display name of the port mirroring profile. </param>
+        /// <param name="direction"> Direction of port mirroring profile. </param>
+        /// <param name="source"> Source VM Group. </param>
+        /// <param name="destination"> Destination VM Group. </param>
+        /// <param name="status"> Port Mirroring Status. </param>
+        /// <param name="provisioningState"> The provisioning state. </param>
+        /// <param name="revision"> NSX revision number. </param>
+        /// <returns> A new <see cref="Avs.WorkloadNetworkPortMirroringProfileData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static WorkloadNetworkPortMirroringProfileData WorkloadNetworkPortMirroringProfileData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string displayName, PortMirroringProfileDirection? direction, string source, string destination, PortMirroringProfileStatus? status, WorkloadNetworkPortMirroringProfileProvisioningState? provisioningState, long? revision)
+        {
+            return new WorkloadNetworkPortMirroringProfileData(displayName is null && direction is null && source is null && destination is null && status is null && provisioningState is null && revision is null ? default : new WorkloadNetworkPortMirroringProperties(
+                displayName,
+                direction,
+                source,
+                destination,
+                status,
+                provisioningState,
+                revision,
+                default), name, default);
+        }
+
+        /// <summary> NSX Public IP Block. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> ID of the DNS zone. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="displayName"> Display name of the Public IP Block. </param>
+        /// <param name="numberOfPublicIPs"> Number of Public IPs requested. </param>
+        /// <param name="publicIPBlock"> CIDR Block of the Public IP Block. </param>
+        /// <param name="provisioningState"> The provisioning state. </param>
+        /// <returns> A new <see cref="Avs.WorkloadNetworkPublicIPData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static WorkloadNetworkPublicIPData WorkloadNetworkPublicIPData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string displayName, long? numberOfPublicIPs, string publicIPBlock, WorkloadNetworkPublicIPProvisioningState? provisioningState)
+        {
+            return new WorkloadNetworkPublicIPData(displayName is null && numberOfPublicIPs is null && publicIPBlock is null && provisioningState is null ? default : new WorkloadNetworkPublicIPProperties(displayName, numberOfPublicIPs, publicIPBlock, provisioningState, default), name, default);
+        }
+
+        /// <summary> NSX Segment. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The ID of the NSX Segment. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="displayName"> Display name of the segment. </param>
+        /// <param name="connectedGateway"> Gateway which to connect segment to. </param>
+        /// <param name="subnet"> Subnet which to connect segment to. </param>
+        /// <param name="portVif"> Port Vif which segment is associated with. </param>
+        /// <param name="status"> Segment status. </param>
+        /// <param name="provisioningState"> The provisioning state. </param>
+        /// <param name="revision"> NSX revision number. </param>
+        /// <returns> A new <see cref="Avs.WorkloadNetworkSegmentData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static WorkloadNetworkSegmentData WorkloadNetworkSegmentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string displayName, string connectedGateway, WorkloadNetworkSegmentSubnet subnet, IEnumerable<WorkloadNetworkSegmentPortVif> portVif, WorkloadNetworkSegmentStatus? status, WorkloadNetworkSegmentProvisioningState? provisioningState, long? revision)
+        {
+            return new WorkloadNetworkSegmentData(displayName is null && connectedGateway is null && subnet is null && portVif is null && status is null && provisioningState is null && revision is null ? default : new WorkloadNetworkSegmentProperties(
+                displayName,
+                connectedGateway,
+                subnet,
+                (portVif ?? new ChangeTrackingList<WorkloadNetworkSegmentPortVif>()).ToList(),
+                status,
+                provisioningState,
+                revision,
+                default), name, default);
+        }
+
+        /// <summary> NSX Virtual Machine. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> ID of the virtual machine. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="provisioningState"> The provisioning state of the resource. </param>
+        /// <param name="displayName"> Display name of the VM. </param>
+        /// <param name="vmType"> Virtual machine type. </param>
+        /// <returns> A new <see cref="Avs.WorkloadNetworkVirtualMachineData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static WorkloadNetworkVirtualMachineData WorkloadNetworkVirtualMachineData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, WorkloadNetworkProvisioningState? provisioningState, string displayName, WorkloadNetworkVmType? vmType)
+        {
+            return new WorkloadNetworkVirtualMachineData(provisioningState is null && displayName is null && vmType is null ? default : new WorkloadNetworkVirtualMachineProperties(provisioningState, displayName, vmType, default), name, default);
         }
 
         /// <summary> The properties of a general host. </summary>
@@ -2334,10 +2683,10 @@ namespace Azure.ResourceManager.Avs.Models
         }
 
         /// <summary> A cluster resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the cluster. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="sku"> The SKU (Stock Keeping Unit) assigned to this resource. </param>
         /// <param name="clusterSize"> The cluster size. </param>
         /// <param name="provisioningState"> The state of the cluster provisioning. </param>
@@ -2348,27 +2697,20 @@ namespace Azure.ResourceManager.Avs.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static AvsPrivateCloudClusterData AvsPrivateCloudClusterData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AvsSku sku, int? clusterSize, AvsPrivateCloudClusterProvisioningState? provisioningState, int? clusterId, IEnumerable<string> hosts, string vsanDatastoreName)
         {
-            return new AvsPrivateCloudClusterData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                clusterSize is null && provisioningState is null && clusterId is null && hosts is null && vsanDatastoreName is null ? default : new ClusterProperties(
-                    clusterSize,
-                    provisioningState,
-                    clusterId,
-                    (hosts ?? new ChangeTrackingList<string>()).ToList(),
-                    vsanDatastoreName,
-                    default),
-                sku,
-                default);
+            return new AvsPrivateCloudClusterData(clusterSize is null && provisioningState is null && clusterId is null && hosts is null && vsanDatastoreName is null ? default : new ClusterProperties(
+                clusterSize,
+                provisioningState,
+                clusterId,
+                (hosts ?? new ChangeTrackingList<string>()).ToList(),
+                vsanDatastoreName,
+                default), sku, name, default);
         }
 
         /// <summary> A private cloud resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the private cloud. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="managementCluster"> The default cluster used for management. </param>
@@ -2416,10 +2758,6 @@ namespace Azure.ResourceManager.Avs.Models
         public static AvsPrivateCloudData AvsPrivateCloudData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, AvsManagementCluster managementCluster, InternetConnectivityState? internet, IEnumerable<SingleSignOnIdentitySource> identitySources, PrivateCloudAvailabilityProperties availability, CustomerManagedEncryption encryption, IEnumerable<string> extendedNetworkBlocks, AvsPrivateCloudProvisioningState? provisioningState, ExpressRouteCircuit circuit, AvsPrivateCloudEndpoints endpoints, string networkBlock, string managementNetwork, string provisioningNetwork, string vMotionNetwork, string vCenterPassword, string nsxtPassword, string vCenterCertificateThumbprint, string nsxtCertificateThumbprint, IEnumerable<ResourceIdentifier> externalCloudLinks, ExpressRouteCircuit secondaryCircuit, NsxPublicIPQuotaRaisedEnum? nsxPublicIPQuotaRaised, ResourceIdentifier virtualNetworkId, AvsDnsZoneType? dnsZoneType, AvsSku sku, ManagedServiceIdentity identity, IEnumerable<string> zones)
         {
             return new AvsPrivateCloudData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 managementCluster is null && internet is null && identitySources is null && availability is null && encryption is null && extendedNetworkBlocks is null && provisioningState is null && circuit is null && endpoints is null && networkBlock is null && managementNetwork is null && provisioningNetwork is null && vMotionNetwork is null && vCenterPassword is null && nsxtPassword is null && vCenterCertificateThumbprint is null && nsxtCertificateThumbprint is null && externalCloudLinks is null && secondaryCircuit is null && nsxPublicIPQuotaRaised is null && virtualNetworkId is null && dnsZoneType is null ? default : new PrivateCloudProperties(
@@ -2450,14 +2788,15 @@ namespace Azure.ResourceManager.Avs.Models
                 sku,
                 identity,
                 (zones ?? new ChangeTrackingList<string>()).ToList(),
+                name,
                 default);
         }
 
         /// <summary> A datastore resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the datastore. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="provisioningState"> The state of the datastore provisioning. </param>
         /// <param name="netAppVolumeId"> Azure resource ID of the NetApp volume. </param>
         /// <param name="diskPoolVolume"> An iSCSI volume. </param>
@@ -2468,27 +2807,21 @@ namespace Azure.ResourceManager.Avs.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static AvsPrivateCloudDatastoreData AvsPrivateCloudDatastoreData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AvsPrivateCloudDatastoreProvisioningState? provisioningState, ResourceIdentifier netAppVolumeId, DiskPoolVolume diskPoolVolume, ResourceIdentifier elasticSanVolumeTargetId, AvsPureStorageVolume pureStorageVolume, DatastoreStatus? status)
         {
-            return new AvsPrivateCloudDatastoreData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && netAppVolumeId is null && diskPoolVolume is null && elasticSanVolumeTargetId is null && pureStorageVolume is null && status is null ? default : new DatastoreProperties(
-                    provisioningState,
-                    netAppVolumeId is null ? default : new NetAppVolume(netAppVolumeId, default),
-                    diskPoolVolume,
-                    elasticSanVolumeTargetId is null ? default : new ElasticSanVolume(elasticSanVolumeTargetId, default),
-                    pureStorageVolume,
-                    status,
-                    default),
-                default);
+            return new AvsPrivateCloudDatastoreData(provisioningState is null && netAppVolumeId is null && diskPoolVolume is null && elasticSanVolumeTargetId is null && pureStorageVolume is null && status is null ? default : new DatastoreProperties(
+                provisioningState,
+                netAppVolumeId is null ? default : new NetAppVolume(netAppVolumeId, default),
+                diskPoolVolume,
+                elasticSanVolumeTargetId is null ? default : new ElasticSanVolume(elasticSanVolumeTargetId, default),
+                pureStorageVolume,
+                status,
+                default), name, default);
         }
 
         /// <summary> A private cloud resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the private cloud. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="sku"> The SKU (Stock Keeping Unit) assigned to this resource. </param>
@@ -2535,10 +2868,6 @@ namespace Azure.ResourceManager.Avs.Models
         public static AvsPrivateCloudData AvsPrivateCloudData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, AvsSku sku, ManagedServiceIdentity identity, AvsManagementCluster managementCluster, InternetConnectivityState? internet, IEnumerable<SingleSignOnIdentitySource> identitySources, PrivateCloudAvailabilityProperties availability, CustomerManagedEncryption encryption, IEnumerable<string> extendedNetworkBlocks, AvsPrivateCloudProvisioningState? provisioningState, ExpressRouteCircuit circuit, AvsPrivateCloudEndpoints endpoints, string networkBlock, string managementNetwork, string provisioningNetwork, string vMotionNetwork, string vCenterPassword, string nsxtPassword, string vCenterCertificateThumbprint, string nsxtCertificateThumbprint, IEnumerable<ResourceIdentifier> externalCloudLinks, ExpressRouteCircuit secondaryCircuit, NsxPublicIPQuotaRaisedEnum? nsxPublicIPQuotaRaised, ResourceIdentifier virtualNetworkId, AvsDnsZoneType? dnsZoneType)
         {
             return new AvsPrivateCloudData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 managementCluster is null && internet is null && identitySources is null && availability is null && encryption is null && extendedNetworkBlocks is null && provisioningState is null && circuit is null && endpoints is null && networkBlock is null && managementNetwork is null && provisioningNetwork is null && vMotionNetwork is null && vCenterPassword is null && nsxtPassword is null && vCenterCertificateThumbprint is null && nsxtCertificateThumbprint is null && externalCloudLinks is null && secondaryCircuit is null && nsxPublicIPQuotaRaised is null && virtualNetworkId is null && dnsZoneType is null ? default : new PrivateCloudProperties(
@@ -2569,6 +2898,7 @@ namespace Azure.ResourceManager.Avs.Models
                 sku,
                 identity,
                 default,
+                name,
                 default);
         }
 
@@ -2607,108 +2937,78 @@ namespace Azure.ResourceManager.Avs.Models
         }
 
         /// <summary> An HCX Enterprise Site resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the HCX Enterprise Site. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="activationKey"> The activation key. </param>
         /// <param name="status"> The status of the HCX Enterprise Site. </param>
         /// <returns> A new <see cref="Avs.HcxEnterpriseSiteData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static HcxEnterpriseSiteData HcxEnterpriseSiteData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string activationKey, HcxEnterpriseSiteStatus? status)
         {
-            return new HcxEnterpriseSiteData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                activationKey is null && status is null ? default : new HcxEnterpriseSiteProperties(default, activationKey, status, default),
-                default);
+            return new HcxEnterpriseSiteData(activationKey is null && status is null ? default : new HcxEnterpriseSiteProperties(default, activationKey, status, default), name, default);
         }
 
         /// <summary> Workload Network. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the global reach connection. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <returns> A new <see cref="Avs.WorkloadNetworkData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static WorkloadNetworkData WorkloadNetworkData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData)
         {
-            return new WorkloadNetworkData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                default,
-                default);
+            return new WorkloadNetworkData(default, name, default);
         }
 
         /// <summary> NSX Gateway. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The ID of the NSX Gateway. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="displayName"> Display name of the DHCP entity. </param>
         /// <param name="path"> NSX Gateway Path. </param>
         /// <returns> A new <see cref="Avs.WorkloadNetworkGatewayData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static WorkloadNetworkGatewayData WorkloadNetworkGatewayData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string displayName, string path)
         {
-            return new WorkloadNetworkGatewayData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                displayName is null && path is null ? default : new WorkloadNetworkGatewayProperties(default, displayName, path, default),
-                default);
+            return new WorkloadNetworkGatewayData(displayName is null && path is null ? default : new WorkloadNetworkGatewayProperties(default, displayName, path, default), name, default);
         }
 
         /// <summary> NSX Virtual Machine. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> ID of the virtual machine. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="displayName"> Display name of the VM. </param>
         /// <param name="vmType"> Virtual machine type. </param>
         /// <returns> A new <see cref="Avs.WorkloadNetworkVirtualMachineData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static WorkloadNetworkVirtualMachineData WorkloadNetworkVirtualMachineData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string displayName, WorkloadNetworkVmType? vmType)
         {
-            return new WorkloadNetworkVirtualMachineData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                displayName is null && vmType is null ? default : new WorkloadNetworkVirtualMachineProperties(default, displayName, vmType, default),
-                default);
+            return new WorkloadNetworkVirtualMachineData(displayName is null && vmType is null ? default : new WorkloadNetworkVirtualMachineProperties(default, displayName, vmType, default), name, default);
         }
 
         /// <summary> A cloud link resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the cloud link. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="status"> The state of the cloud link. </param>
         /// <param name="linkedCloud"> Identifier of the other private cloud participating in the link. </param>
         /// <returns> A new <see cref="Avs.AvsCloudLinkData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static AvsCloudLinkData AvsCloudLinkData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AvsCloudLinkStatus? status, ResourceIdentifier linkedCloud)
         {
-            return new AvsCloudLinkData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                status is null && linkedCloud is null ? default : new CloudLinkProperties(default, status, linkedCloud, default),
-                default);
+            return new AvsCloudLinkData(status is null && linkedCloud is null ? default : new CloudLinkProperties(default, status, linkedCloud, default), name, default);
         }
 
         /// <summary> Virtual Machine. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> ID of the virtual machine. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="displayName"> Display name of the VM. </param>
         /// <param name="moRefId"> vCenter managed object reference ID of the virtual machine. </param>
         /// <param name="folderPath"> Path to virtual machine's folder starting from datacenter virtual machine folder. </param>
@@ -2717,26 +3017,20 @@ namespace Azure.ResourceManager.Avs.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static AvsPrivateCloudClusterVirtualMachineData AvsPrivateCloudClusterVirtualMachineData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string displayName, string moRefId, string folderPath, VirtualMachineRestrictMovementState? restrictMovement)
         {
-            return new AvsPrivateCloudClusterVirtualMachineData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                displayName is null && moRefId is null && folderPath is null && restrictMovement is null ? default : new VirtualMachineProperties(
-                    default,
-                    displayName,
-                    moRefId,
-                    folderPath,
-                    restrictMovement,
-                    default),
-                default);
+            return new AvsPrivateCloudClusterVirtualMachineData(displayName is null && moRefId is null && folderPath is null && restrictMovement is null ? default : new VirtualMachineProperties(
+                default,
+                displayName,
+                moRefId,
+                folderPath,
+                restrictMovement,
+                default), name, default);
         }
 
         /// <summary> Script Package resources available for execution. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the script package. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="description"> User friendly description of the package. </param>
         /// <param name="version"> Module version. </param>
         /// <param name="company"> Company that created and supports the package. </param>
@@ -2745,26 +3039,20 @@ namespace Azure.ResourceManager.Avs.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static ScriptPackageData ScriptPackageData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string description, string version, string company, Uri uri)
         {
-            return new ScriptPackageData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                description is null && version is null && company is null && uri is null ? default : new ScriptPackageProperties(
-                    default,
-                    description,
-                    version,
-                    company,
-                    uri,
-                    default),
-                default);
+            return new ScriptPackageData(description is null && version is null && company is null && uri is null ? default : new ScriptPackageProperties(
+                default,
+                description,
+                version,
+                company,
+                uri,
+                default), name, default);
         }
 
         /// <summary> A cmdlet available for script execution. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the script cmdlet. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="description"> Description of the scripts functionality. </param>
         /// <param name="timeout"> Recommended time limit for execution. </param>
         /// <param name="parameters"> Parameters the script will accept. </param>
@@ -2772,19 +3060,13 @@ namespace Azure.ResourceManager.Avs.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static ScriptCmdletData ScriptCmdletData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string description, TimeSpan? timeout, IEnumerable<ScriptParameter> parameters)
         {
-            return new ScriptCmdletData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                description is null && timeout is null && parameters is null ? default : new ScriptCmdletProperties(
-                    default,
-                    description,
-                    timeout,
-                    default,
-                    (parameters ?? new ChangeTrackingList<ScriptParameter>()).ToList(),
-                    default),
-                default);
+            return new ScriptCmdletData(description is null && timeout is null && parameters is null ? default : new ScriptCmdletProperties(
+                default,
+                description,
+                timeout,
+                default,
+                (parameters ?? new ChangeTrackingList<ScriptParameter>()).ToList(),
+                default), name, default);
         }
     }
 }

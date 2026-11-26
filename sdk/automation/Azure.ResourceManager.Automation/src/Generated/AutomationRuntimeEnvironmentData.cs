@@ -26,22 +26,23 @@ namespace Azure.ResourceManager.Automation
         }
 
         /// <summary> Initializes a new instance of <see cref="AutomationRuntimeEnvironmentData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> Gets or sets the Runtime Environment properties. </param>
+        /// <param name="name"> The name of the Runtime Environment. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AutomationRuntimeEnvironmentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, AutomationRuntimeEnvironmentProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, tags, location)
+        internal AutomationRuntimeEnvironmentData(IDictionary<string, string> tags, AzureLocation location, AutomationRuntimeEnvironmentProperties properties, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(tags, location)
         {
             Properties = properties;
+            Name = name;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Gets or sets the Runtime Environment properties. </summary>
         internal AutomationRuntimeEnvironmentProperties Properties { get; set; }
+
+        /// <summary> The name of the Runtime Environment. </summary>
+        public string Name { get; }
 
         /// <summary> List of Default packages for Environment. </summary>
         public IDictionary<string, string> DefaultPackages

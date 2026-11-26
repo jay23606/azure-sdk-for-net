@@ -20,21 +20,12 @@ namespace Azure.ResourceManager.Hci.Models
     public static partial class ArmHciModelFactory
     {
         /// <summary> Represents a os image resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the OsImage. </param>
         /// <returns> A new <see cref="Hci.OSImageData"/> instance for mocking. </returns>
-        public static OSImageData OSImageData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, OSImageProperties properties = default)
+        public static OSImageData OSImageData(OSImageProperties properties = default, string name = default)
         {
-            return new OSImageData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new OSImageData(properties, name, default);
         }
 
         /// <summary> Represents properties of a os image resource. </summary>
@@ -55,6 +46,34 @@ namespace Azure.ResourceManager.Hci.Models
                 architecture,
                 solutionType,
                 default);
+        }
+
+        /// <param name="provisioningState"> Provisioning state of the ArcSetting proxy resource. </param>
+        /// <param name="arcInstanceResourceGroup"> The resource group that hosts the Arc agents, ie. Hybrid Compute Machine resources. </param>
+        /// <param name="arcApplicationClientId"> App id of arc AAD identity. </param>
+        /// <param name="arcApplicationTenantId"> Tenant id of arc AAD identity. </param>
+        /// <param name="arcServicePrincipalObjectId"> Object id of arc AAD service principal. </param>
+        /// <param name="arcApplicationObjectId"> Object id of arc AAD identity. </param>
+        /// <param name="aggregateState"> Aggregate state of Arc agent across the nodes in this HCI cluster. </param>
+        /// <param name="perNodeDetails"> State of Arc agent in each of the nodes. </param>
+        /// <param name="connectivityProperties"> contains connectivity related configuration for ARC resources. </param>
+        /// <param name="defaultExtensions"> Properties for each of the default extensions category. </param>
+        /// <param name="name"> The name of the proxy resource holding details of HCI ArcSetting information. </param>
+        /// <returns> A new <see cref="Hci.ArcSettingData"/> instance for mocking. </returns>
+        public static ArcSettingData ArcSettingData(HciProvisioningState? provisioningState, string arcInstanceResourceGroup, Guid? arcApplicationClientId, Guid? arcApplicationTenantId = default, Guid? arcServicePrincipalObjectId = default, Guid? arcApplicationObjectId = default, ArcSettingAggregateState? aggregateState = default, IEnumerable<PerNodeArcState> perNodeDetails = default, BinaryData connectivityProperties = default, IEnumerable<ArcDefaultExtensionDetails> defaultExtensions = default, string name = default)
+        {
+            return new ArcSettingData(provisioningState is null && arcInstanceResourceGroup is null && arcApplicationClientId is null && arcApplicationTenantId is null && arcServicePrincipalObjectId is null && arcApplicationObjectId is null && aggregateState is null && perNodeDetails is null && connectivityProperties is null && defaultExtensions is null ? default : new ArcSettingProperties(
+                provisioningState,
+                arcInstanceResourceGroup,
+                arcApplicationClientId,
+                arcApplicationTenantId,
+                arcServicePrincipalObjectId,
+                arcApplicationObjectId,
+                aggregateState,
+                (perNodeDetails ?? new ChangeTrackingList<PerNodeArcState>()).ToList(),
+                connectivityProperties,
+                (defaultExtensions ?? new ChangeTrackingList<ArcDefaultExtensionDetails>()).ToList(),
+                default), name, default);
         }
 
         /// <summary> Status of Arc agent for a particular node in HCI Cluster. </summary>
@@ -115,31 +134,22 @@ namespace Azure.ResourceManager.Hci.Models
             return new ReconcileArcSettingsContent(reconcileArcSettingsRequestClusterNodes is null ? default : new ReconcileArcSettingsRequestProperties((reconcileArcSettingsRequestClusterNodes ?? new ChangeTrackingList<string>()).ToList(), default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> Provisioning State. </param>
         /// <param name="publisherId"> Identifier of the Publisher for the offer. </param>
         /// <param name="content"> JSON serialized catalog content of the offer. </param>
         /// <param name="contentVersion"> The API version of the catalog service used to serve the catalog content. </param>
         /// <param name="skuMappings"> Array of SKU mappings. </param>
+        /// <param name="name"> The name of the offer available within HCI cluster. </param>
         /// <returns> A new <see cref="Hci.HciClusterOfferData"/> instance for mocking. </returns>
-        public static HciClusterOfferData HciClusterOfferData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string provisioningState = default, string publisherId = default, string content = default, string contentVersion = default, IEnumerable<HciSkuMappings> skuMappings = default)
+        public static HciClusterOfferData HciClusterOfferData(string provisioningState = default, string publisherId = default, string content = default, string contentVersion = default, IEnumerable<HciSkuMappings> skuMappings = default, string name = default)
         {
-            return new HciClusterOfferData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && publisherId is null && content is null && contentVersion is null && skuMappings is null ? default : new OfferProperties(
-                    provisioningState,
-                    publisherId,
-                    content,
-                    contentVersion,
-                    (skuMappings ?? new ChangeTrackingList<HciSkuMappings>()).ToList(),
-                    default),
-                default);
+            return new HciClusterOfferData(provisioningState is null && publisherId is null && content is null && contentVersion is null && skuMappings is null ? default : new OfferProperties(
+                provisioningState,
+                publisherId,
+                content,
+                contentVersion,
+                (skuMappings ?? new ChangeTrackingList<HciSkuMappings>()).ToList(),
+                default), name, default);
         }
 
         /// <summary> SKU Mapping details. </summary>
@@ -154,10 +164,6 @@ namespace Azure.ResourceManager.Hci.Models
             return new HciSkuMappings(catalogPlanId, marketplaceSkuId, (marketplaceSkuVersions ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="provisioningState"> Provisioning state. Indicates the current lifecycle status of the resource, including creation, update, deletion, connectivity, and error states. </param>
@@ -190,18 +196,15 @@ namespace Azure.ResourceManager.Hci.Models
         /// <param name="identityProvider"> Identity Provider for the cluster. </param>
         /// <param name="storageType"> Storage type of the cluster. Indicates whether the cluster uses S2D, SAN, or a combination. </param>
         /// <param name="nextBillingModel"> The next billing model to be applied to the cluster. </param>
+        /// <param name="name"> The name of the cluster. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <param name="kind"> This property identifies the purpose of the Cluster deployment. For example, a valid value is AzureLocal. </param>
         /// <returns> A new <see cref="Hci.HciClusterData"/> instance for mocking. </returns>
-        public static HciClusterData HciClusterData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, HciProvisioningState? provisioningState = default, HciClusterStatus? status = default, HciClusterConnectivityStatus? connectivityStatus = default, Guid? cloudId = default, string cloudManagementEndpoint = default, Guid? aadClientId = default, Guid? aadTenantId = default, Guid? aadApplicationObjectId = default, Guid? aadServicePrincipalObjectId = default, SoftwareAssuranceProperties softwareAssuranceProperties = default, bool? isManagementCluster = default, LogCollectionProperties logCollectionProperties = default, RemoteSupportProperties remoteSupportProperties = default, HciClusterDesiredProperties desiredProperties = default, HciClusterReportedProperties reportedProperties = default, IsolatedVmAttestationConfiguration isolatedVmAttestationConfiguration = default, float? trialDaysRemaining = default, string billingModel = default, DateTimeOffset? registrationTimestamp = default, DateTimeOffset? lastSyncTimestamp = default, DateTimeOffset? lastBillingTimestamp = default, string serviceEndpoint = default, string resourceProviderObjectId = default, IEnumerable<SecretsLocationDetails> secretsLocations = default, ClusterPattern? clusterPattern = default, ClusterSdnProperties sdnProperties = default, IEnumerable<LocalAvailabilityZones> localAvailabilityZones = default, HciIdentityProvider? identityProvider = default, HciStorageType? storageType = default, NextBillingModel nextBillingModel = default, ManagedServiceIdentity identity = default, string kind = default)
+        public static HciClusterData HciClusterData(IDictionary<string, string> tags = default, AzureLocation location = default, HciProvisioningState? provisioningState = default, HciClusterStatus? status = default, HciClusterConnectivityStatus? connectivityStatus = default, Guid? cloudId = default, string cloudManagementEndpoint = default, Guid? aadClientId = default, Guid? aadTenantId = default, Guid? aadApplicationObjectId = default, Guid? aadServicePrincipalObjectId = default, SoftwareAssuranceProperties softwareAssuranceProperties = default, bool? isManagementCluster = default, LogCollectionProperties logCollectionProperties = default, RemoteSupportProperties remoteSupportProperties = default, HciClusterDesiredProperties desiredProperties = default, HciClusterReportedProperties reportedProperties = default, IsolatedVmAttestationConfiguration isolatedVmAttestationConfiguration = default, float? trialDaysRemaining = default, string billingModel = default, DateTimeOffset? registrationTimestamp = default, DateTimeOffset? lastSyncTimestamp = default, DateTimeOffset? lastBillingTimestamp = default, string serviceEndpoint = default, string resourceProviderObjectId = default, IEnumerable<SecretsLocationDetails> secretsLocations = default, ClusterPattern? clusterPattern = default, ClusterSdnProperties sdnProperties = default, IEnumerable<LocalAvailabilityZones> localAvailabilityZones = default, HciIdentityProvider? identityProvider = default, HciStorageType? storageType = default, NextBillingModel nextBillingModel = default, string name = default, ManagedServiceIdentity identity = default, string kind = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new HciClusterData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 provisioningState is null && status is null && connectivityStatus is null && cloudId is null && cloudManagementEndpoint is null && aadClientId is null && aadTenantId is null && aadApplicationObjectId is null && aadServicePrincipalObjectId is null && softwareAssuranceProperties is null && isManagementCluster is null && logCollectionProperties is null && remoteSupportProperties is null && desiredProperties is null && reportedProperties is null && isolatedVmAttestationConfiguration is null && trialDaysRemaining is null && billingModel is null && nextBillingModel is null && registrationTimestamp is null && lastSyncTimestamp is null && lastBillingTimestamp is null && serviceEndpoint is null && resourceProviderObjectId is null && secretsLocations is null && clusterPattern is null && sdnProperties is null && localAvailabilityZones is null && identityProvider is null && storageType is null ? default : new ClusterProperties(
@@ -236,6 +239,7 @@ namespace Azure.ResourceManager.Hci.Models
                     identityProvider,
                     storageType,
                     default),
+                name,
                 identity,
                 kind,
                 default);
@@ -560,6 +564,26 @@ namespace Azure.ResourceManager.Hci.Models
         public static RemoteSupportContentProperties RemoteSupportContentProperties(HciClusterAccessLevel? accessLevel = default, DateTimeOffset? expireOn = default, RemoteSupportType? remoteSupportType = default)
         {
             return new RemoteSupportContentProperties(accessLevel, expireOn, remoteSupportType, default);
+        }
+
+        /// <param name="provisioningState"> DeploymentSetting provisioning state. </param>
+        /// <param name="arcNodeResourceIds"> Azure resource ids of Arc machines to be part of cluster. </param>
+        /// <param name="deploymentMode"> The deployment mode for cluster deployment. </param>
+        /// <param name="operationType"> The intended operation for a cluster. </param>
+        /// <param name="deploymentConfiguration"> Scale units will contains list of deployment data. </param>
+        /// <param name="reportedProperties"> Deployment Status reported from cluster. </param>
+        /// <param name="name"> Name of Deployment Setting. </param>
+        /// <returns> A new <see cref="Hci.HciClusterDeploymentSettingData"/> instance for mocking. </returns>
+        public static HciClusterDeploymentSettingData HciClusterDeploymentSettingData(HciProvisioningState? provisioningState, IEnumerable<ResourceIdentifier> arcNodeResourceIds, EceDeploymentMode? deploymentMode, HciClusterOperationType? operationType = default, HciClusterDeploymentConfiguration deploymentConfiguration = default, EceReportedProperties reportedProperties = default, string name = default)
+        {
+            return new HciClusterDeploymentSettingData(provisioningState is null && arcNodeResourceIds is null && deploymentMode is null && operationType is null && deploymentConfiguration is null && reportedProperties is null ? default : new DeploymentSettingsProperties(
+                provisioningState,
+                (arcNodeResourceIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
+                deploymentMode,
+                operationType,
+                deploymentConfiguration,
+                reportedProperties,
+                default), name, default);
         }
 
         /// <summary> Deployment Configuration. </summary>
@@ -1070,40 +1094,21 @@ namespace Azure.ResourceManager.Hci.Models
         /// EdgeDevice Jobs resource
         /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.HciEdgeDeviceJob"/>.
         /// </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="kind"> Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type; e.g. ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this value. </param>
+        /// <param name="name"> Name of EdgeDevice Job. </param>
         /// <returns> A new <see cref="Hci.EdgeDeviceJobData"/> instance for mocking. </returns>
-        public static EdgeDeviceJobData EdgeDeviceJobData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string kind = default)
+        public static EdgeDeviceJobData EdgeDeviceJobData(string kind = default, string name = default)
         {
-            return new UnknownEdgeDeviceJob(
-                id,
-                name,
-                resourceType,
-                systemData,
-                kind is null ? default : new EdgeDeviceKind(kind),
-                default);
+            return new UnknownEdgeDeviceJob(kind is null ? default : new EdgeDeviceKind(kind), name, default);
         }
 
         /// <summary> Edge device job for Azure Stack HCI solution. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> Name of EdgeDevice Job. </param>
         /// <param name="properties"> HCI Edge device job properties. </param>
         /// <returns> A new <see cref="Models.HciEdgeDeviceJob"/> instance for mocking. </returns>
-        public static HciEdgeDeviceJob HciEdgeDeviceJob(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, HciEdgeDeviceJobProperties properties = default)
+        public static HciEdgeDeviceJob HciEdgeDeviceJob(string name = default, HciEdgeDeviceJobProperties properties = default)
         {
-            return new HciEdgeDeviceJob(
-                id,
-                name,
-                resourceType,
-                systemData,
-                EdgeDeviceKind.HCI,
-                default,
-                properties);
+            return new HciEdgeDeviceJob(EdgeDeviceKind.HCI, name, default, properties);
         }
 
         /// <summary>
@@ -1282,40 +1287,21 @@ namespace Azure.ResourceManager.Hci.Models
         /// Edge device resource.
         /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.HciArcEnabledEdgeDevice"/>.
         /// </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="kind"> Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type; e.g. ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this value. </param>
+        /// <param name="name"> Name of Device. </param>
         /// <returns> A new <see cref="Hci.HciEdgeDeviceData"/> instance for mocking. </returns>
-        public static HciEdgeDeviceData HciEdgeDeviceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string kind = default)
+        public static HciEdgeDeviceData HciEdgeDeviceData(string kind = default, string name = default)
         {
-            return new UnknownHciEdgeDevice(
-                id,
-                name,
-                resourceType,
-                systemData,
-                kind is null ? default : new DeviceKind(kind),
-                default);
+            return new UnknownHciEdgeDevice(kind is null ? default : new DeviceKind(kind), name, default);
         }
 
         /// <summary> Arc-enabled edge device with HCI OS. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> Name of Device. </param>
         /// <param name="properties"> properties for Arc-enabled edge device with HCI OS. </param>
         /// <returns> A new <see cref="Models.HciArcEnabledEdgeDevice"/> instance for mocking. </returns>
-        public static HciArcEnabledEdgeDevice HciArcEnabledEdgeDevice(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, HciArcEnabledEdgeDeviceProperties properties = default)
+        public static HciArcEnabledEdgeDevice HciArcEnabledEdgeDevice(string name = default, HciArcEnabledEdgeDeviceProperties properties = default)
         {
-            return new HciArcEnabledEdgeDevice(
-                id,
-                name,
-                resourceType,
-                systemData,
-                DeviceKind.HCI,
-                default,
-                properties);
+            return new HciArcEnabledEdgeDevice(DeviceKind.HCI, name, default, properties);
         }
 
         /// <summary> properties for Arc-enabled edge device with HCI OS. </summary>
@@ -1695,10 +1681,6 @@ namespace Azure.ResourceManager.Hci.Models
             return new HciEdgeDeviceValidateResult(status, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> Provisioning state of the Extension proxy resource. Indicates the current lifecycle status of the resource, such as whether it's being created, updated, deleted, or has encountered an error. </param>
         /// <param name="aggregateState"> Aggregate state of Arc Extensions across the nodes in this HCI cluster. This reflects the overall status of the extension deployment and operation across all nodes. </param>
         /// <param name="perNodeExtensionDetails"> State of Arc Extension in each of the nodes. </param>
@@ -1711,31 +1693,26 @@ namespace Azure.ResourceManager.Hci.Models
         /// <param name="settings"> Json formatted public settings for the extension. </param>
         /// <param name="protectedSettings"> Protected settings (may contain secrets). </param>
         /// <param name="enableAutomaticUpgrade"> Indicates whether the extension should be automatically upgraded by the platform if there is a newer version available. </param>
+        /// <param name="name"> The name of the machine extension. </param>
         /// <returns> A new <see cref="Hci.ArcExtensionData"/> instance for mocking. </returns>
-        public static ArcExtensionData ArcExtensionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, HciProvisioningState? provisioningState = default, ArcExtensionAggregateState? aggregateState = default, IEnumerable<PerNodeExtensionState> perNodeExtensionDetails = default, ArcExtensionManagedBy? managedBy = default, string forceUpdateTag = default, string publisher = default, string arcExtensionType = default, string typeHandlerVersion = default, bool? shouldAutoUpgradeMinorVersion = default, BinaryData settings = default, BinaryData protectedSettings = default, bool? enableAutomaticUpgrade = default)
+        public static ArcExtensionData ArcExtensionData(HciProvisioningState? provisioningState = default, ArcExtensionAggregateState? aggregateState = default, IEnumerable<PerNodeExtensionState> perNodeExtensionDetails = default, ArcExtensionManagedBy? managedBy = default, string forceUpdateTag = default, string publisher = default, string arcExtensionType = default, string typeHandlerVersion = default, bool? shouldAutoUpgradeMinorVersion = default, BinaryData settings = default, BinaryData protectedSettings = default, bool? enableAutomaticUpgrade = default, string name = default)
         {
-            return new ArcExtensionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && forceUpdateTag is null && publisher is null && arcExtensionType is null && typeHandlerVersion is null && shouldAutoUpgradeMinorVersion is null && settings is null && protectedSettings is null && enableAutomaticUpgrade is null && aggregateState is null && perNodeExtensionDetails is null && managedBy is null ? default : new ExtensionProperties(
-                    provisioningState,
-                    forceUpdateTag is null && publisher is null && arcExtensionType is null && typeHandlerVersion is null && shouldAutoUpgradeMinorVersion is null && settings is null && protectedSettings is null && enableAutomaticUpgrade is null ? default : new ExtensionParameters(
-                        forceUpdateTag,
-                        publisher,
-                        arcExtensionType,
-                        typeHandlerVersion,
-                        shouldAutoUpgradeMinorVersion,
-                        settings,
-                        protectedSettings,
-                        enableAutomaticUpgrade,
-                        default),
-                    aggregateState,
-                    (perNodeExtensionDetails ?? new ChangeTrackingList<PerNodeExtensionState>()).ToList(),
-                    managedBy,
+            return new ArcExtensionData(provisioningState is null && forceUpdateTag is null && publisher is null && arcExtensionType is null && typeHandlerVersion is null && shouldAutoUpgradeMinorVersion is null && settings is null && protectedSettings is null && enableAutomaticUpgrade is null && aggregateState is null && perNodeExtensionDetails is null && managedBy is null ? default : new ExtensionProperties(
+                provisioningState,
+                forceUpdateTag is null && publisher is null && arcExtensionType is null && typeHandlerVersion is null && shouldAutoUpgradeMinorVersion is null && settings is null && protectedSettings is null && enableAutomaticUpgrade is null ? default : new ExtensionParameters(
+                    forceUpdateTag,
+                    publisher,
+                    arcExtensionType,
+                    typeHandlerVersion,
+                    shouldAutoUpgradeMinorVersion,
+                    settings,
+                    protectedSettings,
+                    enableAutomaticUpgrade,
                     default),
-                default);
+                aggregateState,
+                (perNodeExtensionDetails ?? new ChangeTrackingList<PerNodeExtensionState>()).ToList(),
+                managedBy,
+                default), name, default);
         }
 
         /// <summary> Status of Arc Extension for a particular node in HCI Cluster. </summary>
@@ -1811,31 +1788,22 @@ namespace Azure.ResourceManager.Hci.Models
             return new ArcExtensionUpgradeContent(targetVersion, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="securedCoreComplianceAssignment"> Secured Core Compliance Assignment. </param>
         /// <param name="wdacComplianceAssignment"> WDAC Compliance Assignment. </param>
         /// <param name="smbEncryptionForIntraClusterTrafficComplianceAssignment"> SMB encryption for intra-cluster traffic Compliance Assignment. </param>
         /// <param name="securityComplianceStatus"> Security Compliance Status. </param>
         /// <param name="provisioningState"> The status of the last operation. </param>
+        /// <param name="name"> Name of security setting. </param>
         /// <returns> A new <see cref="Hci.HciClusterSecuritySettingData"/> instance for mocking. </returns>
-        public static HciClusterSecuritySettingData HciClusterSecuritySettingData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, HciClusterComplianceAssignmentType? securedCoreComplianceAssignment = default, HciClusterComplianceAssignmentType? wdacComplianceAssignment = default, HciClusterComplianceAssignmentType? smbEncryptionForIntraClusterTrafficComplianceAssignment = default, SecurityComplianceStatus securityComplianceStatus = default, HciProvisioningState? provisioningState = default)
+        public static HciClusterSecuritySettingData HciClusterSecuritySettingData(HciClusterComplianceAssignmentType? securedCoreComplianceAssignment = default, HciClusterComplianceAssignmentType? wdacComplianceAssignment = default, HciClusterComplianceAssignmentType? smbEncryptionForIntraClusterTrafficComplianceAssignment = default, SecurityComplianceStatus securityComplianceStatus = default, HciProvisioningState? provisioningState = default, string name = default)
         {
-            return new HciClusterSecuritySettingData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                securedCoreComplianceAssignment is null && wdacComplianceAssignment is null && smbEncryptionForIntraClusterTrafficComplianceAssignment is null && securityComplianceStatus is null && provisioningState is null ? default : new SecurityProperties(
-                    securedCoreComplianceAssignment,
-                    wdacComplianceAssignment,
-                    smbEncryptionForIntraClusterTrafficComplianceAssignment,
-                    securityComplianceStatus,
-                    provisioningState,
-                    default),
-                default);
+            return new HciClusterSecuritySettingData(securedCoreComplianceAssignment is null && wdacComplianceAssignment is null && smbEncryptionForIntraClusterTrafficComplianceAssignment is null && securityComplianceStatus is null && provisioningState is null ? default : new SecurityProperties(
+                securedCoreComplianceAssignment,
+                wdacComplianceAssignment,
+                smbEncryptionForIntraClusterTrafficComplianceAssignment,
+                securityComplianceStatus,
+                provisioningState,
+                default), name, default);
         }
 
         /// <summary> Security compliance properties of the resource. </summary>
@@ -1856,33 +1824,24 @@ namespace Azure.ResourceManager.Hci.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> Provisioning State. </param>
         /// <param name="publisherId"> Identifier of the Publisher for the offer. </param>
         /// <param name="offerId"> Identifier of the Offer for the sku. </param>
         /// <param name="content"> JSON serialized catalog content of the sku offer. </param>
         /// <param name="contentVersion"> The API version of the catalog service used to serve the catalog content. </param>
         /// <param name="skuMappings"> Array of SKU mappings. </param>
+        /// <param name="name"> The name of the SKU available within HCI cluster. </param>
         /// <returns> A new <see cref="Hci.HciSkuData"/> instance for mocking. </returns>
-        public static HciSkuData HciSkuData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string provisioningState = default, string publisherId = default, string offerId = default, string content = default, string contentVersion = default, IEnumerable<HciSkuMappings> skuMappings = default)
+        public static HciSkuData HciSkuData(string provisioningState = default, string publisherId = default, string offerId = default, string content = default, string contentVersion = default, IEnumerable<HciSkuMappings> skuMappings = default, string name = default)
         {
-            return new HciSkuData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && publisherId is null && offerId is null && content is null && contentVersion is null && skuMappings is null ? default : new SkuProperties(
-                    provisioningState,
-                    publisherId,
-                    offerId,
-                    content,
-                    contentVersion,
-                    (skuMappings ?? new ChangeTrackingList<HciSkuMappings>()).ToList(),
-                    default),
-                default);
+            return new HciSkuData(provisioningState is null && publisherId is null && offerId is null && content is null && contentVersion is null && skuMappings is null ? default : new SkuProperties(
+                provisioningState,
+                publisherId,
+                offerId,
+                content,
+                contentVersion,
+                (skuMappings ?? new ChangeTrackingList<HciSkuMappings>()).ToList(),
+                default), name, default);
         }
 
         /// <summary> Progress representation of the update run steps. </summary>
@@ -1913,10 +1872,6 @@ namespace Azure.ResourceManager.Hci.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> Provisioning state of the Updates proxy resource. Indicates the current lifecycle status of the update operation, such as whether it has been accepted, is in progress, or has completed. </param>
         /// <param name="installedOn"> Date that the update was installed. </param>
         /// <param name="description"> Description of the update. </param>
@@ -1939,40 +1894,34 @@ namespace Azure.ResourceManager.Hci.Models
         /// <param name="additionalProperties"> Extensible KV pairs serialized as a string. This is currently used to report the stamp OEM family and hardware model information when an update is flagged as Invalid for the stamp based on OEM type. </param>
         /// <param name="progressPercentage"> Progress percentage of ongoing operation. Currently this property is only valid when the update is in the Downloading state, where it maps to how much of the update content has been downloaded. </param>
         /// <param name="notifyMessage"> Brief message with instructions for updates of AvailabilityType Notify. </param>
+        /// <param name="name"> The name of the Update. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <returns> A new <see cref="Hci.HciClusterUpdateData"/> instance for mocking. </returns>
-        public static HciClusterUpdateData HciClusterUpdateData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, HciProvisioningState? provisioningState = default, DateTimeOffset? installedOn = default, string description = default, string minSbeVersionRequired = default, HciUpdateState? state = default, IEnumerable<HciClusterUpdatePrerequisite> prerequisites = default, IEnumerable<HciPackageVersionInfo> componentVersions = default, HciNodeRebootRequirement? rebootRequired = default, HciHealthState? healthState = default, IEnumerable<HciPrecheckResult> healthCheckResult = default, DateTimeOffset? healthCheckOn = default, string packagePath = default, float? packageSizeInMb = default, string displayName = default, string version = default, string publisher = default, string releaseLink = default, HciAvailabilityType? availabilityType = default, string packageType = default, string additionalProperties = default, float? progressPercentage = default, string notifyMessage = default, AzureLocation? location = default)
+        public static HciClusterUpdateData HciClusterUpdateData(HciProvisioningState? provisioningState = default, DateTimeOffset? installedOn = default, string description = default, string minSbeVersionRequired = default, HciUpdateState? state = default, IEnumerable<HciClusterUpdatePrerequisite> prerequisites = default, IEnumerable<HciPackageVersionInfo> componentVersions = default, HciNodeRebootRequirement? rebootRequired = default, HciHealthState? healthState = default, IEnumerable<HciPrecheckResult> healthCheckResult = default, DateTimeOffset? healthCheckOn = default, string packagePath = default, float? packageSizeInMb = default, string displayName = default, string version = default, string publisher = default, string releaseLink = default, HciAvailabilityType? availabilityType = default, string packageType = default, string additionalProperties = default, float? progressPercentage = default, string notifyMessage = default, string name = default, AzureLocation? location = default)
         {
-            return new HciClusterUpdateData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && installedOn is null && description is null && minSbeVersionRequired is null && state is null && prerequisites is null && componentVersions is null && rebootRequired is null && healthState is null && healthCheckResult is null && healthCheckOn is null && packagePath is null && packageSizeInMb is null && displayName is null && version is null && publisher is null && releaseLink is null && availabilityType is null && packageType is null && additionalProperties is null && progressPercentage is null && notifyMessage is null ? default : new UpdateProperties(
-                    provisioningState,
-                    installedOn,
-                    description,
-                    minSbeVersionRequired,
-                    state,
-                    (prerequisites ?? new ChangeTrackingList<HciClusterUpdatePrerequisite>()).ToList(),
-                    (componentVersions ?? new ChangeTrackingList<HciPackageVersionInfo>()).ToList(),
-                    rebootRequired,
-                    healthState,
-                    (healthCheckResult ?? new ChangeTrackingList<HciPrecheckResult>()).ToList(),
-                    healthCheckOn,
-                    packagePath,
-                    packageSizeInMb,
-                    displayName,
-                    version,
-                    publisher,
-                    releaseLink,
-                    availabilityType,
-                    packageType,
-                    additionalProperties,
-                    progressPercentage is null && notifyMessage is null ? default : new UpdateStateProperties(progressPercentage, notifyMessage, default),
-                    default),
-                location,
-                default);
+            return new HciClusterUpdateData(provisioningState is null && installedOn is null && description is null && minSbeVersionRequired is null && state is null && prerequisites is null && componentVersions is null && rebootRequired is null && healthState is null && healthCheckResult is null && healthCheckOn is null && packagePath is null && packageSizeInMb is null && displayName is null && version is null && publisher is null && releaseLink is null && availabilityType is null && packageType is null && additionalProperties is null && progressPercentage is null && notifyMessage is null ? default : new UpdateProperties(
+                provisioningState,
+                installedOn,
+                description,
+                minSbeVersionRequired,
+                state,
+                (prerequisites ?? new ChangeTrackingList<HciClusterUpdatePrerequisite>()).ToList(),
+                (componentVersions ?? new ChangeTrackingList<HciPackageVersionInfo>()).ToList(),
+                rebootRequired,
+                healthState,
+                (healthCheckResult ?? new ChangeTrackingList<HciPrecheckResult>()).ToList(),
+                healthCheckOn,
+                packagePath,
+                packageSizeInMb,
+                displayName,
+                version,
+                publisher,
+                releaseLink,
+                availabilityType,
+                packageType,
+                additionalProperties,
+                progressPercentage is null && notifyMessage is null ? default : new UpdateStateProperties(progressPercentage, notifyMessage, default),
+                default), name, location, default);
         }
 
         /// <summary> If update State is HasPrerequisite, this property contains an array of objects describing prerequisite updates before installing this update. Otherwise, it is empty. </summary>
@@ -2051,21 +2000,12 @@ namespace Azure.ResourceManager.Hci.Models
         }
 
         /// <summary> Represents a validated solution recipe resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the ValidatedSolutionRecipe. </param>
         /// <returns> A new <see cref="Hci.ValidatedSolutionRecipeData"/> instance for mocking. </returns>
-        public static ValidatedSolutionRecipeData ValidatedSolutionRecipeData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ValidatedSolutionRecipeProperties properties = default)
+        public static ValidatedSolutionRecipeData ValidatedSolutionRecipeData(ValidatedSolutionRecipeProperties properties = default, string name = default)
         {
-            return new ValidatedSolutionRecipeData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ValidatedSolutionRecipeData(properties, name, default);
         }
 
         /// <summary> Represents properties of a validated solution recipe resource. </summary>
@@ -2185,27 +2125,21 @@ namespace Azure.ResourceManager.Hci.Models
         }
 
         /// <summary> EdgeMachine details. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Name of Device. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <returns> A new <see cref="Hci.EdgeMachineData"/> instance for mocking. </returns>
-        public static EdgeMachineData EdgeMachineData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, EdgeMachineProperties properties = default, ManagedServiceIdentity identity = default)
+        public static EdgeMachineData EdgeMachineData(IDictionary<string, string> tags = default, AzureLocation location = default, EdgeMachineProperties properties = default, string name = default, ManagedServiceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new EdgeMachineData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 properties,
+                name,
                 identity,
                 default);
         }
@@ -2809,21 +2743,12 @@ namespace Azure.ResourceManager.Hci.Models
         }
 
         /// <summary> Cluster Jobs resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Name of EdgeMachineJob. </param>
         /// <returns> A new <see cref="Hci.EdgeMachineJobData"/> instance for mocking. </returns>
-        public static EdgeMachineJobData EdgeMachineJobData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, EdgeMachineJobProperties properties = default)
+        public static EdgeMachineJobData EdgeMachineJobData(EdgeMachineJobProperties properties = default, string name = default)
         {
-            return new EdgeMachineJobData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new EdgeMachineJobData(properties, name, default);
         }
 
         /// <summary>
@@ -3122,21 +3047,12 @@ namespace Azure.ResourceManager.Hci.Models
         }
 
         /// <summary> Cluster Jobs resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Name of ClusterJob. </param>
         /// <returns> A new <see cref="Hci.ClusterJobData"/> instance for mocking. </returns>
-        public static ClusterJobData ClusterJobData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ClusterJobProperties properties = default)
+        public static ClusterJobData ClusterJobData(ClusterJobProperties properties = default, string name = default)
         {
-            return new ClusterJobData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ClusterJobData(properties, name, default);
         }
 
         /// <summary>
@@ -3284,21 +3200,12 @@ namespace Azure.ResourceManager.Hci.Models
         }
 
         /// <summary> Edge Machine Network Adapter Resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the EdgeMachineNetworkAdapter. </param>
         /// <returns> A new <see cref="Hci.EdgeMachineNetworkAdapterData"/> instance for mocking. </returns>
-        public static EdgeMachineNetworkAdapterData EdgeMachineNetworkAdapterData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, EdgeMachineNetworkAdapterProperties properties = default)
+        public static EdgeMachineNetworkAdapterData EdgeMachineNetworkAdapterData(EdgeMachineNetworkAdapterProperties properties = default, string name = default)
         {
-            return new EdgeMachineNetworkAdapterData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new EdgeMachineNetworkAdapterData(properties, name, default);
         }
 
         /// <summary> Properties of the Network Adapter resource. </summary>
@@ -3465,21 +3372,12 @@ namespace Azure.ResourceManager.Hci.Models
         }
 
         /// <summary> Job for an Edge Machine Network Adapter. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the EdgeMachineNetworkAdapterJob. </param>
         /// <returns> A new <see cref="Hci.EdgeMachineNetworkAdapterJobData"/> instance for mocking. </returns>
-        public static EdgeMachineNetworkAdapterJobData EdgeMachineNetworkAdapterJobData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, EdgeMachineNetworkAdapterJobProperties properties = default)
+        public static EdgeMachineNetworkAdapterJobData EdgeMachineNetworkAdapterJobData(EdgeMachineNetworkAdapterJobProperties properties = default, string name = default)
         {
-            return new EdgeMachineNetworkAdapterJobData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new EdgeMachineNetworkAdapterJobData(properties, name, default);
         }
 
         /// <summary>
@@ -3639,21 +3537,12 @@ namespace Azure.ResourceManager.Hci.Models
         }
 
         /// <summary> Disk resource representing a physical disk on an Edge Machine. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the EdgeMachineDisk. </param>
         /// <returns> A new <see cref="Hci.EdgeMachineDiskData"/> instance for mocking. </returns>
-        public static EdgeMachineDiskData EdgeMachineDiskData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, EdgeMachineDiskProperties properties = default)
+        public static EdgeMachineDiskData EdgeMachineDiskData(EdgeMachineDiskProperties properties = default, string name = default)
         {
-            return new EdgeMachineDiskData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new EdgeMachineDiskData(properties, name, default);
         }
 
         /// <param name="diskVolumes"> List of desired volumes on this disk. </param>
@@ -3740,21 +3629,12 @@ namespace Azure.ResourceManager.Hci.Models
         }
 
         /// <summary> Volume resource representing a storage volume on an Edge Machine. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the EdgeMachineVolume. </param>
         /// <returns> A new <see cref="Hci.EdgeMachineVolumeData"/> instance for mocking. </returns>
-        public static EdgeMachineVolumeData EdgeMachineVolumeData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, EdgeMachineVolumeProperties properties = default)
+        public static EdgeMachineVolumeData EdgeMachineVolumeData(EdgeMachineVolumeProperties properties = default, string name = default)
         {
-            return new EdgeMachineVolumeData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new EdgeMachineVolumeData(properties, name, default);
         }
 
         /// <param name="volumeReserved"> Reserved for future volume configuration options. </param>
@@ -3793,21 +3673,12 @@ namespace Azure.ResourceManager.Hci.Models
         }
 
         /// <summary> Disk Job resource for managing operations on disks. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the EdgeMachineDiskJob. </param>
         /// <returns> A new <see cref="Hci.EdgeMachineDiskJobData"/> instance for mocking. </returns>
-        public static EdgeMachineDiskJobData EdgeMachineDiskJobData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, EdgeMachineDiskJobProperties properties = default)
+        public static EdgeMachineDiskJobData EdgeMachineDiskJobData(EdgeMachineDiskJobProperties properties = default, string name = default)
         {
-            return new EdgeMachineDiskJobData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new EdgeMachineDiskJobData(properties, name, default);
         }
 
         /// <summary>
@@ -3948,21 +3819,12 @@ namespace Azure.ResourceManager.Hci.Models
         }
 
         /// <summary> Disk Privileged Job resource for managing privileged operations on disk volumes. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the EdgeMachineDiskPrivilegedJob. </param>
         /// <returns> A new <see cref="Hci.EdgeMachineDiskPrivilegedJobData"/> instance for mocking. </returns>
-        public static EdgeMachineDiskPrivilegedJobData EdgeMachineDiskPrivilegedJobData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, EdgeMachineDiskPrivilegedJobProperties properties = default)
+        public static EdgeMachineDiskPrivilegedJobData EdgeMachineDiskPrivilegedJobData(EdgeMachineDiskPrivilegedJobProperties properties = default, string name = default)
         {
-            return new EdgeMachineDiskPrivilegedJobData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new EdgeMachineDiskPrivilegedJobData(properties, name, default);
         }
 
         /// <summary>
@@ -4024,21 +3886,12 @@ namespace Azure.ResourceManager.Hci.Models
         }
 
         /// <summary> Edge Machine Security Settings proxy resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Name of the security settings resource. </param>
         /// <returns> A new <see cref="Hci.EdgeMachineSecuritySettingsData"/> instance for mocking. </returns>
-        public static EdgeMachineSecuritySettingsData EdgeMachineSecuritySettingsData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, EdgeMachineSecurityProperties properties = default)
+        public static EdgeMachineSecuritySettingsData EdgeMachineSecuritySettingsData(EdgeMachineSecurityProperties properties = default, string name = default)
         {
-            return new EdgeMachineSecuritySettingsData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new EdgeMachineSecuritySettingsData(properties, name, default);
         }
 
         /// <summary> Properties of an Edge Machine Security Settings resource. </summary>
@@ -4071,21 +3924,12 @@ namespace Azure.ResourceManager.Hci.Models
         }
 
         /// <summary> Deployment setting resource for an Edge Machine. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Name of Edge Machine Deployment Setting. </param>
         /// <returns> A new <see cref="Hci.EdgeMachineDeploymentSettingData"/> instance for mocking. </returns>
-        public static EdgeMachineDeploymentSettingData EdgeMachineDeploymentSettingData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, EdgeMachineDeploymentSettingProperties properties = default)
+        public static EdgeMachineDeploymentSettingData EdgeMachineDeploymentSettingData(EdgeMachineDeploymentSettingProperties properties = default, string name = default)
         {
-            return new EdgeMachineDeploymentSettingData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new EdgeMachineDeploymentSettingData(properties, name, default);
         }
 
         /// <summary> The properties of an Edge Machine Deployment Setting. </summary>
@@ -4181,10 +4025,533 @@ namespace Azure.ResourceManager.Hci.Models
             return new IscsiTargetPortalAddress(ipAddress, nextHop, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="provisioningState"> Provisioning state of the UpdateSummaries proxy resource. Indicates the current lifecycle status of the update summary operation, such as whether it has been accepted, is in progress, or has completed. </param>
+        /// <param name="oemFamily"> OEM family name. </param>
+        /// <param name="currentOemVersion"> Current OEM Version. </param>
+        /// <param name="hardwareModel"> Name of the hardware model. </param>
+        /// <param name="packageVersions"> Current version of each updatable component. </param>
+        /// <param name="currentVersion"> Current Solution Bundle version of the stamp. </param>
+        /// <param name="currentSbeVersion"> Current Sbe version of the stamp. </param>
+        /// <param name="lastUpdatedOn"> Last time an update installation completed successfully. </param>
+        /// <param name="lastCheckedOn"> Last time the update service successfully checked for updates. </param>
+        /// <param name="healthState"> Overall health state for update-specific health checks. </param>
+        /// <param name="healthCheckResult"> An array of pre-check result objects. </param>
+        /// <param name="healthCheckOn"> Last time the package-specific checks were run. </param>
+        /// <param name="state"> Overall update state of the stamp. Indicates the current status of update deployment across the stamp, including preparation, application, and any issues encountered. </param>
+        /// <param name="name"></param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <returns> A new <see cref="Hci.HciClusterUpdateSummaryData"/> instance for mocking. </returns>
+        public static HciClusterUpdateSummaryData HciClusterUpdateSummaryData(HciProvisioningState? provisioningState = default, string oemFamily = default, string currentOemVersion = default, string hardwareModel = default, IEnumerable<HciPackageVersionInfo> packageVersions = default, string currentVersion = default, string currentSbeVersion = default, DateTimeOffset? lastUpdatedOn = default, DateTimeOffset? lastCheckedOn = default, HciHealthState? healthState = default, IEnumerable<HciPrecheckResult> healthCheckResult = default, DateTimeOffset? healthCheckOn = default, HciClusterUpdateState? state = default, string name = default, AzureLocation? location = default)
+        {
+            return new HciClusterUpdateSummaryData(provisioningState is null && oemFamily is null && currentOemVersion is null && hardwareModel is null && packageVersions is null && currentVersion is null && currentSbeVersion is null && lastUpdatedOn is null && lastCheckedOn is null && healthState is null && healthCheckResult is null && healthCheckOn is null && state is null ? default : new UpdateSummariesProperties(
+                provisioningState,
+                oemFamily,
+                currentOemVersion,
+                hardwareModel,
+                (packageVersions ?? new ChangeTrackingList<HciPackageVersionInfo>()).ToList(),
+                currentVersion,
+                currentSbeVersion,
+                lastUpdatedOn,
+                lastCheckedOn,
+                healthState,
+                (healthCheckResult ?? new ChangeTrackingList<HciPrecheckResult>()).ToList(),
+                healthCheckOn,
+                state,
+                default), name, location, default);
+        }
+
+        /// <summary> Represents a os image resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the OsImage. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="Hci.OSImageData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static OSImageData OSImageData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, OSImageProperties properties)
+        {
+            return new OSImageData(properties, name, default);
+        }
+
+        /// <summary> Offer details. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the offer available within HCI cluster. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="provisioningState"> Provisioning State. </param>
+        /// <param name="publisherId"> Identifier of the Publisher for the offer. </param>
+        /// <param name="content"> JSON serialized catalog content of the offer. </param>
+        /// <param name="contentVersion"> The API version of the catalog service used to serve the catalog content. </param>
+        /// <param name="skuMappings"> Array of SKU mappings. </param>
+        /// <returns> A new <see cref="Hci.HciClusterOfferData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static HciClusterOfferData HciClusterOfferData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string provisioningState, string publisherId, string content, string contentVersion, IEnumerable<HciSkuMappings> skuMappings)
+        {
+            return new HciClusterOfferData(provisioningState is null && publisherId is null && content is null && contentVersion is null && skuMappings is null ? default : new OfferProperties(
+                provisioningState,
+                publisherId,
+                content,
+                contentVersion,
+                (skuMappings ?? new ChangeTrackingList<HciSkuMappings>()).ToList(),
+                default), name, default);
+        }
+
+        /// <summary> Cluster details. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the cluster. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="provisioningState"> Provisioning state. Indicates the current lifecycle status of the resource, including creation, update, deletion, connectivity, and error states. </param>
+        /// <param name="status"> Status of the cluster agent. Indicates the current connectivity, validation, and deployment state of the agent within the cluster. </param>
+        /// <param name="connectivityStatus"> Overall connectivity status for the cluster resource. Indicates whether the cluster is connected to Azure, partially connected, or has not recently communicated. </param>
+        /// <param name="cloudId"> Unique, immutable resource id. </param>
+        /// <param name="cloudManagementEndpoint"> Endpoint configured for management from the Azure portal. </param>
+        /// <param name="aadClientId"> App id of cluster AAD identity. </param>
+        /// <param name="aadTenantId"> Tenant id of cluster AAD identity. </param>
+        /// <param name="aadApplicationObjectId"> Object id of cluster AAD identity. </param>
+        /// <param name="aadServicePrincipalObjectId"> Id of cluster identity service principal. </param>
+        /// <param name="softwareAssuranceProperties"> Software Assurance properties of the cluster. </param>
+        /// <param name="isManagementCluster"> Is Management Cluster, when true indicates that the cluster is used for managing other clusters. </param>
+        /// <param name="logCollectionProperties"> Log Collection properties of the cluster. </param>
+        /// <param name="remoteSupportProperties"> RemoteSupport properties of the cluster. </param>
+        /// <param name="desiredProperties"> Desired properties of the cluster. </param>
+        /// <param name="reportedProperties"> Properties reported by cluster agent. </param>
+        /// <param name="isolatedVmAttestationConfiguration"> Attestation configurations for isolated VM (e.g. TVM, CVM) of the cluster. </param>
+        /// <param name="trialDaysRemaining"> Number of days remaining in the trial period. </param>
+        /// <param name="billingModel"> Type of billing applied to the resource. </param>
+        /// <param name="registrationTimestamp"> First cluster sync timestamp. </param>
+        /// <param name="lastSyncTimestamp"> Most recent cluster sync timestamp. </param>
+        /// <param name="lastBillingTimestamp"> Most recent billing meter timestamp. </param>
+        /// <param name="serviceEndpoint"> Region specific DataPath Endpoint of the cluster. </param>
+        /// <param name="resourceProviderObjectId"> Object id of RP Service Principal. </param>
+        /// <param name="secretsLocations"> List of secret locations. </param>
+        /// <param name="clusterPattern"> Supported Storage Type for HCI Cluster. </param>
+        /// <param name="sdnProperties"> Software Defined Networking Properties of the cluster. </param>
+        /// <param name="localAvailabilityZones"> Local Availability Zone information for HCI cluster. </param>
+        /// <param name="identityProvider"> Identity Provider for the cluster. </param>
+        /// <param name="storageType"> Storage type of the cluster. Indicates whether the cluster uses S2D, SAN, or a combination. </param>
+        /// <param name="nextBillingModel"> The next billing model to be applied to the cluster. </param>
+        /// <param name="identity"> The managed service identities assigned to this resource. </param>
+        /// <param name="kind"> This property identifies the purpose of the Cluster deployment. For example, a valid value is AzureLocal. </param>
+        /// <returns> A new <see cref="Hci.HciClusterData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static HciClusterData HciClusterData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, HciProvisioningState? provisioningState, HciClusterStatus? status, HciClusterConnectivityStatus? connectivityStatus, Guid? cloudId, string cloudManagementEndpoint, Guid? aadClientId, Guid? aadTenantId, Guid? aadApplicationObjectId, Guid? aadServicePrincipalObjectId, SoftwareAssuranceProperties softwareAssuranceProperties, bool? isManagementCluster, LogCollectionProperties logCollectionProperties, RemoteSupportProperties remoteSupportProperties, HciClusterDesiredProperties desiredProperties, HciClusterReportedProperties reportedProperties, IsolatedVmAttestationConfiguration isolatedVmAttestationConfiguration, float? trialDaysRemaining, string billingModel, DateTimeOffset? registrationTimestamp, DateTimeOffset? lastSyncTimestamp, DateTimeOffset? lastBillingTimestamp, string serviceEndpoint, string resourceProviderObjectId, IEnumerable<SecretsLocationDetails> secretsLocations, ClusterPattern? clusterPattern, ClusterSdnProperties sdnProperties, IEnumerable<LocalAvailabilityZones> localAvailabilityZones, HciIdentityProvider? identityProvider, HciStorageType? storageType, NextBillingModel nextBillingModel, ManagedServiceIdentity identity, string kind)
+        {
+            return new HciClusterData(
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                provisioningState is null && status is null && connectivityStatus is null && cloudId is null && cloudManagementEndpoint is null && aadClientId is null && aadTenantId is null && aadApplicationObjectId is null && aadServicePrincipalObjectId is null && softwareAssuranceProperties is null && isManagementCluster is null && logCollectionProperties is null && remoteSupportProperties is null && desiredProperties is null && reportedProperties is null && isolatedVmAttestationConfiguration is null && trialDaysRemaining is null && billingModel is null && nextBillingModel is null && registrationTimestamp is null && lastSyncTimestamp is null && lastBillingTimestamp is null && serviceEndpoint is null && resourceProviderObjectId is null && secretsLocations is null && clusterPattern is null && sdnProperties is null && localAvailabilityZones is null && identityProvider is null && storageType is null ? default : new ClusterProperties(
+                    provisioningState,
+                    status,
+                    connectivityStatus,
+                    cloudId,
+                    cloudManagementEndpoint,
+                    aadClientId,
+                    aadTenantId,
+                    aadApplicationObjectId,
+                    aadServicePrincipalObjectId,
+                    softwareAssuranceProperties,
+                    isManagementCluster,
+                    logCollectionProperties,
+                    remoteSupportProperties,
+                    desiredProperties,
+                    reportedProperties,
+                    isolatedVmAttestationConfiguration,
+                    trialDaysRemaining,
+                    billingModel,
+                    nextBillingModel is null ? default : new ClusterBillingProperties(nextBillingModel, default),
+                    registrationTimestamp,
+                    lastSyncTimestamp,
+                    lastBillingTimestamp,
+                    serviceEndpoint,
+                    resourceProviderObjectId,
+                    (secretsLocations ?? new ChangeTrackingList<SecretsLocationDetails>()).ToList(),
+                    clusterPattern,
+                    sdnProperties,
+                    (localAvailabilityZones ?? new ChangeTrackingList<LocalAvailabilityZones>()).ToList(),
+                    identityProvider,
+                    storageType,
+                    default),
+                name,
+                identity,
+                kind,
+                default);
+        }
+
+        /// <summary>
+        /// EdgeDevice Jobs resource
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.HciEdgeDeviceJob"/>.
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of EdgeDevice Job. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="kind"></param>
+        /// <returns> A new <see cref="Hci.EdgeDeviceJobData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static EdgeDeviceJobData EdgeDeviceJobData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind)
+        {
+            return new Hci.EdgeDeviceJobData(kind is null ? default : new EdgeDeviceKind(kind), name, default);
+        }
+
+        /// <summary> Edge device job for Azure Stack HCI solution. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of EdgeDevice Job. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> HCI Edge device job properties. </param>
+        /// <returns> A new <see cref="Models.HciEdgeDeviceJob"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static HciEdgeDeviceJob HciEdgeDeviceJob(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, HciEdgeDeviceJobProperties properties)
+        {
+            return new HciEdgeDeviceJob(EdgeDeviceKind.HCI, name, default, properties);
+        }
+
+        /// <summary>
+        /// Edge device resource.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.HciArcEnabledEdgeDevice"/>.
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of Device. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="kind"></param>
+        /// <returns> A new <see cref="Hci.HciEdgeDeviceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static HciEdgeDeviceData HciEdgeDeviceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind)
+        {
+            return new Hci.HciEdgeDeviceData(kind is null ? default : new DeviceKind(kind), name, default);
+        }
+
+        /// <summary> Arc-enabled edge device with HCI OS. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of Device. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> properties for Arc-enabled edge device with HCI OS. </param>
+        /// <returns> A new <see cref="Models.HciArcEnabledEdgeDevice"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static HciArcEnabledEdgeDevice HciArcEnabledEdgeDevice(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, HciArcEnabledEdgeDeviceProperties properties)
+        {
+            return new HciArcEnabledEdgeDevice(DeviceKind.HCI, name, default, properties);
+        }
+
+        /// <summary> Details of a particular extension in HCI Cluster. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the machine extension. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="provisioningState"> Provisioning state of the Extension proxy resource. Indicates the current lifecycle status of the resource, such as whether it's being created, updated, deleted, or has encountered an error. </param>
+        /// <param name="aggregateState"> Aggregate state of Arc Extensions across the nodes in this HCI cluster. This reflects the overall status of the extension deployment and operation across all nodes. </param>
+        /// <param name="perNodeExtensionDetails"> State of Arc Extension in each of the nodes. </param>
+        /// <param name="managedBy"> Indicates if the extension is managed by Azure or the user. This determines who controls the deployment and lifecycle of the extension. </param>
+        /// <param name="forceUpdateTag"> How the extension handler should be forced to update even if the extension configuration has not changed. </param>
+        /// <param name="publisher"> The name of the extension handler publisher. </param>
+        /// <param name="arcExtensionType"> Specifies the type of the extension; an example is "CustomScriptExtension". </param>
+        /// <param name="typeHandlerVersion"> Specifies the version of the script handler. Latest version would be used if not specified. </param>
+        /// <param name="shouldAutoUpgradeMinorVersion"> Indicates whether the extension should use a newer minor version if one is available at deployment time. Once deployed, however, the extension will not upgrade minor versions unless redeployed, even with this property set to true. </param>
+        /// <param name="settings"> Json formatted public settings for the extension. </param>
+        /// <param name="protectedSettings"> Protected settings (may contain secrets). </param>
+        /// <param name="enableAutomaticUpgrade"> Indicates whether the extension should be automatically upgraded by the platform if there is a newer version available. </param>
+        /// <returns> A new <see cref="Hci.ArcExtensionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ArcExtensionData ArcExtensionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, HciProvisioningState? provisioningState, ArcExtensionAggregateState? aggregateState, IEnumerable<PerNodeExtensionState> perNodeExtensionDetails, ArcExtensionManagedBy? managedBy, string forceUpdateTag, string publisher, string arcExtensionType, string typeHandlerVersion, bool? shouldAutoUpgradeMinorVersion, BinaryData settings, BinaryData protectedSettings, bool? enableAutomaticUpgrade)
+        {
+            return new ArcExtensionData(provisioningState is null && forceUpdateTag is null && publisher is null && arcExtensionType is null && typeHandlerVersion is null && shouldAutoUpgradeMinorVersion is null && settings is null && protectedSettings is null && enableAutomaticUpgrade is null && aggregateState is null && perNodeExtensionDetails is null && managedBy is null ? default : new ExtensionProperties(
+                provisioningState,
+                forceUpdateTag is null && publisher is null && arcExtensionType is null && typeHandlerVersion is null && shouldAutoUpgradeMinorVersion is null && settings is null && protectedSettings is null && enableAutomaticUpgrade is null ? default : new ExtensionParameters(
+                    forceUpdateTag,
+                    publisher,
+                    arcExtensionType,
+                    typeHandlerVersion,
+                    shouldAutoUpgradeMinorVersion,
+                    settings,
+                    protectedSettings,
+                    enableAutomaticUpgrade,
+                    default),
+                aggregateState,
+                (perNodeExtensionDetails ?? new ChangeTrackingList<PerNodeExtensionState>()).ToList(),
+                managedBy,
+                default), name, default);
+        }
+
+        /// <summary> Security settings proxy resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of security setting. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="securedCoreComplianceAssignment"> Secured Core Compliance Assignment. </param>
+        /// <param name="wdacComplianceAssignment"> WDAC Compliance Assignment. </param>
+        /// <param name="smbEncryptionForIntraClusterTrafficComplianceAssignment"> SMB encryption for intra-cluster traffic Compliance Assignment. </param>
+        /// <param name="securityComplianceStatus"> Security Compliance Status. </param>
+        /// <param name="provisioningState"> The status of the last operation. </param>
+        /// <returns> A new <see cref="Hci.HciClusterSecuritySettingData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static HciClusterSecuritySettingData HciClusterSecuritySettingData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, HciClusterComplianceAssignmentType? securedCoreComplianceAssignment, HciClusterComplianceAssignmentType? wdacComplianceAssignment, HciClusterComplianceAssignmentType? smbEncryptionForIntraClusterTrafficComplianceAssignment, SecurityComplianceStatus securityComplianceStatus, HciProvisioningState? provisioningState)
+        {
+            return new HciClusterSecuritySettingData(securedCoreComplianceAssignment is null && wdacComplianceAssignment is null && smbEncryptionForIntraClusterTrafficComplianceAssignment is null && securityComplianceStatus is null && provisioningState is null ? default : new SecurityProperties(
+                securedCoreComplianceAssignment,
+                wdacComplianceAssignment,
+                smbEncryptionForIntraClusterTrafficComplianceAssignment,
+                securityComplianceStatus,
+                provisioningState,
+                default), name, default);
+        }
+
+        /// <summary> Sku details. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the SKU available within HCI cluster. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="provisioningState"> Provisioning State. </param>
+        /// <param name="publisherId"> Identifier of the Publisher for the offer. </param>
+        /// <param name="offerId"> Identifier of the Offer for the sku. </param>
+        /// <param name="content"> JSON serialized catalog content of the sku offer. </param>
+        /// <param name="contentVersion"> The API version of the catalog service used to serve the catalog content. </param>
+        /// <param name="skuMappings"> Array of SKU mappings. </param>
+        /// <returns> A new <see cref="Hci.HciSkuData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static HciSkuData HciSkuData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string provisioningState, string publisherId, string offerId, string content, string contentVersion, IEnumerable<HciSkuMappings> skuMappings)
+        {
+            return new HciSkuData(provisioningState is null && publisherId is null && offerId is null && content is null && contentVersion is null && skuMappings is null ? default : new SkuProperties(
+                provisioningState,
+                publisherId,
+                offerId,
+                content,
+                contentVersion,
+                (skuMappings ?? new ChangeTrackingList<HciSkuMappings>()).ToList(),
+                default), name, default);
+        }
+
+        /// <summary> Update details. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the Update. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="provisioningState"> Provisioning state of the Updates proxy resource. Indicates the current lifecycle status of the update operation, such as whether it has been accepted, is in progress, or has completed. </param>
+        /// <param name="installedOn"> Date that the update was installed. </param>
+        /// <param name="description"> Description of the update. </param>
+        /// <param name="minSbeVersionRequired"> Minimum Sbe Version of the update. </param>
+        /// <param name="state"> Represents the current state of the update as it relates to this stamp. This includes phases such as preparation, installation, scanning, and error handling, providing insight into the update's progress and any issues encountered. </param>
+        /// <param name="prerequisites"> If update State is HasPrerequisite, this property contains an array of objects describing prerequisite updates before installing this update. Otherwise, it is empty. </param>
+        /// <param name="componentVersions"> An array of component versions for a Solution Bundle update, and an empty array otherwise. </param>
+        /// <param name="rebootRequired"> Indicates whether a reboot is required after the update or operation. Helps determine if a system restart is necessary to complete the process. </param>
+        /// <param name="healthState"> Overall health state for update-specific health checks. </param>
+        /// <param name="healthCheckResult"> An array of PrecheckResult objects. </param>
+        /// <param name="healthCheckOn"> Last time the package-specific checks were run. </param>
+        /// <param name="packagePath"> Path where the update package is available. </param>
+        /// <param name="packageSizeInMb"> Size of the package. This value is a combination of the size from update metadata and size of the payload that results from the live scan operation for OS update content. </param>
+        /// <param name="displayName"> Display name of the Update. </param>
+        /// <param name="version"> Version of the update. </param>
+        /// <param name="publisher"> Publisher of the update package. </param>
+        /// <param name="releaseLink"> Link to release notes for the update. </param>
+        /// <param name="availabilityType"> Indicates how the update content is made available for download. This determines whether the update is sourced locally, from an online repository, or requires user notification. </param>
+        /// <param name="packageType"> Customer-visible type of the update. </param>
+        /// <param name="additionalProperties"> Extensible KV pairs serialized as a string. This is currently used to report the stamp OEM family and hardware model information when an update is flagged as Invalid for the stamp based on OEM type. </param>
+        /// <param name="progressPercentage"> Progress percentage of ongoing operation. Currently this property is only valid when the update is in the Downloading state, where it maps to how much of the update content has been downloaded. </param>
+        /// <param name="notifyMessage"> Brief message with instructions for updates of AvailabilityType Notify. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <returns> A new <see cref="Hci.HciClusterUpdateData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static HciClusterUpdateData HciClusterUpdateData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, HciProvisioningState? provisioningState, DateTimeOffset? installedOn, string description, string minSbeVersionRequired, HciUpdateState? state, IEnumerable<HciClusterUpdatePrerequisite> prerequisites, IEnumerable<HciPackageVersionInfo> componentVersions, HciNodeRebootRequirement? rebootRequired, HciHealthState? healthState, IEnumerable<HciPrecheckResult> healthCheckResult, DateTimeOffset? healthCheckOn, string packagePath, float? packageSizeInMb, string displayName, string version, string publisher, string releaseLink, HciAvailabilityType? availabilityType, string packageType, string additionalProperties, float? progressPercentage, string notifyMessage, AzureLocation? location)
+        {
+            return new HciClusterUpdateData(provisioningState is null && installedOn is null && description is null && minSbeVersionRequired is null && state is null && prerequisites is null && componentVersions is null && rebootRequired is null && healthState is null && healthCheckResult is null && healthCheckOn is null && packagePath is null && packageSizeInMb is null && displayName is null && version is null && publisher is null && releaseLink is null && availabilityType is null && packageType is null && additionalProperties is null && progressPercentage is null && notifyMessage is null ? default : new UpdateProperties(
+                provisioningState,
+                installedOn,
+                description,
+                minSbeVersionRequired,
+                state,
+                (prerequisites ?? new ChangeTrackingList<HciClusterUpdatePrerequisite>()).ToList(),
+                (componentVersions ?? new ChangeTrackingList<HciPackageVersionInfo>()).ToList(),
+                rebootRequired,
+                healthState,
+                (healthCheckResult ?? new ChangeTrackingList<HciPrecheckResult>()).ToList(),
+                healthCheckOn,
+                packagePath,
+                packageSizeInMb,
+                displayName,
+                version,
+                publisher,
+                releaseLink,
+                availabilityType,
+                packageType,
+                additionalProperties,
+                progressPercentage is null && notifyMessage is null ? default : new UpdateStateProperties(progressPercentage, notifyMessage, default),
+                default), name, location, default);
+        }
+
+        /// <summary> Represents a validated solution recipe resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the ValidatedSolutionRecipe. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="Hci.ValidatedSolutionRecipeData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ValidatedSolutionRecipeData ValidatedSolutionRecipeData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ValidatedSolutionRecipeProperties properties)
+        {
+            return new ValidatedSolutionRecipeData(properties, name, default);
+        }
+
+        /// <summary> EdgeMachine details. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of Device. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="identity"> The managed service identities assigned to this resource. </param>
+        /// <returns> A new <see cref="Hci.EdgeMachineData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static EdgeMachineData EdgeMachineData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, EdgeMachineProperties properties, ManagedServiceIdentity identity)
+        {
+            return new EdgeMachineData(
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                properties,
+                name,
+                identity,
+                default);
+        }
+
+        /// <summary> Cluster Jobs resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of EdgeMachineJob. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="Hci.EdgeMachineJobData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static EdgeMachineJobData EdgeMachineJobData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, EdgeMachineJobProperties properties)
+        {
+            return new EdgeMachineJobData(properties, name, default);
+        }
+
+        /// <summary> Cluster Jobs resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of ClusterJob. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="Hci.ClusterJobData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ClusterJobData ClusterJobData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ClusterJobProperties properties)
+        {
+            return new ClusterJobData(properties, name, default);
+        }
+
+        /// <summary> Edge Machine Network Adapter Resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the EdgeMachineNetworkAdapter. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="Hci.EdgeMachineNetworkAdapterData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static EdgeMachineNetworkAdapterData EdgeMachineNetworkAdapterData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, EdgeMachineNetworkAdapterProperties properties)
+        {
+            return new EdgeMachineNetworkAdapterData(properties, name, default);
+        }
+
+        /// <summary> Job for an Edge Machine Network Adapter. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the EdgeMachineNetworkAdapterJob. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="Hci.EdgeMachineNetworkAdapterJobData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static EdgeMachineNetworkAdapterJobData EdgeMachineNetworkAdapterJobData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, EdgeMachineNetworkAdapterJobProperties properties)
+        {
+            return new EdgeMachineNetworkAdapterJobData(properties, name, default);
+        }
+
+        /// <summary> Disk resource representing a physical disk on an Edge Machine. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the EdgeMachineDisk. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="Hci.EdgeMachineDiskData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static EdgeMachineDiskData EdgeMachineDiskData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, EdgeMachineDiskProperties properties)
+        {
+            return new EdgeMachineDiskData(properties, name, default);
+        }
+
+        /// <summary> Volume resource representing a storage volume on an Edge Machine. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the EdgeMachineVolume. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="Hci.EdgeMachineVolumeData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static EdgeMachineVolumeData EdgeMachineVolumeData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, EdgeMachineVolumeProperties properties)
+        {
+            return new EdgeMachineVolumeData(properties, name, default);
+        }
+
+        /// <summary> Disk Job resource for managing operations on disks. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the EdgeMachineDiskJob. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="Hci.EdgeMachineDiskJobData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static EdgeMachineDiskJobData EdgeMachineDiskJobData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, EdgeMachineDiskJobProperties properties)
+        {
+            return new EdgeMachineDiskJobData(properties, name, default);
+        }
+
+        /// <summary> Disk Privileged Job resource for managing privileged operations on disk volumes. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the EdgeMachineDiskPrivilegedJob. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="Hci.EdgeMachineDiskPrivilegedJobData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static EdgeMachineDiskPrivilegedJobData EdgeMachineDiskPrivilegedJobData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, EdgeMachineDiskPrivilegedJobProperties properties)
+        {
+            return new EdgeMachineDiskPrivilegedJobData(properties, name, default);
+        }
+
+        /// <summary> Edge Machine Security Settings proxy resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the security settings resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="Hci.EdgeMachineSecuritySettingsData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static EdgeMachineSecuritySettingsData EdgeMachineSecuritySettingsData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, EdgeMachineSecurityProperties properties)
+        {
+            return new EdgeMachineSecuritySettingsData(properties, name, default);
+        }
+
+        /// <summary> Deployment setting resource for an Edge Machine. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of Edge Machine Deployment Setting. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="Hci.EdgeMachineDeploymentSettingData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static EdgeMachineDeploymentSettingData EdgeMachineDeploymentSettingData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, EdgeMachineDeploymentSettingProperties properties)
+        {
+            return new EdgeMachineDeploymentSettingData(properties, name, default);
+        }
+
+        /// <summary> Get the update summaries for the cluster. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="provisioningState"> Provisioning state of the UpdateSummaries proxy resource. Indicates the current lifecycle status of the update summary operation, such as whether it has been accepted, is in progress, or has completed. </param>
         /// <param name="oemFamily"> OEM family name. </param>
         /// <param name="currentOemVersion"> Current OEM Version. </param>
@@ -4200,37 +4567,31 @@ namespace Azure.ResourceManager.Hci.Models
         /// <param name="state"> Overall update state of the stamp. Indicates the current status of update deployment across the stamp, including preparation, application, and any issues encountered. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <returns> A new <see cref="Hci.HciClusterUpdateSummaryData"/> instance for mocking. </returns>
-        public static HciClusterUpdateSummaryData HciClusterUpdateSummaryData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, HciProvisioningState? provisioningState = default, string oemFamily = default, string currentOemVersion = default, string hardwareModel = default, IEnumerable<HciPackageVersionInfo> packageVersions = default, string currentVersion = default, string currentSbeVersion = default, DateTimeOffset? lastUpdatedOn = default, DateTimeOffset? lastCheckedOn = default, HciHealthState? healthState = default, IEnumerable<HciPrecheckResult> healthCheckResult = default, DateTimeOffset? healthCheckOn = default, HciClusterUpdateState? state = default, AzureLocation? location = default)
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static HciClusterUpdateSummaryData HciClusterUpdateSummaryData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, HciProvisioningState? provisioningState, string oemFamily, string currentOemVersion, string hardwareModel, IEnumerable<HciPackageVersionInfo> packageVersions, string currentVersion, string currentSbeVersion, DateTimeOffset? lastUpdatedOn, DateTimeOffset? lastCheckedOn, HciHealthState? healthState, IEnumerable<HciPrecheckResult> healthCheckResult, DateTimeOffset? healthCheckOn, HciClusterUpdateState? state, AzureLocation? location)
         {
-            return new HciClusterUpdateSummaryData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && oemFamily is null && currentOemVersion is null && hardwareModel is null && packageVersions is null && currentVersion is null && currentSbeVersion is null && lastUpdatedOn is null && lastCheckedOn is null && healthState is null && healthCheckResult is null && healthCheckOn is null && state is null ? default : new UpdateSummariesProperties(
-                    provisioningState,
-                    oemFamily,
-                    currentOemVersion,
-                    hardwareModel,
-                    (packageVersions ?? new ChangeTrackingList<HciPackageVersionInfo>()).ToList(),
-                    currentVersion,
-                    currentSbeVersion,
-                    lastUpdatedOn,
-                    lastCheckedOn,
-                    healthState,
-                    (healthCheckResult ?? new ChangeTrackingList<HciPrecheckResult>()).ToList(),
-                    healthCheckOn,
-                    state,
-                    default),
-                location,
-                default);
+            return new HciClusterUpdateSummaryData(provisioningState is null && oemFamily is null && currentOemVersion is null && hardwareModel is null && packageVersions is null && currentVersion is null && currentSbeVersion is null && lastUpdatedOn is null && lastCheckedOn is null && healthState is null && healthCheckResult is null && healthCheckOn is null && state is null ? default : new UpdateSummariesProperties(
+                provisioningState,
+                oemFamily,
+                currentOemVersion,
+                hardwareModel,
+                (packageVersions ?? new ChangeTrackingList<HciPackageVersionInfo>()).ToList(),
+                currentVersion,
+                currentSbeVersion,
+                lastUpdatedOn,
+                lastCheckedOn,
+                healthState,
+                (healthCheckResult ?? new ChangeTrackingList<HciPrecheckResult>()).ToList(),
+                healthCheckOn,
+                state,
+                default), name, location, default);
         }
 
         /// <summary> Cluster details. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the cluster. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="provisioningState"> Provisioning state. Indicates the current lifecycle status of the resource, including creation, update, deletion, connectivity, and error states. </param>
@@ -4269,10 +4630,6 @@ namespace Azure.ResourceManager.Hci.Models
         public static HciClusterData HciClusterData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, HciProvisioningState? provisioningState, HciClusterStatus? status, HciClusterConnectivityStatus? connectivityStatus, Guid? cloudId, string cloudManagementEndpoint, Guid? aadClientId, Guid? aadTenantId, Guid? aadApplicationObjectId, Guid? aadServicePrincipalObjectId, SoftwareAssuranceProperties softwareAssuranceProperties, bool? isManagementCluster, LogCollectionProperties logCollectionProperties, RemoteSupportProperties remoteSupportProperties, HciClusterDesiredProperties desiredProperties, HciClusterReportedProperties reportedProperties, IsolatedVmAttestationConfiguration isolatedVmAttestationConfiguration, float? trialDaysRemaining, string billingModel, DateTimeOffset? registrationTimestamp, DateTimeOffset? lastSyncTimestamp, DateTimeOffset? lastBillingTimestamp, string serviceEndpoint, string resourceProviderObjectId, IEnumerable<SecretsLocationDetails> secretsLocations, ClusterPattern? clusterPattern, IEnumerable<LocalAvailabilityZones> localAvailabilityZones, HciIdentityProvider? identityProvider, HciStorageType? storageType, NextBillingModel nextBillingModel, ManagedServiceIdentity identity, string kind)
         {
             return new HciClusterData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 provisioningState is null && status is null && connectivityStatus is null && cloudId is null && cloudManagementEndpoint is null && aadClientId is null && aadTenantId is null && aadApplicationObjectId is null && aadServicePrincipalObjectId is null && softwareAssuranceProperties is null && isManagementCluster is null && logCollectionProperties is null && remoteSupportProperties is null && desiredProperties is null && reportedProperties is null && isolatedVmAttestationConfiguration is null && trialDaysRemaining is null && billingModel is null && nextBillingModel is null && registrationTimestamp is null && lastSyncTimestamp is null && lastBillingTimestamp is null && serviceEndpoint is null && resourceProviderObjectId is null && secretsLocations is null && clusterPattern is null && localAvailabilityZones is null && identityProvider is null && storageType is null ? default : new ClusterProperties(
@@ -4307,6 +4664,7 @@ namespace Azure.ResourceManager.Hci.Models
                     identityProvider,
                     storageType,
                     default),
+                name,
                 identity,
                 kind,
                 default);
@@ -4353,10 +4711,10 @@ namespace Azure.ResourceManager.Hci.Models
         }
 
         /// <summary> Cluster details. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the cluster. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="provisioningState"> Provisioning state. Indicates the current lifecycle status of the resource, including creation, update, deletion, connectivity, and error states. </param>
@@ -4390,10 +4748,6 @@ namespace Azure.ResourceManager.Hci.Models
         public static HciClusterData HciClusterData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, HciProvisioningState? provisioningState, HciClusterStatus? status, HciClusterConnectivityStatus? connectivityStatus, Guid? cloudId, string cloudManagementEndpoint, Guid? aadClientId, Guid? aadTenantId, Guid? aadApplicationObjectId, Guid? aadServicePrincipalObjectId, SoftwareAssuranceProperties softwareAssuranceProperties, LogCollectionProperties logCollectionProperties, RemoteSupportProperties remoteSupportProperties, HciClusterDesiredProperties desiredProperties, HciClusterReportedProperties reportedProperties, IsolatedVmAttestationConfiguration isolatedVmAttestationConfiguration, float? trialDaysRemaining, string billingModel, DateTimeOffset? registrationTimestamp, DateTimeOffset? lastSyncTimestamp, DateTimeOffset? lastBillingTimestamp, string serviceEndpoint, string resourceProviderObjectId, Guid? principalId, Guid? tenantId, HciManagedServiceIdentityType? typeIdentityType, IDictionary<string, UserAssignedIdentity> userAssignedIdentities)
         {
             return new HciClusterData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 provisioningState is null && status is null && connectivityStatus is null && cloudId is null && cloudManagementEndpoint is null && aadClientId is null && aadTenantId is null && aadApplicationObjectId is null && aadServicePrincipalObjectId is null && softwareAssuranceProperties is null && logCollectionProperties is null && remoteSupportProperties is null && desiredProperties is null && reportedProperties is null && isolatedVmAttestationConfiguration is null && trialDaysRemaining is null && billingModel is null && billingModel is null && trialDaysRemaining is null && registrationTimestamp is null && lastSyncTimestamp is null && lastBillingTimestamp is null && serviceEndpoint is null && resourceProviderObjectId is null ? default : new ClusterProperties(
@@ -4428,6 +4782,7 @@ namespace Azure.ResourceManager.Hci.Models
                     default,
                     default,
                     default),
+                name,
                 default,
                 default,
                 default);
@@ -4551,10 +4906,10 @@ namespace Azure.ResourceManager.Hci.Models
         }
 
         /// <summary> Details of an Update run. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="provisioningState"> Provisioning state of the UpdateRuns proxy resource. Indicates the current lifecycle status of the update operation, such as whether it has been accepted, is in progress, or has completed. </param>
         /// <param name="timeStarted"> Timestamp of the update run was started. </param>
@@ -4574,39 +4929,31 @@ namespace Azure.ResourceManager.Hci.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static HciClusterUpdateRunData HciClusterUpdateRunData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AzureLocation? location, HciProvisioningState? provisioningState, DateTimeOffset? timeStarted, DateTimeOffset? lastUpdatedOn, string duration, UpdateRunPropertiesState? state, string namePropertiesProgressName, string description, string errorMessage, string status, DateTimeOffset? startOn, DateTimeOffset? endOn, DateTimeOffset? lastCompletedOn, string expectedExecutionTime, IEnumerable<HciUpdateStep> steps)
         {
-            return new HciClusterUpdateRunData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && timeStarted is null && lastCompletedOn is null && duration is null && state is null && namePropertiesProgressName is null && description is null && errorMessage is null && status is null && startOn is null && endOn is null && lastUpdatedOn is null && expectedExecutionTime is null && steps is null ? default : new UpdateRunProperties(
-                    provisioningState,
-                    timeStarted,
-                    lastCompletedOn,
-                    duration,
-                    state,
-                    namePropertiesProgressName is null && description is null && errorMessage is null && status is null && startOn is null && endOn is null && lastUpdatedOn is null && expectedExecutionTime is null && steps is null ? default : new HciUpdateStep(
-                        namePropertiesProgressName,
-                        description,
-                        errorMessage,
-                        status,
-                        startOn,
-                        endOn,
-                        lastUpdatedOn,
-                        expectedExecutionTime,
-                        (steps ?? new ChangeTrackingList<HciUpdateStep>()).ToList(),
-                        default),
+            return new HciClusterUpdateRunData(provisioningState is null && timeStarted is null && lastCompletedOn is null && duration is null && state is null && namePropertiesProgressName is null && description is null && errorMessage is null && status is null && startOn is null && endOn is null && lastUpdatedOn is null && expectedExecutionTime is null && steps is null ? default : new UpdateRunProperties(
+                provisioningState,
+                timeStarted,
+                lastCompletedOn,
+                duration,
+                state,
+                namePropertiesProgressName is null && description is null && errorMessage is null && status is null && startOn is null && endOn is null && lastUpdatedOn is null && expectedExecutionTime is null && steps is null ? default : new HciUpdateStep(
+                    namePropertiesProgressName,
+                    description,
+                    errorMessage,
+                    status,
+                    startOn,
+                    endOn,
+                    lastUpdatedOn,
+                    expectedExecutionTime,
+                    (steps ?? new ChangeTrackingList<HciUpdateStep>()).ToList(),
                     default),
-                default,
-                location,
-                default);
+                default), default, location, default);
         }
 
         /// <summary> Get the update summaries for the cluster. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="provisioningState"> Provisioning state of the UpdateSummaries proxy resource. Indicates the current lifecycle status of the update summary operation, such as whether it has been accepted, is in progress, or has completed. </param>
         /// <param name="oemFamily"> OEM family name. </param>
@@ -4625,35 +4972,28 @@ namespace Azure.ResourceManager.Hci.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static HciClusterUpdateSummaryData HciClusterUpdateSummaryData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AzureLocation? location, HciProvisioningState? provisioningState, string oemFamily, string currentOemVersion, string hardwareModel, IEnumerable<HciPackageVersionInfo> packageVersions, string currentVersion, string currentSbeVersion, DateTimeOffset? lastUpdatedOn, DateTimeOffset? lastCheckedOn, HciHealthState? healthState, IEnumerable<HciPrecheckResult> healthCheckResult, DateTimeOffset? healthCheckOn, HciClusterUpdateState? state)
         {
-            return new HciClusterUpdateSummaryData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && oemFamily is null && currentOemVersion is null && hardwareModel is null && packageVersions is null && currentVersion is null && currentSbeVersion is null && lastUpdatedOn is null && lastCheckedOn is null && healthState is null && healthCheckResult is null && healthCheckOn is null && state is null ? default : new UpdateSummariesProperties(
-                    provisioningState,
-                    oemFamily,
-                    currentOemVersion,
-                    hardwareModel,
-                    (packageVersions ?? new ChangeTrackingList<HciPackageVersionInfo>()).ToList(),
-                    currentVersion,
-                    currentSbeVersion,
-                    lastUpdatedOn,
-                    lastCheckedOn,
-                    healthState,
-                    (healthCheckResult ?? new ChangeTrackingList<HciPrecheckResult>()).ToList(),
-                    healthCheckOn,
-                    state,
-                    default),
-                location,
-                default);
+            return new HciClusterUpdateSummaryData(provisioningState is null && oemFamily is null && currentOemVersion is null && hardwareModel is null && packageVersions is null && currentVersion is null && currentSbeVersion is null && lastUpdatedOn is null && lastCheckedOn is null && healthState is null && healthCheckResult is null && healthCheckOn is null && state is null ? default : new UpdateSummariesProperties(
+                provisioningState,
+                oemFamily,
+                currentOemVersion,
+                hardwareModel,
+                (packageVersions ?? new ChangeTrackingList<HciPackageVersionInfo>()).ToList(),
+                currentVersion,
+                currentSbeVersion,
+                lastUpdatedOn,
+                lastCheckedOn,
+                healthState,
+                (healthCheckResult ?? new ChangeTrackingList<HciPrecheckResult>()).ToList(),
+                healthCheckOn,
+                state,
+                default), name, location, default);
         }
 
         /// <summary> Update details. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the Update. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="provisioningState"> Provisioning state of the Updates proxy resource. Indicates the current lifecycle status of the update operation, such as whether it has been accepted, is in progress, or has completed. </param>
         /// <param name="installedOn"> Date that the update was installed. </param>
@@ -4681,36 +5021,29 @@ namespace Azure.ResourceManager.Hci.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static HciClusterUpdateData HciClusterUpdateData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AzureLocation? location, HciProvisioningState? provisioningState, DateTimeOffset? installedOn, string description, string minSbeVersionRequired, HciUpdateState? state, IEnumerable<HciClusterUpdatePrerequisite> prerequisites, IEnumerable<HciPackageVersionInfo> componentVersions, HciNodeRebootRequirement? rebootRequired, HciHealthState? healthState, IEnumerable<HciPrecheckResult> healthCheckResult, DateTimeOffset? healthCheckOn, string packagePath, float? packageSizeInMb, string displayName, string version, string publisher, string releaseLink, HciAvailabilityType? availabilityType, string packageType, string additionalProperties, float? progressPercentage, string notifyMessage)
         {
-            return new HciClusterUpdateData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && installedOn is null && description is null && minSbeVersionRequired is null && state is null && prerequisites is null && componentVersions is null && rebootRequired is null && healthState is null && healthCheckResult is null && healthCheckOn is null && packagePath is null && packageSizeInMb is null && displayName is null && version is null && publisher is null && releaseLink is null && availabilityType is null && packageType is null && additionalProperties is null && progressPercentage is null && notifyMessage is null ? default : new UpdateProperties(
-                    provisioningState,
-                    installedOn,
-                    description,
-                    minSbeVersionRequired,
-                    state,
-                    (prerequisites ?? new ChangeTrackingList<HciClusterUpdatePrerequisite>()).ToList(),
-                    (componentVersions ?? new ChangeTrackingList<HciPackageVersionInfo>()).ToList(),
-                    rebootRequired,
-                    healthState,
-                    (healthCheckResult ?? new ChangeTrackingList<HciPrecheckResult>()).ToList(),
-                    healthCheckOn,
-                    packagePath,
-                    packageSizeInMb,
-                    displayName,
-                    version,
-                    publisher,
-                    releaseLink,
-                    availabilityType,
-                    packageType,
-                    additionalProperties,
-                    progressPercentage is null && notifyMessage is null ? default : new UpdateStateProperties(progressPercentage, notifyMessage, default),
-                    default),
-                location,
-                default);
+            return new HciClusterUpdateData(provisioningState is null && installedOn is null && description is null && minSbeVersionRequired is null && state is null && prerequisites is null && componentVersions is null && rebootRequired is null && healthState is null && healthCheckResult is null && healthCheckOn is null && packagePath is null && packageSizeInMb is null && displayName is null && version is null && publisher is null && releaseLink is null && availabilityType is null && packageType is null && additionalProperties is null && progressPercentage is null && notifyMessage is null ? default : new UpdateProperties(
+                provisioningState,
+                installedOn,
+                description,
+                minSbeVersionRequired,
+                state,
+                (prerequisites ?? new ChangeTrackingList<HciClusterUpdatePrerequisite>()).ToList(),
+                (componentVersions ?? new ChangeTrackingList<HciPackageVersionInfo>()).ToList(),
+                rebootRequired,
+                healthState,
+                (healthCheckResult ?? new ChangeTrackingList<HciPrecheckResult>()).ToList(),
+                healthCheckOn,
+                packagePath,
+                packageSizeInMb,
+                displayName,
+                version,
+                publisher,
+                releaseLink,
+                availabilityType,
+                packageType,
+                additionalProperties,
+                progressPercentage is null && notifyMessage is null ? default : new UpdateStateProperties(progressPercentage, notifyMessage, default),
+                default), name, location, default);
         }
 
         /// <summary> The device Configuration for HCI device. </summary>
@@ -4786,10 +5119,10 @@ namespace Azure.ResourceManager.Hci.Models
         }
 
         /// <summary> ArcSetting details. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the proxy resource holding details of HCI ArcSetting information. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="provisioningState"> Provisioning state of the ArcSetting proxy resource. </param>
         /// <param name="arcInstanceResourceGroup"> The resource group that hosts the Arc agents, ie. Hybrid Compute Machine resources. </param>
         /// <param name="arcApplicationClientId"> App id of arc AAD identity. </param>
@@ -4803,24 +5136,18 @@ namespace Azure.ResourceManager.Hci.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static ArcSettingData ArcSettingData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, HciProvisioningState? provisioningState, string arcInstanceResourceGroup, Guid? arcApplicationClientId, Guid? arcApplicationTenantId, Guid? arcServicePrincipalObjectId, Guid? arcApplicationObjectId, ArcSettingAggregateState? aggregateState, IEnumerable<PerNodeArcState> perNodeDetails, BinaryData connectivityProperties)
         {
-            return new ArcSettingData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && arcInstanceResourceGroup is null && arcApplicationClientId is null && arcApplicationTenantId is null && arcServicePrincipalObjectId is null && arcApplicationObjectId is null && aggregateState is null && perNodeDetails is null && connectivityProperties is null ? default : new ArcSettingProperties(
-                    provisioningState,
-                    arcInstanceResourceGroup,
-                    arcApplicationClientId,
-                    arcApplicationTenantId,
-                    arcServicePrincipalObjectId,
-                    arcApplicationObjectId,
-                    aggregateState,
-                    (perNodeDetails ?? new ChangeTrackingList<PerNodeArcState>()).ToList(),
-                    connectivityProperties,
-                    default,
-                    default),
-                default);
+            return new ArcSettingData(provisioningState is null && arcInstanceResourceGroup is null && arcApplicationClientId is null && arcApplicationTenantId is null && arcServicePrincipalObjectId is null && arcApplicationObjectId is null && aggregateState is null && perNodeDetails is null && connectivityProperties is null ? default : new ArcSettingProperties(
+                provisioningState,
+                arcInstanceResourceGroup,
+                arcApplicationClientId,
+                arcApplicationTenantId,
+                arcServicePrincipalObjectId,
+                arcApplicationObjectId,
+                aggregateState,
+                (perNodeDetails ?? new ChangeTrackingList<PerNodeArcState>()).ToList(),
+                connectivityProperties,
+                default,
+                default), name, default);
         }
 
         /// <summary> Status of Arc agent for a particular node in HCI Cluster. </summary>
@@ -4835,10 +5162,10 @@ namespace Azure.ResourceManager.Hci.Models
         }
 
         /// <summary> Cluster details. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the cluster. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="provisioningState"> Provisioning state. Indicates the current lifecycle status of the resource, including creation, update, deletion, connectivity, and error states. </param>
@@ -4868,10 +5195,6 @@ namespace Azure.ResourceManager.Hci.Models
         public static HciClusterData HciClusterData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, HciProvisioningState? provisioningState, HciClusterStatus? status, Guid? cloudId, string cloudManagementEndpoint, Guid? aadClientId, Guid? aadTenantId, Guid? aadApplicationObjectId, Guid? aadServicePrincipalObjectId, SoftwareAssuranceProperties softwareAssuranceProperties, HciClusterDesiredProperties desiredProperties, HciClusterReportedProperties reportedProperties, float? trialDaysRemaining, string billingModel, DateTimeOffset? registrationTimestamp, DateTimeOffset? lastSyncTimestamp, DateTimeOffset? lastBillingTimestamp, string serviceEndpoint, string resourceProviderObjectId, Guid? principalId, Guid? tenantId, HciManagedServiceIdentityType? typeIdentityType, IDictionary<string, UserAssignedIdentity> userAssignedIdentities)
         {
             return new HciClusterData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 provisioningState is null && status is null && cloudId is null && cloudManagementEndpoint is null && aadClientId is null && aadTenantId is null && aadApplicationObjectId is null && aadServicePrincipalObjectId is null && softwareAssuranceProperties is null && desiredProperties is null && reportedProperties is null && trialDaysRemaining is null && billingModel is null && billingModel is null && trialDaysRemaining is null && registrationTimestamp is null && lastSyncTimestamp is null && lastBillingTimestamp is null && serviceEndpoint is null && resourceProviderObjectId is null ? default : new ClusterProperties(
@@ -4906,6 +5229,7 @@ namespace Azure.ResourceManager.Hci.Models
                     default,
                     default,
                     default),
+                name,
                 default,
                 default,
                 default);
@@ -4980,10 +5304,10 @@ namespace Azure.ResourceManager.Hci.Models
         }
 
         /// <summary> Details of a particular extension in HCI Cluster. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the machine extension. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="provisioningState"> Provisioning state of the Extension proxy resource. Indicates the current lifecycle status of the resource, such as whether it's being created, updated, deleted, or has encountered an error. </param>
         /// <param name="aggregateState"> Aggregate state of Arc Extensions across the nodes in this HCI cluster. This reflects the overall status of the extension deployment and operation across all nodes. </param>
         /// <param name="perNodeExtensionDetails"> State of Arc Extension in each of the nodes. </param>
@@ -4999,28 +5323,22 @@ namespace Azure.ResourceManager.Hci.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static ArcExtensionData ArcExtensionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, HciProvisioningState? provisioningState, ArcExtensionAggregateState? aggregateState, IEnumerable<PerNodeExtensionState> perNodeExtensionDetails, string forceUpdateTag, string publisher, string arcExtensionType, string typeHandlerVersion, bool? shouldAutoUpgradeMinorVersion, BinaryData settings, BinaryData protectedSettings, bool? enableAutomaticUpgrade)
         {
-            return new ArcExtensionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && forceUpdateTag is null && publisher is null && arcExtensionType is null && typeHandlerVersion is null && shouldAutoUpgradeMinorVersion is null && settings is null && protectedSettings is null && enableAutomaticUpgrade is null && aggregateState is null && perNodeExtensionDetails is null ? default : new ExtensionProperties(
-                    provisioningState,
-                    forceUpdateTag is null && publisher is null && arcExtensionType is null && typeHandlerVersion is null && shouldAutoUpgradeMinorVersion is null && settings is null && protectedSettings is null && enableAutomaticUpgrade is null ? default : new ExtensionParameters(
-                        forceUpdateTag,
-                        publisher,
-                        arcExtensionType,
-                        typeHandlerVersion,
-                        shouldAutoUpgradeMinorVersion,
-                        settings,
-                        protectedSettings,
-                        enableAutomaticUpgrade,
-                        default),
-                    aggregateState,
-                    (perNodeExtensionDetails ?? new ChangeTrackingList<PerNodeExtensionState>()).ToList(),
-                    default,
+            return new ArcExtensionData(provisioningState is null && forceUpdateTag is null && publisher is null && arcExtensionType is null && typeHandlerVersion is null && shouldAutoUpgradeMinorVersion is null && settings is null && protectedSettings is null && enableAutomaticUpgrade is null && aggregateState is null && perNodeExtensionDetails is null ? default : new ExtensionProperties(
+                provisioningState,
+                forceUpdateTag is null && publisher is null && arcExtensionType is null && typeHandlerVersion is null && shouldAutoUpgradeMinorVersion is null && settings is null && protectedSettings is null && enableAutomaticUpgrade is null ? default : new ExtensionParameters(
+                    forceUpdateTag,
+                    publisher,
+                    arcExtensionType,
+                    typeHandlerVersion,
+                    shouldAutoUpgradeMinorVersion,
+                    settings,
+                    protectedSettings,
+                    enableAutomaticUpgrade,
                     default),
-                default);
+                aggregateState,
+                (perNodeExtensionDetails ?? new ChangeTrackingList<PerNodeExtensionState>()).ToList(),
+                default,
+                default), name, default);
         }
     }
 }

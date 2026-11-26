@@ -8,7 +8,6 @@
 using System;
 using System.Collections.Generic;
 using Azure;
-using Azure.Core;
 using Azure.ResourceManager.Batch.Models;
 using Azure.ResourceManager.Models;
 
@@ -27,17 +26,15 @@ namespace Azure.ResourceManager.Batch
         }
 
         /// <summary> Initializes a new instance of <see cref="BatchApplicationData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The properties associated with the Application. </param>
+        /// <param name="name"> The name of the application. This must be unique within the account. </param>
         /// <param name="eTag"> The ETag of the resource, used for concurrency statements. </param>
         /// <param name="tags"> The tags of the resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal BatchApplicationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ApplicationProperties properties, ETag? eTag, IDictionary<string, string> tags, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal BatchApplicationData(ApplicationProperties properties, string name, ETag? eTag, IDictionary<string, string> tags, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             ETag = eTag;
             Tags = tags;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -45,6 +42,9 @@ namespace Azure.ResourceManager.Batch
 
         /// <summary> The properties associated with the Application. </summary>
         internal ApplicationProperties Properties { get; set; }
+
+        /// <summary> The name of the application. This must be unique within the account. </summary>
+        public string Name { get; }
 
         /// <summary> The ETag of the resource, used for concurrency statements. </summary>
         public ETag? ETag { get; }

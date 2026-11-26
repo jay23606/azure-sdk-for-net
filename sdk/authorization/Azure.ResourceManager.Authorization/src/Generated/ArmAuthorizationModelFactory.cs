@@ -19,14 +19,11 @@ namespace Azure.ResourceManager.Authorization.Models
     public static partial class ArmAuthorizationModelFactory
     {
         /// <summary> An attribute namespace resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> The name of the attribute namespace to get. </param>
         /// <returns> A new <see cref="Authorization.RoleManagementAttributeNamespaceData"/> instance for mocking. </returns>
-        public static RoleManagementAttributeNamespaceData RoleManagementAttributeNamespaceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default)
+        public static RoleManagementAttributeNamespaceData RoleManagementAttributeNamespaceData(string name = default)
         {
-            return new RoleManagementAttributeNamespaceData(id, name, resourceType, systemData, default);
+            return new RoleManagementAttributeNamespaceData(name, default);
         }
 
         /// <summary> Request body for creating an attribute namespace. </summary>
@@ -37,10 +34,6 @@ namespace Azure.ResourceManager.Authorization.Models
             return new RoleManagementAttributeNamespaceCreateContent(namespaceOwnerPrincipalId, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="displayName"> The display name for the history definition. </param>
         /// <param name="reviewHistoryPeriodStartsOn"> Date time used when selecting review data, all reviews included in data start on or after this date. For use only with one-time/non-recurring reports. </param>
         /// <param name="reviewHistoryPeriodEndsOn"> Date time used when selecting review data, all reviews included in data end on or before this date. For use only with one-time/non-recurring reports. </param>
@@ -55,27 +48,22 @@ namespace Azure.ResourceManager.Authorization.Models
         /// <param name="userPrincipalName"> The user principal name(if valid). </param>
         /// <param name="pattern"> Access Review History Definition recurrence settings. </param>
         /// <param name="range"> Access Review History Definition recurrence settings. </param>
+        /// <param name="name"> The id of the access review history definition. </param>
         /// <returns> A new <see cref="Authorization.AccessReviewHistoryDefinitionData"/> instance for mocking. </returns>
-        public static AccessReviewHistoryDefinitionData AccessReviewHistoryDefinitionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string displayName = default, DateTimeOffset? reviewHistoryPeriodStartsOn = default, DateTimeOffset? reviewHistoryPeriodEndsOn = default, IEnumerable<AccessReviewResult> decisions = default, AccessReviewHistoryDefinitionStatus? status = default, DateTimeOffset? createdOn = default, IEnumerable<AccessReviewScope> scopes = default, IEnumerable<AccessReviewHistoryInstance> instances = default, string principalId = default, AccessReviewActorIdentityType? principalType = default, string principalName = default, string userPrincipalName = default, AccessReviewRecurrencePattern pattern = default, AccessReviewRecurrenceRange range = default)
+        public static AccessReviewHistoryDefinitionData AccessReviewHistoryDefinitionData(string displayName = default, DateTimeOffset? reviewHistoryPeriodStartsOn = default, DateTimeOffset? reviewHistoryPeriodEndsOn = default, IEnumerable<AccessReviewResult> decisions = default, AccessReviewHistoryDefinitionStatus? status = default, DateTimeOffset? createdOn = default, IEnumerable<AccessReviewScope> scopes = default, IEnumerable<AccessReviewHistoryInstance> instances = default, string principalId = default, AccessReviewActorIdentityType? principalType = default, string principalName = default, string userPrincipalName = default, AccessReviewRecurrencePattern pattern = default, AccessReviewRecurrenceRange range = default, string name = default)
         {
-            return new AccessReviewHistoryDefinitionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                displayName is null && reviewHistoryPeriodStartsOn is null && reviewHistoryPeriodEndsOn is null && decisions is null && status is null && createdOn is null && principalId is null && principalType is null && principalName is null && userPrincipalName is null && scopes is null && pattern is null && range is null && instances is null ? default : new AccessReviewHistoryDefinitionProperties(
-                    displayName,
-                    reviewHistoryPeriodStartsOn,
-                    reviewHistoryPeriodEndsOn,
-                    (decisions ?? new ChangeTrackingList<AccessReviewResult>()).ToList(),
-                    status,
-                    createdOn,
-                    principalId is null && principalType is null && principalName is null && userPrincipalName is null ? default : new AccessReviewActorIdentity(principalId, principalType, principalName, userPrincipalName, default),
-                    (scopes ?? new ChangeTrackingList<AccessReviewScope>()).ToList(),
-                    pattern is null && range is null ? default : new AccessReviewHistoryScheduleSettings(pattern, range, default),
-                    (instances ?? new ChangeTrackingList<AccessReviewHistoryInstance>()).ToList(),
-                    default),
-                default);
+            return new AccessReviewHistoryDefinitionData(displayName is null && reviewHistoryPeriodStartsOn is null && reviewHistoryPeriodEndsOn is null && decisions is null && status is null && createdOn is null && principalId is null && principalType is null && principalName is null && userPrincipalName is null && scopes is null && pattern is null && range is null && instances is null ? default : new AccessReviewHistoryDefinitionProperties(
+                displayName,
+                reviewHistoryPeriodStartsOn,
+                reviewHistoryPeriodEndsOn,
+                (decisions ?? new ChangeTrackingList<AccessReviewResult>()).ToList(),
+                status,
+                createdOn,
+                principalId is null && principalType is null && principalName is null && userPrincipalName is null ? default : new AccessReviewActorIdentity(principalId, principalType, principalName, userPrincipalName, default),
+                (scopes ?? new ChangeTrackingList<AccessReviewScope>()).ToList(),
+                pattern is null && range is null ? default : new AccessReviewHistoryScheduleSettings(pattern, range, default),
+                (instances ?? new ChangeTrackingList<AccessReviewHistoryInstance>()).ToList(),
+                default), name, default);
         }
 
         /// <param name="displayName"> The display name for the history definition. </param>
@@ -198,10 +186,6 @@ namespace Azure.ResourceManager.Authorization.Models
                 default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="displayName"> The display name for the schedule definition. </param>
         /// <param name="status"> This read-only field specifies the status of an accessReview. </param>
         /// <param name="descriptionForAdmins"> The description provided by the access review creator and visible to admins. </param>
@@ -226,39 +210,34 @@ namespace Azure.ResourceManager.Authorization.Models
         /// <param name="instanceDurationInDays"> The duration in days for an instance. </param>
         /// <param name="pattern"> Access Review schedule definition recurrence pattern. </param>
         /// <param name="range"> Access Review schedule definition recurrence range. </param>
+        /// <param name="name"> The id of the access review schedule definition. </param>
         /// <returns> A new <see cref="Authorization.AccessReviewScheduleDefinitionData"/> instance for mocking. </returns>
-        public static AccessReviewScheduleDefinitionData AccessReviewScheduleDefinitionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string displayName = default, AccessReviewScheduleDefinitionStatus? status = default, string descriptionForAdmins = default, string descriptionForReviewers = default, AccessReviewScope scope = default, IEnumerable<AccessReviewReviewer> reviewers = default, IEnumerable<AccessReviewReviewer> backupReviewers = default, AccessReviewScheduleDefinitionReviewersType? reviewersType = default, IEnumerable<AccessReviewInstanceData> instances = default, string principalId = default, AccessReviewActorIdentityType? principalType = default, string principalName = default, string userPrincipalName = default, bool? isMailNotificationsEnabled = default, bool? isReminderNotificationsEnabled = default, bool? isDefaultDecisionEnabled = default, bool? isJustificationRequiredOnApproval = default, AccessReviewDefaultDecisionType? defaultDecision = default, bool? isAutoApplyDecisionsEnabled = default, bool? isRecommendationsEnabled = default, TimeSpan? recommendationLookBackDuration = default, int? instanceDurationInDays = default, AccessReviewRecurrencePattern pattern = default, AccessReviewRecurrenceRange range = default)
+        public static AccessReviewScheduleDefinitionData AccessReviewScheduleDefinitionData(string displayName = default, AccessReviewScheduleDefinitionStatus? status = default, string descriptionForAdmins = default, string descriptionForReviewers = default, AccessReviewScope scope = default, IEnumerable<AccessReviewReviewer> reviewers = default, IEnumerable<AccessReviewReviewer> backupReviewers = default, AccessReviewScheduleDefinitionReviewersType? reviewersType = default, IEnumerable<AccessReviewInstanceData> instances = default, string principalId = default, AccessReviewActorIdentityType? principalType = default, string principalName = default, string userPrincipalName = default, bool? isMailNotificationsEnabled = default, bool? isReminderNotificationsEnabled = default, bool? isDefaultDecisionEnabled = default, bool? isJustificationRequiredOnApproval = default, AccessReviewDefaultDecisionType? defaultDecision = default, bool? isAutoApplyDecisionsEnabled = default, bool? isRecommendationsEnabled = default, TimeSpan? recommendationLookBackDuration = default, int? instanceDurationInDays = default, AccessReviewRecurrencePattern pattern = default, AccessReviewRecurrenceRange range = default, string name = default)
         {
-            return new AccessReviewScheduleDefinitionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                displayName is null && status is null && descriptionForAdmins is null && descriptionForReviewers is null && principalId is null && principalType is null && principalName is null && userPrincipalName is null && isMailNotificationsEnabled is null && isReminderNotificationsEnabled is null && isDefaultDecisionEnabled is null && isJustificationRequiredOnApproval is null && defaultDecision is null && isAutoApplyDecisionsEnabled is null && isRecommendationsEnabled is null && recommendationLookBackDuration is null && instanceDurationInDays is null && pattern is null && range is null && scope is null && reviewers is null && backupReviewers is null && reviewersType is null && instances is null ? default : new AccessReviewScheduleDefinitionProperties(
-                    displayName,
-                    status,
-                    descriptionForAdmins,
-                    descriptionForReviewers,
-                    principalId is null && principalType is null && principalName is null && userPrincipalName is null ? default : new AccessReviewActorIdentity(principalId, principalType, principalName, userPrincipalName, default),
-                    isMailNotificationsEnabled is null && isReminderNotificationsEnabled is null && isDefaultDecisionEnabled is null && isJustificationRequiredOnApproval is null && defaultDecision is null && isAutoApplyDecisionsEnabled is null && isRecommendationsEnabled is null && recommendationLookBackDuration is null && instanceDurationInDays is null && pattern is null && range is null ? default : new AccessReviewScheduleSettings(
-                        isMailNotificationsEnabled,
-                        isReminderNotificationsEnabled,
-                        isDefaultDecisionEnabled,
-                        isJustificationRequiredOnApproval,
-                        defaultDecision,
-                        isAutoApplyDecisionsEnabled,
-                        isRecommendationsEnabled,
-                        recommendationLookBackDuration,
-                        instanceDurationInDays,
-                        pattern is null && range is null ? default : new AccessReviewRecurrenceSettings(pattern, range, default),
-                        default),
-                    scope,
-                    (reviewers ?? new ChangeTrackingList<AccessReviewReviewer>()).ToList(),
-                    (backupReviewers ?? new ChangeTrackingList<AccessReviewReviewer>()).ToList(),
-                    reviewersType,
-                    (instances ?? new ChangeTrackingList<AccessReviewInstanceData>()).ToList(),
+            return new AccessReviewScheduleDefinitionData(displayName is null && status is null && descriptionForAdmins is null && descriptionForReviewers is null && principalId is null && principalType is null && principalName is null && userPrincipalName is null && isMailNotificationsEnabled is null && isReminderNotificationsEnabled is null && isDefaultDecisionEnabled is null && isJustificationRequiredOnApproval is null && defaultDecision is null && isAutoApplyDecisionsEnabled is null && isRecommendationsEnabled is null && recommendationLookBackDuration is null && instanceDurationInDays is null && pattern is null && range is null && scope is null && reviewers is null && backupReviewers is null && reviewersType is null && instances is null ? default : new AccessReviewScheduleDefinitionProperties(
+                displayName,
+                status,
+                descriptionForAdmins,
+                descriptionForReviewers,
+                principalId is null && principalType is null && principalName is null && userPrincipalName is null ? default : new AccessReviewActorIdentity(principalId, principalType, principalName, userPrincipalName, default),
+                isMailNotificationsEnabled is null && isReminderNotificationsEnabled is null && isDefaultDecisionEnabled is null && isJustificationRequiredOnApproval is null && defaultDecision is null && isAutoApplyDecisionsEnabled is null && isRecommendationsEnabled is null && recommendationLookBackDuration is null && instanceDurationInDays is null && pattern is null && range is null ? default : new AccessReviewScheduleSettings(
+                    isMailNotificationsEnabled,
+                    isReminderNotificationsEnabled,
+                    isDefaultDecisionEnabled,
+                    isJustificationRequiredOnApproval,
+                    defaultDecision,
+                    isAutoApplyDecisionsEnabled,
+                    isRecommendationsEnabled,
+                    recommendationLookBackDuration,
+                    instanceDurationInDays,
+                    pattern is null && range is null ? default : new AccessReviewRecurrenceSettings(pattern, range, default),
                     default),
-                default);
+                scope,
+                (reviewers ?? new ChangeTrackingList<AccessReviewReviewer>()).ToList(),
+                (backupReviewers ?? new ChangeTrackingList<AccessReviewReviewer>()).ToList(),
+                reviewersType,
+                (instances ?? new ChangeTrackingList<AccessReviewInstanceData>()).ToList(),
+                default), name, default);
         }
 
         /// <param name="displayName"> The display name for the schedule definition. </param>
@@ -355,33 +334,24 @@ namespace Azure.ResourceManager.Authorization.Models
             return new AccessReviewReviewer(principalId, principalType, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="status"> This read-only field specifies the status of an access review instance. </param>
         /// <param name="startsOn"> The DateTime when the review instance is scheduled to be start. </param>
         /// <param name="endsOn"> The DateTime when the review instance is scheduled to end. </param>
         /// <param name="reviewers"> This is the collection of reviewers. </param>
         /// <param name="backupReviewers"> This is the collection of backup reviewers. </param>
         /// <param name="reviewersType"> This field specifies the type of reviewers for a review. Usually for a review, reviewers are explicitly assigned. However, in some cases, the reviewers may not be assigned and instead be chosen dynamically. For example managers review or self review. </param>
+        /// <param name="name"> The id of the access review instance. </param>
         /// <returns> A new <see cref="Authorization.AccessReviewInstanceData"/> instance for mocking. </returns>
-        public static AccessReviewInstanceData AccessReviewInstanceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AccessReviewInstanceStatus? status = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, IEnumerable<AccessReviewReviewer> reviewers = default, IEnumerable<AccessReviewReviewer> backupReviewers = default, AccessReviewInstanceReviewersType? reviewersType = default)
+        public static AccessReviewInstanceData AccessReviewInstanceData(AccessReviewInstanceStatus? status = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, IEnumerable<AccessReviewReviewer> reviewers = default, IEnumerable<AccessReviewReviewer> backupReviewers = default, AccessReviewInstanceReviewersType? reviewersType = default, string name = default)
         {
-            return new AccessReviewInstanceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                status is null && startsOn is null && endsOn is null && reviewers is null && backupReviewers is null && reviewersType is null ? default : new AccessReviewInstanceProperties(
-                    status,
-                    startsOn,
-                    endsOn,
-                    (reviewers ?? new ChangeTrackingList<AccessReviewReviewer>()).ToList(),
-                    (backupReviewers ?? new ChangeTrackingList<AccessReviewReviewer>()).ToList(),
-                    reviewersType,
-                    default),
-                default);
+            return new AccessReviewInstanceData(status is null && startsOn is null && endsOn is null && reviewers is null && backupReviewers is null && reviewersType is null ? default : new AccessReviewInstanceProperties(
+                status,
+                startsOn,
+                endsOn,
+                (reviewers ?? new ChangeTrackingList<AccessReviewReviewer>()).ToList(),
+                (backupReviewers ?? new ChangeTrackingList<AccessReviewReviewer>()).ToList(),
+                reviewersType,
+                default), name, default);
         }
 
         /// <summary> Access Review Instance properties. </summary>
@@ -407,10 +377,6 @@ namespace Azure.ResourceManager.Authorization.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="isMailNotificationsEnabled"> Flag to indicate whether sending mails to reviewers and the review creator is enabled. </param>
         /// <param name="isReminderNotificationsEnabled"> Flag to indicate whether sending reminder emails to reviewers are enabled. </param>
         /// <param name="isDefaultDecisionEnabled"> Flag to indicate whether reviewers are required to provide a justification when reviewing access. </param>
@@ -422,33 +388,24 @@ namespace Azure.ResourceManager.Authorization.Models
         /// <param name="instanceDurationInDays"> The duration in days for an instance. </param>
         /// <param name="pattern"> Access Review schedule definition recurrence pattern. </param>
         /// <param name="range"> Access Review schedule definition recurrence range. </param>
+        /// <param name="name"></param>
         /// <returns> A new <see cref="Authorization.AccessReviewDefaultSettingsData"/> instance for mocking. </returns>
-        public static AccessReviewDefaultSettingsData AccessReviewDefaultSettingsData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, bool? isMailNotificationsEnabled = default, bool? isReminderNotificationsEnabled = default, bool? isDefaultDecisionEnabled = default, bool? isJustificationRequiredOnApproval = default, AccessReviewDefaultDecisionType? defaultDecision = default, bool? isAutoApplyDecisionsEnabled = default, bool? isRecommendationsEnabled = default, TimeSpan? recommendationLookBackDuration = default, int? instanceDurationInDays = default, AccessReviewRecurrencePattern pattern = default, AccessReviewRecurrenceRange range = default)
+        public static AccessReviewDefaultSettingsData AccessReviewDefaultSettingsData(bool? isMailNotificationsEnabled = default, bool? isReminderNotificationsEnabled = default, bool? isDefaultDecisionEnabled = default, bool? isJustificationRequiredOnApproval = default, AccessReviewDefaultDecisionType? defaultDecision = default, bool? isAutoApplyDecisionsEnabled = default, bool? isRecommendationsEnabled = default, TimeSpan? recommendationLookBackDuration = default, int? instanceDurationInDays = default, AccessReviewRecurrencePattern pattern = default, AccessReviewRecurrenceRange range = default, string name = default)
         {
-            return new AccessReviewDefaultSettingsData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                isMailNotificationsEnabled is null && isReminderNotificationsEnabled is null && isDefaultDecisionEnabled is null && isJustificationRequiredOnApproval is null && defaultDecision is null && isAutoApplyDecisionsEnabled is null && isRecommendationsEnabled is null && recommendationLookBackDuration is null && instanceDurationInDays is null && pattern is null && range is null ? default : new AccessReviewScheduleSettings(
-                    isMailNotificationsEnabled,
-                    isReminderNotificationsEnabled,
-                    isDefaultDecisionEnabled,
-                    isJustificationRequiredOnApproval,
-                    defaultDecision,
-                    isAutoApplyDecisionsEnabled,
-                    isRecommendationsEnabled,
-                    recommendationLookBackDuration,
-                    instanceDurationInDays,
-                    pattern is null && range is null ? default : new AccessReviewRecurrenceSettings(pattern, range, default),
-                    default),
-                default);
+            return new AccessReviewDefaultSettingsData(isMailNotificationsEnabled is null && isReminderNotificationsEnabled is null && isDefaultDecisionEnabled is null && isJustificationRequiredOnApproval is null && defaultDecision is null && isAutoApplyDecisionsEnabled is null && isRecommendationsEnabled is null && recommendationLookBackDuration is null && instanceDurationInDays is null && pattern is null && range is null ? default : new AccessReviewScheduleSettings(
+                isMailNotificationsEnabled,
+                isReminderNotificationsEnabled,
+                isDefaultDecisionEnabled,
+                isJustificationRequiredOnApproval,
+                defaultDecision,
+                isAutoApplyDecisionsEnabled,
+                isRecommendationsEnabled,
+                recommendationLookBackDuration,
+                instanceDurationInDays,
+                pattern is null && range is null ? default : new AccessReviewRecurrenceSettings(pattern, range, default),
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="scope"> The role assignment schedule scope. </param>
         /// <param name="roleDefinitionId"> The role definition ID. </param>
         /// <param name="principalId"> The principal ID. </param>
@@ -465,33 +422,28 @@ namespace Azure.ResourceManager.Authorization.Models
         /// <param name="createdOn"> DateTime when role assignment schedule was created. </param>
         /// <param name="updatedOn"> DateTime when role assignment schedule was modified. </param>
         /// <param name="expandedProperties"> Additional properties of principal, scope and role definition. </param>
+        /// <param name="name"> The name (guid) of the role assignment schedule to get. </param>
         /// <returns> A new <see cref="Authorization.RoleAssignmentScheduleData"/> instance for mocking. </returns>
-        public static RoleAssignmentScheduleData RoleAssignmentScheduleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string scope = default, ResourceIdentifier roleDefinitionId = default, Guid? principalId = default, RoleManagementPrincipalType? principalType = default, ResourceIdentifier roleAssignmentScheduleRequestId = default, ResourceIdentifier linkedRoleEligibilityScheduleId = default, RoleAssignmentScheduleAssignmentType? assignmentType = default, RoleManagementScheduleMemberType? memberType = default, RoleManagementScheduleStatus? status = default, DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, string condition = default, string conditionVersion = default, DateTimeOffset? createdOn = default, DateTimeOffset? updatedOn = default, RoleManagementExpandedProperties expandedProperties = default)
+        public static RoleAssignmentScheduleData RoleAssignmentScheduleData(string scope = default, ResourceIdentifier roleDefinitionId = default, Guid? principalId = default, RoleManagementPrincipalType? principalType = default, ResourceIdentifier roleAssignmentScheduleRequestId = default, ResourceIdentifier linkedRoleEligibilityScheduleId = default, RoleAssignmentScheduleAssignmentType? assignmentType = default, RoleManagementScheduleMemberType? memberType = default, RoleManagementScheduleStatus? status = default, DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, string condition = default, string conditionVersion = default, DateTimeOffset? createdOn = default, DateTimeOffset? updatedOn = default, RoleManagementExpandedProperties expandedProperties = default, string name = default)
         {
-            return new RoleAssignmentScheduleData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                scope is null && roleDefinitionId is null && principalId is null && principalType is null && roleAssignmentScheduleRequestId is null && linkedRoleEligibilityScheduleId is null && assignmentType is null && memberType is null && status is null && startOn is null && endOn is null && condition is null && conditionVersion is null && createdOn is null && updatedOn is null && expandedProperties is null ? default : new RoleAssignmentScheduleProperties(
-                    scope,
-                    roleDefinitionId,
-                    principalId,
-                    principalType,
-                    roleAssignmentScheduleRequestId,
-                    linkedRoleEligibilityScheduleId,
-                    assignmentType,
-                    memberType,
-                    status,
-                    startOn,
-                    endOn,
-                    condition,
-                    conditionVersion,
-                    createdOn,
-                    updatedOn,
-                    expandedProperties,
-                    default),
-                default);
+            return new RoleAssignmentScheduleData(scope is null && roleDefinitionId is null && principalId is null && principalType is null && roleAssignmentScheduleRequestId is null && linkedRoleEligibilityScheduleId is null && assignmentType is null && memberType is null && status is null && startOn is null && endOn is null && condition is null && conditionVersion is null && createdOn is null && updatedOn is null && expandedProperties is null ? default : new RoleAssignmentScheduleProperties(
+                scope,
+                roleDefinitionId,
+                principalId,
+                principalType,
+                roleAssignmentScheduleRequestId,
+                linkedRoleEligibilityScheduleId,
+                assignmentType,
+                memberType,
+                status,
+                startOn,
+                endOn,
+                condition,
+                conditionVersion,
+                createdOn,
+                updatedOn,
+                expandedProperties,
+                default), name, default);
         }
 
         /// <param name="scopeId"> Scope id of the resource. </param>
@@ -510,10 +462,6 @@ namespace Azure.ResourceManager.Authorization.Models
             return new RoleManagementExpandedProperties(scopeId is null && scopeDisplayName is null && scopeType is null ? default : new ExpandedPropertiesScope(scopeId, scopeDisplayName, scopeType, default), roleDefinitionId is null && roleDefinitionDisplayName is null && roleType is null ? default : new ExpandedPropertiesRoleDefinition(roleDefinitionId, roleDefinitionDisplayName, roleType, default), principalId is null && principalDisplayName is null && email is null && principalType is null ? default : new ExpandedPropertiesPrincipal(principalId, principalDisplayName, email, principalType, default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="scope"> The role assignment schedule scope. </param>
         /// <param name="roleDefinitionId"> The role definition ID. </param>
         /// <param name="principalId"> The principal ID. </param>
@@ -531,40 +479,31 @@ namespace Azure.ResourceManager.Authorization.Models
         /// <param name="conditionVersion"> Version of the condition. Currently accepted value is '2.0'. </param>
         /// <param name="createdOn"> DateTime when role assignment schedule was created. </param>
         /// <param name="expandedProperties"> Additional properties of principal, scope and role definition. </param>
+        /// <param name="name"> The name (hash of schedule name + time) of the role assignment schedule to get. </param>
         /// <returns> A new <see cref="Authorization.RoleAssignmentScheduleInstanceData"/> instance for mocking. </returns>
-        public static RoleAssignmentScheduleInstanceData RoleAssignmentScheduleInstanceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string scope = default, ResourceIdentifier roleDefinitionId = default, Guid? principalId = default, RoleManagementPrincipalType? principalType = default, ResourceIdentifier roleAssignmentScheduleId = default, ResourceIdentifier originRoleAssignmentId = default, RoleManagementScheduleStatus? status = default, DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, ResourceIdentifier linkedRoleEligibilityScheduleId = default, ResourceIdentifier linkedRoleEligibilityScheduleInstanceId = default, RoleAssignmentScheduleAssignmentType? assignmentType = default, RoleManagementScheduleMemberType? memberType = default, string condition = default, string conditionVersion = default, DateTimeOffset? createdOn = default, RoleManagementExpandedProperties expandedProperties = default)
+        public static RoleAssignmentScheduleInstanceData RoleAssignmentScheduleInstanceData(string scope = default, ResourceIdentifier roleDefinitionId = default, Guid? principalId = default, RoleManagementPrincipalType? principalType = default, ResourceIdentifier roleAssignmentScheduleId = default, ResourceIdentifier originRoleAssignmentId = default, RoleManagementScheduleStatus? status = default, DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, ResourceIdentifier linkedRoleEligibilityScheduleId = default, ResourceIdentifier linkedRoleEligibilityScheduleInstanceId = default, RoleAssignmentScheduleAssignmentType? assignmentType = default, RoleManagementScheduleMemberType? memberType = default, string condition = default, string conditionVersion = default, DateTimeOffset? createdOn = default, RoleManagementExpandedProperties expandedProperties = default, string name = default)
         {
-            return new RoleAssignmentScheduleInstanceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                scope is null && roleDefinitionId is null && principalId is null && principalType is null && roleAssignmentScheduleId is null && originRoleAssignmentId is null && status is null && startOn is null && endOn is null && linkedRoleEligibilityScheduleId is null && linkedRoleEligibilityScheduleInstanceId is null && assignmentType is null && memberType is null && condition is null && conditionVersion is null && createdOn is null && expandedProperties is null ? default : new RoleAssignmentScheduleInstanceProperties(
-                    scope,
-                    roleDefinitionId,
-                    principalId,
-                    principalType,
-                    roleAssignmentScheduleId,
-                    originRoleAssignmentId,
-                    status,
-                    startOn,
-                    endOn,
-                    linkedRoleEligibilityScheduleId,
-                    linkedRoleEligibilityScheduleInstanceId,
-                    assignmentType,
-                    memberType,
-                    condition,
-                    conditionVersion,
-                    createdOn,
-                    expandedProperties,
-                    default),
-                default);
+            return new RoleAssignmentScheduleInstanceData(scope is null && roleDefinitionId is null && principalId is null && principalType is null && roleAssignmentScheduleId is null && originRoleAssignmentId is null && status is null && startOn is null && endOn is null && linkedRoleEligibilityScheduleId is null && linkedRoleEligibilityScheduleInstanceId is null && assignmentType is null && memberType is null && condition is null && conditionVersion is null && createdOn is null && expandedProperties is null ? default : new RoleAssignmentScheduleInstanceProperties(
+                scope,
+                roleDefinitionId,
+                principalId,
+                principalType,
+                roleAssignmentScheduleId,
+                originRoleAssignmentId,
+                status,
+                startOn,
+                endOn,
+                linkedRoleEligibilityScheduleId,
+                linkedRoleEligibilityScheduleInstanceId,
+                assignmentType,
+                memberType,
+                condition,
+                conditionVersion,
+                createdOn,
+                expandedProperties,
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="scope"> The role assignment schedule request scope. </param>
         /// <param name="roleDefinitionId"> The role definition ID. </param>
         /// <param name="principalId"> The principal ID. </param>
@@ -586,35 +525,30 @@ namespace Azure.ResourceManager.Authorization.Models
         /// <param name="expirationType"> Type of the role assignment schedule expiration. </param>
         /// <param name="endOn"> End DateTime of the role assignment schedule. </param>
         /// <param name="duration"> Duration of the role assignment schedule in TimeSpan. </param>
+        /// <param name="name"> The name (guid) of the role assignment schedule request to get. </param>
         /// <returns> A new <see cref="Authorization.RoleAssignmentScheduleRequestData"/> instance for mocking. </returns>
-        public static RoleAssignmentScheduleRequestData RoleAssignmentScheduleRequestData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string scope = default, ResourceIdentifier roleDefinitionId = default, Guid? principalId = default, RoleManagementPrincipalType? principalType = default, RoleManagementScheduleRequestType? requestType = default, RoleManagementScheduleStatus? status = default, string approvalId = default, ResourceIdentifier targetRoleAssignmentScheduleId = default, ResourceIdentifier targetRoleAssignmentScheduleInstanceId = default, ResourceIdentifier linkedRoleEligibilityScheduleId = default, string justification = default, RoleAssignmentScheduleTicketInfo ticketInfo = default, string condition = default, string conditionVersion = default, DateTimeOffset? createdOn = default, Guid? requestorId = default, RoleManagementExpandedProperties expandedProperties = default, DateTimeOffset? startOn = default, RoleManagementScheduleExpirationType? expirationType = default, DateTimeOffset? endOn = default, TimeSpan? duration = default)
+        public static RoleAssignmentScheduleRequestData RoleAssignmentScheduleRequestData(string scope = default, ResourceIdentifier roleDefinitionId = default, Guid? principalId = default, RoleManagementPrincipalType? principalType = default, RoleManagementScheduleRequestType? requestType = default, RoleManagementScheduleStatus? status = default, string approvalId = default, ResourceIdentifier targetRoleAssignmentScheduleId = default, ResourceIdentifier targetRoleAssignmentScheduleInstanceId = default, ResourceIdentifier linkedRoleEligibilityScheduleId = default, string justification = default, RoleAssignmentScheduleTicketInfo ticketInfo = default, string condition = default, string conditionVersion = default, DateTimeOffset? createdOn = default, Guid? requestorId = default, RoleManagementExpandedProperties expandedProperties = default, DateTimeOffset? startOn = default, RoleManagementScheduleExpirationType? expirationType = default, DateTimeOffset? endOn = default, TimeSpan? duration = default, string name = default)
         {
-            return new RoleAssignmentScheduleRequestData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                scope is null && roleDefinitionId is null && principalId is null && principalType is null && requestType is null && status is null && approvalId is null && targetRoleAssignmentScheduleId is null && targetRoleAssignmentScheduleInstanceId is null && startOn is null && expirationType is null && endOn is null && duration is null && linkedRoleEligibilityScheduleId is null && justification is null && ticketInfo is null && condition is null && conditionVersion is null && createdOn is null && requestorId is null && expandedProperties is null ? default : new RoleAssignmentScheduleRequestProperties(
-                    scope,
-                    roleDefinitionId,
-                    principalId.GetValueOrDefault(),
-                    principalType,
-                    requestType.GetValueOrDefault(),
-                    status,
-                    approvalId,
-                    targetRoleAssignmentScheduleId,
-                    targetRoleAssignmentScheduleInstanceId,
-                    startOn is null && expirationType is null && endOn is null && duration is null ? default : new RoleAssignmentScheduleRequestPropertiesScheduleInfo(startOn, expirationType is null && endOn is null && duration is null ? default : new RoleAssignmentScheduleRequestPropertiesScheduleInfoExpiration(expirationType, endOn, duration, default), default),
-                    linkedRoleEligibilityScheduleId,
-                    justification,
-                    ticketInfo,
-                    condition,
-                    conditionVersion,
-                    createdOn,
-                    requestorId,
-                    expandedProperties,
-                    default),
-                default);
+            return new RoleAssignmentScheduleRequestData(scope is null && roleDefinitionId is null && principalId is null && principalType is null && requestType is null && status is null && approvalId is null && targetRoleAssignmentScheduleId is null && targetRoleAssignmentScheduleInstanceId is null && startOn is null && expirationType is null && endOn is null && duration is null && linkedRoleEligibilityScheduleId is null && justification is null && ticketInfo is null && condition is null && conditionVersion is null && createdOn is null && requestorId is null && expandedProperties is null ? default : new RoleAssignmentScheduleRequestProperties(
+                scope,
+                roleDefinitionId,
+                principalId.GetValueOrDefault(),
+                principalType,
+                requestType.GetValueOrDefault(),
+                status,
+                approvalId,
+                targetRoleAssignmentScheduleId,
+                targetRoleAssignmentScheduleInstanceId,
+                startOn is null && expirationType is null && endOn is null && duration is null ? default : new RoleAssignmentScheduleRequestPropertiesScheduleInfo(startOn, expirationType is null && endOn is null && duration is null ? default : new RoleAssignmentScheduleRequestPropertiesScheduleInfoExpiration(expirationType, endOn, duration, default), default),
+                linkedRoleEligibilityScheduleId,
+                justification,
+                ticketInfo,
+                condition,
+                conditionVersion,
+                createdOn,
+                requestorId,
+                expandedProperties,
+                default), name, default);
         }
 
         /// <summary> Ticket Info of the role assignment. </summary>
@@ -626,10 +560,6 @@ namespace Azure.ResourceManager.Authorization.Models
             return new RoleAssignmentScheduleTicketInfo(ticketNumber, ticketSystem, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="scope"> The role eligibility schedule scope. </param>
         /// <param name="roleDefinitionId"> The role definition ID. </param>
         /// <param name="principalId"> The principal ID. </param>
@@ -644,37 +574,28 @@ namespace Azure.ResourceManager.Authorization.Models
         /// <param name="createdOn"> DateTime when role eligibility schedule was created. </param>
         /// <param name="updatedOn"> DateTime when role eligibility schedule was modified. </param>
         /// <param name="expandedProperties"> Additional properties of principal, scope and role definition. </param>
+        /// <param name="name"> The name (guid) of the role eligibility schedule to get. </param>
         /// <returns> A new <see cref="Authorization.RoleEligibilityScheduleData"/> instance for mocking. </returns>
-        public static RoleEligibilityScheduleData RoleEligibilityScheduleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string scope = default, ResourceIdentifier roleDefinitionId = default, Guid? principalId = default, RoleManagementPrincipalType? principalType = default, ResourceIdentifier roleEligibilityScheduleRequestId = default, RoleManagementScheduleMemberType? memberType = default, RoleManagementScheduleStatus? status = default, DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, string condition = default, string conditionVersion = default, DateTimeOffset? createdOn = default, DateTimeOffset? updatedOn = default, RoleManagementExpandedProperties expandedProperties = default)
+        public static RoleEligibilityScheduleData RoleEligibilityScheduleData(string scope = default, ResourceIdentifier roleDefinitionId = default, Guid? principalId = default, RoleManagementPrincipalType? principalType = default, ResourceIdentifier roleEligibilityScheduleRequestId = default, RoleManagementScheduleMemberType? memberType = default, RoleManagementScheduleStatus? status = default, DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, string condition = default, string conditionVersion = default, DateTimeOffset? createdOn = default, DateTimeOffset? updatedOn = default, RoleManagementExpandedProperties expandedProperties = default, string name = default)
         {
-            return new RoleEligibilityScheduleData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                scope is null && roleDefinitionId is null && principalId is null && principalType is null && roleEligibilityScheduleRequestId is null && memberType is null && status is null && startOn is null && endOn is null && condition is null && conditionVersion is null && createdOn is null && updatedOn is null && expandedProperties is null ? default : new RoleEligibilityScheduleProperties(
-                    scope,
-                    roleDefinitionId,
-                    principalId,
-                    principalType,
-                    roleEligibilityScheduleRequestId,
-                    memberType,
-                    status,
-                    startOn,
-                    endOn,
-                    condition,
-                    conditionVersion,
-                    createdOn,
-                    updatedOn,
-                    expandedProperties,
-                    default),
-                default);
+            return new RoleEligibilityScheduleData(scope is null && roleDefinitionId is null && principalId is null && principalType is null && roleEligibilityScheduleRequestId is null && memberType is null && status is null && startOn is null && endOn is null && condition is null && conditionVersion is null && createdOn is null && updatedOn is null && expandedProperties is null ? default : new RoleEligibilityScheduleProperties(
+                scope,
+                roleDefinitionId,
+                principalId,
+                principalType,
+                roleEligibilityScheduleRequestId,
+                memberType,
+                status,
+                startOn,
+                endOn,
+                condition,
+                conditionVersion,
+                createdOn,
+                updatedOn,
+                expandedProperties,
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="scope"> The role eligibility schedule scope. </param>
         /// <param name="roleDefinitionId"> The role definition ID. </param>
         /// <param name="principalId"> The principal ID. </param>
@@ -688,36 +609,27 @@ namespace Azure.ResourceManager.Authorization.Models
         /// <param name="conditionVersion"> Version of the condition. Currently accepted value is '2.0'. </param>
         /// <param name="createdOn"> DateTime when role eligibility schedule was created. </param>
         /// <param name="expandedProperties"> Additional properties of principal, scope and role definition. </param>
+        /// <param name="name"> The name (hash of schedule name + time) of the role eligibility schedule to get. </param>
         /// <returns> A new <see cref="Authorization.RoleEligibilityScheduleInstanceData"/> instance for mocking. </returns>
-        public static RoleEligibilityScheduleInstanceData RoleEligibilityScheduleInstanceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string scope = default, ResourceIdentifier roleDefinitionId = default, Guid? principalId = default, RoleManagementPrincipalType? principalType = default, ResourceIdentifier roleEligibilityScheduleId = default, RoleManagementScheduleStatus? status = default, DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, RoleManagementScheduleMemberType? memberType = default, string condition = default, string conditionVersion = default, DateTimeOffset? createdOn = default, RoleManagementExpandedProperties expandedProperties = default)
+        public static RoleEligibilityScheduleInstanceData RoleEligibilityScheduleInstanceData(string scope = default, ResourceIdentifier roleDefinitionId = default, Guid? principalId = default, RoleManagementPrincipalType? principalType = default, ResourceIdentifier roleEligibilityScheduleId = default, RoleManagementScheduleStatus? status = default, DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, RoleManagementScheduleMemberType? memberType = default, string condition = default, string conditionVersion = default, DateTimeOffset? createdOn = default, RoleManagementExpandedProperties expandedProperties = default, string name = default)
         {
-            return new RoleEligibilityScheduleInstanceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                scope is null && roleDefinitionId is null && principalId is null && principalType is null && roleEligibilityScheduleId is null && status is null && startOn is null && endOn is null && memberType is null && condition is null && conditionVersion is null && createdOn is null && expandedProperties is null ? default : new RoleEligibilityScheduleInstanceProperties(
-                    scope,
-                    roleDefinitionId,
-                    principalId,
-                    principalType,
-                    roleEligibilityScheduleId,
-                    status,
-                    startOn,
-                    endOn,
-                    memberType,
-                    condition,
-                    conditionVersion,
-                    createdOn,
-                    expandedProperties,
-                    default),
-                default);
+            return new RoleEligibilityScheduleInstanceData(scope is null && roleDefinitionId is null && principalId is null && principalType is null && roleEligibilityScheduleId is null && status is null && startOn is null && endOn is null && memberType is null && condition is null && conditionVersion is null && createdOn is null && expandedProperties is null ? default : new RoleEligibilityScheduleInstanceProperties(
+                scope,
+                roleDefinitionId,
+                principalId,
+                principalType,
+                roleEligibilityScheduleId,
+                status,
+                startOn,
+                endOn,
+                memberType,
+                condition,
+                conditionVersion,
+                createdOn,
+                expandedProperties,
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="scope"> The role eligibility schedule request scope. </param>
         /// <param name="roleDefinitionId"> The role definition ID. </param>
         /// <param name="principalId"> The principal ID. </param>
@@ -738,34 +650,29 @@ namespace Azure.ResourceManager.Authorization.Models
         /// <param name="expirationType"> Type of the role eligibility schedule expiration. </param>
         /// <param name="endOn"> End DateTime of the role eligibility schedule. </param>
         /// <param name="duration"> Duration of the role eligibility schedule in TimeSpan. </param>
+        /// <param name="name"> The name (guid) of the role eligibility schedule request to get. </param>
         /// <returns> A new <see cref="Authorization.RoleEligibilityScheduleRequestData"/> instance for mocking. </returns>
-        public static RoleEligibilityScheduleRequestData RoleEligibilityScheduleRequestData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string scope = default, ResourceIdentifier roleDefinitionId = default, Guid? principalId = default, RoleManagementPrincipalType? principalType = default, RoleManagementScheduleRequestType? requestType = default, RoleManagementScheduleStatus? status = default, string approvalId = default, ResourceIdentifier targetRoleEligibilityScheduleId = default, ResourceIdentifier targetRoleEligibilityScheduleInstanceId = default, string justification = default, RoleEligibilityScheduleRequestPropertiesTicketInfo ticketInfo = default, string condition = default, string conditionVersion = default, DateTimeOffset? createdOn = default, Guid? requestorId = default, RoleManagementExpandedProperties expandedProperties = default, DateTimeOffset? startOn = default, RoleManagementScheduleExpirationType? expirationType = default, DateTimeOffset? endOn = default, TimeSpan? duration = default)
+        public static RoleEligibilityScheduleRequestData RoleEligibilityScheduleRequestData(string scope = default, ResourceIdentifier roleDefinitionId = default, Guid? principalId = default, RoleManagementPrincipalType? principalType = default, RoleManagementScheduleRequestType? requestType = default, RoleManagementScheduleStatus? status = default, string approvalId = default, ResourceIdentifier targetRoleEligibilityScheduleId = default, ResourceIdentifier targetRoleEligibilityScheduleInstanceId = default, string justification = default, RoleEligibilityScheduleRequestPropertiesTicketInfo ticketInfo = default, string condition = default, string conditionVersion = default, DateTimeOffset? createdOn = default, Guid? requestorId = default, RoleManagementExpandedProperties expandedProperties = default, DateTimeOffset? startOn = default, RoleManagementScheduleExpirationType? expirationType = default, DateTimeOffset? endOn = default, TimeSpan? duration = default, string name = default)
         {
-            return new RoleEligibilityScheduleRequestData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                scope is null && roleDefinitionId is null && principalId is null && principalType is null && requestType is null && status is null && approvalId is null && startOn is null && expirationType is null && endOn is null && duration is null && targetRoleEligibilityScheduleId is null && targetRoleEligibilityScheduleInstanceId is null && justification is null && ticketInfo is null && condition is null && conditionVersion is null && createdOn is null && requestorId is null && expandedProperties is null ? default : new RoleEligibilityScheduleRequestProperties(
-                    scope,
-                    roleDefinitionId,
-                    principalId.GetValueOrDefault(),
-                    principalType,
-                    requestType.GetValueOrDefault(),
-                    status,
-                    approvalId,
-                    startOn is null && expirationType is null && endOn is null && duration is null ? default : new RoleEligibilityScheduleRequestPropertiesScheduleInfo(startOn, expirationType is null && endOn is null && duration is null ? default : new RoleEligibilityScheduleRequestPropertiesScheduleInfoExpiration(expirationType, endOn, duration, default), default),
-                    targetRoleEligibilityScheduleId,
-                    targetRoleEligibilityScheduleInstanceId,
-                    justification,
-                    ticketInfo,
-                    condition,
-                    conditionVersion,
-                    createdOn,
-                    requestorId,
-                    expandedProperties,
-                    default),
-                default);
+            return new RoleEligibilityScheduleRequestData(scope is null && roleDefinitionId is null && principalId is null && principalType is null && requestType is null && status is null && approvalId is null && startOn is null && expirationType is null && endOn is null && duration is null && targetRoleEligibilityScheduleId is null && targetRoleEligibilityScheduleInstanceId is null && justification is null && ticketInfo is null && condition is null && conditionVersion is null && createdOn is null && requestorId is null && expandedProperties is null ? default : new RoleEligibilityScheduleRequestProperties(
+                scope,
+                roleDefinitionId,
+                principalId.GetValueOrDefault(),
+                principalType,
+                requestType.GetValueOrDefault(),
+                status,
+                approvalId,
+                startOn is null && expirationType is null && endOn is null && duration is null ? default : new RoleEligibilityScheduleRequestPropertiesScheduleInfo(startOn, expirationType is null && endOn is null && duration is null ? default : new RoleEligibilityScheduleRequestPropertiesScheduleInfoExpiration(expirationType, endOn, duration, default), default),
+                targetRoleEligibilityScheduleId,
+                targetRoleEligibilityScheduleInstanceId,
+                justification,
+                ticketInfo,
+                condition,
+                conditionVersion,
+                createdOn,
+                requestorId,
+                expandedProperties,
+                default), name, default);
         }
 
         /// <summary> Ticket Info of the role eligibility. </summary>
@@ -777,10 +684,6 @@ namespace Azure.ResourceManager.Authorization.Models
             return new RoleEligibilityScheduleRequestPropertiesTicketInfo(ticketNumber, ticketSystem, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="scope"> The role management policy scope. </param>
         /// <param name="displayName"> The role management policy display name. </param>
         /// <param name="description"> The role management policy description. </param>
@@ -790,26 +693,21 @@ namespace Azure.ResourceManager.Authorization.Models
         /// <param name="rules"> The rule applied to the policy. </param>
         /// <param name="effectiveRules"> The readonly computed rule applied to the policy. </param>
         /// <param name="policyProperties"> Additional properties of scope. </param>
+        /// <param name="name"> The name (guid) of the role management policy to get. </param>
         /// <returns> A new <see cref="Authorization.RoleManagementPolicyData"/> instance for mocking. </returns>
-        public static RoleManagementPolicyData RoleManagementPolicyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string scope = default, string displayName = default, string description = default, bool? isOrganizationDefault = default, RoleManagementPrincipal lastModifiedBy = default, DateTimeOffset? lastModifiedOn = default, IEnumerable<RoleManagementPolicyRule> rules = default, IEnumerable<RoleManagementPolicyRule> effectiveRules = default, RoleManagementPolicyProperties policyProperties = default)
+        public static RoleManagementPolicyData RoleManagementPolicyData(string scope = default, string displayName = default, string description = default, bool? isOrganizationDefault = default, RoleManagementPrincipal lastModifiedBy = default, DateTimeOffset? lastModifiedOn = default, IEnumerable<RoleManagementPolicyRule> rules = default, IEnumerable<RoleManagementPolicyRule> effectiveRules = default, RoleManagementPolicyProperties policyProperties = default, string name = default)
         {
-            return new RoleManagementPolicyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                scope is null && displayName is null && description is null && isOrganizationDefault is null && lastModifiedBy is null && lastModifiedOn is null && rules is null && effectiveRules is null && policyProperties is null ? default : new RoleManagementPolicyResourceProperties(
-                    scope,
-                    displayName,
-                    description,
-                    isOrganizationDefault,
-                    lastModifiedBy,
-                    lastModifiedOn,
-                    (rules ?? new ChangeTrackingList<RoleManagementPolicyRule>()).ToList(),
-                    (effectiveRules ?? new ChangeTrackingList<RoleManagementPolicyRule>()).ToList(),
-                    policyProperties,
-                    default),
-                default);
+            return new RoleManagementPolicyData(scope is null && displayName is null && description is null && isOrganizationDefault is null && lastModifiedBy is null && lastModifiedOn is null && rules is null && effectiveRules is null && policyProperties is null ? default : new RoleManagementPolicyResourceProperties(
+                scope,
+                displayName,
+                description,
+                isOrganizationDefault,
+                lastModifiedBy,
+                lastModifiedOn,
+                (rules ?? new ChangeTrackingList<RoleManagementPolicyRule>()).ToList(),
+                (effectiveRules ?? new ChangeTrackingList<RoleManagementPolicyRule>()).ToList(),
+                policyProperties,
+                default), name, default);
         }
 
         /// <summary> The name of the entity last modified it. </summary>
@@ -1042,31 +940,22 @@ namespace Azure.ResourceManager.Authorization.Models
             return new RoleManagementPolicyProperties(scopeId is null && scopeDisplayName is null && scopeType is null ? default : new PolicyPropertiesScope(scopeId, scopeDisplayName, scopeType, default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="scope"> The role management policy scope. </param>
         /// <param name="roleDefinitionId"> The role definition of management policy assignment. </param>
         /// <param name="policyId"> The policy id role management policy assignment. </param>
         /// <param name="effectiveRules"> The readonly computed rule applied to the policy. </param>
         /// <param name="policyAssignmentProperties"> Additional properties of scope, role definition and policy. </param>
+        /// <param name="name"> The name of format {guid_guid} the role management policy assignment to get. </param>
         /// <returns> A new <see cref="Authorization.RoleManagementPolicyAssignmentData"/> instance for mocking. </returns>
-        public static RoleManagementPolicyAssignmentData RoleManagementPolicyAssignmentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string scope = default, ResourceIdentifier roleDefinitionId = default, ResourceIdentifier policyId = default, IEnumerable<RoleManagementPolicyRule> effectiveRules = default, PolicyAssignmentProperties policyAssignmentProperties = default)
+        public static RoleManagementPolicyAssignmentData RoleManagementPolicyAssignmentData(string scope = default, ResourceIdentifier roleDefinitionId = default, ResourceIdentifier policyId = default, IEnumerable<RoleManagementPolicyRule> effectiveRules = default, PolicyAssignmentProperties policyAssignmentProperties = default, string name = default)
         {
-            return new RoleManagementPolicyAssignmentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                scope is null && roleDefinitionId is null && policyId is null && effectiveRules is null && policyAssignmentProperties is null ? default : new RoleManagementPolicyAssignmentProperties(
-                    scope,
-                    roleDefinitionId,
-                    policyId,
-                    (effectiveRules ?? new ChangeTrackingList<RoleManagementPolicyRule>()).ToList(),
-                    policyAssignmentProperties,
-                    default),
-                default);
+            return new RoleManagementPolicyAssignmentData(scope is null && roleDefinitionId is null && policyId is null && effectiveRules is null && policyAssignmentProperties is null ? default : new RoleManagementPolicyAssignmentProperties(
+                scope,
+                roleDefinitionId,
+                policyId,
+                (effectiveRules ?? new ChangeTrackingList<RoleManagementPolicyRule>()).ToList(),
+                policyAssignmentProperties,
+                default), name, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -1096,10 +985,6 @@ namespace Azure.ResourceManager.Authorization.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="denyAssignmentName"> The display name of the deny assignment. </param>
         /// <param name="description"> The description of the deny assignment. </param>
         /// <param name="deniedPermissions"> An array of permissions that are denied by the deny assignment. </param>
@@ -1115,32 +1000,27 @@ namespace Azure.ResourceManager.Authorization.Models
         /// <param name="updatedOn"> Time it was updated. </param>
         /// <param name="createdBy"> Id of the user who created the assignment. </param>
         /// <param name="updatedBy"> Id of the user who updated the assignment. </param>
+        /// <param name="name"> The ID of the deny assignment to get. </param>
         /// <returns> A new <see cref="Authorization.DenyAssignmentData"/> instance for mocking. </returns>
-        public static DenyAssignmentData DenyAssignmentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string denyAssignmentName = default, string description = default, IEnumerable<DenyAssignmentPermission> deniedPermissions = default, string scope = default, bool? isAppliedToChildScopes = default, IEnumerable<RoleManagementPrincipal> deniedPrincipals = default, IEnumerable<RoleManagementPrincipal> excludedPrincipals = default, bool? isSystemProtected = default, DenyAssignmentEffect? denyAssignmentEffect = default, string condition = default, string conditionVersion = default, DateTimeOffset? createdOn = default, DateTimeOffset? updatedOn = default, string createdBy = default, string updatedBy = default)
+        public static DenyAssignmentData DenyAssignmentData(string denyAssignmentName = default, string description = default, IEnumerable<DenyAssignmentPermission> deniedPermissions = default, string scope = default, bool? isAppliedToChildScopes = default, IEnumerable<RoleManagementPrincipal> deniedPrincipals = default, IEnumerable<RoleManagementPrincipal> excludedPrincipals = default, bool? isSystemProtected = default, DenyAssignmentEffect? denyAssignmentEffect = default, string condition = default, string conditionVersion = default, DateTimeOffset? createdOn = default, DateTimeOffset? updatedOn = default, string createdBy = default, string updatedBy = default, string name = default)
         {
-            return new DenyAssignmentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                denyAssignmentName is null && description is null && deniedPermissions is null && scope is null && isAppliedToChildScopes is null && deniedPrincipals is null && excludedPrincipals is null && isSystemProtected is null && denyAssignmentEffect is null && condition is null && conditionVersion is null && createdOn is null && updatedOn is null && createdBy is null && updatedBy is null ? default : new DenyAssignmentProperties(
-                    denyAssignmentName,
-                    description,
-                    (deniedPermissions ?? new ChangeTrackingList<DenyAssignmentPermission>()).ToList(),
-                    scope,
-                    isAppliedToChildScopes,
-                    (deniedPrincipals ?? new ChangeTrackingList<RoleManagementPrincipal>()).ToList(),
-                    (excludedPrincipals ?? new ChangeTrackingList<RoleManagementPrincipal>()).ToList(),
-                    isSystemProtected,
-                    denyAssignmentEffect,
-                    condition,
-                    conditionVersion,
-                    createdOn,
-                    updatedOn,
-                    createdBy,
-                    updatedBy,
-                    default),
-                default);
+            return new DenyAssignmentData(denyAssignmentName is null && description is null && deniedPermissions is null && scope is null && isAppliedToChildScopes is null && deniedPrincipals is null && excludedPrincipals is null && isSystemProtected is null && denyAssignmentEffect is null && condition is null && conditionVersion is null && createdOn is null && updatedOn is null && createdBy is null && updatedBy is null ? default : new DenyAssignmentProperties(
+                denyAssignmentName,
+                description,
+                (deniedPermissions ?? new ChangeTrackingList<DenyAssignmentPermission>()).ToList(),
+                scope,
+                isAppliedToChildScopes,
+                (deniedPrincipals ?? new ChangeTrackingList<RoleManagementPrincipal>()).ToList(),
+                (excludedPrincipals ?? new ChangeTrackingList<RoleManagementPrincipal>()).ToList(),
+                isSystemProtected,
+                denyAssignmentEffect,
+                condition,
+                conditionVersion,
+                createdOn,
+                updatedOn,
+                createdBy,
+                updatedBy,
+                default), name, default);
         }
 
         /// <summary> Deny assignment permissions. </summary>
@@ -1468,10 +1348,6 @@ namespace Azure.ResourceManager.Authorization.Models
             return new RelatedPrivilegedResourceProjection(projectionId, scope, (roles ?? new ChangeTrackingList<RoleAssignmentSummary>()).ToList(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="privilegedResourceId">
         /// The favorited Azure resource id. The `favoriteId` URL segment MUST equal
         /// `base64url(lowercased(resourceId))`; the service rejects mismatches with
@@ -1479,22 +1355,13 @@ namespace Azure.ResourceManager.Authorization.Models
         /// Effectively immutable: set on create and never changed afterward — there is
         /// no PATCH, and PUT validates the `favoriteId`-from-`resourceId` derivation.
         /// </param>
+        /// <param name="name"> The name of the PrivilegedResourceFavorite. </param>
         /// <returns> A new <see cref="Authorization.PrivilegedResourceFavoriteData"/> instance for mocking. </returns>
-        public static PrivilegedResourceFavoriteData PrivilegedResourceFavoriteData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ResourceIdentifier privilegedResourceId = default)
+        public static PrivilegedResourceFavoriteData PrivilegedResourceFavoriteData(ResourceIdentifier privilegedResourceId = default, string name = default)
         {
-            return new PrivilegedResourceFavoriteData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                privilegedResourceId is null ? default : new PrivilegedResourceFavoriteProperties(privilegedResourceId, default),
-                default);
+            return new PrivilegedResourceFavoriteData(privilegedResourceId is null ? default : new PrivilegedResourceFavoriteProperties(privilegedResourceId, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="scope"> The role assignment scope. </param>
         /// <param name="roleDefinitionId"> The role definition ID. </param>
         /// <param name="principalId"> The principal ID. </param>
@@ -1507,29 +1374,24 @@ namespace Azure.ResourceManager.Authorization.Models
         /// <param name="createdBy"> Id of the user who created the assignment. </param>
         /// <param name="updatedBy"> Id of the user who updated the assignment. </param>
         /// <param name="delegatedManagedIdentityResourceId"> Id of the delegated managed identity resource. </param>
+        /// <param name="name"> The name of the RoleAssignment. </param>
         /// <returns> A new <see cref="Authorization.RoleAssignmentData"/> instance for mocking. </returns>
-        public static RoleAssignmentData RoleAssignmentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string scope = default, ResourceIdentifier roleDefinitionId = default, Guid? principalId = default, RoleManagementPrincipalType? principalType = default, string description = default, string condition = default, string conditionVersion = default, DateTimeOffset? createdOn = default, DateTimeOffset? updatedOn = default, string createdBy = default, string updatedBy = default, ResourceIdentifier delegatedManagedIdentityResourceId = default)
+        public static RoleAssignmentData RoleAssignmentData(string scope = default, ResourceIdentifier roleDefinitionId = default, Guid? principalId = default, RoleManagementPrincipalType? principalType = default, string description = default, string condition = default, string conditionVersion = default, DateTimeOffset? createdOn = default, DateTimeOffset? updatedOn = default, string createdBy = default, string updatedBy = default, ResourceIdentifier delegatedManagedIdentityResourceId = default, string name = default)
         {
-            return new RoleAssignmentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                scope is null && roleDefinitionId is null && principalId is null && principalType is null && description is null && condition is null && conditionVersion is null && createdOn is null && updatedOn is null && createdBy is null && updatedBy is null && delegatedManagedIdentityResourceId is null ? default : new RoleAssignmentProperties(
-                    scope,
-                    roleDefinitionId,
-                    principalId.GetValueOrDefault(),
-                    principalType,
-                    description,
-                    condition,
-                    conditionVersion,
-                    createdOn,
-                    updatedOn,
-                    createdBy,
-                    updatedBy,
-                    delegatedManagedIdentityResourceId,
-                    default),
-                default);
+            return new RoleAssignmentData(scope is null && roleDefinitionId is null && principalId is null && principalType is null && description is null && condition is null && conditionVersion is null && createdOn is null && updatedOn is null && createdBy is null && updatedBy is null && delegatedManagedIdentityResourceId is null ? default : new RoleAssignmentProperties(
+                scope,
+                roleDefinitionId,
+                principalId.GetValueOrDefault(),
+                principalType,
+                description,
+                condition,
+                conditionVersion,
+                createdOn,
+                updatedOn,
+                createdBy,
+                updatedBy,
+                delegatedManagedIdentityResourceId,
+                default), name, default);
         }
 
         /// <param name="scope"> The role assignment scope. </param>
@@ -1563,10 +1425,6 @@ namespace Azure.ResourceManager.Authorization.Models
                 default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="roleName"> The role name. </param>
         /// <param name="description"> The role definition description. </param>
         /// <param name="roleType"> The role type. </param>
@@ -1576,26 +1434,21 @@ namespace Azure.ResourceManager.Authorization.Models
         /// <param name="updatedOn"> Time it was updated. </param>
         /// <param name="createdBy"> Id of the user who created the assignment. </param>
         /// <param name="updatedBy"> Id of the user who updated the assignment. </param>
+        /// <param name="name"> The ID of the role definition. </param>
         /// <returns> A new <see cref="Authorization.AuthorizationRoleDefinitionData"/> instance for mocking. </returns>
-        public static AuthorizationRoleDefinitionData AuthorizationRoleDefinitionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string roleName = default, string description = default, AuthorizationRoleType? roleType = default, IEnumerable<RoleDefinitionPermission> permissions = default, IEnumerable<string> assignableScopes = default, DateTimeOffset? createdOn = default, DateTimeOffset? updatedOn = default, string createdBy = default, string updatedBy = default)
+        public static AuthorizationRoleDefinitionData AuthorizationRoleDefinitionData(string roleName = default, string description = default, AuthorizationRoleType? roleType = default, IEnumerable<RoleDefinitionPermission> permissions = default, IEnumerable<string> assignableScopes = default, DateTimeOffset? createdOn = default, DateTimeOffset? updatedOn = default, string createdBy = default, string updatedBy = default, string name = default)
         {
-            return new AuthorizationRoleDefinitionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                roleName is null && description is null && roleType is null && permissions is null && assignableScopes is null && createdOn is null && updatedOn is null && createdBy is null && updatedBy is null ? default : new RoleDefinitionProperties(
-                    roleName,
-                    description,
-                    roleType,
-                    (permissions ?? new ChangeTrackingList<RoleDefinitionPermission>()).ToList(),
-                    (assignableScopes ?? new ChangeTrackingList<string>()).ToList(),
-                    createdOn,
-                    updatedOn,
-                    createdBy,
-                    updatedBy,
-                    default),
-                default);
+            return new AuthorizationRoleDefinitionData(roleName is null && description is null && roleType is null && permissions is null && assignableScopes is null && createdOn is null && updatedOn is null && createdBy is null && updatedBy is null ? default : new RoleDefinitionProperties(
+                roleName,
+                description,
+                roleType,
+                (permissions ?? new ChangeTrackingList<RoleDefinitionPermission>()).ToList(),
+                (assignableScopes ?? new ChangeTrackingList<string>()).ToList(),
+                createdOn,
+                updatedOn,
+                createdBy,
+                updatedBy,
+                default), name, default);
         }
 
         /// <summary> Role definition permissions. </summary>
@@ -1623,10 +1476,6 @@ namespace Azure.ResourceManager.Authorization.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="scope"> The alert scope. </param>
         /// <param name="isActive"> False by default; true if the alert is active. </param>
         /// <param name="incidentCount"> The number of generated incidents of the alert. </param>
@@ -1635,31 +1484,22 @@ namespace Azure.ResourceManager.Authorization.Models
         /// <param name="alertDefinition"> The alert definition. </param>
         /// <param name="alertIncidents"> The alert incidents. </param>
         /// <param name="alertConfiguration"> The alert configuration. </param>
+        /// <param name="name"> The name of the alert to get. </param>
         /// <returns> A new <see cref="Authorization.RoleManagementAlertData"/> instance for mocking. </returns>
-        public static RoleManagementAlertData RoleManagementAlertData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string scope = default, bool? isActive = default, int? incidentCount = default, DateTimeOffset? lastModifiedOn = default, DateTimeOffset? lastScannedOn = default, RoleManagementAlertDefinitionData alertDefinition = default, IEnumerable<RoleManagementAlertIncidentData> alertIncidents = default, RoleManagementAlertConfigurationData alertConfiguration = default)
+        public static RoleManagementAlertData RoleManagementAlertData(string scope = default, bool? isActive = default, int? incidentCount = default, DateTimeOffset? lastModifiedOn = default, DateTimeOffset? lastScannedOn = default, RoleManagementAlertDefinitionData alertDefinition = default, IEnumerable<RoleManagementAlertIncidentData> alertIncidents = default, RoleManagementAlertConfigurationData alertConfiguration = default, string name = default)
         {
-            return new RoleManagementAlertData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                scope is null && isActive is null && incidentCount is null && lastModifiedOn is null && lastScannedOn is null && alertDefinition is null && alertIncidents is null && alertConfiguration is null ? default : new AlertProperties(
-                    scope,
-                    isActive,
-                    incidentCount,
-                    lastModifiedOn,
-                    lastScannedOn,
-                    alertDefinition,
-                    (alertIncidents ?? new ChangeTrackingList<RoleManagementAlertIncidentData>()).ToList(),
-                    alertConfiguration,
-                    default),
-                default);
+            return new RoleManagementAlertData(scope is null && isActive is null && incidentCount is null && lastModifiedOn is null && lastScannedOn is null && alertDefinition is null && alertIncidents is null && alertConfiguration is null ? default : new AlertProperties(
+                scope,
+                isActive,
+                incidentCount,
+                lastModifiedOn,
+                lastScannedOn,
+                alertDefinition,
+                (alertIncidents ?? new ChangeTrackingList<RoleManagementAlertIncidentData>()).ToList(),
+                alertConfiguration,
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="displayName"> The alert display name. </param>
         /// <param name="scope"> The alert scope. </param>
         /// <param name="description"> The alert description. </param>
@@ -1669,44 +1509,30 @@ namespace Azure.ResourceManager.Authorization.Models
         /// <param name="howToPrevent"> The ways to prevent the alert. </param>
         /// <param name="isRemediatable"> True if the alert can be remediated; false, otherwise. </param>
         /// <param name="isConfigurable"> True if the alert configuration can be configured; false, otherwise. </param>
+        /// <param name="name"> The name of the alert definition to get. </param>
         /// <returns> A new <see cref="Authorization.RoleManagementAlertDefinitionData"/> instance for mocking. </returns>
-        public static RoleManagementAlertDefinitionData RoleManagementAlertDefinitionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string displayName = default, string scope = default, string description = default, RoleManagementAlertSeverityLevel? severityLevel = default, string securityImpact = default, string mitigationSteps = default, string howToPrevent = default, bool? isRemediatable = default, bool? isConfigurable = default)
+        public static RoleManagementAlertDefinitionData RoleManagementAlertDefinitionData(string displayName = default, string scope = default, string description = default, RoleManagementAlertSeverityLevel? severityLevel = default, string securityImpact = default, string mitigationSteps = default, string howToPrevent = default, bool? isRemediatable = default, bool? isConfigurable = default, string name = default)
         {
-            return new RoleManagementAlertDefinitionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                displayName is null && scope is null && description is null && severityLevel is null && securityImpact is null && mitigationSteps is null && howToPrevent is null && isRemediatable is null && isConfigurable is null ? default : new AlertDefinitionProperties(
-                    displayName,
-                    scope,
-                    description,
-                    severityLevel,
-                    securityImpact,
-                    mitigationSteps,
-                    howToPrevent,
-                    isRemediatable,
-                    isConfigurable,
-                    default),
-                default);
+            return new RoleManagementAlertDefinitionData(displayName is null && scope is null && description is null && severityLevel is null && securityImpact is null && mitigationSteps is null && howToPrevent is null && isRemediatable is null && isConfigurable is null ? default : new AlertDefinitionProperties(
+                displayName,
+                scope,
+                description,
+                severityLevel,
+                securityImpact,
+                mitigationSteps,
+                howToPrevent,
+                isRemediatable,
+                isConfigurable,
+                default), name, default);
         }
 
         /// <summary> Alert incident. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Alert incident properties. </param>
+        /// <param name="name"> The name of the alert incident to get. </param>
         /// <returns> A new <see cref="Authorization.RoleManagementAlertIncidentData"/> instance for mocking. </returns>
-        public static RoleManagementAlertIncidentData RoleManagementAlertIncidentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, RoleManagementAlertIncidentProperties properties = default)
+        public static RoleManagementAlertIncidentData RoleManagementAlertIncidentData(RoleManagementAlertIncidentProperties properties = default, string name = default)
         {
-            return new RoleManagementAlertIncidentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new RoleManagementAlertIncidentData(properties, name, default);
         }
 
         /// <summary>
@@ -1778,21 +1604,12 @@ namespace Azure.ResourceManager.Authorization.Models
         }
 
         /// <summary> Alert configuration. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Alert configuration properties. </param>
+        /// <param name="name"> The name of the alert configuration to get. </param>
         /// <returns> A new <see cref="Authorization.RoleManagementAlertConfigurationData"/> instance for mocking. </returns>
-        public static RoleManagementAlertConfigurationData RoleManagementAlertConfigurationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, RoleManagementAlertConfigurationProperties properties = default)
+        public static RoleManagementAlertConfigurationData RoleManagementAlertConfigurationData(RoleManagementAlertConfigurationProperties properties = default, string name = default)
         {
-            return new RoleManagementAlertConfigurationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new RoleManagementAlertConfigurationData(properties, name, default);
         }
 
         /// <summary>
@@ -1912,10 +1729,6 @@ namespace Azure.ResourceManager.Authorization.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="principal"> Principal associated with the decision record. Can be AccessReviewDecisionUserIdentity or AccessReviewDecisionServicePrincipalIdentity. </param>
         /// <param name="resource"> Resource associated with this decision record. </param>
         /// <param name="recommendation"> The feature- generated recommendation shown to the reviewer. </param>
@@ -1928,29 +1741,24 @@ namespace Azure.ResourceManager.Authorization.Models
         /// <param name="appliedBy"> Details of the approver. </param>
         /// <param name="insights"> This is the collection of insights for this decision item. </param>
         /// <param name="membershipTypes"> Every decision item in an access review represents a principal's membership to a resource. This property represents details of the membership. Examples of this detail might be whether the principal has direct access or indirect access. </param>
+        /// <param name="name"> The id of the decision record. </param>
         /// <returns> A new <see cref="Authorization.AccessReviewDecisionData"/> instance for mocking. </returns>
-        public static AccessReviewDecisionData AccessReviewDecisionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AccessReviewDecisionIdentity principal = default, AccessReviewDecisionResourceTarget resource = default, AccessRecommendationType? recommendation = default, AccessReviewResult? decision = default, string justification = default, DateTimeOffset? reviewedOn = default, AccessReviewActorIdentity reviewedBy = default, AccessReviewApplyResult? applyResult = default, DateTimeOffset? appliedOn = default, AccessReviewActorIdentity appliedBy = default, IEnumerable<AccessReviewDecisionInsight> insights = default, IEnumerable<AccessReviewDecisionPrincipalResourceMembershipType> membershipTypes = default)
+        public static AccessReviewDecisionData AccessReviewDecisionData(AccessReviewDecisionIdentity principal = default, AccessReviewDecisionResourceTarget resource = default, AccessRecommendationType? recommendation = default, AccessReviewResult? decision = default, string justification = default, DateTimeOffset? reviewedOn = default, AccessReviewActorIdentity reviewedBy = default, AccessReviewApplyResult? applyResult = default, DateTimeOffset? appliedOn = default, AccessReviewActorIdentity appliedBy = default, IEnumerable<AccessReviewDecisionInsight> insights = default, IEnumerable<AccessReviewDecisionPrincipalResourceMembershipType> membershipTypes = default, string name = default)
         {
-            return new AccessReviewDecisionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                principal is null && resource is null && recommendation is null && decision is null && justification is null && reviewedOn is null && reviewedBy is null && applyResult is null && appliedOn is null && appliedBy is null && insights is null && membershipTypes is null ? default : new AccessReviewDecisionPatch(
-                    principal,
-                    resource,
-                    recommendation,
-                    decision,
-                    justification,
-                    reviewedOn,
-                    reviewedBy,
-                    applyResult,
-                    appliedOn,
-                    appliedBy,
-                    (insights ?? new ChangeTrackingList<AccessReviewDecisionInsight>()).ToList(),
-                    membershipTypes is null ? default : new AccessReviewDecisionPrincipalResourceMembership((membershipTypes ?? new ChangeTrackingList<AccessReviewDecisionPrincipalResourceMembershipType>()).ToList(), default),
-                    default),
-                default);
+            return new AccessReviewDecisionData(principal is null && resource is null && recommendation is null && decision is null && justification is null && reviewedOn is null && reviewedBy is null && applyResult is null && appliedOn is null && appliedBy is null && insights is null && membershipTypes is null ? default : new AccessReviewDecisionPatch(
+                principal,
+                resource,
+                recommendation,
+                decision,
+                justification,
+                reviewedOn,
+                reviewedBy,
+                applyResult,
+                appliedOn,
+                appliedBy,
+                (insights ?? new ChangeTrackingList<AccessReviewDecisionInsight>()).ToList(),
+                membershipTypes is null ? default : new AccessReviewDecisionPrincipalResourceMembership((membershipTypes ?? new ChangeTrackingList<AccessReviewDecisionPrincipalResourceMembershipType>()).ToList(), default),
+                default), name, default);
         }
 
         /// <param name="principal"> Principal associated with the decision record. Can be AccessReviewDecisionUserIdentity or AccessReviewDecisionServicePrincipalIdentity. </param>
@@ -2113,28 +1921,17 @@ namespace Azure.ResourceManager.Authorization.Models
         }
 
         /// <summary> Provider Operations metadata. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> The namespace of the resource provider. </param>
         /// <param name="displayName"> The provider display name. </param>
         /// <param name="resourceTypes"> The provider resource types. </param>
         /// <param name="operations"> The provider operations. </param>
         /// <returns> A new <see cref="Authorization.AuthorizationProviderOperationsMetadataData"/> instance for mocking. </returns>
-        public static AuthorizationProviderOperationsMetadataData AuthorizationProviderOperationsMetadataData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string displayName = default, IEnumerable<AuthorizationProviderResourceType> resourceTypes = default, IEnumerable<AuthorizationProviderOperationInfo> operations = default)
+        public static AuthorizationProviderOperationsMetadataData AuthorizationProviderOperationsMetadataData(string name = default, string displayName = default, IEnumerable<AuthorizationProviderResourceType> resourceTypes = default, IEnumerable<AuthorizationProviderOperationInfo> operations = default)
         {
             resourceTypes ??= new ChangeTrackingList<AuthorizationProviderResourceType>();
             operations ??= new ChangeTrackingList<AuthorizationProviderOperationInfo>();
 
-            return new AuthorizationProviderOperationsMetadataData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                displayName,
-                (resourceTypes ?? new ChangeTrackingList<AuthorizationProviderResourceType>()).ToList(),
-                (operations ?? new ChangeTrackingList<AuthorizationProviderOperationInfo>()).ToList(),
-                default);
+            return new AuthorizationProviderOperationsMetadataData(name, displayName, (resourceTypes ?? new ChangeTrackingList<AuthorizationProviderResourceType>()).ToList(), (operations ?? new ChangeTrackingList<AuthorizationProviderOperationInfo>()).ToList(), default);
         }
 
         /// <summary> Resource Type. </summary>
@@ -2170,10 +1967,10 @@ namespace Azure.ResourceManager.Authorization.Models
         }
 
         /// <summary> Deny Assignment. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The ID of the deny assignment to get. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="denyAssignmentName"> The display name of the deny assignment. </param>
         /// <param name="description"> The description of the deny assignment. </param>
         /// <param name="permissions"> An array of permissions that are denied by the deny assignment. </param>
@@ -2186,36 +1983,82 @@ namespace Azure.ResourceManager.Authorization.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static DenyAssignmentData DenyAssignmentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string denyAssignmentName, string description, IEnumerable<DenyAssignmentPermission> permissions, string scope, bool? isAppliedToChildScopes, IEnumerable<RoleManagementPrincipal> principals, IEnumerable<RoleManagementPrincipal> excludePrincipals, bool? isSystemProtected)
         {
-            return new DenyAssignmentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                denyAssignmentName is null && description is null && permissions is null && scope is null && isAppliedToChildScopes is null && principals is null && excludePrincipals is null && isSystemProtected is null ? default : new DenyAssignmentProperties(
-                    denyAssignmentName,
-                    description,
-                    (permissions ?? new ChangeTrackingList<DenyAssignmentPermission>()).ToList(),
-                    scope,
-                    isAppliedToChildScopes,
-                    (principals ?? new ChangeTrackingList<RoleManagementPrincipal>()).ToList(),
-                    (excludePrincipals ?? new ChangeTrackingList<RoleManagementPrincipal>()).ToList(),
-                    isSystemProtected,
-                    default,
-                    default,
-                    default,
-                    default,
-                    default,
-                    default,
-                    default,
-                    default),
-                default);
+            return new DenyAssignmentData(denyAssignmentName is null && description is null && permissions is null && scope is null && isAppliedToChildScopes is null && principals is null && excludePrincipals is null && isSystemProtected is null ? default : new DenyAssignmentProperties(
+                denyAssignmentName,
+                description,
+                (permissions ?? new ChangeTrackingList<DenyAssignmentPermission>()).ToList(),
+                scope,
+                isAppliedToChildScopes,
+                (principals ?? new ChangeTrackingList<RoleManagementPrincipal>()).ToList(),
+                (excludePrincipals ?? new ChangeTrackingList<RoleManagementPrincipal>()).ToList(),
+                isSystemProtected,
+                default,
+                default,
+                default,
+                default,
+                default,
+                default,
+                default,
+                default), name, default);
+        }
+
+        /// <summary> Provider Operations metadata. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The namespace of the resource provider. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="displayName"> The provider display name. </param>
+        /// <param name="resourceTypes"> The provider resource types. </param>
+        /// <param name="operations"> The provider operations. </param>
+        /// <returns> A new <see cref="Authorization.AuthorizationProviderOperationsMetadataData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AuthorizationProviderOperationsMetadataData AuthorizationProviderOperationsMetadataData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string displayName, IEnumerable<AuthorizationProviderResourceType> resourceTypes, IEnumerable<AuthorizationProviderOperationInfo> operations)
+        {
+            return new AuthorizationProviderOperationsMetadataData(name, displayName, (resourceTypes ?? new ChangeTrackingList<AuthorizationProviderResourceType>()).ToList(), (operations ?? new ChangeTrackingList<AuthorizationProviderOperationInfo>()).ToList(), default);
+        }
+
+        /// <summary> Role Assignments. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the RoleAssignment. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="scope"> The role assignment scope. </param>
+        /// <param name="roleDefinitionId"> The role definition ID. </param>
+        /// <param name="principalId"> The principal ID. </param>
+        /// <param name="principalType"> The principal type of the assigned principal ID. </param>
+        /// <param name="description"> Description of role assignment. </param>
+        /// <param name="condition"> The conditions on the role assignment. This limits the resources it can be assigned to. e.g.: @Resource[Microsoft.Storage/storageAccounts/blobServices/containers:ContainerName] StringEqualsIgnoreCase 'foo_storage_container'. </param>
+        /// <param name="conditionVersion"> Version of the condition. Currently the only accepted value is '2.0'. </param>
+        /// <param name="createdOn"> Time it was created. </param>
+        /// <param name="updatedOn"> Time it was updated. </param>
+        /// <param name="createdBy"> Id of the user who created the assignment. </param>
+        /// <param name="updatedBy"> Id of the user who updated the assignment. </param>
+        /// <param name="delegatedManagedIdentityResourceId"> Id of the delegated managed identity resource. </param>
+        /// <returns> A new <see cref="Authorization.RoleAssignmentData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RoleAssignmentData RoleAssignmentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string scope, ResourceIdentifier roleDefinitionId, Guid? principalId, RoleManagementPrincipalType? principalType, string description, string condition, string conditionVersion, DateTimeOffset? createdOn, DateTimeOffset? updatedOn, string createdBy, string updatedBy, ResourceIdentifier delegatedManagedIdentityResourceId)
+        {
+            return new RoleAssignmentData(scope is null && roleDefinitionId is null && principalId is null && principalType is null && description is null && condition is null && conditionVersion is null && createdOn is null && updatedOn is null && createdBy is null && updatedBy is null && delegatedManagedIdentityResourceId is null ? default : new RoleAssignmentProperties(
+                scope,
+                roleDefinitionId,
+                principalId.GetValueOrDefault(),
+                principalType,
+                description,
+                condition,
+                conditionVersion,
+                createdOn,
+                updatedOn,
+                createdBy,
+                updatedBy,
+                delegatedManagedIdentityResourceId,
+                default), name, default);
         }
 
         /// <summary> Role definition. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The ID of the role definition. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="roleName"> The role name. </param>
         /// <param name="description"> The role definition description. </param>
         /// <param name="roleType"> The role type. </param>
@@ -2225,23 +2068,62 @@ namespace Azure.ResourceManager.Authorization.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static AuthorizationRoleDefinitionData AuthorizationRoleDefinitionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string roleName, string description, AuthorizationRoleType? roleType, IEnumerable<RoleDefinitionPermission> permissions, IEnumerable<string> assignableScopes)
         {
-            return new AuthorizationRoleDefinitionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                roleName is null && description is null && roleType is null && permissions is null && assignableScopes is null ? default : new RoleDefinitionProperties(
-                    roleName,
-                    description,
-                    roleType,
-                    (permissions ?? new ChangeTrackingList<RoleDefinitionPermission>()).ToList(),
-                    (assignableScopes ?? new ChangeTrackingList<string>()).ToList(),
-                    default,
-                    default,
-                    default,
-                    default,
-                    default),
-                default);
+            return new AuthorizationRoleDefinitionData(roleName is null && description is null && roleType is null && permissions is null && assignableScopes is null ? default : new RoleDefinitionProperties(
+                roleName,
+                description,
+                roleType,
+                (permissions ?? new ChangeTrackingList<RoleDefinitionPermission>()).ToList(),
+                (assignableScopes ?? new ChangeTrackingList<string>()).ToList(),
+                default,
+                default,
+                default,
+                default,
+                default), name, default);
+        }
+
+        /// <summary> Role Assignment schedule. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name (guid) of the role assignment schedule to get. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="scope"> The role assignment schedule scope. </param>
+        /// <param name="roleDefinitionId"> The role definition ID. </param>
+        /// <param name="principalId"> The principal ID. </param>
+        /// <param name="principalType"> The principal type of the assigned principal ID. </param>
+        /// <param name="roleAssignmentScheduleRequestId"> The id of roleAssignmentScheduleRequest used to create this roleAssignmentSchedule. </param>
+        /// <param name="linkedRoleEligibilityScheduleId"> The id of roleEligibilitySchedule used to activated this roleAssignmentSchedule. </param>
+        /// <param name="assignmentType"> Assignment type of the role assignment schedule. </param>
+        /// <param name="memberType"> Membership type of the role assignment schedule. </param>
+        /// <param name="status"> The status of the role assignment schedule. </param>
+        /// <param name="startOn"></param>
+        /// <param name="endOn"></param>
+        /// <param name="condition"> The conditions on the role assignment. This limits the resources it can be assigned to. e.g.: @Resource[Microsoft.Storage/storageAccounts/blobServices/containers:ContainerName] StringEqualsIgnoreCase 'foo_storage_container'. </param>
+        /// <param name="conditionVersion"> Version of the condition. Currently accepted value is '2.0'. </param>
+        /// <param name="createdOn"> DateTime when role assignment schedule was created. </param>
+        /// <param name="updatedOn"> DateTime when role assignment schedule was modified. </param>
+        /// <param name="expandedProperties"> Additional properties of principal, scope and role definition. </param>
+        /// <returns> A new <see cref="Authorization.RoleAssignmentScheduleData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RoleAssignmentScheduleData RoleAssignmentScheduleData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string scope, ResourceIdentifier roleDefinitionId, Guid? principalId, RoleManagementPrincipalType? principalType, ResourceIdentifier roleAssignmentScheduleRequestId, ResourceIdentifier linkedRoleEligibilityScheduleId, RoleAssignmentScheduleAssignmentType? assignmentType, RoleManagementScheduleMemberType? memberType, RoleManagementScheduleStatus? status, DateTimeOffset? startOn, DateTimeOffset? endOn, string condition, string conditionVersion, DateTimeOffset? createdOn, DateTimeOffset? updatedOn, RoleManagementExpandedProperties expandedProperties)
+        {
+            return new RoleAssignmentScheduleData(scope is null && roleDefinitionId is null && principalId is null && principalType is null && roleAssignmentScheduleRequestId is null && linkedRoleEligibilityScheduleId is null && assignmentType is null && memberType is null && status is null && condition is null && conditionVersion is null && createdOn is null && updatedOn is null && expandedProperties is null ? default : new RoleAssignmentScheduleProperties(
+                scope,
+                roleDefinitionId,
+                principalId,
+                principalType,
+                roleAssignmentScheduleRequestId,
+                linkedRoleEligibilityScheduleId,
+                assignmentType,
+                memberType,
+                status,
+                default,
+                default,
+                condition,
+                conditionVersion,
+                createdOn,
+                updatedOn,
+                expandedProperties,
+                default), name, default);
         }
 
         /// <summary> The RoleManagementExpandedProperties. </summary>
@@ -2260,6 +2142,289 @@ namespace Azure.ResourceManager.Authorization.Models
         public static RoleManagementExpandedProperties RoleManagementExpandedProperties(Guid? principalId, string principalDisplayName, string email, RoleManagementPrincipalType? principalType, ResourceIdentifier roleDefinitionId, string roleDefinitionDisplayName, AuthorizationRoleType? roleType, ResourceIdentifier scopeId, string scopeDisplayName, RoleManagementScopeType? scopeType)
         {
             return new RoleManagementExpandedProperties(scopeId is null && scopeDisplayName is null && scopeType is null ? default : new ExpandedPropertiesScope(scopeId, scopeDisplayName, scopeType, default), roleDefinitionId is null && roleDefinitionDisplayName is null && roleType is null ? default : new ExpandedPropertiesRoleDefinition(roleDefinitionId, roleDefinitionDisplayName, roleType, default), principalId is null && principalDisplayName is null && email is null && principalType is null ? default : new ExpandedPropertiesPrincipal(principalId, principalDisplayName, email, principalType, default), default);
+        }
+
+        /// <summary> Information about current or upcoming role assignment schedule instance. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name (hash of schedule name + time) of the role assignment schedule to get. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="scope"> The role assignment schedule scope. </param>
+        /// <param name="roleDefinitionId"> The role definition ID. </param>
+        /// <param name="principalId"> The principal ID. </param>
+        /// <param name="principalType"> The principal type of the assigned principal ID. </param>
+        /// <param name="roleAssignmentScheduleId"> Id of the master role assignment schedule. </param>
+        /// <param name="originRoleAssignmentId"> Role Assignment Id in external system. </param>
+        /// <param name="status"> The status of the role assignment schedule instance. </param>
+        /// <param name="startOn"></param>
+        /// <param name="endOn"></param>
+        /// <param name="linkedRoleEligibilityScheduleId"> roleEligibilityScheduleId used to activate. </param>
+        /// <param name="linkedRoleEligibilityScheduleInstanceId"> roleEligibilityScheduleInstanceId linked to this roleAssignmentScheduleInstance. </param>
+        /// <param name="assignmentType"> Assignment type of the role assignment schedule. </param>
+        /// <param name="memberType"> Membership type of the role assignment schedule. </param>
+        /// <param name="condition"> The conditions on the role assignment. This limits the resources it can be assigned to. e.g.: @Resource[Microsoft.Storage/storageAccounts/blobServices/containers:ContainerName] StringEqualsIgnoreCase 'foo_storage_container'. </param>
+        /// <param name="conditionVersion"> Version of the condition. Currently accepted value is '2.0'. </param>
+        /// <param name="createdOn"> DateTime when role assignment schedule was created. </param>
+        /// <param name="expandedProperties"> Additional properties of principal, scope and role definition. </param>
+        /// <returns> A new <see cref="Authorization.RoleAssignmentScheduleInstanceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RoleAssignmentScheduleInstanceData RoleAssignmentScheduleInstanceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string scope, ResourceIdentifier roleDefinitionId, Guid? principalId, RoleManagementPrincipalType? principalType, ResourceIdentifier roleAssignmentScheduleId, ResourceIdentifier originRoleAssignmentId, RoleManagementScheduleStatus? status, DateTimeOffset? startOn, DateTimeOffset? endOn, ResourceIdentifier linkedRoleEligibilityScheduleId, ResourceIdentifier linkedRoleEligibilityScheduleInstanceId, RoleAssignmentScheduleAssignmentType? assignmentType, RoleManagementScheduleMemberType? memberType, string condition, string conditionVersion, DateTimeOffset? createdOn, RoleManagementExpandedProperties expandedProperties)
+        {
+            return new RoleAssignmentScheduleInstanceData(scope is null && roleDefinitionId is null && principalId is null && principalType is null && roleAssignmentScheduleId is null && originRoleAssignmentId is null && status is null && linkedRoleEligibilityScheduleId is null && linkedRoleEligibilityScheduleInstanceId is null && assignmentType is null && memberType is null && condition is null && conditionVersion is null && createdOn is null && expandedProperties is null ? default : new RoleAssignmentScheduleInstanceProperties(
+                scope,
+                roleDefinitionId,
+                principalId,
+                principalType,
+                roleAssignmentScheduleId,
+                originRoleAssignmentId,
+                status,
+                default,
+                default,
+                linkedRoleEligibilityScheduleId,
+                linkedRoleEligibilityScheduleInstanceId,
+                assignmentType,
+                memberType,
+                condition,
+                conditionVersion,
+                createdOn,
+                expandedProperties,
+                default), name, default);
+        }
+
+        /// <summary> Role Assignment schedule request. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name (guid) of the role assignment schedule request to get. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="scope"> The role assignment schedule request scope. </param>
+        /// <param name="roleDefinitionId"> The role definition ID. </param>
+        /// <param name="principalId"> The principal ID. </param>
+        /// <param name="principalType"> The principal type of the assigned principal ID. </param>
+        /// <param name="requestType"> The type of the role assignment schedule request. Eg: SelfActivate, AdminAssign etc. </param>
+        /// <param name="status"> The status of the role assignment schedule request. </param>
+        /// <param name="approvalId"> The approvalId of the role assignment schedule request. </param>
+        /// <param name="targetRoleAssignmentScheduleId"> The resultant role assignment schedule id or the role assignment schedule id being updated. </param>
+        /// <param name="targetRoleAssignmentScheduleInstanceId"> The role assignment schedule instance id being updated. </param>
+        /// <param name="linkedRoleEligibilityScheduleId"> The linked role eligibility schedule id - to activate an eligibility. </param>
+        /// <param name="justification"> Justification for the role assignment. </param>
+        /// <param name="ticketInfo"> Ticket Info of the role assignment. </param>
+        /// <param name="condition"> The conditions on the role assignment. This limits the resources it can be assigned to. e.g.: @Resource[Microsoft.Storage/storageAccounts/blobServices/containers:ContainerName] StringEqualsIgnoreCase 'foo_storage_container'. </param>
+        /// <param name="conditionVersion"> Version of the condition. Currently accepted value is '2.0'. </param>
+        /// <param name="createdOn"> DateTime when role assignment schedule request was created. </param>
+        /// <param name="requestorId"> Id of the user who created this request. </param>
+        /// <param name="expandedProperties"> Additional properties of principal, scope and role definition. </param>
+        /// <param name="startOn"></param>
+        /// <param name="expirationType"> Type of the role assignment schedule expiration. </param>
+        /// <param name="endOn"></param>
+        /// <param name="duration"> Duration of the role assignment schedule in TimeSpan. </param>
+        /// <returns> A new <see cref="Authorization.RoleAssignmentScheduleRequestData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RoleAssignmentScheduleRequestData RoleAssignmentScheduleRequestData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string scope, ResourceIdentifier roleDefinitionId, Guid? principalId, RoleManagementPrincipalType? principalType, RoleManagementScheduleRequestType? requestType, RoleManagementScheduleStatus? status, string approvalId, ResourceIdentifier targetRoleAssignmentScheduleId, ResourceIdentifier targetRoleAssignmentScheduleInstanceId, ResourceIdentifier linkedRoleEligibilityScheduleId, string justification, RoleAssignmentScheduleTicketInfo ticketInfo, string condition, string conditionVersion, DateTimeOffset? createdOn, Guid? requestorId, RoleManagementExpandedProperties expandedProperties, DateTimeOffset? startOn, RoleManagementScheduleExpirationType? expirationType, DateTimeOffset? endOn, TimeSpan? duration)
+        {
+            return new RoleAssignmentScheduleRequestData(scope is null && roleDefinitionId is null && principalId is null && principalType is null && requestType is null && status is null && approvalId is null && targetRoleAssignmentScheduleId is null && targetRoleAssignmentScheduleInstanceId is null && expirationType is null && duration is null && linkedRoleEligibilityScheduleId is null && justification is null && ticketInfo is null && condition is null && conditionVersion is null && createdOn is null && requestorId is null && expandedProperties is null ? default : new RoleAssignmentScheduleRequestProperties(
+                scope,
+                roleDefinitionId,
+                principalId.GetValueOrDefault(),
+                principalType,
+                requestType.GetValueOrDefault(),
+                status,
+                approvalId,
+                targetRoleAssignmentScheduleId,
+                targetRoleAssignmentScheduleInstanceId,
+                expirationType is null && duration is null ? default : new RoleAssignmentScheduleRequestPropertiesScheduleInfo(default, expirationType is null && duration is null ? default : new RoleAssignmentScheduleRequestPropertiesScheduleInfoExpiration(expirationType, default, duration, default), default),
+                linkedRoleEligibilityScheduleId,
+                justification,
+                ticketInfo,
+                condition,
+                conditionVersion,
+                createdOn,
+                requestorId,
+                expandedProperties,
+                default), name, default);
+        }
+
+        /// <summary> Role eligibility schedule. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name (guid) of the role eligibility schedule to get. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="scope"> The role eligibility schedule scope. </param>
+        /// <param name="roleDefinitionId"> The role definition ID. </param>
+        /// <param name="principalId"> The principal ID. </param>
+        /// <param name="principalType"> The principal type of the assigned principal ID. </param>
+        /// <param name="roleEligibilityScheduleRequestId"> The id of roleEligibilityScheduleRequest used to create this roleAssignmentSchedule. </param>
+        /// <param name="memberType"> Membership type of the role eligibility schedule. </param>
+        /// <param name="status"> The status of the role eligibility schedule. </param>
+        /// <param name="startOn"></param>
+        /// <param name="endOn"></param>
+        /// <param name="condition"> The conditions on the role assignment. This limits the resources it can be assigned to. e.g.: @Resource[Microsoft.Storage/storageAccounts/blobServices/containers:ContainerName] StringEqualsIgnoreCase 'foo_storage_container'. </param>
+        /// <param name="conditionVersion"> Version of the condition. Currently accepted value is '2.0'. </param>
+        /// <param name="createdOn"> DateTime when role eligibility schedule was created. </param>
+        /// <param name="updatedOn"> DateTime when role eligibility schedule was modified. </param>
+        /// <param name="expandedProperties"> Additional properties of principal, scope and role definition. </param>
+        /// <returns> A new <see cref="Authorization.RoleEligibilityScheduleData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RoleEligibilityScheduleData RoleEligibilityScheduleData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string scope, ResourceIdentifier roleDefinitionId, Guid? principalId, RoleManagementPrincipalType? principalType, ResourceIdentifier roleEligibilityScheduleRequestId, RoleManagementScheduleMemberType? memberType, RoleManagementScheduleStatus? status, DateTimeOffset? startOn, DateTimeOffset? endOn, string condition, string conditionVersion, DateTimeOffset? createdOn, DateTimeOffset? updatedOn, RoleManagementExpandedProperties expandedProperties)
+        {
+            return new RoleEligibilityScheduleData(scope is null && roleDefinitionId is null && principalId is null && principalType is null && roleEligibilityScheduleRequestId is null && memberType is null && status is null && condition is null && conditionVersion is null && createdOn is null && updatedOn is null && expandedProperties is null ? default : new RoleEligibilityScheduleProperties(
+                scope,
+                roleDefinitionId,
+                principalId,
+                principalType,
+                roleEligibilityScheduleRequestId,
+                memberType,
+                status,
+                default,
+                default,
+                condition,
+                conditionVersion,
+                createdOn,
+                updatedOn,
+                expandedProperties,
+                default), name, default);
+        }
+
+        /// <summary> Information about current or upcoming role eligibility schedule instance. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name (hash of schedule name + time) of the role eligibility schedule to get. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="scope"> The role eligibility schedule scope. </param>
+        /// <param name="roleDefinitionId"> The role definition ID. </param>
+        /// <param name="principalId"> The principal ID. </param>
+        /// <param name="principalType"> The principal type of the assigned principal ID. </param>
+        /// <param name="roleEligibilityScheduleId"> Id of the master role eligibility schedule. </param>
+        /// <param name="status"> The status of the role eligibility schedule instance. </param>
+        /// <param name="startOn"></param>
+        /// <param name="endOn"></param>
+        /// <param name="memberType"> Membership type of the role eligibility schedule. </param>
+        /// <param name="condition"> The conditions on the role assignment. This limits the resources it can be assigned to. e.g.: @Resource[Microsoft.Storage/storageAccounts/blobServices/containers:ContainerName] StringEqualsIgnoreCase 'foo_storage_container'. </param>
+        /// <param name="conditionVersion"> Version of the condition. Currently accepted value is '2.0'. </param>
+        /// <param name="createdOn"> DateTime when role eligibility schedule was created. </param>
+        /// <param name="expandedProperties"> Additional properties of principal, scope and role definition. </param>
+        /// <returns> A new <see cref="Authorization.RoleEligibilityScheduleInstanceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RoleEligibilityScheduleInstanceData RoleEligibilityScheduleInstanceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string scope, ResourceIdentifier roleDefinitionId, Guid? principalId, RoleManagementPrincipalType? principalType, ResourceIdentifier roleEligibilityScheduleId, RoleManagementScheduleStatus? status, DateTimeOffset? startOn, DateTimeOffset? endOn, RoleManagementScheduleMemberType? memberType, string condition, string conditionVersion, DateTimeOffset? createdOn, RoleManagementExpandedProperties expandedProperties)
+        {
+            return new RoleEligibilityScheduleInstanceData(scope is null && roleDefinitionId is null && principalId is null && principalType is null && roleEligibilityScheduleId is null && status is null && memberType is null && condition is null && conditionVersion is null && createdOn is null && expandedProperties is null ? default : new RoleEligibilityScheduleInstanceProperties(
+                scope,
+                roleDefinitionId,
+                principalId,
+                principalType,
+                roleEligibilityScheduleId,
+                status,
+                default,
+                default,
+                memberType,
+                condition,
+                conditionVersion,
+                createdOn,
+                expandedProperties,
+                default), name, default);
+        }
+
+        /// <summary> Role Eligibility schedule request. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name (guid) of the role eligibility schedule request to get. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="scope"> The role eligibility schedule request scope. </param>
+        /// <param name="roleDefinitionId"> The role definition ID. </param>
+        /// <param name="principalId"> The principal ID. </param>
+        /// <param name="principalType"> The principal type of the assigned principal ID. </param>
+        /// <param name="requestType"> The type of the role assignment schedule request. Eg: SelfActivate, AdminAssign etc. </param>
+        /// <param name="status"> The status of the role eligibility schedule request. </param>
+        /// <param name="approvalId"> The approvalId of the role eligibility schedule request. </param>
+        /// <param name="targetRoleEligibilityScheduleId"> The resultant role eligibility schedule id or the role eligibility schedule id being updated. </param>
+        /// <param name="targetRoleEligibilityScheduleInstanceId"> The role eligibility schedule instance id being updated. </param>
+        /// <param name="justification"> Justification for the role eligibility. </param>
+        /// <param name="ticketInfo"> Ticket Info of the role eligibility. </param>
+        /// <param name="condition"> The conditions on the role assignment. This limits the resources it can be assigned to. e.g.: @Resource[Microsoft.Storage/storageAccounts/blobServices/containers:ContainerName] StringEqualsIgnoreCase 'foo_storage_container'. </param>
+        /// <param name="conditionVersion"> Version of the condition. Currently accepted value is '2.0'. </param>
+        /// <param name="createdOn"> DateTime when role eligibility schedule request was created. </param>
+        /// <param name="requestorId"> Id of the user who created this request. </param>
+        /// <param name="expandedProperties"> Additional properties of principal, scope and role definition. </param>
+        /// <param name="startOn"></param>
+        /// <param name="expirationType"> Type of the role eligibility schedule expiration. </param>
+        /// <param name="endOn"></param>
+        /// <param name="duration"> Duration of the role eligibility schedule in TimeSpan. </param>
+        /// <returns> A new <see cref="Authorization.RoleEligibilityScheduleRequestData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RoleEligibilityScheduleRequestData RoleEligibilityScheduleRequestData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string scope, ResourceIdentifier roleDefinitionId, Guid? principalId, RoleManagementPrincipalType? principalType, RoleManagementScheduleRequestType? requestType, RoleManagementScheduleStatus? status, string approvalId, ResourceIdentifier targetRoleEligibilityScheduleId, ResourceIdentifier targetRoleEligibilityScheduleInstanceId, string justification, RoleEligibilityScheduleRequestPropertiesTicketInfo ticketInfo, string condition, string conditionVersion, DateTimeOffset? createdOn, Guid? requestorId, RoleManagementExpandedProperties expandedProperties, DateTimeOffset? startOn, RoleManagementScheduleExpirationType? expirationType, DateTimeOffset? endOn, TimeSpan? duration)
+        {
+            return new RoleEligibilityScheduleRequestData(scope is null && roleDefinitionId is null && principalId is null && principalType is null && requestType is null && status is null && approvalId is null && expirationType is null && duration is null && targetRoleEligibilityScheduleId is null && targetRoleEligibilityScheduleInstanceId is null && justification is null && ticketInfo is null && condition is null && conditionVersion is null && createdOn is null && requestorId is null && expandedProperties is null ? default : new RoleEligibilityScheduleRequestProperties(
+                scope,
+                roleDefinitionId,
+                principalId.GetValueOrDefault(),
+                principalType,
+                requestType.GetValueOrDefault(),
+                status,
+                approvalId,
+                expirationType is null && duration is null ? default : new RoleEligibilityScheduleRequestPropertiesScheduleInfo(default, expirationType is null && duration is null ? default : new RoleEligibilityScheduleRequestPropertiesScheduleInfoExpiration(expirationType, default, duration, default), default),
+                targetRoleEligibilityScheduleId,
+                targetRoleEligibilityScheduleInstanceId,
+                justification,
+                ticketInfo,
+                condition,
+                conditionVersion,
+                createdOn,
+                requestorId,
+                expandedProperties,
+                default), name, default);
+        }
+
+        /// <summary> Role management policy. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name (guid) of the role management policy to get. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="scope"> The role management policy scope. </param>
+        /// <param name="displayName"> The role management policy display name. </param>
+        /// <param name="description"> The role management policy description. </param>
+        /// <param name="isOrganizationDefault"> The role management policy is default policy. </param>
+        /// <param name="lastModifiedBy"> The name of the entity last modified it. </param>
+        /// <param name="lastModifiedOn"> The last modified date time. </param>
+        /// <param name="rules"> The rule applied to the policy. </param>
+        /// <param name="effectiveRules"> The readonly computed rule applied to the policy. </param>
+        /// <param name="policyProperties"> Additional properties of scope. </param>
+        /// <returns> A new <see cref="Authorization.RoleManagementPolicyData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RoleManagementPolicyData RoleManagementPolicyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string scope, string displayName, string description, bool? isOrganizationDefault, RoleManagementPrincipal lastModifiedBy, DateTimeOffset? lastModifiedOn, IEnumerable<RoleManagementPolicyRule> rules, IEnumerable<RoleManagementPolicyRule> effectiveRules, RoleManagementPolicyProperties policyProperties)
+        {
+            return new RoleManagementPolicyData(scope is null && displayName is null && description is null && isOrganizationDefault is null && lastModifiedBy is null && lastModifiedOn is null && rules is null && effectiveRules is null && policyProperties is null ? default : new RoleManagementPolicyResourceProperties(
+                scope,
+                displayName,
+                description,
+                isOrganizationDefault,
+                lastModifiedBy,
+                lastModifiedOn,
+                (rules ?? new ChangeTrackingList<RoleManagementPolicyRule>()).ToList(),
+                (effectiveRules ?? new ChangeTrackingList<RoleManagementPolicyRule>()).ToList(),
+                policyProperties,
+                default), name, default);
+        }
+
+        /// <summary> Role management policy. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of format {guid_guid} the role management policy assignment to get. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="scope"> The role management policy scope. </param>
+        /// <param name="roleDefinitionId"> The role definition of management policy assignment. </param>
+        /// <param name="policyId"> The policy id role management policy assignment. </param>
+        /// <param name="effectiveRules"> The readonly computed rule applied to the policy. </param>
+        /// <param name="policyAssignmentProperties"> Additional properties of scope, role definition and policy. </param>
+        /// <returns> A new <see cref="Authorization.RoleManagementPolicyAssignmentData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RoleManagementPolicyAssignmentData RoleManagementPolicyAssignmentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string scope, ResourceIdentifier roleDefinitionId, ResourceIdentifier policyId, IEnumerable<RoleManagementPolicyRule> effectiveRules, PolicyAssignmentProperties policyAssignmentProperties)
+        {
+            return new RoleManagementPolicyAssignmentData(scope is null && roleDefinitionId is null && policyId is null && effectiveRules is null && policyAssignmentProperties is null ? default : new RoleManagementPolicyAssignmentProperties(
+                scope,
+                roleDefinitionId,
+                policyId,
+                (effectiveRules ?? new ChangeTrackingList<RoleManagementPolicyRule>()).ToList(),
+                policyAssignmentProperties,
+                default), name, default);
         }
 
         /// <summary> Expanded info of resource scope, role definition and policy. </summary>

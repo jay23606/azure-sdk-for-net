@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using Azure;
 using Azure.Core;
@@ -20,21 +21,12 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
     {
 
         /// <summary> A goal assignment resource in the Azure Resilience Management provider. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the goal assignment. </param>
         /// <returns> A new <see cref="ResilienceManagement.GoalAssignmentData"/> instance for mocking. </returns>
-        public static GoalAssignmentData GoalAssignmentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, GoalAssignmentProperties properties = default)
+        public static GoalAssignmentData GoalAssignmentData(GoalAssignmentProperties properties = default, string name = default)
         {
-            return new GoalAssignmentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new GoalAssignmentData(properties, name, default);
         }
 
         /// <summary> Properties of a goal assignment. </summary>
@@ -69,21 +61,12 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         }
 
         /// <summary> A goal resource in the Azure Resilience Management provider. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the goal resource. </param>
         /// <returns> A new <see cref="ResilienceManagement.GoalMembersData"/> instance for mocking. </returns>
-        public static GoalMembersData GoalMembersData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, GoalResourceProperties properties = default)
+        public static GoalMembersData GoalMembersData(GoalResourceProperties properties = default, string name = default)
         {
-            return new GoalMembersData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new GoalMembersData(properties, name, default);
         }
 
         /// <summary> Properties of a goal resource. </summary>
@@ -130,23 +113,13 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         }
 
         /// <summary> Represents a recovery orchestration plan resource in the Azure Resilience Management provider namespace. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the recovery orchestration plan. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <returns> A new <see cref="ResilienceManagement.RecoveryPlanData"/> instance for mocking. </returns>
-        public static RecoveryPlanData RecoveryPlanData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, RecoveryPlanProperties properties = default, ManagedServiceIdentity identity = default)
+        public static RecoveryPlanData RecoveryPlanData(RecoveryPlanProperties properties = default, string name = default, ManagedServiceIdentity identity = default)
         {
-            return new RecoveryPlanData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                identity,
-                default);
+            return new RecoveryPlanData(properties, name, identity, default);
         }
 
         /// <summary> Properties of the recovery orchestration plan. </summary>
@@ -320,21 +293,12 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         }
 
         /// <summary> RecoveryPlan Resource a AzureResilienceProviderHub resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The unique name (Guid) of the recovery resource. </param>
         /// <returns> A new <see cref="ResilienceManagement.RecoveryMembersData"/> instance for mocking. </returns>
-        public static RecoveryMembersData RecoveryMembersData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, RecoveryResourceProperties properties = default)
+        public static RecoveryMembersData RecoveryMembersData(RecoveryResourceProperties properties = default, string name = default)
         {
-            return new RecoveryMembersData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new RecoveryMembersData(properties, name, default);
         }
 
         /// <summary> Definition of recovery orchestration resource property associated with recovery orchestration plan. </summary>
@@ -616,21 +580,12 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         }
 
         /// <summary> Represents a recovery job resource in the Azure Resilience Management provider namespace. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The unique name (GUID) of the recovery job. </param>
         /// <returns> A new <see cref="ResilienceManagement.RecoveryJobData"/> instance for mocking. </returns>
-        public static RecoveryJobData RecoveryJobData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, RecoveryJobProperties properties = default)
+        public static RecoveryJobData RecoveryJobData(RecoveryJobProperties properties = default, string name = default)
         {
-            return new RecoveryJobData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new RecoveryJobData(properties, name, default);
         }
 
         /// <param name="status"> The current status of the job execution. </param>
@@ -917,21 +872,12 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         }
 
         /// <summary> Represents a recovery orchestration job resource in the Azure Resilience Management provider namespace. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The unique name (GUID) of the recovery job resource. </param>
         /// <returns> A new <see cref="ResilienceManagement.RecoveryJobTargetData"/> instance for mocking. </returns>
-        public static RecoveryJobTargetData RecoveryJobTargetData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, RecoveryJobResourceProperties properties = default)
+        public static RecoveryJobTargetData RecoveryJobTargetData(RecoveryJobResourceProperties properties = default, string name = default)
         {
-            return new RecoveryJobTargetData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new RecoveryJobTargetData(properties, name, default);
         }
 
         /// <summary> Properties of a recovery orchestration job resource associated with a recovery orchestration plan. </summary>
@@ -1079,23 +1025,13 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         }
 
         /// <summary> Drill resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the Drill. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <returns> A new <see cref="ResilienceManagement.ResilienceManagementDrillData"/> instance for mocking. </returns>
-        public static ResilienceManagementDrillData ResilienceManagementDrillData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DrillProperties properties = default, ManagedServiceIdentity identity = default)
+        public static ResilienceManagementDrillData ResilienceManagementDrillData(DrillProperties properties = default, string name = default, ManagedServiceIdentity identity = default)
         {
-            return new ResilienceManagementDrillData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                identity,
-                default);
+            return new ResilienceManagementDrillData(properties, name, identity, default);
         }
 
         /// <summary>
@@ -1590,21 +1526,12 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         }
 
         /// <summary> Drill Resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the DrillResource (GUID). </param>
         /// <returns> A new <see cref="ResilienceManagement.DrillTargetData"/> instance for mocking. </returns>
-        public static DrillTargetData DrillTargetData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DrillResourceProperties properties = default)
+        public static DrillTargetData DrillTargetData(DrillResourceProperties properties = default, string name = default)
         {
-            return new DrillTargetData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new DrillTargetData(properties, name, default);
         }
 
         /// <summary>
@@ -1773,21 +1700,12 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         }
 
         /// <summary> DrillRun resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the DrillRun (GUID). </param>
         /// <returns> A new <see cref="ResilienceManagement.DrillRunData"/> instance for mocking. </returns>
-        public static DrillRunData DrillRunData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DrillRunProperties properties = default)
+        public static DrillRunData DrillRunData(DrillRunProperties properties = default, string name = default)
         {
-            return new DrillRunData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new DrillRunData(properties, name, default);
         }
 
         /// <summary> Request body for Failover API. </summary>
@@ -1843,39 +1761,21 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         }
 
         /// <summary> Represents a Drill Run job resource in the Azure Resilience Management provider namespace. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The unique name (GUID) of the recovery job resource. </param>
         /// <returns> A new <see cref="ResilienceManagement.DrillRunTargetData"/> instance for mocking. </returns>
-        public static DrillRunTargetData DrillRunTargetData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DrillRunResourceProperties properties = default)
+        public static DrillRunTargetData DrillRunTargetData(DrillRunResourceProperties properties = default, string name = default)
         {
-            return new DrillRunTargetData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new DrillRunTargetData(properties, name, default);
         }
 
         /// <summary> A unified resilience item represents a computed and aggregated resilience information of Azure Applications. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the unified resilience item. </param>
         /// <returns> A new <see cref="ResilienceManagement.UnifiedResilienceItemData"/> instance for mocking. </returns>
-        public static UnifiedResilienceItemData UnifiedResilienceItemData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, UnifiedResilienceItemProperties properties = default)
+        public static UnifiedResilienceItemData UnifiedResilienceItemData(UnifiedResilienceItemProperties properties = default, string name = default)
         {
-            return new UnifiedResilienceItemData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new UnifiedResilienceItemData(properties, name, default);
         }
 
         /// <param name="provisioningState"> Provisioning state. </param>
@@ -1940,27 +1840,16 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         }
 
         /// <summary> A usage plan resource for Resiliency feature billing. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the usage plan. </param>
         /// <returns> A new <see cref="ResilienceManagement.UsagePlanData"/> instance for mocking. </returns>
-        public static UsagePlanData UsagePlanData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, UsagePlanProperties properties = default)
+        public static UsagePlanData UsagePlanData(IDictionary<string, string> tags = default, AzureLocation location = default, UsagePlanProperties properties = default, string name = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new UsagePlanData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                properties,
-                default);
+            return new UsagePlanData(tags ?? new ChangeTrackingDictionary<string, string>(), location, properties, name, default);
         }
 
         /// <summary> Definition of usage plan properties. </summary>
@@ -1984,21 +1873,12 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         }
 
         /// <summary> An enrollment that links a usage plan to a service group. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the enrollment. </param>
         /// <returns> A new <see cref="ResilienceManagement.UsagePlanEnrollmentData"/> instance for mocking. </returns>
-        public static UsagePlanEnrollmentData UsagePlanEnrollmentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, UsagePlanEnrollmentProperties properties = default)
+        public static UsagePlanEnrollmentData UsagePlanEnrollmentData(UsagePlanEnrollmentProperties properties = default, string name = default)
         {
-            return new UsagePlanEnrollmentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new UsagePlanEnrollmentData(properties, name, default);
         }
 
         /// <summary> Definition of enrollment properties. </summary>
@@ -2009,6 +1889,179 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         public static UsagePlanEnrollmentProperties UsagePlanEnrollmentProperties(ResourceIdentifier serviceGroupId = default, ResilienceManagementProvisioningState? provisioningState = default, ResponseError errorDetails = default)
         {
             return new UsagePlanEnrollmentProperties(serviceGroupId, provisioningState, errorDetails, default);
+        }
+
+        /// <summary> A goal assignment resource in the Azure Resilience Management provider. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the goal assignment. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="ResilienceManagement.GoalAssignmentData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static GoalAssignmentData GoalAssignmentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, GoalAssignmentProperties properties)
+        {
+            return new GoalAssignmentData(properties, name, default);
+        }
+
+        /// <summary> A goal resource in the Azure Resilience Management provider. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the goal resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="ResilienceManagement.GoalMembersData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static GoalMembersData GoalMembersData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, GoalResourceProperties properties)
+        {
+            return new GoalMembersData(properties, name, default);
+        }
+
+        /// <summary> Represents a recovery orchestration plan resource in the Azure Resilience Management provider namespace. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the recovery orchestration plan. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="identity"> The managed service identities assigned to this resource. </param>
+        /// <returns> A new <see cref="ResilienceManagement.RecoveryPlanData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RecoveryPlanData RecoveryPlanData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, RecoveryPlanProperties properties, ManagedServiceIdentity identity)
+        {
+            return new RecoveryPlanData(properties, name, identity, default);
+        }
+
+        /// <summary> RecoveryPlan Resource a AzureResilienceProviderHub resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The unique name (Guid) of the recovery resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="ResilienceManagement.RecoveryMembersData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RecoveryMembersData RecoveryMembersData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, RecoveryResourceProperties properties)
+        {
+            return new RecoveryMembersData(properties, name, default);
+        }
+
+        /// <summary> Represents a recovery job resource in the Azure Resilience Management provider namespace. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The unique name (GUID) of the recovery job. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="ResilienceManagement.RecoveryJobData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RecoveryJobData RecoveryJobData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, RecoveryJobProperties properties)
+        {
+            return new RecoveryJobData(properties, name, default);
+        }
+
+        /// <summary> Represents a recovery orchestration job resource in the Azure Resilience Management provider namespace. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The unique name (GUID) of the recovery job resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="ResilienceManagement.RecoveryJobTargetData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RecoveryJobTargetData RecoveryJobTargetData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, RecoveryJobResourceProperties properties)
+        {
+            return new RecoveryJobTargetData(properties, name, default);
+        }
+
+        /// <summary> Drill resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the Drill. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="identity"> The managed service identities assigned to this resource. </param>
+        /// <returns> A new <see cref="ResilienceManagement.ResilienceManagementDrillData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ResilienceManagementDrillData ResilienceManagementDrillData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DrillProperties properties, ManagedServiceIdentity identity)
+        {
+            return new ResilienceManagementDrillData(properties, name, identity, default);
+        }
+
+        /// <summary> Drill Resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the DrillResource (GUID). </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="ResilienceManagement.DrillTargetData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DrillTargetData DrillTargetData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DrillResourceProperties properties)
+        {
+            return new DrillTargetData(properties, name, default);
+        }
+
+        /// <summary> DrillRun resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the DrillRun (GUID). </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="ResilienceManagement.DrillRunData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DrillRunData DrillRunData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DrillRunProperties properties)
+        {
+            return new DrillRunData(properties, name, default);
+        }
+
+        /// <summary> Represents a Drill Run job resource in the Azure Resilience Management provider namespace. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The unique name (GUID) of the recovery job resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="ResilienceManagement.DrillRunTargetData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DrillRunTargetData DrillRunTargetData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DrillRunResourceProperties properties)
+        {
+            return new DrillRunTargetData(properties, name, default);
+        }
+
+        /// <summary> A unified resilience item represents a computed and aggregated resilience information of Azure Applications. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the unified resilience item. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="ResilienceManagement.UnifiedResilienceItemData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static UnifiedResilienceItemData UnifiedResilienceItemData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, UnifiedResilienceItemProperties properties)
+        {
+            return new UnifiedResilienceItemData(properties, name, default);
+        }
+
+        /// <summary> A usage plan resource for Resiliency feature billing. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the usage plan. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="ResilienceManagement.UsagePlanData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static UsagePlanData UsagePlanData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, UsagePlanProperties properties)
+        {
+            return new UsagePlanData(tags ?? new ChangeTrackingDictionary<string, string>(), location, properties, name, default);
+        }
+
+        /// <summary> An enrollment that links a usage plan to a service group. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the enrollment. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="ResilienceManagement.UsagePlanEnrollmentData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static UsagePlanEnrollmentData UsagePlanEnrollmentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, UsagePlanEnrollmentProperties properties)
+        {
+            return new UsagePlanEnrollmentData(properties, name, default);
         }
     }
 }

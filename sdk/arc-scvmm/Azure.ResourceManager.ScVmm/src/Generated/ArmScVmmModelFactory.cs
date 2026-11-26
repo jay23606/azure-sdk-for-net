@@ -497,10 +497,6 @@ namespace Azure.ResourceManager.ScVmm.Models
             return new ScVmmInventoryItemDetails(inventoryItemId, inventoryItemName, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="availabilitySets"> Availability Sets in vm. </param>
         /// <param name="osProfile"> OS properties. </param>
         /// <param name="hardwareProfile"> Hardware properties. </param>
@@ -509,27 +505,21 @@ namespace Azure.ResourceManager.ScVmm.Models
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
         /// <param name="networkInterfaces"> Gets or sets the list of network interfaces associated with the virtual machine. </param>
         /// <param name="storageDisks"> Gets or sets the list of virtual disks associated with the virtual machine. </param>
+        /// <param name="name"> Name of the virtual machine instance. </param>
         /// <param name="extendedLocation"> Gets or sets the extended location. </param>
         /// <returns> A new <see cref="ScVmm.ScVmmVirtualMachineInstanceData"/> instance for mocking. </returns>
-        public static ScVmmVirtualMachineInstanceData ScVmmVirtualMachineInstanceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<ScVmmAvailabilitySetItem> availabilitySets = default, OSProfileForVmInstance osProfile = default, ScVmmHardwareProfile hardwareProfile = default, ScVmmInfrastructureProfile infrastructureProfile = default, string powerState = default, ScVmmProvisioningState? provisioningState = default, IEnumerable<ScVmmNetworkInterface> networkInterfaces = default, IEnumerable<ScVmmVirtualDisk> storageDisks = default, ExtendedLocation extendedLocation = default)
+        public static ScVmmVirtualMachineInstanceData ScVmmVirtualMachineInstanceData(IEnumerable<ScVmmAvailabilitySetItem> availabilitySets = default, OSProfileForVmInstance osProfile = default, ScVmmHardwareProfile hardwareProfile = default, ScVmmInfrastructureProfile infrastructureProfile = default, string powerState = default, ScVmmProvisioningState? provisioningState = default, IEnumerable<ScVmmNetworkInterface> networkInterfaces = default, IEnumerable<ScVmmVirtualDisk> storageDisks = default, string name = default, ExtendedLocation extendedLocation = default)
         {
-            return new ScVmmVirtualMachineInstanceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                availabilitySets is null && osProfile is null && hardwareProfile is null && networkInterfaces is null && storageDisks is null && infrastructureProfile is null && powerState is null && provisioningState is null ? default : new VirtualMachineInstanceProperties(
-                    (availabilitySets ?? new ChangeTrackingList<ScVmmAvailabilitySetItem>()).ToList(),
-                    osProfile,
-                    hardwareProfile,
-                    networkInterfaces is null ? default : new ScVmmNetworkProfile((networkInterfaces ?? new ChangeTrackingList<ScVmmNetworkInterface>()).ToList(), default),
-                    storageDisks is null ? default : new ScVmmStorageProfile((storageDisks ?? new ChangeTrackingList<ScVmmVirtualDisk>()).ToList(), default),
-                    infrastructureProfile,
-                    powerState,
-                    provisioningState,
-                    default),
-                extendedLocation,
-                default);
+            return new ScVmmVirtualMachineInstanceData(availabilitySets is null && osProfile is null && hardwareProfile is null && networkInterfaces is null && storageDisks is null && infrastructureProfile is null && powerState is null && provisioningState is null ? default : new VirtualMachineInstanceProperties(
+                (availabilitySets ?? new ChangeTrackingList<ScVmmAvailabilitySetItem>()).ToList(),
+                osProfile,
+                hardwareProfile,
+                networkInterfaces is null ? default : new ScVmmNetworkProfile((networkInterfaces ?? new ChangeTrackingList<ScVmmNetworkInterface>()).ToList(), default),
+                storageDisks is null ? default : new ScVmmStorageProfile((storageDisks ?? new ChangeTrackingList<ScVmmVirtualDisk>()).ToList(), default),
+                infrastructureProfile,
+                powerState,
+                provisioningState,
+                default), name, extendedLocation, default);
         }
 
         /// <summary> Availability Set model. </summary>
@@ -756,29 +746,16 @@ namespace Azure.ResourceManager.ScVmm.Models
             return new VirtualMachineRestoreCheckpointContent(id, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="resourceUid"> The unique identifier for the resource. </param>
         /// <param name="publicKey"> Gets or sets the Public Key. </param>
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
+        /// <param name="name"> Name of the VM Instance Hybrid Identity Metadata. </param>
         /// <returns> A new <see cref="ScVmm.ScVmmHybridIdentityMetadataData"/> instance for mocking. </returns>
-        public static ScVmmHybridIdentityMetadataData ScVmmHybridIdentityMetadataData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string resourceUid = default, string publicKey = default, ScVmmProvisioningState? provisioningState = default)
+        public static ScVmmHybridIdentityMetadataData ScVmmHybridIdentityMetadataData(string resourceUid = default, string publicKey = default, ScVmmProvisioningState? provisioningState = default, string name = default)
         {
-            return new ScVmmHybridIdentityMetadataData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                resourceUid is null && publicKey is null && provisioningState is null ? default : new VmInstanceHybridIdentityMetadataProperties(resourceUid, publicKey, provisioningState, default),
-                default);
+            return new ScVmmHybridIdentityMetadataData(resourceUid is null && publicKey is null && provisioningState is null ? default : new VmInstanceHybridIdentityMetadataProperties(resourceUid, publicKey, provisioningState, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="uuid"> Gets a unique identifier for this resource. </param>
         /// <param name="credentials"> Username / Password Credentials to provision guest agent. </param>
         /// <param name="provisioningAction"> Gets or sets the guest agent provisioning action. </param>
@@ -787,25 +764,20 @@ namespace Azure.ResourceManager.ScVmm.Models
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
         /// <param name="privateLinkScopeResourceId"> The resource id of the private link scope this machine is assigned to, if any. </param>
         /// <param name="httpsProxy"> Gets or sets httpsProxy url. </param>
+        /// <param name="name"> Name of the guest agent. </param>
         /// <returns> A new <see cref="ScVmm.ScVmmGuestAgentData"/> instance for mocking. </returns>
-        public static ScVmmGuestAgentData ScVmmGuestAgentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string uuid = default, ScVmmGuestCredential credentials = default, ScVmmProvisioningAction? provisioningAction = default, string status = default, string customResourceName = default, ScVmmProvisioningState? provisioningState = default, ResourceIdentifier privateLinkScopeResourceId = default, string httpsProxy = default)
+        public static ScVmmGuestAgentData ScVmmGuestAgentData(string uuid = default, ScVmmGuestCredential credentials = default, ScVmmProvisioningAction? provisioningAction = default, string status = default, string customResourceName = default, ScVmmProvisioningState? provisioningState = default, ResourceIdentifier privateLinkScopeResourceId = default, string httpsProxy = default, string name = default)
         {
-            return new ScVmmGuestAgentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                uuid is null && credentials is null && httpsProxy is null && provisioningAction is null && status is null && customResourceName is null && provisioningState is null && privateLinkScopeResourceId is null ? default : new GuestAgentProperties(
-                    uuid,
-                    credentials,
-                    httpsProxy is null ? default : new ScVmmHttpProxyConfiguration(httpsProxy, default),
-                    provisioningAction,
-                    status,
-                    customResourceName,
-                    provisioningState,
-                    privateLinkScopeResourceId,
-                    default),
-                default);
+            return new ScVmmGuestAgentData(uuid is null && credentials is null && httpsProxy is null && provisioningAction is null && status is null && customResourceName is null && provisioningState is null && privateLinkScopeResourceId is null ? default : new GuestAgentProperties(
+                uuid,
+                credentials,
+                httpsProxy is null ? default : new ScVmmHttpProxyConfiguration(httpsProxy, default),
+                provisioningAction,
+                status,
+                customResourceName,
+                provisioningState,
+                privateLinkScopeResourceId,
+                default), name, default);
         }
 
         /// <summary> Username / Password Credentials to connect to guest. </summary>
@@ -1032,10 +1004,10 @@ namespace Azure.ResourceManager.ScVmm.Models
         }
 
         /// <summary> Define the virtualMachineInstance. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the virtual machine instance. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="extendedLocation"> Gets or sets the extended location. </param>
         /// <param name="availabilitySets"> Availability Sets in vm. </param>
         /// <param name="osProfile"> OS properties. </param>
@@ -1049,23 +1021,16 @@ namespace Azure.ResourceManager.ScVmm.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static ScVmmVirtualMachineInstanceData ScVmmVirtualMachineInstanceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ExtendedLocation extendedLocation, IEnumerable<ScVmmAvailabilitySetItem> availabilitySets, OSProfileForVmInstance osProfile, ScVmmHardwareProfile hardwareProfile, IEnumerable<ScVmmNetworkInterface> networkInterfaces, IEnumerable<ScVmmVirtualDisk> storageDisks, ScVmmInfrastructureProfile infrastructureProfile, string powerState, ScVmmProvisioningState? provisioningState)
         {
-            return new ScVmmVirtualMachineInstanceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                availabilitySets is null && osProfile is null && hardwareProfile is null && networkInterfaces is null && storageDisks is null && infrastructureProfile is null && powerState is null && provisioningState is null ? default : new VirtualMachineInstanceProperties(
-                    (availabilitySets ?? new ChangeTrackingList<ScVmmAvailabilitySetItem>()).ToList(),
-                    osProfile,
-                    hardwareProfile,
-                    networkInterfaces is null ? default : new ScVmmNetworkProfile((networkInterfaces ?? new ChangeTrackingList<ScVmmNetworkInterface>()).ToList(), default),
-                    storageDisks is null ? default : new ScVmmStorageProfile((storageDisks ?? new ChangeTrackingList<ScVmmVirtualDisk>()).ToList(), default),
-                    infrastructureProfile,
-                    powerState,
-                    provisioningState,
-                    default),
-                extendedLocation,
-                default);
+            return new ScVmmVirtualMachineInstanceData(availabilitySets is null && osProfile is null && hardwareProfile is null && networkInterfaces is null && storageDisks is null && infrastructureProfile is null && powerState is null && provisioningState is null ? default : new VirtualMachineInstanceProperties(
+                (availabilitySets ?? new ChangeTrackingList<ScVmmAvailabilitySetItem>()).ToList(),
+                osProfile,
+                hardwareProfile,
+                networkInterfaces is null ? default : new ScVmmNetworkProfile((networkInterfaces ?? new ChangeTrackingList<ScVmmNetworkInterface>()).ToList(), default),
+                storageDisks is null ? default : new ScVmmStorageProfile((storageDisks ?? new ChangeTrackingList<ScVmmVirtualDisk>()).ToList(), default),
+                infrastructureProfile,
+                powerState,
+                provisioningState,
+                default), name, extendedLocation, default);
         }
 
         /// <summary> Defines the resource properties. </summary>
@@ -1095,11 +1060,26 @@ namespace Azure.ResourceManager.ScVmm.Models
                 default);
         }
 
+        /// <summary> Defines the HybridIdentityMetadata. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the VM Instance Hybrid Identity Metadata. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="resourceUid"> The unique identifier for the resource. </param>
+        /// <param name="publicKey"> Gets or sets the Public Key. </param>
+        /// <param name="provisioningState"> Provisioning state of the resource. </param>
+        /// <returns> A new <see cref="ScVmm.ScVmmHybridIdentityMetadataData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ScVmmHybridIdentityMetadataData ScVmmHybridIdentityMetadataData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string resourceUid, string publicKey, ScVmmProvisioningState? provisioningState)
+        {
+            return new ScVmmHybridIdentityMetadataData(resourceUid is null && publicKey is null && provisioningState is null ? default : new VmInstanceHybridIdentityMetadataProperties(resourceUid, publicKey, provisioningState, default), name, default);
+        }
+
         /// <summary> Defines the GuestAgent. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the guest agent. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="uuid"> Gets a unique identifier for this resource. </param>
         /// <param name="credentials"> Username / Password Credentials to provision guest agent. </param>
         /// <param name="httpsProxy"> Gets or sets httpsProxy url. </param>
@@ -1111,22 +1091,16 @@ namespace Azure.ResourceManager.ScVmm.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static ScVmmGuestAgentData ScVmmGuestAgentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string uuid, ScVmmGuestCredential credentials, string httpsProxy, ScVmmProvisioningAction? provisioningAction, string status, string customResourceName, ScVmmProvisioningState? provisioningState)
         {
-            return new ScVmmGuestAgentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                uuid is null && credentials is null && httpsProxy is null && provisioningAction is null && status is null && customResourceName is null && provisioningState is null ? default : new GuestAgentProperties(
-                    uuid,
-                    credentials,
-                    httpsProxy is null ? default : new ScVmmHttpProxyConfiguration(httpsProxy, default),
-                    provisioningAction,
-                    status,
-                    customResourceName,
-                    provisioningState,
-                    default,
-                    default),
-                default);
+            return new ScVmmGuestAgentData(uuid is null && credentials is null && httpsProxy is null && provisioningAction is null && status is null && customResourceName is null && provisioningState is null ? default : new GuestAgentProperties(
+                uuid,
+                credentials,
+                httpsProxy is null ? default : new ScVmmHttpProxyConfiguration(httpsProxy, default),
+                provisioningAction,
+                status,
+                customResourceName,
+                provisioningState,
+                default,
+                default), name, default);
         }
 
         /// <summary> The Virtual machine inventory item. </summary>

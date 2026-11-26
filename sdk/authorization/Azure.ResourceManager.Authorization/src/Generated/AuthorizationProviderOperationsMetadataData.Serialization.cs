@@ -8,10 +8,8 @@
 using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
-using System.Text;
 using System.Text.Json;
 using Azure;
-using Azure.Core;
 using Azure.ResourceManager.Authorization.Models;
 using Azure.ResourceManager.Models;
 
@@ -80,12 +78,12 @@ namespace Azure.ResourceManager.Authorization
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
+            base.JsonModelWriteCore(writer, options);
             string format = options.Format == "W" ? ((IPersistableModel<AuthorizationProviderOperationsMetadataData>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
                 throw new FormatException($"The model {nameof(AuthorizationProviderOperationsMetadataData)} does not support writing '{format}' format.");
             }
-            base.JsonModelWriteCore(writer, options);
             if (Optional.IsDefined(DisplayName))
             {
                 writer.WritePropertyName("displayName"u8);
@@ -153,48 +151,13 @@ namespace Azure.ResourceManager.Authorization
             {
                 return null;
             }
-            ResourceIdentifier id = default;
             string name = default;
-            ResourceType resourceType = default;
-            SystemData systemData = default;
             string displayName = default;
             IReadOnlyList<AuthorizationProviderResourceType> resourceTypes = default;
             IReadOnlyList<AuthorizationProviderOperationInfo> operations = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
-                if (prop.NameEquals("id"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    id = new ResourceIdentifier(prop.Value.GetString());
-                    continue;
-                }
-                if (prop.NameEquals("name"u8))
-                {
-                    name = prop.Value.GetString();
-                    continue;
-                }
-                if (prop.NameEquals("type"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    resourceType = new ResourceType(prop.Value.GetString());
-                    continue;
-                }
-                if (prop.NameEquals("systemData"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    systemData = ModelReaderWriter.Read<SystemData>(new BinaryData(Encoding.UTF8.GetBytes(prop.Value.GetRawText())), ModelSerializationExtensions.WireOptions, AzureResourceManagerAuthorizationContext.Default);
-                    continue;
-                }
                 if (prop.NameEquals("displayName"u8))
                 {
                     displayName = prop.Value.GetString();
@@ -233,15 +196,7 @@ namespace Azure.ResourceManager.Authorization
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AuthorizationProviderOperationsMetadataData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                displayName,
-                resourceTypes ?? new ChangeTrackingList<AuthorizationProviderResourceType>(),
-                operations ?? new ChangeTrackingList<AuthorizationProviderOperationInfo>(),
-                additionalBinaryDataProperties);
+            return new AuthorizationProviderOperationsMetadataData(name, displayName, resourceTypes ?? new ChangeTrackingList<AuthorizationProviderResourceType>(), operations ?? new ChangeTrackingList<AuthorizationProviderOperationInfo>(), additionalBinaryDataProperties);
         }
     }
 }

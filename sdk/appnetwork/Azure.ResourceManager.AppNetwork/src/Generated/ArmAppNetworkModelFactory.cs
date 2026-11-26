@@ -164,21 +164,12 @@ namespace Azure.ResourceManager.AppNetwork.Models
         }
 
         /// <summary> AppLinkMember upgrade history. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the UpgradeHistory. </param>
         /// <returns> A new <see cref="Models.AppLinkUpgradeHistory"/> instance for mocking. </returns>
-        public static AppLinkUpgradeHistory AppLinkUpgradeHistory(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AppLinkUpgradeHistoryProperties properties = default)
+        public static AppLinkUpgradeHistory AppLinkUpgradeHistory(AppLinkUpgradeHistoryProperties properties = default, string name = default)
         {
-            return new AppLinkUpgradeHistory(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new AppLinkUpgradeHistory(properties, name, default);
         }
 
         /// <summary> AppLinkMember upgrade history properties. </summary>
@@ -202,21 +193,12 @@ namespace Azure.ResourceManager.AppNetwork.Models
         }
 
         /// <summary> AppLink available version resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the AvailableVersion. </param>
         /// <returns> A new <see cref="Models.AppLinkAvailableVersion"/> instance for mocking. </returns>
-        public static AppLinkAvailableVersion AppLinkAvailableVersion(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AppLinkAvailableVersionProperties properties = default)
+        public static AppLinkAvailableVersion AppLinkAvailableVersion(AppLinkAvailableVersionProperties properties = default, string name = default)
         {
-            return new AppLinkAvailableVersion(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new AppLinkAvailableVersion(properties, name, default);
         }
 
         /// <param name="kubernetesVersion"> Kubernetes version. </param>

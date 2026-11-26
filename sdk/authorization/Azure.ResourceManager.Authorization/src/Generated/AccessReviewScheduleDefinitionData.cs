@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.Authorization.Models;
 using Azure.ResourceManager.Models;
 
@@ -25,21 +24,23 @@ namespace Azure.ResourceManager.Authorization
         }
 
         /// <summary> Initializes a new instance of <see cref="AccessReviewScheduleDefinitionData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Access Review properties. </param>
+        /// <param name="name"> The id of the access review schedule definition. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AccessReviewScheduleDefinitionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AccessReviewScheduleDefinitionProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal AccessReviewScheduleDefinitionData(AccessReviewScheduleDefinitionProperties properties, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Access Review properties. </summary>
         [WirePath("properties")]
         internal AccessReviewScheduleDefinitionProperties Properties { get; }
+
+        /// <summary> The id of the access review schedule definition. </summary>
+        [WirePath("name")]
+        public string Name { get; }
 
         /// <summary> The display name for the schedule definition. </summary>
         [WirePath("properties.displayName")]

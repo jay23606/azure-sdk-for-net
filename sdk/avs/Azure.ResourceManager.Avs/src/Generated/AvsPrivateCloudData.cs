@@ -32,23 +32,21 @@ namespace Azure.ResourceManager.Avs
         }
 
         /// <summary> Initializes a new instance of <see cref="AvsPrivateCloudData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <param name="sku"> The SKU (Stock Keeping Unit) assigned to this resource. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <param name="zones"> The availability zones. </param>
+        /// <param name="name"> Name of the private cloud. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AvsPrivateCloudData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, PrivateCloudProperties properties, AvsSku sku, ManagedServiceIdentity identity, IList<string> zones, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, tags, location)
+        internal AvsPrivateCloudData(IDictionary<string, string> tags, AzureLocation location, PrivateCloudProperties properties, AvsSku sku, ManagedServiceIdentity identity, IList<string> zones, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(tags, location)
         {
             Properties = properties;
             Sku = sku;
             Identity = identity;
             Zones = zones;
+            Name = name;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -63,6 +61,9 @@ namespace Azure.ResourceManager.Avs
 
         /// <summary> The availability zones. </summary>
         public IList<string> Zones { get; }
+
+        /// <summary> Name of the private cloud. </summary>
+        public string Name { get; }
 
         /// <summary> The default cluster used for management. </summary>
         public AvsManagementCluster ManagementCluster

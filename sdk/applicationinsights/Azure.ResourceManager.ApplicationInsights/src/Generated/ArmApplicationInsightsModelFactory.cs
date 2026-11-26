@@ -672,21 +672,12 @@ namespace Azure.ResourceManager.ApplicationInsights.Models
             return new WorkItemCreateConfiguration(connectorId, connectorDataConfiguration, isValidateOnly, workItemProperties ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="linkedStorageAccount"> Linked storage account resource ID. </param>
+        /// <param name="name"> The type of the Application Insights component data source for the linked storage account. </param>
         /// <returns> A new <see cref="ApplicationInsights.ComponentLinkedStorageAccountsData"/> instance for mocking. </returns>
-        public static ComponentLinkedStorageAccountsData ComponentLinkedStorageAccountsData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string linkedStorageAccount = default)
+        public static ComponentLinkedStorageAccountsData ComponentLinkedStorageAccountsData(string linkedStorageAccount = default, ApplicationInsightsLinkedStorageType name = default)
         {
-            return new ComponentLinkedStorageAccountsData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                linkedStorageAccount is null ? default : new LinkedStorageAccountsProperties(linkedStorageAccount, default),
-                default);
+            return new ComponentLinkedStorageAccountsData(linkedStorageAccount is null ? default : new LinkedStorageAccountsProperties(linkedStorageAccount, default), name, default);
         }
 
         /// <param name="linkedStorageAccount"> Linked storage account resource ID. </param>
