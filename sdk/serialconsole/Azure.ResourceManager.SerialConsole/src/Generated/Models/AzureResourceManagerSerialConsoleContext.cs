@@ -6,7 +6,6 @@
 #nullable disable
 
 using System.ClientModel.Primitives;
-using Azure.ResourceManager.Models;
 using Azure.ResourceManager.SerialConsole.Models;
 
 namespace Azure.ResourceManager.SerialConsole
@@ -19,7 +18,6 @@ namespace Azure.ResourceManager.SerialConsole
     [ModelReaderWriterBuildable(typeof(SerialPortConnectionInfo))]
     [ModelReaderWriterBuildable(typeof(SerialPortData))]
     [ModelReaderWriterBuildable(typeof(SerialPortResource))]
-    [ModelReaderWriterBuildable(typeof(SystemData))]
     public partial class AzureResourceManagerSerialConsoleContext : ModelReaderWriterContext
     {
     }

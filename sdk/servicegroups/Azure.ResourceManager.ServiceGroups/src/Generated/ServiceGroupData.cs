@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.Models;
 using Azure.ResourceManager.ServiceGroups.Models;
 
@@ -26,17 +25,15 @@ namespace Azure.ResourceManager.ServiceGroups
         }
 
         /// <summary> Initializes a new instance of <see cref="ServiceGroupData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> ServiceGroup creation request body parameters. </param>
+        /// <param name="name"> ServiceGroup Name. </param>
         /// <param name="kind"> The kind of the serviceGroup. </param>
         /// <param name="tags"> The serviceGroup tags. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ServiceGroupData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ServiceGroupProperties properties, string kind, IDictionary<string, string> tags, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal ServiceGroupData(ServiceGroupProperties properties, string name, string kind, IDictionary<string, string> tags, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             Kind = kind;
             Tags = tags;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -44,6 +41,9 @@ namespace Azure.ResourceManager.ServiceGroups
 
         /// <summary> ServiceGroup creation request body parameters. </summary>
         public ServiceGroupProperties Properties { get; set; }
+
+        /// <summary> ServiceGroup Name. </summary>
+        public string Name { get; }
 
         /// <summary> The kind of the serviceGroup. </summary>
         public string Kind { get; set; }

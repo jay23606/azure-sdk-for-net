@@ -19,24 +19,15 @@ namespace Azure.ResourceManager.ServiceLinker.Models
     public static partial class ArmServiceLinkerModelFactory
     {
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="parameters"> The parameters of the dryrun. </param>
         /// <param name="prerequisiteResults"> the result of the dryrun. </param>
         /// <param name="operationPreviews"> the preview of the operations for creation. </param>
         /// <param name="provisioningState"> The provisioning state. </param>
+        /// <param name="name"> The name of dryrun. </param>
         /// <returns> A new <see cref="ServiceLinker.LinkerDryrunData"/> instance for mocking. </returns>
-        public static LinkerDryrunData LinkerDryrunData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DryrunContent parameters = default, IEnumerable<DryrunPrerequisiteResult> prerequisiteResults = default, IEnumerable<DryrunOperationPreview> operationPreviews = default, string provisioningState = default)
+        public static LinkerDryrunData LinkerDryrunData(DryrunContent parameters = default, IEnumerable<DryrunPrerequisiteResult> prerequisiteResults = default, IEnumerable<DryrunOperationPreview> operationPreviews = default, string provisioningState = default, string name = default)
         {
-            return new LinkerDryrunData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                parameters is null && prerequisiteResults is null && operationPreviews is null && provisioningState is null ? default : new DryrunProperties(parameters, (prerequisiteResults ?? new ChangeTrackingList<DryrunPrerequisiteResult>()).ToList(), (operationPreviews ?? new ChangeTrackingList<DryrunOperationPreview>()).ToList(), provisioningState, default),
-                default);
+            return new LinkerDryrunData(parameters is null && prerequisiteResults is null && operationPreviews is null && provisioningState is null ? default : new DryrunProperties(parameters, (prerequisiteResults ?? new ChangeTrackingList<DryrunPrerequisiteResult>()).ToList(), (operationPreviews ?? new ChangeTrackingList<DryrunOperationPreview>()).ToList(), provisioningState, default), name, default);
         }
 
         /// <summary>
@@ -541,10 +532,6 @@ namespace Azure.ResourceManager.ServiceLinker.Models
             return new DaprConfiguration(targetType is null && authType is null && daprProperties is null ? default : new DaprConfigurationProperties(targetType, authType, daprProperties, default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="targetService"> The target service properties. </param>
         /// <param name="authInfo"> The authentication type. </param>
         /// <param name="clientType"> The application client type. </param>
@@ -556,26 +543,21 @@ namespace Azure.ResourceManager.ServiceLinker.Models
         /// <param name="deleteOrUpdateBehavior"> Indicates whether to clean up previous operation when Linker is updating or deleting. </param>
         /// <param name="secretStoreKeyVaultId"> The key vault id to store secret. </param>
         /// <param name="keyVaultSecretName"> The key vault secret name to store secret, only valid when storing one secret. </param>
+        /// <param name="name"> The name Linker resource. </param>
         /// <returns> A new <see cref="ServiceLinker.LinkerResourceData"/> instance for mocking. </returns>
-        public static LinkerResourceData LinkerResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, TargetServiceBaseInfo targetService = default, AuthBaseInfo authInfo = default, LinkerClientType? clientType = default, string provisioningState = default, string scope = default, LinkerPublicNetworkSolution publicNetworkSolution = default, LinkerConfigurationInfo configurationInfo = default, VnetSolutionType? solutionType = default, LinkerDeleteOrUpdateBehavior? deleteOrUpdateBehavior = default, ResourceIdentifier secretStoreKeyVaultId = default, string keyVaultSecretName = default)
+        public static LinkerResourceData LinkerResourceData(TargetServiceBaseInfo targetService = default, AuthBaseInfo authInfo = default, LinkerClientType? clientType = default, string provisioningState = default, string scope = default, LinkerPublicNetworkSolution publicNetworkSolution = default, LinkerConfigurationInfo configurationInfo = default, VnetSolutionType? solutionType = default, LinkerDeleteOrUpdateBehavior? deleteOrUpdateBehavior = default, ResourceIdentifier secretStoreKeyVaultId = default, string keyVaultSecretName = default, string name = default)
         {
-            return new LinkerResourceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                targetService is null && authInfo is null && clientType is null && provisioningState is null && solutionType is null && deleteOrUpdateBehavior is null && secretStoreKeyVaultId is null && keyVaultSecretName is null && scope is null && publicNetworkSolution is null && configurationInfo is null ? default : new LinkerProperties(
-                    targetService,
-                    authInfo,
-                    clientType,
-                    provisioningState,
-                    solutionType is null && deleteOrUpdateBehavior is null ? default : new VnetSolution(solutionType, deleteOrUpdateBehavior, default),
-                    secretStoreKeyVaultId is null && keyVaultSecretName is null ? default : new LinkerSecretStore(secretStoreKeyVaultId, keyVaultSecretName, default),
-                    scope,
-                    publicNetworkSolution,
-                    configurationInfo,
-                    default),
-                default);
+            return new LinkerResourceData(targetService is null && authInfo is null && clientType is null && provisioningState is null && solutionType is null && deleteOrUpdateBehavior is null && secretStoreKeyVaultId is null && keyVaultSecretName is null && scope is null && publicNetworkSolution is null && configurationInfo is null ? default : new LinkerProperties(
+                targetService,
+                authInfo,
+                clientType,
+                provisioningState,
+                solutionType is null && deleteOrUpdateBehavior is null ? default : new VnetSolution(solutionType, deleteOrUpdateBehavior, default),
+                secretStoreKeyVaultId is null && keyVaultSecretName is null ? default : new LinkerSecretStore(secretStoreKeyVaultId, keyVaultSecretName, default),
+                scope,
+                publicNetworkSolution,
+                configurationInfo,
+                default), name, default);
         }
 
         /// <param name="targetService"> The target service properties. </param>
@@ -653,10 +635,10 @@ namespace Azure.ResourceManager.ServiceLinker.Models
         }
 
         /// <summary> Linker of source and target resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name Linker resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="targetService"> The target service properties. </param>
         /// <param name="authInfo"> The authentication type. </param>
         /// <param name="clientType"> The application client type. </param>
@@ -668,23 +650,17 @@ namespace Azure.ResourceManager.ServiceLinker.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static LinkerResourceData LinkerResourceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, TargetServiceBaseInfo targetService, AuthBaseInfo authInfo, LinkerClientType? clientType, string provisioningState, VnetSolutionType? solutionType, ResourceIdentifier secretStoreKeyVaultId, string scope)
         {
-            return new LinkerResourceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                targetService is null && authInfo is null && clientType is null && provisioningState is null && solutionType is null && secretStoreKeyVaultId is null && scope is null ? default : new LinkerProperties(
-                    targetService,
-                    authInfo,
-                    clientType,
-                    provisioningState,
-                    solutionType is null ? default : new VnetSolution(solutionType, default, default),
-                    secretStoreKeyVaultId is null ? default : new LinkerSecretStore(secretStoreKeyVaultId, default, default),
-                    scope,
-                    default,
-                    default,
-                    default),
-                default);
+            return new LinkerResourceData(targetService is null && authInfo is null && clientType is null && provisioningState is null && solutionType is null && secretStoreKeyVaultId is null && scope is null ? default : new LinkerProperties(
+                targetService,
+                authInfo,
+                clientType,
+                provisioningState,
+                solutionType is null ? default : new VnetSolution(solutionType, default, default),
+                secretStoreKeyVaultId is null ? default : new LinkerSecretStore(secretStoreKeyVaultId, default, default),
+                scope,
+                default,
+                default,
+                default), name, default);
         }
 
         /// <summary> A Linker to be updated. </summary>

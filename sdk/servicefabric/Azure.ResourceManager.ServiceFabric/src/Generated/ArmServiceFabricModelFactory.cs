@@ -498,21 +498,12 @@ namespace Azure.ResourceManager.ServiceFabric.Models
             return new UpgradableVersionPathResult((supportedPath ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="vmSize"> VM Size name. </param>
+        /// <param name="name"> VM Size name. </param>
         /// <returns> A new <see cref="ServiceFabric.ServiceFabricVmSizeResourceData"/> instance for mocking. </returns>
-        public static ServiceFabricVmSizeResourceData ServiceFabricVmSizeResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string vmSize = default)
+        public static ServiceFabricVmSizeResourceData ServiceFabricVmSizeResourceData(string vmSize = default, string name = default)
         {
-            return new ServiceFabricVmSizeResourceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                vmSize is null ? default : new VMSize(vmSize, default),
-                default);
+            return new ServiceFabricVmSizeResourceData(vmSize is null ? default : new VMSize(vmSize, default), name, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -1131,23 +1122,13 @@ namespace Azure.ResourceManager.ServiceFabric.Models
                 instanceCloseDelayDuration);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="codeVersion"> The Service Fabric runtime version of the cluster. </param>
         /// <param name="supportExpireOn"> The date of expiry of support of the version. </param>
         /// <param name="environment"> Indicates if this version is for Windows or Linux operating system. </param>
         /// <returns> A new <see cref="Models.ClusterCodeVersionsResult"/> instance for mocking. </returns>
-        public static ClusterCodeVersionsResult ClusterCodeVersionsResult(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string codeVersion = default, DateTimeOffset? supportExpireOn = default, ClusterEnvironment? environment = default)
+        public static ClusterCodeVersionsResult ClusterCodeVersionsResult(string codeVersion = default, DateTimeOffset? supportExpireOn = default, ClusterEnvironment? environment = default)
         {
-            return new ClusterCodeVersionsResult(
-                id,
-                name,
-                resourceType,
-                systemData,
-                codeVersion is null && supportExpireOn is null && environment is null ? default : new ClusterVersionDetails(codeVersion, supportExpireOn, environment, default),
-                default);
+            return new ClusterCodeVersionsResult(codeVersion is null && supportExpireOn is null && environment is null ? default : new ClusterVersionDetails(codeVersion, supportExpireOn, environment, default), default);
         }
 
         /// <summary> The cluster resource. </summary>
@@ -1244,6 +1225,21 @@ namespace Azure.ResourceManager.ServiceFabric.Models
                     default),
                 etag,
                 default);
+        }
+
+        /// <summary> The result of the Service Fabric runtime versions. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="codeVersion"> The Service Fabric runtime version of the cluster. </param>
+        /// <param name="supportExpireOn"> The date of expiry of support of the version. </param>
+        /// <param name="environment"> Indicates if this version is for Windows or Linux operating system. </param>
+        /// <returns> A new <see cref="Models.ClusterCodeVersionsResult"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ClusterCodeVersionsResult ClusterCodeVersionsResult(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string codeVersion, DateTimeOffset? supportExpireOn, ClusterEnvironment? environment)
+        {
+            return new ClusterCodeVersionsResult(codeVersion is null && supportExpireOn is null && environment is null ? default : new ClusterVersionDetails(codeVersion, supportExpireOn, environment, default), default);
         }
 
         /// <summary> The application resource. </summary>

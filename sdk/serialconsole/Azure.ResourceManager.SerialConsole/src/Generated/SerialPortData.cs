@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.Models;
 using Azure.ResourceManager.SerialConsole.Models;
 
@@ -25,20 +24,21 @@ namespace Azure.ResourceManager.SerialConsole
         }
 
         /// <summary> Initializes a new instance of <see cref="SerialPortData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The properties of the serial port. </param>
+        /// <param name="name"> The name of the serial port to connect to. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SerialPortData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SerialPortProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal SerialPortData(SerialPortProperties properties, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The properties of the serial port. </summary>
         internal SerialPortProperties Properties { get; set; }
+
+        /// <summary> The name of the serial port to connect to. </summary>
+        public string Name { get; }
 
         /// <summary> Specifies whether the port is enabled for a serial console connection. </summary>
         public SerialPortState? State

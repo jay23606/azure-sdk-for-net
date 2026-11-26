@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using Azure;
 using Azure.Core;
@@ -19,31 +20,22 @@ namespace Azure.ResourceManager.SelfHelp.Models
     public static partial class ArmSelfHelpModelFactory
     {
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="globalParameters"> Global parameters is an optional map which can be used to add key and  value to request body to improve the diagnostics results. </param>
         /// <param name="insights"> SolutionIds that are needed to be invoked. </param>
         /// <param name="acceptedOn"> Diagnostic Request Accepted time. </param>
         /// <param name="provisioningState"> Status of diagnostic provisioning. </param>
         /// <param name="diagnostics"> Array of Diagnostics. </param>
+        /// <param name="name"> Unique resource name for insight resources. </param>
         /// <returns> A new <see cref="SelfHelp.SelfHelpDiagnosticData"/> instance for mocking. </returns>
-        public static SelfHelpDiagnosticData SelfHelpDiagnosticData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> globalParameters = default, IEnumerable<SelfHelpDiagnosticInvocation> insights = default, DateTimeOffset? acceptedOn = default, SelfHelpProvisioningState? provisioningState = default, IEnumerable<SelfHelpDiagnosticInfo> diagnostics = default)
+        public static SelfHelpDiagnosticData SelfHelpDiagnosticData(IDictionary<string, string> globalParameters = default, IEnumerable<SelfHelpDiagnosticInvocation> insights = default, DateTimeOffset? acceptedOn = default, SelfHelpProvisioningState? provisioningState = default, IEnumerable<SelfHelpDiagnosticInfo> diagnostics = default, string name = default)
         {
-            return new SelfHelpDiagnosticData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                globalParameters is null && insights is null && acceptedOn is null && provisioningState is null && diagnostics is null ? default : new DiagnosticResourceProperties(
-                    globalParameters ?? new ChangeTrackingDictionary<string, string>(),
-                    (insights ?? new ChangeTrackingList<SelfHelpDiagnosticInvocation>()).ToList(),
-                    acceptedOn,
-                    provisioningState,
-                    (diagnostics ?? new ChangeTrackingList<SelfHelpDiagnosticInfo>()).ToList(),
-                    default),
-                default);
+            return new SelfHelpDiagnosticData(globalParameters is null && insights is null && acceptedOn is null && provisioningState is null && diagnostics is null ? default : new DiagnosticResourceProperties(
+                globalParameters ?? new ChangeTrackingDictionary<string, string>(),
+                (insights ?? new ChangeTrackingList<SelfHelpDiagnosticInvocation>()).ToList(),
+                acceptedOn,
+                provisioningState,
+                (diagnostics ?? new ChangeTrackingList<SelfHelpDiagnosticInfo>()).ToList(),
+                default), name, default);
         }
 
         /// <summary> Solution Invocation with additional params needed for invocation. </summary>
@@ -94,10 +86,6 @@ namespace Azure.ResourceManager.SelfHelp.Models
             return new SelfHelpError(code, errorType, message, (details ?? new ChangeTrackingList<SelfHelpError>()).ToList(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="triggerCriteria"> Solution request trigger criteria. </param>
         /// <param name="parameters"> Client input parameters to run Solution. </param>
         /// <param name="solutionId"> Solution Id to identify single solution. </param>
@@ -106,25 +94,20 @@ namespace Azure.ResourceManager.SelfHelp.Models
         /// <param name="content"> The HTML content that needs to be rendered and shown to customer. </param>
         /// <param name="replacementMaps"> Solution replacement maps. </param>
         /// <param name="sections"> List of section object. </param>
+        /// <param name="name"> Solution resource Name. </param>
         /// <returns> A new <see cref="SelfHelp.SelfHelpSolutionData"/> instance for mocking. </returns>
-        public static SelfHelpSolutionData SelfHelpSolutionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<SolutionTriggerCriterion> triggerCriteria = default, IDictionary<string, string> parameters = default, string solutionId = default, SolutionProvisioningState? provisioningState = default, string title = default, string content = default, SolutionReplacementMaps replacementMaps = default, IEnumerable<SelfHelpSection> sections = default)
+        public static SelfHelpSolutionData SelfHelpSolutionData(IEnumerable<SolutionTriggerCriterion> triggerCriteria = default, IDictionary<string, string> parameters = default, string solutionId = default, SolutionProvisioningState? provisioningState = default, string title = default, string content = default, SolutionReplacementMaps replacementMaps = default, IEnumerable<SelfHelpSection> sections = default, string name = default)
         {
-            return new SelfHelpSolutionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                triggerCriteria is null && parameters is null && solutionId is null && provisioningState is null && title is null && content is null && replacementMaps is null && sections is null ? default : new SolutionResourceProperties(
-                    (triggerCriteria ?? new ChangeTrackingList<SolutionTriggerCriterion>()).ToList(),
-                    parameters ?? new ChangeTrackingDictionary<string, string>(),
-                    solutionId,
-                    provisioningState,
-                    title,
-                    content,
-                    replacementMaps,
-                    (sections ?? new ChangeTrackingList<SelfHelpSection>()).ToList(),
-                    default),
-                default);
+            return new SelfHelpSolutionData(triggerCriteria is null && parameters is null && solutionId is null && provisioningState is null && title is null && content is null && replacementMaps is null && sections is null ? default : new SolutionResourceProperties(
+                (triggerCriteria ?? new ChangeTrackingList<SolutionTriggerCriterion>()).ToList(),
+                parameters ?? new ChangeTrackingDictionary<string, string>(),
+                solutionId,
+                provisioningState,
+                title,
+                content,
+                replacementMaps,
+                (sections ?? new ChangeTrackingList<SelfHelpSection>()).ToList(),
+                default), name, default);
         }
 
         /// <summary> Solution request trigger criterion. SolutionId/ProblemClassificationId is the only supported trigger type for Solution PUT request. ReplacementKey is the only supported trigger type for Solution PATCH request. </summary>
@@ -335,53 +318,35 @@ namespace Azure.ResourceManager.SelfHelp.Models
             return new SolutionWarmUpContent(parameters ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="solutionId"> Solution Id to identify single Simplified Solution. </param>
         /// <param name="parameters"> Client input parameters to run Simplified Solutions. </param>
         /// <param name="title"> The title. </param>
         /// <param name="appendix"> Additional parameter response for Simplified Solutions. </param>
         /// <param name="content"> The HTML content that needs to be rendered and shown to customer. </param>
         /// <param name="provisioningState"> Status of Simplified Solution provisioning. </param>
+        /// <param name="name"> Simplified Solutions Resource Name. </param>
         /// <returns> A new <see cref="SelfHelp.SelfHelpSimplifiedSolutionData"/> instance for mocking. </returns>
-        public static SelfHelpSimplifiedSolutionData SelfHelpSimplifiedSolutionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string solutionId = default, IDictionary<string, string> parameters = default, string title = default, IReadOnlyDictionary<string, string> appendix = default, string content = default, SolutionProvisioningState? provisioningState = default)
+        public static SelfHelpSimplifiedSolutionData SelfHelpSimplifiedSolutionData(string solutionId = default, IDictionary<string, string> parameters = default, string title = default, IReadOnlyDictionary<string, string> appendix = default, string content = default, SolutionProvisioningState? provisioningState = default, string name = default)
         {
-            return new SelfHelpSimplifiedSolutionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                solutionId is null && parameters is null && title is null && appendix is null && content is null && provisioningState is null ? default : new SimplifiedSolutionsResourceProperties(
-                    solutionId,
-                    parameters ?? new ChangeTrackingDictionary<string, string>(),
-                    title,
-                    appendix ?? new ChangeTrackingDictionary<string, string>(),
-                    content,
-                    provisioningState,
-                    default),
-                default);
+            return new SelfHelpSimplifiedSolutionData(solutionId is null && parameters is null && title is null && appendix is null && content is null && provisioningState is null ? default : new SimplifiedSolutionsResourceProperties(
+                solutionId,
+                parameters ?? new ChangeTrackingDictionary<string, string>(),
+                title,
+                appendix ?? new ChangeTrackingDictionary<string, string>(),
+                content,
+                provisioningState,
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="solutionId"> Solution Id to identify single troubleshooter. </param>
         /// <param name="parameters"> Client input parameters to run Troubleshooter Resource. </param>
         /// <param name="provisioningState"> Status of troubleshooter provisioning. </param>
         /// <param name="steps"> List of step object. </param>
+        /// <param name="name"> Troubleshooter resource Name. </param>
         /// <returns> A new <see cref="SelfHelp.SelfHelpTroubleshooterData"/> instance for mocking. </returns>
-        public static SelfHelpTroubleshooterData SelfHelpTroubleshooterData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string solutionId = default, IDictionary<string, string> parameters = default, TroubleshooterProvisioningState? provisioningState = default, IEnumerable<SelfHelpStep> steps = default)
+        public static SelfHelpTroubleshooterData SelfHelpTroubleshooterData(string solutionId = default, IDictionary<string, string> parameters = default, TroubleshooterProvisioningState? provisioningState = default, IEnumerable<SelfHelpStep> steps = default, string name = default)
         {
-            return new SelfHelpTroubleshooterData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                solutionId is null && parameters is null && provisioningState is null && steps is null ? default : new TroubleshooterInstanceProperties(solutionId, parameters ?? new ChangeTrackingDictionary<string, string>(), provisioningState, (steps ?? new ChangeTrackingList<SelfHelpStep>()).ToList(), default),
-                default);
+            return new SelfHelpTroubleshooterData(solutionId is null && parameters is null && provisioningState is null && steps is null ? default : new TroubleshooterInstanceProperties(solutionId, parameters ?? new ChangeTrackingDictionary<string, string>(), provisioningState, (steps ?? new ChangeTrackingList<SelfHelpStep>()).ToList(), default), name, default);
         }
 
         /// <summary> Troubleshooter step. </summary>
@@ -581,31 +546,22 @@ namespace Azure.ResourceManager.SelfHelp.Models
             return new ClassificationService(serviceId, displayName, (resourceTypes ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="solutionId"> SolutionId is a unique id to identify a solution. You can retrieve the solution id using the Discovery api - https://learn.microsoft.com/en-us/rest/api/help/discovery-solution/list?view=rest-help-2023-09-01-preview&amp;tabs=HTTP. </param>
         /// <param name="title"> The title. </param>
         /// <param name="content"> The HTML content that needs to be rendered and shown to customer. </param>
         /// <param name="replacementMaps"> Solution replacement maps. </param>
         /// <param name="sections"> List of section object. </param>
+        /// <param name="name"> SolutionId is a unique id to identify a solution. You can retrieve the solution id using the Discovery api - https://learn.microsoft.com/en-us/rest/api/help/discovery-solution/list?view=rest-help-2023-09-01-preview&amp;tabs=HTTP. </param>
         /// <returns> A new <see cref="SelfHelp.SelfHelpSolutionResultData"/> instance for mocking. </returns>
-        public static SelfHelpSolutionResultData SelfHelpSolutionResultData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string solutionId = default, string title = default, string content = default, ReplacementMapsResult replacementMaps = default, IEnumerable<SolutionSection> sections = default)
+        public static SelfHelpSolutionResultData SelfHelpSolutionResultData(string solutionId = default, string title = default, string content = default, ReplacementMapsResult replacementMaps = default, IEnumerable<SolutionSection> sections = default, string name = default)
         {
-            return new SelfHelpSolutionResultData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                solutionId is null && title is null && content is null && replacementMaps is null && sections is null ? default : new SolutionsResourcePropertiesSelfHelp(
-                    solutionId,
-                    title,
-                    content,
-                    replacementMaps,
-                    (sections ?? new ChangeTrackingList<SolutionSection>()).ToList(),
-                    default),
-                default);
+            return new SelfHelpSolutionResultData(solutionId is null && title is null && content is null && replacementMaps is null && sections is null ? default : new SolutionsResourcePropertiesSelfHelp(
+                solutionId,
+                title,
+                content,
+                replacementMaps,
+                (sections ?? new ChangeTrackingList<SolutionSection>()).ToList(),
+                default), name, default);
         }
 
         /// <summary> Solution replacement maps. </summary>
@@ -666,6 +622,29 @@ namespace Azure.ResourceManager.SelfHelp.Models
                 systemData,
                 solutions is null ? default : new SelfhelpSolutions((solutions ?? new ChangeTrackingList<SolutionMetadataProperties>()).ToList(), default),
                 default);
+        }
+
+        /// <summary> Diagnostic resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Unique resource name for insight resources. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="globalParameters"> Global parameters is an optional map which can be used to add key and  value to request body to improve the diagnostics results. </param>
+        /// <param name="insights"> SolutionIds that are needed to be invoked. </param>
+        /// <param name="acceptedOn"> Diagnostic Request Accepted time. </param>
+        /// <param name="provisioningState"> Status of diagnostic provisioning. </param>
+        /// <param name="diagnostics"> Array of Diagnostics. </param>
+        /// <returns> A new <see cref="SelfHelp.SelfHelpDiagnosticData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SelfHelpDiagnosticData SelfHelpDiagnosticData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> globalParameters, IEnumerable<SelfHelpDiagnosticInvocation> insights, DateTimeOffset? acceptedOn, SelfHelpProvisioningState? provisioningState, IEnumerable<SelfHelpDiagnosticInfo> diagnostics)
+        {
+            return new SelfHelpDiagnosticData(globalParameters is null && insights is null && acceptedOn is null && provisioningState is null && diagnostics is null ? default : new DiagnosticResourceProperties(
+                globalParameters ?? new ChangeTrackingDictionary<string, string>(),
+                (insights ?? new ChangeTrackingList<SelfHelpDiagnosticInvocation>()).ToList(),
+                acceptedOn,
+                provisioningState,
+                (diagnostics ?? new ChangeTrackingList<SelfHelpDiagnosticInfo>()).ToList(),
+                default), name, default);
         }
     }
 }

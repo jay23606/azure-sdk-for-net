@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.Models;
 using Azure.ResourceManager.SelfHelp.Models;
 
@@ -25,20 +24,21 @@ namespace Azure.ResourceManager.SelfHelp
         }
 
         /// <summary> Initializes a new instance of <see cref="SelfHelpSimplifiedSolutionData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Simplified Solutions result. </param>
+        /// <param name="name"> Simplified Solutions Resource Name. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SelfHelpSimplifiedSolutionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SimplifiedSolutionsResourceProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal SelfHelpSimplifiedSolutionData(SimplifiedSolutionsResourceProperties properties, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Simplified Solutions result. </summary>
         internal SimplifiedSolutionsResourceProperties Properties { get; set; }
+
+        /// <summary> Simplified Solutions Resource Name. </summary>
+        public string Name { get; }
 
         /// <summary> Solution Id to identify single Simplified Solution. </summary>
         public string SolutionId

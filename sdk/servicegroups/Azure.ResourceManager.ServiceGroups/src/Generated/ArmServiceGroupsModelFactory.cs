@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using Azure.Core;
 using Azure.ResourceManager.Models;
 using Azure.ResourceManager.ServiceGroups;
@@ -17,27 +18,16 @@ namespace Azure.ResourceManager.ServiceGroups.Models
     public static partial class ArmServiceGroupsModelFactory
     {
         /// <summary> The serviceGroup details. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> ServiceGroup creation request body parameters. </param>
+        /// <param name="name"> ServiceGroup Name. </param>
         /// <param name="kind"> The kind of the serviceGroup. </param>
         /// <param name="tags"> The serviceGroup tags. </param>
         /// <returns> A new <see cref="ServiceGroups.ServiceGroupData"/> instance for mocking. </returns>
-        public static ServiceGroupData ServiceGroupData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ServiceGroupProperties properties = default, string kind = default, IDictionary<string, string> tags = default)
+        public static ServiceGroupData ServiceGroupData(ServiceGroupProperties properties = default, string name = default, string kind = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new ServiceGroupData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                kind,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new ServiceGroupData(properties, name, kind, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <param name="provisioningState"> The provisioning state of the serviceGroup. For example, Running. </param>
@@ -48,6 +38,21 @@ namespace Azure.ResourceManager.ServiceGroups.Models
         public static ServiceGroupProperties ServiceGroupProperties(ServiceGroupProvisioningState? provisioningState = default, string displayName = default, int? attributesCriticality = default, ResourceIdentifier parentResourceId = default)
         {
             return new ServiceGroupProperties(provisioningState, displayName, attributesCriticality is null ? default : new ServiceGroupAttributes(attributesCriticality, default), parentResourceId is null ? default : new ParentServiceGroupProperties(parentResourceId, default), default);
+        }
+
+        /// <summary> The serviceGroup details. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> ServiceGroup Name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> ServiceGroup creation request body parameters. </param>
+        /// <param name="kind"> The kind of the serviceGroup. </param>
+        /// <param name="tags"> The serviceGroup tags. </param>
+        /// <returns> A new <see cref="ServiceGroups.ServiceGroupData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ServiceGroupData ServiceGroupData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ServiceGroupProperties properties, string kind, IDictionary<string, string> tags)
+        {
+            return new ServiceGroupData(properties, name, kind, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
     }
 }

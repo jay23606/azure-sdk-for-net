@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using Azure.Core;
 using Azure.ResourceManager.Models;
@@ -196,23 +197,14 @@ namespace Azure.ResourceManager.ServiceNetworking.Models
             return new TrafficControllerPatch(tags ?? new ChangeTrackingDictionary<string, string>(), trafficControllerUpdateSecurityPolicyConfigurations is null ? default : new TrafficControllerUpdateProperties(trafficControllerUpdateSecurityPolicyConfigurations, default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="privateLinkServiceConnectionState"> The connection state of the private endpoint connection. </param>
         /// <param name="provisioningState"> Provisioning state of the private endpoint connection. </param>
         /// <param name="privateEndpointId"> Resource ID of the private endpoint. </param>
+        /// <param name="name"> Private Endpoint Connection. </param>
         /// <returns> A new <see cref="ServiceNetworking.ServiceNetworkingPrivateEndpointConnectionData"/> instance for mocking. </returns>
-        public static ServiceNetworkingPrivateEndpointConnectionData ServiceNetworkingPrivateEndpointConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ServiceNetworkingPrivateLinkServiceConnectionState privateLinkServiceConnectionState = default, ServiceNetworkingProvisioningState? provisioningState = default, string privateEndpointId = default)
+        public static ServiceNetworkingPrivateEndpointConnectionData ServiceNetworkingPrivateEndpointConnectionData(ServiceNetworkingPrivateLinkServiceConnectionState privateLinkServiceConnectionState = default, ServiceNetworkingProvisioningState? provisioningState = default, string privateEndpointId = default, string name = default)
         {
-            return new ServiceNetworkingPrivateEndpointConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                privateEndpointId is null && privateLinkServiceConnectionState is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpointReference(privateEndpointId, default), privateLinkServiceConnectionState, provisioningState, default),
-                default);
+            return new ServiceNetworkingPrivateEndpointConnectionData(privateEndpointId is null && privateLinkServiceConnectionState is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpointReference(privateEndpointId, default), privateLinkServiceConnectionState, provisioningState, default), name, default);
         }
 
         /// <summary> The state of a private link service connection. </summary>
@@ -225,24 +217,46 @@ namespace Azure.ResourceManager.ServiceNetworking.Models
             return new ServiceNetworkingPrivateLinkServiceConnectionState(status, description, actionsRequired, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="groupId"> The private link resource group ID. </param>
+        /// <param name="requiredMembers"> The private link resource required member names. </param>
+        /// <param name="requiredZoneNames"> The private link resource private DNS zone names. </param>
+        /// <param name="provisioningState"> The status of the last operation. </param>
+        /// <param name="name"> Private Link Resource. </param>
+        /// <returns> A new <see cref="ServiceNetworking.ServiceNetworkingPrivateLinkResourceData"/> instance for mocking. </returns>
+        public static ServiceNetworkingPrivateLinkResourceData ServiceNetworkingPrivateLinkResourceData(string groupId = default, IEnumerable<string> requiredMembers = default, IEnumerable<string> requiredZoneNames = default, ServiceNetworkingProvisioningState? provisioningState = default, string name = default)
+        {
+            return new ServiceNetworkingPrivateLinkResourceData(groupId is null && requiredMembers is null && requiredZoneNames is null && provisioningState is null ? default : new ServiceNetworkingPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), provisioningState, default), name, default);
+        }
+
+        /// <summary> Private Endpoint Connection resource of Traffic Controller. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Private Endpoint Connection. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="privateLinkServiceConnectionState"> The connection state of the private endpoint connection. </param>
+        /// <param name="provisioningState"> Provisioning state of the private endpoint connection. </param>
+        /// <param name="privateEndpointId"> Resource ID of the private endpoint. </param>
+        /// <returns> A new <see cref="ServiceNetworking.ServiceNetworkingPrivateEndpointConnectionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ServiceNetworkingPrivateEndpointConnectionData ServiceNetworkingPrivateEndpointConnectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ServiceNetworkingPrivateLinkServiceConnectionState privateLinkServiceConnectionState, ServiceNetworkingProvisioningState? provisioningState, string privateEndpointId)
+        {
+            return new ServiceNetworkingPrivateEndpointConnectionData(privateEndpointId is null && privateLinkServiceConnectionState is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpointReference(privateEndpointId, default), privateLinkServiceConnectionState, provisioningState, default), name, default);
+        }
+
+        /// <summary> A private link resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Private Link Resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="groupId"> The private link resource group ID. </param>
         /// <param name="requiredMembers"> The private link resource required member names. </param>
         /// <param name="requiredZoneNames"> The private link resource private DNS zone names. </param>
         /// <param name="provisioningState"> The status of the last operation. </param>
         /// <returns> A new <see cref="ServiceNetworking.ServiceNetworkingPrivateLinkResourceData"/> instance for mocking. </returns>
-        public static ServiceNetworkingPrivateLinkResourceData ServiceNetworkingPrivateLinkResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string groupId = default, IEnumerable<string> requiredMembers = default, IEnumerable<string> requiredZoneNames = default, ServiceNetworkingProvisioningState? provisioningState = default)
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ServiceNetworkingPrivateLinkResourceData ServiceNetworkingPrivateLinkResourceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string groupId, IEnumerable<string> requiredMembers, IEnumerable<string> requiredZoneNames, ServiceNetworkingProvisioningState? provisioningState)
         {
-            return new ServiceNetworkingPrivateLinkResourceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                groupId is null && requiredMembers is null && requiredZoneNames is null && provisioningState is null ? default : new ServiceNetworkingPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), provisioningState, default),
-                default);
+            return new ServiceNetworkingPrivateLinkResourceData(groupId is null && requiredMembers is null && requiredZoneNames is null && provisioningState is null ? default : new ServiceNetworkingPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), provisioningState, default), name, default);
         }
     }
 }

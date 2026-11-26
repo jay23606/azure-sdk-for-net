@@ -7,8 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
-using Azure.ResourceManager.Models;
 using Azure.ResourceManager.SerialConsole;
 
 namespace Azure.ResourceManager.SerialConsole.Models
@@ -23,22 +21,13 @@ namespace Azure.ResourceManager.SerialConsole.Models
             return new SerialConsoleStatus(isDisabled is null ? default : new SerialConsoleStatusProperties(isDisabled, default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="state"> Specifies whether the port is enabled for a serial console connection. </param>
         /// <param name="connectionState"> Specifies whether the port is currently active. </param>
+        /// <param name="name"> The name of the serial port to connect to. </param>
         /// <returns> A new <see cref="SerialConsole.SerialPortData"/> instance for mocking. </returns>
-        public static SerialPortData SerialPortData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SerialPortState? state = default, SerialPortConnectionState? connectionState = default)
+        public static SerialPortData SerialPortData(SerialPortState? state = default, SerialPortConnectionState? connectionState = default, string name = default)
         {
-            return new SerialPortData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                state is null && connectionState is null ? default : new SerialPortProperties(state, connectionState, default),
-                default);
+            return new SerialPortData(state is null && connectionState is null ? default : new SerialPortProperties(state, connectionState, default), name, default);
         }
 
         /// <summary> Serial port connect result. </summary>

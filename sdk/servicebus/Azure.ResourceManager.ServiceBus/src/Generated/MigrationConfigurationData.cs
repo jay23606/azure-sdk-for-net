@@ -25,16 +25,14 @@ namespace Azure.ResourceManager.ServiceBus
         }
 
         /// <summary> Initializes a new instance of <see cref="MigrationConfigurationData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Properties required to the Create Migration Configuration. </param>
+        /// <param name="name"> The configuration name. Should always be $default. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal MigrationConfigurationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, MigrationConfigPropertiesProperties properties, AzureLocation? location, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal MigrationConfigurationData(MigrationConfigPropertiesProperties properties, MigrationConfigurationName name, AzureLocation? location, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             Location = location;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -42,6 +40,10 @@ namespace Azure.ResourceManager.ServiceBus
         /// <summary> Properties required to the Create Migration Configuration. </summary>
         [WirePath("properties")]
         internal MigrationConfigPropertiesProperties Properties { get; set; }
+
+        /// <summary> The configuration name. Should always be $default. </summary>
+        [WirePath("name")]
+        public MigrationConfigurationName Name { get; }
 
         /// <summary> The geo-location where the resource lives. </summary>
         [WirePath("location")]
