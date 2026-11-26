@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using Azure.Core;
 using Azure.ResourceManager.Models;
@@ -473,21 +474,12 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         }
 
         /// <summary> AVS storage container resource type, representing a VMware storage container in a storage pool, which can be associated to and mounted as a datastore. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Name of the storage container. </param>
         /// <returns> A new <see cref="PureStorageBlock.PureStorageAvsStorageContainerData"/> instance for mocking. </returns>
-        public static PureStorageAvsStorageContainerData PureStorageAvsStorageContainerData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, PureStorageAvsStorageContainerProperties properties = default)
+        public static PureStorageAvsStorageContainerData PureStorageAvsStorageContainerData(PureStorageAvsStorageContainerProperties properties = default, string name = default)
         {
-            return new PureStorageAvsStorageContainerData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new PureStorageAvsStorageContainerData(properties, name, default);
         }
 
         /// <summary> AVS storage container properties. </summary>
@@ -525,21 +517,12 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         }
 
         /// <summary> A volume contained in an AVS storage container. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> ID of the volume in the storage container. </param>
         /// <returns> A new <see cref="PureStorageBlock.PureStorageAvsStorageContainerVolumeData"/> instance for mocking. </returns>
-        public static PureStorageAvsStorageContainerVolumeData PureStorageAvsStorageContainerVolumeData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, PureStorageVolumeProperties properties = default)
+        public static PureStorageAvsStorageContainerVolumeData PureStorageAvsStorageContainerVolumeData(PureStorageVolumeProperties properties = default, string name = default)
         {
-            return new PureStorageAvsStorageContainerVolumeData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new PureStorageAvsStorageContainerVolumeData(properties, name, default);
         }
 
         /// <summary> Volume properties. </summary>
@@ -602,21 +585,12 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         }
 
         /// <summary> AVS VM resource type, representing all the volumes associated to an AVS VM as defined by VMware. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> ID of the AVS VM. </param>
         /// <returns> A new <see cref="PureStorageBlock.PureStorageAvsVmData"/> instance for mocking. </returns>
-        public static PureStorageAvsVmData PureStorageAvsVmData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, PureStorageAvsVmProperties properties = default)
+        public static PureStorageAvsVmData PureStorageAvsVmData(PureStorageAvsVmProperties properties = default, string name = default)
         {
-            return new PureStorageAvsVmData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new PureStorageAvsVmData(properties, name, default);
         }
 
         /// <summary> AVS VM properties. </summary>
@@ -664,21 +638,64 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         }
 
         /// <summary> Any volume associated to a particular AVS VM. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> ID of the volume in the AVS VM. </param>
+        /// <returns> A new <see cref="PureStorageBlock.PureStorageAvsVmVolumeData"/> instance for mocking. </returns>
+        public static PureStorageAvsVmVolumeData PureStorageAvsVmVolumeData(PureStorageVolumeProperties properties = default, string name = default)
+        {
+            return new PureStorageAvsVmVolumeData(properties, name, default);
+        }
+
+        /// <summary> AVS storage container resource type, representing a VMware storage container in a storage pool, which can be associated to and mounted as a datastore. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the storage container. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="PureStorageBlock.PureStorageAvsStorageContainerData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static PureStorageAvsStorageContainerData PureStorageAvsStorageContainerData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, PureStorageAvsStorageContainerProperties properties)
+        {
+            return new PureStorageAvsStorageContainerData(properties, name, default);
+        }
+
+        /// <summary> A volume contained in an AVS storage container. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> ID of the volume in the storage container. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="PureStorageBlock.PureStorageAvsStorageContainerVolumeData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static PureStorageAvsStorageContainerVolumeData PureStorageAvsStorageContainerVolumeData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, PureStorageVolumeProperties properties)
+        {
+            return new PureStorageAvsStorageContainerVolumeData(properties, name, default);
+        }
+
+        /// <summary> AVS VM resource type, representing all the volumes associated to an AVS VM as defined by VMware. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> ID of the AVS VM. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="PureStorageBlock.PureStorageAvsVmData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static PureStorageAvsVmData PureStorageAvsVmData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, PureStorageAvsVmProperties properties)
+        {
+            return new PureStorageAvsVmData(properties, name, default);
+        }
+
+        /// <summary> Any volume associated to a particular AVS VM. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> ID of the volume in the AVS VM. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <returns> A new <see cref="PureStorageBlock.PureStorageAvsVmVolumeData"/> instance for mocking. </returns>
-        public static PureStorageAvsVmVolumeData PureStorageAvsVmVolumeData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, PureStorageVolumeProperties properties = default)
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static PureStorageAvsVmVolumeData PureStorageAvsVmVolumeData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, PureStorageVolumeProperties properties)
         {
-            return new PureStorageAvsVmVolumeData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new PureStorageAvsVmVolumeData(properties, name, default);
         }
     }
 }

@@ -109,21 +109,12 @@ namespace Azure.ResourceManager.Playwright.Models
         }
 
         /// <summary> Subscription-level location-based Playwright quota resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the PlaywrightQuota. </param>
         /// <returns> A new <see cref="Playwright.PlaywrightQuotaData"/> instance for mocking. </returns>
-        public static PlaywrightQuotaData PlaywrightQuotaData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, PlaywrightQuotaProperties properties = default)
+        public static PlaywrightQuotaData PlaywrightQuotaData(PlaywrightQuotaProperties properties = default, PlaywrightQuotaName name = default)
         {
-            return new PlaywrightQuotaData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new PlaywrightQuotaData(properties, name, default);
         }
 
         /// <summary> Subscription-level location-based Playwright quota resource properties. </summary>
@@ -145,21 +136,12 @@ namespace Azure.ResourceManager.Playwright.Models
         }
 
         /// <summary> Playwright workspace quota resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the PlaywrightWorkspaceQuota. </param>
         /// <returns> A new <see cref="Playwright.PlaywrightWorkspaceQuotaData"/> instance for mocking. </returns>
-        public static PlaywrightWorkspaceQuotaData PlaywrightWorkspaceQuotaData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, PlaywrightWorkspaceQuotaProperties properties = default)
+        public static PlaywrightWorkspaceQuotaData PlaywrightWorkspaceQuotaData(PlaywrightWorkspaceQuotaProperties properties = default, PlaywrightQuotaName name = default)
         {
-            return new PlaywrightWorkspaceQuotaData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new PlaywrightWorkspaceQuotaData(properties, name, default);
         }
 
         /// <summary> Playwright workspace quota resource properties. </summary>
@@ -232,6 +214,32 @@ namespace Azure.ResourceManager.Playwright.Models
                 default,
                 default,
                 default);
+        }
+
+        /// <summary> Subscription-level location-based Playwright quota resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="Playwright.PlaywrightQuotaData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static PlaywrightQuotaData PlaywrightQuotaData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, PlaywrightQuotaProperties properties)
+        {
+            return new PlaywrightQuotaData(properties, default, default);
+        }
+
+        /// <summary> Playwright workspace quota resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="Playwright.PlaywrightWorkspaceQuotaData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static PlaywrightWorkspaceQuotaData PlaywrightWorkspaceQuotaData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, PlaywrightWorkspaceQuotaProperties properties)
+        {
+            return new PlaywrightWorkspaceQuotaData(properties, default, default);
         }
     }
 }

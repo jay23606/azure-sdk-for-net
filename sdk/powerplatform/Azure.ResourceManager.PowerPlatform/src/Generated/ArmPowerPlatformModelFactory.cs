@@ -42,50 +42,28 @@ namespace Azure.ResourceManager.PowerPlatform.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="systemId"> The internally assigned unique identifier of the resource. </param>
         /// <param name="description"> The description of the account. </param>
+        /// <param name="systemData"> Metadata pertaining to creation and last modification of the resource. </param>
         /// <returns> A new <see cref="Models.PowerPlatformAccountPatch"/> instance for mocking. </returns>
-        public static PowerPlatformAccountPatch PowerPlatformAccountPatch(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation? location = default, string systemId = default, string description = default)
+        public static PowerPlatformAccountPatch PowerPlatformAccountPatch(IDictionary<string, string> tags = default, AzureLocation? location = default, string systemId = default, string description = default, SystemData systemData = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new PowerPlatformAccountPatch(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                default,
-                systemId is null && description is null ? default : new AccountProperties(systemId, description, default));
+            return new PowerPlatformAccountPatch(tags ?? new ChangeTrackingDictionary<string, string>(), location, default, systemId is null && description is null ? default : new AccountProperties(systemId, description, default), systemData);
         }
 
         /// <summary> The resource model definition for an Azure Resource Manager tracked top level resource which has 'tags' and a 'location'. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <returns> A new <see cref="Models.PowerPlatformTrackedResourcePatch"/> instance for mocking. </returns>
-        public static PowerPlatformTrackedResourcePatch PowerPlatformTrackedResourcePatch(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation? location = default)
+        public static PowerPlatformTrackedResourcePatch PowerPlatformTrackedResourcePatch(IDictionary<string, string> tags = default, AzureLocation? location = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new PowerPlatformTrackedResourcePatch(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                default);
+            return new PowerPlatformTrackedResourcePatch(tags ?? new ChangeTrackingDictionary<string, string>(), location, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -170,10 +148,6 @@ namespace Azure.ResourceManager.PowerPlatform.Models
             return new EnterprisePolicyIdentity(systemAssignedIdentityPrincipalId, tenantId, @type, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="identity"> The identity of the EnterprisePolicy. </param>
@@ -183,16 +157,13 @@ namespace Azure.ResourceManager.PowerPlatform.Models
         /// <param name="healthStatus"> The health status of the resource. </param>
         /// <param name="lockboxState"> lockbox configuration. </param>
         /// <param name="networkInjectionVirtualNetworks"> Network injection configuration. </param>
+        /// <param name="systemData"> Metadata pertaining to creation and last modification of the resource. </param>
         /// <returns> A new <see cref="Models.EnterprisePolicyPatch"/> instance for mocking. </returns>
-        public static EnterprisePolicyPatch EnterprisePolicyPatch(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation? location = default, EnterprisePolicyIdentity identity = default, EnterprisePolicyKind? kind = default, string systemId = default, EnterprisePolicyEncryptionProperties encryption = default, EnterprisePolicyHealthStatus? healthStatus = default, EnterprisePolicyOnboardingState? lockboxState = default, IEnumerable<PowerPlatformVirtualNetworkProperties> networkInjectionVirtualNetworks = default)
+        public static EnterprisePolicyPatch EnterprisePolicyPatch(IDictionary<string, string> tags = default, AzureLocation? location = default, EnterprisePolicyIdentity identity = default, EnterprisePolicyKind? kind = default, string systemId = default, EnterprisePolicyEncryptionProperties encryption = default, EnterprisePolicyHealthStatus? healthStatus = default, EnterprisePolicyOnboardingState? lockboxState = default, IEnumerable<PowerPlatformVirtualNetworkProperties> networkInjectionVirtualNetworks = default, SystemData systemData = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new EnterprisePolicyPatch(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 default,
@@ -204,26 +175,18 @@ namespace Azure.ResourceManager.PowerPlatform.Models
                     encryption,
                     networkInjectionVirtualNetworks is null ? default : new PropertiesNetworkInjection((networkInjectionVirtualNetworks ?? new ChangeTrackingList<PowerPlatformVirtualNetworkProperties>()).ToList(), default),
                     healthStatus,
-                    default));
+                    default),
+                systemData);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="privateLinkServiceConnectionState"> A collection of information about the state of the connection between service consumer and provider. </param>
         /// <param name="provisioningState"> The provisioning state of the private endpoint connection resource. </param>
         /// <param name="privateEndpointId"> The resource identifier of the private endpoint. </param>
+        /// <param name="name"> The name of the private endpoint connection. </param>
         /// <returns> A new <see cref="PowerPlatform.PowerPlatformPrivateEndpointConnectionData"/> instance for mocking. </returns>
-        public static PowerPlatformPrivateEndpointConnectionData PowerPlatformPrivateEndpointConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, PowerPlatformPrivateLinkServiceConnectionState privateLinkServiceConnectionState = default, PowerPlatformPrivateEndpointConnectionProvisioningState? provisioningState = default, ResourceIdentifier privateEndpointId = default)
+        public static PowerPlatformPrivateEndpointConnectionData PowerPlatformPrivateEndpointConnectionData(PowerPlatformPrivateLinkServiceConnectionState privateLinkServiceConnectionState = default, PowerPlatformPrivateEndpointConnectionProvisioningState? provisioningState = default, ResourceIdentifier privateEndpointId = default, string name = default)
         {
-            return new PowerPlatformPrivateEndpointConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                privateEndpointId is null && privateLinkServiceConnectionState is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), privateLinkServiceConnectionState, provisioningState, default),
-                default);
+            return new PowerPlatformPrivateEndpointConnectionData(privateEndpointId is null && privateLinkServiceConnectionState is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), privateLinkServiceConnectionState, provisioningState, default), name, default);
         }
 
         /// <summary> A collection of information about the state of the connection between service consumer and provider. </summary>
@@ -236,23 +199,14 @@ namespace Azure.ResourceManager.PowerPlatform.Models
             return new PowerPlatformPrivateLinkServiceConnectionState(status, description, actionsRequired, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="groupId"> The private link resource group id. </param>
         /// <param name="requiredMembers"> The private link resource required member names. </param>
         /// <param name="requiredZoneNames"> The private link resource private link DNS zone name. </param>
+        /// <param name="name"> The name of the private link resource. </param>
         /// <returns> A new <see cref="PowerPlatform.PowerPlatformPrivateLinkResourceData"/> instance for mocking. </returns>
-        public static PowerPlatformPrivateLinkResourceData PowerPlatformPrivateLinkResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string groupId = default, IEnumerable<string> requiredMembers = default, IEnumerable<string> requiredZoneNames = default)
+        public static PowerPlatformPrivateLinkResourceData PowerPlatformPrivateLinkResourceData(string groupId = default, IEnumerable<string> requiredMembers = default, IEnumerable<string> requiredZoneNames = default, string name = default)
         {
-            return new PowerPlatformPrivateLinkResourceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                groupId is null && requiredMembers is null && requiredZoneNames is null ? default : new PowerPlatformPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default),
-                default);
+            return new PowerPlatformPrivateLinkResourceData(groupId is null && requiredMembers is null && requiredZoneNames is null ? default : new PowerPlatformPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default), name, default);
         }
     }
 }

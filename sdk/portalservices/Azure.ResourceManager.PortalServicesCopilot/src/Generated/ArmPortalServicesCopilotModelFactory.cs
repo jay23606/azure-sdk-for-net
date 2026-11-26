@@ -7,8 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
-using Azure.ResourceManager.Models;
 using Azure.ResourceManager.PortalServicesCopilot;
 
 namespace Azure.ResourceManager.PortalServicesCopilot.Models
@@ -18,21 +16,12 @@ namespace Azure.ResourceManager.PortalServicesCopilot.Models
     {
 
         /// <summary> The copilot settings tenant resource definition. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The default copilot settings, applying to entire tenant. </param>
         /// <returns> A new <see cref="PortalServicesCopilot.PortalServicesCopilotSettingData"/> instance for mocking. </returns>
-        public static PortalServicesCopilotSettingData PortalServicesCopilotSettingData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, PortalServicesCopilotSettingsProperties properties = default)
+        public static PortalServicesCopilotSettingData PortalServicesCopilotSettingData(PortalServicesCopilotSettingsProperties properties = default, string name = default)
         {
-            return new PortalServicesCopilotSettingData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new PortalServicesCopilotSettingData(properties, name, default);
         }
 
         /// <summary> The Copilot Settings properties. </summary>

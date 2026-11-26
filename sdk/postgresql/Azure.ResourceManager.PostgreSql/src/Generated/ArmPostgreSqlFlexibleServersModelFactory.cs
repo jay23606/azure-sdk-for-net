@@ -370,6 +370,16 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
                 default);
         }
 
+        /// <param name="groupIds"> The group ids for the private endpoint resource. </param>
+        /// <param name="connectionState"> A collection of information about the state of the connection between service consumer and provider. </param>
+        /// <param name="provisioningState"> The provisioning state of the private endpoint connection resource. </param>
+        /// <param name="privateEndpointId"> The resource identifier of the private endpoint. </param>
+        /// <returns> A new <see cref="FlexibleServers.PostgreSqlFlexibleServersPrivateEndpointConnectionData"/> instance for mocking. </returns>
+        public static PostgreSqlFlexibleServersPrivateEndpointConnectionData PostgreSqlFlexibleServersPrivateEndpointConnectionData(IEnumerable<string> groupIds, PostgreSqlFlexibleServersPrivateLinkServiceConnectionState connectionState, PostgreSqlFlexibleServersPrivateEndpointConnectionProvisioningState? provisioningState, ResourceIdentifier privateEndpointId = default)
+        {
+            return new PostgreSqlFlexibleServersPrivateEndpointConnectionData(groupIds is null && privateEndpointId is null && connectionState is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties((groupIds ?? new ChangeTrackingList<string>()).ToList(), privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), connectionState, provisioningState, default), default);
+        }
+
         /// <summary> A collection of information about the state of the connection between service consumer and provider. </summary>
         /// <param name="status"> Indicates whether the connection has been Approved/Rejected/Removed by the owner of the service. </param>
         /// <param name="description"> The reason for approval/rejection of the connection. </param>
@@ -493,10 +503,6 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
             return new StartMajorVersionUpgradePrecheckResult(name, createOn, status, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="value"> Value of the configuration (also known as server parameter). Required to update the value assigned to a specific modifiable configuration. </param>
         /// <param name="description"> Description of the configuration (also known as server parameter). </param>
         /// <param name="defaultValue"> Value assigned by default to the configuration (also known as server parameter). </param>
@@ -508,102 +514,70 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
         /// <param name="isConfigPendingRestart"> Indicates if the value assigned to the configuration (also known as server parameter) is pending a server restart for it to take effect. </param>
         /// <param name="unit"> Units in which the configuration (also known as server parameter) value is expressed. </param>
         /// <param name="documentationLink"> Link pointing to the documentation of the configuration (also known as server parameter). </param>
+        /// <param name="name"> Name of the configuration (also known as server parameter). </param>
         /// <returns> A new <see cref="FlexibleServers.PostgreSqlFlexibleServerConfigurationData"/> instance for mocking. </returns>
-        public static PostgreSqlFlexibleServerConfigurationData PostgreSqlFlexibleServerConfigurationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string value = default, string description = default, string defaultValue = default, PostgreSqlFlexibleServerConfigurationDataType? dataType = default, string allowedValues = default, string source = default, bool? isDynamicConfig = default, bool? isReadOnly = default, bool? isConfigPendingRestart = default, string unit = default, string documentationLink = default)
+        public static PostgreSqlFlexibleServerConfigurationData PostgreSqlFlexibleServerConfigurationData(string value = default, string description = default, string defaultValue = default, PostgreSqlFlexibleServerConfigurationDataType? dataType = default, string allowedValues = default, string source = default, bool? isDynamicConfig = default, bool? isReadOnly = default, bool? isConfigPendingRestart = default, string unit = default, string documentationLink = default, string name = default)
         {
-            return new PostgreSqlFlexibleServerConfigurationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                value is null && description is null && defaultValue is null && dataType is null && allowedValues is null && source is null && isDynamicConfig is null && isReadOnly is null && isConfigPendingRestart is null && unit is null && documentationLink is null ? default : new ConfigurationProperties(
-                    value,
-                    description,
-                    defaultValue,
-                    dataType,
-                    allowedValues,
-                    source,
-                    isDynamicConfig,
-                    isReadOnly,
-                    isConfigPendingRestart,
-                    unit,
-                    documentationLink,
-                    default),
-                default);
+            return new PostgreSqlFlexibleServerConfigurationData(value is null && description is null && defaultValue is null && dataType is null && allowedValues is null && source is null && isDynamicConfig is null && isReadOnly is null && isConfigPendingRestart is null && unit is null && documentationLink is null ? default : new ConfigurationProperties(
+                value,
+                description,
+                defaultValue,
+                dataType,
+                allowedValues,
+                source,
+                isDynamicConfig,
+                isReadOnly,
+                isConfigPendingRestart,
+                unit,
+                documentationLink,
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="charset"> Character set of the database. </param>
+        /// <param name="collation"> Collation of the database. </param>
+        /// <param name="name"> Name of the database (case-sensitive). Exact database names can be retrieved by getting the list of all existing databases in a server. </param>
+        /// <returns> A new <see cref="FlexibleServers.PostgreSqlFlexibleServerDatabaseData"/> instance for mocking. </returns>
+        public static PostgreSqlFlexibleServerDatabaseData PostgreSqlFlexibleServerDatabaseData(string charset, string collation, string name)
+        {
+            return new PostgreSqlFlexibleServerDatabaseData(charset is null && collation is null ? default : new DatabaseProperties(charset, collation, default), name, default);
+        }
+
         /// <param name="startIPAddress"> IP address defining the start of the range of addresses of a firewall rule. Must be expressed in IPv4 format. </param>
         /// <param name="endIPAddress"> IP address defining the end of the range of addresses of a firewall rule. Must be expressed in IPv4 format. </param>
+        /// <param name="name"> Name of the firewall rule. </param>
         /// <returns> A new <see cref="FlexibleServers.PostgreSqlFlexibleServerFirewallRuleData"/> instance for mocking. </returns>
-        public static PostgreSqlFlexibleServerFirewallRuleData PostgreSqlFlexibleServerFirewallRuleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IPAddress startIPAddress = default, IPAddress endIPAddress = default)
+        public static PostgreSqlFlexibleServerFirewallRuleData PostgreSqlFlexibleServerFirewallRuleData(IPAddress startIPAddress = default, IPAddress endIPAddress = default, string name = default)
         {
-            return new PostgreSqlFlexibleServerFirewallRuleData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                startIPAddress is null && endIPAddress is null ? default : new FirewallRuleProperties(startIPAddress, endIPAddress, default),
-                default);
+            return new PostgreSqlFlexibleServerFirewallRuleData(startIPAddress is null && endIPAddress is null ? default : new FirewallRuleProperties(startIPAddress, endIPAddress, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="groupId"> The private link resource group id. </param>
         /// <param name="requiredMembers"> The private link resource required member names. </param>
         /// <param name="requiredZoneNames"> The private link resource private link DNS zone name. </param>
+        /// <param name="name"> The name of the private link resource. </param>
         /// <returns> A new <see cref="FlexibleServers.PostgreSqlFlexibleServersPrivateLinkResourceData"/> instance for mocking. </returns>
-        public static PostgreSqlFlexibleServersPrivateLinkResourceData PostgreSqlFlexibleServersPrivateLinkResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string groupId = default, IEnumerable<string> requiredMembers = default, IEnumerable<string> requiredZoneNames = default)
+        public static PostgreSqlFlexibleServersPrivateLinkResourceData PostgreSqlFlexibleServersPrivateLinkResourceData(string groupId = default, IEnumerable<string> requiredMembers = default, IEnumerable<string> requiredZoneNames = default, string name = default)
         {
-            return new PostgreSqlFlexibleServersPrivateLinkResourceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                groupId is null && requiredMembers is null && requiredZoneNames is null ? default : new PostgreSqlFlexibleServersPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default),
-                default);
+            return new PostgreSqlFlexibleServersPrivateLinkResourceData(groupId is null && requiredMembers is null && requiredZoneNames is null ? default : new PostgreSqlFlexibleServersPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="endpointType"> Type of endpoint for the virtual endpoints. </param>
         /// <param name="members"> List of servers that one of the virtual endpoints can refer to. </param>
         /// <param name="virtualEndpoints"> List of virtual endpoints for a server. </param>
+        /// <param name="name"> Base name of the virtual endpoints. </param>
         /// <returns> A new <see cref="FlexibleServers.VirtualEndpointResourceData"/> instance for mocking. </returns>
-        public static VirtualEndpointResourceData VirtualEndpointResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, VirtualEndpointType? endpointType = default, IEnumerable<string> members = default, IEnumerable<string> virtualEndpoints = default)
+        public static VirtualEndpointResourceData VirtualEndpointResourceData(VirtualEndpointType? endpointType = default, IEnumerable<string> members = default, IEnumerable<string> virtualEndpoints = default, string name = default)
         {
-            return new VirtualEndpointResourceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                endpointType is null && members is null && virtualEndpoints is null ? default : new VirtualEndpointResourceProperties(endpointType, (members ?? new ChangeTrackingList<string>()).ToList(), (virtualEndpoints ?? new ChangeTrackingList<string>()).ToList(), default),
-                default);
+            return new VirtualEndpointResourceData(endpointType is null && members is null && virtualEndpoints is null ? default : new VirtualEndpointResourceProperties(endpointType, (members ?? new ChangeTrackingList<string>()).ToList(), (virtualEndpoints ?? new ChangeTrackingList<string>()).ToList(), default), name, default);
         }
 
         /// <summary> Maintenance event resource for a PostgreSQL flexible server. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the MaintenanceEventResource. </param>
         /// <returns> A new <see cref="FlexibleServers.MaintenanceEventData"/> instance for mocking. </returns>
-        public static MaintenanceEventData MaintenanceEventData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, MaintenanceEventProperties properties = default)
+        public static MaintenanceEventData MaintenanceEventData(MaintenanceEventProperties properties = default, string name = default)
         {
-            return new MaintenanceEventData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new MaintenanceEventData(properties, name, default);
         }
 
         /// <summary> Properties of a maintenance event resource. </summary>
@@ -669,21 +643,12 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
         }
 
         /// <summary> Major version upgrade precheck resource for a PostgreSQL flexible server. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the MajorVersionUpgradePrecheckResource. </param>
         /// <returns> A new <see cref="FlexibleServers.MajorVersionUpgradePrecheckData"/> instance for mocking. </returns>
-        public static MajorVersionUpgradePrecheckData MajorVersionUpgradePrecheckData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, MajorVersionUpgradePrecheckProperties properties = default)
+        public static MajorVersionUpgradePrecheckData MajorVersionUpgradePrecheckData(MajorVersionUpgradePrecheckProperties properties = default, string name = default)
         {
-            return new MajorVersionUpgradePrecheckData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new MajorVersionUpgradePrecheckData(properties, name, default);
         }
 
         /// <summary> Major version upgrade precheck resource with validation results. </summary>
@@ -754,24 +719,15 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="principalType"> Type of Microsoft Entra principal to which the server administrator is associated. </param>
         /// <param name="principalName"> Name of the Microsoft Entra principal. </param>
         /// <param name="objectId"> Object identifier of the Microsoft Entra principal. </param>
         /// <param name="tenantId"> Identifier of the tenant in which the Microsoft Entra principal exists. </param>
+        /// <param name="name"> Object identifier of the Microsoft Entra principal. </param>
         /// <returns> A new <see cref="FlexibleServers.PostgreSqlFlexibleServerMicrosoftEntraAdministratorData"/> instance for mocking. </returns>
-        public static PostgreSqlFlexibleServerMicrosoftEntraAdministratorData PostgreSqlFlexibleServerMicrosoftEntraAdministratorData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, PostgreSqlFlexibleServerPrincipalType? principalType = default, string principalName = default, Guid? objectId = default, Guid? tenantId = default)
+        public static PostgreSqlFlexibleServerMicrosoftEntraAdministratorData PostgreSqlFlexibleServerMicrosoftEntraAdministratorData(PostgreSqlFlexibleServerPrincipalType? principalType = default, string principalName = default, Guid? objectId = default, Guid? tenantId = default, string name = default)
         {
-            return new PostgreSqlFlexibleServerMicrosoftEntraAdministratorData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                principalType is null && principalName is null && objectId is null && tenantId is null ? default : new AdministratorMicrosoftEntraProperties(principalType, principalName, objectId, tenantId, default),
-                default);
+            return new PostgreSqlFlexibleServerMicrosoftEntraAdministratorData(principalType is null && principalName is null && objectId is null && tenantId is null ? default : new AdministratorMicrosoftEntraProperties(principalType, principalName, objectId, tenantId, default), name, default);
         }
 
         /// <param name="principalType"> Type of Microsoft Entra principal to which the server administrator is associated. </param>
@@ -1001,31 +957,21 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
                 serverCount);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="createdOn"> Creation timestamp of the log file. </param>
         /// <param name="lastModifiedOn"> Last modified timestamp of the log file. </param>
         /// <param name="sizeInKb"> Size (in KB) of the log file. </param>
         /// <param name="typePropertiesType"> Type of log file. Can be 'ServerLogs' or 'UpgradeLogs'. </param>
         /// <param name="uri"> URL to download the log file from. </param>
         /// <returns> A new <see cref="Models.PostgreSqlFlexibleServerLogFile"/> instance for mocking. </returns>
-        public static PostgreSqlFlexibleServerLogFile PostgreSqlFlexibleServerLogFile(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DateTimeOffset? createdOn = default, DateTimeOffset? lastModifiedOn = default, long? sizeInKb = default, string typePropertiesType = default, Uri uri = default)
+        public static PostgreSqlFlexibleServerLogFile PostgreSqlFlexibleServerLogFile(DateTimeOffset? createdOn = default, DateTimeOffset? lastModifiedOn = default, long? sizeInKb = default, string typePropertiesType = default, Uri uri = default)
         {
-            return new PostgreSqlFlexibleServerLogFile(
-                id,
-                name,
-                resourceType,
-                systemData,
-                createdOn is null && lastModifiedOn is null && sizeInKb is null && typePropertiesType is null && uri is null ? default : new CapturedLogProperties(
-                    createdOn,
-                    lastModifiedOn,
-                    sizeInKb,
-                    typePropertiesType,
-                    uri,
-                    default),
-                default);
+            return new PostgreSqlFlexibleServerLogFile(createdOn is null && lastModifiedOn is null && sizeInKb is null && typePropertiesType is null && uri is null ? default : new CapturedLogProperties(
+                createdOn,
+                lastModifiedOn,
+                sizeInKb,
+                typePropertiesType,
+                uri,
+                default), default);
         }
 
         /// <param name="backupName"> Backup Name for the current backup. </param>
@@ -1094,10 +1040,6 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
                 default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="datasourceSizeInBytes"> Size of datasource in bytes. </param>
         /// <param name="dataTransferredInBytes"> Data transferred in bytes. </param>
         /// <param name="backupName"> Name of Backup operation. </param>
@@ -1108,87 +1050,51 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
         /// <param name="percentComplete"> Percentage completed. </param>
         /// <param name="errorCode"> Error code. </param>
         /// <param name="errorMessage"> Error message. </param>
+        /// <param name="name"> The name of the backup. </param>
         /// <returns> A new <see cref="FlexibleServers.PostgreSqlLtrServerBackupOperationData"/> instance for mocking. </returns>
-        public static PostgreSqlLtrServerBackupOperationData PostgreSqlLtrServerBackupOperationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, long? datasourceSizeInBytes = default, long? dataTransferredInBytes = default, string backupName = default, string backupMetadata = default, PostgreSqlExecutionStatus? status = default, DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, double? percentComplete = default, string errorCode = default, string errorMessage = default)
+        public static PostgreSqlLtrServerBackupOperationData PostgreSqlLtrServerBackupOperationData(long? datasourceSizeInBytes = default, long? dataTransferredInBytes = default, string backupName = default, string backupMetadata = default, PostgreSqlExecutionStatus? status = default, DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, double? percentComplete = default, string errorCode = default, string errorMessage = default, string name = default)
         {
-            return new PostgreSqlLtrServerBackupOperationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                datasourceSizeInBytes is null && dataTransferredInBytes is null && backupName is null && backupMetadata is null && status is null && startOn is null && endOn is null && percentComplete is null && errorCode is null && errorMessage is null ? default : new LtrBackupOperationResponseProperties(
-                    datasourceSizeInBytes,
-                    dataTransferredInBytes,
-                    backupName,
-                    backupMetadata,
-                    status.GetValueOrDefault(),
-                    startOn.GetValueOrDefault(),
-                    endOn,
-                    percentComplete,
-                    errorCode,
-                    errorMessage,
-                    default),
-                default);
+            return new PostgreSqlLtrServerBackupOperationData(datasourceSizeInBytes is null && dataTransferredInBytes is null && backupName is null && backupMetadata is null && status is null && startOn is null && endOn is null && percentComplete is null && errorCode is null && errorMessage is null ? default : new LtrBackupOperationResponseProperties(
+                datasourceSizeInBytes,
+                dataTransferredInBytes,
+                backupName,
+                backupMetadata,
+                status.GetValueOrDefault(),
+                startOn.GetValueOrDefault(),
+                endOn,
+                percentComplete,
+                errorCode,
+                errorMessage,
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="state"> Specifies the state of the advanced threat protection, whether it is enabled, disabled, or a state has not been applied yet on the server. </param>
         /// <param name="createdOn"> Specifies the creation time (UTC) of the policy. </param>
+        /// <param name="name"> Name of the advanced threat protection settings. </param>
         /// <returns> A new <see cref="FlexibleServers.ServerThreatProtectionSettingsModelData"/> instance for mocking. </returns>
-        public static ServerThreatProtectionSettingsModelData ServerThreatProtectionSettingsModelData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ThreatProtectionState? state = default, DateTimeOffset? createdOn = default)
+        public static ServerThreatProtectionSettingsModelData ServerThreatProtectionSettingsModelData(ThreatProtectionState? state = default, DateTimeOffset? createdOn = default, ThreatProtectionName name = default)
         {
-            return new ServerThreatProtectionSettingsModelData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                state is null && createdOn is null ? default : new AdvancedThreatProtectionSettingsProperties(state.GetValueOrDefault(), createdOn, default),
-                default);
+            return new ServerThreatProtectionSettingsModelData(state is null && createdOn is null ? default : new AdvancedThreatProtectionSettingsProperties(state.GetValueOrDefault(), createdOn, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="backupType"> Type of backup. </param>
         /// <param name="completedOn"> Time(ISO8601 format) at which the backup was completed. </param>
         /// <param name="source"> Source of the backup. </param>
+        /// <param name="name"> Name of the backup. </param>
         /// <returns> A new <see cref="FlexibleServers.PostgreSqlFlexibleServerBackupData"/> instance for mocking. </returns>
-        public static PostgreSqlFlexibleServerBackupData PostgreSqlFlexibleServerBackupData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, PostgreSqlFlexibleServerBackupOrigin? backupType = default, DateTimeOffset? completedOn = default, string source = default)
+        public static PostgreSqlFlexibleServerBackupData PostgreSqlFlexibleServerBackupData(PostgreSqlFlexibleServerBackupOrigin? backupType = default, DateTimeOffset? completedOn = default, string source = default, string name = default)
         {
-            return new PostgreSqlFlexibleServerBackupData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                backupType is null && completedOn is null && source is null ? default : new BackupAutomaticAndOnDemandProperties(backupType, completedOn, source, default),
-                default);
+            return new PostgreSqlFlexibleServerBackupData(backupType is null && completedOn is null && source is null ? default : new BackupAutomaticAndOnDemandProperties(backupType, completedOn, source, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tuningOptionsState"> State of the tuning option. </param>
+        /// <param name="name"> The name of the tuning option. </param>
         /// <returns> A new <see cref="FlexibleServers.PostgreSqlFlexibleServerTuningOptionData"/> instance for mocking. </returns>
-        public static PostgreSqlFlexibleServerTuningOptionData PostgreSqlFlexibleServerTuningOptionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string tuningOptionsState)
+        public static PostgreSqlFlexibleServerTuningOptionData PostgreSqlFlexibleServerTuningOptionData(string tuningOptionsState, PostgreSqlFlexibleServerTuningOptionType name)
         {
-            return new PostgreSqlFlexibleServerTuningOptionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tuningOptionsState is null ? default : new TuningOptionsProperties(tuningOptionsState, default),
-                default);
+            return new PostgreSqlFlexibleServerTuningOptionData(tuningOptionsState is null ? default : new TuningOptionsProperties(tuningOptionsState, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="kind"> Always empty. </param>
         /// <param name="initialRecommendedOn"> Creation time (UTC) of this recommendation. </param>
         /// <param name="lastRecommendedOn"> Last time (UTC) that this recommendation was produced. </param>
@@ -1202,28 +1108,21 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
         /// <param name="estimatedImpact"> Estimated impact of this recommended action. </param>
         /// <param name="details"> Recommendation details for the recommended action. </param>
         /// <returns> A new <see cref="Models.ObjectRecommendation"/> instance for mocking. </returns>
-        public static ObjectRecommendation ObjectRecommendation(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string kind = default, DateTimeOffset? initialRecommendedOn = default, DateTimeOffset? lastRecommendedOn = default, int? timesRecommended = default, IEnumerable<long> improvedQueryIds = default, string recommendationReason = default, string currentState = default, PostgreSqlFlexibleServerRecommendationType? recommendationType = default, ObjectRecommendationImplementationDetails implementationDetails = default, ObjectRecommendationAnalyzedWorkload analyzedWorkload = default, IEnumerable<RecommendationImpactRecord> estimatedImpact = default, ObjectRecommendationDetails details = default)
+        public static ObjectRecommendation ObjectRecommendation(string kind = default, DateTimeOffset? initialRecommendedOn = default, DateTimeOffset? lastRecommendedOn = default, int? timesRecommended = default, IEnumerable<long> improvedQueryIds = default, string recommendationReason = default, string currentState = default, PostgreSqlFlexibleServerRecommendationType? recommendationType = default, ObjectRecommendationImplementationDetails implementationDetails = default, ObjectRecommendationAnalyzedWorkload analyzedWorkload = default, IEnumerable<RecommendationImpactRecord> estimatedImpact = default, ObjectRecommendationDetails details = default)
         {
-            return new ObjectRecommendation(
-                id,
-                name,
-                resourceType,
-                systemData,
-                kind,
-                initialRecommendedOn is null && lastRecommendedOn is null && timesRecommended is null && improvedQueryIds is null && recommendationReason is null && currentState is null && recommendationType is null && implementationDetails is null && analyzedWorkload is null && estimatedImpact is null && details is null ? default : new ObjectRecommendationProperties(
-                    initialRecommendedOn,
-                    lastRecommendedOn,
-                    timesRecommended,
-                    (improvedQueryIds ?? new ChangeTrackingList<long>()).ToList(),
-                    recommendationReason,
-                    currentState,
-                    recommendationType,
-                    implementationDetails,
-                    analyzedWorkload,
-                    (estimatedImpact ?? new ChangeTrackingList<RecommendationImpactRecord>()).ToList(),
-                    details,
-                    default),
-                default);
+            return new ObjectRecommendation(kind, initialRecommendedOn is null && lastRecommendedOn is null && timesRecommended is null && improvedQueryIds is null && recommendationReason is null && currentState is null && recommendationType is null && implementationDetails is null && analyzedWorkload is null && estimatedImpact is null && details is null ? default : new ObjectRecommendationProperties(
+                initialRecommendedOn,
+                lastRecommendedOn,
+                timesRecommended,
+                (improvedQueryIds ?? new ChangeTrackingList<long>()).ToList(),
+                recommendationReason,
+                currentState,
+                recommendationType,
+                implementationDetails,
+                analyzedWorkload,
+                (estimatedImpact ?? new ChangeTrackingList<RecommendationImpactRecord>()).ToList(),
+                details,
+                default), default);
         }
 
         /// <summary> Implementation details for the recommended action. </summary>
@@ -1559,6 +1458,156 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
                 default);
         }
 
+        /// <summary> Server administrator associated to a Microsoft Entra principal. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Object identifier of the Microsoft Entra principal. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="principalType"> Type of Microsoft Entra principal to which the server administrator is associated. </param>
+        /// <param name="principalName"> Name of the Microsoft Entra principal. </param>
+        /// <param name="objectId"> Object identifier of the Microsoft Entra principal. </param>
+        /// <param name="tenantId"> Identifier of the tenant in which the Microsoft Entra principal exists. </param>
+        /// <returns> A new <see cref="FlexibleServers.PostgreSqlFlexibleServerMicrosoftEntraAdministratorData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static PostgreSqlFlexibleServerMicrosoftEntraAdministratorData PostgreSqlFlexibleServerMicrosoftEntraAdministratorData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, PostgreSqlFlexibleServerPrincipalType? principalType, string principalName, Guid? objectId, Guid? tenantId)
+        {
+            return new PostgreSqlFlexibleServerMicrosoftEntraAdministratorData(principalType is null && principalName is null && objectId is null && tenantId is null ? default : new AdministratorMicrosoftEntraProperties(principalType, principalName, objectId, tenantId, default), name, default);
+        }
+
+        /// <summary> Advanced threat protection settings of the server. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="state"> Specifies the state of the advanced threat protection, whether it is enabled, disabled, or a state has not been applied yet on the server. </param>
+        /// <param name="createdOn"> Specifies the creation time (UTC) of the policy. </param>
+        /// <returns> A new <see cref="FlexibleServers.ServerThreatProtectionSettingsModelData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ServerThreatProtectionSettingsModelData ServerThreatProtectionSettingsModelData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ThreatProtectionState? state, DateTimeOffset? createdOn)
+        {
+            return new ServerThreatProtectionSettingsModelData(state is null && createdOn is null ? default : new AdvancedThreatProtectionSettingsProperties(state.GetValueOrDefault(), createdOn, default), default, default);
+        }
+
+        /// <summary> Properties of a backup. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the backup. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="backupType"> Type of backup. </param>
+        /// <param name="completedOn"> Time(ISO8601 format) at which the backup was completed. </param>
+        /// <param name="source"> Source of the backup. </param>
+        /// <returns> A new <see cref="FlexibleServers.PostgreSqlFlexibleServerBackupData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static PostgreSqlFlexibleServerBackupData PostgreSqlFlexibleServerBackupData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, PostgreSqlFlexibleServerBackupOrigin? backupType, DateTimeOffset? completedOn, string source)
+        {
+            return new PostgreSqlFlexibleServerBackupData(backupType is null && completedOn is null && source is null ? default : new BackupAutomaticAndOnDemandProperties(backupType, completedOn, source, default), name, default);
+        }
+
+        /// <summary> Configuration (also known as server parameter). </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the configuration (also known as server parameter). </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="value"> Value of the configuration (also known as server parameter). Required to update the value assigned to a specific modifiable configuration. </param>
+        /// <param name="description"> Description of the configuration (also known as server parameter). </param>
+        /// <param name="defaultValue"> Value assigned by default to the configuration (also known as server parameter). </param>
+        /// <param name="dataType"> Data type of the configuration (also known as server parameter). </param>
+        /// <param name="allowedValues"> Allowed values of the configuration (also known as server parameter). </param>
+        /// <param name="source"> Source of the value assigned to the configuration (also known as server parameter). Required to update the value assigned to a specific modifiable configuration. </param>
+        /// <param name="isDynamicConfig"> Indicates if it's a dynamic (true) or static (false) configuration (also known as server parameter). Static server parameters require a server restart after changing the value assigned to them, for the change to take effect. Dynamic server parameters do not require a server restart after changing the value assigned to them, for the change to take effect. </param>
+        /// <param name="isReadOnly"> Indicates if it's a read-only (true) or modifiable (false) configuration (also known as server parameter). </param>
+        /// <param name="isConfigPendingRestart"> Indicates if the value assigned to the configuration (also known as server parameter) is pending a server restart for it to take effect. </param>
+        /// <param name="unit"> Units in which the configuration (also known as server parameter) value is expressed. </param>
+        /// <param name="documentationLink"> Link pointing to the documentation of the configuration (also known as server parameter). </param>
+        /// <returns> A new <see cref="FlexibleServers.PostgreSqlFlexibleServerConfigurationData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static PostgreSqlFlexibleServerConfigurationData PostgreSqlFlexibleServerConfigurationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string value, string description, string defaultValue, PostgreSqlFlexibleServerConfigurationDataType? dataType, string allowedValues, string source, bool? isDynamicConfig, bool? isReadOnly, bool? isConfigPendingRestart, string unit, string documentationLink)
+        {
+            return new PostgreSqlFlexibleServerConfigurationData(value is null && description is null && defaultValue is null && dataType is null && allowedValues is null && source is null && isDynamicConfig is null && isReadOnly is null && isConfigPendingRestart is null && unit is null && documentationLink is null ? default : new ConfigurationProperties(
+                value,
+                description,
+                defaultValue,
+                dataType,
+                allowedValues,
+                source,
+                isDynamicConfig,
+                isReadOnly,
+                isConfigPendingRestart,
+                unit,
+                documentationLink,
+                default), name, default);
+        }
+
+        /// <summary> Firewall rule. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the firewall rule. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="startIPAddress"> IP address defining the start of the range of addresses of a firewall rule. Must be expressed in IPv4 format. </param>
+        /// <param name="endIPAddress"> IP address defining the end of the range of addresses of a firewall rule. Must be expressed in IPv4 format. </param>
+        /// <returns> A new <see cref="FlexibleServers.PostgreSqlFlexibleServerFirewallRuleData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static PostgreSqlFlexibleServerFirewallRuleData PostgreSqlFlexibleServerFirewallRuleData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IPAddress startIPAddress, IPAddress endIPAddress)
+        {
+            return new PostgreSqlFlexibleServerFirewallRuleData(startIPAddress is null && endIPAddress is null ? default : new FirewallRuleProperties(startIPAddress, endIPAddress, default), name, default);
+        }
+
+        /// <summary> Log file. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="createdOn"> Creation timestamp of the log file. </param>
+        /// <param name="lastModifiedOn"> Last modified timestamp of the log file. </param>
+        /// <param name="sizeInKb"> Size (in KB) of the log file. </param>
+        /// <param name="typePropertiesType"> Type of log file. Can be 'ServerLogs' or 'UpgradeLogs'. </param>
+        /// <param name="uri"> URL to download the log file from. </param>
+        /// <returns> A new <see cref="Models.PostgreSqlFlexibleServerLogFile"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static PostgreSqlFlexibleServerLogFile PostgreSqlFlexibleServerLogFile(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DateTimeOffset? createdOn, DateTimeOffset? lastModifiedOn, long? sizeInKb, string typePropertiesType, Uri uri)
+        {
+            return new PostgreSqlFlexibleServerLogFile(createdOn is null && lastModifiedOn is null && sizeInKb is null && typePropertiesType is null && uri is null ? default : new CapturedLogProperties(
+                createdOn,
+                lastModifiedOn,
+                sizeInKb,
+                typePropertiesType,
+                uri,
+                default), default);
+        }
+
+        /// <summary> Response for the LTR backup Operation API call. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the backup. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="datasourceSizeInBytes"> Size of datasource in bytes. </param>
+        /// <param name="dataTransferredInBytes"> Data transferred in bytes. </param>
+        /// <param name="backupName"> Name of Backup operation. </param>
+        /// <param name="backupMetadata"> Metadata to be stored in RP. Store everything that will be required to perform a successful restore using this Recovery point. e.g. Versions, DataFormat etc. </param>
+        /// <param name="status"> Service-set extensible enum indicating the status of operation. </param>
+        /// <param name="startOn"></param>
+        /// <param name="endOn"></param>
+        /// <param name="percentComplete"> Percentage completed. </param>
+        /// <param name="errorCode"> Error code. </param>
+        /// <param name="errorMessage"> Error message. </param>
+        /// <returns> A new <see cref="FlexibleServers.PostgreSqlLtrServerBackupOperationData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static PostgreSqlLtrServerBackupOperationData PostgreSqlLtrServerBackupOperationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, long? datasourceSizeInBytes, long? dataTransferredInBytes, string backupName, string backupMetadata, PostgreSqlExecutionStatus? status, DateTimeOffset? startOn, DateTimeOffset? endOn, double? percentComplete, string errorCode, string errorMessage)
+        {
+            return new PostgreSqlLtrServerBackupOperationData(datasourceSizeInBytes is null && dataTransferredInBytes is null && backupName is null && backupMetadata is null && status is null && percentComplete is null && errorCode is null && errorMessage is null ? default : new LtrBackupOperationResponseProperties(
+                datasourceSizeInBytes,
+                dataTransferredInBytes,
+                backupName,
+                backupMetadata,
+                status.GetValueOrDefault(),
+                default,
+                default,
+                percentComplete,
+                errorCode,
+                errorMessage,
+                default), name, default);
+        }
+
         /// <summary> Properties of a migration. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
@@ -1630,6 +1679,72 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
                     (dbsToCancelMigrationOn ?? new ChangeTrackingList<string>()).ToList(),
                     default),
                 default);
+        }
+
+        /// <summary> A private link resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the private link resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="groupId"> The private link resource group id. </param>
+        /// <param name="requiredMembers"> The private link resource required member names. </param>
+        /// <param name="requiredZoneNames"> The private link resource private link DNS zone name. </param>
+        /// <returns> A new <see cref="FlexibleServers.PostgreSqlFlexibleServersPrivateLinkResourceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static PostgreSqlFlexibleServersPrivateLinkResourceData PostgreSqlFlexibleServersPrivateLinkResourceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string groupId, IEnumerable<string> requiredMembers, IEnumerable<string> requiredZoneNames)
+        {
+            return new PostgreSqlFlexibleServersPrivateLinkResourceData(groupId is null && requiredMembers is null && requiredZoneNames is null ? default : new PostgreSqlFlexibleServersPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default), name, default);
+        }
+
+        /// <summary> Object recommendation properties. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="kind"> Always empty. </param>
+        /// <param name="initialRecommendedOn"> Creation time (UTC) of this recommendation. </param>
+        /// <param name="lastRecommendedOn"> Last time (UTC) that this recommendation was produced. </param>
+        /// <param name="timesRecommended"> Number of times this recommendation has been produced. </param>
+        /// <param name="improvedQueryIds"> List of identifiers for all queries identified as targets for improvement if the recommendation is applied. The list is only populated for CREATE INDEX recommendations. </param>
+        /// <param name="recommendationReason"> Reason for this recommendation. </param>
+        /// <param name="currentState"> Current state. </param>
+        /// <param name="recommendationType"> Type for this recommendation. </param>
+        /// <param name="implementationDetails"> Implementation details for the recommended action. </param>
+        /// <param name="analyzedWorkload"> Workload information for the recommended action. </param>
+        /// <param name="estimatedImpact"> Estimated impact of this recommended action. </param>
+        /// <param name="details"> Recommendation details for the recommended action. </param>
+        /// <returns> A new <see cref="Models.ObjectRecommendation"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ObjectRecommendation ObjectRecommendation(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, DateTimeOffset? initialRecommendedOn, DateTimeOffset? lastRecommendedOn, int? timesRecommended, IEnumerable<long> improvedQueryIds, string recommendationReason, string currentState, PostgreSqlFlexibleServerRecommendationType? recommendationType, ObjectRecommendationImplementationDetails implementationDetails, ObjectRecommendationAnalyzedWorkload analyzedWorkload, IEnumerable<RecommendationImpactRecord> estimatedImpact, ObjectRecommendationDetails details)
+        {
+            return new ObjectRecommendation(kind, initialRecommendedOn is null && lastRecommendedOn is null && timesRecommended is null && improvedQueryIds is null && recommendationReason is null && currentState is null && recommendationType is null && implementationDetails is null && analyzedWorkload is null && estimatedImpact is null && details is null ? default : new ObjectRecommendationProperties(
+                initialRecommendedOn,
+                lastRecommendedOn,
+                timesRecommended,
+                (improvedQueryIds ?? new ChangeTrackingList<long>()).ToList(),
+                recommendationReason,
+                currentState,
+                recommendationType,
+                implementationDetails,
+                analyzedWorkload,
+                (estimatedImpact ?? new ChangeTrackingList<RecommendationImpactRecord>()).ToList(),
+                details,
+                default), default);
+        }
+
+        /// <summary> Pair of virtual endpoints for a server. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Base name of the virtual endpoints. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="endpointType"> Type of endpoint for the virtual endpoints. </param>
+        /// <param name="members"> List of servers that one of the virtual endpoints can refer to. </param>
+        /// <param name="virtualEndpoints"> List of virtual endpoints for a server. </param>
+        /// <returns> A new <see cref="FlexibleServers.VirtualEndpointResourceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static VirtualEndpointResourceData VirtualEndpointResourceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, VirtualEndpointType? endpointType, IEnumerable<string> members, IEnumerable<string> virtualEndpoints)
+        {
+            return new VirtualEndpointResourceData(endpointType is null && members is null && virtualEndpoints is null ? default : new VirtualEndpointResourceProperties(endpointType, (members ?? new ChangeTrackingList<string>()).ToList(), (virtualEndpoints ?? new ChangeTrackingList<string>()).ToList(), default), name, default);
         }
     }
 }

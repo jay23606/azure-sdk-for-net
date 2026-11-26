@@ -320,21 +320,12 @@ namespace Azure.ResourceManager.ProgrammableConnectivity.Models
         }
 
         /// <summary> A Programmable Connectivity Operator API Plans resource. This is a readonly resource that indicates which Operator Network APIs are available in the user's subscription. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> APC Gateway Plan Name. </param>
         /// <returns> A new <see cref="ProgrammableConnectivity.OperatorApiPlanData"/> instance for mocking. </returns>
-        public static OperatorApiPlanData OperatorApiPlanData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, OperatorApiPlanProperties properties = default)
+        public static OperatorApiPlanData OperatorApiPlanData(OperatorApiPlanProperties properties = default, string name = default)
         {
-            return new OperatorApiPlanData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new OperatorApiPlanData(properties, name, default);
         }
 
         /// <summary> Operator API Plan properties. </summary>

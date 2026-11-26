@@ -21,21 +21,19 @@ namespace Azure.ResourceManager.PowerPlatform.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="EnterprisePolicyPatch"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="identity"> The identity of the EnterprisePolicy. </param>
         /// <param name="kind"> The kind (type) of Enterprise Policy. </param>
         /// <param name="properties"> The properties that define configuration for the enterprise policy. </param>
-        internal EnterprisePolicyPatch(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation? location, IDictionary<string, BinaryData> additionalBinaryDataProperties, EnterprisePolicyIdentity identity, EnterprisePolicyKind? kind, Properties properties) : base(id, name, resourceType, systemData, tags, location, additionalBinaryDataProperties)
+        /// <param name="systemData"> Metadata pertaining to creation and last modification of the resource. </param>
+        internal EnterprisePolicyPatch(IDictionary<string, string> tags, AzureLocation? location, IDictionary<string, BinaryData> additionalBinaryDataProperties, EnterprisePolicyIdentity identity, EnterprisePolicyKind? kind, Properties properties, SystemData systemData) : base(tags, location, additionalBinaryDataProperties)
         {
             Identity = identity;
             Kind = kind;
             Properties = properties;
+            SystemData = systemData;
         }
 
         /// <summary> The identity of the EnterprisePolicy. </summary>
@@ -46,6 +44,9 @@ namespace Azure.ResourceManager.PowerPlatform.Models
 
         /// <summary> The properties that define configuration for the enterprise policy. </summary>
         internal Properties Properties { get; set; }
+
+        /// <summary> Metadata pertaining to creation and last modification of the resource. </summary>
+        public SystemData SystemData { get; }
 
         /// <summary> The internally assigned unique identifier of the resource. </summary>
         public string SystemId

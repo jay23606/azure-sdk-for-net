@@ -19,10 +19,6 @@ namespace Azure.ResourceManager.PolicyInsights.Models
     /// <summary> A factory class for creating instances of the models for mocking. </summary>
     public static partial class ArmPolicyInsightsModelFactory
     {
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="policyAssignmentId"> The resource ID of the policy assignment that should be remediated. </param>
         /// <param name="policyDefinitionReferenceId"> The policy definition reference ID of the individual definition that should be remediated. Required when the policy assignment being remediated assigns a policy set definition. </param>
         /// <param name="resourceDiscoveryMode"> The way resources to remediate are discovered. Defaults to ExistingNonCompliant if not specified. </param>
@@ -36,30 +32,25 @@ namespace Azure.ResourceManager.PolicyInsights.Models
         /// <param name="resourceCount"> Determines the max number of resources that can be remediated by the remediation job. If not provided, the default resource count is used. </param>
         /// <param name="parallelDeployments"> Determines how many resources to remediate at any given time. Can be used to increase or reduce the pace of the remediation. If not provided, the default parallel deployments value is used. </param>
         /// <param name="failureThresholdPercentage"> A number between 0.0 to 1.0 representing the percentage failure threshold. The remediation will fail if the percentage of failed remediation operations (i.e. failed deployments) exceeds this threshold. </param>
+        /// <param name="name"> The name of the remediation. </param>
         /// <returns> A new <see cref="PolicyInsights.PolicyRemediationData"/> instance for mocking. </returns>
-        public static PolicyRemediationData PolicyRemediationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ResourceIdentifier policyAssignmentId = default, string policyDefinitionReferenceId = default, ResourceDiscoveryMode? resourceDiscoveryMode = default, string provisioningState = default, DateTimeOffset? createdOn = default, DateTimeOffset? lastUpdatedOn = default, RemediationFilters filter = default, RemediationDeploymentSummary deploymentStatus = default, string statusMessage = default, string correlationId = default, int? resourceCount = default, int? parallelDeployments = default, float? failureThresholdPercentage = default)
+        public static PolicyRemediationData PolicyRemediationData(ResourceIdentifier policyAssignmentId = default, string policyDefinitionReferenceId = default, ResourceDiscoveryMode? resourceDiscoveryMode = default, string provisioningState = default, DateTimeOffset? createdOn = default, DateTimeOffset? lastUpdatedOn = default, RemediationFilters filter = default, RemediationDeploymentSummary deploymentStatus = default, string statusMessage = default, string correlationId = default, int? resourceCount = default, int? parallelDeployments = default, float? failureThresholdPercentage = default, string name = default)
         {
-            return new PolicyRemediationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                policyAssignmentId is null && policyDefinitionReferenceId is null && resourceDiscoveryMode is null && provisioningState is null && createdOn is null && lastUpdatedOn is null && filter is null && deploymentStatus is null && statusMessage is null && correlationId is null && resourceCount is null && parallelDeployments is null && failureThresholdPercentage is null ? default : new RemediationProperties(
-                    policyAssignmentId,
-                    policyDefinitionReferenceId,
-                    resourceDiscoveryMode,
-                    provisioningState,
-                    createdOn,
-                    lastUpdatedOn,
-                    filter,
-                    deploymentStatus,
-                    statusMessage,
-                    correlationId,
-                    resourceCount,
-                    parallelDeployments,
-                    failureThresholdPercentage is null ? default : new RemediationPropertiesFailureThreshold(failureThresholdPercentage, default),
-                    default),
-                default);
+            return new PolicyRemediationData(policyAssignmentId is null && policyDefinitionReferenceId is null && resourceDiscoveryMode is null && provisioningState is null && createdOn is null && lastUpdatedOn is null && filter is null && deploymentStatus is null && statusMessage is null && correlationId is null && resourceCount is null && parallelDeployments is null && failureThresholdPercentage is null ? default : new RemediationProperties(
+                policyAssignmentId,
+                policyDefinitionReferenceId,
+                resourceDiscoveryMode,
+                provisioningState,
+                createdOn,
+                lastUpdatedOn,
+                filter,
+                deploymentStatus,
+                statusMessage,
+                correlationId,
+                resourceCount,
+                parallelDeployments,
+                failureThresholdPercentage is null ? default : new RemediationPropertiesFailureThreshold(failureThresholdPercentage, default),
+                default), name, default);
         }
 
         /// <summary> The filters that will be applied to determine which resources to remediate. </summary>
@@ -132,10 +123,6 @@ namespace Azure.ResourceManager.PolicyInsights.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="policyAssignmentId"> The resource ID of the policy assignment that the attestation is setting the state for. </param>
         /// <param name="policyDefinitionReferenceId"> The policy definition reference ID from a policy set definition that the attestation is setting the state for. If the policy assignment assigns a policy set definition the attestation can choose a definition within the set definition with this property or omit this and set the state for the entire set definition. </param>
         /// <param name="complianceState"> The compliance state that should be set on the resource. </param>
@@ -147,28 +134,23 @@ namespace Azure.ResourceManager.PolicyInsights.Models
         /// <param name="lastComplianceStateChangeOn"> The time the compliance state was last changed in this attestation. </param>
         /// <param name="assessOn"> The time the evidence was assessed. </param>
         /// <param name="metadata"> Additional metadata for this attestation. </param>
+        /// <param name="name"> The name of the attestation. </param>
         /// <returns> A new <see cref="PolicyInsights.PolicyAttestationData"/> instance for mocking. </returns>
-        public static PolicyAttestationData PolicyAttestationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ResourceIdentifier policyAssignmentId = default, string policyDefinitionReferenceId = default, PolicyComplianceState? complianceState = default, DateTimeOffset? expireOn = default, string owner = default, string comments = default, IEnumerable<AttestationEvidence> evidence = default, string provisioningState = default, DateTimeOffset? lastComplianceStateChangeOn = default, DateTimeOffset? assessOn = default, BinaryData metadata = default)
+        public static PolicyAttestationData PolicyAttestationData(ResourceIdentifier policyAssignmentId = default, string policyDefinitionReferenceId = default, PolicyComplianceState? complianceState = default, DateTimeOffset? expireOn = default, string owner = default, string comments = default, IEnumerable<AttestationEvidence> evidence = default, string provisioningState = default, DateTimeOffset? lastComplianceStateChangeOn = default, DateTimeOffset? assessOn = default, BinaryData metadata = default, string name = default)
         {
-            return new PolicyAttestationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                policyAssignmentId is null && policyDefinitionReferenceId is null && complianceState is null && expireOn is null && owner is null && comments is null && evidence is null && provisioningState is null && lastComplianceStateChangeOn is null && assessOn is null && metadata is null ? default : new AttestationProperties(
-                    policyAssignmentId,
-                    policyDefinitionReferenceId,
-                    complianceState,
-                    expireOn,
-                    owner,
-                    comments,
-                    (evidence ?? new ChangeTrackingList<AttestationEvidence>()).ToList(),
-                    provisioningState,
-                    lastComplianceStateChangeOn,
-                    assessOn,
-                    metadata,
-                    default),
-                default);
+            return new PolicyAttestationData(policyAssignmentId is null && policyDefinitionReferenceId is null && complianceState is null && expireOn is null && owner is null && comments is null && evidence is null && provisioningState is null && lastComplianceStateChangeOn is null && assessOn is null && metadata is null ? default : new AttestationProperties(
+                policyAssignmentId,
+                policyDefinitionReferenceId,
+                complianceState,
+                expireOn,
+                owner,
+                comments,
+                (evidence ?? new ChangeTrackingList<AttestationEvidence>()).ToList(),
+                provisioningState,
+                lastComplianceStateChangeOn,
+                assessOn,
+                metadata,
+                default), name, default);
         }
 
         /// <summary> A piece of evidence supporting the compliance state set in the attestation. </summary>
@@ -180,10 +162,6 @@ namespace Azure.ResourceManager.PolicyInsights.Models
             return new AttestationEvidence(description, sourceUri, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="metadataId"> The policy metadata identifier. </param>
         /// <param name="category"> The category of the policy metadata. </param>
         /// <param name="title"> The title of the policy metadata. </param>
@@ -192,25 +170,20 @@ namespace Azure.ResourceManager.PolicyInsights.Models
         /// <param name="metadata"> Additional metadata. </param>
         /// <param name="description"> The description of the policy metadata. </param>
         /// <param name="requirements"> The requirements of the policy metadata. </param>
+        /// <param name="name"> The name of the policy metadata resource. </param>
         /// <returns> A new <see cref="PolicyInsights.PolicyMetadataData"/> instance for mocking. </returns>
-        public static PolicyMetadataData PolicyMetadataData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string metadataId = default, string category = default, string title = default, string owner = default, Uri additionalContentUri = default, BinaryData metadata = default, string description = default, string requirements = default)
+        public static PolicyMetadataData PolicyMetadataData(string metadataId = default, string category = default, string title = default, string owner = default, Uri additionalContentUri = default, BinaryData metadata = default, string description = default, string requirements = default, string name = default)
         {
-            return new PolicyMetadataData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                metadataId is null && category is null && title is null && owner is null && additionalContentUri is null && metadata is null && description is null && requirements is null ? default : new PolicyMetadataProperties(
-                    metadataId,
-                    category,
-                    title,
-                    owner,
-                    additionalContentUri,
-                    metadata,
-                    default,
-                    description,
-                    requirements),
-                default);
+            return new PolicyMetadataData(metadataId is null && category is null && title is null && owner is null && additionalContentUri is null && metadata is null && description is null && requirements is null ? default : new PolicyMetadataProperties(
+                metadataId,
+                category,
+                title,
+                owner,
+                additionalContentUri,
+                metadata,
+                default,
+                description,
+                requirements), name, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -861,10 +834,10 @@ namespace Azure.ResourceManager.PolicyInsights.Models
         }
 
         /// <summary> The remediation definition. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the remediation. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="policyAssignmentId"> The resource ID of the policy assignment that should be remediated. </param>
         /// <param name="policyDefinitionReferenceId"> The policy definition reference ID of the individual definition that should be remediated. Required when the policy assignment being remediated assigns a policy set definition. </param>
         /// <param name="resourceDiscoveryMode"> The way resources to remediate are discovered. Defaults to ExistingNonCompliant if not specified. </param>
@@ -882,27 +855,21 @@ namespace Azure.ResourceManager.PolicyInsights.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static PolicyRemediationData PolicyRemediationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ResourceIdentifier policyAssignmentId, string policyDefinitionReferenceId, ResourceDiscoveryMode? resourceDiscoveryMode, string provisioningState, DateTimeOffset? createdOn, DateTimeOffset? lastUpdatedOn, IEnumerable<AzureLocation> filterLocations, RemediationDeploymentSummary deploymentStatus, string statusMessage, string correlationId, int? resourceCount, int? parallelDeployments, float? failureThresholdPercentage)
         {
-            return new PolicyRemediationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                policyAssignmentId is null && policyDefinitionReferenceId is null && resourceDiscoveryMode is null && provisioningState is null && createdOn is null && lastUpdatedOn is null && filterLocations is null && deploymentStatus is null && statusMessage is null && correlationId is null && resourceCount is null && parallelDeployments is null && failureThresholdPercentage is null ? default : new RemediationProperties(
-                    policyAssignmentId,
-                    policyDefinitionReferenceId,
-                    resourceDiscoveryMode,
-                    provisioningState,
-                    createdOn,
-                    lastUpdatedOn,
-                    filterLocations is null ? default : new RemediationFilters((filterLocations ?? new ChangeTrackingList<AzureLocation>()).ToList(), default, default),
-                    deploymentStatus,
-                    statusMessage,
-                    correlationId,
-                    resourceCount,
-                    parallelDeployments,
-                    failureThresholdPercentage is null ? default : new RemediationPropertiesFailureThreshold(failureThresholdPercentage, default),
-                    default),
-                default);
+            return new PolicyRemediationData(policyAssignmentId is null && policyDefinitionReferenceId is null && resourceDiscoveryMode is null && provisioningState is null && createdOn is null && lastUpdatedOn is null && filterLocations is null && deploymentStatus is null && statusMessage is null && correlationId is null && resourceCount is null && parallelDeployments is null && failureThresholdPercentage is null ? default : new RemediationProperties(
+                policyAssignmentId,
+                policyDefinitionReferenceId,
+                resourceDiscoveryMode,
+                provisioningState,
+                createdOn,
+                lastUpdatedOn,
+                filterLocations is null ? default : new RemediationFilters((filterLocations ?? new ChangeTrackingList<AzureLocation>()).ToList(), default, default),
+                deploymentStatus,
+                statusMessage,
+                correlationId,
+                resourceCount,
+                parallelDeployments,
+                failureThresholdPercentage is null ? default : new RemediationPropertiesFailureThreshold(failureThresholdPercentage, default),
+                default), name, default);
         }
 
         /// <summary> The result of a non-compliant policy evaluation against the given resource content. </summary>
@@ -914,6 +881,109 @@ namespace Azure.ResourceManager.PolicyInsights.Models
         public static PolicyEvaluationResult PolicyEvaluationResult(PolicyReference policyInfo, string evaluationResult, PolicyEvaluationDetails evaluationDetails)
         {
             return new PolicyEvaluationResult(policyInfo, evaluationResult, default, default, default);
+        }
+
+        /// <summary> The remediation definition. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the remediation. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="policyAssignmentId"> The resource ID of the policy assignment that should be remediated. </param>
+        /// <param name="policyDefinitionReferenceId"> The policy definition reference ID of the individual definition that should be remediated. Required when the policy assignment being remediated assigns a policy set definition. </param>
+        /// <param name="resourceDiscoveryMode"> The way resources to remediate are discovered. Defaults to ExistingNonCompliant if not specified. </param>
+        /// <param name="provisioningState"> The status of the remediation. This refers to the entire remediation task, not individual deployments. Allowed values are Evaluating, Canceled, Cancelling, Failed, Complete, or Succeeded. </param>
+        /// <param name="createdOn"> The time at which the remediation was created. </param>
+        /// <param name="lastUpdatedOn"> The time at which the remediation was last updated. </param>
+        /// <param name="filter"> The filters that will be applied to determine which resources to remediate. </param>
+        /// <param name="deploymentStatus"> The deployment status summary for all deployments created by the remediation. </param>
+        /// <param name="statusMessage"> The remediation status message. Provides additional details regarding the state of the remediation. </param>
+        /// <param name="correlationId"> The remediation correlation Id. Can be used to find events related to the remediation in the activity log. </param>
+        /// <param name="resourceCount"> Determines the max number of resources that can be remediated by the remediation job. If not provided, the default resource count is used. </param>
+        /// <param name="parallelDeployments"> Determines how many resources to remediate at any given time. Can be used to increase or reduce the pace of the remediation. If not provided, the default parallel deployments value is used. </param>
+        /// <param name="failureThresholdPercentage"> A number between 0.0 to 1.0 representing the percentage failure threshold. The remediation will fail if the percentage of failed remediation operations (i.e. failed deployments) exceeds this threshold. </param>
+        /// <returns> A new <see cref="PolicyInsights.PolicyRemediationData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static PolicyRemediationData PolicyRemediationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ResourceIdentifier policyAssignmentId, string policyDefinitionReferenceId, ResourceDiscoveryMode? resourceDiscoveryMode, string provisioningState, DateTimeOffset? createdOn, DateTimeOffset? lastUpdatedOn, RemediationFilters filter, RemediationDeploymentSummary deploymentStatus, string statusMessage, string correlationId, int? resourceCount, int? parallelDeployments, float? failureThresholdPercentage)
+        {
+            return new PolicyRemediationData(policyAssignmentId is null && policyDefinitionReferenceId is null && resourceDiscoveryMode is null && provisioningState is null && createdOn is null && lastUpdatedOn is null && filter is null && deploymentStatus is null && statusMessage is null && correlationId is null && resourceCount is null && parallelDeployments is null && failureThresholdPercentage is null ? default : new RemediationProperties(
+                policyAssignmentId,
+                policyDefinitionReferenceId,
+                resourceDiscoveryMode,
+                provisioningState,
+                createdOn,
+                lastUpdatedOn,
+                filter,
+                deploymentStatus,
+                statusMessage,
+                correlationId,
+                resourceCount,
+                parallelDeployments,
+                failureThresholdPercentage is null ? default : new RemediationPropertiesFailureThreshold(failureThresholdPercentage, default),
+                default), name, default);
+        }
+
+        /// <summary> Policy metadata resource definition. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the policy metadata resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="metadataId"> The policy metadata identifier. </param>
+        /// <param name="category"> The category of the policy metadata. </param>
+        /// <param name="title"> The title of the policy metadata. </param>
+        /// <param name="owner"> The owner of the policy metadata. </param>
+        /// <param name="additionalContentUri"> Url for getting additional content about the resource metadata. </param>
+        /// <param name="metadata"> Additional metadata. </param>
+        /// <param name="description"> The description of the policy metadata. </param>
+        /// <param name="requirements"> The requirements of the policy metadata. </param>
+        /// <returns> A new <see cref="PolicyInsights.PolicyMetadataData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static PolicyMetadataData PolicyMetadataData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string metadataId, string category, string title, string owner, Uri additionalContentUri, BinaryData metadata, string description, string requirements)
+        {
+            return new PolicyMetadataData(metadataId is null && category is null && title is null && owner is null && additionalContentUri is null && metadata is null && description is null && requirements is null ? default : new PolicyMetadataProperties(
+                metadataId,
+                category,
+                title,
+                owner,
+                additionalContentUri,
+                metadata,
+                default,
+                description,
+                requirements), name, default);
+        }
+
+        /// <summary> An attestation resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the attestation. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="policyAssignmentId"> The resource ID of the policy assignment that the attestation is setting the state for. </param>
+        /// <param name="policyDefinitionReferenceId"> The policy definition reference ID from a policy set definition that the attestation is setting the state for. If the policy assignment assigns a policy set definition the attestation can choose a definition within the set definition with this property or omit this and set the state for the entire set definition. </param>
+        /// <param name="complianceState"> The compliance state that should be set on the resource. </param>
+        /// <param name="expireOn"></param>
+        /// <param name="owner"> The person responsible for setting the state of the resource. This value is typically an Azure Active Directory object ID. </param>
+        /// <param name="comments"> Comments describing why this attestation was created. </param>
+        /// <param name="evidence"> The evidence supporting the compliance state set in this attestation. </param>
+        /// <param name="provisioningState"> The status of the attestation. </param>
+        /// <param name="lastComplianceStateChangeOn"></param>
+        /// <param name="assessOn"> The time the evidence was assessed. </param>
+        /// <param name="metadata"> Additional metadata for this attestation. </param>
+        /// <returns> A new <see cref="PolicyInsights.PolicyAttestationData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static PolicyAttestationData PolicyAttestationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ResourceIdentifier policyAssignmentId, string policyDefinitionReferenceId, PolicyComplianceState? complianceState, DateTimeOffset? expireOn, string owner, string comments, IEnumerable<AttestationEvidence> evidence, string provisioningState, DateTimeOffset? lastComplianceStateChangeOn, DateTimeOffset? assessOn, BinaryData metadata)
+        {
+            return new PolicyAttestationData(policyAssignmentId is null && policyDefinitionReferenceId is null && complianceState is null && owner is null && comments is null && evidence is null && provisioningState is null && assessOn is null && metadata is null ? default : new AttestationProperties(
+                policyAssignmentId,
+                policyDefinitionReferenceId,
+                complianceState,
+                default,
+                owner,
+                comments,
+                (evidence ?? new ChangeTrackingList<AttestationEvidence>()).ToList(),
+                provisioningState,
+                default,
+                assessOn,
+                metadata,
+                default), name, default);
         }
 
         /// <summary> The check policy restrictions parameters describing the resource that is being evaluated. </summary>

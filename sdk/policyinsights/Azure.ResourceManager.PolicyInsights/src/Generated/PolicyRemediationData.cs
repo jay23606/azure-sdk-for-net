@@ -25,20 +25,21 @@ namespace Azure.ResourceManager.PolicyInsights
         }
 
         /// <summary> Initializes a new instance of <see cref="PolicyRemediationData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Properties for the remediation. </param>
+        /// <param name="name"> The name of the remediation. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PolicyRemediationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, RemediationProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal PolicyRemediationData(RemediationProperties properties, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Properties for the remediation. </summary>
         internal RemediationProperties Properties { get; set; }
+
+        /// <summary> The name of the remediation. </summary>
+        public string Name { get; }
 
         /// <summary> The resource ID of the policy assignment that should be remediated. </summary>
         public ResourceIdentifier PolicyAssignmentId

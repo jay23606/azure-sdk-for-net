@@ -177,21 +177,12 @@ namespace Azure.ResourceManager.Quantum.Models
         }
 
         /// <summary> A Quantum Suite Offer that is available to a subscription. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the QuantumSuiteOffer. </param>
         /// <returns> A new <see cref="Models.QuantumSuiteOffer"/> instance for mocking. </returns>
-        public static QuantumSuiteOffer QuantumSuiteOffer(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, QuantumSuiteOfferProperties properties = default)
+        public static QuantumSuiteOffer QuantumSuiteOffer(QuantumSuiteOfferProperties properties = default, string name = default)
         {
-            return new QuantumSuiteOffer(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new QuantumSuiteOffer(properties, name, default);
         }
 
         /// <summary> Properties of a Quantum Suite Offer. </summary>

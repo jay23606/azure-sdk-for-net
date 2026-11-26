@@ -157,21 +157,12 @@ namespace Azure.ResourceManager.PlatformValidation.Models
         }
 
         /// <summary> The properties of the execution plan run. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the ExecutionPlanRun. </param>
         /// <returns> A new <see cref="PlatformValidation.ExecutionPlanRunData"/> instance for mocking. </returns>
-        public static ExecutionPlanRunData ExecutionPlanRunData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ExecutionPlanRunProperties properties = default)
+        public static ExecutionPlanRunData ExecutionPlanRunData(ExecutionPlanRunProperties properties = default, string name = default)
         {
-            return new ExecutionPlanRunData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ExecutionPlanRunData(properties, name, default);
         }
 
         /// <summary> The properties of the execution plan run. </summary>
@@ -225,21 +216,12 @@ namespace Azure.ResourceManager.PlatformValidation.Models
         }
 
         /// <summary> Validation Test Run represents execution instance(s) of a Validation Test instance under execution plan. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the ValidationTestRun. </param>
         /// <returns> A new <see cref="PlatformValidation.ValidationTestRunData"/> instance for mocking. </returns>
-        public static ValidationTestRunData ValidationTestRunData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ValidationTestRunProperties properties = default)
+        public static ValidationTestRunData ValidationTestRunData(ValidationTestRunProperties properties = default, string name = default)
         {
-            return new ValidationTestRunData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ValidationTestRunData(properties, name, default);
         }
 
         /// <summary> Validation Test Run properties. </summary>
@@ -307,21 +289,12 @@ namespace Azure.ResourceManager.PlatformValidation.Models
         }
 
         /// <summary> Validation test catalog entry. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the ValidationTest. </param>
         /// <returns> A new <see cref="PlatformValidation.ValidationTestData"/> instance for mocking. </returns>
-        public static ValidationTestData ValidationTestData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ValidationTestProperties properties = default)
+        public static ValidationTestData ValidationTestData(ValidationTestProperties properties = default, string name = default)
         {
-            return new ValidationTestData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ValidationTestData(properties, name, default);
         }
 
         /// <summary> Validation test catalog properties. </summary>
@@ -393,21 +366,12 @@ namespace Azure.ResourceManager.PlatformValidation.Models
         }
 
         /// <summary> Validation test version catalog entry. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the ValidationTestVersion. </param>
         /// <returns> A new <see cref="PlatformValidation.ValidationTestVersionData"/> instance for mocking. </returns>
-        public static ValidationTestVersionData ValidationTestVersionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ValidationTestVersionProperties properties = default)
+        public static ValidationTestVersionData ValidationTestVersionData(ValidationTestVersionProperties properties = default, string name = default)
         {
-            return new ValidationTestVersionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ValidationTestVersionData(properties, name, default);
         }
 
         /// <summary> Validation test version catalog properties. </summary>
@@ -446,21 +410,12 @@ namespace Azure.ResourceManager.PlatformValidation.Models
         }
 
         /// <summary> Validation test category catalog entry. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the ValidationTestCategory. </param>
         /// <returns> A new <see cref="PlatformValidation.ValidationTestCategoryData"/> instance for mocking. </returns>
-        public static ValidationTestCategoryData ValidationTestCategoryData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ValidationTestCategoryProperties properties = default)
+        public static ValidationTestCategoryData ValidationTestCategoryData(ValidationTestCategoryProperties properties = default, string name = default)
         {
-            return new ValidationTestCategoryData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ValidationTestCategoryData(properties, name, default);
         }
 
         /// <summary> Validation test category properties. </summary>

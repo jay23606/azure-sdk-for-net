@@ -196,23 +196,14 @@ namespace Azure.ResourceManager.Purview.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="connectionState"> The private link service connection state. </param>
         /// <param name="provisioningState"> The provisioning state. </param>
         /// <param name="privateEndpointId"> The private endpoint identifier. </param>
+        /// <param name="name"> Name of the private endpoint connection. </param>
         /// <returns> A new <see cref="Purview.PurviewPrivateEndpointConnectionData"/> instance for mocking. </returns>
-        public static PurviewPrivateEndpointConnectionData PurviewPrivateEndpointConnectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, PurviewPrivateLinkServiceConnectionState connectionState, string provisioningState, ResourceIdentifier privateEndpointId)
+        public static PurviewPrivateEndpointConnectionData PurviewPrivateEndpointConnectionData(PurviewPrivateLinkServiceConnectionState connectionState, string provisioningState, ResourceIdentifier privateEndpointId, string name = default)
         {
-            return new PurviewPrivateEndpointConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                privateEndpointId is null && connectionState is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), connectionState, provisioningState, default),
-                default);
+            return new PurviewPrivateEndpointConnectionData(privateEndpointId is null && connectionState is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), connectionState, provisioningState, default), name, default);
         }
 
         /// <summary> The private link service connection state. </summary>
@@ -282,10 +273,6 @@ namespace Azure.ResourceManager.Purview.Models
             return new PurviewAccountNameAvailabilityResult(message, isNameAvailable, reason, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="consumerGroup"> Consumer group for hook event hub. </param>
         /// <param name="credentials"> Credentials to access the event streaming service attached to the purview account. </param>
         /// <param name="eventHubPartitionId"> Optional partition Id for notification event hub. If not set, all partitions will be leveraged. </param>
@@ -293,24 +280,19 @@ namespace Azure.ResourceManager.Purview.Models
         /// <param name="eventHubType"> The event hub type. </param>
         /// <param name="eventStreamingState"> The state of the event streaming service. </param>
         /// <param name="eventStreamingType"> The event streaming service type. </param>
+        /// <param name="name"> Name of kafka configuration. </param>
         /// <returns> A new <see cref="Purview.PurviewKafkaConfigurationData"/> instance for mocking. </returns>
-        public static PurviewKafkaConfigurationData PurviewKafkaConfigurationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string consumerGroup = default, PurviewCredentials credentials = default, string eventHubPartitionId = default, ResourceIdentifier eventHubResourceId = default, PurviewKafkaEventHubType? eventHubType = default, PurviewEventStreamingState? eventStreamingState = default, PurviewEventStreamingType? eventStreamingType = default)
+        public static PurviewKafkaConfigurationData PurviewKafkaConfigurationData(string consumerGroup = default, PurviewCredentials credentials = default, string eventHubPartitionId = default, ResourceIdentifier eventHubResourceId = default, PurviewKafkaEventHubType? eventHubType = default, PurviewEventStreamingState? eventStreamingState = default, PurviewEventStreamingType? eventStreamingType = default, string name = default)
         {
-            return new PurviewKafkaConfigurationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                consumerGroup is null && credentials is null && eventHubPartitionId is null && eventHubResourceId is null && eventHubType is null && eventStreamingState is null && eventStreamingType is null ? default : new KafkaConfigurationProperties(
-                    consumerGroup,
-                    credentials,
-                    eventHubPartitionId,
-                    eventHubResourceId,
-                    eventHubType,
-                    eventStreamingState,
-                    eventStreamingType,
-                    default),
-                default);
+            return new PurviewKafkaConfigurationData(consumerGroup is null && credentials is null && eventHubPartitionId is null && eventHubResourceId is null && eventHubType is null && eventStreamingState is null && eventStreamingType is null ? default : new KafkaConfigurationProperties(
+                consumerGroup,
+                credentials,
+                eventHubPartitionId,
+                eventHubResourceId,
+                eventHubType,
+                eventStreamingState,
+                eventStreamingType,
+                default), name, default);
         }
 
         /// <summary> Credentials to access the event streaming service attached to the purview account. </summary>
@@ -322,23 +304,14 @@ namespace Azure.ResourceManager.Purview.Models
             return new PurviewCredentials(identityId, credentialsType, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="groupId"> The private link resource group identifier. </param>
         /// <param name="requiredMembers"> This translates to how many Private IPs should be created for each privately linkable resource. </param>
         /// <param name="requiredZoneNames"> The required zone names for private link resource. </param>
+        /// <param name="name"> The group identifier. </param>
         /// <returns> A new <see cref="Purview.PurviewPrivateLinkResourceData"/> instance for mocking. </returns>
-        public static PurviewPrivateLinkResourceData PurviewPrivateLinkResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string groupId = default, IEnumerable<string> requiredMembers = default, IEnumerable<string> requiredZoneNames = default)
+        public static PurviewPrivateLinkResourceData PurviewPrivateLinkResourceData(string groupId = default, IEnumerable<string> requiredMembers = default, IEnumerable<string> requiredZoneNames = default, string name = default)
         {
-            return new PurviewPrivateLinkResourceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                groupId is null && requiredMembers is null && requiredZoneNames is null ? default : new PurviewPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default),
-                default);
+            return new PurviewPrivateLinkResourceData(groupId is null && requiredMembers is null && requiredZoneNames is null ? default : new PurviewPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default), name, default);
         }
 
         /// <summary> Feature request model. </summary>
@@ -495,22 +468,16 @@ namespace Azure.ResourceManager.Purview.Models
         }
 
         /// <summary> A privately linkable resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The group identifier. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="properties"> The private link resource properties. </param>
         /// <returns> A new <see cref="Purview.PurviewPrivateLinkResourceData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static PurviewPrivateLinkResourceData PurviewPrivateLinkResourceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, PurviewPrivateLinkResourceProperties properties)
         {
-            return new PurviewPrivateLinkResourceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new PurviewPrivateLinkResourceData(properties, name, default);
         }
     }
 }

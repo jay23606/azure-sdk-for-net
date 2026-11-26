@@ -590,21 +590,12 @@ namespace Azure.ResourceManager.ProviderHub.Models
             return new OperationsDisplayDefinition(provider, resource, operation, description, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="operationsContentContents"> Operations content. </param>
+        /// <param name="name"></param>
         /// <returns> A new <see cref="ProviderHub.OperationsPutContentData"/> instance for mocking. </returns>
-        public static OperationsPutContentData OperationsPutContentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<LocalizedOperationDefinition> operationsContentContents = default)
+        public static OperationsPutContentData OperationsPutContentData(IEnumerable<LocalizedOperationDefinition> operationsContentContents = default, string name = default)
         {
-            return new OperationsPutContentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                operationsContentContents is null ? default : new OperationsContentProperties((operationsContentContents ?? new ChangeTrackingList<LocalizedOperationDefinition>()).ToList(), default),
-                default);
+            return new OperationsPutContentData(operationsContentContents is null ? default : new OperationsContentProperties((operationsContentContents ?? new ChangeTrackingList<LocalizedOperationDefinition>()).ToList(), default), name, default);
         }
 
         /// <summary> The LocalizedOperationDefinition. </summary>
@@ -685,21 +676,12 @@ namespace Azure.ResourceManager.ProviderHub.Models
         }
 
         /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Properties of the rollout. </param>
+        /// <param name="name"> The rollout name. </param>
         /// <returns> A new <see cref="ProviderHub.CustomRolloutData"/> instance for mocking. </returns>
-        public static CustomRolloutData CustomRolloutData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, CustomRolloutProperties properties = default)
+        public static CustomRolloutData CustomRolloutData(CustomRolloutProperties properties = default, string name = default)
         {
-            return new CustomRolloutData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new CustomRolloutData(properties, name, default);
         }
 
         /// <summary> The CustomRolloutProperties. </summary>
@@ -760,23 +742,13 @@ namespace Azure.ResourceManager.ProviderHub.Models
         }
 
         /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"></param>
+        /// <param name="name"> The name of the resource provider hosted within ProviderHub. </param>
         /// <param name="kind"> Provider registration kind. This Metadata is also used by portal/tooling/etc to render different UX experiences for resources of the same type. </param>
         /// <returns> A new <see cref="ProviderHub.ProviderRegistrationData"/> instance for mocking. </returns>
-        public static ProviderRegistrationData ProviderRegistrationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ProviderRegistrationProperties properties = default, ProviderRegistrationKind? kind = default)
+        public static ProviderRegistrationData ProviderRegistrationData(ProviderRegistrationProperties properties = default, string name = default, ProviderRegistrationKind? kind = default)
         {
-            return new ProviderRegistrationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                kind,
-                default);
+            return new ProviderRegistrationData(properties, name, kind, default);
         }
 
         /// <summary> The ThirdPartyProviderAuthorization. </summary>
@@ -873,23 +845,13 @@ namespace Azure.ResourceManager.ProviderHub.Models
         }
 
         /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"></param>
+        /// <param name="name"> The resource type. </param>
         /// <param name="kind"> Resource type registration kind. This Metadata is also used by portal/tooling/etc to render different UX experiences for resources of the same type. </param>
         /// <returns> A new <see cref="ProviderHub.ResourceTypeRegistrationData"/> instance for mocking. </returns>
-        public static ResourceTypeRegistrationData ResourceTypeRegistrationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ResourceTypeRegistrationProperties properties = default, ResourceTypeRegistrationKind? kind = default)
+        public static ResourceTypeRegistrationData ResourceTypeRegistrationData(ResourceTypeRegistrationProperties properties = default, string name = default, ResourceTypeRegistrationKind? kind = default)
         {
-            return new ResourceTypeRegistrationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                kind,
-                default);
+            return new ResourceTypeRegistrationData(properties, name, kind, default);
         }
 
         /// <param name="routingType"> The resource routing type. </param>
@@ -1465,21 +1427,12 @@ namespace Azure.ResourceManager.ProviderHub.Models
         }
 
         /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Properties of the rollout. </param>
+        /// <param name="name"> The rollout name. </param>
         /// <returns> A new <see cref="ProviderHub.DefaultRolloutData"/> instance for mocking. </returns>
-        public static DefaultRolloutData DefaultRolloutData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DefaultRolloutProperties properties = default)
+        public static DefaultRolloutData DefaultRolloutData(DefaultRolloutProperties properties = default, string name = default)
         {
-            return new DefaultRolloutData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new DefaultRolloutData(properties, name, default);
         }
 
         /// <summary> The DefaultRolloutProperties. </summary>
@@ -1591,21 +1544,12 @@ namespace Azure.ResourceManager.ProviderHub.Models
         }
 
         /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"></param>
+        /// <param name="name"> The notification registration. </param>
         /// <returns> A new <see cref="ProviderHub.NotificationRegistrationData"/> instance for mocking. </returns>
-        public static NotificationRegistrationData NotificationRegistrationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, NotificationRegistrationProperties properties = default)
+        public static NotificationRegistrationData NotificationRegistrationData(NotificationRegistrationProperties properties = default, string name = default)
         {
-            return new NotificationRegistrationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new NotificationRegistrationData(properties, name, default);
         }
 
         /// <summary> The NotificationRegistrationProperties. </summary>
@@ -1641,21 +1585,12 @@ namespace Azure.ResourceManager.ProviderHub.Models
         }
 
         /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"></param>
+        /// <param name="name"> The SKU. </param>
         /// <returns> A new <see cref="ProviderHub.ResourceTypeSkuData"/> instance for mocking. </returns>
-        public static ResourceTypeSkuData ResourceTypeSkuData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ResourceTypeSkuProperties properties = default)
+        public static ResourceTypeSkuData ResourceTypeSkuData(ResourceTypeSkuProperties properties = default, string name = default)
         {
-            return new ResourceTypeSkuData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ResourceTypeSkuData(properties, name, default);
         }
 
         /// <summary> The ResourceTypeSkuProperties. </summary>
@@ -1773,21 +1708,12 @@ namespace Azure.ResourceManager.ProviderHub.Models
         }
 
         /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"></param>
+        /// <param name="name"> The application ID. </param>
         /// <returns> A new <see cref="ProviderHub.ProviderAuthorizedApplicationData"/> instance for mocking. </returns>
-        public static ProviderAuthorizedApplicationData ProviderAuthorizedApplicationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ProviderAuthorizedApplicationProperties properties = default)
+        public static ProviderAuthorizedApplicationData ProviderAuthorizedApplicationData(ProviderAuthorizedApplicationProperties properties = default, Guid name = default)
         {
-            return new ProviderAuthorizedApplicationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ProviderAuthorizedApplicationData(properties, name, default);
         }
 
         /// <summary> The ProviderAuthorizedApplicationProperties. </summary>
@@ -1823,45 +1749,25 @@ namespace Azure.ResourceManager.ProviderHub.Models
             return new ApplicationDataAuthorization(role, (resourceTypes ?? new ChangeTrackingList<string>()).ToList(), isApplicationIdExcludedFromManifest, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="providerMonitorSettingProvisioningState"> The provisioning state. </param>
+        /// <param name="name"> The name of the provider monitor setting. </param>
         /// <returns> A new <see cref="ProviderHub.ProviderMonitorSettingData"/> instance for mocking. </returns>
-        public static ProviderMonitorSettingData ProviderMonitorSettingData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ProviderHubProvisioningState? providerMonitorSettingProvisioningState = default)
+        public static ProviderMonitorSettingData ProviderMonitorSettingData(IDictionary<string, string> tags = default, AzureLocation location = default, ProviderHubProvisioningState? providerMonitorSettingProvisioningState = default, string name = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new ProviderMonitorSettingData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                providerMonitorSettingProvisioningState is null ? default : new ProviderMonitorSettingProperties(providerMonitorSettingProvisioningState, default),
-                default);
+            return new ProviderMonitorSettingData(tags ?? new ChangeTrackingDictionary<string, string>(), location, providerMonitorSettingProvisioningState is null ? default : new ProviderMonitorSettingProperties(providerMonitorSettingProvisioningState, default), name, default);
         }
 
         /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The manifest properties. </param>
+        /// <param name="name"></param>
         /// <returns> A new <see cref="ProviderHub.ManifestInfoData"/> instance for mocking. </returns>
-        public static ManifestInfoData ManifestInfoData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ManifestInfoProperties properties = default)
+        public static ManifestInfoData ManifestInfoData(ManifestInfoProperties properties = default, string name = default)
         {
-            return new ManifestInfoData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ManifestInfoData(properties, name, default);
         }
 
         /// <summary> The manifest properties. </summary>
@@ -1893,6 +1799,140 @@ namespace Azure.ResourceManager.ProviderHub.Models
         public static ResourceManagementEntity ResourceManagementEntity(ResourceIdentifier resourceId = default, string homeTenantId = default, AzureLocation? location = default, string status = default)
         {
             return new ResourceManagementEntity(resourceId, homeTenantId, location, status, default);
+        }
+
+        /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="operationsContentContents"> Operations content. </param>
+        /// <returns> A new <see cref="ProviderHub.OperationsPutContentData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static OperationsPutContentData OperationsPutContentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IEnumerable<LocalizedOperationDefinition> operationsContentContents)
+        {
+            return new OperationsPutContentData(operationsContentContents is null ? default : new OperationsContentProperties((operationsContentContents ?? new ChangeTrackingList<LocalizedOperationDefinition>()).ToList(), default), name, default);
+        }
+
+        /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The rollout name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Properties of the rollout. </param>
+        /// <returns> A new <see cref="ProviderHub.CustomRolloutData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CustomRolloutData CustomRolloutData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, CustomRolloutProperties properties)
+        {
+            return new CustomRolloutData(properties, name, default);
+        }
+
+        /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the resource provider hosted within ProviderHub. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"></param>
+        /// <param name="kind"> Provider registration kind. This Metadata is also used by portal/tooling/etc to render different UX experiences for resources of the same type. </param>
+        /// <returns> A new <see cref="ProviderHub.ProviderRegistrationData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ProviderRegistrationData ProviderRegistrationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ProviderRegistrationProperties properties, ProviderRegistrationKind? kind)
+        {
+            return new ProviderRegistrationData(properties, name, kind, default);
+        }
+
+        /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The resource type. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"></param>
+        /// <param name="kind"> Resource type registration kind. This Metadata is also used by portal/tooling/etc to render different UX experiences for resources of the same type. </param>
+        /// <returns> A new <see cref="ProviderHub.ResourceTypeRegistrationData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ResourceTypeRegistrationData ResourceTypeRegistrationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ResourceTypeRegistrationProperties properties, ResourceTypeRegistrationKind? kind)
+        {
+            return new ResourceTypeRegistrationData(properties, name, kind, default);
+        }
+
+        /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The rollout name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Properties of the rollout. </param>
+        /// <returns> A new <see cref="ProviderHub.DefaultRolloutData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DefaultRolloutData DefaultRolloutData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DefaultRolloutProperties properties)
+        {
+            return new DefaultRolloutData(properties, name, default);
+        }
+
+        /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The notification registration. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"></param>
+        /// <returns> A new <see cref="ProviderHub.NotificationRegistrationData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static NotificationRegistrationData NotificationRegistrationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, NotificationRegistrationProperties properties)
+        {
+            return new NotificationRegistrationData(properties, name, default);
+        }
+
+        /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The SKU. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"></param>
+        /// <returns> A new <see cref="ProviderHub.ResourceTypeSkuData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ResourceTypeSkuData ResourceTypeSkuData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ResourceTypeSkuProperties properties)
+        {
+            return new ResourceTypeSkuData(properties, name, default);
+        }
+
+        /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"></param>
+        /// <returns> A new <see cref="ProviderHub.ProviderAuthorizedApplicationData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ProviderAuthorizedApplicationData ProviderAuthorizedApplicationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ProviderAuthorizedApplicationProperties properties)
+        {
+            return new ProviderAuthorizedApplicationData(properties, default, default);
+        }
+
+        /// <summary> Concrete tracked resource types can be created by aliasing this type using a specific property type. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the provider monitor setting. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="providerMonitorSettingProvisioningState"> The provisioning state. </param>
+        /// <returns> A new <see cref="ProviderHub.ProviderMonitorSettingData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ProviderMonitorSettingData ProviderMonitorSettingData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ProviderHubProvisioningState? providerMonitorSettingProvisioningState)
+        {
+            return new ProviderMonitorSettingData(tags ?? new ChangeTrackingDictionary<string, string>(), location, providerMonitorSettingProvisioningState is null ? default : new ProviderMonitorSettingProperties(providerMonitorSettingProvisioningState, default), name, default);
+        }
+
+        /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The manifest properties. </param>
+        /// <returns> A new <see cref="ProviderHub.ManifestInfoData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ManifestInfoData ManifestInfoData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ManifestInfoProperties properties)
+        {
+            return new ManifestInfoData(properties, name, default);
         }
 
         /// <summary> The ProviderRegistrationProperties. </summary>
@@ -2597,43 +2637,29 @@ namespace Azure.ResourceManager.ProviderHub.Models
         }
 
         /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the resource provider hosted within ProviderHub. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="properties"></param>
         /// <returns> A new <see cref="ProviderHub.ProviderRegistrationData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static ProviderRegistrationData ProviderRegistrationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ProviderRegistrationProperties properties)
         {
-            return new ProviderRegistrationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default,
-                default);
+            return new ProviderRegistrationData(properties, name, default, default);
         }
 
         /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The resource type. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="properties"></param>
         /// <returns> A new <see cref="ProviderHub.ResourceTypeRegistrationData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static ResourceTypeRegistrationData ResourceTypeRegistrationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ResourceTypeRegistrationProperties properties)
         {
-            return new ResourceTypeRegistrationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default,
-                default);
+            return new ResourceTypeRegistrationData(properties, name, default, default);
         }
     }
 }

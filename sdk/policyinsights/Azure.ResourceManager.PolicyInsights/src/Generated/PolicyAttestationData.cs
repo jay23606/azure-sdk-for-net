@@ -30,20 +30,21 @@ namespace Azure.ResourceManager.PolicyInsights
         }
 
         /// <summary> Initializes a new instance of <see cref="PolicyAttestationData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Properties for the attestation. </param>
+        /// <param name="name"> The name of the attestation. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PolicyAttestationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AttestationProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal PolicyAttestationData(AttestationProperties properties, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Properties for the attestation. </summary>
         internal AttestationProperties Properties { get; set; }
+
+        /// <summary> The name of the attestation. </summary>
+        public string Name { get; }
 
         /// <summary> The resource ID of the policy assignment that the attestation is setting the state for. </summary>
         public ResourceIdentifier PolicyAssignmentId
