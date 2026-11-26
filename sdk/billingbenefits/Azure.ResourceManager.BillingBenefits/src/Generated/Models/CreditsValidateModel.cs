@@ -33,42 +33,6 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <summary> Credits validate properties. </summary>
         internal CreditData Properties { get; set; }
 
-        /// <summary> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </summary>
-        public ResourceIdentifier Id
-        {
-            get
-            {
-                return Properties is null ? default : Properties.Id;
-            }
-        }
-
-        /// <summary> The name of the resource. </summary>
-        public string Name
-        {
-            get
-            {
-                return Properties is null ? default : Properties.Name;
-            }
-        }
-
-        /// <summary> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </summary>
-        public ResourceType? ResourceType
-        {
-            get
-            {
-                return Properties is null ? (ResourceType?)default : Properties.ResourceType;
-            }
-        }
-
-        /// <summary> Azure Resource Manager metadata containing createdBy and modifiedBy information. </summary>
-        public SystemData SystemData
-        {
-            get
-            {
-                return Properties is null ? default : Properties.SystemData;
-            }
-        }
-
         /// <summary> Resource tags. </summary>
         public IDictionary<string, string> Tags
         {
@@ -99,6 +63,15 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     }
                     Properties.Location = value.Value;
                 }
+            }
+        }
+
+        /// <summary> Name of the credit. </summary>
+        public string Name
+        {
+            get
+            {
+                return Properties is null ? default : Properties.Name;
             }
         }
 

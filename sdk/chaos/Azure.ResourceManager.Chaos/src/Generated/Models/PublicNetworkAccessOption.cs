@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.Chaos.Models
 
         /// <summary> Converts a string to a <see cref="PublicNetworkAccessOption"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator PublicNetworkAccessOption?(string value) => value == null ? null : new PublicNetworkAccessOption(value);
+        public static implicit operator PublicNetworkAccessOption?(string value) => value == null ? (PublicNetworkAccessOption?)null : new PublicNetworkAccessOption(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

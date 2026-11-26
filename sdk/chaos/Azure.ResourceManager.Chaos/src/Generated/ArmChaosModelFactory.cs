@@ -18,61 +18,38 @@ namespace Azure.ResourceManager.Chaos.Models
     /// <summary> A factory class for creating instances of the models for mocking. </summary>
     public static partial class ArmChaosModelFactory
     {
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="publisher"> String of the Publisher that this Capability extends. </param>
         /// <param name="targetType"> String of the Target Type that this Capability extends. </param>
         /// <param name="description"> Localized string of the description. </param>
         /// <param name="parametersSchema"> URL to retrieve JSON schema of the Capability parameters. </param>
         /// <param name="urn"> String of the URN for this Capability Type. </param>
         /// <param name="provisioningState"> Resource provisioning state. Not currently in use because resource is created synchronously. </param>
+        /// <param name="name"> String that represents a Capability resource name. </param>
         /// <returns> A new <see cref="Chaos.ChaosCapabilityData"/> instance for mocking. </returns>
-        public static ChaosCapabilityData ChaosCapabilityData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string publisher = default, string targetType = default, string description = default, string parametersSchema = default, string urn = default, ChaosProvisioningState? provisioningState = default)
+        public static ChaosCapabilityData ChaosCapabilityData(string publisher = default, string targetType = default, string description = default, string parametersSchema = default, string urn = default, ChaosProvisioningState? provisioningState = default, string name = default)
         {
-            return new ChaosCapabilityData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                publisher is null && targetType is null && description is null && parametersSchema is null && urn is null && provisioningState is null ? default : new CapabilityProperties(
-                    publisher,
-                    targetType,
-                    description,
-                    parametersSchema,
-                    urn,
-                    provisioningState,
-                    default),
-                default);
+            return new ChaosCapabilityData(publisher is null && targetType is null && description is null && parametersSchema is null && urn is null && provisioningState is null ? default : new CapabilityProperties(
+                publisher,
+                targetType,
+                description,
+                parametersSchema,
+                urn,
+                provisioningState,
+                default), name, default);
         }
 
         /// <summary> Model that represents a Target resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The properties of the target resource. </param>
+        /// <param name="name"> String that represents a Target resource name. </param>
         /// <param name="location"> Azure resource location. </param>
         /// <returns> A new <see cref="Chaos.ChaosTargetData"/> instance for mocking. </returns>
-        public static ChaosTargetData ChaosTargetData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, BinaryData> properties = default, AzureLocation? location = default)
+        public static ChaosTargetData ChaosTargetData(IDictionary<string, BinaryData> properties, string name, AzureLocation? location)
         {
             properties ??= new ChangeTrackingDictionary<string, BinaryData>();
 
-            return new ChaosTargetData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                location,
-                default);
+            return new ChaosTargetData(properties ?? new ChangeTrackingDictionary<string, BinaryData>(), name, location, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="publisher"> String of the Publisher that this Capability Type extends. </param>
         /// <param name="targetType"> String of the Target Type that this Capability Type extends. </param>
         /// <param name="displayName"> Localized string of the display name. </param>
@@ -84,53 +61,42 @@ namespace Azure.ResourceManager.Chaos.Models
         /// <param name="azureRbacDataActions"> Data plane actions necessary to execute capability type. </param>
         /// <param name="requiredAzureRoleDefinitionIds"> Required Azure Role Definition Ids to execute capability type. </param>
         /// <param name="runtimeKind"> String of the kind of the resource's action type (continuous or discrete). </param>
+        /// <param name="name"> String that represents a Capability Type resource name. </param>
         /// <returns> A new <see cref="Chaos.ChaosCapabilityMetadataData"/> instance for mocking. </returns>
-        public static ChaosCapabilityMetadataData ChaosCapabilityMetadataData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string publisher = default, string targetType = default, string displayName = default, string description = default, string parametersSchema = default, string urn = default, string kind = default, IEnumerable<string> azureRbacActions = default, IEnumerable<string> azureRbacDataActions = default, IEnumerable<string> requiredAzureRoleDefinitionIds = default, string runtimeKind = default)
+        public static ChaosCapabilityMetadataData ChaosCapabilityMetadataData(string publisher = default, string targetType = default, string displayName = default, string description = default, string parametersSchema = default, string urn = default, string kind = default, IEnumerable<string> azureRbacActions = default, IEnumerable<string> azureRbacDataActions = default, IEnumerable<string> requiredAzureRoleDefinitionIds = default, string runtimeKind = default, string name = default)
         {
-            return new ChaosCapabilityMetadataData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                publisher is null && targetType is null && displayName is null && description is null && parametersSchema is null && urn is null && kind is null && azureRbacActions is null && azureRbacDataActions is null && requiredAzureRoleDefinitionIds is null && runtimeKind is null ? default : new CapabilityTypeProperties(
-                    publisher,
-                    targetType,
-                    displayName,
-                    description,
-                    parametersSchema,
-                    urn,
-                    kind,
-                    (azureRbacActions ?? new ChangeTrackingList<string>()).ToList(),
-                    (azureRbacDataActions ?? new ChangeTrackingList<string>()).ToList(),
-                    (requiredAzureRoleDefinitionIds ?? new ChangeTrackingList<string>()).ToList(),
-                    runtimeKind is null ? default : new ChaosCapabilityMetadataRuntimeProperties(runtimeKind, default),
-                    default),
-                default);
+            return new ChaosCapabilityMetadataData(publisher is null && targetType is null && displayName is null && description is null && parametersSchema is null && urn is null && kind is null && azureRbacActions is null && azureRbacDataActions is null && requiredAzureRoleDefinitionIds is null && runtimeKind is null ? default : new CapabilityTypeProperties(
+                publisher,
+                targetType,
+                displayName,
+                description,
+                parametersSchema,
+                urn,
+                kind,
+                (azureRbacActions ?? new ChangeTrackingList<string>()).ToList(),
+                (azureRbacDataActions ?? new ChangeTrackingList<string>()).ToList(),
+                (requiredAzureRoleDefinitionIds ?? new ChangeTrackingList<string>()).ToList(),
+                runtimeKind is null ? default : new ChaosCapabilityMetadataRuntimeProperties(runtimeKind, default),
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="name"> String that represents a Experiment resource name. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <param name="provisioningState"> Most recent provisioning state for the given experiment resource. </param>
         /// <param name="steps"> List of steps. </param>
         /// <param name="selectors"> List of selectors. </param>
         /// <param name="customerDataStorage"> Optional customer-managed Storage account where Experiment schema will be stored. </param>
         /// <returns> A new <see cref="Chaos.ChaosExperimentData"/> instance for mocking. </returns>
-        public static ChaosExperimentData ChaosExperimentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ManagedServiceIdentity identity = default, ChaosProvisioningState? provisioningState = default, IEnumerable<ChaosExperimentStep> steps = default, IEnumerable<ChaosTargetSelector> selectors = default, CustomerDataStorageProperties customerDataStorage = default)
+        public static ChaosExperimentData ChaosExperimentData(IDictionary<string, string> tags = default, AzureLocation location = default, string name = default, ManagedServiceIdentity identity = default, ChaosProvisioningState? provisioningState = default, IEnumerable<ChaosExperimentStep> steps = default, IEnumerable<ChaosTargetSelector> selectors = default, CustomerDataStorageProperties customerDataStorage = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new ChaosExperimentData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
+                name,
                 identity,
                 provisioningState is null && steps is null && selectors is null && customerDataStorage is null ? default : new ExperimentProperties(provisioningState, (steps ?? new ChangeTrackingList<ChaosExperimentStep>()).ToList(), (selectors ?? new ChangeTrackingList<ChaosTargetSelector>()).ToList(), customerDataStorage, default),
                 default);
@@ -310,30 +276,17 @@ namespace Azure.ResourceManager.Chaos.Models
             return new ChaosExperimentPatch(tags ?? new ChangeTrackingDictionary<string, string>(), identity, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="status"> The status of the execution. </param>
         /// <param name="startedOn"> String that represents the start date time. </param>
         /// <param name="stoppedOn"> String that represents the stop date time. </param>
         /// <param name="provisioningState"> Resource provisioning state. Not currently in use for executions. </param>
+        /// <param name="name"> GUID that represents a Experiment execution detail. </param>
         /// <returns> A new <see cref="Chaos.ChaosExperimentExecutionData"/> instance for mocking. </returns>
-        public static ChaosExperimentExecutionData ChaosExperimentExecutionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string status = default, DateTimeOffset? startedOn = default, DateTimeOffset? stoppedOn = default, ChaosProvisioningState? provisioningState = default)
+        public static ChaosExperimentExecutionData ChaosExperimentExecutionData(string status = default, DateTimeOffset? startedOn = default, DateTimeOffset? stoppedOn = default, ChaosProvisioningState? provisioningState = default, string name = default)
         {
-            return new ChaosExperimentExecutionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                status is null && startedOn is null && stoppedOn is null && provisioningState is null ? default : new ExperimentExecutionProperties(status, startedOn, stoppedOn, provisioningState, default),
-                default);
+            return new ChaosExperimentExecutionData(status is null && startedOn is null && stoppedOn is null && provisioningState is null ? default : new ExperimentExecutionProperties(status, startedOn, stoppedOn, provisioningState, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="status"> The status of the execution. </param>
         /// <param name="startedOn"> String that represents the start date time. </param>
         /// <param name="stoppedOn"> String that represents the stop date time. </param>
@@ -342,23 +295,17 @@ namespace Azure.ResourceManager.Chaos.Models
         /// <param name="lastActionOn"> String that represents the last action date time. </param>
         /// <param name="runInformationSteps"> The steps of the experiment run. </param>
         /// <returns> A new <see cref="Models.ExperimentExecutionDetails"/> instance for mocking. </returns>
-        public static ExperimentExecutionDetails ExperimentExecutionDetails(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string status = default, DateTimeOffset? startedOn = default, DateTimeOffset? stoppedOn = default, ChaosProvisioningState? provisioningState = default, string failureReason = default, DateTimeOffset? lastActionOn = default, IEnumerable<ChaosExperimentRunStepStatus> runInformationSteps = default)
+        public static ExperimentExecutionDetails ExperimentExecutionDetails(string status = default, DateTimeOffset? startedOn = default, DateTimeOffset? stoppedOn = default, ChaosProvisioningState? provisioningState = default, string failureReason = default, DateTimeOffset? lastActionOn = default, IEnumerable<ChaosExperimentRunStepStatus> runInformationSteps = default)
         {
-            return new ExperimentExecutionDetails(
-                id,
-                name,
-                resourceType,
-                systemData,
-                status is null && startedOn is null && stoppedOn is null && provisioningState is null && failureReason is null && lastActionOn is null && runInformationSteps is null ? default : new ExperimentExecutionDetailsProperties(
-                    status,
-                    startedOn,
-                    stoppedOn,
-                    provisioningState,
-                    failureReason,
-                    lastActionOn,
-                    runInformationSteps is null ? default : new ExperimentExecutionDetailsPropertiesRunInformation((runInformationSteps ?? new ChangeTrackingList<ChaosExperimentRunStepStatus>()).ToList(), default),
-                    default),
-                default);
+            return new ExperimentExecutionDetails(status is null && startedOn is null && stoppedOn is null && provisioningState is null && failureReason is null && lastActionOn is null && runInformationSteps is null ? default : new ExperimentExecutionDetailsProperties(
+                status,
+                startedOn,
+                stoppedOn,
+                provisioningState,
+                failureReason,
+                lastActionOn,
+                runInformationSteps is null ? default : new ExperimentExecutionDetailsPropertiesRunInformation((runInformationSteps ?? new ChangeTrackingList<ChaosExperimentRunStepStatus>()).ToList(), default),
+                default), default);
         }
 
         /// <summary> Model that represents the a list of branches and branch statuses. </summary>
@@ -437,27 +384,16 @@ namespace Azure.ResourceManager.Chaos.Models
         }
 
         /// <summary> PrivateAccesses tracked resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the private access resource that is being created. Supported characters for the name are a-z, A-Z, 0-9, _ and -. The maximum name length is 80 characters. </param>
         /// <returns> A new <see cref="Chaos.ChaosPrivateAccessData"/> instance for mocking. </returns>
-        public static ChaosPrivateAccessData ChaosPrivateAccessData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ChaosPrivateAccessProperties properties = default)
+        public static ChaosPrivateAccessData ChaosPrivateAccessData(IDictionary<string, string> tags = default, AzureLocation location = default, ChaosPrivateAccessProperties properties = default, string name = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new ChaosPrivateAccessData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                properties,
-                default);
+            return new ChaosPrivateAccessData(tags ?? new ChangeTrackingDictionary<string, string>(), location, properties, name, default);
         }
 
         /// <summary> The properties of a private access resource. </summary>
@@ -473,21 +409,12 @@ namespace Azure.ResourceManager.Chaos.Models
         }
 
         /// <summary> The private endpoint connection resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Resource properties. </param>
+        /// <param name="name"> The name of the private endpoint connection. </param>
         /// <returns> A new <see cref="Chaos.ChaosPrivateEndpointConnectionData"/> instance for mocking. </returns>
-        public static ChaosPrivateEndpointConnectionData ChaosPrivateEndpointConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, PrivateEndpointConnectionProperties properties = default)
+        public static ChaosPrivateEndpointConnectionData ChaosPrivateEndpointConnectionData(PrivateEndpointConnectionProperties properties = default, string name = default)
         {
-            return new ChaosPrivateEndpointConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ChaosPrivateEndpointConnectionData(properties, name, default);
         }
 
         /// <param name="groupIds"> The group ids for the private endpoint resource. </param>
@@ -534,27 +461,16 @@ namespace Azure.ResourceManager.Chaos.Models
         }
 
         /// <summary> A private link resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the PrivateLinkResource. </param>
         /// <returns> A new <see cref="Models.ChaosPrivateLinkResource"/> instance for mocking. </returns>
-        public static ChaosPrivateLinkResource ChaosPrivateLinkResource(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ChaosPrivateLinkResourceProperties properties = default)
+        public static ChaosPrivateLinkResource ChaosPrivateLinkResource(IDictionary<string, string> tags = default, AzureLocation location = default, ChaosPrivateLinkResourceProperties properties = default, string name = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new ChaosPrivateLinkResource(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                properties,
-                default);
+            return new ChaosPrivateLinkResource(tags ?? new ChangeTrackingDictionary<string, string>(), location, properties, name, default);
         }
 
         /// <summary> Properties of a private link resource. </summary>
@@ -571,10 +487,6 @@ namespace Azure.ResourceManager.Chaos.Models
             return new ChaosPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), provisioningState, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="canonicalId"> Canonical identifier of the action (e.g., "microsoft-compute-shutdown/1.0"). </param>
         /// <param name="displayName"> Human-readable display name of the action. </param>
         /// <param name="description"> Description of what this action does. </param>
@@ -584,26 +496,21 @@ namespace Azure.ResourceManager.Chaos.Models
         /// <param name="supportedTargetTypes"> List of target types supported by this action. </param>
         /// <param name="parametersSchema"> JSON Schema describing the parameters for this action. </param>
         /// <param name="recommendedRoles"> Recommended Azure RBAC role definition GUIDs for this action. </param>
+        /// <param name="name"> String that represents an Action resource name. </param>
         /// <returns> A new <see cref="Chaos.ChaosActionData"/> instance for mocking. </returns>
-        public static ChaosActionData ChaosActionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string canonicalId = default, string displayName = default, string description = default, string actionName = default, string version = default, ChaosActionKind? actionType = default, IEnumerable<ChaosActionSupportedTargetType> supportedTargetTypes = default, ActionPropertiesParametersSchema parametersSchema = default, IEnumerable<Guid> recommendedRoles = default)
+        public static ChaosActionData ChaosActionData(string canonicalId = default, string displayName = default, string description = default, string actionName = default, string version = default, ChaosActionKind? actionType = default, IEnumerable<ChaosActionSupportedTargetType> supportedTargetTypes = default, ActionPropertiesParametersSchema parametersSchema = default, IEnumerable<Guid> recommendedRoles = default, string name = default)
         {
-            return new ChaosActionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                canonicalId is null && displayName is null && description is null && actionName is null && version is null && actionType is null && supportedTargetTypes is null && parametersSchema is null && recommendedRoles is null ? default : new ActionProperties(
-                    canonicalId,
-                    displayName,
-                    description,
-                    actionName,
-                    version,
-                    actionType,
-                    (supportedTargetTypes ?? new ChangeTrackingList<ChaosActionSupportedTargetType>()).ToList(),
-                    parametersSchema,
-                    (recommendedRoles ?? new ChangeTrackingList<Guid>()).ToList(),
-                    default),
-                default);
+            return new ChaosActionData(canonicalId is null && displayName is null && description is null && actionName is null && version is null && actionType is null && supportedTargetTypes is null && parametersSchema is null && recommendedRoles is null ? default : new ActionProperties(
+                canonicalId,
+                displayName,
+                description,
+                actionName,
+                version,
+                actionType,
+                (supportedTargetTypes ?? new ChangeTrackingList<ChaosActionSupportedTargetType>()).ToList(),
+                parametersSchema,
+                (recommendedRoles ?? new ChangeTrackingList<Guid>()).ToList(),
+                default), name, default);
         }
 
         /// <summary> Model that represents a target type supported by an action. </summary>
@@ -624,10 +531,6 @@ namespace Azure.ResourceManager.Chaos.Models
             return new ActionPropertiesParametersSchema(default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="canonicalId"> Canonical identifier of the action (e.g., "microsoft-compute-shutdown/1.0"). </param>
         /// <param name="displayName"> Human-readable display name of the action. </param>
         /// <param name="description"> Description of what this action does. </param>
@@ -637,69 +540,49 @@ namespace Azure.ResourceManager.Chaos.Models
         /// <param name="supportedTargetTypes"> List of target types supported by this action. </param>
         /// <param name="parametersSchema"> JSON Schema describing the parameters for this action. </param>
         /// <param name="recommendedRoles"> Recommended Azure RBAC role definition GUIDs for this action. </param>
+        /// <param name="name"> String that represents an Action Version resource name. </param>
         /// <returns> A new <see cref="Chaos.ChaosActionVersionData"/> instance for mocking. </returns>
-        public static ChaosActionVersionData ChaosActionVersionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string canonicalId = default, string displayName = default, string description = default, string actionName = default, string version = default, ChaosActionKind? actionType = default, IEnumerable<ChaosActionSupportedTargetType> supportedTargetTypes = default, ActionPropertiesParametersSchema parametersSchema = default, IEnumerable<Guid> recommendedRoles = default)
+        public static ChaosActionVersionData ChaosActionVersionData(string canonicalId = default, string displayName = default, string description = default, string actionName = default, string version = default, ChaosActionKind? actionType = default, IEnumerable<ChaosActionSupportedTargetType> supportedTargetTypes = default, ActionPropertiesParametersSchema parametersSchema = default, IEnumerable<Guid> recommendedRoles = default, string name = default)
         {
-            return new ChaosActionVersionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                canonicalId is null && displayName is null && description is null && actionName is null && version is null && actionType is null && supportedTargetTypes is null && parametersSchema is null && recommendedRoles is null ? default : new ActionProperties(
-                    canonicalId,
-                    displayName,
-                    description,
-                    actionName,
-                    version,
-                    actionType,
-                    (supportedTargetTypes ?? new ChangeTrackingList<ChaosActionSupportedTargetType>()).ToList(),
-                    parametersSchema,
-                    (recommendedRoles ?? new ChangeTrackingList<Guid>()).ToList(),
-                    default),
-                default);
+            return new ChaosActionVersionData(canonicalId is null && displayName is null && description is null && actionName is null && version is null && actionType is null && supportedTargetTypes is null && parametersSchema is null && recommendedRoles is null ? default : new ActionProperties(
+                canonicalId,
+                displayName,
+                description,
+                actionName,
+                version,
+                actionType,
+                (supportedTargetTypes ?? new ChangeTrackingList<ChaosActionSupportedTargetType>()).ToList(),
+                parametersSchema,
+                (recommendedRoles ?? new ChangeTrackingList<Guid>()).ToList(),
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="displayName"> Localized string of the display name. </param>
         /// <param name="description"> Localized string of the description. </param>
         /// <param name="propertiesSchema"> URL to retrieve JSON schema of the Target Type properties. </param>
         /// <param name="resourceTypes"> List of resource types this Target Type can extend. </param>
+        /// <param name="name"> String that represents a Target Type resource name. </param>
         /// <returns> A new <see cref="Chaos.ChaosTargetMetadataData"/> instance for mocking. </returns>
-        public static ChaosTargetMetadataData ChaosTargetMetadataData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string displayName = default, string description = default, string propertiesSchema = default, IEnumerable<string> resourceTypes = default)
+        public static ChaosTargetMetadataData ChaosTargetMetadataData(string displayName = default, string description = default, string propertiesSchema = default, IEnumerable<string> resourceTypes = default, string name = default)
         {
-            return new ChaosTargetMetadataData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                displayName is null && description is null && propertiesSchema is null && resourceTypes is null ? default : new TargetTypeProperties(displayName, description, propertiesSchema, (resourceTypes ?? new ChangeTrackingList<string>()).ToList(), default),
-                default);
+            return new ChaosTargetMetadataData(displayName is null && description is null && propertiesSchema is null && resourceTypes is null ? default : new TargetTypeProperties(displayName, description, propertiesSchema, (resourceTypes ?? new ChangeTrackingList<string>()).ToList(), default), name, default);
         }
 
         /// <summary> Model that represents a Workspace resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="name"> String that represents a Workspace resource name. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <param name="properties"> The properties of the Workspace resource. </param>
         /// <returns> A new <see cref="Chaos.ChaosWorkspaceData"/> instance for mocking. </returns>
-        public static ChaosWorkspaceData ChaosWorkspaceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ManagedServiceIdentity identity = default, WorkspaceProperties properties = default)
+        public static ChaosWorkspaceData ChaosWorkspaceData(IDictionary<string, string> tags = default, AzureLocation location = default, string name = default, ManagedServiceIdentity identity = default, WorkspaceProperties properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new ChaosWorkspaceData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
+                name,
                 identity,
                 properties,
                 default);
@@ -846,21 +729,12 @@ namespace Azure.ResourceManager.Chaos.Models
         }
 
         /// <summary> Model that represents a discovered resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The properties of the discovered resource. </param>
+        /// <param name="name"> Name of the discovered resource. </param>
         /// <returns> A new <see cref="Chaos.ChaosDiscoveredData"/> instance for mocking. </returns>
-        public static ChaosDiscoveredData ChaosDiscoveredData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DiscoveredResourceProperties properties = default)
+        public static ChaosDiscoveredData ChaosDiscoveredData(DiscoveredResourceProperties properties = default, string name = default)
         {
-            return new ChaosDiscoveredData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ChaosDiscoveredData(properties, name, default);
         }
 
         /// <summary> Model that represents the properties of a discovered resource. </summary>
@@ -884,21 +758,12 @@ namespace Azure.ResourceManager.Chaos.Models
         }
 
         /// <summary> Model that represents the scenario. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The properties of scenario. </param>
+        /// <param name="name"> Name of the scenario. </param>
         /// <returns> A new <see cref="Chaos.ChaosScenarioData"/> instance for mocking. </returns>
-        public static ChaosScenarioData ChaosScenarioData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ScenarioProperties properties = default)
+        public static ChaosScenarioData ChaosScenarioData(ScenarioProperties properties = default, string name = default)
         {
-            return new ChaosScenarioData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ChaosScenarioData(properties, name, default);
         }
 
         /// <summary> Model that represents the properties of the scenario. </summary>
@@ -1002,21 +867,12 @@ namespace Azure.ResourceManager.Chaos.Models
         }
 
         /// <summary> Model that represents the scenario. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The properties of scenario definition. </param>
+        /// <param name="name"> Name of the scenario definition. </param>
         /// <returns> A new <see cref="Chaos.ChaosScenarioConfigurationData"/> instance for mocking. </returns>
-        public static ChaosScenarioConfigurationData ChaosScenarioConfigurationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ScenarioConfigurationProperties properties = default)
+        public static ChaosScenarioConfigurationData ChaosScenarioConfigurationData(ScenarioConfigurationProperties properties = default, string name = default)
         {
-            return new ChaosScenarioConfigurationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ChaosScenarioConfigurationData(properties, name, default);
         }
 
         /// <summary> Model that represents the properties of the scenario configuration. </summary>
@@ -1108,21 +964,12 @@ namespace Azure.ResourceManager.Chaos.Models
         }
 
         /// <summary> Model that represents the scenario run. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The properties of scenario run. </param>
+        /// <param name="name"> The name of the ScenarioRun. </param>
         /// <returns> A new <see cref="Chaos.ChaosScenarioRunData"/> instance for mocking. </returns>
-        public static ChaosScenarioRunData ChaosScenarioRunData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ScenarioRunProperties properties = default)
+        public static ChaosScenarioRunData ChaosScenarioRunData(ScenarioRunProperties properties = default, string name = default)
         {
-            return new ChaosScenarioRunData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ChaosScenarioRunData(properties, name, default);
         }
 
         /// <summary> Model that represents the properties of the scenario run. </summary>
@@ -1474,21 +1321,12 @@ namespace Azure.ResourceManager.Chaos.Models
         /// actor to reach the Chaos Studio data plane for the workspace and target during
         /// fault injection.
         /// </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The properties of the connection. </param>
+        /// <param name="name"> Name of the connection. </param>
         /// <returns> A new <see cref="Chaos.ChaosConnectionData"/> instance for mocking. </returns>
-        public static ChaosConnectionData ChaosConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ChaosConnectionProperties properties = default)
+        public static ChaosConnectionData ChaosConnectionData(ChaosConnectionProperties properties = default, string name = default)
         {
-            return new ChaosConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ChaosConnectionData(properties, name, default);
         }
 
         /// <summary>
@@ -1529,10 +1367,10 @@ namespace Azure.ResourceManager.Chaos.Models
         }
 
         /// <summary> Model that represents a Capability resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> String that represents a Capability resource name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="publisher"> String of the Publisher that this Capability extends. </param>
         /// <param name="targetType"> String of the Target Type that this Capability extends. </param>
         /// <param name="description"> Localized string of the description. </param>
@@ -1542,27 +1380,70 @@ namespace Azure.ResourceManager.Chaos.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static ChaosCapabilityData ChaosCapabilityData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string publisher, string targetType, string description, string parametersSchema, string urn)
         {
-            return new ChaosCapabilityData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                publisher is null && targetType is null && description is null && parametersSchema is null && urn is null ? default : new CapabilityProperties(
-                    publisher,
-                    targetType,
-                    description,
-                    parametersSchema,
-                    urn,
-                    default,
-                    default),
-                default);
+            return new ChaosCapabilityData(publisher is null && targetType is null && description is null && parametersSchema is null && urn is null ? default : new CapabilityProperties(
+                publisher,
+                targetType,
+                description,
+                parametersSchema,
+                urn,
+                default,
+                default), name, default);
+        }
+
+        /// <summary> Model that represents a Target resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> String that represents a Target resource name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The properties of the target resource. </param>
+        /// <param name="location"> Azure resource location. </param>
+        /// <returns> A new <see cref="Chaos.ChaosTargetData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ChaosTargetData ChaosTargetData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, BinaryData> properties, AzureLocation? location)
+        {
+            return new ChaosTargetData(properties ?? new ChangeTrackingDictionary<string, BinaryData>(), name, location, default);
+        }
+
+        /// <summary> Model that represents a Capability Type resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> String that represents a Capability Type resource name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="publisher"> String of the Publisher that this Capability Type extends. </param>
+        /// <param name="targetType"> String of the Target Type that this Capability Type extends. </param>
+        /// <param name="displayName"> Localized string of the display name. </param>
+        /// <param name="description"> Localized string of the description. </param>
+        /// <param name="parametersSchema"> URL to retrieve JSON schema of the Capability Type parameters. </param>
+        /// <param name="urn"> String of the URN for this Capability Type. </param>
+        /// <param name="kind"> String of the kind of this Capability Type. </param>
+        /// <param name="azureRbacActions"> Control plane actions necessary to execute capability type. </param>
+        /// <param name="azureRbacDataActions"> Data plane actions necessary to execute capability type. </param>
+        /// <param name="requiredAzureRoleDefinitionIds"> Required Azure Role Definition Ids to execute capability type. </param>
+        /// <param name="runtimeKind"> String of the kind of the resource's action type (continuous or discrete). </param>
+        /// <returns> A new <see cref="Chaos.ChaosCapabilityMetadataData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ChaosCapabilityMetadataData ChaosCapabilityMetadataData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string publisher, string targetType, string displayName, string description, string parametersSchema, string urn, string kind, IEnumerable<string> azureRbacActions, IEnumerable<string> azureRbacDataActions, IEnumerable<string> requiredAzureRoleDefinitionIds, string runtimeKind)
+        {
+            return new ChaosCapabilityMetadataData(publisher is null && targetType is null && displayName is null && description is null && parametersSchema is null && urn is null && kind is null && azureRbacActions is null && azureRbacDataActions is null && requiredAzureRoleDefinitionIds is null && runtimeKind is null ? default : new CapabilityTypeProperties(
+                publisher,
+                targetType,
+                displayName,
+                description,
+                parametersSchema,
+                urn,
+                kind,
+                (azureRbacActions ?? new ChangeTrackingList<string>()).ToList(),
+                (azureRbacDataActions ?? new ChangeTrackingList<string>()).ToList(),
+                (requiredAzureRoleDefinitionIds ?? new ChangeTrackingList<string>()).ToList(),
+                runtimeKind is null ? default : new ChaosCapabilityMetadataRuntimeProperties(runtimeKind, default),
+                default), name, default);
         }
 
         /// <summary> Model that represents a Experiment resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> String that represents a Experiment resource name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
@@ -1574,22 +1455,19 @@ namespace Azure.ResourceManager.Chaos.Models
         public static ChaosExperimentData ChaosExperimentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ManagedServiceIdentity identity, ChaosProvisioningState? provisioningState, IEnumerable<ChaosExperimentStep> steps, IEnumerable<ChaosTargetSelector> selectors)
         {
             return new ChaosExperimentData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
+                name,
                 identity,
                 provisioningState is null && steps is null && selectors is null ? default : new ExperimentProperties(provisioningState, (steps ?? new ChangeTrackingList<ChaosExperimentStep>()).ToList(), (selectors ?? new ChangeTrackingList<ChaosTargetSelector>()).ToList(), default, default),
                 default);
         }
 
         /// <summary> Model that represents the execution of a Experiment. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> GUID that represents a Experiment execution detail. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="status"> The status of the execution. </param>
         /// <param name="startedOn"> String that represents the start date time. </param>
         /// <param name="stoppedOn"> String that represents the stop date time. </param>
@@ -1597,20 +1475,30 @@ namespace Azure.ResourceManager.Chaos.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static ChaosExperimentExecutionData ChaosExperimentExecutionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string status, DateTimeOffset? startedOn, DateTimeOffset? stoppedOn)
         {
-            return new ChaosExperimentExecutionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                status is null && startedOn is null && stoppedOn is null ? default : new ExperimentExecutionProperties(status, startedOn, stoppedOn, default, default),
-                default);
+            return new ChaosExperimentExecutionData(status is null && startedOn is null && stoppedOn is null ? default : new ExperimentExecutionProperties(status, startedOn, stoppedOn, default, default), name, default);
+        }
+
+        /// <summary> Model that represents a Target Type resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> String that represents a Target Type resource name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="displayName"> Localized string of the display name. </param>
+        /// <param name="description"> Localized string of the description. </param>
+        /// <param name="propertiesSchema"> URL to retrieve JSON schema of the Target Type properties. </param>
+        /// <param name="resourceTypes"> List of resource types this Target Type can extend. </param>
+        /// <returns> A new <see cref="Chaos.ChaosTargetMetadataData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ChaosTargetMetadataData ChaosTargetMetadataData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string displayName, string description, string propertiesSchema, IEnumerable<string> resourceTypes)
+        {
+            return new ChaosTargetMetadataData(displayName is null && description is null && propertiesSchema is null && resourceTypes is null ? default : new TargetTypeProperties(displayName, description, propertiesSchema, (resourceTypes ?? new ChangeTrackingList<string>()).ToList(), default), name, default);
         }
 
         /// <summary> Model that represents the execution details of an Experiment. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="status"> The status of the execution. </param>
         /// <param name="startedOn"> String that represents the start date time. </param>
         /// <param name="stoppedOn"> String that represents the stop date time. </param>
@@ -1621,21 +1509,15 @@ namespace Azure.ResourceManager.Chaos.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static ExperimentExecutionDetails ExperimentExecutionDetails(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string status, DateTimeOffset? startedOn, DateTimeOffset? stoppedOn, string failureReason, DateTimeOffset? lastActionOn, IEnumerable<ChaosExperimentRunStepStatus> runInformationSteps)
         {
-            return new ExperimentExecutionDetails(
-                id,
-                name,
-                resourceType,
-                systemData,
-                status is null && startedOn is null && stoppedOn is null && failureReason is null && lastActionOn is null && runInformationSteps is null ? default : new ExperimentExecutionDetailsProperties(
-                    status,
-                    startedOn,
-                    stoppedOn,
-                    default,
-                    failureReason,
-                    lastActionOn,
-                    runInformationSteps is null ? default : new ExperimentExecutionDetailsPropertiesRunInformation((runInformationSteps ?? new ChangeTrackingList<ChaosExperimentRunStepStatus>()).ToList(), default),
-                    default),
-                default);
+            return new ExperimentExecutionDetails(status is null && startedOn is null && stoppedOn is null && failureReason is null && lastActionOn is null && runInformationSteps is null ? default : new ExperimentExecutionDetailsProperties(
+                status,
+                startedOn,
+                stoppedOn,
+                default,
+                failureReason,
+                lastActionOn,
+                runInformationSteps is null ? default : new ExperimentExecutionDetailsPropertiesRunInformation((runInformationSteps ?? new ChangeTrackingList<ChaosExperimentRunStepStatus>()).ToList(), default),
+                default), default);
         }
     }
 }

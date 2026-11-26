@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.Cdn.Models;
 using Azure.ResourceManager.Models;
 
@@ -25,21 +24,23 @@ namespace Azure.ResourceManager.Cdn
         }
 
         /// <summary> Initializes a new instance of <see cref="FrontDoorSecretData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="secretProperties"> The JSON object that contains the properties of the Secret to create. </param>
+        /// <param name="name"> Name of the Secret under the profile. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal FrontDoorSecretData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, CdnSecretProperties secretProperties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal FrontDoorSecretData(CdnSecretProperties secretProperties, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             SecretProperties = secretProperties;
+            Name = name;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The JSON object that contains the properties of the Secret to create. </summary>
         [WirePath("properties")]
         internal CdnSecretProperties SecretProperties { get; set; }
+
+        /// <summary> Name of the Secret under the profile. </summary>
+        [WirePath("name")]
+        public string Name { get; }
 
         /// <summary> Provisioning status. </summary>
         [WirePath("properties.provisioningState")]

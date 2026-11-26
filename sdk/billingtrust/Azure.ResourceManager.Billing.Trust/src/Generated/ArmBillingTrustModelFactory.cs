@@ -9,9 +9,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Azure;
-using Azure.Core;
 using Azure.ResourceManager.Billing.Trust;
-using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.Billing.Trust.Models
 {
@@ -20,21 +18,12 @@ namespace Azure.ResourceManager.Billing.Trust.Models
     {
 
         /// <summary> A billing trust assessment. An assessment runs a set of rules to evaluate trust attributes of a billing account. The assessment is a singleton per parent resource and is always named 'default'. Re-issuing PUT with the same `assessmentType` is idempotent; changing `assessmentType` after the assessment exists is not supported. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the assessment. Must be 'default'. </param>
         /// <returns> A new <see cref="Trust.BillingTrustAssessmentData"/> instance for mocking. </returns>
-        public static BillingTrustAssessmentData BillingTrustAssessmentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, BillingTrustAssessmentProperties properties = default)
+        public static BillingTrustAssessmentData BillingTrustAssessmentData(BillingTrustAssessmentProperties properties = default, string name = default)
         {
-            return new BillingTrustAssessmentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new BillingTrustAssessmentData(properties, name, default);
         }
 
         /// <summary> The properties of an Assessment resource. </summary>
@@ -102,21 +91,12 @@ namespace Azure.ResourceManager.Billing.Trust.Models
         }
 
         /// <summary> A rule within an assessment. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the rule. Rules are created by the service when the parent assessment is created — the available rule names are determined by the assessment template. Names start with an alphanumeric character and may contain letters, digits, underscores, and hyphens. </param>
         /// <returns> A new <see cref="Trust.BillingTrustRuleData"/> instance for mocking. </returns>
-        public static BillingTrustRuleData BillingTrustRuleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, BillingTrustRuleProperties properties = default)
+        public static BillingTrustRuleData BillingTrustRuleData(BillingTrustRuleProperties properties = default, string name = default)
         {
-            return new BillingTrustRuleData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new BillingTrustRuleData(properties, name, default);
         }
 
         /// <summary>

@@ -384,10 +384,6 @@ namespace Azure.ResourceManager.Cdn.Models
             return new ValidateCustomDomainResult(isCustomDomainValid, reason, message, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="profileName"> The name of the profile which holds the origin group. </param>
         /// <param name="loadBalancingSettings"> Load balancing settings for a backend pool. </param>
         /// <param name="healthProbeSettings"> Health probe settings to the origin that is used to determine the health of the origin. </param>
@@ -396,25 +392,20 @@ namespace Azure.ResourceManager.Cdn.Models
         /// <param name="authentication"> Authentication settings for origin in origin group. </param>
         /// <param name="provisioningState"> Provisioning status. </param>
         /// <param name="deploymentStatus"> Gets the DeploymentStatus. </param>
+        /// <param name="name"> Name of the origin group which is unique within the endpoint. </param>
         /// <returns> A new <see cref="Cdn.FrontDoorOriginGroupData"/> instance for mocking. </returns>
-        public static FrontDoorOriginGroupData FrontDoorOriginGroupData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string profileName = default, LoadBalancingSettings loadBalancingSettings = default, HealthProbeSettings healthProbeSettings = default, int? trafficRestorationTimeInMinutes = default, EnabledState? sessionAffinityState = default, OriginAuthenticationProperties authentication = default, FrontDoorProvisioningState? provisioningState = default, FrontDoorDeploymentStatus? deploymentStatus = default)
+        public static FrontDoorOriginGroupData FrontDoorOriginGroupData(string profileName = default, LoadBalancingSettings loadBalancingSettings = default, HealthProbeSettings healthProbeSettings = default, int? trafficRestorationTimeInMinutes = default, EnabledState? sessionAffinityState = default, OriginAuthenticationProperties authentication = default, FrontDoorProvisioningState? provisioningState = default, FrontDoorDeploymentStatus? deploymentStatus = default, string name = default)
         {
-            return new FrontDoorOriginGroupData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                profileName is null && loadBalancingSettings is null && healthProbeSettings is null && trafficRestorationTimeInMinutes is null && sessionAffinityState is null && authentication is null && provisioningState is null && deploymentStatus is null ? default : new FrontDoorOriginGroupProperties(
-                    profileName,
-                    loadBalancingSettings,
-                    healthProbeSettings,
-                    trafficRestorationTimeInMinutes,
-                    sessionAffinityState,
-                    authentication,
-                    provisioningState,
-                    deploymentStatus,
-                    default),
-                default);
+            return new FrontDoorOriginGroupData(profileName is null && loadBalancingSettings is null && healthProbeSettings is null && trafficRestorationTimeInMinutes is null && sessionAffinityState is null && authentication is null && provisioningState is null && deploymentStatus is null ? default : new FrontDoorOriginGroupProperties(
+                profileName,
+                loadBalancingSettings,
+                healthProbeSettings,
+                trafficRestorationTimeInMinutes,
+                sessionAffinityState,
+                authentication,
+                provisioningState,
+                deploymentStatus,
+                default), name, default);
         }
 
         /// <summary> Round-Robin load balancing settings for a backend pool. </summary>
@@ -467,10 +458,6 @@ namespace Azure.ResourceManager.Cdn.Models
                 default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="originGroupName"> The name of the origin group which contains this origin. </param>
         /// <param name="hostName"> The address of the origin. Domain names, IPv4 addresses, and IPv6 addresses are supported.This should be unique across all origins in an endpoint. </param>
         /// <param name="httpPort"> The value of the HTTP port. Must be between 1 and 65535. </param>
@@ -486,32 +473,27 @@ namespace Azure.ResourceManager.Cdn.Models
         /// <param name="provisioningState"> Provisioning status. </param>
         /// <param name="deploymentStatus"> Gets the DeploymentStatus. </param>
         /// <param name="originId"> Resource ID. </param>
+        /// <param name="name"> Name of the origin which is unique within the profile. </param>
         /// <returns> A new <see cref="Cdn.FrontDoorOriginData"/> instance for mocking. </returns>
-        public static FrontDoorOriginData FrontDoorOriginData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string originGroupName = default, string hostName = default, int? httpPort = default, int? httpsPort = default, string originHostHeader = default, int? priority = default, int? weight = default, SharedPrivateLinkResourceProperties sharedPrivateLinkResource = default, EnabledState? enabledState = default, bool? enforceCertificateNameCheck = default, CertificateNameCheckValidationMode? certificateNameCheckValidationMode = default, IEnumerable<string> customCertificateSubjects = default, FrontDoorProvisioningState? provisioningState = default, FrontDoorDeploymentStatus? deploymentStatus = default, ResourceIdentifier originId = default)
+        public static FrontDoorOriginData FrontDoorOriginData(string originGroupName = default, string hostName = default, int? httpPort = default, int? httpsPort = default, string originHostHeader = default, int? priority = default, int? weight = default, SharedPrivateLinkResourceProperties sharedPrivateLinkResource = default, EnabledState? enabledState = default, bool? enforceCertificateNameCheck = default, CertificateNameCheckValidationMode? certificateNameCheckValidationMode = default, IEnumerable<string> customCertificateSubjects = default, FrontDoorProvisioningState? provisioningState = default, FrontDoorDeploymentStatus? deploymentStatus = default, ResourceIdentifier originId = default, string name = default)
         {
-            return new FrontDoorOriginData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                originGroupName is null && originId is null && hostName is null && httpPort is null && httpsPort is null && originHostHeader is null && priority is null && weight is null && sharedPrivateLinkResource is null && enabledState is null && enforceCertificateNameCheck is null && certificateNameCheckValidationMode is null && customCertificateSubjects is null && provisioningState is null && deploymentStatus is null ? default : new FrontDoorOriginProperties(
-                    originGroupName,
-                    originId is null ? default : new CdnResourceReference(originId, default),
-                    hostName,
-                    httpPort,
-                    httpsPort,
-                    originHostHeader,
-                    priority,
-                    weight,
-                    sharedPrivateLinkResource,
-                    enabledState,
-                    enforceCertificateNameCheck,
-                    certificateNameCheckValidationMode,
-                    (customCertificateSubjects ?? new ChangeTrackingList<string>()).ToList(),
-                    provisioningState,
-                    deploymentStatus,
-                    default),
-                default);
+            return new FrontDoorOriginData(originGroupName is null && originId is null && hostName is null && httpPort is null && httpsPort is null && originHostHeader is null && priority is null && weight is null && sharedPrivateLinkResource is null && enabledState is null && enforceCertificateNameCheck is null && certificateNameCheckValidationMode is null && customCertificateSubjects is null && provisioningState is null && deploymentStatus is null ? default : new FrontDoorOriginProperties(
+                originGroupName,
+                originId is null ? default : new CdnResourceReference(originId, default),
+                hostName,
+                httpPort,
+                httpsPort,
+                originHostHeader,
+                priority,
+                weight,
+                sharedPrivateLinkResource,
+                enabledState,
+                enforceCertificateNameCheck,
+                certificateNameCheckValidationMode,
+                (customCertificateSubjects ?? new ChangeTrackingList<string>()).ToList(),
+                provisioningState,
+                deploymentStatus,
+                default), name, default);
         }
 
         /// <param name="privateLinkId"> Resource ID. </param>
@@ -564,10 +546,6 @@ namespace Azure.ResourceManager.Cdn.Models
                 default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="endpointName"> The name of the endpoint which holds the route. </param>
         /// <param name="customDomains"> Domains referenced by this endpoint. </param>
         /// <param name="originPath"> A directory path on the origin that AzureFrontDoor can use to retrieve content from, e.g. contoso.cloudapp.net/originpath. </param>
@@ -582,31 +560,26 @@ namespace Azure.ResourceManager.Cdn.Models
         /// <param name="provisioningState"> Provisioning status. </param>
         /// <param name="deploymentStatus"> Gets the DeploymentStatus. </param>
         /// <param name="originGroupId"> Resource ID. </param>
+        /// <param name="name"> Name of the routing rule. </param>
         /// <returns> A new <see cref="Cdn.FrontDoorRouteData"/> instance for mocking. </returns>
-        public static FrontDoorRouteData FrontDoorRouteData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string endpointName = default, IEnumerable<FrontDoorActivatedResourceInfo> customDomains = default, string originPath = default, IEnumerable<WritableSubResource> ruleSets = default, IEnumerable<FrontDoorEndpointProtocol> supportedProtocols = default, IEnumerable<string> patternsToMatch = default, FrontDoorRouteCacheConfiguration cacheConfiguration = default, ForwardingProtocol? forwardingProtocol = default, LinkToDefaultDomain? linkToDefaultDomain = default, HttpsRedirect? httpsRedirect = default, EnabledState? enabledState = default, FrontDoorProvisioningState? provisioningState = default, FrontDoorDeploymentStatus? deploymentStatus = default, ResourceIdentifier originGroupId = default)
+        public static FrontDoorRouteData FrontDoorRouteData(string endpointName = default, IEnumerable<FrontDoorActivatedResourceInfo> customDomains = default, string originPath = default, IEnumerable<WritableSubResource> ruleSets = default, IEnumerable<FrontDoorEndpointProtocol> supportedProtocols = default, IEnumerable<string> patternsToMatch = default, FrontDoorRouteCacheConfiguration cacheConfiguration = default, ForwardingProtocol? forwardingProtocol = default, LinkToDefaultDomain? linkToDefaultDomain = default, HttpsRedirect? httpsRedirect = default, EnabledState? enabledState = default, FrontDoorProvisioningState? provisioningState = default, FrontDoorDeploymentStatus? deploymentStatus = default, ResourceIdentifier originGroupId = default, string name = default)
         {
-            return new FrontDoorRouteData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                endpointName is null && customDomains is null && originGroupId is null && originPath is null && ruleSets is null && supportedProtocols is null && patternsToMatch is null && cacheConfiguration is null && forwardingProtocol is null && linkToDefaultDomain is null && httpsRedirect is null && enabledState is null && provisioningState is null && deploymentStatus is null ? default : new CdnRouteProperties(
-                    endpointName,
-                    (customDomains ?? new ChangeTrackingList<FrontDoorActivatedResourceInfo>()).ToList(),
-                    originGroupId is null ? default : new CdnResourceReference(originGroupId, default),
-                    originPath,
-                    (ruleSets ?? new ChangeTrackingList<WritableSubResource>()).ToList(),
-                    (supportedProtocols ?? new ChangeTrackingList<FrontDoorEndpointProtocol>()).ToList(),
-                    (patternsToMatch ?? new ChangeTrackingList<string>()).ToList(),
-                    cacheConfiguration,
-                    forwardingProtocol,
-                    linkToDefaultDomain,
-                    httpsRedirect,
-                    enabledState,
-                    provisioningState,
-                    deploymentStatus,
-                    default),
-                default);
+            return new FrontDoorRouteData(endpointName is null && customDomains is null && originGroupId is null && originPath is null && ruleSets is null && supportedProtocols is null && patternsToMatch is null && cacheConfiguration is null && forwardingProtocol is null && linkToDefaultDomain is null && httpsRedirect is null && enabledState is null && provisioningState is null && deploymentStatus is null ? default : new CdnRouteProperties(
+                endpointName,
+                (customDomains ?? new ChangeTrackingList<FrontDoorActivatedResourceInfo>()).ToList(),
+                originGroupId is null ? default : new CdnResourceReference(originGroupId, default),
+                originPath,
+                (ruleSets ?? new ChangeTrackingList<WritableSubResource>()).ToList(),
+                (supportedProtocols ?? new ChangeTrackingList<FrontDoorEndpointProtocol>()).ToList(),
+                (patternsToMatch ?? new ChangeTrackingList<string>()).ToList(),
+                cacheConfiguration,
+                forwardingProtocol,
+                linkToDefaultDomain,
+                httpsRedirect,
+                enabledState,
+                provisioningState,
+                deploymentStatus,
+                default), name, default);
         }
 
         /// <summary> Reference to another resource along with its state. </summary>
@@ -670,10 +643,6 @@ namespace Azure.ResourceManager.Cdn.Models
                 default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> Provisioning status. </param>
         /// <param name="deploymentStatus"> Gets the DeploymentStatus. </param>
         /// <param name="profileName"> The name of the profile which holds the rule set. </param>
@@ -687,22 +656,17 @@ namespace Azure.ResourceManager.Cdn.Models
         /// A list of rules that are part of this rule set provided the rule set is in batch mode.
         /// This property will be ignored if the rule set is not in batch mode.
         /// </param>
+        /// <param name="name"> Name of the rule set under the profile which is unique globally. </param>
         /// <returns> A new <see cref="Cdn.FrontDoorRuleSetData"/> instance for mocking. </returns>
-        public static FrontDoorRuleSetData FrontDoorRuleSetData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, FrontDoorProvisioningState? provisioningState = default, FrontDoorDeploymentStatus? deploymentStatus = default, string profileName = default, bool? isBatchMode = default, IEnumerable<BatchRuleProperties> rules = default)
+        public static FrontDoorRuleSetData FrontDoorRuleSetData(FrontDoorProvisioningState? provisioningState = default, FrontDoorDeploymentStatus? deploymentStatus = default, string profileName = default, bool? isBatchMode = default, IEnumerable<BatchRuleProperties> rules = default, string name = default)
         {
-            return new FrontDoorRuleSetData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && deploymentStatus is null && profileName is null && isBatchMode is null && rules is null ? default : new CdnRuleSetProperties(
-                    provisioningState,
-                    deploymentStatus,
-                    default,
-                    profileName,
-                    isBatchMode,
-                    (rules ?? new ChangeTrackingList<BatchRuleProperties>()).ToList()),
-                default);
+            return new FrontDoorRuleSetData(provisioningState is null && deploymentStatus is null && profileName is null && isBatchMode is null && rules is null ? default : new CdnRuleSetProperties(
+                provisioningState,
+                deploymentStatus,
+                default,
+                profileName,
+                isBatchMode,
+                (rules ?? new ChangeTrackingList<BatchRuleProperties>()).ToList()), name, default);
         }
 
         /// <summary> The JSON object that contains a rule with its name for batch mode operations. </summary>
@@ -1520,10 +1484,6 @@ namespace Azure.ResourceManager.Cdn.Models
             return new DeliveryRuleRouteConfigurationOverrideAction(DeliveryRuleActionName.RouteConfigurationOverride, default, properties);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="ruleSetName"> The name of the rule set containing the rule. </param>
         /// <param name="order"> The order in which the rules are applied for the endpoint. Possible values {0,1,2,3,………}. A rule with a lesser order will be applied before a rule with a greater order. Rule with order 0 is a special rule. It does not require any condition and actions listed in it will always be applied. </param>
         /// <param name="conditions"> A list of conditions that must be matched for the actions to be executed. </param>
@@ -1531,24 +1491,19 @@ namespace Azure.ResourceManager.Cdn.Models
         /// <param name="matchProcessingBehavior"> If this rule is a match should the rules engine continue running the remaining rules or stop. If not present, defaults to Continue. </param>
         /// <param name="provisioningState"> Provisioning status. </param>
         /// <param name="deploymentStatus"> Gets the DeploymentStatus. </param>
+        /// <param name="name"> Name of the delivery rule which is unique within the endpoint. </param>
         /// <returns> A new <see cref="Cdn.FrontDoorRuleData"/> instance for mocking. </returns>
-        public static FrontDoorRuleData FrontDoorRuleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string ruleSetName = default, int? order = default, IEnumerable<DeliveryRuleCondition> conditions = default, IEnumerable<DeliveryRuleAction> actions = default, MatchProcessingBehavior? matchProcessingBehavior = default, FrontDoorProvisioningState? provisioningState = default, FrontDoorDeploymentStatus? deploymentStatus = default)
+        public static FrontDoorRuleData FrontDoorRuleData(string ruleSetName = default, int? order = default, IEnumerable<DeliveryRuleCondition> conditions = default, IEnumerable<DeliveryRuleAction> actions = default, MatchProcessingBehavior? matchProcessingBehavior = default, FrontDoorProvisioningState? provisioningState = default, FrontDoorDeploymentStatus? deploymentStatus = default, string name = default)
         {
-            return new FrontDoorRuleData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                ruleSetName is null && order is null && conditions is null && actions is null && matchProcessingBehavior is null && provisioningState is null && deploymentStatus is null ? default : new CdnRuleProperties(
-                    ruleSetName,
-                    order,
-                    (conditions ?? new ChangeTrackingList<DeliveryRuleCondition>()).ToList(),
-                    (actions ?? new ChangeTrackingList<DeliveryRuleAction>()).ToList(),
-                    matchProcessingBehavior,
-                    provisioningState,
-                    deploymentStatus,
-                    default),
-                default);
+            return new FrontDoorRuleData(ruleSetName is null && order is null && conditions is null && actions is null && matchProcessingBehavior is null && provisioningState is null && deploymentStatus is null ? default : new CdnRuleProperties(
+                ruleSetName,
+                order,
+                (conditions ?? new ChangeTrackingList<DeliveryRuleCondition>()).ToList(),
+                (actions ?? new ChangeTrackingList<DeliveryRuleAction>()).ToList(),
+                matchProcessingBehavior,
+                provisioningState,
+                deploymentStatus,
+                default), name, default);
         }
 
         /// <param name="ruleSetName"> The name of the rule set containing the rule. </param>
@@ -1568,24 +1523,15 @@ namespace Azure.ResourceManager.Cdn.Models
                 default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> Provisioning status. </param>
         /// <param name="deploymentStatus"> Gets the DeploymentStatus. </param>
         /// <param name="profileName"> The name of the profile which holds the security policy. </param>
         /// <param name="properties"> object which contains security policy parameters. </param>
+        /// <param name="name"> Name of the security policy under the profile. </param>
         /// <returns> A new <see cref="Cdn.FrontDoorSecurityPolicyData"/> instance for mocking. </returns>
-        public static FrontDoorSecurityPolicyData FrontDoorSecurityPolicyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, FrontDoorProvisioningState? provisioningState = default, FrontDoorDeploymentStatus? deploymentStatus = default, string profileName = default, SecurityPolicyProperties properties = default)
+        public static FrontDoorSecurityPolicyData FrontDoorSecurityPolicyData(FrontDoorProvisioningState? provisioningState = default, FrontDoorDeploymentStatus? deploymentStatus = default, string profileName = default, SecurityPolicyProperties properties = default, string name = default)
         {
-            return new FrontDoorSecurityPolicyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && deploymentStatus is null && profileName is null && properties is null ? default : new CdnSecurityPolicyProperties(provisioningState, deploymentStatus, default, profileName, properties),
-                default);
+            return new FrontDoorSecurityPolicyData(provisioningState is null && deploymentStatus is null && profileName is null && properties is null ? default : new CdnSecurityPolicyProperties(provisioningState, deploymentStatus, default, profileName, properties), name, default);
         }
 
         /// <summary>
@@ -1631,24 +1577,15 @@ namespace Azure.ResourceManager.Cdn.Models
             return new FrontDoorSecurityPolicyPatch(properties is null ? default : new SecurityPolicyUpdateProperties(properties, default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> Provisioning status. </param>
         /// <param name="deploymentStatus"> Gets the DeploymentStatus. </param>
         /// <param name="profileName"> The name of the profile which holds the secret. </param>
         /// <param name="properties"> object which contains secret parameters. </param>
+        /// <param name="name"> Name of the Secret under the profile. </param>
         /// <returns> A new <see cref="Cdn.FrontDoorSecretData"/> instance for mocking. </returns>
-        public static FrontDoorSecretData FrontDoorSecretData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, FrontDoorProvisioningState? provisioningState = default, FrontDoorDeploymentStatus? deploymentStatus = default, string profileName = default, FrontDoorSecretProperties properties = default)
+        public static FrontDoorSecretData FrontDoorSecretData(FrontDoorProvisioningState? provisioningState = default, FrontDoorDeploymentStatus? deploymentStatus = default, string profileName = default, FrontDoorSecretProperties properties = default, string name = default)
         {
-            return new FrontDoorSecretData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && deploymentStatus is null && profileName is null && properties is null ? default : new CdnSecretProperties(provisioningState, deploymentStatus, default, profileName, properties),
-                default);
+            return new FrontDoorSecretData(provisioningState is null && deploymentStatus is null && profileName is null && properties is null ? default : new CdnSecretProperties(provisioningState, deploymentStatus, default, profileName, properties), name, default);
         }
 
         /// <summary>
@@ -1997,10 +1934,6 @@ namespace Azure.ResourceManager.Cdn.Models
             return new LoadContent((contentPaths ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="hostName"> The address of the origin. Domain names, IPv4 addresses, and IPv6 addresses are supported.This should be unique across all origins in an endpoint. </param>
         /// <param name="httpPort"> The value of the HTTP port. Must be between 1 and 65535. </param>
         /// <param name="httpsPort"> The value of the HTTPS port. Must be between 1 and 65535. </param>
@@ -2015,31 +1948,26 @@ namespace Azure.ResourceManager.Cdn.Models
         /// <param name="resourceState"> Resource status of the origin. </param>
         /// <param name="provisioningState"> Provisioning status of the origin. </param>
         /// <param name="privateEndpointStatus"> The approval status for the connection to the Private Link. </param>
+        /// <param name="name"> Name of the origin which is unique within the endpoint. </param>
         /// <returns> A new <see cref="Cdn.CdnOriginData"/> instance for mocking. </returns>
-        public static CdnOriginData CdnOriginData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string hostName = default, int? httpPort = default, int? httpsPort = default, string originHostHeader = default, int? priority = default, int? weight = default, bool? enabled = default, string privateLinkAlias = default, ResourceIdentifier privateLinkResourceId = default, string privateLinkLocation = default, string privateLinkApprovalMessage = default, OriginResourceState? resourceState = default, OriginProvisioningState? provisioningState = default, PrivateEndpointStatus? privateEndpointStatus = default)
+        public static CdnOriginData CdnOriginData(string hostName = default, int? httpPort = default, int? httpsPort = default, string originHostHeader = default, int? priority = default, int? weight = default, bool? enabled = default, string privateLinkAlias = default, ResourceIdentifier privateLinkResourceId = default, string privateLinkLocation = default, string privateLinkApprovalMessage = default, OriginResourceState? resourceState = default, OriginProvisioningState? provisioningState = default, PrivateEndpointStatus? privateEndpointStatus = default, string name = default)
         {
-            return new CdnOriginData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                hostName is null && httpPort is null && httpsPort is null && originHostHeader is null && priority is null && weight is null && enabled is null && privateLinkAlias is null && privateLinkResourceId is null && privateLinkLocation is null && privateLinkApprovalMessage is null && resourceState is null && provisioningState is null && privateEndpointStatus is null ? default : new OriginProperties(
-                    hostName,
-                    httpPort,
-                    httpsPort,
-                    originHostHeader,
-                    priority,
-                    weight,
-                    enabled,
-                    privateLinkAlias,
-                    privateLinkResourceId,
-                    privateLinkLocation,
-                    privateLinkApprovalMessage,
-                    default,
-                    resourceState,
-                    provisioningState,
-                    privateEndpointStatus),
-                default);
+            return new CdnOriginData(hostName is null && httpPort is null && httpsPort is null && originHostHeader is null && priority is null && weight is null && enabled is null && privateLinkAlias is null && privateLinkResourceId is null && privateLinkLocation is null && privateLinkApprovalMessage is null && resourceState is null && provisioningState is null && privateEndpointStatus is null ? default : new OriginProperties(
+                hostName,
+                httpPort,
+                httpsPort,
+                originHostHeader,
+                priority,
+                weight,
+                enabled,
+                privateLinkAlias,
+                privateLinkResourceId,
+                privateLinkLocation,
+                privateLinkApprovalMessage,
+                default,
+                resourceState,
+                provisioningState,
+                privateEndpointStatus), name, default);
         }
 
         /// <param name="hostName"> The address of the origin. Domain names, IPv4 addresses, and IPv6 addresses are supported.This should be unique across all origins in an endpoint. </param>
@@ -2071,33 +1999,24 @@ namespace Azure.ResourceManager.Cdn.Models
                 default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="healthProbeSettings"> Health probe settings to the origin that is used to determine the health of the origin. </param>
         /// <param name="origins"> The source of the content being delivered via CDN within given origin group. </param>
         /// <param name="trafficRestorationTimeToHealedOrNewEndpointsInMinutes"> Time in minutes to shift the traffic to the endpoint gradually when an unhealthy endpoint comes healthy or a new endpoint is added. Default is 10 mins. This property is currently not supported. </param>
         /// <param name="responseBasedOriginErrorDetectionSettings"> The JSON object that contains the properties to determine origin health using real requests/responses. This property is currently not supported. </param>
         /// <param name="resourceState"> Resource status of the origin group. </param>
         /// <param name="provisioningState"> Provisioning status of the origin group. </param>
+        /// <param name="name"> Name of the origin group which is unique within the endpoint. </param>
         /// <returns> A new <see cref="Cdn.CdnOriginGroupData"/> instance for mocking. </returns>
-        public static CdnOriginGroupData CdnOriginGroupData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, HealthProbeSettings healthProbeSettings = default, IEnumerable<WritableSubResource> origins = default, int? trafficRestorationTimeToHealedOrNewEndpointsInMinutes = default, ResponseBasedOriginErrorDetectionSettings responseBasedOriginErrorDetectionSettings = default, OriginGroupResourceState? resourceState = default, OriginGroupProvisioningState? provisioningState = default)
+        public static CdnOriginGroupData CdnOriginGroupData(HealthProbeSettings healthProbeSettings = default, IEnumerable<WritableSubResource> origins = default, int? trafficRestorationTimeToHealedOrNewEndpointsInMinutes = default, ResponseBasedOriginErrorDetectionSettings responseBasedOriginErrorDetectionSettings = default, OriginGroupResourceState? resourceState = default, OriginGroupProvisioningState? provisioningState = default, string name = default)
         {
-            return new CdnOriginGroupData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                healthProbeSettings is null && origins is null && trafficRestorationTimeToHealedOrNewEndpointsInMinutes is null && responseBasedOriginErrorDetectionSettings is null && resourceState is null && provisioningState is null ? default : new OriginGroupProperties(
-                    healthProbeSettings,
-                    (origins ?? new ChangeTrackingList<WritableSubResource>()).ToList(),
-                    trafficRestorationTimeToHealedOrNewEndpointsInMinutes,
-                    responseBasedOriginErrorDetectionSettings,
-                    default,
-                    resourceState,
-                    provisioningState),
-                default);
+            return new CdnOriginGroupData(healthProbeSettings is null && origins is null && trafficRestorationTimeToHealedOrNewEndpointsInMinutes is null && responseBasedOriginErrorDetectionSettings is null && resourceState is null && provisioningState is null ? default : new OriginGroupProperties(
+                healthProbeSettings,
+                (origins ?? new ChangeTrackingList<WritableSubResource>()).ToList(),
+                trafficRestorationTimeToHealedOrNewEndpointsInMinutes,
+                responseBasedOriginErrorDetectionSettings,
+                default,
+                resourceState,
+                provisioningState), name, default);
         }
 
         /// <param name="healthProbeSettings"> Health probe settings to the origin that is used to determine the health of the origin. </param>
@@ -2110,10 +2029,6 @@ namespace Azure.ResourceManager.Cdn.Models
             return new CdnOriginGroupPatch(healthProbeSettings is null && origins is null && trafficRestorationTimeToHealedOrNewEndpointsInMinutes is null && responseBasedOriginErrorDetectionSettings is null ? default : new OriginGroupUpdatePropertiesParameters(healthProbeSettings, (origins ?? new ChangeTrackingList<WritableSubResource>()).ToList(), trafficRestorationTimeToHealedOrNewEndpointsInMinutes, responseBasedOriginErrorDetectionSettings, default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="hostName"> The host name of the custom domain. Must be a domain name. </param>
         /// <param name="resourceState"> Resource status of the custom domain. </param>
         /// <param name="customHttpsProvisioningState"> Provisioning status of the custom domain. </param>
@@ -2121,24 +2036,19 @@ namespace Azure.ResourceManager.Cdn.Models
         /// <param name="customDomainHttpsContent"> Certificate parameters for securing custom HTTPS. </param>
         /// <param name="validationData"> Special validation or data may be required when delivering CDN to some regions due to local compliance reasons. E.g. ICP license number of a custom domain is required to deliver content in China. </param>
         /// <param name="provisioningState"> Provisioning status of Custom Https of the custom domain. </param>
+        /// <param name="name"> Name of the custom domain within an endpoint. </param>
         /// <returns> A new <see cref="Cdn.CdnCustomDomainData"/> instance for mocking. </returns>
-        public static CdnCustomDomainData CdnCustomDomainData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string hostName = default, CustomDomainResourceState? resourceState = default, CustomHttpsProvisioningState? customHttpsProvisioningState = default, CustomHttpsAvailabilityState? customHttpsAvailabilityState = default, CustomDomainHttpsContent customDomainHttpsContent = default, string validationData = default, CustomHttpsProvisioningState? provisioningState = default)
+        public static CdnCustomDomainData CdnCustomDomainData(string hostName = default, CustomDomainResourceState? resourceState = default, CustomHttpsProvisioningState? customHttpsProvisioningState = default, CustomHttpsAvailabilityState? customHttpsAvailabilityState = default, CustomDomainHttpsContent customDomainHttpsContent = default, string validationData = default, CustomHttpsProvisioningState? provisioningState = default, string name = default)
         {
-            return new CdnCustomDomainData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                hostName is null && resourceState is null && customHttpsProvisioningState is null && customHttpsAvailabilityState is null && customDomainHttpsContent is null && validationData is null && provisioningState is null ? default : new CustomDomainProperties(
-                    hostName,
-                    resourceState,
-                    customHttpsProvisioningState,
-                    customHttpsAvailabilityState,
-                    customDomainHttpsContent,
-                    validationData,
-                    provisioningState,
-                    default),
-                default);
+            return new CdnCustomDomainData(hostName is null && resourceState is null && customHttpsProvisioningState is null && customHttpsAvailabilityState is null && customDomainHttpsContent is null && validationData is null && provisioningState is null ? default : new CustomDomainProperties(
+                hostName,
+                resourceState,
+                customHttpsProvisioningState,
+                customHttpsAvailabilityState,
+                customDomainHttpsContent,
+                validationData,
+                provisioningState,
+                default), name, default);
         }
 
         /// <summary>
@@ -2223,10 +2133,6 @@ namespace Azure.ResourceManager.Cdn.Models
             return new CdnCustomDomainCreateOrUpdateContent(hostName is null ? default : new CustomDomainPropertiesParameters(hostName, default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="profileName"> The name of the profile which holds the domain. </param>
         /// <param name="tlsSettings"> The configuration specifying how to enable HTTPS for the domain - using AzureFrontDoor managed certificate or user's own certificate. If not specified, enabling ssl uses AzureFrontDoor managed certificate by default. </param>
         /// <param name="mtlsSettings"> The configuration specifying how to enable mutual TLS for the domain, including specifying allowed FQDNs and which server certificate(s) to use. </param>
@@ -2238,28 +2144,23 @@ namespace Azure.ResourceManager.Cdn.Models
         /// <param name="validationProperties"> Values the customer needs to validate domain ownership. </param>
         /// <param name="dnsZoneId"> Resource ID. </param>
         /// <param name="preValidatedCustomDomainResourceId"> Resource ID. </param>
+        /// <param name="name"> Name of the domain under the profile which is unique globally. </param>
         /// <returns> A new <see cref="Cdn.FrontDoorCustomDomainData"/> instance for mocking. </returns>
-        public static FrontDoorCustomDomainData FrontDoorCustomDomainData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string profileName = default, FrontDoorCustomDomainHttpsContent tlsSettings = default, FrontDoorCustomDomainMtlsSettings mtlsSettings = default, FrontDoorProvisioningState? provisioningState = default, FrontDoorDeploymentStatus? deploymentStatus = default, DomainValidationState? domainValidationState = default, string hostName = default, IDictionary<string, string> extendedProperties = default, DomainValidationProperties validationProperties = default, ResourceIdentifier dnsZoneId = default, ResourceIdentifier preValidatedCustomDomainResourceId = default)
+        public static FrontDoorCustomDomainData FrontDoorCustomDomainData(string profileName = default, FrontDoorCustomDomainHttpsContent tlsSettings = default, FrontDoorCustomDomainMtlsSettings mtlsSettings = default, FrontDoorProvisioningState? provisioningState = default, FrontDoorDeploymentStatus? deploymentStatus = default, DomainValidationState? domainValidationState = default, string hostName = default, IDictionary<string, string> extendedProperties = default, DomainValidationProperties validationProperties = default, ResourceIdentifier dnsZoneId = default, ResourceIdentifier preValidatedCustomDomainResourceId = default, string name = default)
         {
-            return new FrontDoorCustomDomainData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                profileName is null && tlsSettings is null && mtlsSettings is null && dnsZoneId is null && preValidatedCustomDomainResourceId is null && provisioningState is null && deploymentStatus is null && domainValidationState is null && hostName is null && extendedProperties is null && validationProperties is null ? default : new FrontDoorCustomDomainProperties(
-                    profileName,
-                    tlsSettings,
-                    mtlsSettings,
-                    dnsZoneId is null ? default : new CdnResourceReference(dnsZoneId, default),
-                    preValidatedCustomDomainResourceId is null ? default : new CdnResourceReference(preValidatedCustomDomainResourceId, default),
-                    provisioningState,
-                    deploymentStatus,
-                    domainValidationState,
-                    hostName,
-                    extendedProperties ?? new ChangeTrackingDictionary<string, string>(),
-                    validationProperties,
-                    default),
-                default);
+            return new FrontDoorCustomDomainData(profileName is null && tlsSettings is null && mtlsSettings is null && dnsZoneId is null && preValidatedCustomDomainResourceId is null && provisioningState is null && deploymentStatus is null && domainValidationState is null && hostName is null && extendedProperties is null && validationProperties is null ? default : new FrontDoorCustomDomainProperties(
+                profileName,
+                tlsSettings,
+                mtlsSettings,
+                dnsZoneId is null ? default : new CdnResourceReference(dnsZoneId, default),
+                preValidatedCustomDomainResourceId is null ? default : new CdnResourceReference(preValidatedCustomDomainResourceId, default),
+                provisioningState,
+                deploymentStatus,
+                domainValidationState,
+                hostName,
+                extendedProperties ?? new ChangeTrackingDictionary<string, string>(),
+                validationProperties,
+                default), name, default);
         }
 
         /// <param name="certificateType"> Defines the source of the SSL certificate. </param>
@@ -2836,21 +2737,11 @@ namespace Azure.ResourceManager.Cdn.Models
             return new CdnWebApplicationFirewallPolicyPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="ipAddressGroups"> List of ip address groups. </param>
         /// <returns> A new <see cref="Models.EdgeNode"/> instance for mocking. </returns>
-        public static EdgeNode EdgeNode(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<IPAddressGroup> ipAddressGroups = default)
+        public static EdgeNode EdgeNode(IEnumerable<IPAddressGroup> ipAddressGroups = default)
         {
-            return new EdgeNode(
-                id,
-                name,
-                resourceType,
-                systemData,
-                ipAddressGroups is null ? default : new EdgeNodeProperties((ipAddressGroups ?? new ChangeTrackingList<IPAddressGroup>()).ToList(), default),
-                default);
+            return new EdgeNode(ipAddressGroups is null ? default : new EdgeNodeProperties((ipAddressGroups ?? new ChangeTrackingList<IPAddressGroup>()).ToList(), default), default);
         }
 
         /// <summary> CDN Ip address group. </summary>
@@ -2875,26 +2766,15 @@ namespace Azure.ResourceManager.Cdn.Models
             return new CidrIPAddress(baseIPAddress, prefixLength, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> Provisioning state of the managed rule set. </param>
         /// <param name="ruleSetType"> Type of the managed rule set. </param>
         /// <param name="ruleSetVersion"> Version of the managed rule set type. </param>
         /// <param name="ruleGroups"> Rule groups of the managed rule set. </param>
         /// <param name="skuName"> Name of the pricing tier. </param>
         /// <returns> A new <see cref="Models.ManagedRuleSetDefinition"/> instance for mocking. </returns>
-        public static ManagedRuleSetDefinition ManagedRuleSetDefinition(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string provisioningState = default, string ruleSetType = default, string ruleSetVersion = default, IEnumerable<ManagedRuleGroupDefinition> ruleGroups = default, CdnSkuName? skuName = default)
+        public static ManagedRuleSetDefinition ManagedRuleSetDefinition(string provisioningState = default, string ruleSetType = default, string ruleSetVersion = default, IEnumerable<ManagedRuleGroupDefinition> ruleGroups = default, CdnSkuName? skuName = default)
         {
-            return new ManagedRuleSetDefinition(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && ruleSetType is null && ruleSetVersion is null && ruleGroups is null ? default : new ManagedRuleSetDefinitionProperties(provisioningState, ruleSetType, ruleSetVersion, (ruleGroups ?? new ChangeTrackingList<ManagedRuleGroupDefinition>()).ToList(), default),
-                skuName is null ? default : new CdnSku(skuName, default),
-                default);
+            return new ManagedRuleSetDefinition(provisioningState is null && ruleSetType is null && ruleSetVersion is null && ruleGroups is null ? default : new ManagedRuleSetDefinitionProperties(provisioningState, ruleSetType, ruleSetVersion, (ruleGroups ?? new ChangeTrackingList<ManagedRuleGroupDefinition>()).ToList(), default), skuName is null ? default : new CdnSku(skuName, default), default);
         }
 
         /// <summary> Describes a managed rule group. </summary>
@@ -2916,6 +2796,367 @@ namespace Azure.ResourceManager.Cdn.Models
         public static ManagedRuleDefinition ManagedRuleDefinition(string ruleId = default, string description = default)
         {
             return new ManagedRuleDefinition(ruleId, description, default);
+        }
+
+        /// <summary> AFDOrigin group comprising of origins is used for load balancing to origins when the content cannot be served from Azure Front Door. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the origin group which is unique within the endpoint. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="profileName"> The name of the profile which holds the origin group. </param>
+        /// <param name="loadBalancingSettings"> Load balancing settings for a backend pool. </param>
+        /// <param name="healthProbeSettings"> Health probe settings to the origin that is used to determine the health of the origin. </param>
+        /// <param name="trafficRestorationTimeInMinutes"> Time in minutes to shift the traffic to the endpoint gradually when an unhealthy endpoint comes healthy or a new endpoint is added. Default is 10 mins. This property is currently not supported. </param>
+        /// <param name="sessionAffinityState"> Whether to allow session affinity on this host. Valid options are 'Enabled' or 'Disabled'. </param>
+        /// <param name="authentication"> Authentication settings for origin in origin group. </param>
+        /// <param name="provisioningState"> Provisioning status. </param>
+        /// <param name="deploymentStatus"></param>
+        /// <returns> A new <see cref="Cdn.FrontDoorOriginGroupData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static FrontDoorOriginGroupData FrontDoorOriginGroupData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string profileName, LoadBalancingSettings loadBalancingSettings, HealthProbeSettings healthProbeSettings, int? trafficRestorationTimeInMinutes, EnabledState? sessionAffinityState, OriginAuthenticationProperties authentication, FrontDoorProvisioningState? provisioningState, FrontDoorDeploymentStatus? deploymentStatus)
+        {
+            return new FrontDoorOriginGroupData(profileName is null && loadBalancingSettings is null && healthProbeSettings is null && trafficRestorationTimeInMinutes is null && sessionAffinityState is null && authentication is null && provisioningState is null && deploymentStatus is null ? default : new FrontDoorOriginGroupProperties(
+                profileName,
+                loadBalancingSettings,
+                healthProbeSettings,
+                trafficRestorationTimeInMinutes,
+                sessionAffinityState,
+                authentication,
+                provisioningState,
+                deploymentStatus,
+                default), name, default);
+        }
+
+        /// <summary> Azure Front Door origin is the source of the content being delivered via Azure Front Door. When the edge nodes represented by an endpoint do not have the requested content cached, they attempt to fetch it from one or more of the configured origins. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the origin which is unique within the profile. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="originGroupName"> The name of the origin group which contains this origin. </param>
+        /// <param name="hostName"> The address of the origin. Domain names, IPv4 addresses, and IPv6 addresses are supported.This should be unique across all origins in an endpoint. </param>
+        /// <param name="httpPort"> The value of the HTTP port. Must be between 1 and 65535. </param>
+        /// <param name="httpsPort"> The value of the HTTPS port. Must be between 1 and 65535. </param>
+        /// <param name="originHostHeader"> The host header value sent to the origin with each request. If you leave this blank, the request hostname determines this value. Azure Front Door origins, such as Web Apps, Blob Storage, and Cloud Services require this host header value to match the origin hostname by default. This overrides the host header defined at Endpoint. </param>
+        /// <param name="priority"> Priority of origin in given origin group for load balancing. Higher priorities will not be used for load balancing if any lower priority origin is healthy.Must be between 1 and 5. </param>
+        /// <param name="weight"> Weight of the origin in given origin group for load balancing. Must be between 1 and 1000. </param>
+        /// <param name="sharedPrivateLinkResource"> The properties of the private link resource for private origin. </param>
+        /// <param name="enabledState"> Whether to enable health probes to be made against backends defined under backendPools. Health probes can only be disabled if there is a single enabled backend in single enabled backend pool. </param>
+        /// <param name="enforceCertificateNameCheck"> Whether to enable certificate name check at origin level. </param>
+        /// <param name="certificateNameCheckValidationMode"> The validation mode for certificate name check. Only applicable when enforceCertificateNameCheck is true. </param>
+        /// <param name="customCertificateSubjects"> The list of custom certificate subjects to validate against. Only applicable when certificateNameCheckValidationMode is 'CustomCertificateSubject'. Must contain 1 or 2 entries. </param>
+        /// <param name="provisioningState"> Provisioning status. </param>
+        /// <param name="deploymentStatus"></param>
+        /// <param name="originId"> Resource ID. </param>
+        /// <returns> A new <see cref="Cdn.FrontDoorOriginData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static FrontDoorOriginData FrontDoorOriginData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string originGroupName, string hostName, int? httpPort, int? httpsPort, string originHostHeader, int? priority, int? weight, SharedPrivateLinkResourceProperties sharedPrivateLinkResource, EnabledState? enabledState, bool? enforceCertificateNameCheck, CertificateNameCheckValidationMode? certificateNameCheckValidationMode, IEnumerable<string> customCertificateSubjects, FrontDoorProvisioningState? provisioningState, FrontDoorDeploymentStatus? deploymentStatus, ResourceIdentifier originId)
+        {
+            return new FrontDoorOriginData(originGroupName is null && originId is null && hostName is null && httpPort is null && httpsPort is null && originHostHeader is null && priority is null && weight is null && sharedPrivateLinkResource is null && enabledState is null && enforceCertificateNameCheck is null && certificateNameCheckValidationMode is null && customCertificateSubjects is null && provisioningState is null && deploymentStatus is null ? default : new FrontDoorOriginProperties(
+                originGroupName,
+                originId is null ? default : new CdnResourceReference(originId, default),
+                hostName,
+                httpPort,
+                httpsPort,
+                originHostHeader,
+                priority,
+                weight,
+                sharedPrivateLinkResource,
+                enabledState,
+                enforceCertificateNameCheck,
+                certificateNameCheckValidationMode,
+                (customCertificateSubjects ?? new ChangeTrackingList<string>()).ToList(),
+                provisioningState,
+                deploymentStatus,
+                default), name, default);
+        }
+
+        /// <summary> Friendly Routes name mapping to the any Routes or secret related information. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the routing rule. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="endpointName"> The name of the endpoint which holds the route. </param>
+        /// <param name="customDomains"> Domains referenced by this endpoint. </param>
+        /// <param name="originPath"> A directory path on the origin that AzureFrontDoor can use to retrieve content from, e.g. contoso.cloudapp.net/originpath. </param>
+        /// <param name="ruleSets"> rule sets referenced by this endpoint. </param>
+        /// <param name="supportedProtocols"> List of supported protocols for this route. </param>
+        /// <param name="patternsToMatch"> The route patterns of the rule. </param>
+        /// <param name="cacheConfiguration"> The caching configuration for this route. To disable caching, do not provide a cacheConfiguration object. </param>
+        /// <param name="forwardingProtocol"> Protocol this rule will use when forwarding traffic to backends. </param>
+        /// <param name="linkToDefaultDomain"> whether this route will be linked to the default endpoint domain. </param>
+        /// <param name="httpsRedirect"> Whether to automatically redirect HTTP traffic to HTTPS traffic. Note that this is a easy way to set up this rule and it will be the first rule that gets executed. </param>
+        /// <param name="enabledState"> Whether to enable use of this rule. Permitted values are 'Enabled' or 'Disabled'. </param>
+        /// <param name="provisioningState"> Provisioning status. </param>
+        /// <param name="deploymentStatus"></param>
+        /// <param name="originGroupId"> Resource ID. </param>
+        /// <returns> A new <see cref="Cdn.FrontDoorRouteData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static FrontDoorRouteData FrontDoorRouteData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string endpointName, IEnumerable<FrontDoorActivatedResourceInfo> customDomains, string originPath, IEnumerable<WritableSubResource> ruleSets, IEnumerable<FrontDoorEndpointProtocol> supportedProtocols, IEnumerable<string> patternsToMatch, FrontDoorRouteCacheConfiguration cacheConfiguration, ForwardingProtocol? forwardingProtocol, LinkToDefaultDomain? linkToDefaultDomain, HttpsRedirect? httpsRedirect, EnabledState? enabledState, FrontDoorProvisioningState? provisioningState, FrontDoorDeploymentStatus? deploymentStatus, ResourceIdentifier originGroupId)
+        {
+            return new FrontDoorRouteData(endpointName is null && customDomains is null && originGroupId is null && originPath is null && ruleSets is null && supportedProtocols is null && patternsToMatch is null && cacheConfiguration is null && forwardingProtocol is null && linkToDefaultDomain is null && httpsRedirect is null && enabledState is null && provisioningState is null && deploymentStatus is null ? default : new CdnRouteProperties(
+                endpointName,
+                (customDomains ?? new ChangeTrackingList<FrontDoorActivatedResourceInfo>()).ToList(),
+                originGroupId is null ? default : new CdnResourceReference(originGroupId, default),
+                originPath,
+                (ruleSets ?? new ChangeTrackingList<WritableSubResource>()).ToList(),
+                (supportedProtocols ?? new ChangeTrackingList<FrontDoorEndpointProtocol>()).ToList(),
+                (patternsToMatch ?? new ChangeTrackingList<string>()).ToList(),
+                cacheConfiguration,
+                forwardingProtocol,
+                linkToDefaultDomain,
+                httpsRedirect,
+                enabledState,
+                provisioningState,
+                deploymentStatus,
+                default), name, default);
+        }
+
+        /// <summary> Friendly RuleSet name mapping to the any RuleSet or secret related information. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the rule set under the profile which is unique globally. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="provisioningState"> Provisioning status. </param>
+        /// <param name="deploymentStatus"></param>
+        /// <param name="profileName"> The name of the profile which holds the rule set. </param>
+        /// <param name="isBatchMode">
+        /// Indicates whether rule set is in batch mode. When batch mode is enabled, rules will be processed in a batch along with the rule set.
+        /// When batch mode is disabled, rules would need to be processed independently.
+        /// This property can only be set during rule set creation and cannot be updated later.
+        /// For switching modes, a new rule set needs to be created with the desired mode and rules need to be migrated to the new rule set.
+        /// </param>
+        /// <param name="rules">
+        /// A list of rules that are part of this rule set provided the rule set is in batch mode.
+        /// This property will be ignored if the rule set is not in batch mode.
+        /// </param>
+        /// <returns> A new <see cref="Cdn.FrontDoorRuleSetData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static FrontDoorRuleSetData FrontDoorRuleSetData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, FrontDoorProvisioningState? provisioningState, FrontDoorDeploymentStatus? deploymentStatus, string profileName, bool? isBatchMode, IEnumerable<BatchRuleProperties> rules)
+        {
+            return new FrontDoorRuleSetData(provisioningState is null && deploymentStatus is null && profileName is null && isBatchMode is null && rules is null ? default : new CdnRuleSetProperties(
+                provisioningState,
+                deploymentStatus,
+                default,
+                profileName,
+                isBatchMode,
+                (rules ?? new ChangeTrackingList<BatchRuleProperties>()).ToList()), name, default);
+        }
+
+        /// <summary> Friendly Rules name mapping to the any Rules or secret related information. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the delivery rule which is unique within the endpoint. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="ruleSetName"> The name of the rule set containing the rule. </param>
+        /// <param name="order"> The order in which the rules are applied for the endpoint. Possible values {0,1,2,3,………}. A rule with a lesser order will be applied before a rule with a greater order. Rule with order 0 is a special rule. It does not require any condition and actions listed in it will always be applied. </param>
+        /// <param name="conditions"> A list of conditions that must be matched for the actions to be executed. </param>
+        /// <param name="actions"> A list of actions that are executed when all the conditions of a rule are satisfied. </param>
+        /// <param name="matchProcessingBehavior"> If this rule is a match should the rules engine continue running the remaining rules or stop. If not present, defaults to Continue. </param>
+        /// <param name="provisioningState"> Provisioning status. </param>
+        /// <param name="deploymentStatus"></param>
+        /// <returns> A new <see cref="Cdn.FrontDoorRuleData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static FrontDoorRuleData FrontDoorRuleData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string ruleSetName, int? order, IEnumerable<DeliveryRuleCondition> conditions, IEnumerable<DeliveryRuleAction> actions, MatchProcessingBehavior? matchProcessingBehavior, FrontDoorProvisioningState? provisioningState, FrontDoorDeploymentStatus? deploymentStatus)
+        {
+            return new FrontDoorRuleData(ruleSetName is null && order is null && conditions is null && actions is null && matchProcessingBehavior is null && provisioningState is null && deploymentStatus is null ? default : new CdnRuleProperties(
+                ruleSetName,
+                order,
+                (conditions ?? new ChangeTrackingList<DeliveryRuleCondition>()).ToList(),
+                (actions ?? new ChangeTrackingList<DeliveryRuleAction>()).ToList(),
+                matchProcessingBehavior,
+                provisioningState,
+                deploymentStatus,
+                default), name, default);
+        }
+
+        /// <summary> SecurityPolicy association for AzureFrontDoor profile. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the security policy under the profile. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="provisioningState"> Provisioning status. </param>
+        /// <param name="deploymentStatus"></param>
+        /// <param name="profileName"> The name of the profile which holds the security policy. </param>
+        /// <param name="properties"> object which contains security policy parameters. </param>
+        /// <returns> A new <see cref="Cdn.FrontDoorSecurityPolicyData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static FrontDoorSecurityPolicyData FrontDoorSecurityPolicyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, FrontDoorProvisioningState? provisioningState, FrontDoorDeploymentStatus? deploymentStatus, string profileName, SecurityPolicyProperties properties)
+        {
+            return new FrontDoorSecurityPolicyData(provisioningState is null && deploymentStatus is null && profileName is null && properties is null ? default : new CdnSecurityPolicyProperties(provisioningState, deploymentStatus, default, profileName, properties), name, default);
+        }
+
+        /// <summary> Friendly Secret name mapping to the any Secret or secret related information. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the Secret under the profile. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="provisioningState"> Provisioning status. </param>
+        /// <param name="deploymentStatus"></param>
+        /// <param name="profileName"> The name of the profile which holds the secret. </param>
+        /// <param name="properties"> object which contains secret parameters. </param>
+        /// <returns> A new <see cref="Cdn.FrontDoorSecretData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static FrontDoorSecretData FrontDoorSecretData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, FrontDoorProvisioningState? provisioningState, FrontDoorDeploymentStatus? deploymentStatus, string profileName, FrontDoorSecretProperties properties)
+        {
+            return new FrontDoorSecretData(provisioningState is null && deploymentStatus is null && profileName is null && properties is null ? default : new CdnSecretProperties(provisioningState, deploymentStatus, default, profileName, properties), name, default);
+        }
+
+        /// <summary> CDN origin is the source of the content being delivered via CDN. When the edge nodes represented by an endpoint do not have the requested content cached, they attempt to fetch it from one or more of the configured origins. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the origin which is unique within the endpoint. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="hostName"> The address of the origin. Domain names, IPv4 addresses, and IPv6 addresses are supported.This should be unique across all origins in an endpoint. </param>
+        /// <param name="httpPort"> The value of the HTTP port. Must be between 1 and 65535. </param>
+        /// <param name="httpsPort"> The value of the HTTPS port. Must be between 1 and 65535. </param>
+        /// <param name="originHostHeader"> The host header value sent to the origin with each request. If you leave this blank, the request hostname determines this value. Azure CDN origins, such as Web Apps, Blob Storage, and Cloud Services require this host header value to match the origin hostname by default. This overrides the host header defined at Endpoint. </param>
+        /// <param name="priority"> Priority of origin in given origin group for load balancing. Higher priorities will not be used for load balancing if any lower priority origin is healthy.Must be between 1 and 5. </param>
+        /// <param name="weight"> Weight of the origin in given origin group for load balancing. Must be between 1 and 1000. </param>
+        /// <param name="enabled"> Origin is enabled for load balancing or not. </param>
+        /// <param name="privateLinkAlias"> The Alias of the Private Link resource. Populating this optional field indicates that this origin is 'Private'. </param>
+        /// <param name="privateLinkResourceId"> The Resource Id of the Private Link resource. Populating this optional field indicates that this backend is 'Private'. </param>
+        /// <param name="privateLinkLocation"> The location of the Private Link resource. Required only if 'privateLinkResourceId' is populated. </param>
+        /// <param name="privateLinkApprovalMessage"> A custom message to be included in the approval request to connect to the Private Link. </param>
+        /// <param name="resourceState"> Resource status of the origin. </param>
+        /// <param name="provisioningState"> Provisioning status of the origin. </param>
+        /// <param name="privateEndpointStatus"> The approval status for the connection to the Private Link. </param>
+        /// <returns> A new <see cref="Cdn.CdnOriginData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CdnOriginData CdnOriginData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string hostName, int? httpPort, int? httpsPort, string originHostHeader, int? priority, int? weight, bool? enabled, string privateLinkAlias, ResourceIdentifier privateLinkResourceId, string privateLinkLocation, string privateLinkApprovalMessage, OriginResourceState? resourceState, OriginProvisioningState? provisioningState, PrivateEndpointStatus? privateEndpointStatus)
+        {
+            return new CdnOriginData(hostName is null && httpPort is null && httpsPort is null && originHostHeader is null && priority is null && weight is null && enabled is null && privateLinkAlias is null && privateLinkResourceId is null && privateLinkLocation is null && privateLinkApprovalMessage is null && resourceState is null && provisioningState is null && privateEndpointStatus is null ? default : new OriginProperties(
+                hostName,
+                httpPort,
+                httpsPort,
+                originHostHeader,
+                priority,
+                weight,
+                enabled,
+                privateLinkAlias,
+                privateLinkResourceId,
+                privateLinkLocation,
+                privateLinkApprovalMessage,
+                default,
+                resourceState,
+                provisioningState,
+                privateEndpointStatus), name, default);
+        }
+
+        /// <summary> Origin group comprising of origins is used for load balancing to origins when the content cannot be served from CDN. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the origin group which is unique within the endpoint. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="healthProbeSettings"> Health probe settings to the origin that is used to determine the health of the origin. </param>
+        /// <param name="origins"> The source of the content being delivered via CDN within given origin group. </param>
+        /// <param name="trafficRestorationTimeToHealedOrNewEndpointsInMinutes"> Time in minutes to shift the traffic to the endpoint gradually when an unhealthy endpoint comes healthy or a new endpoint is added. Default is 10 mins. This property is currently not supported. </param>
+        /// <param name="responseBasedOriginErrorDetectionSettings"> The JSON object that contains the properties to determine origin health using real requests/responses. This property is currently not supported. </param>
+        /// <param name="resourceState"> Resource status of the origin group. </param>
+        /// <param name="provisioningState"> Provisioning status of the origin group. </param>
+        /// <returns> A new <see cref="Cdn.CdnOriginGroupData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CdnOriginGroupData CdnOriginGroupData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, HealthProbeSettings healthProbeSettings, IEnumerable<WritableSubResource> origins, int? trafficRestorationTimeToHealedOrNewEndpointsInMinutes, ResponseBasedOriginErrorDetectionSettings responseBasedOriginErrorDetectionSettings, OriginGroupResourceState? resourceState, OriginGroupProvisioningState? provisioningState)
+        {
+            return new CdnOriginGroupData(healthProbeSettings is null && origins is null && trafficRestorationTimeToHealedOrNewEndpointsInMinutes is null && responseBasedOriginErrorDetectionSettings is null && resourceState is null && provisioningState is null ? default : new OriginGroupProperties(
+                healthProbeSettings,
+                (origins ?? new ChangeTrackingList<WritableSubResource>()).ToList(),
+                trafficRestorationTimeToHealedOrNewEndpointsInMinutes,
+                responseBasedOriginErrorDetectionSettings,
+                default,
+                resourceState,
+                provisioningState), name, default);
+        }
+
+        /// <summary> Friendly domain name mapping to the endpoint hostname that the customer provides for branding purposes, e.g. www.contoso.com. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the custom domain within an endpoint. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="hostName"> The host name of the custom domain. Must be a domain name. </param>
+        /// <param name="resourceState"> Resource status of the custom domain. </param>
+        /// <param name="customHttpsProvisioningState"> Provisioning status of the custom domain. </param>
+        /// <param name="customHttpsAvailabilityState"> Provisioning substate shows the progress of custom HTTPS enabling/disabling process step by step. </param>
+        /// <param name="customDomainHttpsContent"> Certificate parameters for securing custom HTTPS. </param>
+        /// <param name="validationData"> Special validation or data may be required when delivering CDN to some regions due to local compliance reasons. E.g. ICP license number of a custom domain is required to deliver content in China. </param>
+        /// <param name="provisioningState"> Provisioning status of Custom Https of the custom domain. </param>
+        /// <returns> A new <see cref="Cdn.CdnCustomDomainData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CdnCustomDomainData CdnCustomDomainData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string hostName, CustomDomainResourceState? resourceState, CustomHttpsProvisioningState? customHttpsProvisioningState, CustomHttpsAvailabilityState? customHttpsAvailabilityState, CustomDomainHttpsContent customDomainHttpsContent, string validationData, CustomHttpsProvisioningState? provisioningState)
+        {
+            return new CdnCustomDomainData(hostName is null && resourceState is null && customHttpsProvisioningState is null && customHttpsAvailabilityState is null && customDomainHttpsContent is null && validationData is null && provisioningState is null ? default : new CustomDomainProperties(
+                hostName,
+                resourceState,
+                customHttpsProvisioningState,
+                customHttpsAvailabilityState,
+                customDomainHttpsContent,
+                validationData,
+                provisioningState,
+                default), name, default);
+        }
+
+        /// <summary> Friendly domain name mapping to the endpoint hostname that the customer provides for branding purposes, e.g. www.contoso.com. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the domain under the profile which is unique globally. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="profileName"> The name of the profile which holds the domain. </param>
+        /// <param name="tlsSettings"> The configuration specifying how to enable HTTPS for the domain - using AzureFrontDoor managed certificate or user's own certificate. If not specified, enabling ssl uses AzureFrontDoor managed certificate by default. </param>
+        /// <param name="mtlsSettings"> The configuration specifying how to enable mutual TLS for the domain, including specifying allowed FQDNs and which server certificate(s) to use. </param>
+        /// <param name="provisioningState"> Provisioning status. </param>
+        /// <param name="deploymentStatus"></param>
+        /// <param name="domainValidationState"> Provisioning substate shows the progress of custom HTTPS enabling/disabling process step by step. DCV stands for DomainControlValidation. </param>
+        /// <param name="hostName"> The host name of the domain. Must be a domain name. </param>
+        /// <param name="extendedProperties"> Key-Value pair representing migration properties for domains. </param>
+        /// <param name="validationProperties"> Values the customer needs to validate domain ownership. </param>
+        /// <param name="dnsZoneId"> Resource ID. </param>
+        /// <param name="preValidatedCustomDomainResourceId"> Resource ID. </param>
+        /// <returns> A new <see cref="Cdn.FrontDoorCustomDomainData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static FrontDoorCustomDomainData FrontDoorCustomDomainData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string profileName, FrontDoorCustomDomainHttpsContent tlsSettings, FrontDoorCustomDomainMtlsSettings mtlsSettings, FrontDoorProvisioningState? provisioningState, FrontDoorDeploymentStatus? deploymentStatus, DomainValidationState? domainValidationState, string hostName, IDictionary<string, string> extendedProperties, DomainValidationProperties validationProperties, ResourceIdentifier dnsZoneId, ResourceIdentifier preValidatedCustomDomainResourceId)
+        {
+            return new FrontDoorCustomDomainData(profileName is null && tlsSettings is null && mtlsSettings is null && dnsZoneId is null && preValidatedCustomDomainResourceId is null && provisioningState is null && deploymentStatus is null && domainValidationState is null && hostName is null && extendedProperties is null && validationProperties is null ? default : new FrontDoorCustomDomainProperties(
+                profileName,
+                tlsSettings,
+                mtlsSettings,
+                dnsZoneId is null ? default : new CdnResourceReference(dnsZoneId, default),
+                preValidatedCustomDomainResourceId is null ? default : new CdnResourceReference(preValidatedCustomDomainResourceId, default),
+                provisioningState,
+                deploymentStatus,
+                domainValidationState,
+                hostName,
+                extendedProperties ?? new ChangeTrackingDictionary<string, string>(),
+                validationProperties,
+                default), name, default);
+        }
+
+        /// <summary> Edgenode is a global Point of Presence (POP) location used to deliver CDN content to end users. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="ipAddressGroups"> List of ip address groups. </param>
+        /// <returns> A new <see cref="Models.EdgeNode"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static EdgeNode EdgeNode(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IEnumerable<IPAddressGroup> ipAddressGroups)
+        {
+            return new EdgeNode(ipAddressGroups is null ? default : new EdgeNodeProperties((ipAddressGroups ?? new ChangeTrackingList<IPAddressGroup>()).ToList(), default), default);
+        }
+
+        /// <summary> Describes a managed rule set definition. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="provisioningState"> Provisioning state of the managed rule set. </param>
+        /// <param name="ruleSetType"> Type of the managed rule set. </param>
+        /// <param name="ruleSetVersion"> Version of the managed rule set type. </param>
+        /// <param name="ruleGroups"> Rule groups of the managed rule set. </param>
+        /// <param name="skuName"> Name of the pricing tier. </param>
+        /// <returns> A new <see cref="Models.ManagedRuleSetDefinition"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ManagedRuleSetDefinition ManagedRuleSetDefinition(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string provisioningState, string ruleSetType, string ruleSetVersion, IEnumerable<ManagedRuleGroupDefinition> ruleGroups, CdnSkuName? skuName)
+        {
+            return new ManagedRuleSetDefinition(provisioningState is null && ruleSetType is null && ruleSetVersion is null && ruleGroups is null ? default : new ManagedRuleSetDefinitionProperties(provisioningState, ruleSetType, ruleSetVersion, (ruleGroups ?? new ChangeTrackingList<ManagedRuleGroupDefinition>()).ToList(), default), skuName is null ? default : new CdnSku(skuName, default), default);
         }
 
         /// <summary> CDN endpoint is the entity within a CDN profile containing configuration information such as origin, protocol, content caching and delivery behavior. The CDN endpoint uses the URL format &lt;endpointname&gt;.azureedge.net. </summary>
@@ -3023,10 +3264,10 @@ namespace Azure.ResourceManager.Cdn.Models
         }
 
         /// <summary> Friendly domain name mapping to the endpoint hostname that the customer provides for branding purposes, e.g. www.contoso.com. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the domain under the profile which is unique globally. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="profileName"> The name of the profile which holds the domain. </param>
         /// <param name="tlsSettings"> The configuration specifying how to enable HTTPS for the domain - using AzureFrontDoor managed certificate or user's own certificate. If not specified, enabling ssl uses AzureFrontDoor managed certificate by default. </param>
         /// <param name="dnsZoneId"> Resource ID. </param>
@@ -3041,25 +3282,19 @@ namespace Azure.ResourceManager.Cdn.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static FrontDoorCustomDomainData FrontDoorCustomDomainData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string profileName, FrontDoorCustomDomainHttpsContent tlsSettings, ResourceIdentifier dnsZoneId, ResourceIdentifier preValidatedCustomDomainResourceId, FrontDoorProvisioningState? provisioningState, FrontDoorDeploymentStatus? deploymentStatus, DomainValidationState? domainValidationState, string hostName, IDictionary<string, string> extendedProperties, DomainValidationProperties validationProperties)
         {
-            return new FrontDoorCustomDomainData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                profileName is null && tlsSettings is null && dnsZoneId is null && preValidatedCustomDomainResourceId is null && provisioningState is null && deploymentStatus is null && domainValidationState is null && hostName is null && extendedProperties is null && validationProperties is null ? default : new FrontDoorCustomDomainProperties(
-                    profileName,
-                    tlsSettings,
-                    default,
-                    dnsZoneId is null ? default : new CdnResourceReference(dnsZoneId, default),
-                    preValidatedCustomDomainResourceId is null ? default : new CdnResourceReference(preValidatedCustomDomainResourceId, default),
-                    provisioningState,
-                    deploymentStatus,
-                    domainValidationState,
-                    hostName,
-                    extendedProperties ?? new ChangeTrackingDictionary<string, string>(),
-                    validationProperties,
-                    default),
-                default);
+            return new FrontDoorCustomDomainData(profileName is null && tlsSettings is null && dnsZoneId is null && preValidatedCustomDomainResourceId is null && provisioningState is null && deploymentStatus is null && domainValidationState is null && hostName is null && extendedProperties is null && validationProperties is null ? default : new FrontDoorCustomDomainProperties(
+                profileName,
+                tlsSettings,
+                default,
+                dnsZoneId is null ? default : new CdnResourceReference(dnsZoneId, default),
+                preValidatedCustomDomainResourceId is null ? default : new CdnResourceReference(preValidatedCustomDomainResourceId, default),
+                provisioningState,
+                deploymentStatus,
+                domainValidationState,
+                hostName,
+                extendedProperties ?? new ChangeTrackingDictionary<string, string>(),
+                validationProperties,
+                default), name, default);
         }
 
         /// <summary> The domain JSON object required for domain creation or update. </summary>
@@ -3128,10 +3363,10 @@ namespace Azure.ResourceManager.Cdn.Models
         }
 
         /// <summary> Azure Front Door origin is the source of the content being delivered via Azure Front Door. When the edge nodes represented by an endpoint do not have the requested content cached, they attempt to fetch it from one or more of the configured origins. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the origin which is unique within the profile. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="originGroupName"> The name of the origin group which contains this origin. </param>
         /// <param name="originId"> Resource ID. </param>
         /// <param name="hostName"> The address of the origin. Domain names, IPv4 addresses, and IPv6 addresses are supported.This should be unique across all origins in an endpoint. </param>
@@ -3149,29 +3384,23 @@ namespace Azure.ResourceManager.Cdn.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static FrontDoorOriginData FrontDoorOriginData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string originGroupName, ResourceIdentifier originId, string hostName, int? httpPort, int? httpsPort, string originHostHeader, int? priority, int? weight, SharedPrivateLinkResourceProperties sharedPrivateLinkResource, EnabledState? enabledState, bool? enforceCertificateNameCheck, FrontDoorProvisioningState? provisioningState, FrontDoorDeploymentStatus? deploymentStatus)
         {
-            return new FrontDoorOriginData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                originGroupName is null && originId is null && hostName is null && httpPort is null && httpsPort is null && originHostHeader is null && priority is null && weight is null && sharedPrivateLinkResource is null && enabledState is null && enforceCertificateNameCheck is null && provisioningState is null && deploymentStatus is null ? default : new FrontDoorOriginProperties(
-                    originGroupName,
-                    originId is null ? default : new CdnResourceReference(originId, default),
-                    hostName,
-                    httpPort,
-                    httpsPort,
-                    originHostHeader,
-                    priority,
-                    weight,
-                    sharedPrivateLinkResource,
-                    enabledState,
-                    enforceCertificateNameCheck,
-                    default,
-                    default,
-                    provisioningState,
-                    deploymentStatus,
-                    default),
-                default);
+            return new FrontDoorOriginData(originGroupName is null && originId is null && hostName is null && httpPort is null && httpsPort is null && originHostHeader is null && priority is null && weight is null && sharedPrivateLinkResource is null && enabledState is null && enforceCertificateNameCheck is null && provisioningState is null && deploymentStatus is null ? default : new FrontDoorOriginProperties(
+                originGroupName,
+                originId is null ? default : new CdnResourceReference(originId, default),
+                hostName,
+                httpPort,
+                httpsPort,
+                originHostHeader,
+                priority,
+                weight,
+                sharedPrivateLinkResource,
+                enabledState,
+                enforceCertificateNameCheck,
+                default,
+                default,
+                provisioningState,
+                deploymentStatus,
+                default), name, default);
         }
 
         /// <summary> AFDOrigin properties needed for origin update. </summary>
@@ -3208,10 +3437,10 @@ namespace Azure.ResourceManager.Cdn.Models
         }
 
         /// <summary> Friendly Routes name mapping to the any Routes or secret related information. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the routing rule. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="endpointName"> The name of the endpoint which holds the route. </param>
         /// <param name="customDomains"> Domains referenced by this endpoint. </param>
         /// <param name="originGroupId"> Resource ID. </param>
@@ -3230,28 +3459,22 @@ namespace Azure.ResourceManager.Cdn.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static FrontDoorRouteData FrontDoorRouteData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string endpointName, IEnumerable<FrontDoorActivatedResourceInfo> customDomains, ResourceIdentifier originGroupId, string originPath, IEnumerable<WritableSubResource> ruleSets, IEnumerable<FrontDoorEndpointProtocol> supportedProtocols, IEnumerable<string> patternsToMatch, FrontDoorRouteCacheConfiguration cacheConfiguration, ForwardingProtocol? forwardingProtocol, LinkToDefaultDomain? linkToDefaultDomain, HttpsRedirect? httpsRedirect, EnabledState? enabledState, FrontDoorProvisioningState? provisioningState, FrontDoorDeploymentStatus? deploymentStatus)
         {
-            return new FrontDoorRouteData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                endpointName is null && customDomains is null && originGroupId is null && originPath is null && ruleSets is null && supportedProtocols is null && patternsToMatch is null && cacheConfiguration is null && forwardingProtocol is null && linkToDefaultDomain is null && httpsRedirect is null && enabledState is null && provisioningState is null && deploymentStatus is null ? default : new CdnRouteProperties(
-                    endpointName,
-                    (customDomains ?? new ChangeTrackingList<FrontDoorActivatedResourceInfo>()).ToList(),
-                    originGroupId is null ? default : new CdnResourceReference(originGroupId, default),
-                    originPath,
-                    (ruleSets ?? new ChangeTrackingList<WritableSubResource>()).ToList(),
-                    (supportedProtocols ?? new ChangeTrackingList<FrontDoorEndpointProtocol>()).ToList(),
-                    (patternsToMatch ?? new ChangeTrackingList<string>()).ToList(),
-                    cacheConfiguration,
-                    forwardingProtocol,
-                    linkToDefaultDomain,
-                    httpsRedirect,
-                    enabledState,
-                    provisioningState,
-                    deploymentStatus,
-                    default),
-                default);
+            return new FrontDoorRouteData(endpointName is null && customDomains is null && originGroupId is null && originPath is null && ruleSets is null && supportedProtocols is null && patternsToMatch is null && cacheConfiguration is null && forwardingProtocol is null && linkToDefaultDomain is null && httpsRedirect is null && enabledState is null && provisioningState is null && deploymentStatus is null ? default : new CdnRouteProperties(
+                endpointName,
+                (customDomains ?? new ChangeTrackingList<FrontDoorActivatedResourceInfo>()).ToList(),
+                originGroupId is null ? default : new CdnResourceReference(originGroupId, default),
+                originPath,
+                (ruleSets ?? new ChangeTrackingList<WritableSubResource>()).ToList(),
+                (supportedProtocols ?? new ChangeTrackingList<FrontDoorEndpointProtocol>()).ToList(),
+                (patternsToMatch ?? new ChangeTrackingList<string>()).ToList(),
+                cacheConfiguration,
+                forwardingProtocol,
+                linkToDefaultDomain,
+                httpsRedirect,
+                enabledState,
+                provisioningState,
+                deploymentStatus,
+                default), name, default);
         }
 
         /// <summary> The domain JSON object required for domain creation or update. </summary>
@@ -3288,10 +3511,10 @@ namespace Azure.ResourceManager.Cdn.Models
         }
 
         /// <summary> Friendly RuleSet name mapping to the any RuleSet or secret related information. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the rule set under the profile which is unique globally. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="provisioningState"> Provisioning status. </param>
         /// <param name="deploymentStatus"></param>
         /// <param name="profileName"> The name of the profile which holds the rule set. </param>
@@ -3299,19 +3522,13 @@ namespace Azure.ResourceManager.Cdn.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static FrontDoorRuleSetData FrontDoorRuleSetData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, FrontDoorProvisioningState? provisioningState, FrontDoorDeploymentStatus? deploymentStatus, string profileName)
         {
-            return new FrontDoorRuleSetData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && deploymentStatus is null && profileName is null ? default : new CdnRuleSetProperties(
-                    provisioningState,
-                    deploymentStatus,
-                    default,
-                    profileName,
-                    default,
-                    default),
-                default);
+            return new FrontDoorRuleSetData(provisioningState is null && deploymentStatus is null && profileName is null ? default : new CdnRuleSetProperties(
+                provisioningState,
+                deploymentStatus,
+                default,
+                profileName,
+                default,
+                default), name, default);
         }
 
         /// <summary> Result for canMigrate operation. </summary>
@@ -3434,10 +3651,10 @@ namespace Azure.ResourceManager.Cdn.Models
         }
 
         /// <summary> Describes a managed rule set definition. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="skuName"> Name of the pricing tier. </param>
         /// <param name="provisioningState"> Provisioning state of the managed rule set. </param>
         /// <param name="ruleSetType"> Type of the managed rule set. </param>
@@ -3447,21 +3664,14 @@ namespace Azure.ResourceManager.Cdn.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static ManagedRuleSetDefinition ManagedRuleSetDefinition(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, CdnSkuName? skuName, string provisioningState, string ruleSetType, string ruleSetVersion, IEnumerable<ManagedRuleGroupDefinition> ruleGroups)
         {
-            return new ManagedRuleSetDefinition(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && ruleSetType is null && ruleSetVersion is null && ruleGroups is null ? default : new ManagedRuleSetDefinitionProperties(provisioningState, ruleSetType, ruleSetVersion, (ruleGroups ?? new ChangeTrackingList<ManagedRuleGroupDefinition>()).ToList(), default),
-                skuName is null ? default : new CdnSku(skuName, default),
-                default);
+            return new ManagedRuleSetDefinition(provisioningState is null && ruleSetType is null && ruleSetVersion is null && ruleGroups is null ? default : new ManagedRuleSetDefinitionProperties(provisioningState, ruleSetType, ruleSetVersion, (ruleGroups ?? new ChangeTrackingList<ManagedRuleGroupDefinition>()).ToList(), default), skuName is null ? default : new CdnSku(skuName, default), default);
         }
 
         /// <summary> AFDOrigin group comprising of origins is used for load balancing to origins when the content cannot be served from Azure Front Door. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"> Resource ID. </param>
+        /// <param name="name"> Name of the origin group which is unique within the endpoint. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="profileName"> The name of the profile which holds the origin group. </param>
         /// <param name="loadBalancingSettings"> Load balancing settings for a backend pool. </param>
         /// <param name="healthProbeSettings"> Health probe settings to the origin that is used to determine the health of the origin. </param>
@@ -3473,22 +3683,16 @@ namespace Azure.ResourceManager.Cdn.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static FrontDoorOriginGroupData FrontDoorOriginGroupData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string profileName, LoadBalancingSettings loadBalancingSettings, HealthProbeSettings healthProbeSettings, int? trafficRestorationTimeInMinutes, EnabledState? sessionAffinityState, FrontDoorProvisioningState? provisioningState, FrontDoorDeploymentStatus? deploymentStatus)
         {
-            return new FrontDoorOriginGroupData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                profileName is null && loadBalancingSettings is null && healthProbeSettings is null && trafficRestorationTimeInMinutes is null && sessionAffinityState is null && provisioningState is null && deploymentStatus is null ? default : new FrontDoorOriginGroupProperties(
-                    profileName,
-                    loadBalancingSettings,
-                    healthProbeSettings,
-                    trafficRestorationTimeInMinutes,
-                    sessionAffinityState,
-                    default,
-                    provisioningState,
-                    deploymentStatus,
-                    default),
-                default);
+            return new FrontDoorOriginGroupData(profileName is null && loadBalancingSettings is null && healthProbeSettings is null && trafficRestorationTimeInMinutes is null && sessionAffinityState is null && id is null && provisioningState is null && deploymentStatus is null ? default : new FrontDoorOriginGroupProperties(
+                profileName,
+                loadBalancingSettings,
+                healthProbeSettings,
+                trafficRestorationTimeInMinutes,
+                sessionAffinityState,
+                id is null ? default : new OriginAuthenticationProperties(default, id is null ? default : new CdnResourceReference(id, default), default, default, default),
+                provisioningState,
+                deploymentStatus,
+                default), name, default);
         }
 
         /// <summary> AFDOrigin group properties needed for origin group creation or update. </summary>
@@ -3512,10 +3716,10 @@ namespace Azure.ResourceManager.Cdn.Models
         }
 
         /// <summary> Friendly domain name mapping to the endpoint hostname that the customer provides for branding purposes, e.g. www.contoso.com. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the domain under the profile which is unique globally. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="profileName"> The name of the profile which holds the domain. </param>
         /// <param name="tlsSettings"> The configuration specifying how to enable HTTPS for the domain - using AzureFrontDoor managed certificate or user's own certificate. If not specified, enabling ssl uses AzureFrontDoor managed certificate by default. </param>
         /// <param name="dnsZoneId"> Resource ID. </param>
@@ -3529,25 +3733,19 @@ namespace Azure.ResourceManager.Cdn.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static FrontDoorCustomDomainData FrontDoorCustomDomainData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string profileName, FrontDoorCustomDomainHttpsContent tlsSettings, ResourceIdentifier dnsZoneId, ResourceIdentifier preValidatedCustomDomainResourceId, FrontDoorProvisioningState? provisioningState, FrontDoorDeploymentStatus? deploymentStatus, DomainValidationState? domainValidationState, string hostName, DomainValidationProperties validationProperties)
         {
-            return new FrontDoorCustomDomainData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                profileName is null && tlsSettings is null && dnsZoneId is null && preValidatedCustomDomainResourceId is null && provisioningState is null && deploymentStatus is null && domainValidationState is null && hostName is null && validationProperties is null ? default : new FrontDoorCustomDomainProperties(
-                    profileName,
-                    tlsSettings,
-                    default,
-                    dnsZoneId is null ? default : new CdnResourceReference(dnsZoneId, default),
-                    preValidatedCustomDomainResourceId is null ? default : new CdnResourceReference(preValidatedCustomDomainResourceId, default),
-                    provisioningState,
-                    deploymentStatus,
-                    domainValidationState,
-                    hostName,
-                    default,
-                    validationProperties,
-                    default),
-                default);
+            return new FrontDoorCustomDomainData(profileName is null && tlsSettings is null && dnsZoneId is null && preValidatedCustomDomainResourceId is null && provisioningState is null && deploymentStatus is null && domainValidationState is null && hostName is null && validationProperties is null ? default : new FrontDoorCustomDomainProperties(
+                profileName,
+                tlsSettings,
+                default,
+                dnsZoneId is null ? default : new CdnResourceReference(dnsZoneId, default),
+                preValidatedCustomDomainResourceId is null ? default : new CdnResourceReference(preValidatedCustomDomainResourceId, default),
+                provisioningState,
+                deploymentStatus,
+                domainValidationState,
+                hostName,
+                default,
+                validationProperties,
+                default), name, default);
         }
 
         /// <summary> A profile is a logical grouping of endpoints that share the same settings. </summary>

@@ -25,21 +25,23 @@ namespace Azure.ResourceManager.Cdn
         }
 
         /// <summary> Initializes a new instance of <see cref="CdnOriginData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The JSON object that contains the properties of the origin. </param>
+        /// <param name="name"> Name of the origin which is unique within the endpoint. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CdnOriginData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, OriginProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal CdnOriginData(OriginProperties properties, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The JSON object that contains the properties of the origin. </summary>
         [WirePath("properties")]
         internal OriginProperties Properties { get; set; }
+
+        /// <summary> Name of the origin which is unique within the endpoint. </summary>
+        [WirePath("name")]
+        public string Name { get; }
 
         /// <summary> The address of the origin. Domain names, IPv4 addresses, and IPv6 addresses are supported.This should be unique across all origins in an endpoint. </summary>
         [WirePath("properties.hostName")]

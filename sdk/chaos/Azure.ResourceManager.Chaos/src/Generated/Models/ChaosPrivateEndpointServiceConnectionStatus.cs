@@ -57,7 +57,7 @@ namespace Azure.ResourceManager.Chaos.Models
 
         /// <summary> Converts a string to a <see cref="ChaosPrivateEndpointServiceConnectionStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ChaosPrivateEndpointServiceConnectionStatus?(string value) => value == null ? null : new ChaosPrivateEndpointServiceConnectionStatus(value);
+        public static implicit operator ChaosPrivateEndpointServiceConnectionStatus?(string value) => value == null ? (ChaosPrivateEndpointServiceConnectionStatus?)null : new ChaosPrivateEndpointServiceConnectionStatus(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

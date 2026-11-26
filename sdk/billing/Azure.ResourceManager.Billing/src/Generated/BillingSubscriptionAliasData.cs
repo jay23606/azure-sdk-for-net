@@ -26,16 +26,14 @@ namespace Azure.ResourceManager.Billing
         }
 
         /// <summary> Initializes a new instance of <see cref="BillingSubscriptionAliasData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The properties of a(n) BillingSubscriptionAlias. </param>
+        /// <param name="name"> The ID that uniquely identifies a subscription alias. </param>
         /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal BillingSubscriptionAliasData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, BillingSubscriptionAliasProperties properties, IDictionary<string, string> tags, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal BillingSubscriptionAliasData(BillingSubscriptionAliasProperties properties, string name, IDictionary<string, string> tags, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             Tags = tags;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -43,6 +41,10 @@ namespace Azure.ResourceManager.Billing
         /// <summary> The properties of a(n) BillingSubscriptionAlias. </summary>
         [WirePath("properties")]
         internal BillingSubscriptionAliasProperties Properties { get; set; }
+
+        /// <summary> The ID that uniquely identifies a subscription alias. </summary>
+        [WirePath("name")]
+        public string Name { get; }
 
         /// <summary> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </summary>
         [WirePath("tags")]

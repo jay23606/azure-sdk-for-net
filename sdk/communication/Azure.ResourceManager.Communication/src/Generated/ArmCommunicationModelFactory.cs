@@ -296,92 +296,56 @@ namespace Azure.ResourceManager.Communication.Models
             return new EmailServiceResourcePatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="dataLocation"> The location where the SenderUsername resource data is stored at rest. </param>
         /// <param name="username"> A sender senderUsername to be used when sending emails. </param>
         /// <param name="displayName"> The display name for the senderUsername. </param>
         /// <param name="provisioningState"> Provisioning state of the resource. Unknown is the default state for Communication Services. </param>
+        /// <param name="name"> The valid sender Username. </param>
         /// <returns> A new <see cref="Communication.SenderUsernameResourceData"/> instance for mocking. </returns>
-        public static SenderUsernameResourceData SenderUsernameResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string dataLocation = default, string username = default, string displayName = default, CommunicationServiceProvisioningState? provisioningState = default)
+        public static SenderUsernameResourceData SenderUsernameResourceData(string dataLocation = default, string username = default, string displayName = default, CommunicationServiceProvisioningState? provisioningState = default, string name = default)
         {
-            return new SenderUsernameResourceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                dataLocation is null && username is null && displayName is null && provisioningState is null ? default : new SenderUsernameProperties(dataLocation, username, displayName, provisioningState, default),
-                default);
+            return new SenderUsernameResourceData(dataLocation is null && username is null && displayName is null && provisioningState is null ? default : new SenderUsernameProperties(dataLocation, username, displayName, provisioningState, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="username"> The SMTP username. Could be free form or in the email address format. </param>
         /// <param name="entraApplicationId"> The application Id for the linked Entra Application. </param>
         /// <param name="tenantId"> The tenant of the linked Entra Application. </param>
+        /// <param name="name"> The name of the SmtpUsernameResource. </param>
         /// <returns> A new <see cref="Communication.CommunicationSmtpUsernameData"/> instance for mocking. </returns>
-        public static CommunicationSmtpUsernameData CommunicationSmtpUsernameData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string username = default, string entraApplicationId = default, Guid? tenantId = default)
+        public static CommunicationSmtpUsernameData CommunicationSmtpUsernameData(string username = default, string entraApplicationId = default, Guid? tenantId = default, string name = default)
         {
-            return new CommunicationSmtpUsernameData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                username is null && entraApplicationId is null && tenantId is null ? default : new SmtpUsernameProperties(username, entraApplicationId, tenantId.GetValueOrDefault(), default),
-                default);
+            return new CommunicationSmtpUsernameData(username is null && entraApplicationId is null && tenantId is null ? default : new SmtpUsernameProperties(username, entraApplicationId, tenantId.GetValueOrDefault(), default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="listName"> The name of the suppression list. This value must match one of the valid sender usernames of the sending domain. </param>
         /// <param name="lastUpdatedOn"> The date the resource was last updated. </param>
         /// <param name="createdOn"> The date the resource was created. </param>
         /// <param name="dataLocation"> The location where the SuppressionListAddress data is stored at rest. This value is inherited from the parent Domains resource. </param>
+        /// <param name="name"> The name of the suppression list. </param>
         /// <returns> A new <see cref="Communication.EmailSuppressionListData"/> instance for mocking. </returns>
-        public static EmailSuppressionListData EmailSuppressionListData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string listName = default, DateTimeOffset? lastUpdatedOn = default, DateTimeOffset? createdOn = default, string dataLocation = default)
+        public static EmailSuppressionListData EmailSuppressionListData(string listName = default, DateTimeOffset? lastUpdatedOn = default, DateTimeOffset? createdOn = default, string dataLocation = default, string name = default)
         {
-            return new EmailSuppressionListData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                listName is null && lastUpdatedOn is null && createdOn is null && dataLocation is null ? default : new SuppressionListProperties(listName, lastUpdatedOn, createdOn, dataLocation, default),
-                default);
+            return new EmailSuppressionListData(listName is null && lastUpdatedOn is null && createdOn is null && dataLocation is null ? default : new SuppressionListProperties(listName, lastUpdatedOn, createdOn, dataLocation, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="email"> Email address of the recipient. </param>
         /// <param name="firstName"> The first name of the email recipient. </param>
         /// <param name="lastName"> The last name of the email recipient. </param>
         /// <param name="notes"> An optional property to provide contextual notes or a description for an address. </param>
         /// <param name="lastModified"> The date the address was last updated in a suppression list. </param>
         /// <param name="dataLocation"> The location where the SuppressionListAddress data is stored at rest. This value is inherited from the parent Domains resource. </param>
+        /// <param name="name"> The id of the address in a suppression list. </param>
         /// <returns> A new <see cref="Communication.EmailSuppressionListAddressData"/> instance for mocking. </returns>
-        public static EmailSuppressionListAddressData EmailSuppressionListAddressData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string email = default, string firstName = default, string lastName = default, string notes = default, DateTimeOffset? lastModified = default, string dataLocation = default)
+        public static EmailSuppressionListAddressData EmailSuppressionListAddressData(string email = default, string firstName = default, string lastName = default, string notes = default, DateTimeOffset? lastModified = default, string dataLocation = default, string name = default)
         {
-            return new EmailSuppressionListAddressData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                email is null && firstName is null && lastName is null && notes is null && lastModified is null && dataLocation is null ? default : new SuppressionListAddressProperties(
-                    email,
-                    firstName,
-                    lastName,
-                    notes,
-                    lastModified,
-                    dataLocation,
-                    default),
-                default);
+            return new EmailSuppressionListAddressData(email is null && firstName is null && lastName is null && notes is null && lastModified is null && dataLocation is null ? default : new SuppressionListAddressProperties(
+                email,
+                firstName,
+                lastName,
+                notes,
+                lastModified,
+                dataLocation,
+                default), name, default);
         }
 
         /// <summary> A class representing a CommunicationService resource. </summary>
@@ -425,6 +389,78 @@ namespace Azure.ResourceManager.Communication.Models
                     default),
                 identity,
                 default);
+        }
+
+        /// <summary> A class representing a SenderUsername resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The valid sender Username. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="dataLocation"> The location where the SenderUsername resource data is stored at rest. </param>
+        /// <param name="username"> A sender senderUsername to be used when sending emails. </param>
+        /// <param name="displayName"> The display name for the senderUsername. </param>
+        /// <param name="provisioningState"> Provisioning state of the resource. Unknown is the default state for Communication Services. </param>
+        /// <returns> A new <see cref="Communication.SenderUsernameResourceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SenderUsernameResourceData SenderUsernameResourceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string dataLocation, string username, string displayName, CommunicationServiceProvisioningState? provisioningState)
+        {
+            return new SenderUsernameResourceData(dataLocation is null && username is null && displayName is null && provisioningState is null ? default : new SenderUsernameProperties(dataLocation, username, displayName, provisioningState, default), name, default);
+        }
+
+        /// <summary> The object describing the smtp username resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the SmtpUsernameResource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="username"> The SMTP username. Could be free form or in the email address format. </param>
+        /// <param name="entraApplicationId"> The application Id for the linked Entra Application. </param>
+        /// <param name="tenantId"> The tenant of the linked Entra Application. </param>
+        /// <returns> A new <see cref="Communication.CommunicationSmtpUsernameData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CommunicationSmtpUsernameData CommunicationSmtpUsernameData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string username, string entraApplicationId, Guid? tenantId)
+        {
+            return new CommunicationSmtpUsernameData(username is null && entraApplicationId is null && tenantId is null ? default : new SmtpUsernameProperties(username, entraApplicationId, tenantId.GetValueOrDefault(), default), name, default);
+        }
+
+        /// <summary> A class representing a SuppressionList resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the suppression list. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="listName"> The name of the suppression list. This value must match one of the valid sender usernames of the sending domain. </param>
+        /// <param name="lastUpdatedOn"> The date the resource was last updated. </param>
+        /// <param name="createdOn"> The date the resource was created. </param>
+        /// <param name="dataLocation"> The location where the SuppressionListAddress data is stored at rest. This value is inherited from the parent Domains resource. </param>
+        /// <returns> A new <see cref="Communication.EmailSuppressionListData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static EmailSuppressionListData EmailSuppressionListData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string listName, DateTimeOffset? lastUpdatedOn, DateTimeOffset? createdOn, string dataLocation)
+        {
+            return new EmailSuppressionListData(listName is null && lastUpdatedOn is null && createdOn is null && dataLocation is null ? default : new SuppressionListProperties(listName, lastUpdatedOn, createdOn, dataLocation, default), name, default);
+        }
+
+        /// <summary> A object that represents a SuppressionList record. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The id of the address in a suppression list. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="email"> Email address of the recipient. </param>
+        /// <param name="firstName"> The first name of the email recipient. </param>
+        /// <param name="lastName"> The last name of the email recipient. </param>
+        /// <param name="notes"> An optional property to provide contextual notes or a description for an address. </param>
+        /// <param name="lastModified"> The date the address was last updated in a suppression list. </param>
+        /// <param name="dataLocation"> The location where the SuppressionListAddress data is stored at rest. This value is inherited from the parent Domains resource. </param>
+        /// <returns> A new <see cref="Communication.EmailSuppressionListAddressData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static EmailSuppressionListAddressData EmailSuppressionListAddressData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string email, string firstName, string lastName, string notes, DateTimeOffset? lastModified, string dataLocation)
+        {
+            return new EmailSuppressionListAddressData(email is null && firstName is null && lastName is null && notes is null && lastModified is null && dataLocation is null ? default : new SuppressionListAddressProperties(
+                email,
+                firstName,
+                lastName,
+                notes,
+                lastModified,
+                dataLocation,
+                default), name, default);
         }
 
         /// <summary> A class representing a CommunicationService resource. </summary>

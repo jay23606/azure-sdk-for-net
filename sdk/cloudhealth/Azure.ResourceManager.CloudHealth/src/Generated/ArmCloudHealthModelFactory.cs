@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using Azure.Core;
 using Azure.ResourceManager.CloudHealth;
@@ -55,21 +56,12 @@ namespace Azure.ResourceManager.CloudHealth.Models
         }
 
         /// <summary> A signal definition in a health model. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Name of the signal definition. Must be unique within a health model. </param>
         /// <returns> A new <see cref="CloudHealth.HealthModelSignalDefinitionData"/> instance for mocking. </returns>
-        public static HealthModelSignalDefinitionData HealthModelSignalDefinitionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, HealthModelSignalDefinitionProperties properties = default)
+        public static HealthModelSignalDefinitionData HealthModelSignalDefinitionData(HealthModelSignalDefinitionProperties properties = default, string name = default)
         {
-            return new HealthModelSignalDefinitionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new HealthModelSignalDefinitionData(properties, name, default);
         }
 
         /// <summary>
@@ -208,21 +200,12 @@ namespace Azure.ResourceManager.CloudHealth.Models
         }
 
         /// <summary> An authentication setting in a health model. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Name of the authentication setting. Must be unique within a health model. </param>
         /// <returns> A new <see cref="CloudHealth.HealthModelAuthenticationSettingData"/> instance for mocking. </returns>
-        public static HealthModelAuthenticationSettingData HealthModelAuthenticationSettingData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, HealthModelAuthenticationSettingProperties properties = default)
+        public static HealthModelAuthenticationSettingData HealthModelAuthenticationSettingData(HealthModelAuthenticationSettingProperties properties = default, string name = default)
         {
-            return new HealthModelAuthenticationSettingData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new HealthModelAuthenticationSettingData(properties, name, default);
         }
 
         /// <summary>
@@ -249,21 +232,12 @@ namespace Azure.ResourceManager.CloudHealth.Models
         }
 
         /// <summary> An entity (aka node) of a health model. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Name of the entity. Must be unique within a health model. </param>
         /// <returns> A new <see cref="CloudHealth.HealthModelEntityData"/> instance for mocking. </returns>
-        public static HealthModelEntityData HealthModelEntityData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, HealthModelEntityProperties properties = default)
+        public static HealthModelEntityData HealthModelEntityData(HealthModelEntityProperties properties = default, string name = default)
         {
-            return new HealthModelEntityData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new HealthModelEntityData(properties, name, default);
         }
 
         /// <summary> Properties which are common across all kinds of entities. </summary>
@@ -893,21 +867,12 @@ namespace Azure.ResourceManager.CloudHealth.Models
         }
 
         /// <summary> A relationship (aka edge) between two entities in a health model. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Name of the relationship. Must be unique within a health model. For example, a concatenation of parentEntityName and childEntityName can be used as the name. </param>
         /// <returns> A new <see cref="CloudHealth.HealthModelRelationshipData"/> instance for mocking. </returns>
-        public static HealthModelRelationshipData HealthModelRelationshipData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, HealthModelRelationshipProperties properties = default)
+        public static HealthModelRelationshipData HealthModelRelationshipData(HealthModelRelationshipProperties properties = default, string name = default)
         {
-            return new HealthModelRelationshipData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new HealthModelRelationshipData(properties, name, default);
         }
 
         /// <summary> Relationship properties. </summary>
@@ -933,21 +898,12 @@ namespace Azure.ResourceManager.CloudHealth.Models
         }
 
         /// <summary> A discovery rule which automatically finds entities and relationships in a health model based on an Azure Resource Graph query. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Name of the discovery rule. Must be unique within a health model. </param>
         /// <returns> A new <see cref="CloudHealth.HealthModelDiscoveryRuleData"/> instance for mocking. </returns>
-        public static HealthModelDiscoveryRuleData HealthModelDiscoveryRuleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, HealthModelDiscoveryRuleProperties properties = default)
+        public static HealthModelDiscoveryRuleData HealthModelDiscoveryRuleData(HealthModelDiscoveryRuleProperties properties = default, string name = default)
         {
-            return new HealthModelDiscoveryRuleData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new HealthModelDiscoveryRuleData(properties, name, default);
         }
 
         /// <summary> Discovery rule properties. </summary>
@@ -1012,6 +968,71 @@ namespace Azure.ResourceManager.CloudHealth.Models
             context ??= new ChangeTrackingList<string>();
 
             return new HealthModelDiscoveryError(message, (context ?? new ChangeTrackingList<string>()).ToList(), default);
+        }
+
+        /// <summary> A signal definition in a health model. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the signal definition. Must be unique within a health model. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="CloudHealth.HealthModelSignalDefinitionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static HealthModelSignalDefinitionData HealthModelSignalDefinitionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, HealthModelSignalDefinitionProperties properties)
+        {
+            return new HealthModelSignalDefinitionData(properties, name, default);
+        }
+
+        /// <summary> An authentication setting in a health model. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the authentication setting. Must be unique within a health model. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="CloudHealth.HealthModelAuthenticationSettingData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static HealthModelAuthenticationSettingData HealthModelAuthenticationSettingData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, HealthModelAuthenticationSettingProperties properties)
+        {
+            return new HealthModelAuthenticationSettingData(properties, name, default);
+        }
+
+        /// <summary> An entity (aka node) of a health model. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the entity. Must be unique within a health model. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="CloudHealth.HealthModelEntityData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static HealthModelEntityData HealthModelEntityData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, HealthModelEntityProperties properties)
+        {
+            return new HealthModelEntityData(properties, name, default);
+        }
+
+        /// <summary> A relationship (aka edge) between two entities in a health model. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the relationship. Must be unique within a health model. For example, a concatenation of parentEntityName and childEntityName can be used as the name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="CloudHealth.HealthModelRelationshipData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static HealthModelRelationshipData HealthModelRelationshipData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, HealthModelRelationshipProperties properties)
+        {
+            return new HealthModelRelationshipData(properties, name, default);
+        }
+
+        /// <summary> A discovery rule which automatically finds entities and relationships in a health model based on an Azure Resource Graph query. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the discovery rule. Must be unique within a health model. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="CloudHealth.HealthModelDiscoveryRuleData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static HealthModelDiscoveryRuleData HealthModelDiscoveryRuleData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, HealthModelDiscoveryRuleProperties properties)
+        {
+            return new HealthModelDiscoveryRuleData(properties, name, default);
         }
     }
 }

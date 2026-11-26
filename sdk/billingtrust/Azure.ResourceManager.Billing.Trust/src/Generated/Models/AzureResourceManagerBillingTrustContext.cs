@@ -8,7 +8,6 @@
 using System.ClientModel.Primitives;
 using Azure;
 using Azure.ResourceManager.Billing.Trust.Models;
-using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.Billing.Trust
 {
@@ -36,7 +35,6 @@ namespace Azure.ResourceManager.Billing.Trust
     [ModelReaderWriterBuildable(typeof(EduQualificationRuleProperties))]
     [ModelReaderWriterBuildable(typeof(GenerateUploadTokenResult))]
     [ModelReaderWriterBuildable(typeof(ResponseError))]
-    [ModelReaderWriterBuildable(typeof(SystemData))]
     public partial class AzureResourceManagerBillingTrustContext : ModelReaderWriterContext
     {
     }

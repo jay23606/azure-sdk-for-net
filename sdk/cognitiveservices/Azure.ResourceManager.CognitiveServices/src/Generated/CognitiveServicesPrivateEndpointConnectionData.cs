@@ -26,17 +26,15 @@ namespace Azure.ResourceManager.CognitiveServices
         }
 
         /// <summary> Initializes a new instance of <see cref="CognitiveServicesPrivateEndpointConnectionData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Resource properties. </param>
+        /// <param name="name"> The name of the private endpoint connection associated with the Cognitive Services Account. </param>
         /// <param name="eTag"> Resource Etag. </param>
         /// <param name="location"> The location of the private endpoint connection. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CognitiveServicesPrivateEndpointConnectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, CognitiveServicesPrivateEndpointConnectionProperties properties, ETag? eTag, AzureLocation? location, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal CognitiveServicesPrivateEndpointConnectionData(CognitiveServicesPrivateEndpointConnectionProperties properties, string name, ETag? eTag, AzureLocation? location, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             ETag = eTag;
             Location = location;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -45,6 +43,10 @@ namespace Azure.ResourceManager.CognitiveServices
         /// <summary> Resource properties. </summary>
         [WirePath("properties")]
         internal CognitiveServicesPrivateEndpointConnectionProperties Properties { get; set; }
+
+        /// <summary> The name of the private endpoint connection associated with the Cognitive Services Account. </summary>
+        [WirePath("name")]
+        public string Name { get; }
 
         /// <summary> Resource Etag. </summary>
         [WirePath("etag")]

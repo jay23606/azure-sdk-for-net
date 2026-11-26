@@ -8,7 +8,6 @@
 using System;
 using System.Collections.Generic;
 using Azure;
-using Azure.Core;
 using Azure.ResourceManager.CognitiveServices.Models;
 using Azure.ResourceManager.Models;
 
@@ -27,17 +26,15 @@ namespace Azure.ResourceManager.CognitiveServices
         }
 
         /// <summary> Initializes a new instance of <see cref="CognitiveServicesEncryptionScopeData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Properties of Cognitive Services EncryptionScope. </param>
+        /// <param name="name"> The name of the encryptionScope associated with the Cognitive Services Account. </param>
         /// <param name="eTag"> Resource Etag. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CognitiveServicesEncryptionScopeData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, CognitiveServicesEncryptionScopeProperties properties, ETag? eTag, IDictionary<string, string> tags, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal CognitiveServicesEncryptionScopeData(CognitiveServicesEncryptionScopeProperties properties, string name, ETag? eTag, IDictionary<string, string> tags, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             ETag = eTag;
             Tags = tags;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -46,6 +43,10 @@ namespace Azure.ResourceManager.CognitiveServices
         /// <summary> Properties of Cognitive Services EncryptionScope. </summary>
         [WirePath("properties")]
         public CognitiveServicesEncryptionScopeProperties Properties { get; set; }
+
+        /// <summary> The name of the encryptionScope associated with the Cognitive Services Account. </summary>
+        [WirePath("name")]
+        public string Name { get; }
 
         /// <summary> Resource Etag. </summary>
         [WirePath("etag")]

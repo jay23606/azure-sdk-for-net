@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.Cdn.Models;
 using Azure.ResourceManager.Models;
 
@@ -25,21 +24,23 @@ namespace Azure.ResourceManager.Cdn
         }
 
         /// <summary> Initializes a new instance of <see cref="FrontDoorSecurityPolicyData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="securityPolicyProperties"> The json object that contains properties required to create a security policy. </param>
+        /// <param name="name"> Name of the security policy under the profile. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal FrontDoorSecurityPolicyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, CdnSecurityPolicyProperties securityPolicyProperties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal FrontDoorSecurityPolicyData(CdnSecurityPolicyProperties securityPolicyProperties, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             SecurityPolicyProperties = securityPolicyProperties;
+            Name = name;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The json object that contains properties required to create a security policy. </summary>
         [WirePath("properties")]
         internal CdnSecurityPolicyProperties SecurityPolicyProperties { get; set; }
+
+        /// <summary> Name of the security policy under the profile. </summary>
+        [WirePath("name")]
+        public string Name { get; }
 
         /// <summary> Provisioning status. </summary>
         [WirePath("properties.provisioningState")]

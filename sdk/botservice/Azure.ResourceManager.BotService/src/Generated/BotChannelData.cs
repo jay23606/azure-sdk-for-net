@@ -28,21 +28,19 @@ namespace Azure.ResourceManager.BotService
         }
 
         /// <summary> Initializes a new instance of <see cref="BotChannelData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The set of properties specific to bot channel resource. </param>
+        /// <param name="name"> The name of the Bot resource. </param>
         /// <param name="sku"> Gets or sets the SKU of the resource. </param>
         /// <param name="kind"> Required. Gets or sets the Kind of the resource. </param>
         /// <param name="eTag"> Entity Tag. </param>
         /// <param name="zones"> Entity zones. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal BotChannelData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, BotChannelProperties properties, BotServiceSku sku, BotServiceKind? kind, ETag? eTag, IReadOnlyList<string> zones, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, tags, location)
+        internal BotChannelData(IDictionary<string, string> tags, AzureLocation location, BotChannelProperties properties, string name, BotServiceSku sku, BotServiceKind? kind, ETag? eTag, IReadOnlyList<string> zones, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(tags, location)
         {
             Properties = properties;
+            Name = name;
             Sku = sku;
             Kind = kind;
             ETag = eTag;
@@ -52,6 +50,9 @@ namespace Azure.ResourceManager.BotService
 
         /// <summary> The set of properties specific to bot channel resource. </summary>
         public BotChannelProperties Properties { get; set; }
+
+        /// <summary> The name of the Bot resource. </summary>
+        public string Name { get; }
 
         /// <summary> Gets or sets the SKU of the resource. </summary>
         public BotServiceSku Sku { get; set; }

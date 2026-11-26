@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.CognitiveServices;
 using Azure.ResourceManager.Models;
 
@@ -28,20 +27,22 @@ namespace Azure.ResourceManager.CognitiveServices.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="CognitiveServicesManagedComputeCapacity"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Properties of the managed compute capacity resource. </param>
+        /// <param name="name"> The name of the managed compute capacity resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CognitiveServicesManagedComputeCapacity(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, CognitiveServicesManagedComputeCapacityProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal CognitiveServicesManagedComputeCapacity(CognitiveServicesManagedComputeCapacityProperties properties, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Properties of the managed compute capacity resource. </summary>
         [WirePath("properties")]
         public CognitiveServicesManagedComputeCapacityProperties Properties { get; }
+
+        /// <summary> The name of the managed compute capacity resource. </summary>
+        [WirePath("name")]
+        public string Name { get; }
     }
 }

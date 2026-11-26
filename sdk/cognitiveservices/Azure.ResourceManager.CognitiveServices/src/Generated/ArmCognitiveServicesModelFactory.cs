@@ -405,28 +405,17 @@ namespace Azure.ResourceManager.CognitiveServices.Models
             return new UserOwnedAmlWorkspace(resourceId, identityClientId, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="connectionState"> A collection of information about the state of the connection between service consumer and provider. </param>
         /// <param name="provisioningState"> The provisioning state of the private endpoint connection resource. </param>
         /// <param name="groupIds"> The private link resource group ids. </param>
         /// <param name="privateEndpointId"> The resource identifier of the private endpoint. </param>
+        /// <param name="name"> The name of the private endpoint connection associated with the Cognitive Services Account. </param>
         /// <param name="eTag"> Resource Etag. </param>
         /// <param name="location"> The location of the private endpoint connection. </param>
         /// <returns> A new <see cref="CognitiveServices.CognitiveServicesPrivateEndpointConnectionData"/> instance for mocking. </returns>
-        public static CognitiveServicesPrivateEndpointConnectionData CognitiveServicesPrivateEndpointConnectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, CognitiveServicesPrivateLinkServiceConnectionState connectionState, CognitiveServicesPrivateEndpointConnectionProvisioningState? provisioningState, IEnumerable<string> groupIds, ResourceIdentifier privateEndpointId, ETag? eTag, AzureLocation? location)
+        public static CognitiveServicesPrivateEndpointConnectionData CognitiveServicesPrivateEndpointConnectionData(CognitiveServicesPrivateLinkServiceConnectionState connectionState, CognitiveServicesPrivateEndpointConnectionProvisioningState? provisioningState, IEnumerable<string> groupIds, ResourceIdentifier privateEndpointId = default, string name = default, ETag? eTag = default, AzureLocation? location = default)
         {
-            return new CognitiveServicesPrivateEndpointConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                privateEndpointId is null && connectionState is null && provisioningState is null && groupIds is null ? default : new CognitiveServicesPrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), connectionState, provisioningState, (groupIds ?? new ChangeTrackingList<string>()).ToList(), default),
-                eTag,
-                location,
-                default);
+            return new CognitiveServicesPrivateEndpointConnectionData(privateEndpointId is null && connectionState is null && provisioningState is null && groupIds is null ? default : new CognitiveServicesPrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), connectionState, provisioningState, (groupIds ?? new ChangeTrackingList<string>()).ToList(), default), name, eTag, location, default);
         }
 
         /// <summary> A collection of information about the state of the connection between service consumer and provider. </summary>
@@ -768,21 +757,11 @@ namespace Azure.ResourceManager.CognitiveServices.Models
         }
 
         /// <summary> A private link resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Resource properties. </param>
         /// <returns> A new <see cref="Models.CognitiveServicesPrivateLinkResource"/> instance for mocking. </returns>
-        public static CognitiveServicesPrivateLinkResource CognitiveServicesPrivateLinkResource(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, CognitiveServicesPrivateLinkResourceProperties properties = default)
+        public static CognitiveServicesPrivateLinkResource CognitiveServicesPrivateLinkResource(CognitiveServicesPrivateLinkResourceProperties properties = default)
         {
-            return new CognitiveServicesPrivateLinkResource(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new CognitiveServicesPrivateLinkResource(properties, default);
         }
 
         /// <summary> Properties of a private link resource. </summary>
@@ -800,27 +779,16 @@ namespace Azure.ResourceManager.CognitiveServices.Models
         }
 
         /// <summary> Cognitive Services Rai External Safety provider Schema. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Properties of Cognitive Services Rai External Safety provider. </param>
+        /// <param name="name"> The name of the Rai External Safety Provider associated with the Cognitive Services Account. </param>
         /// <param name="eTag"> Resource Etag. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <returns> A new <see cref="CognitiveServices.RaiExternalSafetyProviderSchemaData"/> instance for mocking. </returns>
-        public static RaiExternalSafetyProviderSchemaData RaiExternalSafetyProviderSchemaData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, RaiExternalSafetyProviderSchemaProperties properties = default, ETag? eTag = default, IDictionary<string, string> tags = default)
+        public static RaiExternalSafetyProviderSchemaData RaiExternalSafetyProviderSchemaData(RaiExternalSafetyProviderSchemaProperties properties = default, string name = default, ETag? eTag = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new RaiExternalSafetyProviderSchemaData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                eTag,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new RaiExternalSafetyProviderSchemaData(properties, name, eTag, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> RAI External SafetyProvider schema properties. </summary>
@@ -850,25 +818,19 @@ namespace Azure.ResourceManager.CognitiveServices.Models
         }
 
         /// <summary> Cognitive Services account deployment. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Properties of Cognitive Services account deployment. </param>
+        /// <param name="name"> The name of the deployment associated with the Cognitive Services Account. </param>
         /// <param name="sku"> The resource model definition representing SKU. </param>
         /// <param name="eTag"> Resource Etag. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <returns> A new <see cref="CognitiveServices.CognitiveServicesAccountDeploymentData"/> instance for mocking. </returns>
-        public static CognitiveServicesAccountDeploymentData CognitiveServicesAccountDeploymentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, CognitiveServicesAccountDeploymentProperties properties, CognitiveServicesSku sku, ETag? eTag, IDictionary<string, string> tags)
+        public static CognitiveServicesAccountDeploymentData CognitiveServicesAccountDeploymentData(CognitiveServicesAccountDeploymentProperties properties, string name, CognitiveServicesSku sku, ETag? eTag = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new CognitiveServicesAccountDeploymentData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 properties,
+                name,
                 sku,
                 eTag,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
@@ -982,27 +944,21 @@ namespace Azure.ResourceManager.CognitiveServices.Models
         }
 
         /// <summary> Cognitive Services account commitment plan. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Properties of Cognitive Services account commitment plan. </param>
+        /// <param name="name"> The name of the commitmentPlan associated with the Cognitive Services Account. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="eTag"> Resource Etag. </param>
         /// <param name="kind"> The kind (type) of cognitive service account. </param>
         /// <param name="sku"> The resource model definition representing SKU. </param>
         /// <returns> A new <see cref="CognitiveServices.CommitmentPlanData"/> instance for mocking. </returns>
-        public static CommitmentPlanData CommitmentPlanData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, CommitmentPlanProperties properties, IDictionary<string, string> tags, AzureLocation? location, ETag? eTag, string kind, CognitiveServicesSku sku)
+        public static CommitmentPlanData CommitmentPlanData(CommitmentPlanProperties properties, string name, IDictionary<string, string> tags, AzureLocation? location = default, ETag? eTag = default, string kind = default, CognitiveServicesSku sku = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new CommitmentPlanData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 properties,
+                name,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 eTag,
@@ -1066,51 +1022,29 @@ namespace Azure.ResourceManager.CognitiveServices.Models
             return new CommitmentQuota(quantity, unit, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="accountId"> The Azure resource id of the account. </param>
+        /// <param name="name"> The name of the commitment plan association with the Cognitive Services Account. </param>
         /// <param name="eTag"> Resource Etag. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <returns> A new <see cref="CognitiveServices.CommitmentPlanAccountAssociationData"/> instance for mocking. </returns>
-        public static CommitmentPlanAccountAssociationData CommitmentPlanAccountAssociationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string accountId, ETag? eTag, IDictionary<string, string> tags)
+        public static CommitmentPlanAccountAssociationData CommitmentPlanAccountAssociationData(string accountId, string name, ETag? eTag, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new CommitmentPlanAccountAssociationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                accountId is null ? default : new CommitmentPlanAccountAssociationProperties(accountId, default),
-                eTag,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new CommitmentPlanAccountAssociationData(accountId is null ? default : new CommitmentPlanAccountAssociationProperties(accountId, default), name, eTag, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> Cognitive Services EncryptionScope. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Properties of Cognitive Services EncryptionScope. </param>
+        /// <param name="name"> The name of the encryptionScope associated with the Cognitive Services Account. </param>
         /// <param name="eTag"> Resource Etag. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <returns> A new <see cref="CognitiveServices.CognitiveServicesEncryptionScopeData"/> instance for mocking. </returns>
-        public static CognitiveServicesEncryptionScopeData CognitiveServicesEncryptionScopeData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, CognitiveServicesEncryptionScopeProperties properties, ETag? eTag, IDictionary<string, string> tags)
+        public static CognitiveServicesEncryptionScopeData CognitiveServicesEncryptionScopeData(CognitiveServicesEncryptionScopeProperties properties, string name, ETag? eTag, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new CognitiveServicesEncryptionScopeData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                eTag,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new CognitiveServicesEncryptionScopeData(properties, name, eTag, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> Properties to EncryptionScope. </summary>
@@ -1125,27 +1059,16 @@ namespace Azure.ResourceManager.CognitiveServices.Models
         }
 
         /// <summary> Cognitive Services RaiPolicy. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Properties of Cognitive Services RaiPolicy. </param>
+        /// <param name="name"> The name of the RaiPolicy associated with the Cognitive Services Account. </param>
         /// <param name="eTag"> Resource Etag. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <returns> A new <see cref="CognitiveServices.RaiPolicyData"/> instance for mocking. </returns>
-        public static RaiPolicyData RaiPolicyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, RaiPolicyProperties properties, ETag? eTag, IDictionary<string, string> tags)
+        public static RaiPolicyData RaiPolicyData(RaiPolicyProperties properties, string name, ETag? eTag, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new RaiPolicyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                eTag,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new RaiPolicyData(properties, name, eTag, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> Azure OpenAI Content Filters properties. </summary>
@@ -1391,27 +1314,16 @@ namespace Azure.ResourceManager.CognitiveServices.Models
         }
 
         /// <summary> Cognitive Services RaiBlocklist Item. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Properties of Cognitive Services RaiBlocklist Item. </param>
+        /// <param name="name"> The name of the RaiBlocklist Item associated with the custom blocklist. </param>
         /// <param name="eTag"> Resource Etag. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <returns> A new <see cref="CognitiveServices.RaiBlocklistItemData"/> instance for mocking. </returns>
-        public static RaiBlocklistItemData RaiBlocklistItemData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, RaiBlocklistItemProperties properties, ETag? eTag, IDictionary<string, string> tags)
+        public static RaiBlocklistItemData RaiBlocklistItemData(RaiBlocklistItemProperties properties, string name, ETag? eTag, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new RaiBlocklistItemData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                eTag,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new RaiBlocklistItemData(properties, name, eTag, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> RAI Custom Blocklist Item properties. </summary>
@@ -1423,27 +1335,16 @@ namespace Azure.ResourceManager.CognitiveServices.Models
             return new RaiBlocklistItemProperties(pattern, isRegex, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="raiBlocklistDescription"> Description of the block list. </param>
+        /// <param name="name"> The name of the RaiBlocklist associated with the Cognitive Services Account. </param>
         /// <param name="eTag"> Resource Etag. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <returns> A new <see cref="CognitiveServices.RaiBlocklistData"/> instance for mocking. </returns>
-        public static RaiBlocklistData RaiBlocklistData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string raiBlocklistDescription, ETag? eTag, IDictionary<string, string> tags)
+        public static RaiBlocklistData RaiBlocklistData(string raiBlocklistDescription, string name, ETag? eTag, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new RaiBlocklistData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                raiBlocklistDescription is null ? default : new RaiBlocklistProperties(raiBlocklistDescription, default),
-                eTag,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new RaiBlocklistData(raiBlocklistDescription is null ? default : new RaiBlocklistProperties(raiBlocklistDescription, default), name, eTag, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> The Cognitive Services RaiBlocklist Item request body. </summary>
@@ -1456,27 +1357,16 @@ namespace Azure.ResourceManager.CognitiveServices.Models
         }
 
         /// <summary> Cognitive Services Rai Topic. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Properties of Cognitive Services Rai Topic. </param>
+        /// <param name="name"> The name of the Rai Topic associated with the Cognitive Services Account. </param>
         /// <param name="eTag"> Resource Etag. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <returns> A new <see cref="CognitiveServices.RaiTopicData"/> instance for mocking. </returns>
-        public static RaiTopicData RaiTopicData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, RaiTopicProperties properties = default, ETag? eTag = default, IDictionary<string, string> tags = default)
+        public static RaiTopicData RaiTopicData(RaiTopicProperties properties = default, string name = default, ETag? eTag = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new RaiTopicData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                eTag,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new RaiTopicData(properties, name, eTag, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> RAI Custom Topic properties. </summary>
@@ -1504,27 +1394,16 @@ namespace Azure.ResourceManager.CognitiveServices.Models
         }
 
         /// <summary> Cognitive Services RAI Tool Label resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Properties of the RAI Tool Label. </param>
+        /// <param name="name"> The name of the Rai Tool Label. </param>
         /// <param name="eTag"> Resource Etag. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <returns> A new <see cref="CognitiveServices.RaiToolLabelData"/> instance for mocking. </returns>
-        public static RaiToolLabelData RaiToolLabelData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, RaiToolLabelProperties properties = default, ETag? eTag = default, IDictionary<string, string> tags = default)
+        public static RaiToolLabelData RaiToolLabelData(RaiToolLabelProperties properties = default, string name = default, ETag? eTag = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new RaiToolLabelData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                eTag,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new RaiToolLabelData(properties, name, eTag, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <param name="toolConnectionName"> The unique tool connection name, e.g., 'Web_Search'. </param>
@@ -1550,21 +1429,12 @@ namespace Azure.ResourceManager.CognitiveServices.Models
         }
 
         /// <summary> Azure OpenAI Content Filter. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Azure OpenAI Content Filter Properties. </param>
+        /// <param name="name"> The name of the RAI Content Filter. </param>
         /// <returns> A new <see cref="CognitiveServices.RaiContentFilterData"/> instance for mocking. </returns>
-        public static RaiContentFilterData RaiContentFilterData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, RaiContentFilterProperties properties = default)
+        public static RaiContentFilterData RaiContentFilterData(RaiContentFilterProperties properties = default, string name = default)
         {
-            return new RaiContentFilterData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new RaiContentFilterData(properties, name, default);
         }
 
         /// <summary> Azure OpenAI Content Filter Properties. </summary>
@@ -1578,21 +1448,12 @@ namespace Azure.ResourceManager.CognitiveServices.Models
         }
 
         /// <summary> NSP Configuration for an Cognitive Services account. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> NSP Configuration properties. </param>
+        /// <param name="name"> The name of the NSP Configuration. </param>
         /// <returns> A new <see cref="CognitiveServices.NetworkSecurityPerimeterConfigurationData"/> instance for mocking. </returns>
-        public static NetworkSecurityPerimeterConfigurationData NetworkSecurityPerimeterConfigurationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, NetworkSecurityPerimeterConfigurationProperties properties = default)
+        public static NetworkSecurityPerimeterConfigurationData NetworkSecurityPerimeterConfigurationData(NetworkSecurityPerimeterConfigurationProperties properties = default, string name = default)
         {
-            return new NetworkSecurityPerimeterConfigurationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new NetworkSecurityPerimeterConfigurationData(properties, name, default);
         }
 
         /// <summary> The properties of an NSP Configuration. </summary>
@@ -1717,27 +1578,16 @@ namespace Azure.ResourceManager.CognitiveServices.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="state"> Defender for AI state on the AI resource. </param>
+        /// <param name="name"> The name of the defender for AI setting. </param>
         /// <param name="eTag"> Resource Etag. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <returns> A new <see cref="CognitiveServices.DefenderForAISettingData"/> instance for mocking. </returns>
-        public static DefenderForAISettingData DefenderForAISettingData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DefenderForAISettingState? state, ETag? eTag, IDictionary<string, string> tags)
+        public static DefenderForAISettingData DefenderForAISettingData(DefenderForAISettingState? state, string name, ETag? eTag, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DefenderForAISettingData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                state is null ? default : new DefenderForAISettingProperties(state, default),
-                eTag,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new DefenderForAISettingData(state is null ? default : new DefenderForAISettingProperties(state, default), name, eTag, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> Cognitive Services project is an Azure resource representing the provisioned account's project, it's type, location and SKU. </summary>
@@ -1789,21 +1639,12 @@ namespace Azure.ResourceManager.CognitiveServices.Models
         }
 
         /// <summary> Connection base resource schema. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Connection property base schema. </param>
+        /// <param name="name"> Friendly name of the connection. </param>
         /// <returns> A new <see cref="CognitiveServices.CognitiveServicesConnectionData"/> instance for mocking. </returns>
-        public static CognitiveServicesConnectionData CognitiveServicesConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, CognitiveServicesConnectionProperties properties = default)
+        public static CognitiveServicesConnectionData CognitiveServicesConnectionData(CognitiveServicesConnectionProperties properties = default, string name = default)
         {
-            return new CognitiveServicesConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new CognitiveServicesConnectionData(properties, name, default);
         }
 
         /// <summary>
@@ -2376,21 +2217,12 @@ namespace Azure.ResourceManager.CognitiveServices.Models
         }
 
         /// <summary> Azure Resource Manager resource envelope. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> [Required] Additional attributes of the entity. </param>
+        /// <param name="name"> The name of the capability host associated with the Cognitive Services Resource. </param>
         /// <returns> A new <see cref="CognitiveServices.CognitiveServicesCapabilityHostData"/> instance for mocking. </returns>
-        public static CognitiveServicesCapabilityHostData CognitiveServicesCapabilityHostData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, CognitiveServicesCapabilityHostProperties properties = default)
+        public static CognitiveServicesCapabilityHostData CognitiveServicesCapabilityHostData(CognitiveServicesCapabilityHostProperties properties = default, string name = default)
         {
-            return new CognitiveServicesCapabilityHostData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new CognitiveServicesCapabilityHostData(properties, name, default);
         }
 
         /// <summary> The CognitiveServicesCapabilityHostProperties. </summary>
@@ -2439,21 +2271,12 @@ namespace Azure.ResourceManager.CognitiveServices.Models
         }
 
         /// <summary> Azure Resource Manager resource envelope for Project CapabilityHost. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> [Required] Additional attributes of the entity. </param>
+        /// <param name="name"> The name of the capability host associated with the Cognitive Services Resource. </param>
         /// <returns> A new <see cref="CognitiveServices.CognitiveServicesProjectScopedCapabilityHostData"/> instance for mocking. </returns>
-        public static CognitiveServicesProjectScopedCapabilityHostData CognitiveServicesProjectScopedCapabilityHostData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, CognitiveServicesProjectScopedCapabilityHostProperties properties = default)
+        public static CognitiveServicesProjectScopedCapabilityHostData CognitiveServicesProjectScopedCapabilityHostData(CognitiveServicesProjectScopedCapabilityHostProperties properties = default, string name = default)
         {
-            return new CognitiveServicesProjectScopedCapabilityHostData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new CognitiveServicesProjectScopedCapabilityHostData(properties, name, default);
         }
 
         /// <summary> The CognitiveServicesProjectScopedCapabilityHostProperties. </summary>
@@ -2480,21 +2303,12 @@ namespace Azure.ResourceManager.CognitiveServices.Models
         }
 
         /// <summary> The quota tier information for the subscription. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Properties of quota tier resource. </param>
+        /// <param name="name"> Default parameter. Leave the value as default. </param>
         /// <returns> A new <see cref="CognitiveServices.CognitiveServicesQuotaTierData"/> instance for mocking. </returns>
-        public static CognitiveServicesQuotaTierData CognitiveServicesQuotaTierData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, CognitiveServicesQuotaTierProperties properties = default)
+        public static CognitiveServicesQuotaTierData CognitiveServicesQuotaTierData(CognitiveServicesQuotaTierProperties properties = default, string name = default)
         {
-            return new CognitiveServicesQuotaTierData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new CognitiveServicesQuotaTierData(properties, name, default);
         }
 
         /// <summary> Properties of Quota Tier resource'. </summary>
@@ -2520,21 +2334,12 @@ namespace Azure.ResourceManager.CognitiveServices.Models
         }
 
         /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Outbound Rule for the managed network of a cognitive services account. </param>
+        /// <param name="name"> Name of the cognitive services account managed network outbound rule. </param>
         /// <returns> A new <see cref="CognitiveServices.CognitiveServicesOutboundRuleBasicData"/> instance for mocking. </returns>
-        public static CognitiveServicesOutboundRuleBasicData CognitiveServicesOutboundRuleBasicData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, CognitiveServicesOutboundRuleBasicProperties properties = default)
+        public static CognitiveServicesOutboundRuleBasicData CognitiveServicesOutboundRuleBasicData(CognitiveServicesOutboundRuleBasicProperties properties = default, string name = default)
         {
-            return new CognitiveServicesOutboundRuleBasicData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new CognitiveServicesOutboundRuleBasicData(properties, name, default);
         }
 
         /// <summary>
@@ -2656,21 +2461,12 @@ namespace Azure.ResourceManager.CognitiveServices.Models
         }
 
         /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The properties of the managed network settings of a cognitive services account. </param>
+        /// <param name="name"> Name of the managedNetwork associated with the cognitive services account. Only 'default' is supported. </param>
         /// <returns> A new <see cref="CognitiveServices.CognitiveServicesManagedNetworkSettingsData"/> instance for mocking. </returns>
-        public static CognitiveServicesManagedNetworkSettingsData CognitiveServicesManagedNetworkSettingsData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, CognitiveServicesManagedNetworkSettingsProperties properties = default)
+        public static CognitiveServicesManagedNetworkSettingsData CognitiveServicesManagedNetworkSettingsData(CognitiveServicesManagedNetworkSettingsProperties properties = default, string name = default)
         {
-            return new CognitiveServicesManagedNetworkSettingsData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new CognitiveServicesManagedNetworkSettingsData(properties, name, default);
         }
 
         /// <summary> The properties of the managed network settings of a cognitive services account. </summary>
@@ -2751,21 +2547,12 @@ namespace Azure.ResourceManager.CognitiveServices.Models
         }
 
         /// <summary> Agent Application resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> [Required] Additional attributes of the entity. </param>
+        /// <param name="name"> Name for the Agent Application. </param>
         /// <returns> A new <see cref="CognitiveServices.CognitiveServicesAgentApplicationData"/> instance for mocking. </returns>
-        public static CognitiveServicesAgentApplicationData CognitiveServicesAgentApplicationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, CognitiveServicesAgenticApplicationProperties properties = default)
+        public static CognitiveServicesAgentApplicationData CognitiveServicesAgentApplicationData(CognitiveServicesAgenticApplicationProperties properties = default, string name = default)
         {
-            return new CognitiveServicesAgentApplicationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new CognitiveServicesAgentApplicationData(properties, name, default);
         }
 
         /// <summary> Resource type representing an agentic application as a management construct. </summary>
@@ -2887,39 +2674,20 @@ namespace Azure.ResourceManager.CognitiveServices.Models
         }
 
         /// <summary> Agent Reference resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> [Required] Additional attributes of the entity. </param>
         /// <returns> A new <see cref="Models.CognitiveServicesAgentReference"/> instance for mocking. </returns>
-        public static CognitiveServicesAgentReference CognitiveServicesAgentReference(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, CognitiveServicesAgentReferenceProperties properties = default)
+        public static CognitiveServicesAgentReference CognitiveServicesAgentReference(CognitiveServicesAgentReferenceProperties properties = default)
         {
-            return new CognitiveServicesAgentReference(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new CognitiveServicesAgentReference(properties, default);
         }
 
         /// <summary> Agent Deployment resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> [Required] Additional attributes of the entity. </param>
+        /// <param name="name"> The name of the deployment associated with the Cognitive Services Account. </param>
         /// <returns> A new <see cref="CognitiveServices.CognitiveServicesAgentDeploymentData"/> instance for mocking. </returns>
-        public static CognitiveServicesAgentDeploymentData CognitiveServicesAgentDeploymentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, CognitiveServicesAgentDeploymentProperties properties = default)
+        public static CognitiveServicesAgentDeploymentData CognitiveServicesAgentDeploymentData(CognitiveServicesAgentDeploymentProperties properties = default, string name = default)
         {
-            return new CognitiveServicesAgentDeploymentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new CognitiveServicesAgentDeploymentData(properties, name, default);
         }
 
         /// <summary>
@@ -3040,21 +2808,12 @@ namespace Azure.ResourceManager.CognitiveServices.Models
         /// Managed compute capacity information for Cognitive Services managed compute deployments.
         /// Provides available accelerator capacity per type and region at the subscription level.
         /// </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Properties of the managed compute capacity resource. </param>
+        /// <param name="name"> The name of the managed compute capacity resource. </param>
         /// <returns> A new <see cref="Models.CognitiveServicesManagedComputeCapacity"/> instance for mocking. </returns>
-        public static CognitiveServicesManagedComputeCapacity CognitiveServicesManagedComputeCapacity(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, CognitiveServicesManagedComputeCapacityProperties properties = default)
+        public static CognitiveServicesManagedComputeCapacity CognitiveServicesManagedComputeCapacity(CognitiveServicesManagedComputeCapacityProperties properties = default, string name = default)
         {
-            return new CognitiveServicesManagedComputeCapacity(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new CognitiveServicesManagedComputeCapacity(properties, name, default);
         }
 
         /// <summary> Properties of a managed compute capacity resource. </summary>
@@ -3177,23 +2936,12 @@ namespace Azure.ResourceManager.CognitiveServices.Models
         }
 
         /// <summary> The ModelCapacityListResultValueItem. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="location"> The location of the Model Sku Capacity. </param>
         /// <param name="properties"> Cognitive Services account ModelSkuCapacity. </param>
         /// <returns> A new <see cref="Models.ModelCapacityListResultValueItem"/> instance for mocking. </returns>
-        public static ModelCapacityListResultValueItem ModelCapacityListResultValueItem(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AzureLocation? location = default, ModelSkuCapacityProperties properties = default)
+        public static ModelCapacityListResultValueItem ModelCapacityListResultValueItem(AzureLocation? location = default, ModelSkuCapacityProperties properties = default)
         {
-            return new ModelCapacityListResultValueItem(
-                id,
-                name,
-                resourceType,
-                systemData,
-                location,
-                properties,
-                default);
+            return new ModelCapacityListResultValueItem(location, properties, default);
         }
 
         /// <summary> Cognitive Services account ModelSkuCapacity. </summary>
@@ -3225,6 +2973,393 @@ namespace Azure.ResourceManager.CognitiveServices.Models
         public static CognitiveServicesModel CognitiveServicesModel(CognitiveServicesAccountModel model = default, string kind = default, string skuName = default, string description = default)
         {
             return new CognitiveServicesModel(model, kind, skuName, description, default);
+        }
+
+        /// <summary> The Private Endpoint Connection resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the private endpoint connection associated with the Cognitive Services Account. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="connectionState"> A collection of information about the state of the connection between service consumer and provider. </param>
+        /// <param name="provisioningState"> The provisioning state of the private endpoint connection resource. </param>
+        /// <param name="groupIds"> The private link resource group ids. </param>
+        /// <param name="privateEndpointId"> The resource identifier of the private endpoint. </param>
+        /// <param name="eTag"> Resource Etag. </param>
+        /// <param name="location"> The location of the private endpoint connection. </param>
+        /// <returns> A new <see cref="CognitiveServices.CognitiveServicesPrivateEndpointConnectionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CognitiveServicesPrivateEndpointConnectionData CognitiveServicesPrivateEndpointConnectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, CognitiveServicesPrivateLinkServiceConnectionState connectionState, CognitiveServicesPrivateEndpointConnectionProvisioningState? provisioningState, IEnumerable<string> groupIds, ResourceIdentifier privateEndpointId, ETag? eTag, AzureLocation? location)
+        {
+            return new CognitiveServicesPrivateEndpointConnectionData(privateEndpointId is null && connectionState is null && provisioningState is null && groupIds is null ? default : new CognitiveServicesPrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), connectionState, provisioningState, (groupIds ?? new ChangeTrackingList<string>()).ToList(), default), name, eTag, location, default);
+        }
+
+        /// <summary> A private link resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Resource properties. </param>
+        /// <returns> A new <see cref="Models.CognitiveServicesPrivateLinkResource"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CognitiveServicesPrivateLinkResource CognitiveServicesPrivateLinkResource(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, CognitiveServicesPrivateLinkResourceProperties properties)
+        {
+            return new CognitiveServicesPrivateLinkResource(properties, default);
+        }
+
+        /// <summary> Cognitive Services Rai External Safety provider Schema. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the Rai External Safety Provider associated with the Cognitive Services Account. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Properties of Cognitive Services Rai External Safety provider. </param>
+        /// <param name="eTag"> Resource Etag. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <returns> A new <see cref="CognitiveServices.RaiExternalSafetyProviderSchemaData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RaiExternalSafetyProviderSchemaData RaiExternalSafetyProviderSchemaData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, RaiExternalSafetyProviderSchemaProperties properties, ETag? eTag, IDictionary<string, string> tags)
+        {
+            return new RaiExternalSafetyProviderSchemaData(properties, name, eTag, tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
+        /// <summary> Cognitive Services account deployment. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the deployment associated with the Cognitive Services Account. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Properties of Cognitive Services account deployment. </param>
+        /// <param name="sku"> The resource model definition representing SKU. </param>
+        /// <param name="eTag"> Resource Etag. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <returns> A new <see cref="CognitiveServices.CognitiveServicesAccountDeploymentData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CognitiveServicesAccountDeploymentData CognitiveServicesAccountDeploymentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, CognitiveServicesAccountDeploymentProperties properties, CognitiveServicesSku sku, ETag? eTag, IDictionary<string, string> tags)
+        {
+            return new CognitiveServicesAccountDeploymentData(
+                properties,
+                name,
+                sku,
+                eTag,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                default);
+        }
+
+        /// <summary> Cognitive Services account commitment plan. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the commitmentPlan associated with the Cognitive Services Account. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Properties of Cognitive Services account commitment plan. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="eTag"> Resource Etag. </param>
+        /// <param name="kind"> The kind (type) of cognitive service account. </param>
+        /// <param name="sku"> The resource model definition representing SKU. </param>
+        /// <returns> A new <see cref="CognitiveServices.CommitmentPlanData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CommitmentPlanData CommitmentPlanData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, CommitmentPlanProperties properties, IDictionary<string, string> tags, AzureLocation? location, ETag? eTag, string kind, CognitiveServicesSku sku)
+        {
+            return new CommitmentPlanData(
+                properties,
+                name,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                eTag,
+                kind,
+                sku,
+                default);
+        }
+
+        /// <summary> The commitment plan association. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the commitment plan association with the Cognitive Services Account. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="accountId"> The Azure resource id of the account. </param>
+        /// <param name="eTag"> Resource Etag. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <returns> A new <see cref="CognitiveServices.CommitmentPlanAccountAssociationData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CommitmentPlanAccountAssociationData CommitmentPlanAccountAssociationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string accountId, ETag? eTag, IDictionary<string, string> tags)
+        {
+            return new CommitmentPlanAccountAssociationData(accountId is null ? default : new CommitmentPlanAccountAssociationProperties(accountId, default), name, eTag, tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
+        /// <summary> Cognitive Services EncryptionScope. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the encryptionScope associated with the Cognitive Services Account. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Properties of Cognitive Services EncryptionScope. </param>
+        /// <param name="eTag"> Resource Etag. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <returns> A new <see cref="CognitiveServices.CognitiveServicesEncryptionScopeData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CognitiveServicesEncryptionScopeData CognitiveServicesEncryptionScopeData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, CognitiveServicesEncryptionScopeProperties properties, ETag? eTag, IDictionary<string, string> tags)
+        {
+            return new CognitiveServicesEncryptionScopeData(properties, name, eTag, tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
+        /// <summary> Cognitive Services RaiPolicy. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the RaiPolicy associated with the Cognitive Services Account. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Properties of Cognitive Services RaiPolicy. </param>
+        /// <param name="eTag"> Resource Etag. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <returns> A new <see cref="CognitiveServices.RaiPolicyData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RaiPolicyData RaiPolicyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, RaiPolicyProperties properties, ETag? eTag, IDictionary<string, string> tags)
+        {
+            return new RaiPolicyData(properties, name, eTag, tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
+        /// <summary> Cognitive Services RaiBlocklist Item. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the RaiBlocklist Item associated with the custom blocklist. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Properties of Cognitive Services RaiBlocklist Item. </param>
+        /// <param name="eTag"> Resource Etag. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <returns> A new <see cref="CognitiveServices.RaiBlocklistItemData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RaiBlocklistItemData RaiBlocklistItemData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, RaiBlocklistItemProperties properties, ETag? eTag, IDictionary<string, string> tags)
+        {
+            return new RaiBlocklistItemData(properties, name, eTag, tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
+        /// <summary> Cognitive Services RaiBlocklist. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the RaiBlocklist associated with the Cognitive Services Account. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="raiBlocklistDescription"> Description of the block list. </param>
+        /// <param name="eTag"> Resource Etag. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <returns> A new <see cref="CognitiveServices.RaiBlocklistData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RaiBlocklistData RaiBlocklistData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string raiBlocklistDescription, ETag? eTag, IDictionary<string, string> tags)
+        {
+            return new RaiBlocklistData(raiBlocklistDescription is null ? default : new RaiBlocklistProperties(raiBlocklistDescription, default), name, eTag, tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
+        /// <summary> Cognitive Services Rai Topic. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the Rai Topic associated with the Cognitive Services Account. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Properties of Cognitive Services Rai Topic. </param>
+        /// <param name="eTag"> Resource Etag. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <returns> A new <see cref="CognitiveServices.RaiTopicData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RaiTopicData RaiTopicData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, RaiTopicProperties properties, ETag? eTag, IDictionary<string, string> tags)
+        {
+            return new RaiTopicData(properties, name, eTag, tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
+        /// <summary> Cognitive Services RAI Tool Label resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the Rai Tool Label. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Properties of the RAI Tool Label. </param>
+        /// <param name="eTag"> Resource Etag. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <returns> A new <see cref="CognitiveServices.RaiToolLabelData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RaiToolLabelData RaiToolLabelData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, RaiToolLabelProperties properties, ETag? eTag, IDictionary<string, string> tags)
+        {
+            return new RaiToolLabelData(properties, name, eTag, tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
+        /// <summary> Azure OpenAI Content Filter. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the RAI Content Filter. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Azure OpenAI Content Filter Properties. </param>
+        /// <returns> A new <see cref="CognitiveServices.RaiContentFilterData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RaiContentFilterData RaiContentFilterData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, RaiContentFilterProperties properties)
+        {
+            return new RaiContentFilterData(properties, name, default);
+        }
+
+        /// <summary> NSP Configuration for an Cognitive Services account. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the NSP Configuration. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> NSP Configuration properties. </param>
+        /// <returns> A new <see cref="CognitiveServices.NetworkSecurityPerimeterConfigurationData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static NetworkSecurityPerimeterConfigurationData NetworkSecurityPerimeterConfigurationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, NetworkSecurityPerimeterConfigurationProperties properties)
+        {
+            return new NetworkSecurityPerimeterConfigurationData(properties, name, default);
+        }
+
+        /// <summary> The Defender for AI resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the defender for AI setting. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="state"> Defender for AI state on the AI resource. </param>
+        /// <param name="eTag"> Resource Etag. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <returns> A new <see cref="CognitiveServices.DefenderForAISettingData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DefenderForAISettingData DefenderForAISettingData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DefenderForAISettingState? state, ETag? eTag, IDictionary<string, string> tags)
+        {
+            return new DefenderForAISettingData(state is null ? default : new DefenderForAISettingProperties(state, default), name, eTag, tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
+        /// <summary> Connection base resource schema. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Friendly name of the connection. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Connection property base schema. </param>
+        /// <returns> A new <see cref="CognitiveServices.CognitiveServicesConnectionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CognitiveServicesConnectionData CognitiveServicesConnectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, CognitiveServicesConnectionProperties properties)
+        {
+            return new CognitiveServicesConnectionData(properties, name, default);
+        }
+
+        /// <summary> Azure Resource Manager resource envelope. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the capability host associated with the Cognitive Services Resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> [Required] Additional attributes of the entity. </param>
+        /// <returns> A new <see cref="CognitiveServices.CognitiveServicesCapabilityHostData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CognitiveServicesCapabilityHostData CognitiveServicesCapabilityHostData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, CognitiveServicesCapabilityHostProperties properties)
+        {
+            return new CognitiveServicesCapabilityHostData(properties, name, default);
+        }
+
+        /// <summary> Azure Resource Manager resource envelope for Project CapabilityHost. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the capability host associated with the Cognitive Services Resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> [Required] Additional attributes of the entity. </param>
+        /// <returns> A new <see cref="CognitiveServices.CognitiveServicesProjectScopedCapabilityHostData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CognitiveServicesProjectScopedCapabilityHostData CognitiveServicesProjectScopedCapabilityHostData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, CognitiveServicesProjectScopedCapabilityHostProperties properties)
+        {
+            return new CognitiveServicesProjectScopedCapabilityHostData(properties, name, default);
+        }
+
+        /// <summary> The quota tier information for the subscription. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Default parameter. Leave the value as default. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Properties of quota tier resource. </param>
+        /// <returns> A new <see cref="CognitiveServices.CognitiveServicesQuotaTierData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CognitiveServicesQuotaTierData CognitiveServicesQuotaTierData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, CognitiveServicesQuotaTierProperties properties)
+        {
+            return new CognitiveServicesQuotaTierData(properties, name, default);
+        }
+
+        /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the cognitive services account managed network outbound rule. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Outbound Rule for the managed network of a cognitive services account. </param>
+        /// <returns> A new <see cref="CognitiveServices.CognitiveServicesOutboundRuleBasicData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CognitiveServicesOutboundRuleBasicData CognitiveServicesOutboundRuleBasicData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, CognitiveServicesOutboundRuleBasicProperties properties)
+        {
+            return new CognitiveServicesOutboundRuleBasicData(properties, name, default);
+        }
+
+        /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the managedNetwork associated with the cognitive services account. Only 'default' is supported. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The properties of the managed network settings of a cognitive services account. </param>
+        /// <returns> A new <see cref="CognitiveServices.CognitiveServicesManagedNetworkSettingsData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CognitiveServicesManagedNetworkSettingsData CognitiveServicesManagedNetworkSettingsData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, CognitiveServicesManagedNetworkSettingsProperties properties)
+        {
+            return new CognitiveServicesManagedNetworkSettingsData(properties, name, default);
+        }
+
+        /// <summary> Agent Application resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name for the Agent Application. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> [Required] Additional attributes of the entity. </param>
+        /// <returns> A new <see cref="CognitiveServices.CognitiveServicesAgentApplicationData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CognitiveServicesAgentApplicationData CognitiveServicesAgentApplicationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, CognitiveServicesAgenticApplicationProperties properties)
+        {
+            return new CognitiveServicesAgentApplicationData(properties, name, default);
+        }
+
+        /// <summary> Agent Reference resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> [Required] Additional attributes of the entity. </param>
+        /// <returns> A new <see cref="Models.CognitiveServicesAgentReference"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CognitiveServicesAgentReference CognitiveServicesAgentReference(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, CognitiveServicesAgentReferenceProperties properties)
+        {
+            return new CognitiveServicesAgentReference(properties, default);
+        }
+
+        /// <summary> Agent Deployment resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the deployment associated with the Cognitive Services Account. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> [Required] Additional attributes of the entity. </param>
+        /// <returns> A new <see cref="CognitiveServices.CognitiveServicesAgentDeploymentData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CognitiveServicesAgentDeploymentData CognitiveServicesAgentDeploymentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, CognitiveServicesAgentDeploymentProperties properties)
+        {
+            return new CognitiveServicesAgentDeploymentData(properties, name, default);
+        }
+
+        /// <summary>
+        /// Managed compute capacity information for Cognitive Services managed compute deployments.
+        /// Provides available accelerator capacity per type and region at the subscription level.
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the managed compute capacity resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Properties of the managed compute capacity resource. </param>
+        /// <returns> A new <see cref="Models.CognitiveServicesManagedComputeCapacity"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CognitiveServicesManagedComputeCapacity CognitiveServicesManagedComputeCapacity(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, CognitiveServicesManagedComputeCapacityProperties properties)
+        {
+            return new CognitiveServicesManagedComputeCapacity(properties, name, default);
+        }
+
+        /// <summary> The ModelCapacityListResultValueItem. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="location"> The location of the Model Sku Capacity. </param>
+        /// <param name="properties"> Cognitive Services account ModelSkuCapacity. </param>
+        /// <returns> A new <see cref="Models.ModelCapacityListResultValueItem"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ModelCapacityListResultValueItem ModelCapacityListResultValueItem(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AzureLocation? location, ModelSkuCapacityProperties properties)
+        {
+            return new ModelCapacityListResultValueItem(location, properties, default);
         }
 
         /// <summary> Properties of Cognitive Services account. </summary>

@@ -41,25 +41,15 @@ namespace Azure.ResourceManager.Billing.Models
         }
 
         /// <summary> An agreement. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> An agreement. </param>
+        /// <param name="name"> The ID that uniquely identifies an agreement. </param>
         /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
         /// <returns> A new <see cref="Billing.BillingAgreementData"/> instance for mocking. </returns>
-        public static BillingAgreementData BillingAgreementData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, BillingAgreementProperties properties = default, IDictionary<string, string> tags = default)
+        public static BillingAgreementData BillingAgreementData(BillingAgreementProperties properties = default, string name = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new BillingAgreementData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new BillingAgreementData(properties, name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> An agreement. </summary>
@@ -122,25 +112,15 @@ namespace Azure.ResourceManager.Billing.Models
         }
 
         /// <summary> A request submitted by a user to manage billing. Users with an owner role on the scope can approve or decline these requests. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> A request submitted by a user to manage billing. Users with an owner role on the scope can approve or decline these requests. </param>
+        /// <param name="name"> The ID that uniquely identifies a billing request. </param>
         /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
         /// <returns> A new <see cref="Billing.BillingRequestData"/> instance for mocking. </returns>
-        public static BillingRequestData BillingRequestData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, BillingRequestProperties properties = default, IDictionary<string, string> tags = default)
+        public static BillingRequestData BillingRequestData(BillingRequestProperties properties = default, string name = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new BillingRequestData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new BillingRequestData(properties, name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> A request submitted by a user to manage billing. Users with an owner role on the scope can approve or decline these requests. </summary>
@@ -229,25 +209,15 @@ namespace Azure.ResourceManager.Billing.Models
         }
 
         /// <summary> The properties of the billing role assignment. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The properties of the billing role assignment. </param>
+        /// <param name="name"> The ID that uniquely identifies a role assignment. </param>
         /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
         /// <returns> A new <see cref="Billing.BillingRoleAssignmentData"/> instance for mocking. </returns>
-        public static BillingRoleAssignmentData BillingRoleAssignmentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, BillingRoleAssignmentProperties properties = default, IDictionary<string, string> tags = default)
+        public static BillingRoleAssignmentData BillingRoleAssignmentData(BillingRoleAssignmentProperties properties = default, string name = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new BillingRoleAssignmentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new BillingRoleAssignmentData(properties, name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> The properties of the billing role assignment. </summary>
@@ -330,25 +300,15 @@ namespace Azure.ResourceManager.Billing.Models
         }
 
         /// <summary> An invoice. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> An invoice. </param>
+        /// <param name="name"> The ID that uniquely identifies an invoice. </param>
         /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
         /// <returns> A new <see cref="Billing.BillingInvoiceData"/> instance for mocking. </returns>
-        public static BillingInvoiceData BillingInvoiceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, BillingInvoiceProperties properties = default, IDictionary<string, string> tags = default)
+        public static BillingInvoiceData BillingInvoiceData(BillingInvoiceProperties properties = default, string name = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new BillingInvoiceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new BillingInvoiceData(properties, name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> An invoice. </summary>
@@ -537,10 +497,6 @@ namespace Azure.ResourceManager.Billing.Models
             return new BillingDocumentDownloadRequestContent(documentName, invoiceName, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="reservedResourceType"> The reserved source type of the reservation, e.g. virtual machine. </param>
@@ -583,15 +539,11 @@ namespace Azure.ResourceManager.Billing.Models
         /// <param name="eTag"></param>
         /// <param name="skuName"> The name of the reservation sku. </param>
         /// <returns> A new <see cref="Billing.BillingReservationData"/> instance for mocking. </returns>
-        public static BillingReservationData BillingReservationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string reservedResourceType = default, InstanceFlexibility? instanceFlexibility = default, string displayName = default, IEnumerable<string> appliedScopes = default, string appliedScopeType = default, bool? isArchived = default, string capabilities = default, float? quantity = default, string provisioningState = default, DateTimeOffset? effectiveOn = default, DateTimeOffset? benefitStartOn = default, DateTimeOffset? lastUpdatedOn = default, DateTimeOffset? expireOn = default, DateTimeOffset? reservationExpireOn = default, DateTimeOffset? reviewOn = default, string skuDescription = default, ReservationExtendedStatusInfo extendedStatusInfo = default, ReservationBillingPlan? billingPlan = default, string displayProvisioningState = default, string provisioningSubState = default, DateTimeOffset? purchaseOn = default, DateTimeOffset? reservationPurchaseOn = default, ReservationSplitProperties splitProperties = default, ReservationMergeProperties mergeProperties = default, ReservationSwapProperties swapProperties = default, ReservationAppliedScopeProperties appliedScopeProperties = default, string billingScopeId = default, bool? isRenewed = default, string renewSource = default, string renewDestination = default, ReservationRenewProperties renewProperties = default, string term = default, string userFriendlyAppliedScopeType = default, string userFriendlyRenewState = default, string productCode = default, string trend = default, IEnumerable<ReservationUtilizationAggregates> aggregates = default, int? eTag = default, string skuName = default)
+        public static BillingReservationData BillingReservationData(IDictionary<string, string> tags = default, AzureLocation location = default, string reservedResourceType = default, InstanceFlexibility? instanceFlexibility = default, string displayName = default, IEnumerable<string> appliedScopes = default, string appliedScopeType = default, bool? isArchived = default, string capabilities = default, float? quantity = default, string provisioningState = default, DateTimeOffset? effectiveOn = default, DateTimeOffset? benefitStartOn = default, DateTimeOffset? lastUpdatedOn = default, DateTimeOffset? expireOn = default, DateTimeOffset? reservationExpireOn = default, DateTimeOffset? reviewOn = default, string skuDescription = default, ReservationExtendedStatusInfo extendedStatusInfo = default, ReservationBillingPlan? billingPlan = default, string displayProvisioningState = default, string provisioningSubState = default, DateTimeOffset? purchaseOn = default, DateTimeOffset? reservationPurchaseOn = default, ReservationSplitProperties splitProperties = default, ReservationMergeProperties mergeProperties = default, ReservationSwapProperties swapProperties = default, ReservationAppliedScopeProperties appliedScopeProperties = default, string billingScopeId = default, bool? isRenewed = default, string renewSource = default, string renewDestination = default, ReservationRenewProperties renewProperties = default, string term = default, string userFriendlyAppliedScopeType = default, string userFriendlyRenewState = default, string productCode = default, string trend = default, IEnumerable<ReservationUtilizationAggregates> aggregates = default, int? eTag = default, string skuName = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new BillingReservationData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 reservedResourceType is null && instanceFlexibility is null && displayName is null && appliedScopes is null && appliedScopeType is null && isArchived is null && capabilities is null && quantity is null && provisioningState is null && effectiveOn is null && benefitStartOn is null && lastUpdatedOn is null && expireOn is null && reservationExpireOn is null && reviewOn is null && skuDescription is null && extendedStatusInfo is null && billingPlan is null && displayProvisioningState is null && provisioningSubState is null && purchaseOn is null && reservationPurchaseOn is null && splitProperties is null && mergeProperties is null && swapProperties is null && appliedScopeProperties is null && billingScopeId is null && isRenewed is null && renewSource is null && renewDestination is null && renewProperties is null && term is null && userFriendlyAppliedScopeType is null && userFriendlyRenewState is null && trend is null && aggregates is null && productCode is null ? default : new ReservationProperty(
@@ -786,25 +738,15 @@ namespace Azure.ResourceManager.Billing.Models
         }
 
         /// <summary> A billing account. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> A billing account. </param>
+        /// <param name="name"> The ID that uniquely identifies a billing account. </param>
         /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
         /// <returns> A new <see cref="Billing.BillingAccountData"/> instance for mocking. </returns>
-        public static BillingAccountData BillingAccountData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, BillingAccountProperties properties = default, IDictionary<string, string> tags = default)
+        public static BillingAccountData BillingAccountData(BillingAccountProperties properties = default, string name = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new BillingAccountData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new BillingAccountData(properties, name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> A billing account. </summary>
@@ -1103,25 +1045,15 @@ namespace Azure.ResourceManager.Billing.Models
         }
 
         /// <summary> An associated tenant. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> An associated tenant. </param>
+        /// <param name="name"> The ID that uniquely identifies a tenant. </param>
         /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
         /// <returns> A new <see cref="Billing.BillingAssociatedTenantData"/> instance for mocking. </returns>
-        public static BillingAssociatedTenantData BillingAssociatedTenantData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, BillingAssociatedTenantProperties properties = default, IDictionary<string, string> tags = default)
+        public static BillingAssociatedTenantData BillingAssociatedTenantData(BillingAssociatedTenantProperties properties = default, string name = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new BillingAssociatedTenantData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new BillingAssociatedTenantData(properties, name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> An associated tenant. </summary>
@@ -1145,25 +1077,14 @@ namespace Azure.ResourceManager.Billing.Models
         }
 
         /// <summary> The Available Credit or Payment on Account Balance. The credit balance can be used to settle due or past due invoices. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The Available Credit or Payment on Account Balance. The credit balance can be used to settle due or past due invoices. </param>
         /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
         /// <returns> A new <see cref="Models.BillingAvailableBalanceData"/> instance for mocking. </returns>
-        public static BillingAvailableBalanceData BillingAvailableBalanceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, BillingAvailableBalanceProperties properties = default, IDictionary<string, string> tags = default)
+        public static BillingAvailableBalanceData BillingAvailableBalanceData(BillingAvailableBalanceProperties properties = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new BillingAvailableBalanceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new BillingAvailableBalanceData(properties, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> The Available Credit or Payment on Account Balance. The credit balance can be used to settle due or past due invoices. </summary>
@@ -1201,25 +1122,15 @@ namespace Azure.ResourceManager.Billing.Models
         }
 
         /// <summary> A product. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> A product. </param>
+        /// <param name="name"> The ID that uniquely identifies a product. </param>
         /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
         /// <returns> A new <see cref="Billing.BillingProductData"/> instance for mocking. </returns>
-        public static BillingProductData BillingProductData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, BillingProductProperties properties = default, IDictionary<string, string> tags = default)
+        public static BillingProductData BillingProductData(BillingProductProperties properties = default, string name = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new BillingProductData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new BillingProductData(properties, name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> A product. </summary>
@@ -1333,25 +1244,15 @@ namespace Azure.ResourceManager.Billing.Models
         }
 
         /// <summary> A billing profile. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> A billing profile. </param>
+        /// <param name="name"> The ID that uniquely identifies a billing profile. </param>
         /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
         /// <returns> A new <see cref="Billing.BillingProfileData"/> instance for mocking. </returns>
-        public static BillingProfileData BillingProfileData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, BillingProfileProperties properties = default, IDictionary<string, string> tags = default)
+        public static BillingProfileData BillingProfileData(BillingProfileProperties properties = default, string name = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new BillingProfileData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new BillingProfileData(properties, name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> A billing profile. </summary>
@@ -1455,10 +1356,6 @@ namespace Azure.ResourceManager.Billing.Models
             return new DeleteBillingProfileEligibilityDetail(code, message, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="autoRenew"> Indicates whether auto renewal is turned on or off for a product. </param>
         /// <param name="beneficiaryTenantId"> The provisioning tenant of the subscription. </param>
         /// <param name="beneficiary"> The beneficiary of the billing subscription. </param>
@@ -1504,65 +1401,59 @@ namespace Azure.ResourceManager.Billing.Models
         /// <param name="enrollmentAccountStartOn"> The enrollment Account and the subscription association start date. This field is available only for the Enterprise Agreement Type. </param>
         /// <param name="subscriptionEnrollmentAccountStatus"> The current enrollment account status of the subscription. This field is available only for the Enterprise Agreement Type. </param>
         /// <param name="nextBillingCycleBillingFrequency"> Billing frequency of the product under the subscription. </param>
+        /// <param name="name"> The ID that uniquely identifies a subscription. </param>
         /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
         /// <returns> A new <see cref="Billing.BillingSubscriptionData"/> instance for mocking. </returns>
-        public static BillingSubscriptionData BillingSubscriptionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, BillingSubscriptionAutoRenewState? autoRenew = default, Guid? beneficiaryTenantId = default, BillingBeneficiary beneficiary = default, string billingFrequency = default, ResourceIdentifier billingProfileId = default, IReadOnlyDictionary<string, string> billingPolicies = default, string billingProfileDisplayName = default, string billingProfileName = default, string consumptionCostCenter = default, string customerId = default, string customerDisplayName = default, string customerName = default, string displayName = default, string enrollmentAccountId = default, string enrollmentAccountDisplayName = default, ResourceIdentifier invoiceSectionId = default, string invoiceSectionDisplayName = default, string invoiceSectionName = default, BillingAmount lastMonthCharges = default, BillingAmount monthToDateCharges = default, string offerId = default, string productCategory = default, string productType = default, string productTypeId = default, DateTimeOffset? purchaseOn = default, long? quantity = default, CreatedSubscriptionReseller reseller = default, SubscriptionRenewalTermDetails renewalTermDetails = default, string skuId = default, string skuDescription = default, BillingSystemOverrides systemOverrides = default, Uri resourceUri = default, TimeSpan? termDuration = default, DateTimeOffset? termStartOn = default, DateTimeOffset? termEndOn = default, Guid? provisioningTenantId = default, BillingSubscriptionStatus? status = default, BillingSubscriptionOperationStatus? operationStatus = default, BillingProvisioningState? provisioningState = default, string subscriptionId = default, IEnumerable<string> suspensionReasons = default, IEnumerable<BillingSubscriptionStatusDetails> suspensionReasonDetails = default, DateTimeOffset? enrollmentAccountStartOn = default, SubscriptionEnrollmentAccountStatus? subscriptionEnrollmentAccountStatus = default, string nextBillingCycleBillingFrequency = default, IDictionary<string, string> tags = default)
+        public static BillingSubscriptionData BillingSubscriptionData(BillingSubscriptionAutoRenewState? autoRenew = default, Guid? beneficiaryTenantId = default, BillingBeneficiary beneficiary = default, string billingFrequency = default, ResourceIdentifier billingProfileId = default, IReadOnlyDictionary<string, string> billingPolicies = default, string billingProfileDisplayName = default, string billingProfileName = default, string consumptionCostCenter = default, string customerId = default, string customerDisplayName = default, string customerName = default, string displayName = default, string enrollmentAccountId = default, string enrollmentAccountDisplayName = default, ResourceIdentifier invoiceSectionId = default, string invoiceSectionDisplayName = default, string invoiceSectionName = default, BillingAmount lastMonthCharges = default, BillingAmount monthToDateCharges = default, string offerId = default, string productCategory = default, string productType = default, string productTypeId = default, DateTimeOffset? purchaseOn = default, long? quantity = default, CreatedSubscriptionReseller reseller = default, SubscriptionRenewalTermDetails renewalTermDetails = default, string skuId = default, string skuDescription = default, BillingSystemOverrides systemOverrides = default, Uri resourceUri = default, TimeSpan? termDuration = default, DateTimeOffset? termStartOn = default, DateTimeOffset? termEndOn = default, Guid? provisioningTenantId = default, BillingSubscriptionStatus? status = default, BillingSubscriptionOperationStatus? operationStatus = default, BillingProvisioningState? provisioningState = default, string subscriptionId = default, IEnumerable<string> suspensionReasons = default, IEnumerable<BillingSubscriptionStatusDetails> suspensionReasonDetails = default, DateTimeOffset? enrollmentAccountStartOn = default, SubscriptionEnrollmentAccountStatus? subscriptionEnrollmentAccountStatus = default, string nextBillingCycleBillingFrequency = default, string name = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new BillingSubscriptionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                autoRenew is null && beneficiaryTenantId is null && beneficiary is null && billingFrequency is null && billingProfileId is null && billingPolicies is null && billingProfileDisplayName is null && billingProfileName is null && consumptionCostCenter is null && customerId is null && customerDisplayName is null && customerName is null && displayName is null && enrollmentAccountId is null && enrollmentAccountDisplayName is null && enrollmentAccountStartOn is null && subscriptionEnrollmentAccountStatus is null && invoiceSectionId is null && invoiceSectionDisplayName is null && invoiceSectionName is null && lastMonthCharges is null && monthToDateCharges is null && nextBillingCycleBillingFrequency is null && offerId is null && productCategory is null && productType is null && productTypeId is null && purchaseOn is null && quantity is null && reseller is null && renewalTermDetails is null && skuId is null && skuDescription is null && systemOverrides is null && resourceUri is null && termDuration is null && termStartOn is null && termEndOn is null && provisioningTenantId is null && status is null && operationStatus is null && provisioningState is null && subscriptionId is null && suspensionReasons is null && suspensionReasonDetails is null ? default : new BillingSubscriptionProperties(
-                    autoRenew,
-                    beneficiaryTenantId,
-                    beneficiary,
-                    billingFrequency,
-                    billingProfileId,
-                    billingPolicies ?? new ChangeTrackingDictionary<string, string>(),
-                    billingProfileDisplayName,
-                    billingProfileName,
-                    consumptionCostCenter,
-                    customerId,
-                    customerDisplayName,
-                    customerName,
-                    displayName,
-                    enrollmentAccountId,
-                    enrollmentAccountDisplayName,
-                    enrollmentAccountStartOn is null && subscriptionEnrollmentAccountStatus is null ? default : new EnrollmentAccountSubscriptionDetails(enrollmentAccountStartOn, subscriptionEnrollmentAccountStatus, default),
-                    invoiceSectionId,
-                    invoiceSectionDisplayName,
-                    invoiceSectionName,
-                    lastMonthCharges,
-                    monthToDateCharges,
-                    nextBillingCycleBillingFrequency is null ? default : new NextBillingCycleDetails(nextBillingCycleBillingFrequency, default),
-                    offerId,
-                    productCategory,
-                    productType,
-                    productTypeId,
-                    purchaseOn,
-                    quantity,
-                    reseller,
-                    renewalTermDetails,
-                    skuId,
-                    skuDescription,
-                    systemOverrides,
-                    resourceUri,
-                    termDuration,
-                    termStartOn,
-                    termEndOn,
-                    provisioningTenantId,
-                    status,
-                    operationStatus,
-                    provisioningState,
-                    subscriptionId,
-                    (suspensionReasons ?? new ChangeTrackingList<string>()).ToList(),
-                    (suspensionReasonDetails ?? new ChangeTrackingList<BillingSubscriptionStatusDetails>()).ToList(),
-                    default),
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new BillingSubscriptionData(autoRenew is null && beneficiaryTenantId is null && beneficiary is null && billingFrequency is null && billingProfileId is null && billingPolicies is null && billingProfileDisplayName is null && billingProfileName is null && consumptionCostCenter is null && customerId is null && customerDisplayName is null && customerName is null && displayName is null && enrollmentAccountId is null && enrollmentAccountDisplayName is null && enrollmentAccountStartOn is null && subscriptionEnrollmentAccountStatus is null && invoiceSectionId is null && invoiceSectionDisplayName is null && invoiceSectionName is null && lastMonthCharges is null && monthToDateCharges is null && nextBillingCycleBillingFrequency is null && offerId is null && productCategory is null && productType is null && productTypeId is null && purchaseOn is null && quantity is null && reseller is null && renewalTermDetails is null && skuId is null && skuDescription is null && systemOverrides is null && resourceUri is null && termDuration is null && termStartOn is null && termEndOn is null && provisioningTenantId is null && status is null && operationStatus is null && provisioningState is null && subscriptionId is null && suspensionReasons is null && suspensionReasonDetails is null ? default : new BillingSubscriptionProperties(
+                autoRenew,
+                beneficiaryTenantId,
+                beneficiary,
+                billingFrequency,
+                billingProfileId,
+                billingPolicies ?? new ChangeTrackingDictionary<string, string>(),
+                billingProfileDisplayName,
+                billingProfileName,
+                consumptionCostCenter,
+                customerId,
+                customerDisplayName,
+                customerName,
+                displayName,
+                enrollmentAccountId,
+                enrollmentAccountDisplayName,
+                enrollmentAccountStartOn is null && subscriptionEnrollmentAccountStatus is null ? default : new EnrollmentAccountSubscriptionDetails(enrollmentAccountStartOn, subscriptionEnrollmentAccountStatus, default),
+                invoiceSectionId,
+                invoiceSectionDisplayName,
+                invoiceSectionName,
+                lastMonthCharges,
+                monthToDateCharges,
+                nextBillingCycleBillingFrequency is null ? default : new NextBillingCycleDetails(nextBillingCycleBillingFrequency, default),
+                offerId,
+                productCategory,
+                productType,
+                productTypeId,
+                purchaseOn,
+                quantity,
+                reseller,
+                renewalTermDetails,
+                skuId,
+                skuDescription,
+                systemOverrides,
+                resourceUri,
+                termDuration,
+                termStartOn,
+                termEndOn,
+                provisioningTenantId,
+                status,
+                operationStatus,
+                provisioningState,
+                subscriptionId,
+                (suspensionReasons ?? new ChangeTrackingList<string>()).ToList(),
+                (suspensionReasonDetails ?? new ChangeTrackingList<BillingSubscriptionStatusDetails>()).ToList(),
+                default), name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> Details of the beneficiary. </summary>
@@ -1789,25 +1680,15 @@ namespace Azure.ResourceManager.Billing.Models
         }
 
         /// <summary> A policy at customer scope. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> A policy at customer scope. </param>
+        /// <param name="name"> Service-defined resource names such as 'default' which are reserved resource names. </param>
         /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
         /// <returns> A new <see cref="Billing.BillingCustomerPolicyData"/> instance for mocking. </returns>
-        public static BillingCustomerPolicyData BillingCustomerPolicyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, BillingCustomerPolicyProperties properties = default, IDictionary<string, string> tags = default)
+        public static BillingCustomerPolicyData BillingCustomerPolicyData(BillingCustomerPolicyProperties properties = default, ServiceDefinedResourceName name = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new BillingCustomerPolicyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new BillingCustomerPolicyData(properties, name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> A policy at customer scope. </summary>
@@ -1834,25 +1715,15 @@ namespace Azure.ResourceManager.Billing.Models
         }
 
         /// <summary> A policy at billing profile scope. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> A policy at billing profile scope. </param>
+        /// <param name="name"></param>
         /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
         /// <returns> A new <see cref="Billing.BillingProfilePolicyData"/> instance for mocking. </returns>
-        public static BillingProfilePolicyData BillingProfilePolicyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, BillingProfilePolicyProperties properties = default, IDictionary<string, string> tags = default)
+        public static BillingProfilePolicyData BillingProfilePolicyData(BillingProfilePolicyProperties properties = default, string name = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new BillingProfilePolicyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new BillingProfilePolicyData(properties, name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> A policy at billing profile scope. </summary>
@@ -1892,25 +1763,15 @@ namespace Azure.ResourceManager.Billing.Models
         }
 
         /// <summary> A policy at billing account scope. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> A policy at billing account scope. </param>
+        /// <param name="name"></param>
         /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
         /// <returns> A new <see cref="Billing.BillingAccountPolicyData"/> instance for mocking. </returns>
-        public static BillingAccountPolicyData BillingAccountPolicyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, BillingAccountPolicyProperties properties = default, IDictionary<string, string> tags = default)
+        public static BillingAccountPolicyData BillingAccountPolicyData(BillingAccountPolicyProperties properties = default, string name = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new BillingAccountPolicyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new BillingAccountPolicyData(properties, name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> A policy at billing account scope. </summary>
@@ -1936,25 +1797,15 @@ namespace Azure.ResourceManager.Billing.Models
         }
 
         /// <summary> A policy at subscription scope. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> A policy at subscription scope. </param>
+        /// <param name="name"></param>
         /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
         /// <returns> A new <see cref="Billing.SubscriptionPolicyData"/> instance for mocking. </returns>
-        public static SubscriptionPolicyData SubscriptionPolicyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SubscriptionPolicyProperties properties = default, IDictionary<string, string> tags = default)
+        public static SubscriptionPolicyData SubscriptionPolicyData(SubscriptionPolicyProperties properties = default, string name = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new SubscriptionPolicyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new SubscriptionPolicyData(properties, name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> A policy at subscription scope. </summary>
@@ -1969,25 +1820,15 @@ namespace Azure.ResourceManager.Billing.Models
         }
 
         /// <summary> A partner's customer. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> A partner's customer. </param>
+        /// <param name="name"> The ID that uniquely identifies a customer. </param>
         /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
         /// <returns> A new <see cref="Billing.BillingCustomerData"/> instance for mocking. </returns>
-        public static BillingCustomerData BillingCustomerData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, BillingCustomerProperties properties = default, IDictionary<string, string> tags = default)
+        public static BillingCustomerData BillingCustomerData(BillingCustomerProperties properties = default, string name = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new BillingCustomerData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new BillingCustomerData(properties, name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> A partner's customer. </summary>
@@ -2019,25 +1860,15 @@ namespace Azure.ResourceManager.Billing.Models
         }
 
         /// <summary> Optional grouping of enrollment accounts to segment costs into logical groupings and set budgets. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Optional grouping of enrollment accounts to segment costs into logical groupings and set budgets. </param>
+        /// <param name="name"> The name of the department. </param>
         /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
         /// <returns> A new <see cref="Billing.BillingDepartmentData"/> instance for mocking. </returns>
-        public static BillingDepartmentData BillingDepartmentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, BillingDepartmentProperties properties = default, IDictionary<string, string> tags = default)
+        public static BillingDepartmentData BillingDepartmentData(BillingDepartmentProperties properties = default, string name = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new BillingDepartmentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new BillingDepartmentData(properties, name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> Optional grouping of enrollment accounts to segment costs into logical groupings and set budgets. </summary>
@@ -2052,25 +1883,15 @@ namespace Azure.ResourceManager.Billing.Models
         }
 
         /// <summary> It is an organizational hierarchy within a billing account to administer and manage azure costs. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> It is an organizational hierarchy within a billing account to administer and manage azure costs. </param>
+        /// <param name="name"> The name of the enrollment account. </param>
         /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
         /// <returns> A new <see cref="Billing.BillingEnrollmentAccountData"/> instance for mocking. </returns>
-        public static BillingEnrollmentAccountData BillingEnrollmentAccountData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, BillingEnrollmentAccountProperties properties = default, IDictionary<string, string> tags = default)
+        public static BillingEnrollmentAccountData BillingEnrollmentAccountData(BillingEnrollmentAccountProperties properties = default, string name = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new BillingEnrollmentAccountData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new BillingEnrollmentAccountData(properties, name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> It is an organizational hierarchy within a billing account to administer and manage azure costs. </summary>
@@ -2102,25 +1923,15 @@ namespace Azure.ResourceManager.Billing.Models
         }
 
         /// <summary> An invoice section. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> An invoice section. </param>
+        /// <param name="name"> The ID that uniquely identifies an invoice section. </param>
         /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
         /// <returns> A new <see cref="Billing.BillingInvoiceSectionData"/> instance for mocking. </returns>
-        public static BillingInvoiceSectionData BillingInvoiceSectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, BillingInvoiceSectionProperties properties = default, IDictionary<string, string> tags = default)
+        public static BillingInvoiceSectionData BillingInvoiceSectionData(BillingInvoiceSectionProperties properties = default, string name = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new BillingInvoiceSectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new BillingInvoiceSectionData(properties, name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> An invoice section. </summary>
@@ -2167,10 +1978,6 @@ namespace Azure.ResourceManager.Billing.Models
             return new DeleteInvoiceSectionEligibilityDetail(code, message, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="paymentMethodId"> Id of payment method. </param>
         /// <param name="accountHolderName"> The account holder name for the payment method. This is only supported for payment methods with family CreditCard. </param>
         /// <param name="displayName"> The display name of the payment method. </param>
@@ -2180,30 +1987,24 @@ namespace Azure.ResourceManager.Billing.Models
         /// <param name="logos"> The list of logos for the payment method. </param>
         /// <param name="paymentMethodType"> The type of payment method. </param>
         /// <param name="status"> Status of the payment method. </param>
+        /// <param name="name"> The ID that uniquely identifies a payment method. </param>
         /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
         /// <returns> A new <see cref="Billing.BillingPaymentMethodData"/> instance for mocking. </returns>
-        public static BillingPaymentMethodData BillingPaymentMethodData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ResourceIdentifier paymentMethodId = default, string accountHolderName = default, string displayName = default, string expiration = default, PaymentMethodFamily? family = default, string lastFourDigits = default, IEnumerable<PaymentMethodLogo> logos = default, string paymentMethodType = default, PaymentMethodStatus? status = default, IDictionary<string, string> tags = default)
+        public static BillingPaymentMethodData BillingPaymentMethodData(ResourceIdentifier paymentMethodId = default, string accountHolderName = default, string displayName = default, string expiration = default, PaymentMethodFamily? family = default, string lastFourDigits = default, IEnumerable<PaymentMethodLogo> logos = default, string paymentMethodType = default, PaymentMethodStatus? status = default, string name = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new BillingPaymentMethodData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                paymentMethodId is null && accountHolderName is null && displayName is null && expiration is null && family is null && lastFourDigits is null && logos is null && paymentMethodType is null && status is null ? default : new PaymentMethodProjectionProperties(
-                    paymentMethodId,
-                    accountHolderName,
-                    displayName,
-                    expiration,
-                    family,
-                    lastFourDigits,
-                    (logos ?? new ChangeTrackingList<PaymentMethodLogo>()).ToList(),
-                    paymentMethodType,
-                    status,
-                    default),
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new BillingPaymentMethodData(paymentMethodId is null && accountHolderName is null && displayName is null && expiration is null && family is null && lastFourDigits is null && logos is null && paymentMethodType is null && status is null ? default : new PaymentMethodProjectionProperties(
+                paymentMethodId,
+                accountHolderName,
+                displayName,
+                expiration,
+                family,
+                lastFourDigits,
+                (logos ?? new ChangeTrackingList<PaymentMethodLogo>()).ToList(),
+                paymentMethodType,
+                status,
+                default), name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> The properties of a payment method. </summary>
@@ -2243,10 +2044,6 @@ namespace Azure.ResourceManager.Billing.Models
             return new PaymentMethodLogo(mimeType, uri, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="accountHolderName"> The account holder name for the payment method. This is only supported for payment methods with family CreditCard. </param>
         /// <param name="displayName"> The display name of the payment method. </param>
         /// <param name="expiration"> The expiration month and year of the payment method. This is only supported for payment methods with family CreditCard. </param>
@@ -2257,37 +2054,27 @@ namespace Azure.ResourceManager.Billing.Models
         /// <param name="paymentMethodId"> Id of payment method. Example: /providers/Microsoft.Billing/paymentMethods/ABCDABCDABC0. </param>
         /// <param name="paymentMethodType"> The type of payment method. </param>
         /// <param name="status"> Status of the payment method. </param>
+        /// <param name="name"> The ID that uniquely identifies a payment method. </param>
         /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
         /// <returns> A new <see cref="Billing.BillingPaymentMethodLinkData"/> instance for mocking. </returns>
-        public static BillingPaymentMethodLinkData BillingPaymentMethodLinkData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string accountHolderName = default, string displayName = default, string expiration = default, PaymentMethodFamily? family = default, string lastFourDigits = default, IEnumerable<PaymentMethodLogo> logos = default, PaymentMethodProjectionProperties paymentMethod = default, ResourceIdentifier paymentMethodId = default, string paymentMethodType = default, PaymentMethodStatus? status = default, IDictionary<string, string> tags = default)
+        public static BillingPaymentMethodLinkData BillingPaymentMethodLinkData(string accountHolderName = default, string displayName = default, string expiration = default, PaymentMethodFamily? family = default, string lastFourDigits = default, IEnumerable<PaymentMethodLogo> logos = default, PaymentMethodProjectionProperties paymentMethod = default, ResourceIdentifier paymentMethodId = default, string paymentMethodType = default, PaymentMethodStatus? status = default, string name = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new BillingPaymentMethodLinkData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                accountHolderName is null && displayName is null && expiration is null && family is null && lastFourDigits is null && logos is null && paymentMethod is null && paymentMethodId is null && paymentMethodType is null && status is null ? default : new PaymentMethodLinkProperties(
-                    accountHolderName,
-                    displayName,
-                    expiration,
-                    family,
-                    lastFourDigits,
-                    (logos ?? new ChangeTrackingList<PaymentMethodLogo>()).ToList(),
-                    paymentMethod,
-                    paymentMethodId,
-                    paymentMethodType,
-                    status,
-                    default),
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new BillingPaymentMethodLinkData(accountHolderName is null && displayName is null && expiration is null && family is null && lastFourDigits is null && logos is null && paymentMethod is null && paymentMethodId is null && paymentMethodType is null && status is null ? default : new PaymentMethodLinkProperties(
+                accountHolderName,
+                displayName,
+                expiration,
+                family,
+                lastFourDigits,
+                (logos ?? new ChangeTrackingList<PaymentMethodLogo>()).ToList(),
+                paymentMethod,
+                paymentMethodId,
+                paymentMethodType,
+                status,
+                default), name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="displayName"> Friendly name for user to easily identified the reservation order. </param>
         /// <param name="enrollmentId"> Enrollment id of the reservation order. </param>
         /// <param name="customerId"> Fully-qualified identifier of the customerId where the benefit is applied. Present only for Enterprise Agreement PartnerLed customers. </param>
@@ -2307,42 +2094,35 @@ namespace Azure.ResourceManager.Billing.Models
         /// <param name="reviewedOn"> This is the date-time when the Azure Hybrid Benefit needs to be reviewed. </param>
         /// <param name="extendedStatusInfo"> Extended status information for the reservation. </param>
         /// <param name="productCode"> Represents UPN. </param>
+        /// <param name="name"> Order Id of the reservation. </param>
         /// <param name="eTag"></param>
         /// <param name="tags"> Tags for this reservation. </param>
         /// <returns> A new <see cref="Billing.BillingReservationOrderData"/> instance for mocking. </returns>
-        public static BillingReservationOrderData BillingReservationOrderData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string displayName = default, string enrollmentId = default, ResourceIdentifier customerId = default, ResourceIdentifier billingProfileId = default, ResourceIdentifier billingAccountId = default, DateTimeOffset? requestOn = default, DateTimeOffset? createdOn = default, DateTimeOffset? expireOn = default, DateTimeOffset? reservationExpireOn = default, DateTimeOffset? benefitStartOn = default, int? originalQuantity = default, string term = default, string provisioningState = default, ReservationBillingPlan? billingPlan = default, ReservationOrderBillingPlanInformation planInformation = default, IEnumerable<BillingReservationData> reservations = default, DateTimeOffset? reviewedOn = default, ReservationExtendedStatusInfo extendedStatusInfo = default, string productCode = default, int? eTag = default, IDictionary<string, string> tags = default)
+        public static BillingReservationOrderData BillingReservationOrderData(string displayName = default, string enrollmentId = default, ResourceIdentifier customerId = default, ResourceIdentifier billingProfileId = default, ResourceIdentifier billingAccountId = default, DateTimeOffset? requestOn = default, DateTimeOffset? createdOn = default, DateTimeOffset? expireOn = default, DateTimeOffset? reservationExpireOn = default, DateTimeOffset? benefitStartOn = default, int? originalQuantity = default, string term = default, string provisioningState = default, ReservationBillingPlan? billingPlan = default, ReservationOrderBillingPlanInformation planInformation = default, IEnumerable<BillingReservationData> reservations = default, DateTimeOffset? reviewedOn = default, ReservationExtendedStatusInfo extendedStatusInfo = default, string productCode = default, string name = default, int? eTag = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new BillingReservationOrderData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                displayName is null && enrollmentId is null && customerId is null && billingProfileId is null && billingAccountId is null && requestOn is null && createdOn is null && expireOn is null && reservationExpireOn is null && benefitStartOn is null && originalQuantity is null && term is null && provisioningState is null && billingPlan is null && planInformation is null && reservations is null && reviewedOn is null && extendedStatusInfo is null && productCode is null ? default : new ReservationOrderProperty(
-                    displayName,
-                    enrollmentId,
-                    customerId,
-                    billingProfileId,
-                    billingAccountId,
-                    requestOn,
-                    createdOn,
-                    expireOn,
-                    reservationExpireOn,
-                    benefitStartOn,
-                    originalQuantity,
-                    term,
-                    provisioningState,
-                    billingPlan,
-                    planInformation,
-                    (reservations ?? new ChangeTrackingList<BillingReservationData>()).ToList(),
-                    reviewedOn,
-                    extendedStatusInfo,
-                    productCode,
-                    default),
-                eTag,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new BillingReservationOrderData(displayName is null && enrollmentId is null && customerId is null && billingProfileId is null && billingAccountId is null && requestOn is null && createdOn is null && expireOn is null && reservationExpireOn is null && benefitStartOn is null && originalQuantity is null && term is null && provisioningState is null && billingPlan is null && planInformation is null && reservations is null && reviewedOn is null && extendedStatusInfo is null && productCode is null ? default : new ReservationOrderProperty(
+                displayName,
+                enrollmentId,
+                customerId,
+                billingProfileId,
+                billingAccountId,
+                requestOn,
+                createdOn,
+                expireOn,
+                reservationExpireOn,
+                benefitStartOn,
+                originalQuantity,
+                term,
+                provisioningState,
+                billingPlan,
+                planInformation,
+                (reservations ?? new ChangeTrackingList<BillingReservationData>()).ToList(),
+                reviewedOn,
+                extendedStatusInfo,
+                productCode,
+                default), name, eTag, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> Information describing the type of billing plan for this reservation order. </summary>
@@ -2380,37 +2160,27 @@ namespace Azure.ResourceManager.Billing.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="expireOn"> The time at which the transfer request expires. </param>
         /// <param name="transferStatus"> Overall transfer status. </param>
         /// <param name="recipientEmailId"> The email ID of the user to whom the transfer request was sent. </param>
         /// <param name="initiatorEmailId"> The email ID of the user who sent the transfer request. </param>
         /// <param name="canceledBy"> The email ID of the user who canceled the transfer request. </param>
         /// <param name="detailedTransferStatus"> Detailed transfer status. </param>
+        /// <param name="name"> The ID that uniquely identifies a transfer request. </param>
         /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
         /// <returns> A new <see cref="Billing.BillingTransferDetailData"/> instance for mocking. </returns>
-        public static BillingTransferDetailData BillingTransferDetailData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DateTimeOffset? expireOn = default, PartnerTransferStatus? transferStatus = default, string recipientEmailId = default, string initiatorEmailId = default, string canceledBy = default, IEnumerable<DetailedTransferStatus> detailedTransferStatus = default, IDictionary<string, string> tags = default)
+        public static BillingTransferDetailData BillingTransferDetailData(DateTimeOffset? expireOn = default, PartnerTransferStatus? transferStatus = default, string recipientEmailId = default, string initiatorEmailId = default, string canceledBy = default, IEnumerable<DetailedTransferStatus> detailedTransferStatus = default, string name = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new BillingTransferDetailData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                expireOn is null && transferStatus is null && recipientEmailId is null && initiatorEmailId is null && canceledBy is null && detailedTransferStatus is null ? default : new TransferProperties(
-                    expireOn,
-                    transferStatus,
-                    recipientEmailId,
-                    initiatorEmailId,
-                    canceledBy,
-                    (detailedTransferStatus ?? new ChangeTrackingList<DetailedTransferStatus>()).ToList(),
-                    default),
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new BillingTransferDetailData(expireOn is null && transferStatus is null && recipientEmailId is null && initiatorEmailId is null && canceledBy is null && detailedTransferStatus is null ? default : new TransferProperties(
+                expireOn,
+                transferStatus,
+                recipientEmailId,
+                initiatorEmailId,
+                canceledBy,
+                (detailedTransferStatus ?? new ChangeTrackingList<DetailedTransferStatus>()).ToList(),
+                default), name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> Detailed transfer status. </summary>
@@ -2449,10 +2219,6 @@ namespace Azure.ResourceManager.Billing.Models
             return new BillingTransferDetailCreateOrUpdateContent(recipientEmailId is null ? default : new InitiateTransferProperties(recipientEmailId, default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="expireOn"> The time at which the transfer request expires. </param>
         /// <param name="transferStatus"> Overall transfer status. </param>
         /// <param name="recipientEmailId"> The email ID of the user to whom the transfer request was sent. </param>
@@ -2462,30 +2228,24 @@ namespace Azure.ResourceManager.Billing.Models
         /// <param name="resellerName"> Optional name of the reseller for transfer requests that are sent from Microsoft Partner Agreement billing account. </param>
         /// <param name="canceledBy"> The email ID of the user who canceled the transfer request. </param>
         /// <param name="detailedTransferStatus"> Detailed transfer status. </param>
+        /// <param name="name"> The ID that uniquely identifies a transfer request. </param>
         /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
         /// <returns> A new <see cref="Billing.PartnerTransferDetailData"/> instance for mocking. </returns>
-        public static PartnerTransferDetailData PartnerTransferDetailData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DateTimeOffset? expireOn = default, PartnerTransferStatus? transferStatus = default, string recipientEmailId = default, InitiatorCustomerType? initiatorCustomerType = default, string initiatorEmailId = default, string resellerId = default, string resellerName = default, string canceledBy = default, IEnumerable<DetailedTransferStatus> detailedTransferStatus = default, IDictionary<string, string> tags = default)
+        public static PartnerTransferDetailData PartnerTransferDetailData(DateTimeOffset? expireOn = default, PartnerTransferStatus? transferStatus = default, string recipientEmailId = default, InitiatorCustomerType? initiatorCustomerType = default, string initiatorEmailId = default, string resellerId = default, string resellerName = default, string canceledBy = default, IEnumerable<DetailedTransferStatus> detailedTransferStatus = default, string name = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new PartnerTransferDetailData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                expireOn is null && transferStatus is null && recipientEmailId is null && initiatorCustomerType is null && initiatorEmailId is null && resellerId is null && resellerName is null && canceledBy is null && detailedTransferStatus is null ? default : new PartnerTransferProperties(
-                    expireOn,
-                    transferStatus,
-                    recipientEmailId,
-                    initiatorCustomerType,
-                    initiatorEmailId,
-                    resellerId,
-                    resellerName,
-                    canceledBy,
-                    (detailedTransferStatus ?? new ChangeTrackingList<DetailedTransferStatus>()).ToList(),
-                    default),
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new PartnerTransferDetailData(expireOn is null && transferStatus is null && recipientEmailId is null && initiatorCustomerType is null && initiatorEmailId is null && resellerId is null && resellerName is null && canceledBy is null && detailedTransferStatus is null ? default : new PartnerTransferProperties(
+                expireOn,
+                transferStatus,
+                recipientEmailId,
+                initiatorCustomerType,
+                initiatorEmailId,
+                resellerId,
+                resellerName,
+                canceledBy,
+                (detailedTransferStatus ?? new ChangeTrackingList<DetailedTransferStatus>()).ToList(),
+                default), name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <param name="recipientEmailId"> The email ID of the recipient to whom the transfer request is sent. </param>
@@ -2496,10 +2256,6 @@ namespace Azure.ResourceManager.Billing.Models
             return new PartnerTransferDetailCreateOrUpdateContent(recipientEmailId is null && resellerId is null ? default : new PartnerInitiateTransferProperties(recipientEmailId, resellerId, default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="expireOn"> The time at which the transfer request expires. </param>
         /// <param name="allowedProductType"> Type of subscriptions that can be transferred. </param>
         /// <param name="transferStatus"> Overall transfer status. </param>
@@ -2512,33 +2268,27 @@ namespace Azure.ResourceManager.Billing.Models
         /// <param name="detailedTransferStatus"> Detailed transfer status. </param>
         /// <param name="customerTenantId"> The customer tenant id. </param>
         /// <param name="supportedAccounts"> List of supported account types. </param>
+        /// <param name="name"> The ID that uniquely identifies a transfer request. </param>
         /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
         /// <returns> A new <see cref="Billing.RecipientTransferDetailData"/> instance for mocking. </returns>
-        public static RecipientTransferDetailData RecipientTransferDetailData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DateTimeOffset? expireOn = default, IEnumerable<EligibleProductType> allowedProductType = default, PartnerTransferStatus? transferStatus = default, string recipientEmailId = default, string initiatorEmailId = default, string resellerId = default, string resellerName = default, InitiatorCustomerType? initiatorCustomerType = default, string canceledBy = default, IEnumerable<DetailedTransferStatus> detailedTransferStatus = default, Guid? customerTenantId = default, IEnumerable<BillingSupportedAccountType> supportedAccounts = default, IDictionary<string, string> tags = default)
+        public static RecipientTransferDetailData RecipientTransferDetailData(DateTimeOffset? expireOn = default, IEnumerable<EligibleProductType> allowedProductType = default, PartnerTransferStatus? transferStatus = default, string recipientEmailId = default, string initiatorEmailId = default, string resellerId = default, string resellerName = default, InitiatorCustomerType? initiatorCustomerType = default, string canceledBy = default, IEnumerable<DetailedTransferStatus> detailedTransferStatus = default, Guid? customerTenantId = default, IEnumerable<BillingSupportedAccountType> supportedAccounts = default, string name = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new RecipientTransferDetailData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                expireOn is null && allowedProductType is null && transferStatus is null && recipientEmailId is null && initiatorEmailId is null && resellerId is null && resellerName is null && initiatorCustomerType is null && canceledBy is null && detailedTransferStatus is null && customerTenantId is null && supportedAccounts is null ? default : new RecipientTransferProperties(
-                    expireOn,
-                    (allowedProductType ?? new ChangeTrackingList<EligibleProductType>()).ToList(),
-                    transferStatus,
-                    recipientEmailId,
-                    initiatorEmailId,
-                    resellerId,
-                    resellerName,
-                    initiatorCustomerType,
-                    canceledBy,
-                    (detailedTransferStatus ?? new ChangeTrackingList<DetailedTransferStatus>()).ToList(),
-                    customerTenantId,
-                    (supportedAccounts ?? new ChangeTrackingList<BillingSupportedAccountType>()).ToList(),
-                    default),
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new RecipientTransferDetailData(expireOn is null && allowedProductType is null && transferStatus is null && recipientEmailId is null && initiatorEmailId is null && resellerId is null && resellerName is null && initiatorCustomerType is null && canceledBy is null && detailedTransferStatus is null && customerTenantId is null && supportedAccounts is null ? default : new RecipientTransferProperties(
+                expireOn,
+                (allowedProductType ?? new ChangeTrackingList<EligibleProductType>()).ToList(),
+                transferStatus,
+                recipientEmailId,
+                initiatorEmailId,
+                resellerId,
+                resellerName,
+                initiatorCustomerType,
+                canceledBy,
+                (detailedTransferStatus ?? new ChangeTrackingList<DetailedTransferStatus>()).ToList(),
+                customerTenantId,
+                (supportedAccounts ?? new ChangeTrackingList<BillingSupportedAccountType>()).ToList(),
+                default), name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <param name="productDetails"> Request parameters to accept transfer. </param>
@@ -2865,25 +2615,15 @@ namespace Azure.ResourceManager.Billing.Models
         }
 
         /// <summary> A billing property. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> A billing property. </param>
+        /// <param name="name"></param>
         /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
         /// <returns> A new <see cref="Billing.BillingPropertyData"/> instance for mocking. </returns>
-        public static BillingPropertyData BillingPropertyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, BillingPropertyProperties properties = default, IDictionary<string, string> tags = default)
+        public static BillingPropertyData BillingPropertyData(BillingPropertyProperties properties = default, string name = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new BillingPropertyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new BillingPropertyData(properties, name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> A billing property. </summary>
@@ -2994,25 +2734,15 @@ namespace Azure.ResourceManager.Billing.Models
         }
 
         /// <summary> The properties of a role definition. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The properties of a role definition. </param>
+        /// <param name="name"> The ID that uniquely identifies a role definition. </param>
         /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
         /// <returns> A new <see cref="Billing.BillingRoleDefinitionData"/> instance for mocking. </returns>
-        public static BillingRoleDefinitionData BillingRoleDefinitionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, BillingRoleDefinitionProperties properties = default, IDictionary<string, string> tags = default)
+        public static BillingRoleDefinitionData BillingRoleDefinitionData(BillingRoleDefinitionProperties properties = default, string name = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new BillingRoleDefinitionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new BillingRoleDefinitionData(properties, name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> The properties of a role definition. </summary>
@@ -3027,10 +2757,6 @@ namespace Azure.ResourceManager.Billing.Models
             return new BillingRoleDefinitionProperties(description, (permissions ?? new ChangeTrackingList<BillingPermission>()).ToList(), roleName, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="displayName"> Display name. </param>
         /// <param name="provisioningState"> The provisioning state of the savings plan, e.g. Succeeded. </param>
         /// <param name="billingScopeId"> Subscription that will be charged for purchasing SavingsPlan. </param>
@@ -3045,37 +2771,30 @@ namespace Azure.ResourceManager.Billing.Models
         /// <param name="savingsPlans"> Gets the SavingsPlans. </param>
         /// <param name="extendedStatusInfo"> Extended status information. </param>
         /// <param name="productCode"> Represents UPN. </param>
+        /// <param name="name"> Order ID of the savings plan. </param>
         /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
         /// <param name="skuName"> Name of the SKU to be applied. </param>
         /// <returns> A new <see cref="Billing.SavingsPlanOrderModelData"/> instance for mocking. </returns>
-        public static SavingsPlanOrderModelData SavingsPlanOrderModelData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string displayName = default, string provisioningState = default, string billingScopeId = default, ResourceIdentifier billingProfileId = default, ResourceIdentifier customerId = default, ResourceIdentifier billingAccountId = default, BillingSavingsPlanTerm? term = default, BillingPlan? billingPlan = default, DateTimeOffset? benefitStartOn = default, DateTimeOffset? expiryOn = default, BillingPlanInformation planInformation = default, IEnumerable<string> savingsPlans = default, ExtendedStatusInfo extendedStatusInfo = default, string productCode = default, IDictionary<string, string> tags = default, string skuName = default)
+        public static SavingsPlanOrderModelData SavingsPlanOrderModelData(string displayName = default, string provisioningState = default, string billingScopeId = default, ResourceIdentifier billingProfileId = default, ResourceIdentifier customerId = default, ResourceIdentifier billingAccountId = default, BillingSavingsPlanTerm? term = default, BillingPlan? billingPlan = default, DateTimeOffset? benefitStartOn = default, DateTimeOffset? expiryOn = default, BillingPlanInformation planInformation = default, IEnumerable<string> savingsPlans = default, ExtendedStatusInfo extendedStatusInfo = default, string productCode = default, string name = default, IDictionary<string, string> tags = default, string skuName = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new SavingsPlanOrderModelData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                displayName is null && provisioningState is null && billingScopeId is null && billingProfileId is null && customerId is null && billingAccountId is null && term is null && billingPlan is null && benefitStartOn is null && expiryOn is null && planInformation is null && savingsPlans is null && extendedStatusInfo is null && productCode is null ? default : new SavingsPlanOrderModelProperties(
-                    displayName,
-                    provisioningState,
-                    billingScopeId,
-                    billingProfileId,
-                    customerId,
-                    billingAccountId,
-                    term,
-                    billingPlan,
-                    benefitStartOn,
-                    expiryOn,
-                    planInformation,
-                    (savingsPlans ?? new ChangeTrackingList<string>()).ToList(),
-                    extendedStatusInfo,
-                    productCode,
-                    default),
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                skuName is null ? default : new BillingSku(skuName, default),
-                default);
+            return new SavingsPlanOrderModelData(displayName is null && provisioningState is null && billingScopeId is null && billingProfileId is null && customerId is null && billingAccountId is null && term is null && billingPlan is null && benefitStartOn is null && expiryOn is null && planInformation is null && savingsPlans is null && extendedStatusInfo is null && productCode is null ? default : new SavingsPlanOrderModelProperties(
+                displayName,
+                provisioningState,
+                billingScopeId,
+                billingProfileId,
+                customerId,
+                billingAccountId,
+                term,
+                billingPlan,
+                benefitStartOn,
+                expiryOn,
+                planInformation,
+                (savingsPlans ?? new ChangeTrackingList<string>()).ToList(),
+                extendedStatusInfo,
+                productCode,
+                default), name, tags ?? new ChangeTrackingDictionary<string, string>(), skuName is null ? default : new BillingSku(skuName, default), default);
         }
 
         /// <summary> Information describing the type of billing plan for this savings plan. </summary>
@@ -3111,10 +2830,6 @@ namespace Azure.ResourceManager.Billing.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="autoRenew"> Indicates whether auto renewal is turned on or off for a product. </param>
         /// <param name="beneficiaryTenantId"> The provisioning tenant of the subscription. </param>
         /// <param name="beneficiary"> The beneficiary of the billing subscription. </param>
@@ -3161,66 +2876,60 @@ namespace Azure.ResourceManager.Billing.Models
         /// <param name="subscriptionEnrollmentAccountStatus"> The current enrollment account status of the subscription. This field is available only for the Enterprise Agreement Type. </param>
         /// <param name="nextBillingCycleBillingFrequency"> Billing frequency of the product under the subscription. </param>
         /// <param name="subscriptionAliasSubscriptionId"> The ID of the billing subscription with the subscription alias. </param>
+        /// <param name="name"> The ID that uniquely identifies a subscription alias. </param>
         /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
         /// <returns> A new <see cref="Billing.BillingSubscriptionAliasData"/> instance for mocking. </returns>
-        public static BillingSubscriptionAliasData BillingSubscriptionAliasData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, BillingSubscriptionAutoRenewState? autoRenew = default, Guid? beneficiaryTenantId = default, BillingBeneficiary beneficiary = default, string billingFrequency = default, ResourceIdentifier billingProfileId = default, IReadOnlyDictionary<string, string> billingPolicies = default, string billingProfileDisplayName = default, string billingProfileName = default, string consumptionCostCenter = default, string customerId = default, string customerDisplayName = default, string customerName = default, string displayName = default, string enrollmentAccountId = default, string enrollmentAccountDisplayName = default, ResourceIdentifier invoiceSectionId = default, string invoiceSectionDisplayName = default, string invoiceSectionName = default, BillingAmount lastMonthCharges = default, BillingAmount monthToDateCharges = default, string offerId = default, string productCategory = default, string productType = default, string productTypeId = default, DateTimeOffset? purchaseOn = default, long? quantity = default, CreatedSubscriptionReseller reseller = default, SubscriptionRenewalTermDetails renewalTermDetails = default, string skuId = default, string skuDescription = default, BillingSystemOverrides systemOverrides = default, Uri resourceUri = default, TimeSpan? termDuration = default, DateTimeOffset? termStartOn = default, DateTimeOffset? termEndOn = default, Guid? provisioningTenantId = default, BillingSubscriptionStatus? status = default, BillingSubscriptionOperationStatus? operationStatus = default, BillingProvisioningState? provisioningState = default, string subscriptionId = default, IEnumerable<string> suspensionReasons = default, IEnumerable<BillingSubscriptionStatusDetails> suspensionReasonDetails = default, DateTimeOffset? enrollmentAccountStartOn = default, SubscriptionEnrollmentAccountStatus? subscriptionEnrollmentAccountStatus = default, string nextBillingCycleBillingFrequency = default, string subscriptionAliasSubscriptionId = default, IDictionary<string, string> tags = default)
+        public static BillingSubscriptionAliasData BillingSubscriptionAliasData(BillingSubscriptionAutoRenewState? autoRenew = default, Guid? beneficiaryTenantId = default, BillingBeneficiary beneficiary = default, string billingFrequency = default, ResourceIdentifier billingProfileId = default, IReadOnlyDictionary<string, string> billingPolicies = default, string billingProfileDisplayName = default, string billingProfileName = default, string consumptionCostCenter = default, string customerId = default, string customerDisplayName = default, string customerName = default, string displayName = default, string enrollmentAccountId = default, string enrollmentAccountDisplayName = default, ResourceIdentifier invoiceSectionId = default, string invoiceSectionDisplayName = default, string invoiceSectionName = default, BillingAmount lastMonthCharges = default, BillingAmount monthToDateCharges = default, string offerId = default, string productCategory = default, string productType = default, string productTypeId = default, DateTimeOffset? purchaseOn = default, long? quantity = default, CreatedSubscriptionReseller reseller = default, SubscriptionRenewalTermDetails renewalTermDetails = default, string skuId = default, string skuDescription = default, BillingSystemOverrides systemOverrides = default, Uri resourceUri = default, TimeSpan? termDuration = default, DateTimeOffset? termStartOn = default, DateTimeOffset? termEndOn = default, Guid? provisioningTenantId = default, BillingSubscriptionStatus? status = default, BillingSubscriptionOperationStatus? operationStatus = default, BillingProvisioningState? provisioningState = default, string subscriptionId = default, IEnumerable<string> suspensionReasons = default, IEnumerable<BillingSubscriptionStatusDetails> suspensionReasonDetails = default, DateTimeOffset? enrollmentAccountStartOn = default, SubscriptionEnrollmentAccountStatus? subscriptionEnrollmentAccountStatus = default, string nextBillingCycleBillingFrequency = default, string subscriptionAliasSubscriptionId = default, string name = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new BillingSubscriptionAliasData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                autoRenew is null && beneficiaryTenantId is null && beneficiary is null && billingFrequency is null && billingProfileId is null && billingPolicies is null && billingProfileDisplayName is null && billingProfileName is null && consumptionCostCenter is null && customerId is null && customerDisplayName is null && customerName is null && displayName is null && enrollmentAccountId is null && enrollmentAccountDisplayName is null && enrollmentAccountStartOn is null && subscriptionEnrollmentAccountStatus is null && invoiceSectionId is null && invoiceSectionDisplayName is null && invoiceSectionName is null && lastMonthCharges is null && monthToDateCharges is null && nextBillingCycleBillingFrequency is null && offerId is null && productCategory is null && productType is null && productTypeId is null && purchaseOn is null && quantity is null && reseller is null && renewalTermDetails is null && skuId is null && skuDescription is null && systemOverrides is null && resourceUri is null && termDuration is null && termStartOn is null && termEndOn is null && provisioningTenantId is null && status is null && operationStatus is null && provisioningState is null && subscriptionId is null && suspensionReasons is null && suspensionReasonDetails is null && subscriptionAliasSubscriptionId is null ? default : new BillingSubscriptionAliasProperties(
-                    autoRenew,
-                    beneficiaryTenantId,
-                    beneficiary,
-                    billingFrequency,
-                    billingProfileId,
-                    billingPolicies ?? new ChangeTrackingDictionary<string, string>(),
-                    billingProfileDisplayName,
-                    billingProfileName,
-                    consumptionCostCenter,
-                    customerId,
-                    customerDisplayName,
-                    customerName,
-                    displayName,
-                    enrollmentAccountId,
-                    enrollmentAccountDisplayName,
-                    enrollmentAccountStartOn is null && subscriptionEnrollmentAccountStatus is null ? default : new EnrollmentAccountSubscriptionDetails(enrollmentAccountStartOn, subscriptionEnrollmentAccountStatus, default),
-                    invoiceSectionId,
-                    invoiceSectionDisplayName,
-                    invoiceSectionName,
-                    lastMonthCharges,
-                    monthToDateCharges,
-                    nextBillingCycleBillingFrequency is null ? default : new NextBillingCycleDetails(nextBillingCycleBillingFrequency, default),
-                    offerId,
-                    productCategory,
-                    productType,
-                    productTypeId,
-                    purchaseOn,
-                    quantity,
-                    reseller,
-                    renewalTermDetails,
-                    skuId,
-                    skuDescription,
-                    systemOverrides,
-                    resourceUri,
-                    termDuration,
-                    termStartOn,
-                    termEndOn,
-                    provisioningTenantId,
-                    status,
-                    operationStatus,
-                    provisioningState,
-                    subscriptionId,
-                    (suspensionReasons ?? new ChangeTrackingList<string>()).ToList(),
-                    (suspensionReasonDetails ?? new ChangeTrackingList<BillingSubscriptionStatusDetails>()).ToList(),
-                    default,
-                    subscriptionAliasSubscriptionId),
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new BillingSubscriptionAliasData(autoRenew is null && beneficiaryTenantId is null && beneficiary is null && billingFrequency is null && billingProfileId is null && billingPolicies is null && billingProfileDisplayName is null && billingProfileName is null && consumptionCostCenter is null && customerId is null && customerDisplayName is null && customerName is null && displayName is null && enrollmentAccountId is null && enrollmentAccountDisplayName is null && enrollmentAccountStartOn is null && subscriptionEnrollmentAccountStatus is null && invoiceSectionId is null && invoiceSectionDisplayName is null && invoiceSectionName is null && lastMonthCharges is null && monthToDateCharges is null && nextBillingCycleBillingFrequency is null && offerId is null && productCategory is null && productType is null && productTypeId is null && purchaseOn is null && quantity is null && reseller is null && renewalTermDetails is null && skuId is null && skuDescription is null && systemOverrides is null && resourceUri is null && termDuration is null && termStartOn is null && termEndOn is null && provisioningTenantId is null && status is null && operationStatus is null && provisioningState is null && subscriptionId is null && suspensionReasons is null && suspensionReasonDetails is null && subscriptionAliasSubscriptionId is null ? default : new BillingSubscriptionAliasProperties(
+                autoRenew,
+                beneficiaryTenantId,
+                beneficiary,
+                billingFrequency,
+                billingProfileId,
+                billingPolicies ?? new ChangeTrackingDictionary<string, string>(),
+                billingProfileDisplayName,
+                billingProfileName,
+                consumptionCostCenter,
+                customerId,
+                customerDisplayName,
+                customerName,
+                displayName,
+                enrollmentAccountId,
+                enrollmentAccountDisplayName,
+                enrollmentAccountStartOn is null && subscriptionEnrollmentAccountStatus is null ? default : new EnrollmentAccountSubscriptionDetails(enrollmentAccountStartOn, subscriptionEnrollmentAccountStatus, default),
+                invoiceSectionId,
+                invoiceSectionDisplayName,
+                invoiceSectionName,
+                lastMonthCharges,
+                monthToDateCharges,
+                nextBillingCycleBillingFrequency is null ? default : new NextBillingCycleDetails(nextBillingCycleBillingFrequency, default),
+                offerId,
+                productCategory,
+                productType,
+                productTypeId,
+                purchaseOn,
+                quantity,
+                reseller,
+                renewalTermDetails,
+                skuId,
+                skuDescription,
+                systemOverrides,
+                resourceUri,
+                termDuration,
+                termStartOn,
+                termEndOn,
+                provisioningTenantId,
+                status,
+                operationStatus,
+                provisioningState,
+                subscriptionId,
+                (suspensionReasons ?? new ChangeTrackingList<string>()).ToList(),
+                (suspensionReasonDetails ?? new ChangeTrackingList<BillingSubscriptionStatusDetails>()).ToList(),
+                default,
+                subscriptionAliasSubscriptionId), name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> Result of the address validation. </summary>
@@ -3263,10 +2972,10 @@ namespace Azure.ResourceManager.Billing.Models
         }
 
         /// <summary> A billing subscription alias. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The ID that uniquely identifies a subscription alias. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="autoRenew"> Indicates whether auto renewal is turned on or off for a product. </param>
         /// <param name="beneficiaryTenantId"></param>
         /// <param name="billingFrequency"> The billing frequency in ISO8601 format of product in the subscription. Example: P1M, P3M, P1Y. </param>
@@ -3309,67 +3018,60 @@ namespace Azure.ResourceManager.Billing.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static BillingSubscriptionAliasData BillingSubscriptionAliasData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, BillingSubscriptionAutoRenewState? autoRenew, string beneficiaryTenantId, string billingFrequency, ResourceIdentifier billingProfileId, IReadOnlyDictionary<string, string> billingPolicies, string billingProfileDisplayName, string billingProfileName, string consumptionCostCenter, string customerId, string customerDisplayName, string displayName, string enrollmentAccountId, string enrollmentAccountDisplayName, ResourceIdentifier invoiceSectionId, string invoiceSectionDisplayName, string invoiceSectionName, BillingAmount lastMonthCharges, BillingAmount monthToDateCharges, string nextBillingCycleBillingFrequency, string offerId, string productCategory, string productType, string productTypeId, DateTimeOffset? purchaseOn, long? quantity, CreatedSubscriptionReseller reseller, SubscriptionRenewalTermDetails renewalTermDetails, string skuDescription, string skuId, BillingSubscriptionStatus? status, string subscriptionId, IEnumerable<string> suspensionReasons, TimeSpan? termDuration, DateTimeOffset? termStartOn, DateTimeOffset? termEndOn, SubscriptionEnrollmentAccountStatus? subscriptionEnrollmentAccountStatus, DateTimeOffset? enrollmentAccountStartOn, ResourceIdentifier billingSubscriptionId)
         {
-            return new BillingSubscriptionAliasData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                autoRenew is null && billingFrequency is null && billingProfileId is null && billingPolicies is null && billingProfileDisplayName is null && billingProfileName is null && consumptionCostCenter is null && customerId is null && customerDisplayName is null && displayName is null && enrollmentAccountId is null && enrollmentAccountDisplayName is null && subscriptionEnrollmentAccountStatus is null && invoiceSectionId is null && invoiceSectionDisplayName is null && invoiceSectionName is null && lastMonthCharges is null && monthToDateCharges is null && nextBillingCycleBillingFrequency is null && offerId is null && productCategory is null && productType is null && productTypeId is null && purchaseOn is null && quantity is null && reseller is null && renewalTermDetails is null && skuId is null && skuDescription is null && termDuration is null && status is null && subscriptionId is null && suspensionReasons is null ? default : new BillingSubscriptionAliasProperties(
-                    autoRenew,
-                    default,
-                    default,
-                    billingFrequency,
-                    billingProfileId,
-                    billingPolicies ?? new ChangeTrackingDictionary<string, string>(),
-                    billingProfileDisplayName,
-                    billingProfileName,
-                    consumptionCostCenter,
-                    customerId,
-                    customerDisplayName,
-                    default,
-                    displayName,
-                    enrollmentAccountId,
-                    enrollmentAccountDisplayName,
-                    subscriptionEnrollmentAccountStatus is null ? default : new EnrollmentAccountSubscriptionDetails(default, subscriptionEnrollmentAccountStatus, default),
-                    invoiceSectionId,
-                    invoiceSectionDisplayName,
-                    invoiceSectionName,
-                    lastMonthCharges,
-                    monthToDateCharges,
-                    nextBillingCycleBillingFrequency is null ? default : new NextBillingCycleDetails(nextBillingCycleBillingFrequency, default),
-                    offerId,
-                    productCategory,
-                    productType,
-                    productTypeId,
-                    purchaseOn,
-                    quantity,
-                    reseller,
-                    renewalTermDetails,
-                    skuId,
-                    skuDescription,
-                    default,
-                    default,
-                    termDuration,
-                    default,
-                    default,
-                    default,
-                    status,
-                    default,
-                    default,
-                    subscriptionId,
-                    (suspensionReasons ?? new ChangeTrackingList<string>()).ToList(),
-                    default,
-                    default,
-                    default),
+            return new BillingSubscriptionAliasData(autoRenew is null && billingFrequency is null && billingProfileId is null && billingPolicies is null && billingProfileDisplayName is null && billingProfileName is null && consumptionCostCenter is null && customerId is null && customerDisplayName is null && displayName is null && enrollmentAccountId is null && enrollmentAccountDisplayName is null && subscriptionEnrollmentAccountStatus is null && invoiceSectionId is null && invoiceSectionDisplayName is null && invoiceSectionName is null && lastMonthCharges is null && monthToDateCharges is null && nextBillingCycleBillingFrequency is null && offerId is null && productCategory is null && productType is null && productTypeId is null && purchaseOn is null && quantity is null && reseller is null && renewalTermDetails is null && skuId is null && skuDescription is null && termDuration is null && status is null && subscriptionId is null && suspensionReasons is null ? default : new BillingSubscriptionAliasProperties(
+                autoRenew,
                 default,
-                default);
+                default,
+                billingFrequency,
+                billingProfileId,
+                billingPolicies ?? new ChangeTrackingDictionary<string, string>(),
+                billingProfileDisplayName,
+                billingProfileName,
+                consumptionCostCenter,
+                customerId,
+                customerDisplayName,
+                default,
+                displayName,
+                enrollmentAccountId,
+                enrollmentAccountDisplayName,
+                subscriptionEnrollmentAccountStatus is null ? default : new EnrollmentAccountSubscriptionDetails(default, subscriptionEnrollmentAccountStatus, default),
+                invoiceSectionId,
+                invoiceSectionDisplayName,
+                invoiceSectionName,
+                lastMonthCharges,
+                monthToDateCharges,
+                nextBillingCycleBillingFrequency is null ? default : new NextBillingCycleDetails(nextBillingCycleBillingFrequency, default),
+                offerId,
+                productCategory,
+                productType,
+                productTypeId,
+                purchaseOn,
+                quantity,
+                reseller,
+                renewalTermDetails,
+                skuId,
+                skuDescription,
+                default,
+                default,
+                termDuration,
+                default,
+                default,
+                default,
+                status,
+                default,
+                default,
+                subscriptionId,
+                (suspensionReasons ?? new ChangeTrackingList<string>()).ToList(),
+                default,
+                default,
+                default), name, default, default);
         }
 
         /// <summary> The billing properties of a subscription. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The ID that uniquely identifies a subscription. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="autoRenew"> Indicates whether auto renewal is turned on or off for a product. </param>
         /// <param name="beneficiaryTenantId"></param>
         /// <param name="billingFrequency"> The billing frequency in ISO8601 format of product in the subscription. Example: P1M, P3M, P1Y. </param>
@@ -3411,59 +3113,164 @@ namespace Azure.ResourceManager.Billing.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static BillingSubscriptionData BillingSubscriptionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, BillingSubscriptionAutoRenewState? autoRenew, string beneficiaryTenantId, string billingFrequency, ResourceIdentifier billingProfileId, IReadOnlyDictionary<string, string> billingPolicies, string billingProfileDisplayName, string billingProfileName, string consumptionCostCenter, string customerId, string customerDisplayName, string displayName, string enrollmentAccountId, string enrollmentAccountDisplayName, ResourceIdentifier invoiceSectionId, string invoiceSectionDisplayName, string invoiceSectionName, BillingAmount lastMonthCharges, BillingAmount monthToDateCharges, string nextBillingCycleBillingFrequency, string offerId, string productCategory, string productType, string productTypeId, DateTimeOffset? purchaseOn, long? quantity, CreatedSubscriptionReseller reseller, SubscriptionRenewalTermDetails renewalTermDetails, string skuDescription, string skuId, BillingSubscriptionStatus? status, string subscriptionId, IEnumerable<string> suspensionReasons, TimeSpan? termDuration, DateTimeOffset? termStartOn, DateTimeOffset? termEndOn, SubscriptionEnrollmentAccountStatus? subscriptionEnrollmentAccountStatus, DateTimeOffset? enrollmentAccountStartOn)
         {
-            return new BillingSubscriptionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                autoRenew is null && billingFrequency is null && billingProfileId is null && billingPolicies is null && billingProfileDisplayName is null && billingProfileName is null && consumptionCostCenter is null && customerId is null && customerDisplayName is null && displayName is null && enrollmentAccountId is null && enrollmentAccountDisplayName is null && subscriptionEnrollmentAccountStatus is null && invoiceSectionId is null && invoiceSectionDisplayName is null && invoiceSectionName is null && lastMonthCharges is null && monthToDateCharges is null && nextBillingCycleBillingFrequency is null && offerId is null && productCategory is null && productType is null && productTypeId is null && purchaseOn is null && quantity is null && reseller is null && renewalTermDetails is null && skuId is null && skuDescription is null && termDuration is null && status is null && subscriptionId is null && suspensionReasons is null ? default : new BillingSubscriptionProperties(
-                    autoRenew,
-                    default,
-                    default,
-                    billingFrequency,
-                    billingProfileId,
-                    billingPolicies ?? new ChangeTrackingDictionary<string, string>(),
-                    billingProfileDisplayName,
-                    billingProfileName,
-                    consumptionCostCenter,
-                    customerId,
-                    customerDisplayName,
-                    default,
-                    displayName,
-                    enrollmentAccountId,
-                    enrollmentAccountDisplayName,
-                    subscriptionEnrollmentAccountStatus is null ? default : new EnrollmentAccountSubscriptionDetails(default, subscriptionEnrollmentAccountStatus, default),
-                    invoiceSectionId,
-                    invoiceSectionDisplayName,
-                    invoiceSectionName,
-                    lastMonthCharges,
-                    monthToDateCharges,
-                    nextBillingCycleBillingFrequency is null ? default : new NextBillingCycleDetails(nextBillingCycleBillingFrequency, default),
-                    offerId,
-                    productCategory,
-                    productType,
-                    productTypeId,
-                    purchaseOn,
-                    quantity,
-                    reseller,
-                    renewalTermDetails,
-                    skuId,
-                    skuDescription,
-                    default,
-                    default,
-                    termDuration,
-                    default,
-                    default,
-                    default,
-                    status,
-                    default,
-                    default,
-                    subscriptionId,
-                    (suspensionReasons ?? new ChangeTrackingList<string>()).ToList(),
-                    default,
-                    default),
+            return new BillingSubscriptionData(autoRenew is null && billingFrequency is null && billingProfileId is null && billingPolicies is null && billingProfileDisplayName is null && billingProfileName is null && consumptionCostCenter is null && customerId is null && customerDisplayName is null && displayName is null && enrollmentAccountId is null && enrollmentAccountDisplayName is null && subscriptionEnrollmentAccountStatus is null && invoiceSectionId is null && invoiceSectionDisplayName is null && invoiceSectionName is null && lastMonthCharges is null && monthToDateCharges is null && nextBillingCycleBillingFrequency is null && offerId is null && productCategory is null && productType is null && productTypeId is null && purchaseOn is null && quantity is null && reseller is null && renewalTermDetails is null && skuId is null && skuDescription is null && termDuration is null && status is null && subscriptionId is null && suspensionReasons is null ? default : new BillingSubscriptionProperties(
+                autoRenew,
                 default,
-                default);
+                default,
+                billingFrequency,
+                billingProfileId,
+                billingPolicies ?? new ChangeTrackingDictionary<string, string>(),
+                billingProfileDisplayName,
+                billingProfileName,
+                consumptionCostCenter,
+                customerId,
+                customerDisplayName,
+                default,
+                displayName,
+                enrollmentAccountId,
+                enrollmentAccountDisplayName,
+                subscriptionEnrollmentAccountStatus is null ? default : new EnrollmentAccountSubscriptionDetails(default, subscriptionEnrollmentAccountStatus, default),
+                invoiceSectionId,
+                invoiceSectionDisplayName,
+                invoiceSectionName,
+                lastMonthCharges,
+                monthToDateCharges,
+                nextBillingCycleBillingFrequency is null ? default : new NextBillingCycleDetails(nextBillingCycleBillingFrequency, default),
+                offerId,
+                productCategory,
+                productType,
+                productTypeId,
+                purchaseOn,
+                quantity,
+                reseller,
+                renewalTermDetails,
+                skuId,
+                skuDescription,
+                default,
+                default,
+                termDuration,
+                default,
+                default,
+                default,
+                status,
+                default,
+                default,
+                subscriptionId,
+                (suspensionReasons ?? new ChangeTrackingList<string>()).ToList(),
+                default,
+                default), name, default, default);
+        }
+
+        /// <summary> An agreement. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The ID that uniquely identifies an agreement. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> An agreement. </param>
+        /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
+        /// <returns> A new <see cref="Billing.BillingAgreementData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static BillingAgreementData BillingAgreementData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, BillingAgreementProperties properties, IDictionary<string, string> tags)
+        {
+            return new BillingAgreementData(properties, name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
+        /// <summary> An associated tenant. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The ID that uniquely identifies a tenant. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> An associated tenant. </param>
+        /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
+        /// <returns> A new <see cref="Billing.BillingAssociatedTenantData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static BillingAssociatedTenantData BillingAssociatedTenantData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, BillingAssociatedTenantProperties properties, IDictionary<string, string> tags)
+        {
+            return new BillingAssociatedTenantData(properties, name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
+        /// <summary> The Available Credit or Payment on Account Balance. The credit balance can be used to settle due or past due invoices. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The Available Credit or Payment on Account Balance. The credit balance can be used to settle due or past due invoices. </param>
+        /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
+        /// <returns> A new <see cref="Models.BillingAvailableBalanceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static BillingAvailableBalanceData BillingAvailableBalanceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, BillingAvailableBalanceProperties properties, IDictionary<string, string> tags)
+        {
+            return new BillingAvailableBalanceData(properties, tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
+        /// <summary> A billing account. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The ID that uniquely identifies a billing account. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> A billing account. </param>
+        /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
+        /// <returns> A new <see cref="Billing.BillingAccountData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static BillingAccountData BillingAccountData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, BillingAccountProperties properties, IDictionary<string, string> tags)
+        {
+            return new BillingAccountData(properties, name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
+        /// <summary> A billing profile. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The ID that uniquely identifies a billing profile. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> A billing profile. </param>
+        /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
+        /// <returns> A new <see cref="Billing.BillingProfileData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static BillingProfileData BillingProfileData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, BillingProfileProperties properties, IDictionary<string, string> tags)
+        {
+            return new BillingProfileData(properties, name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
+        /// <summary> A billing property. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> A billing property. </param>
+        /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
+        /// <returns> A new <see cref="Billing.BillingPropertyData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static BillingPropertyData BillingPropertyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, BillingPropertyProperties properties, IDictionary<string, string> tags)
+        {
+            return new BillingPropertyData(properties, name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
+        /// <summary> A request submitted by a user to manage billing. Users with an owner role on the scope can approve or decline these requests. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The ID that uniquely identifies a billing request. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> A request submitted by a user to manage billing. Users with an owner role on the scope can approve or decline these requests. </param>
+        /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
+        /// <returns> A new <see cref="Billing.BillingRequestData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static BillingRequestData BillingRequestData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, BillingRequestProperties properties, IDictionary<string, string> tags)
+        {
+            return new BillingRequestData(properties, name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
+        /// <summary> The properties of the billing role assignment. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The ID that uniquely identifies a role assignment. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The properties of the billing role assignment. </param>
+        /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
+        /// <returns> A new <see cref="Billing.BillingRoleAssignmentData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static BillingRoleAssignmentData BillingRoleAssignmentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, BillingRoleAssignmentProperties properties, IDictionary<string, string> tags)
+        {
+            return new BillingRoleAssignmentData(properties, name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> Paged collection of BillingRoleAssignment items. </summary>
@@ -3476,11 +3283,25 @@ namespace Azure.ResourceManager.Billing.Models
             return new BillingRoleAssignmentListResult((value ?? new ChangeTrackingList<BillingRoleAssignmentData>()).ToList(), nextLink, default);
         }
 
+        /// <summary> The properties of a role definition. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The ID that uniquely identifies a role definition. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The properties of a role definition. </param>
+        /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
+        /// <returns> A new <see cref="Billing.BillingRoleDefinitionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static BillingRoleDefinitionData BillingRoleDefinitionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, BillingRoleDefinitionProperties properties, IDictionary<string, string> tags)
+        {
+            return new BillingRoleDefinitionData(properties, name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
         /// <summary> Savings plan order. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Order ID of the savings plan. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="skuName"> Name of the SKU to be applied. </param>
         /// <param name="displayName"> Display name. </param>
         /// <param name="provisioningState"> The provisioning state of the savings plan, e.g. Succeeded. </param>
@@ -3501,37 +3322,29 @@ namespace Azure.ResourceManager.Billing.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static SavingsPlanOrderModelData SavingsPlanOrderModelData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string skuName, string displayName, string provisioningState, string billingScopeId, ResourceIdentifier billingProfileId, ResourceIdentifier customerId, ResourceIdentifier billingAccountId, BillingSavingsPlanTerm? term, BillingPlan? billingPlan, DateTimeOffset? benefitStartOn, DateTimeOffset? expiryOn, BillingPlanInformation planInformation, IEnumerable<string> savingsPlans, ExtendedStatusInfo extendedStatusInfo, string productCode, IDictionary<string, string> tags)
         {
-            return new SavingsPlanOrderModelData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                displayName is null && provisioningState is null && billingScopeId is null && billingProfileId is null && customerId is null && billingAccountId is null && term is null && billingPlan is null && expiryOn is null && planInformation is null && savingsPlans is null && extendedStatusInfo is null && productCode is null ? default : new SavingsPlanOrderModelProperties(
-                    displayName,
-                    provisioningState,
-                    billingScopeId,
-                    billingProfileId,
-                    customerId,
-                    billingAccountId,
-                    term,
-                    billingPlan,
-                    default,
-                    expiryOn,
-                    planInformation,
-                    (savingsPlans ?? new ChangeTrackingList<string>()).ToList(),
-                    extendedStatusInfo,
-                    productCode,
-                    default),
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                skuName is null ? default : new BillingSku(skuName, default),
-                default);
+            return new SavingsPlanOrderModelData(displayName is null && provisioningState is null && billingScopeId is null && billingProfileId is null && customerId is null && billingAccountId is null && term is null && billingPlan is null && expiryOn is null && planInformation is null && savingsPlans is null && extendedStatusInfo is null && productCode is null ? default : new SavingsPlanOrderModelProperties(
+                displayName,
+                provisioningState,
+                billingScopeId,
+                billingProfileId,
+                customerId,
+                billingAccountId,
+                term,
+                billingPlan,
+                default,
+                expiryOn,
+                planInformation,
+                (savingsPlans ?? new ChangeTrackingList<string>()).ToList(),
+                extendedStatusInfo,
+                productCode,
+                default), name, tags ?? new ChangeTrackingDictionary<string, string>(), skuName is null ? default : new BillingSku(skuName, default), default);
         }
 
         /// <summary> Savings plan. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> ID of the savings plan. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="skuName"> Name of the SKU to be applied. </param>
         /// <param name="displayName"> Display name. </param>
         /// <param name="provisioningState"> The provisioning state of the resource during a long-running operation. </param>
@@ -3562,47 +3375,39 @@ namespace Azure.ResourceManager.Billing.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static BillingSavingsPlanModelData BillingSavingsPlanModelData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string skuName, string displayName, BillingProvisioningState? provisioningState, string displayProvisioningState, string userFriendlyAppliedScopeType, string billingScopeId, ResourceIdentifier billingProfileId, ResourceIdentifier customerId, ResourceIdentifier billingAccountId, BillingSavingsPlanTerm? term, bool? isRenewed, string renewSource, string renewDestination, BillingPurchaseProperties renewPurchaseProperties, BillingPlan? billingPlan, BillingAppliedScopeType? appliedScopeType, BillingAppliedScopeProperties appliedScopeProperties, BillingBenefitCommitment commitment, DateTimeOffset? effectiveOn, DateTimeOffset? benefitStartOn, DateTimeOffset? expiryOn, DateTimeOffset? purchaseOn, SavingsPlanUtilization utilization, ExtendedStatusInfo extendedStatusInfo, string productCode, IDictionary<string, string> tags)
         {
-            return new BillingSavingsPlanModelData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                displayName is null && provisioningState is null && displayProvisioningState is null && userFriendlyAppliedScopeType is null && billingScopeId is null && billingProfileId is null && customerId is null && billingAccountId is null && term is null && isRenewed is null && renewSource is null && renewDestination is null && renewPurchaseProperties is null && billingPlan is null && appliedScopeType is null && appliedScopeProperties is null && commitment is null && effectiveOn is null && expiryOn is null && purchaseOn is null && utilization is null && extendedStatusInfo is null && productCode is null ? default : new SavingsPlanModelProperties(
-                    displayName,
-                    provisioningState,
-                    displayProvisioningState,
-                    userFriendlyAppliedScopeType,
-                    billingScopeId,
-                    billingProfileId,
-                    customerId,
-                    billingAccountId,
-                    term,
-                    isRenewed,
-                    renewSource,
-                    renewDestination,
-                    renewPurchaseProperties is null ? default : new BillingRenewProperties(renewPurchaseProperties, default),
-                    billingPlan,
-                    appliedScopeType,
-                    appliedScopeProperties,
-                    commitment,
-                    effectiveOn,
-                    default,
-                    expiryOn,
-                    purchaseOn,
-                    utilization,
-                    extendedStatusInfo,
-                    productCode,
-                    default),
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                skuName is null ? default : new BillingSku(skuName, default),
-                default);
+            return new BillingSavingsPlanModelData(displayName is null && provisioningState is null && displayProvisioningState is null && userFriendlyAppliedScopeType is null && billingScopeId is null && billingProfileId is null && customerId is null && billingAccountId is null && term is null && isRenewed is null && renewSource is null && renewDestination is null && renewPurchaseProperties is null && billingPlan is null && appliedScopeType is null && appliedScopeProperties is null && commitment is null && effectiveOn is null && expiryOn is null && purchaseOn is null && utilization is null && extendedStatusInfo is null && productCode is null ? default : new SavingsPlanModelProperties(
+                displayName,
+                provisioningState,
+                displayProvisioningState,
+                userFriendlyAppliedScopeType,
+                billingScopeId,
+                billingProfileId,
+                customerId,
+                billingAccountId,
+                term,
+                isRenewed,
+                renewSource,
+                renewDestination,
+                renewPurchaseProperties is null ? default : new BillingRenewProperties(renewPurchaseProperties, default),
+                billingPlan,
+                appliedScopeType,
+                appliedScopeProperties,
+                commitment,
+                effectiveOn,
+                default,
+                expiryOn,
+                purchaseOn,
+                utilization,
+                extendedStatusInfo,
+                productCode,
+                default), name, tags ?? new ChangeTrackingDictionary<string, string>(), skuName is null ? default : new BillingSku(skuName, default), default);
         }
 
         /// <summary> The billing properties of a subscription. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The ID that uniquely identifies a subscription. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="autoRenew"> Indicates whether auto renewal is turned on or off for a product. </param>
         /// <param name="subscriptionBeneficiaryTenantId"></param>
         /// <param name="beneficiary"> The beneficiary of the billing subscription. </param>
@@ -3653,66 +3458,59 @@ namespace Azure.ResourceManager.Billing.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static BillingSubscriptionData BillingSubscriptionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, BillingSubscriptionAutoRenewState? autoRenew, Guid? subscriptionBeneficiaryTenantId, BillingBeneficiary beneficiary, string billingFrequency, ResourceIdentifier billingProfileId, IReadOnlyDictionary<string, string> billingPolicies, string billingProfileDisplayName, string billingProfileName, string consumptionCostCenter, string subscriptionCustomerId, string customerDisplayName, string customerName, string displayName, string enrollmentAccountId, string enrollmentAccountDisplayName, ResourceIdentifier invoiceSectionId, string invoiceSectionDisplayName, string invoiceSectionName, BillingAmount lastMonthCharges, BillingAmount monthToDateCharges, string nextBillingCycleBillingFrequency, string offerId, string productCategory, string productType, string productTypeId, DateTimeOffset? purchaseOn, long? quantity, CreatedSubscriptionReseller reseller, SubscriptionRenewalTermDetails renewalTermDetails, string skuId, string skuDescription, BillingSystemOverrides systemOverrides, Uri resourceUri, TimeSpan? termDuration, DateTimeOffset? termStartOn, DateTimeOffset? termEndOn, Guid? provisioningTenantId, BillingSubscriptionStatus? status, BillingSubscriptionOperationStatus? operationStatus, BillingProvisioningState? provisioningState, string subscriptionId, IEnumerable<string> suspensionReasons, IEnumerable<BillingSubscriptionStatusDetails> suspensionReasonDetails, DateTimeOffset? enrollmentAccountStartOn, SubscriptionEnrollmentAccountStatus? subscriptionEnrollmentAccountStatus, IDictionary<string, string> tags)
         {
-            return new BillingSubscriptionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                autoRenew is null && beneficiary is null && billingFrequency is null && billingProfileId is null && billingPolicies is null && billingProfileDisplayName is null && billingProfileName is null && consumptionCostCenter is null && customerDisplayName is null && customerName is null && displayName is null && enrollmentAccountId is null && enrollmentAccountDisplayName is null && subscriptionEnrollmentAccountStatus is null && invoiceSectionId is null && invoiceSectionDisplayName is null && invoiceSectionName is null && lastMonthCharges is null && monthToDateCharges is null && nextBillingCycleBillingFrequency is null && offerId is null && productCategory is null && productType is null && productTypeId is null && purchaseOn is null && quantity is null && reseller is null && renewalTermDetails is null && skuId is null && skuDescription is null && systemOverrides is null && resourceUri is null && termDuration is null && provisioningTenantId is null && status is null && operationStatus is null && provisioningState is null && subscriptionId is null && suspensionReasons is null && suspensionReasonDetails is null ? default : new BillingSubscriptionProperties(
-                    autoRenew,
-                    default,
-                    beneficiary,
-                    billingFrequency,
-                    billingProfileId,
-                    billingPolicies ?? new ChangeTrackingDictionary<string, string>(),
-                    billingProfileDisplayName,
-                    billingProfileName,
-                    consumptionCostCenter,
-                    default,
-                    customerDisplayName,
-                    customerName,
-                    displayName,
-                    enrollmentAccountId,
-                    enrollmentAccountDisplayName,
-                    subscriptionEnrollmentAccountStatus is null ? default : new EnrollmentAccountSubscriptionDetails(default, subscriptionEnrollmentAccountStatus, default),
-                    invoiceSectionId,
-                    invoiceSectionDisplayName,
-                    invoiceSectionName,
-                    lastMonthCharges,
-                    monthToDateCharges,
-                    nextBillingCycleBillingFrequency is null ? default : new NextBillingCycleDetails(nextBillingCycleBillingFrequency, default),
-                    offerId,
-                    productCategory,
-                    productType,
-                    productTypeId,
-                    purchaseOn,
-                    quantity,
-                    reseller,
-                    renewalTermDetails,
-                    skuId,
-                    skuDescription,
-                    systemOverrides,
-                    resourceUri,
-                    termDuration,
-                    default,
-                    default,
-                    provisioningTenantId,
-                    status,
-                    operationStatus,
-                    provisioningState,
-                    subscriptionId,
-                    (suspensionReasons ?? new ChangeTrackingList<string>()).ToList(),
-                    (suspensionReasonDetails ?? new ChangeTrackingList<BillingSubscriptionStatusDetails>()).ToList(),
-                    default),
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new BillingSubscriptionData(autoRenew is null && beneficiary is null && billingFrequency is null && billingProfileId is null && billingPolicies is null && billingProfileDisplayName is null && billingProfileName is null && consumptionCostCenter is null && customerDisplayName is null && customerName is null && displayName is null && enrollmentAccountId is null && enrollmentAccountDisplayName is null && subscriptionEnrollmentAccountStatus is null && invoiceSectionId is null && invoiceSectionDisplayName is null && invoiceSectionName is null && lastMonthCharges is null && monthToDateCharges is null && nextBillingCycleBillingFrequency is null && offerId is null && productCategory is null && productType is null && productTypeId is null && purchaseOn is null && quantity is null && reseller is null && renewalTermDetails is null && skuId is null && skuDescription is null && systemOverrides is null && resourceUri is null && termDuration is null && provisioningTenantId is null && status is null && operationStatus is null && provisioningState is null && subscriptionId is null && suspensionReasons is null && suspensionReasonDetails is null ? default : new BillingSubscriptionProperties(
+                autoRenew,
+                default,
+                beneficiary,
+                billingFrequency,
+                billingProfileId,
+                billingPolicies ?? new ChangeTrackingDictionary<string, string>(),
+                billingProfileDisplayName,
+                billingProfileName,
+                consumptionCostCenter,
+                default,
+                customerDisplayName,
+                customerName,
+                displayName,
+                enrollmentAccountId,
+                enrollmentAccountDisplayName,
+                subscriptionEnrollmentAccountStatus is null ? default : new EnrollmentAccountSubscriptionDetails(default, subscriptionEnrollmentAccountStatus, default),
+                invoiceSectionId,
+                invoiceSectionDisplayName,
+                invoiceSectionName,
+                lastMonthCharges,
+                monthToDateCharges,
+                nextBillingCycleBillingFrequency is null ? default : new NextBillingCycleDetails(nextBillingCycleBillingFrequency, default),
+                offerId,
+                productCategory,
+                productType,
+                productTypeId,
+                purchaseOn,
+                quantity,
+                reseller,
+                renewalTermDetails,
+                skuId,
+                skuDescription,
+                systemOverrides,
+                resourceUri,
+                termDuration,
+                default,
+                default,
+                provisioningTenantId,
+                status,
+                operationStatus,
+                provisioningState,
+                subscriptionId,
+                (suspensionReasons ?? new ChangeTrackingList<string>()).ToList(),
+                (suspensionReasonDetails ?? new ChangeTrackingList<BillingSubscriptionStatusDetails>()).ToList(),
+                default), name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> A billing subscription alias. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The ID that uniquely identifies a subscription alias. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="autoRenew"> Indicates whether auto renewal is turned on or off for a product. </param>
         /// <param name="subscriptionAliasBeneficiaryTenantId"></param>
         /// <param name="beneficiary"> The beneficiary of the billing subscription. </param>
@@ -3764,60 +3562,53 @@ namespace Azure.ResourceManager.Billing.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static BillingSubscriptionAliasData BillingSubscriptionAliasData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, BillingSubscriptionAutoRenewState? autoRenew, Guid? subscriptionAliasBeneficiaryTenantId, BillingBeneficiary beneficiary, string billingFrequency, ResourceIdentifier billingProfileId, IReadOnlyDictionary<string, string> billingPolicies, string billingProfileDisplayName, string billingProfileName, string consumptionCostCenter, string subscriptionAliasCustomerId, string customerDisplayName, string customerName, string displayName, string enrollmentAccountId, string enrollmentAccountDisplayName, ResourceIdentifier invoiceSectionId, string invoiceSectionDisplayName, string invoiceSectionName, BillingAmount lastMonthCharges, BillingAmount monthToDateCharges, string nextBillingCycleBillingFrequency, string offerId, string productCategory, string productType, string productTypeId, DateTimeOffset? purchaseOn, long? quantity, CreatedSubscriptionReseller reseller, SubscriptionRenewalTermDetails renewalTermDetails, string skuId, string skuDescription, BillingSystemOverrides systemOverrides, Uri resourceUri, TimeSpan? termDuration, DateTimeOffset? termStartOn, DateTimeOffset? termEndOn, Guid? provisioningTenantId, BillingSubscriptionStatus? status, BillingSubscriptionOperationStatus? operationStatus, BillingProvisioningState? provisioningState, string subscriptionId, IEnumerable<string> suspensionReasons, IEnumerable<BillingSubscriptionStatusDetails> suspensionReasonDetails, DateTimeOffset? enrollmentAccountStartOn, SubscriptionEnrollmentAccountStatus? subscriptionEnrollmentAccountStatus, string subscriptionAliasSubscriptionId, IDictionary<string, string> tags)
         {
-            return new BillingSubscriptionAliasData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                autoRenew is null && beneficiary is null && billingFrequency is null && billingProfileId is null && billingPolicies is null && billingProfileDisplayName is null && billingProfileName is null && consumptionCostCenter is null && customerDisplayName is null && customerName is null && displayName is null && enrollmentAccountId is null && enrollmentAccountDisplayName is null && subscriptionEnrollmentAccountStatus is null && invoiceSectionId is null && invoiceSectionDisplayName is null && invoiceSectionName is null && lastMonthCharges is null && monthToDateCharges is null && nextBillingCycleBillingFrequency is null && offerId is null && productCategory is null && productType is null && productTypeId is null && purchaseOn is null && quantity is null && reseller is null && renewalTermDetails is null && skuId is null && skuDescription is null && systemOverrides is null && resourceUri is null && termDuration is null && provisioningTenantId is null && status is null && operationStatus is null && provisioningState is null && subscriptionId is null && suspensionReasons is null && suspensionReasonDetails is null && subscriptionAliasSubscriptionId is null ? default : new BillingSubscriptionAliasProperties(
-                    autoRenew,
-                    default,
-                    beneficiary,
-                    billingFrequency,
-                    billingProfileId,
-                    billingPolicies ?? new ChangeTrackingDictionary<string, string>(),
-                    billingProfileDisplayName,
-                    billingProfileName,
-                    consumptionCostCenter,
-                    default,
-                    customerDisplayName,
-                    customerName,
-                    displayName,
-                    enrollmentAccountId,
-                    enrollmentAccountDisplayName,
-                    subscriptionEnrollmentAccountStatus is null ? default : new EnrollmentAccountSubscriptionDetails(default, subscriptionEnrollmentAccountStatus, default),
-                    invoiceSectionId,
-                    invoiceSectionDisplayName,
-                    invoiceSectionName,
-                    lastMonthCharges,
-                    monthToDateCharges,
-                    nextBillingCycleBillingFrequency is null ? default : new NextBillingCycleDetails(nextBillingCycleBillingFrequency, default),
-                    offerId,
-                    productCategory,
-                    productType,
-                    productTypeId,
-                    purchaseOn,
-                    quantity,
-                    reseller,
-                    renewalTermDetails,
-                    skuId,
-                    skuDescription,
-                    systemOverrides,
-                    resourceUri,
-                    termDuration,
-                    default,
-                    default,
-                    provisioningTenantId,
-                    status,
-                    operationStatus,
-                    provisioningState,
-                    subscriptionId,
-                    (suspensionReasons ?? new ChangeTrackingList<string>()).ToList(),
-                    (suspensionReasonDetails ?? new ChangeTrackingList<BillingSubscriptionStatusDetails>()).ToList(),
-                    default,
-                    subscriptionAliasSubscriptionId),
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new BillingSubscriptionAliasData(autoRenew is null && beneficiary is null && billingFrequency is null && billingProfileId is null && billingPolicies is null && billingProfileDisplayName is null && billingProfileName is null && consumptionCostCenter is null && customerDisplayName is null && customerName is null && displayName is null && enrollmentAccountId is null && enrollmentAccountDisplayName is null && subscriptionEnrollmentAccountStatus is null && invoiceSectionId is null && invoiceSectionDisplayName is null && invoiceSectionName is null && lastMonthCharges is null && monthToDateCharges is null && nextBillingCycleBillingFrequency is null && offerId is null && productCategory is null && productType is null && productTypeId is null && purchaseOn is null && quantity is null && reseller is null && renewalTermDetails is null && skuId is null && skuDescription is null && systemOverrides is null && resourceUri is null && termDuration is null && provisioningTenantId is null && status is null && operationStatus is null && provisioningState is null && subscriptionId is null && suspensionReasons is null && suspensionReasonDetails is null && subscriptionAliasSubscriptionId is null ? default : new BillingSubscriptionAliasProperties(
+                autoRenew,
+                default,
+                beneficiary,
+                billingFrequency,
+                billingProfileId,
+                billingPolicies ?? new ChangeTrackingDictionary<string, string>(),
+                billingProfileDisplayName,
+                billingProfileName,
+                consumptionCostCenter,
+                default,
+                customerDisplayName,
+                customerName,
+                displayName,
+                enrollmentAccountId,
+                enrollmentAccountDisplayName,
+                subscriptionEnrollmentAccountStatus is null ? default : new EnrollmentAccountSubscriptionDetails(default, subscriptionEnrollmentAccountStatus, default),
+                invoiceSectionId,
+                invoiceSectionDisplayName,
+                invoiceSectionName,
+                lastMonthCharges,
+                monthToDateCharges,
+                nextBillingCycleBillingFrequency is null ? default : new NextBillingCycleDetails(nextBillingCycleBillingFrequency, default),
+                offerId,
+                productCategory,
+                productType,
+                productTypeId,
+                purchaseOn,
+                quantity,
+                reseller,
+                renewalTermDetails,
+                skuId,
+                skuDescription,
+                systemOverrides,
+                resourceUri,
+                termDuration,
+                default,
+                default,
+                provisioningTenantId,
+                status,
+                operationStatus,
+                provisioningState,
+                subscriptionId,
+                (suspensionReasons ?? new ChangeTrackingList<string>()).ToList(),
+                (suspensionReasonDetails ?? new ChangeTrackingList<BillingSubscriptionStatusDetails>()).ToList(),
+                default,
+                subscriptionAliasSubscriptionId), name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> The billing properties of a subscription. </summary>
@@ -3930,11 +3721,217 @@ namespace Azure.ResourceManager.Billing.Models
                 default);
         }
 
+        /// <summary> A partner's customer. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The ID that uniquely identifies a customer. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> A partner's customer. </param>
+        /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
+        /// <returns> A new <see cref="Billing.BillingCustomerData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static BillingCustomerData BillingCustomerData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, BillingCustomerProperties properties, IDictionary<string, string> tags)
+        {
+            return new BillingCustomerData(properties, name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
+        /// <summary> Optional grouping of enrollment accounts to segment costs into logical groupings and set budgets. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the department. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Optional grouping of enrollment accounts to segment costs into logical groupings and set budgets. </param>
+        /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
+        /// <returns> A new <see cref="Billing.BillingDepartmentData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static BillingDepartmentData BillingDepartmentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, BillingDepartmentProperties properties, IDictionary<string, string> tags)
+        {
+            return new BillingDepartmentData(properties, name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
+        /// <summary> It is an organizational hierarchy within a billing account to administer and manage azure costs. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the enrollment account. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> It is an organizational hierarchy within a billing account to administer and manage azure costs. </param>
+        /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
+        /// <returns> A new <see cref="Billing.BillingEnrollmentAccountData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static BillingEnrollmentAccountData BillingEnrollmentAccountData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, BillingEnrollmentAccountProperties properties, IDictionary<string, string> tags)
+        {
+            return new BillingEnrollmentAccountData(properties, name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
+        /// <summary> An invoice. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The ID that uniquely identifies an invoice. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> An invoice. </param>
+        /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
+        /// <returns> A new <see cref="Billing.BillingInvoiceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static BillingInvoiceData BillingInvoiceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, BillingInvoiceProperties properties, IDictionary<string, string> tags)
+        {
+            return new BillingInvoiceData(properties, name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
+        /// <summary> An invoice section. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The ID that uniquely identifies an invoice section. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> An invoice section. </param>
+        /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
+        /// <returns> A new <see cref="Billing.BillingInvoiceSectionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static BillingInvoiceSectionData BillingInvoiceSectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, BillingInvoiceSectionProperties properties, IDictionary<string, string> tags)
+        {
+            return new BillingInvoiceSectionData(properties, name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
+        /// <summary> A payment method link. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The ID that uniquely identifies a payment method. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="accountHolderName"> The account holder name for the payment method. This is only supported for payment methods with family CreditCard. </param>
+        /// <param name="displayName"> The display name of the payment method. </param>
+        /// <param name="expiration"> The expiration month and year of the payment method. This is only supported for payment methods with family CreditCard. </param>
+        /// <param name="family"> The family of payment method. </param>
+        /// <param name="lastFourDigits"> Last four digits of payment method. </param>
+        /// <param name="logos"> The list of logos for the payment method. </param>
+        /// <param name="paymentMethod"> Projection of a payment method. Will not be returned in this or future versions. </param>
+        /// <param name="paymentMethodId"> Id of payment method. Example: /providers/Microsoft.Billing/paymentMethods/ABCDABCDABC0. </param>
+        /// <param name="paymentMethodType"> The type of payment method. </param>
+        /// <param name="status"> Status of the payment method. </param>
+        /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
+        /// <returns> A new <see cref="Billing.BillingPaymentMethodLinkData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static BillingPaymentMethodLinkData BillingPaymentMethodLinkData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string accountHolderName, string displayName, string expiration, PaymentMethodFamily? family, string lastFourDigits, IEnumerable<PaymentMethodLogo> logos, PaymentMethodProjectionProperties paymentMethod, ResourceIdentifier paymentMethodId, string paymentMethodType, PaymentMethodStatus? status, IDictionary<string, string> tags)
+        {
+            return new BillingPaymentMethodLinkData(accountHolderName is null && displayName is null && expiration is null && family is null && lastFourDigits is null && logos is null && paymentMethod is null && paymentMethodId is null && paymentMethodType is null && status is null ? default : new PaymentMethodLinkProperties(
+                accountHolderName,
+                displayName,
+                expiration,
+                family,
+                lastFourDigits,
+                (logos ?? new ChangeTrackingList<PaymentMethodLogo>()).ToList(),
+                paymentMethod,
+                paymentMethodId,
+                paymentMethodType,
+                status,
+                default), name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
+        /// <summary> A payment method. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The ID that uniquely identifies a payment method. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="paymentMethodId"> Id of payment method. </param>
+        /// <param name="accountHolderName"> The account holder name for the payment method. This is only supported for payment methods with family CreditCard. </param>
+        /// <param name="displayName"> The display name of the payment method. </param>
+        /// <param name="expiration"> The expiration month and year of the payment method. This is only supported for payment methods with family CreditCard. </param>
+        /// <param name="family"> The family of payment method. </param>
+        /// <param name="lastFourDigits"> Last four digits of payment method. </param>
+        /// <param name="logos"> The list of logos for the payment method. </param>
+        /// <param name="paymentMethodType"> The type of payment method. </param>
+        /// <param name="status"> Status of the payment method. </param>
+        /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
+        /// <returns> A new <see cref="Billing.BillingPaymentMethodData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static BillingPaymentMethodData BillingPaymentMethodData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ResourceIdentifier paymentMethodId, string accountHolderName, string displayName, string expiration, PaymentMethodFamily? family, string lastFourDigits, IEnumerable<PaymentMethodLogo> logos, string paymentMethodType, PaymentMethodStatus? status, IDictionary<string, string> tags)
+        {
+            return new BillingPaymentMethodData(paymentMethodId is null && accountHolderName is null && displayName is null && expiration is null && family is null && lastFourDigits is null && logos is null && paymentMethodType is null && status is null ? default : new PaymentMethodProjectionProperties(
+                paymentMethodId,
+                accountHolderName,
+                displayName,
+                expiration,
+                family,
+                lastFourDigits,
+                (logos ?? new ChangeTrackingList<PaymentMethodLogo>()).ToList(),
+                paymentMethodType,
+                status,
+                default), name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
+        /// <summary> A policy at customer scope. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> A policy at customer scope. </param>
+        /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
+        /// <returns> A new <see cref="Billing.BillingCustomerPolicyData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static BillingCustomerPolicyData BillingCustomerPolicyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, BillingCustomerPolicyProperties properties, IDictionary<string, string> tags)
+        {
+            return new BillingCustomerPolicyData(properties, default, tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
+        /// <summary> A policy at billing profile scope. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> A policy at billing profile scope. </param>
+        /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
+        /// <returns> A new <see cref="Billing.BillingProfilePolicyData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static BillingProfilePolicyData BillingProfilePolicyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, BillingProfilePolicyProperties properties, IDictionary<string, string> tags)
+        {
+            return new BillingProfilePolicyData(properties, name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
+        /// <summary> A policy at billing account scope. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> A policy at billing account scope. </param>
+        /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
+        /// <returns> A new <see cref="Billing.BillingAccountPolicyData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static BillingAccountPolicyData BillingAccountPolicyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, BillingAccountPolicyProperties properties, IDictionary<string, string> tags)
+        {
+            return new BillingAccountPolicyData(properties, name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
+        /// <summary> A policy at subscription scope. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> A policy at subscription scope. </param>
+        /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
+        /// <returns> A new <see cref="Billing.SubscriptionPolicyData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SubscriptionPolicyData SubscriptionPolicyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SubscriptionPolicyProperties properties, IDictionary<string, string> tags)
+        {
+            return new SubscriptionPolicyData(properties, name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
+        /// <summary> A product. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The ID that uniquely identifies a product. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> A product. </param>
+        /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
+        /// <returns> A new <see cref="Billing.BillingProductData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static BillingProductData BillingProductData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, BillingProductProperties properties, IDictionary<string, string> tags)
+        {
+            return new BillingProductData(properties, name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
         /// <summary> The definition of the reservation. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="etag"></param>
@@ -3981,10 +3978,6 @@ namespace Azure.ResourceManager.Billing.Models
         public static BillingReservationData BillingReservationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, int? etag, string skuName, string reservedResourceType, InstanceFlexibility? instanceFlexibility, string displayName, IEnumerable<string> appliedScopes, string appliedScopeType, bool? isArchived, string capabilities, float? quantity, string provisioningState, DateTimeOffset? effectiveOn, DateTimeOffset? benefitStartOn, DateTimeOffset? lastUpdatedOn, DateTimeOffset? expireOn, DateTimeOffset? reservationExpireOn, DateTimeOffset? reviewOn, string skuDescription, ReservationExtendedStatusInfo extendedStatusInfo, ReservationBillingPlan? billingPlan, string displayProvisioningState, string provisioningSubState, DateTimeOffset? purchaseOn, DateTimeOffset? reservationPurchaseOn, ReservationSplitProperties splitProperties, ReservationMergeProperties mergeProperties, ReservationSwapProperties swapProperties, ReservationAppliedScopeProperties appliedScopeProperties, string billingScopeId, bool? isRenewed, string renewSource, string renewDestination, ReservationRenewProperties renewProperties, string term, string userFriendlyAppliedScopeType, string userFriendlyRenewState, string productCode, string trend, IEnumerable<ReservationUtilizationAggregates> aggregates)
         {
             return new BillingReservationData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 reservedResourceType is null && instanceFlexibility is null && displayName is null && appliedScopes is null && appliedScopeType is null && isArchived is null && capabilities is null && quantity is null && provisioningState is null && effectiveOn is null && lastUpdatedOn is null && reviewOn is null && skuDescription is null && extendedStatusInfo is null && billingPlan is null && displayProvisioningState is null && provisioningSubState is null && purchaseOn is null && reservationPurchaseOn is null && splitProperties is null && mergeProperties is null && swapProperties is null && appliedScopeProperties is null && billingScopeId is null && isRenewed is null && renewSource is null && renewDestination is null && renewProperties is null && term is null && userFriendlyAppliedScopeType is null && userFriendlyRenewState is null && trend is null && aggregates is null && productCode is null ? default : new ReservationProperty(
@@ -4031,10 +4024,10 @@ namespace Azure.ResourceManager.Billing.Models
         }
 
         /// <summary> Details of a reservation order being returned. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Order Id of the reservation. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="etag"></param>
         /// <param name="tags"> Tags for this reservation. </param>
         /// <param name="displayName"> Friendly name for user to easily identified the reservation order. </param>
@@ -4060,35 +4053,123 @@ namespace Azure.ResourceManager.Billing.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static BillingReservationOrderData BillingReservationOrderData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, int? etag, IDictionary<string, string> tags, string displayName, string enrollmentId, ResourceIdentifier customerId, ResourceIdentifier billingProfileId, ResourceIdentifier billingAccountId, DateTimeOffset? requestOn, DateTimeOffset? createdOn, DateTimeOffset? expireOn, DateTimeOffset? reservationExpireOn, DateTimeOffset? benefitStartOn, int? originalQuantity, string term, string provisioningState, ReservationBillingPlan? billingPlan, ReservationOrderBillingPlanInformation planInformation, IEnumerable<BillingReservationData> reservations, DateTimeOffset? reviewedOn, ReservationExtendedStatusInfo extendedStatusInfo, string productCode)
         {
-            return new BillingReservationOrderData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                displayName is null && enrollmentId is null && customerId is null && billingProfileId is null && billingAccountId is null && requestOn is null && createdOn is null && originalQuantity is null && term is null && provisioningState is null && billingPlan is null && planInformation is null && reservations is null && reviewedOn is null && extendedStatusInfo is null && productCode is null ? default : new ReservationOrderProperty(
-                    displayName,
-                    enrollmentId,
-                    customerId,
-                    billingProfileId,
-                    billingAccountId,
-                    requestOn,
-                    createdOn,
-                    default,
-                    default,
-                    default,
-                    originalQuantity,
-                    term,
-                    provisioningState,
-                    billingPlan,
-                    planInformation,
-                    (reservations ?? new ChangeTrackingList<BillingReservationData>()).ToList(),
-                    reviewedOn,
-                    extendedStatusInfo,
-                    productCode,
-                    default),
-                etag,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new BillingReservationOrderData(displayName is null && enrollmentId is null && customerId is null && billingProfileId is null && billingAccountId is null && requestOn is null && createdOn is null && originalQuantity is null && term is null && provisioningState is null && billingPlan is null && planInformation is null && reservations is null && reviewedOn is null && extendedStatusInfo is null && productCode is null ? default : new ReservationOrderProperty(
+                displayName,
+                enrollmentId,
+                customerId,
+                billingProfileId,
+                billingAccountId,
+                requestOn,
+                createdOn,
+                default,
+                default,
+                default,
+                originalQuantity,
+                term,
+                provisioningState,
+                billingPlan,
+                planInformation,
+                (reservations ?? new ChangeTrackingList<BillingReservationData>()).ToList(),
+                reviewedOn,
+                extendedStatusInfo,
+                productCode,
+                default), name, etag, tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
+        /// <summary> Details of the transfer. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The ID that uniquely identifies a transfer request. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="expireOn"></param>
+        /// <param name="transferStatus"> Overall transfer status. </param>
+        /// <param name="recipientEmailId"> The email ID of the user to whom the transfer request was sent. </param>
+        /// <param name="initiatorEmailId"> The email ID of the user who sent the transfer request. </param>
+        /// <param name="canceledBy"> The email ID of the user who canceled the transfer request. </param>
+        /// <param name="detailedTransferStatus"> Detailed transfer status. </param>
+        /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
+        /// <returns> A new <see cref="Billing.BillingTransferDetailData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static BillingTransferDetailData BillingTransferDetailData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DateTimeOffset? expireOn, PartnerTransferStatus? transferStatus, string recipientEmailId, string initiatorEmailId, string canceledBy, IEnumerable<DetailedTransferStatus> detailedTransferStatus, IDictionary<string, string> tags)
+        {
+            return new BillingTransferDetailData(transferStatus is null && recipientEmailId is null && initiatorEmailId is null && canceledBy is null && detailedTransferStatus is null ? default : new TransferProperties(
+                default,
+                transferStatus,
+                recipientEmailId,
+                initiatorEmailId,
+                canceledBy,
+                (detailedTransferStatus ?? new ChangeTrackingList<DetailedTransferStatus>()).ToList(),
+                default), name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
+        /// <summary> Details of the transfer. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The ID that uniquely identifies a transfer request. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="expireOn"></param>
+        /// <param name="transferStatus"> Overall transfer status. </param>
+        /// <param name="recipientEmailId"> The email ID of the user to whom the transfer request was sent. </param>
+        /// <param name="initiatorCustomerType"> The type of customer who sent the transfer request. </param>
+        /// <param name="initiatorEmailId"> The email ID of the user who sent the transfer request. </param>
+        /// <param name="resellerId"> Optional MPN ID of the reseller for transfer requests that are sent from a Microsoft Partner Agreement billing account. </param>
+        /// <param name="resellerName"> Optional name of the reseller for transfer requests that are sent from Microsoft Partner Agreement billing account. </param>
+        /// <param name="canceledBy"> The email ID of the user who canceled the transfer request. </param>
+        /// <param name="detailedTransferStatus"> Detailed transfer status. </param>
+        /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
+        /// <returns> A new <see cref="Billing.PartnerTransferDetailData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static PartnerTransferDetailData PartnerTransferDetailData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DateTimeOffset? expireOn, PartnerTransferStatus? transferStatus, string recipientEmailId, InitiatorCustomerType? initiatorCustomerType, string initiatorEmailId, string resellerId, string resellerName, string canceledBy, IEnumerable<DetailedTransferStatus> detailedTransferStatus, IDictionary<string, string> tags)
+        {
+            return new PartnerTransferDetailData(transferStatus is null && recipientEmailId is null && initiatorCustomerType is null && initiatorEmailId is null && resellerId is null && resellerName is null && canceledBy is null && detailedTransferStatus is null ? default : new PartnerTransferProperties(
+                default,
+                transferStatus,
+                recipientEmailId,
+                initiatorCustomerType,
+                initiatorEmailId,
+                resellerId,
+                resellerName,
+                canceledBy,
+                (detailedTransferStatus ?? new ChangeTrackingList<DetailedTransferStatus>()).ToList(),
+                default), name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
+        /// <summary> Details of the transfer. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The ID that uniquely identifies a transfer request. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="expireOn"></param>
+        /// <param name="allowedProductType"> Type of subscriptions that can be transferred. </param>
+        /// <param name="transferStatus"> Overall transfer status. </param>
+        /// <param name="recipientEmailId"> The email ID of the user to whom the transfer request was sent. </param>
+        /// <param name="initiatorEmailId"> The email ID of the user who sent the transfer request. </param>
+        /// <param name="resellerId"> Optional MPN ID of the reseller for transfer requests that are sent from a Microsoft Partner Agreement billing account. </param>
+        /// <param name="resellerName"> Optional name of the reseller for transfer requests that are sent from Microsoft Partner Agreement billing account. </param>
+        /// <param name="initiatorCustomerType"> The type of customer who sent the transfer request. </param>
+        /// <param name="canceledBy"> The email ID of the user who canceled the transfer request. </param>
+        /// <param name="detailedTransferStatus"> Detailed transfer status. </param>
+        /// <param name="customerTenantId"> The customer tenant id. </param>
+        /// <param name="supportedAccounts"> List of supported account types. </param>
+        /// <param name="tags"> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </param>
+        /// <returns> A new <see cref="Billing.RecipientTransferDetailData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RecipientTransferDetailData RecipientTransferDetailData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DateTimeOffset? expireOn, IEnumerable<EligibleProductType> allowedProductType, PartnerTransferStatus? transferStatus, string recipientEmailId, string initiatorEmailId, string resellerId, string resellerName, InitiatorCustomerType? initiatorCustomerType, string canceledBy, IEnumerable<DetailedTransferStatus> detailedTransferStatus, Guid? customerTenantId, IEnumerable<BillingSupportedAccountType> supportedAccounts, IDictionary<string, string> tags)
+        {
+            return new RecipientTransferDetailData(allowedProductType is null && transferStatus is null && recipientEmailId is null && initiatorEmailId is null && resellerId is null && resellerName is null && initiatorCustomerType is null && canceledBy is null && detailedTransferStatus is null && customerTenantId is null && supportedAccounts is null ? default : new RecipientTransferProperties(
+                default,
+                (allowedProductType ?? new ChangeTrackingList<EligibleProductType>()).ToList(),
+                transferStatus,
+                recipientEmailId,
+                initiatorEmailId,
+                resellerId,
+                resellerName,
+                initiatorCustomerType,
+                canceledBy,
+                (detailedTransferStatus ?? new ChangeTrackingList<DetailedTransferStatus>()).ToList(),
+                customerTenantId,
+                (supportedAccounts ?? new ChangeTrackingList<BillingSupportedAccountType>()).ToList(),
+                default), name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> Details for the next renewal term of a subscription. </summary>
@@ -4113,10 +4194,10 @@ namespace Azure.ResourceManager.Billing.Models
         }
 
         /// <summary> A payment method. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"> Id of payment method. </param>
+        /// <param name="name"> The ID that uniquely identifies a payment method. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="family"> The family of payment method. </param>
         /// <param name="paymentMethodType"> The type of payment method. </param>
         /// <param name="accountHolderName"> The account holder name for the payment method. This is only supported for payment methods with family CreditCard. </param>
@@ -4129,55 +4210,41 @@ namespace Azure.ResourceManager.Billing.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static BillingPaymentMethodData BillingPaymentMethodData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, PaymentMethodFamily? family, string paymentMethodType, string accountHolderName, string expiration, string lastFourDigits, string displayName, IEnumerable<PaymentMethodLogo> logos, PaymentMethodStatus? status)
         {
-            return new BillingPaymentMethodData(
+            return new BillingPaymentMethodData(id is null && accountHolderName is null && displayName is null && expiration is null && family is null && lastFourDigits is null && logos is null && paymentMethodType is null && status is null ? default : new PaymentMethodProjectionProperties(
                 id,
-                name,
-                resourceType,
-                systemData,
-                accountHolderName is null && displayName is null && expiration is null && family is null && lastFourDigits is null && logos is null && paymentMethodType is null && status is null ? default : new PaymentMethodProjectionProperties(
-                    default,
-                    accountHolderName,
-                    displayName,
-                    expiration,
-                    family,
-                    lastFourDigits,
-                    (logos ?? new ChangeTrackingList<PaymentMethodLogo>()).ToList(),
-                    paymentMethodType,
-                    status,
-                    default),
-                default,
-                default);
+                accountHolderName,
+                displayName,
+                expiration,
+                family,
+                lastFourDigits,
+                (logos ?? new ChangeTrackingList<PaymentMethodLogo>()).ToList(),
+                paymentMethodType,
+                status,
+                default), name, default, default);
         }
 
         /// <summary> A payment method link. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The ID that uniquely identifies a payment method. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="paymentMethod"> Projection of a payment method. Will not be returned in this or future versions. </param>
         /// <returns> A new <see cref="Billing.BillingPaymentMethodLinkData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static BillingPaymentMethodLinkData BillingPaymentMethodLinkData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, PaymentMethodProjectionProperties paymentMethod)
         {
-            return new BillingPaymentMethodLinkData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                paymentMethod is null ? default : new PaymentMethodLinkProperties(
-                    default,
-                    default,
-                    default,
-                    default,
-                    default,
-                    default,
-                    paymentMethod,
-                    default,
-                    default,
-                    default,
-                    default),
+            return new BillingPaymentMethodLinkData(paymentMethod is null ? default : new PaymentMethodLinkProperties(
                 default,
-                default);
+                default,
+                default,
+                default,
+                default,
+                default,
+                paymentMethod,
+                default,
+                default,
+                default,
+                default), name, default, default);
         }
     }
 }

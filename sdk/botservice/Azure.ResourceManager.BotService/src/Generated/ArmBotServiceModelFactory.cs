@@ -19,34 +19,27 @@ namespace Azure.ResourceManager.BotService.Models
     /// <summary> A factory class for creating instances of the models for mocking. </summary>
     public static partial class ArmBotServiceModelFactory
     {
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <summary> Bot resource definition. </summary>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The set of properties specific to bot resource. </param>
         /// <param name="sku"> Gets or sets the SKU of the resource. </param>
         /// <param name="kind"> Required. Gets or sets the Kind of the resource. </param>
-        /// <param name="etag"> Entity Tag. </param>
+        /// <param name="eTag"> Entity Tag. </param>
         /// <param name="zones"> Entity zones. </param>
         /// <returns> A new <see cref="BotService.BotData"/> instance for mocking. </returns>
-        public static BotData BotData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, BotProperties properties = default, BotServiceSku sku = default, BotServiceKind? kind = default, ETag? etag = default, IEnumerable<string> zones = default)
+        public static BotData BotData(IDictionary<string, string> tags = default, AzureLocation location = default, BotProperties properties = default, BotServiceSku sku = default, BotServiceKind? kind = default, ETag? eTag = default, IEnumerable<string> zones = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
             zones ??= new ChangeTrackingList<string>();
 
             return new BotData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 properties,
                 sku,
                 kind,
-                etag,
+                eTag,
                 (zones ?? new ChangeTrackingList<string>()).ToList(),
                 default);
         }
@@ -139,24 +132,15 @@ namespace Azure.ResourceManager.BotService.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="connectionState"> A collection of information about the state of the connection between service consumer and provider. </param>
         /// <param name="provisioningState"> The provisioning state of the private endpoint connection resource. </param>
         /// <param name="groupIds"> Group ids. </param>
         /// <param name="privateEndpointId"> The ARM identifier for Private Endpoint. </param>
+        /// <param name="name"> The name of the private endpoint connection associated with the Azure resource. </param>
         /// <returns> A new <see cref="BotService.BotServicePrivateEndpointConnectionData"/> instance for mocking. </returns>
-        public static BotServicePrivateEndpointConnectionData BotServicePrivateEndpointConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, BotServicePrivateLinkServiceConnectionState connectionState = default, BotServicePrivateEndpointConnectionProvisioningState? provisioningState = default, IEnumerable<string> groupIds = default, ResourceIdentifier privateEndpointId = default)
+        public static BotServicePrivateEndpointConnectionData BotServicePrivateEndpointConnectionData(BotServicePrivateLinkServiceConnectionState connectionState = default, BotServicePrivateEndpointConnectionProvisioningState? provisioningState = default, IEnumerable<string> groupIds = default, ResourceIdentifier privateEndpointId = default, string name = default)
         {
-            return new BotServicePrivateEndpointConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                privateEndpointId is null && connectionState is null && provisioningState is null && groupIds is null ? default : new PrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), connectionState, provisioningState, (groupIds ?? new ChangeTrackingList<string>()).ToList(), default),
-                default);
+            return new BotServicePrivateEndpointConnectionData(privateEndpointId is null && connectionState is null && provisioningState is null && groupIds is null ? default : new PrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), connectionState, provisioningState, (groupIds ?? new ChangeTrackingList<string>()).ToList(), default), name, default);
         }
 
         /// <summary> A collection of information about the state of the connection between service consumer and provider. </summary>
@@ -170,21 +154,12 @@ namespace Azure.ResourceManager.BotService.Models
         }
 
         /// <summary> Network Security Perimeter configuration. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Properties of the Network Security Perimeter configuration. </param>
+        /// <param name="name"> The resource association Name. Composed of parameter guid and association name. </param>
         /// <returns> A new <see cref="BotService.BotServiceNetworkSecurityPerimeterConfigurationData"/> instance for mocking. </returns>
-        public static BotServiceNetworkSecurityPerimeterConfigurationData BotServiceNetworkSecurityPerimeterConfigurationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, NetworkSecurityPerimeterConfigurationProperties properties = default)
+        public static BotServiceNetworkSecurityPerimeterConfigurationData BotServiceNetworkSecurityPerimeterConfigurationData(NetworkSecurityPerimeterConfigurationProperties properties = default, string name = default)
         {
-            return new BotServiceNetworkSecurityPerimeterConfigurationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new BotServiceNetworkSecurityPerimeterConfigurationData(properties, name, default);
         }
 
         /// <summary> Properties of Network Security Perimeter configuration. </summary>
@@ -341,53 +316,38 @@ namespace Azure.ResourceManager.BotService.Models
             return new BotCreateEmailSignInUriResult(id, location, createEmailSignInUrlResponseUri is null ? default : new CreateEmailSignInUrlResponseProperties(createEmailSignInUrlResponseUri, default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="groupId"> The private link resource group id. </param>
         /// <param name="requiredMembers"> The private link resource required member names. </param>
         /// <param name="requiredZoneNames"> The private link resource Private link DNS zone name. </param>
         /// <returns> A new <see cref="Models.BotServicePrivateLinkResourceData"/> instance for mocking. </returns>
-        public static BotServicePrivateLinkResourceData BotServicePrivateLinkResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string groupId = default, IEnumerable<string> requiredMembers = default, IEnumerable<string> requiredZoneNames = default)
+        public static BotServicePrivateLinkResourceData BotServicePrivateLinkResourceData(string groupId = default, IEnumerable<string> requiredMembers = default, IEnumerable<string> requiredZoneNames = default)
         {
-            return new BotServicePrivateLinkResourceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                groupId is null && requiredMembers is null && requiredZoneNames is null ? default : new BotServicePrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default),
-                default);
+            return new BotServicePrivateLinkResourceData(groupId is null && requiredMembers is null && requiredZoneNames is null ? default : new BotServicePrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <summary> Bot channel resource definition. </summary>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The set of properties specific to bot channel resource. </param>
+        /// <param name="name"> The name of the Bot resource. </param>
         /// <param name="sku"> Gets or sets the SKU of the resource. </param>
         /// <param name="kind"> Required. Gets or sets the Kind of the resource. </param>
-        /// <param name="etag"> Entity Tag. </param>
+        /// <param name="eTag"> Entity Tag. </param>
         /// <param name="zones"> Entity zones. </param>
         /// <returns> A new <see cref="BotService.BotChannelData"/> instance for mocking. </returns>
-        public static BotChannelData BotChannelData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, BotChannelProperties properties = default, BotServiceSku sku = default, BotServiceKind? kind = default, ETag? etag = default, IEnumerable<string> zones = default)
+        public static BotChannelData BotChannelData(IDictionary<string, string> tags = default, AzureLocation location = default, BotChannelProperties properties = default, string name = default, BotServiceSku sku = default, BotServiceKind? kind = default, ETag? eTag = default, IEnumerable<string> zones = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
             zones ??= new ChangeTrackingList<string>();
 
             return new BotChannelData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 properties,
+                name,
                 sku,
                 kind,
-                etag,
+                eTag,
                 (zones ?? new ChangeTrackingList<string>()).ToList(),
                 default);
         }
@@ -1131,10 +1091,7 @@ namespace Azure.ResourceManager.BotService.Models
             return new M365Extensions("M365Extensions", etag, provisioningState, location, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <summary> The ARM channel of list channel with keys operation response. </summary>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="resource"> The set of properties specific to bot channel resource. </param>
@@ -1145,19 +1102,15 @@ namespace Azure.ResourceManager.BotService.Models
         /// <param name="properties"> The set of properties specific to bot channel resource. </param>
         /// <param name="sku"> Gets or sets the SKU of the resource. </param>
         /// <param name="kind"> Required. Gets or sets the Kind of the resource. </param>
-        /// <param name="etag"> Entity Tag. </param>
+        /// <param name="eTag"> Entity Tag. </param>
         /// <param name="zones"> Entity zones. </param>
         /// <returns> A new <see cref="Models.BotChannelGetWithKeysResult"/> instance for mocking. </returns>
-        public static BotChannelGetWithKeysResult BotChannelGetWithKeysResult(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, BotChannelProperties resource = default, BotChannelSettings setting = default, string provisioningState = default, string entityTag = default, string changedTime = default, BotChannelProperties properties = default, BotServiceSku sku = default, BotServiceKind? kind = default, ETag? etag = default, IEnumerable<string> zones = default)
+        public static BotChannelGetWithKeysResult BotChannelGetWithKeysResult(IDictionary<string, string> tags = default, AzureLocation location = default, BotChannelProperties resource = default, BotChannelSettings setting = default, string provisioningState = default, string entityTag = default, string changedTime = default, BotChannelProperties properties = default, BotServiceSku sku = default, BotServiceKind? kind = default, ETag? eTag = default, IEnumerable<string> zones = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
             zones ??= new ChangeTrackingList<string>();
 
             return new BotChannelGetWithKeysResult(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 resource,
@@ -1168,7 +1121,7 @@ namespace Azure.ResourceManager.BotService.Models
                 properties,
                 sku,
                 kind,
-                etag,
+                eTag,
                 (zones ?? new ChangeTrackingList<string>()).ToList(),
                 default);
         }
@@ -1212,34 +1165,29 @@ namespace Azure.ResourceManager.BotService.Models
             return new BotChannelRegenerateKeysContent(siteName, key, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <summary> Bot channel resource definition. </summary>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The set of properties specific to bot channel resource. </param>
+        /// <param name="name"> The name of the Bot Service Connection Setting resource. </param>
         /// <param name="sku"> Gets or sets the SKU of the resource. </param>
         /// <param name="kind"> Required. Gets or sets the Kind of the resource. </param>
-        /// <param name="etag"> Entity Tag. </param>
+        /// <param name="eTag"> Entity Tag. </param>
         /// <param name="zones"> Entity zones. </param>
         /// <returns> A new <see cref="BotService.BotConnectionSettingData"/> instance for mocking. </returns>
-        public static BotConnectionSettingData BotConnectionSettingData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, BotConnectionSettingProperties properties = default, BotServiceSku sku = default, BotServiceKind? kind = default, ETag? etag = default, IEnumerable<string> zones = default)
+        public static BotConnectionSettingData BotConnectionSettingData(IDictionary<string, string> tags = default, AzureLocation location = default, BotConnectionSettingProperties properties = default, string name = default, BotServiceSku sku = default, BotServiceKind? kind = default, ETag? eTag = default, IEnumerable<string> zones = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
             zones ??= new ChangeTrackingList<string>();
 
             return new BotConnectionSettingData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 properties,
+                name,
                 sku,
                 kind,
-                etag,
+                eTag,
                 (zones ?? new ChangeTrackingList<string>()).ToList(),
                 default);
         }
@@ -1397,6 +1345,33 @@ namespace Azure.ResourceManager.BotService.Models
                 default);
         }
 
+        /// <summary> Bot resource definition. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="properties"> The set of properties specific to bot resource. </param>
+        /// <param name="sku"> Gets or sets the SKU of the resource. </param>
+        /// <param name="kind"> Required. Gets or sets the Kind of the resource. </param>
+        /// <param name="etag"> Entity Tag. </param>
+        /// <param name="zones"> Entity zones. </param>
+        /// <returns> A new <see cref="BotService.BotData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static BotData BotData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, BotProperties properties, BotServiceSku sku, BotServiceKind? kind, ETag? etag, IEnumerable<string> zones)
+        {
+            return new BotData(
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                properties,
+                sku,
+                kind,
+                etag,
+                (zones ?? new ChangeTrackingList<string>()).ToList(),
+                default);
+        }
+
         /// <summary> The parameters to provide for the Bot. </summary>
         /// <param name="displayName"> The Name of the bot. </param>
         /// <param name="description"> The description of the bot. </param>
@@ -1478,10 +1453,10 @@ namespace Azure.ResourceManager.BotService.Models
         }
 
         /// <summary> The Private Endpoint Connection resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the private endpoint connection associated with the Azure resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="privateEndpointId"> The ARM identifier for Private Endpoint. </param>
         /// <param name="connectionState"> A collection of information about the state of the connection between service consumer and provider. </param>
         /// <param name="provisioningState"> The provisioning state of the private endpoint connection resource. </param>
@@ -1490,12 +1465,99 @@ namespace Azure.ResourceManager.BotService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static BotServicePrivateEndpointConnectionData BotServicePrivateEndpointConnectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ResourceIdentifier privateEndpointId, BotServicePrivateLinkServiceConnectionState connectionState, BotServicePrivateEndpointConnectionProvisioningState? provisioningState, IEnumerable<string> groupIds)
         {
-            return new BotServicePrivateEndpointConnectionData(
-                id,
+            return new BotServicePrivateEndpointConnectionData(privateEndpointId is null && connectionState is null && provisioningState is null && groupIds is null ? default : new PrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), connectionState, provisioningState, (groupIds ?? new ChangeTrackingList<string>()).ToList(), default), name, default);
+        }
+
+        /// <summary> Bot channel resource definition. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the Bot resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="properties"> The set of properties specific to bot channel resource. </param>
+        /// <param name="sku"> Gets or sets the SKU of the resource. </param>
+        /// <param name="kind"> Required. Gets or sets the Kind of the resource. </param>
+        /// <param name="etag"> Entity Tag. </param>
+        /// <param name="zones"> Entity zones. </param>
+        /// <returns> A new <see cref="BotService.BotChannelData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static BotChannelData BotChannelData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, BotChannelProperties properties, BotServiceSku sku, BotServiceKind? kind, ETag? etag, IEnumerable<string> zones)
+        {
+            return new BotChannelData(
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                properties,
                 name,
-                resourceType,
-                systemData,
-                privateEndpointId is null && connectionState is null && provisioningState is null && groupIds is null ? default : new PrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), connectionState, provisioningState, (groupIds ?? new ChangeTrackingList<string>()).ToList(), default),
+                sku,
+                kind,
+                etag,
+                (zones ?? new ChangeTrackingList<string>()).ToList(),
+                default);
+        }
+
+        /// <summary> The ARM channel of list channel with keys operation response. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="resource"> The set of properties specific to bot channel resource. </param>
+        /// <param name="setting"> Channel settings. </param>
+        /// <param name="provisioningState"> Provisioning state of the resource. </param>
+        /// <param name="entityTag"> Entity tag of the resource. </param>
+        /// <param name="changedTime"> Changed time of the resource. </param>
+        /// <param name="properties"> The set of properties specific to bot channel resource. </param>
+        /// <param name="sku"> Gets or sets the SKU of the resource. </param>
+        /// <param name="kind"> Required. Gets or sets the Kind of the resource. </param>
+        /// <param name="etag"> Entity Tag. </param>
+        /// <param name="zones"> Entity zones. </param>
+        /// <returns> A new <see cref="Models.BotChannelGetWithKeysResult"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static BotChannelGetWithKeysResult BotChannelGetWithKeysResult(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, BotChannelProperties resource, BotChannelSettings setting, string provisioningState, string entityTag, string changedTime, BotChannelProperties properties, BotServiceSku sku, BotServiceKind? kind, ETag? etag, IEnumerable<string> zones)
+        {
+            return new BotChannelGetWithKeysResult(
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                resource,
+                setting,
+                provisioningState,
+                entityTag,
+                changedTime,
+                properties,
+                sku,
+                kind,
+                etag,
+                (zones ?? new ChangeTrackingList<string>()).ToList(),
+                default);
+        }
+
+        /// <summary> Bot channel resource definition. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the Bot Service Connection Setting resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="properties"> The set of properties specific to bot channel resource. </param>
+        /// <param name="sku"> Gets or sets the SKU of the resource. </param>
+        /// <param name="kind"> Required. Gets or sets the Kind of the resource. </param>
+        /// <param name="etag"> Entity Tag. </param>
+        /// <param name="zones"> Entity zones. </param>
+        /// <returns> A new <see cref="BotService.BotConnectionSettingData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static BotConnectionSettingData BotConnectionSettingData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, BotConnectionSettingProperties properties, BotServiceSku sku, BotServiceKind? kind, ETag? etag, IEnumerable<string> zones)
+        {
+            return new BotConnectionSettingData(
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                properties,
+                name,
+                sku,
+                kind,
+                etag,
+                (zones ?? new ChangeTrackingList<string>()).ToList(),
                 default);
         }
 
@@ -1524,6 +1586,21 @@ namespace Azure.ResourceManager.BotService.Models
                 (parameters ?? new ChangeTrackingList<BotConnectionSettingParameter>()).ToList(),
                 provisioningState,
                 default);
+        }
+
+        /// <summary> A private link resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="groupId"> The private link resource group id. </param>
+        /// <param name="requiredMembers"> The private link resource required member names. </param>
+        /// <param name="requiredZoneNames"> The private link resource Private link DNS zone name. </param>
+        /// <returns> A new <see cref="Models.BotServicePrivateLinkResourceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static BotServicePrivateLinkResourceData BotServicePrivateLinkResourceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string groupId, IEnumerable<string> requiredMembers, IEnumerable<string> requiredZoneNames)
+        {
+            return new BotServicePrivateLinkResourceData(groupId is null && requiredMembers is null && requiredZoneNames is null ? default : new BotServicePrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default), default);
         }
     }
 }

@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.Communication.Models;
 using Azure.ResourceManager.Models;
 
@@ -25,21 +24,23 @@ namespace Azure.ResourceManager.Communication
         }
 
         /// <summary> Initializes a new instance of <see cref="EmailSuppressionListAddressData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The properties of a SuppressionListAddress resource. </param>
+        /// <param name="name"> The id of the address in a suppression list. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal EmailSuppressionListAddressData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SuppressionListAddressProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal EmailSuppressionListAddressData(SuppressionListAddressProperties properties, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The properties of a SuppressionListAddress resource. </summary>
         [WirePath("properties")]
         internal SuppressionListAddressProperties Properties { get; set; }
+
+        /// <summary> The id of the address in a suppression list. </summary>
+        [WirePath("name")]
+        public string Name { get; }
 
         /// <summary> Email address of the recipient. </summary>
         [WirePath("properties.email")]

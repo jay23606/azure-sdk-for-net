@@ -8,7 +8,6 @@
 using System;
 using System.Collections.Generic;
 using Azure;
-using Azure.Core;
 using Azure.ResourceManager.CognitiveServices.Models;
 using Azure.ResourceManager.Models;
 
@@ -27,18 +26,16 @@ namespace Azure.ResourceManager.CognitiveServices
         }
 
         /// <summary> Initializes a new instance of <see cref="CognitiveServicesAccountDeploymentData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Properties of Cognitive Services account deployment. </param>
+        /// <param name="name"> The name of the deployment associated with the Cognitive Services Account. </param>
         /// <param name="sku"> The resource model definition representing SKU. </param>
         /// <param name="eTag"> Resource Etag. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CognitiveServicesAccountDeploymentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, CognitiveServicesAccountDeploymentProperties properties, CognitiveServicesSku sku, ETag? eTag, IDictionary<string, string> tags, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal CognitiveServicesAccountDeploymentData(CognitiveServicesAccountDeploymentProperties properties, string name, CognitiveServicesSku sku, ETag? eTag, IDictionary<string, string> tags, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             Sku = sku;
             ETag = eTag;
             Tags = tags;
@@ -48,6 +45,10 @@ namespace Azure.ResourceManager.CognitiveServices
         /// <summary> Properties of Cognitive Services account deployment. </summary>
         [WirePath("properties")]
         public CognitiveServicesAccountDeploymentProperties Properties { get; set; }
+
+        /// <summary> The name of the deployment associated with the Cognitive Services Account. </summary>
+        [WirePath("name")]
+        public string Name { get; }
 
         /// <summary> The resource model definition representing SKU. </summary>
         [WirePath("sku")]

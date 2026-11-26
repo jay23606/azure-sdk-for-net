@@ -26,17 +26,15 @@ namespace Azure.ResourceManager.Billing
         }
 
         /// <summary> Initializes a new instance of <see cref="BillingReservationOrderData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The properties associated to this reservation order. </param>
+        /// <param name="name"> Order Id of the reservation. </param>
         /// <param name="eTag"></param>
         /// <param name="tags"> Tags for this reservation. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal BillingReservationOrderData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ReservationOrderProperty properties, int? eTag, IDictionary<string, string> tags, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal BillingReservationOrderData(ReservationOrderProperty properties, string name, int? eTag, IDictionary<string, string> tags, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             ETag = eTag;
             Tags = tags;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -45,6 +43,10 @@ namespace Azure.ResourceManager.Billing
         /// <summary> The properties associated to this reservation order. </summary>
         [WirePath("properties")]
         internal ReservationOrderProperty Properties { get; set; }
+
+        /// <summary> Order Id of the reservation. </summary>
+        [WirePath("name")]
+        public string Name { get; }
 
         /// <summary> Gets or sets the ETag. </summary>
         [WirePath("etag")]

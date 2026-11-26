@@ -26,17 +26,15 @@ namespace Azure.ResourceManager.BillingBenefits
         }
 
         /// <summary> Initializes a new instance of <see cref="BillingBenefitsSavingsPlanOrderAliasData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Savings plan order alias properties. </param>
+        /// <param name="name"> Name of the savings plan order alias. </param>
         /// <param name="sku"> Savings plan SKU. </param>
         /// <param name="kind"> Resource provider kind. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal BillingBenefitsSavingsPlanOrderAliasData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SavingsPlanOrderAliasProperties properties, ResourceSku sku, string kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal BillingBenefitsSavingsPlanOrderAliasData(SavingsPlanOrderAliasProperties properties, string name, ResourceSku sku, string kind, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             Sku = sku;
             Kind = kind;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -44,6 +42,9 @@ namespace Azure.ResourceManager.BillingBenefits
 
         /// <summary> Savings plan order alias properties. </summary>
         internal SavingsPlanOrderAliasProperties Properties { get; set; }
+
+        /// <summary> Name of the savings plan order alias. </summary>
+        public string Name { get; }
 
         /// <summary> Savings plan SKU. </summary>
         internal ResourceSku Sku { get; set; }

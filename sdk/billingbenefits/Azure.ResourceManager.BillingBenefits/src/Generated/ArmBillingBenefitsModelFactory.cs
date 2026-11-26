@@ -19,13 +19,10 @@ namespace Azure.ResourceManager.BillingBenefits.Models
     {
 
         /// <summary> Resource definition for Discounts. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> Discount properties. </param>
+        /// <param name="name"> Name of the discount. </param>
         /// <param name="managedBy"> The fully qualified resource ID of the resource that manages this resource. Indicates if this resource is managed by another Azure resource. If this is present, complete mode deployment will not delete the resource if it is removed from the template since it is managed by another resource. </param>
         /// <param name="kind"> Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type. E.g. ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this value. </param>
         /// <param name="eTag"> The etag field is <i>not</i> required. If it is provided in the response body, it must also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
@@ -33,18 +30,15 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="sku"> The resource model definition representing SKU. </param>
         /// <param name="plan"> Plan for the resource. </param>
         /// <returns> A new <see cref="BillingBenefits.DiscountData"/> instance for mocking. </returns>
-        public static DiscountData DiscountData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, BillingBenefitsDiscountProperties properties = default, string managedBy = default, string kind = default, string eTag = default, BillingBenefitsManagedServiceIdentity identity = default, BillingBenefitsSku sku = default, BillingBenefitsPlan plan = default)
+        public static DiscountData DiscountData(IDictionary<string, string> tags = default, AzureLocation location = default, BillingBenefitsDiscountProperties properties = default, string name = default, string managedBy = default, string kind = default, string eTag = default, BillingBenefitsManagedServiceIdentity identity = default, BillingBenefitsSku sku = default, BillingBenefitsPlan plan = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new DiscountData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 properties,
+                name,
                 managedBy,
                 kind,
                 eTag,
@@ -433,10 +427,6 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="displayName"> Display name. </param>
         /// <param name="provisioningState"> Provisioning state. </param>
         /// <param name="displayProvisioningState"> The provisioning state of the savings plan for display, e.g. Succeeded. </param>
@@ -460,42 +450,36 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="renewSource"> SavingsPlan Id of the SavingsPlan from which this SavingsPlan is renewed. </param>
         /// <param name="renewDestination"> SavingsPlan Id of the SavingsPlan which is purchased because of renew. </param>
         /// <param name="renewPurchaseProperties"> Gets or sets the PurchaseProperties. </param>
+        /// <param name="name"> ID of the savings plan. </param>
         /// <param name="skuName"> Gets or sets the Name. </param>
         /// <returns> A new <see cref="BillingBenefits.BillingBenefitsSavingsPlanData"/> instance for mocking. </returns>
-        public static BillingBenefitsSavingsPlanData BillingBenefitsSavingsPlanData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string displayName = default, BillingBenefitsProvisioningState? provisioningState = default, string displayProvisioningState = default, ResourceIdentifier billingScopeId = default, ResourceIdentifier billingProfileId = default, ResourceIdentifier customerId = default, ResourceIdentifier billingAccountId = default, BillingBenefitsTerm? term = default, BillingBenefitsBillingPlan? billingPlan = default, BillingBenefitsAppliedScopeType? appliedScopeType = default, string userFriendlyAppliedScopeType = default, BillingBenefitsAppliedScopeProperties appliedScopeProperties = default, BillingBenefitsCommitment commitment = default, DateTimeOffset? effectOn = default, DateTimeOffset? expiresOn = default, DateTimeOffset? purchaseOn = default, DateTimeOffset? benefitStartsOn = default, BillingBenefitsExtendedStatusInfo extendedStatusInfo = default, bool? isRenewed = default, BillingBenefitsSavingsPlanUtilization utilization = default, string renewSource = default, string renewDestination = default, BillingBenefitsPurchaseContent renewPurchaseProperties = default, string skuName = default)
+        public static BillingBenefitsSavingsPlanData BillingBenefitsSavingsPlanData(string displayName = default, BillingBenefitsProvisioningState? provisioningState = default, string displayProvisioningState = default, ResourceIdentifier billingScopeId = default, ResourceIdentifier billingProfileId = default, ResourceIdentifier customerId = default, ResourceIdentifier billingAccountId = default, BillingBenefitsTerm? term = default, BillingBenefitsBillingPlan? billingPlan = default, BillingBenefitsAppliedScopeType? appliedScopeType = default, string userFriendlyAppliedScopeType = default, BillingBenefitsAppliedScopeProperties appliedScopeProperties = default, BillingBenefitsCommitment commitment = default, DateTimeOffset? effectOn = default, DateTimeOffset? expiresOn = default, DateTimeOffset? purchaseOn = default, DateTimeOffset? benefitStartsOn = default, BillingBenefitsExtendedStatusInfo extendedStatusInfo = default, bool? isRenewed = default, BillingBenefitsSavingsPlanUtilization utilization = default, string renewSource = default, string renewDestination = default, BillingBenefitsPurchaseContent renewPurchaseProperties = default, string name = default, string skuName = default)
         {
-            return new BillingBenefitsSavingsPlanData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                displayName is null && provisioningState is null && displayProvisioningState is null && billingScopeId is null && billingProfileId is null && customerId is null && billingAccountId is null && term is null && billingPlan is null && appliedScopeType is null && userFriendlyAppliedScopeType is null && appliedScopeProperties is null && commitment is null && effectOn is null && expiresOn is null && purchaseOn is null && benefitStartsOn is null && extendedStatusInfo is null && isRenewed is null && utilization is null && renewSource is null && renewDestination is null && renewPurchaseProperties is null ? default : new SavingsPlanModelProperties(
-                    displayName,
-                    provisioningState,
-                    displayProvisioningState,
-                    billingScopeId,
-                    billingProfileId,
-                    customerId,
-                    billingAccountId,
-                    term,
-                    billingPlan,
-                    appliedScopeType,
-                    userFriendlyAppliedScopeType,
-                    appliedScopeProperties,
-                    commitment,
-                    effectOn,
-                    expiresOn,
-                    purchaseOn,
-                    benefitStartsOn,
-                    extendedStatusInfo,
-                    isRenewed,
-                    utilization,
-                    renewSource,
-                    renewDestination,
-                    renewPurchaseProperties is null ? default : new RenewProperties(renewPurchaseProperties, default),
-                    default),
-                skuName is null ? default : new ResourceSku(skuName, default),
-                default);
+            return new BillingBenefitsSavingsPlanData(displayName is null && provisioningState is null && displayProvisioningState is null && billingScopeId is null && billingProfileId is null && customerId is null && billingAccountId is null && term is null && billingPlan is null && appliedScopeType is null && userFriendlyAppliedScopeType is null && appliedScopeProperties is null && commitment is null && effectOn is null && expiresOn is null && purchaseOn is null && benefitStartsOn is null && extendedStatusInfo is null && isRenewed is null && utilization is null && renewSource is null && renewDestination is null && renewPurchaseProperties is null ? default : new SavingsPlanModelProperties(
+                displayName,
+                provisioningState,
+                displayProvisioningState,
+                billingScopeId,
+                billingProfileId,
+                customerId,
+                billingAccountId,
+                term,
+                billingPlan,
+                appliedScopeType,
+                userFriendlyAppliedScopeType,
+                appliedScopeProperties,
+                commitment,
+                effectOn,
+                expiresOn,
+                purchaseOn,
+                benefitStartsOn,
+                extendedStatusInfo,
+                isRenewed,
+                utilization,
+                renewSource,
+                renewDestination,
+                renewPurchaseProperties is null ? default : new RenewProperties(renewPurchaseProperties, default),
+                default), name, skuName is null ? default : new ResourceSku(skuName, default), default);
         }
 
         /// <summary> Properties specific to applied scope type. Not required if not applicable. </summary>
@@ -592,6 +576,50 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                 default), default);
         }
 
+        /// <param name="provisioningState"> Provisioning state of MACC as assigned by RPaaS. This indicates the last operation's status. For all practical purposes, this can be ignored. For current status of MACC resource, refer to MaccStatus. </param>
+        /// <param name="status"> Represents the current status of the MACC. </param>
+        /// <param name="maccEntityType"> Represents type of the object being operated on. Possible values are primary or contributor. </param>
+        /// <param name="displayName"> Display name. </param>
+        /// <param name="productCode"> Represents catalog UPN. </param>
+        /// <param name="billingAccountResourceId"> Fully-qualified identifier of the billing account where the MACC is applied. Present only for Enterprise Agreement customers. Format must be Azure Resource ID: /providers/Microsoft.Billing/billingAccounts/{acctId:orgId}. </param>
+        /// <param name="commitment"> Commitment towards the benefit. </param>
+        /// <param name="startsOn"> Must be start of month. Timestamp must be in the ISO date format YYYY-MM-DDT00:00:00Z. </param>
+        /// <param name="endsOn"> Must be end of month. Timestamp must be in the ISO date format YYYY-MM-DDT23:59:59Z. </param>
+        /// <param name="systemId"> This is the globally unique identifier of the MACC which will not change for the lifetime of the MACC. </param>
+        /// <param name="automaticShortfall"> Setting this to 'Enable' enables automatic shortfall charging when commitment is not met. </param>
+        /// <param name="automaticShortfallSuppressReason"> Optional field to record suppression reason for automatic shortfall. </param>
+        /// <param name="shortfall"> MACC shortfall. </param>
+        /// <param name="milestones"> List of milestones associated with this MACC. </param>
+        /// <param name="resourceId"> This is the resource identifier of either the primary MACC or the contributor. Format: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/maccs/{maccName}. </param>
+        /// <param name="isAllowContributors"> Setting this to true means multi-entity. </param>
+        /// <param name="primaryResourceId"> Fully-qualified resource identifier of the primary MACC. Format: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/maccs/{maccName}. </param>
+        /// <param name="primaryBillingAccountResourceId"> Fully-qualified billing account resource identifier of the primary MACC. Format must be Azure Resource ID: /providers/Microsoft.Billing/billingAccounts/{acctId:orgId}. </param>
+        /// <param name="name"> Unique name of contributor in the format {contributorCloudSubId}_{resourceGroupName}_{nameInContributorTenant}. </param>
+        /// <returns> A new <see cref="BillingBenefits.ContributorData"/> instance for mocking. </returns>
+        public static ContributorData ContributorData(string provisioningState = default, MaccStatus? status = default, MaccEntityType? maccEntityType = default, string displayName = default, string productCode = default, ResourceIdentifier billingAccountResourceId = default, BillingBenefitsCommitment commitment = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, string systemId = default, EnablementMode? automaticShortfall = default, AutomaticShortfallSuppressReason automaticShortfallSuppressReason = default, Shortfall shortfall = default, IEnumerable<MaccMilestone> milestones = default, ResourceIdentifier resourceId = default, bool? isAllowContributors = default, ResourceIdentifier primaryResourceId = default, ResourceIdentifier primaryBillingAccountResourceId = default, string name = default)
+        {
+            return new ContributorData(provisioningState is null && status is null && maccEntityType is null && displayName is null && productCode is null && billingAccountResourceId is null && commitment is null && startsOn is null && endsOn is null && systemId is null && automaticShortfall is null && automaticShortfallSuppressReason is null && shortfall is null && milestones is null && resourceId is null && isAllowContributors is null && primaryResourceId is null && primaryBillingAccountResourceId is null ? default : new MaccModelProperties(
+                provisioningState,
+                status,
+                maccEntityType.GetValueOrDefault(),
+                displayName,
+                productCode,
+                billingAccountResourceId,
+                commitment,
+                startsOn,
+                endsOn,
+                systemId,
+                automaticShortfall,
+                automaticShortfallSuppressReason,
+                shortfall,
+                (milestones ?? new ChangeTrackingList<MaccMilestone>()).ToList(),
+                resourceId,
+                isAllowContributors,
+                primaryResourceId,
+                primaryBillingAccountResourceId,
+                default), name, default);
+        }
+
         /// <summary> Optional field to record suppression reason for automatic shortfall. </summary>
         /// <param name="code"> Code for the suppression reason. </param>
         /// <param name="message"> Message for suppression reason. </param>
@@ -645,10 +673,6 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="status"> Status of the credit. </param>
@@ -665,6 +689,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="systemId"> System identifier. </param>
         /// <param name="customerId"> Fully-qualified identifier of the customer where the savings plan is applied. Present only for Partner-led customers. Format is /providers/Microsoft.Billing/billingAccounts/{acctId:orgId}. </param>
         /// <param name="resourceId"> Fully-qualified resource identifier of the resource. Format: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/{benefitType}/{benefitName}. </param>
+        /// <param name="name"> Name of the credit. </param>
         /// <param name="managedBy"> The fully qualified resource ID of the resource that manages this resource. Indicates if this resource is managed by another Azure resource. If this is present, complete mode deployment will not delete the resource if it is removed from the template since it is managed by another resource. </param>
         /// <param name="kind"> Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type. E.g. ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this value. </param>
         /// <param name="eTag"> The etag field is <i>not</i> required. If it is provided in the response body, it must also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
@@ -672,15 +697,11 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="sku"> The resource model definition representing SKU. </param>
         /// <param name="plan"> Plan for the resource. </param>
         /// <returns> A new <see cref="BillingBenefits.CreditData"/> instance for mocking. </returns>
-        public static CreditData CreditData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, CreditStatus? status = default, string productCode = default, CreditReason reason = default, BillingBenefitsCommitment credit = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, CreditPolicies policies = default, ResourceIdentifier billingAccountResourceId = default, ResourceIdentifier billingProfileResourceId = default, IEnumerable<CreditBreakdownItem> breakdown = default, BillingBenefitsProvisioningState? provisioningState = default, string systemId = default, string customerId = default, ResourceIdentifier resourceId = default, string managedBy = default, string kind = default, string eTag = default, ManagedServiceIdentity identity = default, BillingBenefitsSku sku = default, BillingBenefitsPlan plan = default)
+        public static CreditData CreditData(IDictionary<string, string> tags = default, AzureLocation location = default, CreditStatus? status = default, string productCode = default, CreditReason reason = default, BillingBenefitsCommitment credit = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, CreditPolicies policies = default, ResourceIdentifier billingAccountResourceId = default, ResourceIdentifier billingProfileResourceId = default, IEnumerable<CreditBreakdownItem> breakdown = default, BillingBenefitsProvisioningState? provisioningState = default, string systemId = default, string customerId = default, ResourceIdentifier resourceId = default, string name = default, string managedBy = default, string kind = default, string eTag = default, ManagedServiceIdentity identity = default, BillingBenefitsSku sku = default, BillingBenefitsPlan plan = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new CreditData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 status is null && productCode is null && reason is null && credit is null && startsOn is null && endsOn is null && policies is null && billingAccountResourceId is null && billingProfileResourceId is null && breakdown is null && provisioningState is null && systemId is null && customerId is null && resourceId is null ? default : new CreditProperties(
@@ -699,6 +720,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     customerId,
                     resourceId,
                     default),
+                name,
                 managedBy,
                 kind,
                 eTag,
@@ -761,13 +783,10 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         }
 
         /// <summary> Resource definition for Conditional Credits. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> Conditional credit properties. </param>
+        /// <param name="name"> Name of the conditional credit. </param>
         /// <param name="managedBy"> The fully qualified resource ID of the resource that manages this resource. Indicates if this resource is managed by another Azure resource. If this is present, complete mode deployment will not delete the resource if it is removed from the template since it is managed by another resource. </param>
         /// <param name="kind"> Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type. E.g. ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this value. </param>
         /// <param name="eTag"> The etag field is <i>not</i> required. If it is provided in the response body, it must also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
@@ -775,18 +794,15 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="sku"> The resource model definition representing SKU. </param>
         /// <param name="plan"> Plan for the resource. </param>
         /// <returns> A new <see cref="BillingBenefits.ConditionalCreditData"/> instance for mocking. </returns>
-        public static ConditionalCreditData ConditionalCreditData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, BillingBenefitsConditionalCreditProperties properties = default, string managedBy = default, string kind = default, string eTag = default, ManagedServiceIdentity identity = default, BillingBenefitsSku sku = default, BillingBenefitsPlan plan = default)
+        public static ConditionalCreditData ConditionalCreditData(IDictionary<string, string> tags = default, AzureLocation location = default, BillingBenefitsConditionalCreditProperties properties = default, string name = default, string managedBy = default, string kind = default, string eTag = default, ManagedServiceIdentity identity = default, BillingBenefitsSku sku = default, BillingBenefitsPlan plan = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new ConditionalCreditData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 properties,
+                name,
                 managedBy,
                 kind,
                 eTag,
@@ -994,10 +1010,6 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             return new ConditionalCreditPatch(displayName is null && endsOn is null && allowContributors is null && milestones is null ? default : new ConditionalCreditPatchRequestProperties(displayName, endsOn, allowContributors, (milestones ?? new ChangeTrackingList<ConditionalCreditMilestone>()).ToList(), default), tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="displayName"> Display name for the conditional credit. </param>
         /// <param name="billingAccountResourceId"> The billing account resource ID. </param>
         /// <param name="provisioningState"> The provisioning state of the resource. </param>
@@ -1011,30 +1023,90 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="systemId"> System identifier shared between primary and contributor conditional credits representing the same conditional credit program. </param>
         /// <param name="milestones"> List of milestones copied from primary conditional credit (excludes award details). </param>
         /// <param name="primaryBillingAccountResourceId"> Fully-qualified billing account resource identifier of the primary CACO. Format must be Azure Resource ID: /providers/Microsoft.Billing/billingAccounts/{acctId:orgId}. </param>
+        /// <param name="name"> Unique name of contributor in the format {contributorCloudSubId}_{resourceGroupName}_{nameInContributorTenant}. </param>
         /// <returns> A new <see cref="BillingBenefits.ConditionalCreditContributorData"/> instance for mocking. </returns>
-        public static ConditionalCreditContributorData ConditionalCreditContributorData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string displayName = default, ResourceIdentifier billingAccountResourceId = default, ConditionalCreditsProvisioningState? provisioningState = default, ConditionalCreditStatus? status = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, string productCode = default, ResourceIdentifier benefitResourceId = default, ResourceIdentifier resourceId = default, ResourceIdentifier primaryResourceId = default, string systemId = default, IEnumerable<ContributorConditionalCreditMilestone> milestones = default, ResourceIdentifier primaryBillingAccountResourceId = default)
+        public static ConditionalCreditContributorData ConditionalCreditContributorData(string displayName = default, ResourceIdentifier billingAccountResourceId = default, ConditionalCreditsProvisioningState? provisioningState = default, ConditionalCreditStatus? status = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, string productCode = default, ResourceIdentifier benefitResourceId = default, ResourceIdentifier resourceId = default, ResourceIdentifier primaryResourceId = default, string systemId = default, IEnumerable<ContributorConditionalCreditMilestone> milestones = default, ResourceIdentifier primaryBillingAccountResourceId = default, string name = default)
         {
-            return new ConditionalCreditContributorData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                displayName is null && billingAccountResourceId is null && provisioningState is null && status is null && startsOn is null && endsOn is null && productCode is null && benefitResourceId is null && resourceId is null && primaryResourceId is null && systemId is null && milestones is null && primaryBillingAccountResourceId is null ? default : new ContributorConditionalCreditProperties(
-                    default,
-                    displayName,
-                    billingAccountResourceId,
+            return new ConditionalCreditContributorData(displayName is null && billingAccountResourceId is null && provisioningState is null && status is null && startsOn is null && endsOn is null && productCode is null && benefitResourceId is null && resourceId is null && primaryResourceId is null && systemId is null && milestones is null && primaryBillingAccountResourceId is null ? default : new ContributorConditionalCreditProperties(
+                default,
+                displayName,
+                billingAccountResourceId,
+                provisioningState,
+                status,
+                startsOn,
+                endsOn,
+                productCode,
+                benefitResourceId,
+                resourceId,
+                default,
+                primaryResourceId,
+                systemId,
+                (milestones ?? new ChangeTrackingList<ContributorConditionalCreditMilestone>()).ToList(),
+                primaryBillingAccountResourceId), name, default);
+        }
+
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="provisioningState"> Provisioning state of MACC as assigned by RPaaS. This indicates the last operation's status. For all practical purposes, this can be ignored. For current status of MACC resource, refer to MaccStatus. </param>
+        /// <param name="status"> Represents the current status of the MACC. </param>
+        /// <param name="maccEntityType"> Represents type of the object being operated on. Possible values are primary or contributor. </param>
+        /// <param name="displayName"> Display name. </param>
+        /// <param name="productCode"> Represents catalog UPN. </param>
+        /// <param name="billingAccountResourceId"> Fully-qualified identifier of the billing account where the MACC is applied. Present only for Enterprise Agreement customers. Format must be Azure Resource ID: /providers/Microsoft.Billing/billingAccounts/{acctId:orgId}. </param>
+        /// <param name="commitment"> Commitment towards the benefit. </param>
+        /// <param name="startsOn"> Must be start of month. Timestamp must be in the ISO date format YYYY-MM-DDT00:00:00Z. </param>
+        /// <param name="endsOn"> Must be end of month. Timestamp must be in the ISO date format YYYY-MM-DDT23:59:59Z. </param>
+        /// <param name="systemId"> This is the globally unique identifier of the MACC which will not change for the lifetime of the MACC. </param>
+        /// <param name="automaticShortfall"> Setting this to 'Enable' enables automatic shortfall charging when commitment is not met. </param>
+        /// <param name="automaticShortfallSuppressReason"> Optional field to record suppression reason for automatic shortfall. </param>
+        /// <param name="shortfall"> MACC shortfall. </param>
+        /// <param name="milestones"> List of milestones associated with this MACC. </param>
+        /// <param name="resourceId"> This is the resource identifier of either the primary MACC or the contributor. Format: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/maccs/{maccName}. </param>
+        /// <param name="isAllowContributors"> Setting this to true means multi-entity. </param>
+        /// <param name="primaryResourceId"> Fully-qualified resource identifier of the primary MACC. Format: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/maccs/{maccName}. </param>
+        /// <param name="primaryBillingAccountResourceId"> Fully-qualified billing account resource identifier of the primary MACC. Format must be Azure Resource ID: /providers/Microsoft.Billing/billingAccounts/{acctId:orgId}. </param>
+        /// <param name="name"> Name of primary MACC. </param>
+        /// <param name="managedBy"> The fully qualified resource ID of the resource that manages this resource. Indicates if this resource is managed by another Azure resource. If this is present, complete mode deployment will not delete the resource if it is removed from the template since it is managed by another resource. </param>
+        /// <param name="kind"> Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type. E.g. ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this value. </param>
+        /// <param name="eTag"> The etag field is <i>not</i> required. If it is provided in the response body, it must also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
+        /// <param name="identity"> Managed service identity (system assigned and/or user assigned identities). </param>
+        /// <param name="sku"> The resource model definition representing SKU. </param>
+        /// <param name="plan"> Plan for the resource. </param>
+        /// <returns> A new <see cref="BillingBenefits.MaccData"/> instance for mocking. </returns>
+        public static MaccData MaccData(IDictionary<string, string> tags = default, AzureLocation location = default, string provisioningState = default, MaccStatus? status = default, MaccEntityType? maccEntityType = default, string displayName = default, string productCode = default, ResourceIdentifier billingAccountResourceId = default, BillingBenefitsCommitment commitment = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, string systemId = default, EnablementMode? automaticShortfall = default, AutomaticShortfallSuppressReason automaticShortfallSuppressReason = default, Shortfall shortfall = default, IEnumerable<MaccMilestone> milestones = default, ResourceIdentifier resourceId = default, bool? isAllowContributors = default, ResourceIdentifier primaryResourceId = default, ResourceIdentifier primaryBillingAccountResourceId = default, string name = default, string managedBy = default, string kind = default, string eTag = default, ManagedServiceIdentity identity = default, BillingBenefitsSku sku = default, BillingBenefitsPlan plan = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new MaccData(
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                provisioningState is null && status is null && maccEntityType is null && displayName is null && productCode is null && billingAccountResourceId is null && commitment is null && startsOn is null && endsOn is null && systemId is null && automaticShortfall is null && automaticShortfallSuppressReason is null && shortfall is null && milestones is null && resourceId is null && isAllowContributors is null && primaryResourceId is null && primaryBillingAccountResourceId is null ? default : new MaccModelProperties(
                     provisioningState,
                     status,
+                    maccEntityType.GetValueOrDefault(),
+                    displayName,
+                    productCode,
+                    billingAccountResourceId,
+                    commitment,
                     startsOn,
                     endsOn,
-                    productCode,
-                    benefitResourceId,
-                    resourceId,
-                    default,
-                    primaryResourceId,
                     systemId,
-                    (milestones ?? new ChangeTrackingList<ContributorConditionalCreditMilestone>()).ToList(),
-                    primaryBillingAccountResourceId),
+                    automaticShortfall,
+                    automaticShortfallSuppressReason,
+                    shortfall,
+                    (milestones ?? new ChangeTrackingList<MaccMilestone>()).ToList(),
+                    resourceId,
+                    isAllowContributors,
+                    primaryResourceId,
+                    primaryBillingAccountResourceId,
+                    default),
+                name,
+                managedBy,
+                kind,
+                eTag,
+                identity,
+                sku,
+                plan,
                 default);
         }
 
@@ -1089,10 +1161,6 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                 default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="displayName"> Display name. </param>
         /// <param name="provisioningState"> Provisioning state. </param>
         /// <param name="billingScopeId"> Subscription that will be charged for purchasing the benefit. </param>
@@ -1106,32 +1174,26 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="planInformation"> Information describing the type of billing plan for this savings plan. </param>
         /// <param name="savingsPlans"> Gets the SavingsPlans. </param>
         /// <param name="extendedStatusInfo"> Gets the ExtendedStatusInfo. </param>
+        /// <param name="name"> Order ID of the savings plan. </param>
         /// <param name="skuName"> Gets or sets the Name. </param>
         /// <returns> A new <see cref="BillingBenefits.BillingBenefitsSavingsPlanOrderData"/> instance for mocking. </returns>
-        public static BillingBenefitsSavingsPlanOrderData BillingBenefitsSavingsPlanOrderData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string displayName = default, BillingBenefitsProvisioningState? provisioningState = default, ResourceIdentifier billingScopeId = default, ResourceIdentifier billingProfileId = default, ResourceIdentifier customerId = default, ResourceIdentifier billingAccountId = default, BillingBenefitsTerm? term = default, BillingBenefitsBillingPlan? billingPlan = default, DateTimeOffset? expiresOn = default, DateTimeOffset? benefitStartsOn = default, BillingPlanInformation planInformation = default, IEnumerable<string> savingsPlans = default, BillingBenefitsExtendedStatusInfo extendedStatusInfo = default, string skuName = default)
+        public static BillingBenefitsSavingsPlanOrderData BillingBenefitsSavingsPlanOrderData(string displayName = default, BillingBenefitsProvisioningState? provisioningState = default, ResourceIdentifier billingScopeId = default, ResourceIdentifier billingProfileId = default, ResourceIdentifier customerId = default, ResourceIdentifier billingAccountId = default, BillingBenefitsTerm? term = default, BillingBenefitsBillingPlan? billingPlan = default, DateTimeOffset? expiresOn = default, DateTimeOffset? benefitStartsOn = default, BillingPlanInformation planInformation = default, IEnumerable<string> savingsPlans = default, BillingBenefitsExtendedStatusInfo extendedStatusInfo = default, string name = default, string skuName = default)
         {
-            return new BillingBenefitsSavingsPlanOrderData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                displayName is null && provisioningState is null && billingScopeId is null && billingProfileId is null && customerId is null && billingAccountId is null && term is null && billingPlan is null && expiresOn is null && benefitStartsOn is null && planInformation is null && savingsPlans is null && extendedStatusInfo is null ? default : new SavingsPlanOrderModelProperties(
-                    displayName,
-                    provisioningState,
-                    billingScopeId,
-                    billingProfileId,
-                    customerId,
-                    billingAccountId,
-                    term,
-                    billingPlan,
-                    expiresOn,
-                    benefitStartsOn,
-                    planInformation,
-                    (savingsPlans ?? new ChangeTrackingList<string>()).ToList(),
-                    extendedStatusInfo,
-                    default),
-                skuName is null ? default : new ResourceSku(skuName, default),
-                default);
+            return new BillingBenefitsSavingsPlanOrderData(displayName is null && provisioningState is null && billingScopeId is null && billingProfileId is null && customerId is null && billingAccountId is null && term is null && billingPlan is null && expiresOn is null && benefitStartsOn is null && planInformation is null && savingsPlans is null && extendedStatusInfo is null ? default : new SavingsPlanOrderModelProperties(
+                displayName,
+                provisioningState,
+                billingScopeId,
+                billingProfileId,
+                customerId,
+                billingAccountId,
+                term,
+                billingPlan,
+                expiresOn,
+                benefitStartsOn,
+                planInformation,
+                (savingsPlans ?? new ChangeTrackingList<string>()).ToList(),
+                extendedStatusInfo,
+                default), name, skuName is null ? default : new ResourceSku(skuName, default), default);
         }
 
         /// <summary> Information describing the type of billing plan for this savings plan. </summary>
@@ -1236,10 +1298,6 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             return new SavingsPlanValidationDetail(isValid, reasonCode, reason, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="displayName"> Display name. </param>
         /// <param name="reservationOrderId"> Identifier of the reservation order created. </param>
         /// <param name="provisioningState"> Provisioning state. </param>
@@ -1253,34 +1311,27 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="reservedResourceType"> The type of the resource that is being reserved. </param>
         /// <param name="reviewOn"> This is the date-time when the Reservation needs to be reviewed. </param>
         /// <param name="reservedResourceInstanceFlexibility"> Turning this on will apply the reservation discount to other VMs in the same VM size group. </param>
+        /// <param name="name"> Name of the reservation order alias. </param>
         /// <param name="skuName"> Gets or sets the Name. </param>
         /// <param name="location"> The Azure Region where the reserved resource lives. </param>
         /// <returns> A new <see cref="BillingBenefits.BillingBenefitsReservationOrderAliasData"/> instance for mocking. </returns>
-        public static BillingBenefitsReservationOrderAliasData BillingBenefitsReservationOrderAliasData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string displayName = default, ResourceIdentifier reservationOrderId = default, BillingBenefitsProvisioningState? provisioningState = default, ResourceIdentifier billingScopeId = default, BillingBenefitsTerm? term = default, BillingBenefitsBillingPlan? billingPlan = default, BillingBenefitsAppliedScopeType? appliedScopeType = default, BillingBenefitsAppliedScopeProperties appliedScopeProperties = default, int? quantity = default, bool? isRenewed = default, BillingBenefitsReservedResourceType? reservedResourceType = default, DateTimeOffset? reviewOn = default, BillingBenefitsInstanceFlexibility? reservedResourceInstanceFlexibility = default, string skuName = default, AzureLocation? location = default)
+        public static BillingBenefitsReservationOrderAliasData BillingBenefitsReservationOrderAliasData(string displayName = default, ResourceIdentifier reservationOrderId = default, BillingBenefitsProvisioningState? provisioningState = default, ResourceIdentifier billingScopeId = default, BillingBenefitsTerm? term = default, BillingBenefitsBillingPlan? billingPlan = default, BillingBenefitsAppliedScopeType? appliedScopeType = default, BillingBenefitsAppliedScopeProperties appliedScopeProperties = default, int? quantity = default, bool? isRenewed = default, BillingBenefitsReservedResourceType? reservedResourceType = default, DateTimeOffset? reviewOn = default, BillingBenefitsInstanceFlexibility? reservedResourceInstanceFlexibility = default, string name = default, string skuName = default, AzureLocation? location = default)
         {
-            return new BillingBenefitsReservationOrderAliasData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                displayName is null && reservationOrderId is null && provisioningState is null && billingScopeId is null && term is null && billingPlan is null && appliedScopeType is null && appliedScopeProperties is null && quantity is null && isRenewed is null && reservedResourceType is null && reviewOn is null && reservedResourceInstanceFlexibility is null ? default : new ReservationOrderAliasResponseProperties(
-                    displayName,
-                    reservationOrderId,
-                    provisioningState,
-                    billingScopeId,
-                    term,
-                    billingPlan,
-                    appliedScopeType,
-                    appliedScopeProperties,
-                    quantity,
-                    isRenewed,
-                    reservedResourceType,
-                    reviewOn,
-                    reservedResourceInstanceFlexibility is null ? default : new ReservationOrderAliasResponsePropertiesReservedResourceProperties(reservedResourceInstanceFlexibility, default),
-                    default),
-                skuName is null ? default : new ResourceSku(skuName, default),
-                location,
-                default);
+            return new BillingBenefitsReservationOrderAliasData(displayName is null && reservationOrderId is null && provisioningState is null && billingScopeId is null && term is null && billingPlan is null && appliedScopeType is null && appliedScopeProperties is null && quantity is null && isRenewed is null && reservedResourceType is null && reviewOn is null && reservedResourceInstanceFlexibility is null ? default : new ReservationOrderAliasResponseProperties(
+                displayName,
+                reservationOrderId,
+                provisioningState,
+                billingScopeId,
+                term,
+                billingPlan,
+                appliedScopeType,
+                appliedScopeProperties,
+                quantity,
+                isRenewed,
+                reservedResourceType,
+                reviewOn,
+                reservedResourceInstanceFlexibility is null ? default : new ReservationOrderAliasResponsePropertiesReservedResourceProperties(reservedResourceInstanceFlexibility, default),
+                default), name, skuName is null ? default : new ResourceSku(skuName, default), location, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -1365,12 +1416,9 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             return new ConditionalCreditsValidateModel(BenefitType.ConditionalCredits, default, properties);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="name"> Name of the credit. </param>
         /// <param name="managedBy"> The fully qualified resource ID of the resource that manages this resource. Indicates if this resource is managed by another Azure resource. If this is present, complete mode deployment will not delete the resource if it is removed from the template since it is managed by another resource. </param>
         /// <param name="kind"> Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type. E.g. ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this value. </param>
         /// <param name="eTag"> The etag field is <i>not</i> required. If it is provided in the response body, it must also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
@@ -1392,13 +1440,9 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="customerId"> Fully-qualified identifier of the customer where the savings plan is applied. Present only for Partner-led customers. Format is /providers/Microsoft.Billing/billingAccounts/{acctId:orgId}. </param>
         /// <param name="resourceId"> Fully-qualified resource identifier of the resource. Format: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/{benefitType}/{benefitName}. </param>
         /// <returns> A new <see cref="Models.CreditsValidateModel"/> instance for mocking. </returns>
-        public static CreditsValidateModel CreditsValidateModel(ResourceIdentifier id = default, string name = default, ResourceType? resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation? location = default, string managedBy = default, string kind = default, string eTag = default, ManagedServiceIdentity identity = default, BillingBenefitsSku sku = default, BillingBenefitsPlan plan = default, CreditStatus? status = default, string productCode = default, CreditReason reason = default, BillingBenefitsCommitment credit = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, CreditPolicies policies = default, ResourceIdentifier billingAccountResourceId = default, ResourceIdentifier billingProfileResourceId = default, IEnumerable<CreditBreakdownItem> breakdown = default, BillingBenefitsProvisioningState? provisioningState = default, string systemId = default, string customerId = default, ResourceIdentifier resourceId = default)
+        public static CreditsValidateModel CreditsValidateModel(IDictionary<string, string> tags = default, AzureLocation? location = default, string name = default, string managedBy = default, string kind = default, string eTag = default, ManagedServiceIdentity identity = default, BillingBenefitsSku sku = default, BillingBenefitsPlan plan = default, CreditStatus? status = default, string productCode = default, CreditReason reason = default, BillingBenefitsCommitment credit = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, CreditPolicies policies = default, ResourceIdentifier billingAccountResourceId = default, ResourceIdentifier billingProfileResourceId = default, IEnumerable<CreditBreakdownItem> breakdown = default, BillingBenefitsProvisioningState? provisioningState = default, string systemId = default, string customerId = default, ResourceIdentifier resourceId = default)
         {
-            return new CreditsValidateModel(BenefitType.Credits, default, id is null && name is null && resourceType is null && systemData is null && tags is null && location is null && status is null && productCode is null && reason is null && credit is null && startsOn is null && endsOn is null && policies is null && billingAccountResourceId is null && billingProfileResourceId is null && breakdown is null && provisioningState is null && systemId is null && customerId is null && resourceId is null && managedBy is null && kind is null && eTag is null && identity is null && sku is null && plan is null ? default : new CreditData(
-                id,
-                name,
-                resourceType.GetValueOrDefault(),
-                systemData,
+            return new CreditsValidateModel(BenefitType.Credits, default, tags is null && location is null && status is null && productCode is null && reason is null && credit is null && startsOn is null && endsOn is null && policies is null && billingAccountResourceId is null && billingProfileResourceId is null && breakdown is null && provisioningState is null && systemId is null && customerId is null && resourceId is null && name is null && managedBy is null && kind is null && eTag is null && identity is null && sku is null && plan is null ? default : new CreditData(
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location.GetValueOrDefault(),
                 status is null && productCode is null && reason is null && credit is null && startsOn is null && endsOn is null && policies is null && billingAccountResourceId is null && billingProfileResourceId is null && breakdown is null && provisioningState is null && systemId is null && customerId is null && resourceId is null ? default : new CreditProperties(
@@ -1417,6 +1461,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     customerId,
                     resourceId,
                     default),
+                name,
                 managedBy,
                 kind,
                 eTag,
@@ -1508,16 +1553,13 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                 default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="status"> Status of the credit. </param>
         /// <param name="sourceResourceId"> The uri of the resource impacted which lead to the grant of the credit. </param>
         /// <param name="impactedBillingPeriod"> The billing period of the impact for the resource. Format YYYYMM. </param>
         /// <param name="credit"> Commitment towards the benefit. </param>
+        /// <param name="name"> Name of the credit source. </param>
         /// <param name="managedBy"> The fully qualified resource ID of the resource that manages this resource. Indicates if this resource is managed by another Azure resource. If this is present, complete mode deployment will not delete the resource if it is removed from the template since it is managed by another resource. </param>
         /// <param name="kind"> Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type. E.g. ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this value. </param>
         /// <param name="eTag"> The etag field is <i>not</i> required. If it is provided in the response body, it must also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
@@ -1525,18 +1567,15 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="sku"> The resource model definition representing SKU. </param>
         /// <param name="plan"> Plan for the resource. </param>
         /// <returns> A new <see cref="BillingBenefits.CreditSourceData"/> instance for mocking. </returns>
-        public static CreditSourceData CreditSourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, CreditStatus? status = default, ResourceIdentifier sourceResourceId = default, string impactedBillingPeriod = default, BillingBenefitsCommitment credit = default, string managedBy = default, string kind = default, string eTag = default, ManagedServiceIdentity identity = default, BillingBenefitsSku sku = default, BillingBenefitsPlan plan = default)
+        public static CreditSourceData CreditSourceData(IDictionary<string, string> tags = default, AzureLocation location = default, CreditStatus? status = default, ResourceIdentifier sourceResourceId = default, string impactedBillingPeriod = default, BillingBenefitsCommitment credit = default, string name = default, string managedBy = default, string kind = default, string eTag = default, ManagedServiceIdentity identity = default, BillingBenefitsSku sku = default, BillingBenefitsPlan plan = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new CreditSourceData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 status is null && sourceResourceId is null && impactedBillingPeriod is null && credit is null ? default : new CreditSourceProperties(status, sourceResourceId, impactedBillingPeriod, credit, default),
+                name,
                 managedBy,
                 kind,
                 eTag,
@@ -1556,10 +1595,6 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             return new CreditSourcePatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="productCode"> This is the catalog UPN for the product. </param>
@@ -1571,6 +1606,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="billingProfileResourceId"> Billing profile resource id where the free services are scoped to. </param>
         /// <param name="customerResourceId"> Customer resource id where the free services are scoped to. </param>
         /// <param name="systemId"> This is the globally unique identifier of the free services which will not change for its lifetime. </param>
+        /// <param name="name"> Name of the free service. </param>
         /// <param name="managedBy"> The fully qualified resource ID of the resource that manages this resource. Indicates if this resource is managed by another Azure resource. If this is present, complete mode deployment will not delete the resource if it is removed from the template since it is managed by another resource. </param>
         /// <param name="kind"> Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type. E.g. ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this value. </param>
         /// <param name="eTag"> The etag field is <i>not</i> required. If it is provided in the response body, it must also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
@@ -1578,15 +1614,11 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="sku"> The resource model definition representing SKU. </param>
         /// <param name="plan"> Plan for the resource. </param>
         /// <returns> A new <see cref="BillingBenefits.FreeServicesData"/> instance for mocking. </returns>
-        public static FreeServicesData FreeServicesData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string productCode = default, FreeServicesStatus? status = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, string provisioningState = default, ResourceIdentifier billingAccountResourceId = default, ResourceIdentifier billingProfileResourceId = default, ResourceIdentifier customerResourceId = default, string systemId = default, string managedBy = default, string kind = default, string eTag = default, ManagedServiceIdentity identity = default, BillingBenefitsSku sku = default, BillingBenefitsPlan plan = default)
+        public static FreeServicesData FreeServicesData(IDictionary<string, string> tags = default, AzureLocation location = default, string productCode = default, FreeServicesStatus? status = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, string provisioningState = default, ResourceIdentifier billingAccountResourceId = default, ResourceIdentifier billingProfileResourceId = default, ResourceIdentifier customerResourceId = default, string systemId = default, string name = default, string managedBy = default, string kind = default, string eTag = default, ManagedServiceIdentity identity = default, BillingBenefitsSku sku = default, BillingBenefitsPlan plan = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new FreeServicesData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 productCode is null && status is null && startsOn is null && endsOn is null && provisioningState is null && billingAccountResourceId is null && billingProfileResourceId is null && customerResourceId is null && systemId is null ? default : new FreeServicesProperties(
@@ -1600,6 +1632,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     customerResourceId,
                     systemId,
                     default),
+                name,
                 managedBy,
                 kind,
                 eTag,

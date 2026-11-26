@@ -27,20 +27,18 @@ namespace Azure.ResourceManager.CognitiveServices
         }
 
         /// <summary> Initializes a new instance of <see cref="CommitmentPlanData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Properties of Cognitive Services account commitment plan. </param>
+        /// <param name="name"> The name of the commitmentPlan associated with the Cognitive Services Account. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="eTag"> Resource Etag. </param>
         /// <param name="kind"> The kind (type) of cognitive service account. </param>
         /// <param name="sku"> The resource model definition representing SKU. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CommitmentPlanData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, CommitmentPlanProperties properties, IDictionary<string, string> tags, AzureLocation? location, ETag? eTag, string kind, CognitiveServicesSku sku, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal CommitmentPlanData(CommitmentPlanProperties properties, string name, IDictionary<string, string> tags, AzureLocation? location, ETag? eTag, string kind, CognitiveServicesSku sku, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             Tags = tags;
             Location = location;
             ETag = eTag;
@@ -52,6 +50,10 @@ namespace Azure.ResourceManager.CognitiveServices
         /// <summary> Properties of Cognitive Services account commitment plan. </summary>
         [WirePath("properties")]
         public CommitmentPlanProperties Properties { get; set; }
+
+        /// <summary> The name of the commitmentPlan associated with the Cognitive Services Account. </summary>
+        [WirePath("name")]
+        public string Name { get; }
 
         /// <summary> Resource tags. </summary>
         [WirePath("tags")]
