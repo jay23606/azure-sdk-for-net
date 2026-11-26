@@ -25,21 +25,23 @@ namespace Azure.ResourceManager.Redis
         }
 
         /// <summary> Initializes a new instance of <see cref="RedisLinkedServerWithPropertyData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Properties of the linked server. </param>
+        /// <param name="name"> The name of the linked server. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal RedisLinkedServerWithPropertyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, RedisLinkedServerProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal RedisLinkedServerWithPropertyData(RedisLinkedServerProperties properties, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Properties of the linked server. </summary>
         [WirePath("properties")]
         internal RedisLinkedServerProperties Properties { get; set; }
+
+        /// <summary> The name of the linked server. </summary>
+        [WirePath("name")]
+        public string Name { get; }
 
         /// <summary> Fully qualified resourceId of the linked redis cache. </summary>
         [WirePath("properties.linkedRedisCacheId")]

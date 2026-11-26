@@ -27,22 +27,23 @@ namespace Azure.ResourceManager.RecoveryServicesSiteRecovery
         }
 
         /// <summary> Initializes a new instance of <see cref="SiteRecoveryMigrationItemData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The migration item properties. </param>
+        /// <param name="name"> Migration item name. </param>
         /// <param name="location"> Resource Location. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SiteRecoveryMigrationItemData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SiteRecoveryMigrationItemProperties properties, AzureLocation? location, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal SiteRecoveryMigrationItemData(SiteRecoveryMigrationItemProperties properties, string name, AzureLocation? location, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             _location = location;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The migration item properties. </summary>
         public SiteRecoveryMigrationItemProperties Properties { get; }
+
+        /// <summary> Migration item name. </summary>
+        public string Name { get; }
 
         /// <summary> Resource Location. </summary>
         public AzureLocation? Location

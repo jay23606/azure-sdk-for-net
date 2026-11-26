@@ -19,39 +19,21 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
     public static partial class ArmRedHatOpenShiftModelFactory
     {
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="version"> Version represents the version to create the cluster at. </param>
+        /// <param name="name"> The desired version value of the OpenShiftVersion resource. </param>
         /// <returns> A new <see cref="RedHatOpenShift.OpenShiftVersionData"/> instance for mocking. </returns>
-        public static OpenShiftVersionData OpenShiftVersionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string version = default)
+        public static OpenShiftVersionData OpenShiftVersionData(string version = default, string name = default)
         {
-            return new OpenShiftVersionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                version is null ? default : new OpenShiftVersionProperties(version, default),
-                default);
+            return new OpenShiftVersionData(version is null ? default : new OpenShiftVersionProperties(version, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="openShiftVersion"> OpenShiftVersion represents the version associated with this set of roles. </param>
         /// <param name="platformWorkloadIdentityRoles"> PlatformWorkloadIdentityRoles represents the set of roles associated with this version. </param>
+        /// <param name="name"> The desired version value of the PlatformWorkloadIdentityRoleSet resource. </param>
         /// <returns> A new <see cref="RedHatOpenShift.OpenShiftPlatformWorkloadIdentityRoleSetData"/> instance for mocking. </returns>
-        public static OpenShiftPlatformWorkloadIdentityRoleSetData OpenShiftPlatformWorkloadIdentityRoleSetData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string openShiftVersion = default, IEnumerable<OpenShiftPlatformWorkloadIdentityRole> platformWorkloadIdentityRoles = default)
+        public static OpenShiftPlatformWorkloadIdentityRoleSetData OpenShiftPlatformWorkloadIdentityRoleSetData(string openShiftVersion = default, IEnumerable<OpenShiftPlatformWorkloadIdentityRole> platformWorkloadIdentityRoles = default, string name = default)
         {
-            return new OpenShiftPlatformWorkloadIdentityRoleSetData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                openShiftVersion is null && platformWorkloadIdentityRoles is null ? default : new PlatformWorkloadIdentityRoleSetProperties(openShiftVersion, (platformWorkloadIdentityRoles ?? new ChangeTrackingList<OpenShiftPlatformWorkloadIdentityRole>()).ToList(), default),
-                default);
+            return new OpenShiftPlatformWorkloadIdentityRoleSetData(openShiftVersion is null && platformWorkloadIdentityRoles is null ? default : new PlatformWorkloadIdentityRoleSetProperties(openShiftVersion, (platformWorkloadIdentityRoles ?? new ChangeTrackingList<OpenShiftPlatformWorkloadIdentityRole>()).ToList(), default), name, default);
         }
 
         /// <summary> PlatformWorkloadIdentityRole represents a mapping from a particular OCP operator to the built-in role that should be assigned to that operator's corresponding managed identity. </summary>
@@ -64,10 +46,6 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
             return new OpenShiftPlatformWorkloadIdentityRole(operatorName, roleDefinitionName, roleDefinitionId, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="provisioningState"> The cluster provisioning state. </param>
@@ -81,17 +59,14 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
         /// <param name="apiServerProfile"> The cluster API server profile. </param>
         /// <param name="ingressProfiles"> The cluster ingress profiles. </param>
         /// <param name="consoleUri"> The URL to access the cluster console. </param>
+        /// <param name="name"> The name of the OpenShift cluster resource. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <returns> A new <see cref="RedHatOpenShift.OpenShiftClusterData"/> instance for mocking. </returns>
-        public static OpenShiftClusterData OpenShiftClusterData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, OpenShiftClusterProvisioningState? provisioningState = default, OpenShiftClusterProfile clusterProfile = default, OpenShiftServicePrincipalProfile servicePrincipalProfile = default, OpenShiftPlatformWorkloadIdentityProfile platformWorkloadIdentityProfile = default, OpenShiftNetworkProfile networkProfile = default, OpenShiftMasterProfile masterProfile = default, IEnumerable<OpenShiftWorkerProfile> workerProfiles = default, IEnumerable<OpenShiftWorkerProfile> workerProfilesStatus = default, OpenShiftApiServerProfile apiServerProfile = default, IEnumerable<OpenShiftIngressProfile> ingressProfiles = default, Uri consoleUri = default, ManagedServiceIdentity identity = default)
+        public static OpenShiftClusterData OpenShiftClusterData(IDictionary<string, string> tags = default, AzureLocation location = default, OpenShiftClusterProvisioningState? provisioningState = default, OpenShiftClusterProfile clusterProfile = default, OpenShiftServicePrincipalProfile servicePrincipalProfile = default, OpenShiftPlatformWorkloadIdentityProfile platformWorkloadIdentityProfile = default, OpenShiftNetworkProfile networkProfile = default, OpenShiftMasterProfile masterProfile = default, IEnumerable<OpenShiftWorkerProfile> workerProfiles = default, IEnumerable<OpenShiftWorkerProfile> workerProfilesStatus = default, OpenShiftApiServerProfile apiServerProfile = default, IEnumerable<OpenShiftIngressProfile> ingressProfiles = default, Uri consoleUri = default, string name = default, ManagedServiceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new OpenShiftClusterData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 provisioningState is null && clusterProfile is null && consoleUri is null && servicePrincipalProfile is null && platformWorkloadIdentityProfile is null && networkProfile is null && masterProfile is null && workerProfiles is null && workerProfilesStatus is null && apiServerProfile is null && ingressProfiles is null ? default : new OpenShiftClusterProperties(
@@ -107,6 +82,7 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
                     apiServerProfile,
                     (ingressProfiles ?? new ChangeTrackingList<OpenShiftIngressProfile>()).ToList(),
                     default),
+                name,
                 identity,
                 default);
         }

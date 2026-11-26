@@ -105,21 +105,11 @@ namespace Azure.ResourceManager.Reservations.Models
             return new SkuCapability(name, value, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="reservationOrderIds"> Paginated list of applied reservations. </param>
         /// <returns> A new <see cref="Models.AppliedReservationData"/> instance for mocking. </returns>
-        public static AppliedReservationData AppliedReservationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AppliedReservationList reservationOrderIds = default)
+        public static AppliedReservationData AppliedReservationData(AppliedReservationList reservationOrderIds = default)
         {
-            return new AppliedReservationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                reservationOrderIds is null ? default : new AppliedReservationsProperties(reservationOrderIds, default),
-                default);
+            return new AppliedReservationData(reservationOrderIds is null ? default : new AppliedReservationsProperties(reservationOrderIds, default), default);
         }
 
         /// <summary> Paginated list of applied reservations. </summary>
@@ -133,24 +123,15 @@ namespace Azure.ResourceManager.Reservations.Models
             return new AppliedReservationList((value ?? new ChangeTrackingList<string>()).ToList(), nextLink, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> The quota request status. </param>
         /// <param name="message"> User friendly status message. </param>
         /// <param name="requestSubmitOn"> The time when the quota request was submitted using format: yyyy-MM-ddTHH:mm:ssZ as specified by the ISO 8601 standard. </param>
         /// <param name="quotaRequestValue"> The quotaRequests. </param>
+        /// <param name="name"> Quota Request ID. </param>
         /// <returns> A new <see cref="Reservations.QuotaRequestDetailData"/> instance for mocking. </returns>
-        public static QuotaRequestDetailData QuotaRequestDetailData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, QuotaRequestState? provisioningState = default, string message = default, DateTimeOffset? requestSubmitOn = default, IEnumerable<SubContent> quotaRequestValue = default)
+        public static QuotaRequestDetailData QuotaRequestDetailData(QuotaRequestState? provisioningState = default, string message = default, DateTimeOffset? requestSubmitOn = default, IEnumerable<SubContent> quotaRequestValue = default, Guid name = default)
         {
-            return new QuotaRequestDetailData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && message is null && requestSubmitOn is null && quotaRequestValue is null ? default : new QuotaRequestProperties(provisioningState, message, requestSubmitOn, (quotaRequestValue ?? new ChangeTrackingList<SubContent>()).ToList(), default),
-                default);
+            return new QuotaRequestDetailData(provisioningState is null && message is null && requestSubmitOn is null && quotaRequestValue is null ? default : new QuotaRequestProperties(provisioningState, message, requestSubmitOn, (quotaRequestValue ?? new ChangeTrackingList<SubContent>()).ToList(), default), name, default);
         }
 
         /// <summary> The sub-request submitted with the quota request. </summary>
@@ -185,21 +166,12 @@ namespace Azure.ResourceManager.Reservations.Models
         }
 
         /// <summary> Quota properties. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Quota properties for the resource. </param>
+        /// <param name="name"> The resource name for a resource provider, such as SKU name for Microsoft.Compute, Sku or TotalLowPriorityCores for Microsoft.MachineLearningServices. </param>
         /// <returns> A new <see cref="Reservations.ReservationQuotaData"/> instance for mocking. </returns>
-        public static ReservationQuotaData ReservationQuotaData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, QuotaProperties properties = default)
+        public static ReservationQuotaData ReservationQuotaData(QuotaProperties properties = default, string name = default)
         {
-            return new ReservationQuotaData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ReservationQuotaData(properties, name, default);
         }
 
         /// <summary> Quota properties for the resource. </summary>
@@ -224,24 +196,18 @@ namespace Azure.ResourceManager.Reservations.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The properties associated to this reservation . </param>
+        /// <param name="name"> Id of the reservation item. </param>
         /// <param name="location"> The Azure region where the reserved resource lives. </param>
         /// <param name="version"></param>
         /// <param name="skuName"> Gets or sets the Name. </param>
         /// <param name="kind"> Resource Provider type to be reserved. </param>
         /// <returns> A new <see cref="Reservations.ReservationDetailData"/> instance for mocking. </returns>
-        public static ReservationDetailData ReservationDetailData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ReservationProperties properties = default, AzureLocation? location = default, int? version = default, string skuName = default, ReservationKind? kind = default)
+        public static ReservationDetailData ReservationDetailData(ReservationProperties properties = default, Guid name = default, AzureLocation? location = default, int? version = default, string skuName = default, ReservationKind? kind = default)
         {
             return new ReservationDetailData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 properties,
+                name,
                 location,
                 version,
                 skuName is null ? default : new ReservationsSkuName(skuName, default),
@@ -531,10 +497,6 @@ namespace Azure.ResourceManager.Reservations.Models
             return new MergeContent(sources is null ? default : new MergeProperties((sources ?? new ChangeTrackingList<string>()).ToList(), default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="displayName"> Friendly name for user to easily identified the reservation. </param>
         /// <param name="requestOn"> This is the DateTime when the reservation was initially requested for purchase. </param>
         /// <param name="createdOn"> This is the DateTime when the reservation was created. </param>
@@ -548,32 +510,26 @@ namespace Azure.ResourceManager.Reservations.Models
         /// <param name="planInformation"> Information describing the type of billing plan for this reservation. </param>
         /// <param name="reservations"> Gets the Reservations. </param>
         /// <param name="reviewOn"> This is the date-time when the Azure Hybrid Benefit needs to be reviewed. </param>
+        /// <param name="name"> Order Id of the reservation. </param>
         /// <param name="version"></param>
         /// <returns> A new <see cref="Reservations.ReservationOrderData"/> instance for mocking. </returns>
-        public static ReservationOrderData ReservationOrderData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string displayName = default, DateTimeOffset? requestOn = default, DateTimeOffset? createdOn = default, DateTimeOffset? reservationExpireOn = default, DateTimeOffset? expireOn = default, DateTimeOffset? benefitStartOn = default, int? originalQuantity = default, ReservationTerm? term = default, ReservationProvisioningState? provisioningState = default, ReservationBillingPlan? billingPlan = default, ReservationOrderBillingPlanInformation planInformation = default, IEnumerable<ReservationDetailData> reservations = default, DateTimeOffset? reviewOn = default, int? version = default)
+        public static ReservationOrderData ReservationOrderData(string displayName = default, DateTimeOffset? requestOn = default, DateTimeOffset? createdOn = default, DateTimeOffset? reservationExpireOn = default, DateTimeOffset? expireOn = default, DateTimeOffset? benefitStartOn = default, int? originalQuantity = default, ReservationTerm? term = default, ReservationProvisioningState? provisioningState = default, ReservationBillingPlan? billingPlan = default, ReservationOrderBillingPlanInformation planInformation = default, IEnumerable<ReservationDetailData> reservations = default, DateTimeOffset? reviewOn = default, Guid name = default, int? version = default)
         {
-            return new ReservationOrderData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                displayName is null && requestOn is null && createdOn is null && reservationExpireOn is null && expireOn is null && benefitStartOn is null && originalQuantity is null && term is null && provisioningState is null && billingPlan is null && planInformation is null && reservations is null && reviewOn is null ? default : new ReservationOrderProperties(
-                    displayName,
-                    requestOn,
-                    createdOn,
-                    reservationExpireOn,
-                    expireOn,
-                    benefitStartOn,
-                    originalQuantity,
-                    term,
-                    provisioningState,
-                    billingPlan,
-                    planInformation,
-                    (reservations ?? new ChangeTrackingList<ReservationDetailData>()).ToList(),
-                    reviewOn,
-                    default),
-                version,
-                default);
+            return new ReservationOrderData(displayName is null && requestOn is null && createdOn is null && reservationExpireOn is null && expireOn is null && benefitStartOn is null && originalQuantity is null && term is null && provisioningState is null && billingPlan is null && planInformation is null && reservations is null && reviewOn is null ? default : new ReservationOrderProperties(
+                displayName,
+                requestOn,
+                createdOn,
+                reservationExpireOn,
+                expireOn,
+                benefitStartOn,
+                originalQuantity,
+                term,
+                provisioningState,
+                billingPlan,
+                planInformation,
+                (reservations ?? new ChangeTrackingList<ReservationDetailData>()).ToList(),
+                reviewOn,
+                default), name, version, default);
         }
 
         /// <summary> Information describing the type of billing plan for this reservation. </summary>
@@ -1085,11 +1041,24 @@ namespace Azure.ResourceManager.Reservations.Models
                 default);
         }
 
+        /// <summary> The response for applied reservations api. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="reservationOrderIds"> Paginated list of applied reservations. </param>
+        /// <returns> A new <see cref="Models.AppliedReservationData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AppliedReservationData AppliedReservationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AppliedReservationList reservationOrderIds)
+        {
+            return new AppliedReservationData(reservationOrderIds is null ? default : new AppliedReservationsProperties(reservationOrderIds, default), default);
+        }
+
         /// <summary> Details of a reservation order being returned. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="version"></param>
         /// <param name="displayName"> Friendly name for user to easily identified the reservation. </param>
         /// <param name="requestOn"> This is the DateTime when the reservation was initially requested for purchase. </param>
@@ -1108,35 +1077,28 @@ namespace Azure.ResourceManager.Reservations.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static ReservationOrderData ReservationOrderData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, int? version, string displayName, DateTimeOffset? requestOn, DateTimeOffset? createdOn, DateTimeOffset? expireOn, DateTimeOffset? reservationExpireOn, DateTimeOffset? benefitStartOn, int? originalQuantity, ReservationTerm? term, ReservationProvisioningState? provisioningState, ReservationBillingPlan? billingPlan, ReservationOrderBillingPlanInformation planInformation, IEnumerable<ReservationDetailData> reservations, DateTimeOffset? reviewOn)
         {
-            return new ReservationOrderData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                displayName is null && requestOn is null && createdOn is null && originalQuantity is null && term is null && provisioningState is null && billingPlan is null && planInformation is null && reservations is null && reviewOn is null ? default : new ReservationOrderProperties(
-                    displayName,
-                    requestOn,
-                    createdOn,
-                    default,
-                    default,
-                    default,
-                    originalQuantity,
-                    term,
-                    provisioningState,
-                    billingPlan,
-                    planInformation,
-                    (reservations ?? new ChangeTrackingList<ReservationDetailData>()).ToList(),
-                    reviewOn,
-                    default),
-                version,
-                default);
+            return new ReservationOrderData(displayName is null && requestOn is null && createdOn is null && originalQuantity is null && term is null && provisioningState is null && billingPlan is null && planInformation is null && reservations is null && reviewOn is null ? default : new ReservationOrderProperties(
+                displayName,
+                requestOn,
+                createdOn,
+                default,
+                default,
+                default,
+                originalQuantity,
+                term,
+                provisioningState,
+                billingPlan,
+                planInformation,
+                (reservations ?? new ChangeTrackingList<ReservationDetailData>()).ToList(),
+                reviewOn,
+                default), default, version, default);
         }
 
         /// <summary> The definition of the reservation. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="location"> The Azure region where the reserved resource lives. </param>
         /// <param name="version"></param>
         /// <param name="skuName"></param>
@@ -1147,16 +1109,42 @@ namespace Azure.ResourceManager.Reservations.Models
         public static ReservationDetailData ReservationDetailData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AzureLocation? location, int? version, string skuName, ReservationProperties properties, ReservationKind? kind)
         {
             return new ReservationDetailData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 properties,
+                default,
                 location,
                 version,
                 skuName is null ? default : new ReservationsSkuName(skuName, default),
                 kind,
                 default);
+        }
+
+        /// <summary> Quota properties. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The resource name for a resource provider, such as SKU name for Microsoft.Compute, Sku or TotalLowPriorityCores for Microsoft.MachineLearningServices. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Quota properties for the resource. </param>
+        /// <returns> A new <see cref="Reservations.ReservationQuotaData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ReservationQuotaData ReservationQuotaData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, QuotaProperties properties)
+        {
+            return new ReservationQuotaData(properties, name, default);
+        }
+
+        /// <summary> Quota request details. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="provisioningState"> The quota request status. </param>
+        /// <param name="message"> User friendly status message. </param>
+        /// <param name="requestSubmitOn"> The time when the quota request was submitted using format: yyyy-MM-ddTHH:mm:ssZ as specified by the ISO 8601 standard. </param>
+        /// <param name="quotaRequestValue"> The quotaRequests. </param>
+        /// <returns> A new <see cref="Reservations.QuotaRequestDetailData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static QuotaRequestDetailData QuotaRequestDetailData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, QuotaRequestState? provisioningState, string message, DateTimeOffset? requestSubmitOn, IEnumerable<SubContent> quotaRequestValue)
+        {
+            return new QuotaRequestDetailData(provisioningState is null && message is null && requestSubmitOn is null && quotaRequestValue is null ? default : new QuotaRequestProperties(provisioningState, message, requestSubmitOn, (quotaRequestValue ?? new ChangeTrackingList<SubContent>()).ToList(), default), default, default);
         }
     }
 }

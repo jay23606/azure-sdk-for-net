@@ -373,60 +373,31 @@ namespace Azure.ResourceManager.Redis.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="groupId"> The private link resource group id. </param>
         /// <param name="requiredMembers"> The private link resource required member names. </param>
         /// <param name="requiredZoneNames"> The private link resource private link DNS zone name. </param>
         /// <returns> A new <see cref="Models.RedisPrivateLinkResource"/> instance for mocking. </returns>
-        public static RedisPrivateLinkResource RedisPrivateLinkResource(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string groupId = default, IEnumerable<string> requiredMembers = default, IEnumerable<string> requiredZoneNames = default)
+        public static RedisPrivateLinkResource RedisPrivateLinkResource(string groupId = default, IEnumerable<string> requiredMembers = default, IEnumerable<string> requiredZoneNames = default)
         {
-            return new RedisPrivateLinkResource(
-                id,
-                name,
-                resourceType,
-                systemData,
-                groupId is null && requiredMembers is null && requiredZoneNames is null ? default : new RedisPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default),
-                default);
+            return new RedisPrivateLinkResource(groupId is null && requiredMembers is null && requiredZoneNames is null ? default : new RedisPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="startIP"> lowest IP address included in the range. </param>
         /// <param name="endIP"> highest IP address included in the range. </param>
+        /// <param name="name"> The name of the firewall rule. </param>
         /// <returns> A new <see cref="Redis.RedisFirewallRuleData"/> instance for mocking. </returns>
-        public static RedisFirewallRuleData RedisFirewallRuleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IPAddress startIP = default, IPAddress endIP = default)
+        public static RedisFirewallRuleData RedisFirewallRuleData(IPAddress startIP = default, IPAddress endIP = default, string name = default)
         {
-            return new RedisFirewallRuleData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                startIP is null && endIP is null ? default : new RedisFirewallRuleProperties(startIP, endIP, default),
-                default);
+            return new RedisFirewallRuleData(startIP is null && endIP is null ? default : new RedisFirewallRuleProperties(startIP, endIP, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="scheduleEntries"> List of patch schedules for a Redis cache. </param>
+        /// <param name="defaultName"> Default string modeled as parameter for auto generation to work correctly. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <returns> A new <see cref="Redis.RedisPatchScheduleData"/> instance for mocking. </returns>
-        public static RedisPatchScheduleData RedisPatchScheduleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<RedisPatchScheduleSetting> scheduleEntries = default, AzureLocation? location = default)
+        public static RedisPatchScheduleData RedisPatchScheduleData(IEnumerable<RedisPatchScheduleSetting> scheduleEntries = default, RedisPatchScheduleDefaultName defaultName = default, AzureLocation? location = default)
         {
-            return new RedisPatchScheduleData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                scheduleEntries is null ? default : new RedisPatchScheduleSettings((scheduleEntries ?? new ChangeTrackingList<RedisPatchScheduleSetting>()).ToList(), default),
-                location,
-                default);
+            return new RedisPatchScheduleData(scheduleEntries is null ? default : new RedisPatchScheduleSettings((scheduleEntries ?? new ChangeTrackingList<RedisPatchScheduleSetting>()).ToList(), default), defaultName, location, default);
         }
 
         /// <summary> Patch schedule entry for a Premium Redis Cache. </summary>
@@ -439,72 +410,45 @@ namespace Azure.ResourceManager.Redis.Models
             return new RedisPatchScheduleSetting(dayOfWeek, startHourUtc, maintenanceWindow, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="linkedRedisCacheId"> Fully qualified resourceId of the linked redis cache. </param>
         /// <param name="linkedRedisCacheLocation"> Location of the linked redis cache. </param>
         /// <param name="serverRole"> Role of the linked server. </param>
         /// <param name="geoReplicatedPrimaryHostName"> The unchanging DNS name which will always point to current geo-primary cache among the linked redis caches for seamless Geo Failover experience. </param>
         /// <param name="primaryHostName"> The changing DNS name that resolves to the current geo-primary cache among the linked redis caches before or after the Geo Failover. </param>
         /// <param name="provisioningState"> Terminal state of the link between primary and secondary redis cache. </param>
+        /// <param name="name"> The name of the linked server. </param>
         /// <returns> A new <see cref="Redis.RedisLinkedServerWithPropertyData"/> instance for mocking. </returns>
-        public static RedisLinkedServerWithPropertyData RedisLinkedServerWithPropertyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ResourceIdentifier linkedRedisCacheId = default, AzureLocation? linkedRedisCacheLocation = default, RedisLinkedServerRole? serverRole = default, string geoReplicatedPrimaryHostName = default, string primaryHostName = default, string provisioningState = default)
+        public static RedisLinkedServerWithPropertyData RedisLinkedServerWithPropertyData(ResourceIdentifier linkedRedisCacheId = default, AzureLocation? linkedRedisCacheLocation = default, RedisLinkedServerRole? serverRole = default, string geoReplicatedPrimaryHostName = default, string primaryHostName = default, string provisioningState = default, string name = default)
         {
-            return new RedisLinkedServerWithPropertyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                linkedRedisCacheId is null && linkedRedisCacheLocation is null && serverRole is null && geoReplicatedPrimaryHostName is null && primaryHostName is null && provisioningState is null ? default : new RedisLinkedServerProperties(
-                    linkedRedisCacheId,
-                    linkedRedisCacheLocation.GetValueOrDefault(),
-                    serverRole.GetValueOrDefault(),
-                    geoReplicatedPrimaryHostName,
-                    primaryHostName,
-                    default,
-                    provisioningState),
-                default);
+            return new RedisLinkedServerWithPropertyData(linkedRedisCacheId is null && linkedRedisCacheLocation is null && serverRole is null && geoReplicatedPrimaryHostName is null && primaryHostName is null && provisioningState is null ? default : new RedisLinkedServerProperties(
+                linkedRedisCacheId,
+                linkedRedisCacheLocation.GetValueOrDefault(),
+                serverRole.GetValueOrDefault(),
+                geoReplicatedPrimaryHostName,
+                primaryHostName,
+                default,
+                provisioningState), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> Provisioning state of access policy. </param>
         /// <param name="typePropertiesType"> Built-In or Custom access policy. </param>
         /// <param name="permissions"> Permissions for the access policy. Learn how to configure permissions at https://aka.ms/redis/AADPreRequisites. </param>
+        /// <param name="name"> The name of the access policy that is being added to the Redis cache. </param>
         /// <returns> A new <see cref="Redis.RedisCacheAccessPolicyData"/> instance for mocking. </returns>
-        public static RedisCacheAccessPolicyData RedisCacheAccessPolicyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AccessPolicyProvisioningState? provisioningState = default, AccessPolicyType? typePropertiesType = default, string permissions = default)
+        public static RedisCacheAccessPolicyData RedisCacheAccessPolicyData(AccessPolicyProvisioningState? provisioningState = default, AccessPolicyType? typePropertiesType = default, string permissions = default, string name = default)
         {
-            return new RedisCacheAccessPolicyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && typePropertiesType is null && permissions is null ? default : new RedisCacheAccessPolicyProperties(provisioningState, typePropertiesType, permissions, default),
-                default);
+            return new RedisCacheAccessPolicyData(provisioningState is null && typePropertiesType is null && permissions is null ? default : new RedisCacheAccessPolicyProperties(provisioningState, typePropertiesType, permissions, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> Provisioning state of an access policy assignment set. </param>
         /// <param name="objectId"> Object Id to assign access policy to. </param>
         /// <param name="objectIdAlias"> User friendly name for object id. Also represents username for token based authentication. </param>
         /// <param name="accessPolicyName"> The name of the access policy that is being assigned. </param>
+        /// <param name="name"> The name of the access policy assignment. </param>
         /// <returns> A new <see cref="Redis.RedisCacheAccessPolicyAssignmentData"/> instance for mocking. </returns>
-        public static RedisCacheAccessPolicyAssignmentData RedisCacheAccessPolicyAssignmentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AccessPolicyAssignmentProvisioningState? provisioningState = default, Guid? objectId = default, string objectIdAlias = default, string accessPolicyName = default)
+        public static RedisCacheAccessPolicyAssignmentData RedisCacheAccessPolicyAssignmentData(AccessPolicyAssignmentProvisioningState? provisioningState = default, Guid? objectId = default, string objectIdAlias = default, string accessPolicyName = default, string name = default)
         {
-            return new RedisCacheAccessPolicyAssignmentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && objectId is null && objectIdAlias is null && accessPolicyName is null ? default : new RedisCacheAccessPolicyAssignmentProperties(provisioningState, objectId, objectIdAlias, accessPolicyName, default),
-                default);
+            return new RedisCacheAccessPolicyAssignmentData(provisioningState is null && objectId is null && objectIdAlias is null && accessPolicyName is null ? default : new RedisCacheAccessPolicyAssignmentProperties(provisioningState, objectId, objectIdAlias, accessPolicyName, default), name, default);
         }
 
         /// <summary> Parameters body to pass for resource name availability check. </summary>
@@ -670,25 +614,72 @@ namespace Azure.ResourceManager.Redis.Models
                 default);
         }
 
+        /// <summary> A firewall rule on a redis cache has a name, and describes a contiguous range of IP addresses permitted to connect. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the firewall rule. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="startIP"> lowest IP address included in the range. </param>
+        /// <param name="endIP"> highest IP address included in the range. </param>
+        /// <returns> A new <see cref="Redis.RedisFirewallRuleData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RedisFirewallRuleData RedisFirewallRuleData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IPAddress startIP, IPAddress endIP)
+        {
+            return new RedisFirewallRuleData(startIP is null && endIP is null ? default : new RedisFirewallRuleProperties(startIP, endIP, default), name, default);
+        }
+
         /// <summary> Response to put/get patch schedules for Redis cache. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="scheduleEntries"> List of patch schedules for a Redis cache. </param>
         /// <returns> A new <see cref="Redis.RedisPatchScheduleData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static RedisPatchScheduleData RedisPatchScheduleData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AzureLocation? location, IEnumerable<RedisPatchScheduleSetting> scheduleEntries)
         {
-            return new RedisPatchScheduleData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                scheduleEntries is null ? default : new RedisPatchScheduleSettings((scheduleEntries ?? new ChangeTrackingList<RedisPatchScheduleSetting>()).ToList(), default),
-                location,
-                default);
+            return new RedisPatchScheduleData(scheduleEntries is null ? default : new RedisPatchScheduleSettings((scheduleEntries ?? new ChangeTrackingList<RedisPatchScheduleSetting>()).ToList(), default), default, location, default);
+        }
+
+        /// <summary> Response to put/get linked server (with properties) for Redis cache. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the linked server. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="linkedRedisCacheId"> Fully qualified resourceId of the linked redis cache. </param>
+        /// <param name="linkedRedisCacheLocation"> Location of the linked redis cache. </param>
+        /// <param name="serverRole"> Role of the linked server. </param>
+        /// <param name="geoReplicatedPrimaryHostName"> The unchanging DNS name which will always point to current geo-primary cache among the linked redis caches for seamless Geo Failover experience. </param>
+        /// <param name="primaryHostName"> The changing DNS name that resolves to the current geo-primary cache among the linked redis caches before or after the Geo Failover. </param>
+        /// <param name="provisioningState"> Terminal state of the link between primary and secondary redis cache. </param>
+        /// <returns> A new <see cref="Redis.RedisLinkedServerWithPropertyData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RedisLinkedServerWithPropertyData RedisLinkedServerWithPropertyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ResourceIdentifier linkedRedisCacheId, AzureLocation? linkedRedisCacheLocation, RedisLinkedServerRole? serverRole, string geoReplicatedPrimaryHostName, string primaryHostName, string provisioningState)
+        {
+            return new RedisLinkedServerWithPropertyData(linkedRedisCacheId is null && linkedRedisCacheLocation is null && serverRole is null && geoReplicatedPrimaryHostName is null && primaryHostName is null && provisioningState is null ? default : new RedisLinkedServerProperties(
+                linkedRedisCacheId,
+                linkedRedisCacheLocation.GetValueOrDefault(),
+                serverRole.GetValueOrDefault(),
+                geoReplicatedPrimaryHostName,
+                primaryHostName,
+                default,
+                provisioningState), name, default);
+        }
+
+        /// <summary> A private link resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="groupId"> The private link resource group id. </param>
+        /// <param name="requiredMembers"> The private link resource required member names. </param>
+        /// <param name="requiredZoneNames"> The private link resource private link DNS zone name. </param>
+        /// <returns> A new <see cref="Models.RedisPrivateLinkResource"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RedisPrivateLinkResource RedisPrivateLinkResource(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string groupId, IEnumerable<string> requiredMembers, IEnumerable<string> requiredZoneNames)
+        {
+            return new RedisPrivateLinkResource(groupId is null && requiredMembers is null && requiredZoneNames is null ? default : new RedisPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default), default);
         }
 
         /// <summary> Asynchronous operation status. </summary>
@@ -706,6 +697,37 @@ namespace Azure.ResourceManager.Redis.Models
         public static RedisOperationStatus RedisOperationStatus(ResourceIdentifier id, string name, string status, float? percentComplete, DateTimeOffset? startOn, DateTimeOffset? endOn, IEnumerable<OperationStatusResult> operations, ResponseError error, IReadOnlyDictionary<string, BinaryData> properties)
         {
             return new RedisOperationStatus(properties ?? new ChangeTrackingDictionary<string, BinaryData>(), default);
+        }
+
+        /// <summary> Response to get/put access policy. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the access policy that is being added to the Redis cache. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="provisioningState"> Provisioning state of access policy. </param>
+        /// <param name="typePropertiesType"> Built-In or Custom access policy. </param>
+        /// <param name="permissions"> Permissions for the access policy. Learn how to configure permissions at https://aka.ms/redis/AADPreRequisites. </param>
+        /// <returns> A new <see cref="Redis.RedisCacheAccessPolicyData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RedisCacheAccessPolicyData RedisCacheAccessPolicyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AccessPolicyProvisioningState? provisioningState, AccessPolicyType? typePropertiesType, string permissions)
+        {
+            return new RedisCacheAccessPolicyData(provisioningState is null && typePropertiesType is null && permissions is null ? default : new RedisCacheAccessPolicyProperties(provisioningState, typePropertiesType, permissions, default), name, default);
+        }
+
+        /// <summary> Response to an operation on access policy assignment. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the access policy assignment. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="provisioningState"> Provisioning state of an access policy assignment set. </param>
+        /// <param name="objectId"> Object Id to assign access policy to. </param>
+        /// <param name="objectIdAlias"> User friendly name for object id. Also represents username for token based authentication. </param>
+        /// <param name="accessPolicyName"> The name of the access policy that is being assigned. </param>
+        /// <returns> A new <see cref="Redis.RedisCacheAccessPolicyAssignmentData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RedisCacheAccessPolicyAssignmentData RedisCacheAccessPolicyAssignmentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AccessPolicyAssignmentProvisioningState? provisioningState, Guid? objectId, string objectIdAlias, string accessPolicyName)
+        {
+            return new RedisCacheAccessPolicyAssignmentData(provisioningState is null && objectId is null && objectIdAlias is null && accessPolicyName is null ? default : new RedisCacheAccessPolicyAssignmentProperties(provisioningState, objectId, objectIdAlias, accessPolicyName, default), name, default);
         }
 
         /// <summary> All Redis Settings. Few possible keys: rdb-backup-enabled,rdb-storage-connection-string,rdb-backup-frequency,maxmemory-delta, maxmemory-policy,notify-keyspace-events, aof-backup-enabled, aof-storage-connection-string-0, aof-storage-connection-string-1 etc. </summary>

@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using Azure.Core;
 using Azure.ResourceManager.Models;
 using Azure.ResourceManager.Relationships;
@@ -18,21 +19,12 @@ namespace Azure.ResourceManager.Relationships.Models
     {
 
         /// <summary> Defines a dependencyOf relationship resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Name of dependencyOf relationship. </param>
         /// <returns> A new <see cref="Relationships.DependencyOfRelationshipData"/> instance for mocking. </returns>
-        public static DependencyOfRelationshipData DependencyOfRelationshipData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DependencyOfRelationshipProperties properties = default)
+        public static DependencyOfRelationshipData DependencyOfRelationshipData(DependencyOfRelationshipProperties properties = default, string name = default)
         {
-            return new DependencyOfRelationshipData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new DependencyOfRelationshipData(properties, name, default);
         }
 
         /// <summary> dependencyOf relationship properties. </summary>
@@ -74,21 +66,12 @@ namespace Azure.ResourceManager.Relationships.Models
         }
 
         /// <summary> Defines a ServiceGroupMember relationship resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Name of ServiceGroupMember relationship. </param>
         /// <returns> A new <see cref="Relationships.ServiceGroupMemberRelationshipData"/> instance for mocking. </returns>
-        public static ServiceGroupMemberRelationshipData ServiceGroupMemberRelationshipData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ServiceGroupMemberRelationshipProperties properties = default)
+        public static ServiceGroupMemberRelationshipData ServiceGroupMemberRelationshipData(ServiceGroupMemberRelationshipProperties properties = default, string name = default)
         {
-            return new ServiceGroupMemberRelationshipData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ServiceGroupMemberRelationshipData(properties, name, default);
         }
 
         /// <summary> ServiceGroupMember relationship properties. </summary>
@@ -147,6 +130,32 @@ namespace Azure.ResourceManager.Relationships.Models
                 metadata,
                 provisioningState,
                 default);
+        }
+
+        /// <summary> Defines a dependencyOf relationship resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of dependencyOf relationship. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="Relationships.DependencyOfRelationshipData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DependencyOfRelationshipData DependencyOfRelationshipData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DependencyOfRelationshipProperties properties)
+        {
+            return new DependencyOfRelationshipData(properties, name, default);
+        }
+
+        /// <summary> Defines a ServiceGroupMember relationship resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of ServiceGroupMember relationship. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="Relationships.ServiceGroupMemberRelationshipData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ServiceGroupMemberRelationshipData ServiceGroupMemberRelationshipData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ServiceGroupMemberRelationshipProperties properties)
+        {
+            return new ServiceGroupMemberRelationshipData(properties, name, default);
         }
     }
 }

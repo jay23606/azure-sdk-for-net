@@ -50,21 +50,12 @@ namespace Azure.ResourceManager.Quota.Models
         }
 
         /// <summary> Properties and filters for ShareQuota. The request parameter is optional, if there are no filters specified. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Properties. </param>
+        /// <param name="name"> The GroupQuota name. The name should be unique for the provided context tenantId/MgId. </param>
         /// <returns> A new <see cref="Quota.GroupQuotaEntityData"/> instance for mocking. </returns>
-        public static GroupQuotaEntityData GroupQuotaEntityData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, GroupQuotasEntityProperties properties = default)
+        public static GroupQuotaEntityData GroupQuotaEntityData(GroupQuotasEntityProperties properties = default, string name = default)
         {
-            return new GroupQuotaEntityData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new GroupQuotaEntityData(properties, name, default);
         }
 
         /// <summary> Properties. </summary>
@@ -88,21 +79,11 @@ namespace Azure.ResourceManager.Quota.Models
         }
 
         /// <summary> Properties and filters for ShareQuota. The request parameter is optional, if there are no filters specified. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Properties. </param>
         /// <returns> A new <see cref="Models.GroupQuotaEntityPatch"/> instance for mocking. </returns>
-        public static GroupQuotaEntityPatch GroupQuotaEntityPatch(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, GroupQuotasEntityPatchProperties properties = default)
+        public static GroupQuotaEntityPatch GroupQuotaEntityPatch(GroupQuotasEntityPatchProperties properties = default)
         {
-            return new GroupQuotaEntityPatch(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new GroupQuotaEntityPatch(properties, default);
         }
 
         /// <summary> Properties. </summary>
@@ -124,21 +105,12 @@ namespace Azure.ResourceManager.Quota.Models
         }
 
         /// <summary> Status of a single GroupQuota request. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"></param>
+        /// <param name="name"> Request Id. </param>
         /// <returns> A new <see cref="Quota.GroupQuotaRequestStatusData"/> instance for mocking. </returns>
-        public static GroupQuotaRequestStatusData GroupQuotaRequestStatusData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, GroupQuotaRequestStatusProperties properties = default)
+        public static GroupQuotaRequestStatusData GroupQuotaRequestStatusData(GroupQuotaRequestStatusProperties properties = default, string name = default)
         {
-            return new GroupQuotaRequestStatusData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new GroupQuotaRequestStatusData(properties, name, default);
         }
 
         /// <summary> The GroupQuotaRequestStatusProperties. </summary>
@@ -153,21 +125,11 @@ namespace Azure.ResourceManager.Quota.Models
         }
 
         /// <summary> Resource details with usages and GroupQuota. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Resource details with usages and GroupQuota. </param>
         /// <returns> A new <see cref="Models.GroupQuotaResourceUsages"/> instance for mocking. </returns>
-        public static GroupQuotaResourceUsages GroupQuotaResourceUsages(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, GroupQuotaUsagesBase properties = default)
+        public static GroupQuotaResourceUsages GroupQuotaResourceUsages(GroupQuotaUsagesBase properties = default)
         {
-            return new GroupQuotaResourceUsages(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new GroupQuotaResourceUsages(properties, default);
         }
 
         /// <param name="value"> Resource name. </param>
@@ -182,21 +144,12 @@ namespace Azure.ResourceManager.Quota.Models
         }
 
         /// <summary> This represents a Azure subscriptionId that is associated with a GroupQuotasEntity. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"></param>
+        /// <param name="name"> The ID of the target subscription. The value must be an UUID. </param>
         /// <returns> A new <see cref="Quota.GroupQuotaSubscriptionData"/> instance for mocking. </returns>
-        public static GroupQuotaSubscriptionData GroupQuotaSubscriptionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, GroupQuotaSubscriptionProperties properties = default)
+        public static GroupQuotaSubscriptionData GroupQuotaSubscriptionData(GroupQuotaSubscriptionProperties properties = default, string name = default)
         {
-            return new GroupQuotaSubscriptionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new GroupQuotaSubscriptionData(properties, name, default);
         }
 
         /// <summary> The GroupQuotaSubscriptionProperties. </summary>
@@ -209,21 +162,12 @@ namespace Azure.ResourceManager.Quota.Models
         }
 
         /// <summary> The new quota limit request status. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"></param>
+        /// <param name="name"> Request Id. </param>
         /// <returns> A new <see cref="Quota.GroupQuotaSubscriptionRequestStatusData"/> instance for mocking. </returns>
-        public static GroupQuotaSubscriptionRequestStatusData GroupQuotaSubscriptionRequestStatusData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, GroupQuotaSubscriptionRequestStatusProperties properties = default)
+        public static GroupQuotaSubscriptionRequestStatusData GroupQuotaSubscriptionRequestStatusData(GroupQuotaSubscriptionRequestStatusProperties properties = default, string name = default)
         {
-            return new GroupQuotaSubscriptionRequestStatusData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new GroupQuotaSubscriptionRequestStatusData(properties, name, default);
         }
 
         /// <summary> The GroupQuotaSubscriptionRequestStatusProperties. </summary>
@@ -237,21 +181,12 @@ namespace Azure.ResourceManager.Quota.Models
         }
 
         /// <summary> List of Group Quota Limit details. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"></param>
+        /// <param name="name"> The name of the Azure region. </param>
         /// <returns> A new <see cref="Quota.GroupQuotaLimitListData"/> instance for mocking. </returns>
-        public static GroupQuotaLimitListData GroupQuotaLimitListData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, GroupQuotaLimitListProperties properties = default)
+        public static GroupQuotaLimitListData GroupQuotaLimitListData(GroupQuotaLimitListProperties properties = default, string name = default)
         {
-            return new GroupQuotaLimitListData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new GroupQuotaLimitListData(properties, name, default);
         }
 
         /// <summary> The GroupQuotaLimitListProperties. </summary>
@@ -284,21 +219,12 @@ namespace Azure.ResourceManager.Quota.Models
         }
 
         /// <summary> Subscription quota list. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"></param>
+        /// <param name="name"> The name of the Azure region. </param>
         /// <returns> A new <see cref="Quota.SubscriptionQuotaAllocationsListData"/> instance for mocking. </returns>
-        public static SubscriptionQuotaAllocationsListData SubscriptionQuotaAllocationsListData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SubscriptionQuotaAllocationsListProperties properties = default)
+        public static SubscriptionQuotaAllocationsListData SubscriptionQuotaAllocationsListData(SubscriptionQuotaAllocationsListProperties properties = default, string name = default)
         {
-            return new SubscriptionQuotaAllocationsListData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new SubscriptionQuotaAllocationsListData(properties, name, default);
         }
 
         /// <summary> The SubscriptionQuotaAllocationsListProperties. </summary>
@@ -343,24 +269,15 @@ namespace Azure.ResourceManager.Quota.Models
             return new SubscriptionQuotaDetails(resourceName, limit, shareableQuota, value is null && localizedValue is null ? default : new SubscriptionQuotaDetailsName(value, localizedValue, default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="requestedResource"> The new quota request allocated to subscription. </param>
         /// <param name="requestSubmittedOn"> The request submission time. The date conforms to the following format specified by the ISO 8601 standard: yyyy-MM-ddTHH:mm:ssZ. </param>
         /// <param name="provisioningState"> Request status. </param>
         /// <param name="faultCode"> Details of the failure. </param>
+        /// <param name="name"> Request Id. </param>
         /// <returns> A new <see cref="Quota.QuotaAllocationRequestStatusData"/> instance for mocking. </returns>
-        public static QuotaAllocationRequestStatusData QuotaAllocationRequestStatusData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, QuotaAllocationRequestBase requestedResource = default, DateTimeOffset? requestSubmittedOn = default, QuotaRequestStatus? provisioningState = default, string faultCode = default)
+        public static QuotaAllocationRequestStatusData QuotaAllocationRequestStatusData(QuotaAllocationRequestBase requestedResource = default, DateTimeOffset? requestSubmittedOn = default, QuotaRequestStatus? provisioningState = default, string faultCode = default, string name = default)
         {
-            return new QuotaAllocationRequestStatusData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                requestedResource is null && requestSubmittedOn is null && provisioningState is null && faultCode is null ? default : new QuotaAllocationRequestStatusProperties(requestedResource, requestSubmittedOn, provisioningState, faultCode, default),
-                default);
+            return new QuotaAllocationRequestStatusData(requestedResource is null && requestSubmittedOn is null && provisioningState is null && faultCode is null ? default : new QuotaAllocationRequestStatusProperties(requestedResource, requestSubmittedOn, provisioningState, faultCode, default), name, default);
         }
 
         /// <param name="limit"> The new quota limit for the subscription. The incremental quota will be allocated from pre-approved group quota. </param>
@@ -374,21 +291,12 @@ namespace Azure.ResourceManager.Quota.Models
         }
 
         /// <summary> The GroupQuota Enforcement status for a Azure Location/Region. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"></param>
+        /// <param name="name"> The name of the Azure region. </param>
         /// <returns> A new <see cref="Quota.GroupQuotasEnforcementStatusData"/> instance for mocking. </returns>
-        public static GroupQuotasEnforcementStatusData GroupQuotasEnforcementStatusData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, GroupQuotasEnforcementStatusProperties properties = default)
+        public static GroupQuotasEnforcementStatusData GroupQuotasEnforcementStatusData(GroupQuotasEnforcementStatusProperties properties = default, string name = default)
         {
-            return new GroupQuotasEnforcementStatusData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new GroupQuotasEnforcementStatusData(properties, name, default);
         }
 
         /// <summary> The GroupQuotasEnforcementStatusProperties. </summary>
@@ -403,21 +311,16 @@ namespace Azure.ResourceManager.Quota.Models
         }
 
         /// <summary> Resource usage. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Usage properties for the specified resource. </param>
+        /// <param name="name">
+        /// Resource name for a given resource provider. For example:
+        /// <list type="bullet"><item><description>SKU name for Microsoft.Compute</description></item><item><description>SKU or TotalLowPriorityCores for Microsoft.MachineLearningServices</description></item></list>
+        ///  For Microsoft.Network PublicIPAddresses.
+        /// </param>
         /// <returns> A new <see cref="Quota.CurrentUsagesBaseData"/> instance for mocking. </returns>
-        public static CurrentUsagesBaseData CurrentUsagesBaseData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, QuotaUsagesProperties properties = default)
+        public static CurrentUsagesBaseData CurrentUsagesBaseData(QuotaUsagesProperties properties = default, string name = default)
         {
-            return new CurrentUsagesBaseData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new CurrentUsagesBaseData(properties, name, default);
         }
 
         /// <summary> Usage properties for the specified resource. </summary>
@@ -467,21 +370,16 @@ namespace Azure.ResourceManager.Quota.Models
         }
 
         /// <summary> Quota limit. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Quota properties for the specified resource, based on the API called, Quotas or Usages. </param>
+        /// <param name="name">
+        /// Resource name for a given resource provider. For example:
+        /// <list type="bullet"><item><description>SKU name for Microsoft.Compute</description></item><item><description>SKU or TotalLowPriorityCores for Microsoft.MachineLearningServices</description></item></list>
+        ///  For Microsoft.Network PublicIPAddresses.
+        /// </param>
         /// <returns> A new <see cref="Quota.CurrentQuotaLimitBaseData"/> instance for mocking. </returns>
-        public static CurrentQuotaLimitBaseData CurrentQuotaLimitBaseData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, QuotaProperties properties = default)
+        public static CurrentQuotaLimitBaseData CurrentQuotaLimitBaseData(QuotaProperties properties = default, string name = default)
         {
-            return new CurrentQuotaLimitBaseData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new CurrentQuotaLimitBaseData(properties, name, default);
         }
 
         /// <summary> Quota properties for the specified resource. </summary>
@@ -554,6 +452,173 @@ namespace Azure.ResourceManager.Quota.Models
                 default);
         }
 
+        /// <summary> Properties and filters for ShareQuota. The request parameter is optional, if there are no filters specified. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The GroupQuota name. The name should be unique for the provided context tenantId/MgId. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Properties. </param>
+        /// <returns> A new <see cref="Quota.GroupQuotaEntityData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static GroupQuotaEntityData GroupQuotaEntityData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, GroupQuotasEntityProperties properties)
+        {
+            return new GroupQuotaEntityData(properties, name, default);
+        }
+
+        /// <summary> Properties and filters for ShareQuota. The request parameter is optional, if there are no filters specified. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Properties. </param>
+        /// <returns> A new <see cref="Models.GroupQuotaEntityPatch"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static GroupQuotaEntityPatch GroupQuotaEntityPatch(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, GroupQuotasEntityPatchProperties properties)
+        {
+            return new GroupQuotaEntityPatch(properties, default);
+        }
+
+        /// <summary> Status of a single GroupQuota request. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Request Id. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"></param>
+        /// <returns> A new <see cref="Quota.GroupQuotaRequestStatusData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static GroupQuotaRequestStatusData GroupQuotaRequestStatusData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, GroupQuotaRequestStatusProperties properties)
+        {
+            return new GroupQuotaRequestStatusData(properties, name, default);
+        }
+
+        /// <summary> Resource details with usages and GroupQuota. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Resource details with usages and GroupQuota. </param>
+        /// <returns> A new <see cref="Models.GroupQuotaResourceUsages"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static GroupQuotaResourceUsages GroupQuotaResourceUsages(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, GroupQuotaUsagesBase properties)
+        {
+            return new GroupQuotaResourceUsages(properties, default);
+        }
+
+        /// <summary> This represents a Azure subscriptionId that is associated with a GroupQuotasEntity. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The ID of the target subscription. The value must be an UUID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"></param>
+        /// <returns> A new <see cref="Quota.GroupQuotaSubscriptionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static GroupQuotaSubscriptionData GroupQuotaSubscriptionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, GroupQuotaSubscriptionProperties properties)
+        {
+            return new GroupQuotaSubscriptionData(properties, name, default);
+        }
+
+        /// <summary> The new quota limit request status. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Request Id. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"></param>
+        /// <returns> A new <see cref="Quota.GroupQuotaSubscriptionRequestStatusData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static GroupQuotaSubscriptionRequestStatusData GroupQuotaSubscriptionRequestStatusData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, GroupQuotaSubscriptionRequestStatusProperties properties)
+        {
+            return new GroupQuotaSubscriptionRequestStatusData(properties, name, default);
+        }
+
+        /// <summary> List of Group Quota Limit details. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the Azure region. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"></param>
+        /// <returns> A new <see cref="Quota.GroupQuotaLimitListData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static GroupQuotaLimitListData GroupQuotaLimitListData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, GroupQuotaLimitListProperties properties)
+        {
+            return new GroupQuotaLimitListData(properties, name, default);
+        }
+
+        /// <summary> Subscription quota list. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the Azure region. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"></param>
+        /// <returns> A new <see cref="Quota.SubscriptionQuotaAllocationsListData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SubscriptionQuotaAllocationsListData SubscriptionQuotaAllocationsListData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SubscriptionQuotaAllocationsListProperties properties)
+        {
+            return new SubscriptionQuotaAllocationsListData(properties, name, default);
+        }
+
+        /// <summary> The subscription quota allocation status. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Request Id. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="requestedResource"> The new quota request allocated to subscription. </param>
+        /// <param name="requestSubmittedOn"> The request submission time. The date conforms to the following format specified by the ISO 8601 standard: yyyy-MM-ddTHH:mm:ssZ. </param>
+        /// <param name="provisioningState"> Request status. </param>
+        /// <param name="faultCode"> Details of the failure. </param>
+        /// <returns> A new <see cref="Quota.QuotaAllocationRequestStatusData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static QuotaAllocationRequestStatusData QuotaAllocationRequestStatusData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, QuotaAllocationRequestBase requestedResource, DateTimeOffset? requestSubmittedOn, QuotaRequestStatus? provisioningState, string faultCode)
+        {
+            return new QuotaAllocationRequestStatusData(requestedResource is null && requestSubmittedOn is null && provisioningState is null && faultCode is null ? default : new QuotaAllocationRequestStatusProperties(requestedResource, requestSubmittedOn, provisioningState, faultCode, default), name, default);
+        }
+
+        /// <summary> The GroupQuota Enforcement status for a Azure Location/Region. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the Azure region. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"></param>
+        /// <returns> A new <see cref="Quota.GroupQuotasEnforcementStatusData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static GroupQuotasEnforcementStatusData GroupQuotasEnforcementStatusData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, GroupQuotasEnforcementStatusProperties properties)
+        {
+            return new GroupQuotasEnforcementStatusData(properties, name, default);
+        }
+
+        /// <summary> Resource usage. </summary>
+        /// <param name="id"></param>
+        /// <param name="name">
+        /// Resource name for a given resource provider. For example:
+        /// <list type="bullet"><item><description>SKU name for Microsoft.Compute</description></item><item><description>SKU or TotalLowPriorityCores for Microsoft.MachineLearningServices</description></item></list>
+        ///  For Microsoft.Network PublicIPAddresses.
+        /// </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Usage properties for the specified resource. </param>
+        /// <returns> A new <see cref="Quota.CurrentUsagesBaseData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CurrentUsagesBaseData CurrentUsagesBaseData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, QuotaUsagesProperties properties)
+        {
+            return new CurrentUsagesBaseData(properties, name, default);
+        }
+
+        /// <summary> Quota limit. </summary>
+        /// <param name="id"></param>
+        /// <param name="name">
+        /// Resource name for a given resource provider. For example:
+        /// <list type="bullet"><item><description>SKU name for Microsoft.Compute</description></item><item><description>SKU or TotalLowPriorityCores for Microsoft.MachineLearningServices</description></item></list>
+        ///  For Microsoft.Network PublicIPAddresses.
+        /// </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Quota properties for the specified resource, based on the API called, Quotas or Usages. </param>
+        /// <returns> A new <see cref="Quota.CurrentQuotaLimitBaseData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CurrentQuotaLimitBaseData CurrentQuotaLimitBaseData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, QuotaProperties properties)
+        {
+            return new CurrentQuotaLimitBaseData(properties, name, default);
+        }
+
         /// <summary> Group Quota properties for the specified resource. </summary>
         /// <param name="resourceName"> The resource name, such as SKU name. </param>
         /// <param name="limit"> The current Group Quota Limit at the parentId level. </param>
@@ -603,10 +668,10 @@ namespace Azure.ResourceManager.Quota.Models
         }
 
         /// <summary> List of quota requests with details. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Quota request ID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="provisioningState"> The quota request status. </param>
         /// <param name="message"> User-friendly status message. </param>
         /// <param name="error"> Error details of the quota request. </param>
@@ -616,19 +681,13 @@ namespace Azure.ResourceManager.Quota.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static QuotaRequestDetailData QuotaRequestDetailData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, QuotaRequestState? provisioningState, string message, ServiceErrorDetail error, DateTimeOffset? requestSubmitOn, IEnumerable<QuotaSubRequestDetail> value)
         {
-            return new QuotaRequestDetailData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && message is null && error is null && requestSubmitOn is null && value is null ? default : new QuotaRequestProperties(
-                    provisioningState,
-                    message,
-                    error,
-                    requestSubmitOn,
-                    (value ?? new ChangeTrackingList<QuotaSubRequestDetail>()).ToList(),
-                    default),
-                default);
+            return new QuotaRequestDetailData(provisioningState is null && message is null && error is null && requestSubmitOn is null && value is null ? default : new QuotaRequestProperties(
+                provisioningState,
+                message,
+                error,
+                requestSubmitOn,
+                (value ?? new ChangeTrackingList<QuotaSubRequestDetail>()).ToList(),
+                default), name, default);
         }
     }
 }

@@ -37,7 +37,6 @@ namespace Azure.ResourceManager.RedHatOpenShift
     [ModelReaderWriterBuildable(typeof(OpenShiftVersionData))]
     [ModelReaderWriterBuildable(typeof(OpenShiftVersionResource))]
     [ModelReaderWriterBuildable(typeof(OpenShiftWorkerProfile))]
-    [ModelReaderWriterBuildable(typeof(SystemData))]
     [ModelReaderWriterBuildable(typeof(UserAssignedIdentity))]
     public partial class AzureResourceManagerRedHatOpenShiftContext : ModelReaderWriterContext
     {

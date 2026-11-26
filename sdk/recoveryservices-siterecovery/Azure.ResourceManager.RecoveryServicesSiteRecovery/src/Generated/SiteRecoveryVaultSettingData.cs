@@ -27,22 +27,23 @@ namespace Azure.ResourceManager.RecoveryServicesSiteRecovery
         }
 
         /// <summary> Initializes a new instance of <see cref="SiteRecoveryVaultSettingData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The vault setting properties. </param>
+        /// <param name="name"> Vault setting name. </param>
         /// <param name="location"> Resource Location. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SiteRecoveryVaultSettingData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SiteRecoveryVaultSettingProperties properties, AzureLocation? location, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal SiteRecoveryVaultSettingData(SiteRecoveryVaultSettingProperties properties, string name, AzureLocation? location, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             _location = location;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The vault setting properties. </summary>
         public SiteRecoveryVaultSettingProperties Properties { get; }
+
+        /// <summary> Vault setting name. </summary>
+        public string Name { get; }
 
         /// <summary> Resource Location. </summary>
         public AzureLocation? Location

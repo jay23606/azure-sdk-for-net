@@ -19,23 +19,13 @@ namespace Azure.ResourceManager.Relay.Models
     public static partial class ArmRelayModelFactory
     {
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="rights"> The rights associated with the rule. </param>
+        /// <param name="name"> The authorization rule name. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <returns> A new <see cref="Relay.RelayAuthorizationRuleData"/> instance for mocking. </returns>
-        public static RelayAuthorizationRuleData RelayAuthorizationRuleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<RelayAccessRight> rights = default, AzureLocation? location = default)
+        public static RelayAuthorizationRuleData RelayAuthorizationRuleData(IEnumerable<RelayAccessRight> rights = default, string name = default, AzureLocation? location = default)
         {
-            return new RelayAuthorizationRuleData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                rights is null ? default : new AuthorizationRuleProperties((rights ?? new ChangeTrackingList<RelayAccessRight>()).ToList(), default),
-                location,
-                default);
+            return new RelayAuthorizationRuleData(rights is null ? default : new AuthorizationRuleProperties((rights ?? new ChangeTrackingList<RelayAccessRight>()).ToList(), default), name, location, default);
         }
 
         /// <summary> Namespace/Relay Connection String. </summary>
@@ -65,39 +55,25 @@ namespace Azure.ResourceManager.Relay.Models
             return new RelayRegenerateAccessKeyContent(keyType, key, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="createdOn"> The time the hybrid connection was created. </param>
         /// <param name="updatedOn"> The time the namespace was updated. </param>
         /// <param name="listenerCount"> The number of listeners for this hybrid connection. Note that min : 1 and max:25 are supported. </param>
         /// <param name="isClientAuthorizationRequired"> Returns true if client authorization is needed for this hybrid connection; otherwise, false. </param>
         /// <param name="userMetadata"> The usermetadata is a placeholder to store user-defined string data for the hybrid connection endpoint. For example, it can be used to store descriptive data, such as a list of teams and their contact information. Also, user-defined configuration settings can be stored. </param>
+        /// <param name="name"> The hybrid connection name. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <returns> A new <see cref="Relay.RelayHybridConnectionData"/> instance for mocking. </returns>
-        public static RelayHybridConnectionData RelayHybridConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DateTimeOffset? createdOn = default, DateTimeOffset? updatedOn = default, int? listenerCount = default, bool? isClientAuthorizationRequired = default, string userMetadata = default, AzureLocation? location = default)
+        public static RelayHybridConnectionData RelayHybridConnectionData(DateTimeOffset? createdOn = default, DateTimeOffset? updatedOn = default, int? listenerCount = default, bool? isClientAuthorizationRequired = default, string userMetadata = default, string name = default, AzureLocation? location = default)
         {
-            return new RelayHybridConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                createdOn is null && updatedOn is null && listenerCount is null && isClientAuthorizationRequired is null && userMetadata is null ? default : new HybridConnectionProperties(
-                    createdOn,
-                    updatedOn,
-                    listenerCount,
-                    isClientAuthorizationRequired,
-                    userMetadata,
-                    default),
-                location,
-                default);
+            return new RelayHybridConnectionData(createdOn is null && updatedOn is null && listenerCount is null && isClientAuthorizationRequired is null && userMetadata is null ? default : new HybridConnectionProperties(
+                createdOn,
+                updatedOn,
+                listenerCount,
+                isClientAuthorizationRequired,
+                userMetadata,
+                default), name, location, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="isDynamic"> Returns true if the relay is dynamic; otherwise, false. </param>
         /// <param name="createdOn"> The time the WCF relay was created. </param>
         /// <param name="updatedOn"> The time the namespace was updated. </param>
@@ -106,48 +82,32 @@ namespace Azure.ResourceManager.Relay.Models
         /// <param name="isClientAuthorizationRequired"> Returns true if client authorization is needed for this relay; otherwise, false. </param>
         /// <param name="isTransportSecurityRequired"> Returns true if transport security is needed for this relay; otherwise, false. </param>
         /// <param name="userMetadata"> The usermetadata is a placeholder to store user-defined string data for the WCF Relay endpoint. For example, it can be used to store descriptive data, such as list of teams and their contact information. Also, user-defined configuration settings can be stored. </param>
+        /// <param name="name"> The relay name. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <returns> A new <see cref="Relay.WcfRelayData"/> instance for mocking. </returns>
-        public static WcfRelayData WcfRelayData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, bool? isDynamic = default, DateTimeOffset? createdOn = default, DateTimeOffset? updatedOn = default, int? listenerCount = default, RelayType? relayType = default, bool? isClientAuthorizationRequired = default, bool? isTransportSecurityRequired = default, string userMetadata = default, AzureLocation? location = default)
+        public static WcfRelayData WcfRelayData(bool? isDynamic = default, DateTimeOffset? createdOn = default, DateTimeOffset? updatedOn = default, int? listenerCount = default, RelayType? relayType = default, bool? isClientAuthorizationRequired = default, bool? isTransportSecurityRequired = default, string userMetadata = default, string name = default, AzureLocation? location = default)
         {
-            return new WcfRelayData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                isDynamic is null && createdOn is null && updatedOn is null && listenerCount is null && relayType is null && isClientAuthorizationRequired is null && isTransportSecurityRequired is null && userMetadata is null ? default : new WcfRelayProperties(
-                    isDynamic,
-                    createdOn,
-                    updatedOn,
-                    listenerCount,
-                    relayType,
-                    isClientAuthorizationRequired,
-                    isTransportSecurityRequired,
-                    userMetadata,
-                    default),
-                location,
-                default);
+            return new WcfRelayData(isDynamic is null && createdOn is null && updatedOn is null && listenerCount is null && relayType is null && isClientAuthorizationRequired is null && isTransportSecurityRequired is null && userMetadata is null ? default : new WcfRelayProperties(
+                isDynamic,
+                createdOn,
+                updatedOn,
+                listenerCount,
+                relayType,
+                isClientAuthorizationRequired,
+                isTransportSecurityRequired,
+                userMetadata,
+                default), name, location, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="connectionState"> Details about the state of the connection. </param>
         /// <param name="provisioningState"> Provisioning state of the Private Endpoint Connection. </param>
         /// <param name="privateEndpointId"> The ARM identifier for Private Endpoint. </param>
+        /// <param name="name"> The PrivateEndpointConnection name. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <returns> A new <see cref="Relay.RelayPrivateEndpointConnectionData"/> instance for mocking. </returns>
-        public static RelayPrivateEndpointConnectionData RelayPrivateEndpointConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, RelayPrivateLinkServiceConnectionState connectionState = default, RelayPrivateEndpointConnectionProvisioningState? provisioningState = default, ResourceIdentifier privateEndpointId = default, AzureLocation? location = default)
+        public static RelayPrivateEndpointConnectionData RelayPrivateEndpointConnectionData(RelayPrivateLinkServiceConnectionState connectionState = default, RelayPrivateEndpointConnectionProvisioningState? provisioningState = default, ResourceIdentifier privateEndpointId = default, string name = default, AzureLocation? location = default)
         {
-            return new RelayPrivateEndpointConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                privateEndpointId is null && connectionState is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), connectionState, provisioningState, default),
-                location,
-                default);
+            return new RelayPrivateEndpointConnectionData(privateEndpointId is null && connectionState is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), connectionState, provisioningState, default), name, location, default);
         }
 
         /// <summary> ConnectionState information. </summary>
@@ -159,47 +119,32 @@ namespace Azure.ResourceManager.Relay.Models
             return new RelayPrivateLinkServiceConnectionState(status, description, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="groupId"> The private link resource group id. </param>
         /// <param name="requiredMembers"> The private link resource required member names. </param>
         /// <param name="requiredZoneNames"> The private link resource Private link DNS zone name. </param>
+        /// <param name="name"> The name of the private link resource. </param>
         /// <returns> A new <see cref="Relay.RelayPrivateLinkResourceData"/> instance for mocking. </returns>
-        public static RelayPrivateLinkResourceData RelayPrivateLinkResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string groupId = default, IEnumerable<string> requiredMembers = default, IEnumerable<string> requiredZoneNames = default)
+        public static RelayPrivateLinkResourceData RelayPrivateLinkResourceData(string groupId = default, IEnumerable<string> requiredMembers = default, IEnumerable<string> requiredZoneNames = default, string name = default)
         {
-            return new RelayPrivateLinkResourceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                groupId is null && requiredMembers is null && requiredZoneNames is null ? default : new RelayPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default),
-                default);
+            return new RelayPrivateLinkResourceData(groupId is null && requiredMembers is null && requiredZoneNames is null ? default : new RelayPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default), name, default);
         }
 
         /// <summary> A Relay dedicated cluster. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the Relay cluster. </param>
         /// <param name="sku"> The Relay cluster SKU. </param>
         /// <returns> A new <see cref="Relay.RelayClusterData"/> instance for mocking. </returns>
-        public static RelayClusterData RelayClusterData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, RelayClusterProperties properties = default, RelayClusterSku sku = default)
+        public static RelayClusterData RelayClusterData(IDictionary<string, string> tags = default, AzureLocation location = default, RelayClusterProperties properties = default, string name = default, RelayClusterSku sku = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new RelayClusterData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 properties,
+                name,
                 sku,
                 default);
         }
@@ -338,10 +283,6 @@ namespace Azure.ResourceManager.Relay.Models
             return new AvailableRelayClusterRegion(location, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="provisioningState"> Provisioning state of the Namespace. </param>
@@ -359,17 +300,14 @@ namespace Azure.ResourceManager.Relay.Models
         /// Existing namespaces configured with TLS 1.0 or 1.1 are reported as TLS 1.2.
         /// </param>
         /// <param name="clusterArmId"> Cluster ARM ID of the Namespace. </param>
+        /// <param name="name"> The namespace name. </param>
         /// <param name="sku"> SKU of the namespace. </param>
         /// <returns> A new <see cref="Relay.RelayNamespaceData"/> instance for mocking. </returns>
-        public static RelayNamespaceData RelayNamespaceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string provisioningState = default, string status = default, DateTimeOffset? createdOn = default, DateTimeOffset? updatedOn = default, string serviceBusEndpoint = default, string metricId = default, IEnumerable<RelayPrivateEndpointConnectionData> privateEndpointConnections = default, RelayPublicNetworkAccess? publicNetworkAccess = default, RelayTlsVersion? minimumTlsVersion = default, ResourceIdentifier clusterArmId = default, RelaySku sku = default)
+        public static RelayNamespaceData RelayNamespaceData(IDictionary<string, string> tags = default, AzureLocation location = default, string provisioningState = default, string status = default, DateTimeOffset? createdOn = default, DateTimeOffset? updatedOn = default, string serviceBusEndpoint = default, string metricId = default, IEnumerable<RelayPrivateEndpointConnectionData> privateEndpointConnections = default, RelayPublicNetworkAccess? publicNetworkAccess = default, RelayTlsVersion? minimumTlsVersion = default, ResourceIdentifier clusterArmId = default, string name = default, RelaySku sku = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new RelayNamespaceData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 provisioningState is null && status is null && createdOn is null && updatedOn is null && serviceBusEndpoint is null && metricId is null && privateEndpointConnections is null && publicNetworkAccess is null && minimumTlsVersion is null && clusterArmId is null ? default : new RelayNamespaceProperties(
@@ -384,6 +322,7 @@ namespace Azure.ResourceManager.Relay.Models
                     minimumTlsVersion,
                     clusterArmId,
                     default),
+                name,
                 sku,
                 default);
         }
@@ -445,24 +384,15 @@ namespace Azure.ResourceManager.Relay.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="trustedServiceAccessEnabled"> Value that indicates whether Trusted Service Access is Enabled or not. </param>
         /// <param name="defaultAction"> Default Action for Network Rule Set. </param>
         /// <param name="publicNetworkAccess"> This determines if traffic is allowed over public network. By default it is enabled. </param>
         /// <param name="ipRules"> List of IpRules. </param>
+        /// <param name="name"></param>
         /// <returns> A new <see cref="Relay.RelayNetworkRuleSetData"/> instance for mocking. </returns>
-        public static RelayNetworkRuleSetData RelayNetworkRuleSetData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, bool? trustedServiceAccessEnabled = default, RelayNetworkRuleSetDefaultAction? defaultAction = default, RelayPublicNetworkAccess? publicNetworkAccess = default, IEnumerable<RelayNetworkRuleSetIPRule> ipRules = default)
+        public static RelayNetworkRuleSetData RelayNetworkRuleSetData(bool? trustedServiceAccessEnabled = default, RelayNetworkRuleSetDefaultAction? defaultAction = default, RelayPublicNetworkAccess? publicNetworkAccess = default, IEnumerable<RelayNetworkRuleSetIPRule> ipRules = default, string name = default)
         {
-            return new RelayNetworkRuleSetData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                trustedServiceAccessEnabled is null && defaultAction is null && publicNetworkAccess is null && ipRules is null ? default : new NetworkRuleSetProperties(trustedServiceAccessEnabled, defaultAction, publicNetworkAccess, (ipRules ?? new ChangeTrackingList<RelayNetworkRuleSetIPRule>()).ToList(), default),
-                default);
+            return new RelayNetworkRuleSetData(trustedServiceAccessEnabled is null && defaultAction is null && publicNetworkAccess is null && ipRules is null ? default : new NetworkRuleSetProperties(trustedServiceAccessEnabled, defaultAction, publicNetworkAccess, (ipRules ?? new ChangeTrackingList<RelayNetworkRuleSetIPRule>()).ToList(), default), name, default);
         }
 
         /// <summary> The response from the List namespace operation. </summary>
@@ -492,11 +422,110 @@ namespace Azure.ResourceManager.Relay.Models
             return new RelayNameAvailabilityResult(message, isNameAvailable, reason, default);
         }
 
+        /// <summary> Single item in a List or Get AuthorizationRule operation. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The authorization rule name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="rights"> The rights associated with the rule. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <returns> A new <see cref="Relay.RelayAuthorizationRuleData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RelayAuthorizationRuleData RelayAuthorizationRuleData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IEnumerable<RelayAccessRight> rights, AzureLocation? location)
+        {
+            return new RelayAuthorizationRuleData(rights is null ? default : new AuthorizationRuleProperties((rights ?? new ChangeTrackingList<RelayAccessRight>()).ToList(), default), name, location, default);
+        }
+
+        /// <summary> Description of hybrid connection resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The hybrid connection name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="createdOn"> The time the hybrid connection was created. </param>
+        /// <param name="updatedOn"> The time the namespace was updated. </param>
+        /// <param name="listenerCount"> The number of listeners for this hybrid connection. Note that min : 1 and max:25 are supported. </param>
+        /// <param name="isClientAuthorizationRequired"> Returns true if client authorization is needed for this hybrid connection; otherwise, false. </param>
+        /// <param name="userMetadata"> The usermetadata is a placeholder to store user-defined string data for the hybrid connection endpoint. For example, it can be used to store descriptive data, such as a list of teams and their contact information. Also, user-defined configuration settings can be stored. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <returns> A new <see cref="Relay.RelayHybridConnectionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RelayHybridConnectionData RelayHybridConnectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DateTimeOffset? createdOn, DateTimeOffset? updatedOn, int? listenerCount, bool? isClientAuthorizationRequired, string userMetadata, AzureLocation? location)
+        {
+            return new RelayHybridConnectionData(createdOn is null && updatedOn is null && listenerCount is null && isClientAuthorizationRequired is null && userMetadata is null ? default : new HybridConnectionProperties(
+                createdOn,
+                updatedOn,
+                listenerCount,
+                isClientAuthorizationRequired,
+                userMetadata,
+                default), name, location, default);
+        }
+
+        /// <summary> Description of the WCF relay resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The relay name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="isDynamic"> Returns true if the relay is dynamic; otherwise, false. </param>
+        /// <param name="createdOn"> The time the WCF relay was created. </param>
+        /// <param name="updatedOn"> The time the namespace was updated. </param>
+        /// <param name="listenerCount"> The number of listeners for this relay. Note that min :1 and max:25 are supported. </param>
+        /// <param name="relayType"> WCF relay type. </param>
+        /// <param name="isClientAuthorizationRequired"> Returns true if client authorization is needed for this relay; otherwise, false. </param>
+        /// <param name="isTransportSecurityRequired"> Returns true if transport security is needed for this relay; otherwise, false. </param>
+        /// <param name="userMetadata"> The usermetadata is a placeholder to store user-defined string data for the WCF Relay endpoint. For example, it can be used to store descriptive data, such as list of teams and their contact information. Also, user-defined configuration settings can be stored. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <returns> A new <see cref="Relay.WcfRelayData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static WcfRelayData WcfRelayData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, bool? isDynamic, DateTimeOffset? createdOn, DateTimeOffset? updatedOn, int? listenerCount, RelayType? relayType, bool? isClientAuthorizationRequired, bool? isTransportSecurityRequired, string userMetadata, AzureLocation? location)
+        {
+            return new WcfRelayData(isDynamic is null && createdOn is null && updatedOn is null && listenerCount is null && relayType is null && isClientAuthorizationRequired is null && isTransportSecurityRequired is null && userMetadata is null ? default : new WcfRelayProperties(
+                isDynamic,
+                createdOn,
+                updatedOn,
+                listenerCount,
+                relayType,
+                isClientAuthorizationRequired,
+                isTransportSecurityRequired,
+                userMetadata,
+                default), name, location, default);
+        }
+
+        /// <summary> Properties of the PrivateEndpointConnection. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The PrivateEndpointConnection name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="connectionState"> Details about the state of the connection. </param>
+        /// <param name="provisioningState"> Provisioning state of the Private Endpoint Connection. </param>
+        /// <param name="privateEndpointId"> The ARM identifier for Private Endpoint. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <returns> A new <see cref="Relay.RelayPrivateEndpointConnectionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RelayPrivateEndpointConnectionData RelayPrivateEndpointConnectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, RelayPrivateLinkServiceConnectionState connectionState, RelayPrivateEndpointConnectionProvisioningState? provisioningState, ResourceIdentifier privateEndpointId, AzureLocation? location)
+        {
+            return new RelayPrivateEndpointConnectionData(privateEndpointId is null && connectionState is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), connectionState, provisioningState, default), name, location, default);
+        }
+
+        /// <summary> A resource that supports private link capabilities. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the private link resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="groupId"> The private link resource group id. </param>
+        /// <param name="requiredMembers"> The private link resource required member names. </param>
+        /// <param name="requiredZoneNames"> The private link resource Private link DNS zone name. </param>
+        /// <returns> A new <see cref="Relay.RelayPrivateLinkResourceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RelayPrivateLinkResourceData RelayPrivateLinkResourceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string groupId, IEnumerable<string> requiredMembers, IEnumerable<string> requiredZoneNames)
+        {
+            return new RelayPrivateLinkResourceData(groupId is null && requiredMembers is null && requiredZoneNames is null ? default : new RelayPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default), name, default);
+        }
+
         /// <summary> Description of a namespace resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The namespace name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="provisioningState"> Provisioning state of the Namespace. </param>
@@ -519,10 +548,6 @@ namespace Azure.ResourceManager.Relay.Models
         public static RelayNamespaceData RelayNamespaceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, string provisioningState, string status, DateTimeOffset? createdOn, DateTimeOffset? updatedOn, string serviceBusEndpoint, string metricId, IEnumerable<RelayPrivateEndpointConnectionData> privateEndpointConnections, RelayPublicNetworkAccess? publicNetworkAccess, RelayTlsVersion? minimumTlsVersion, RelaySku sku)
         {
             return new RelayNamespaceData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 provisioningState is null && status is null && createdOn is null && updatedOn is null && serviceBusEndpoint is null && metricId is null && privateEndpointConnections is null && publicNetworkAccess is null && minimumTlsVersion is null ? default : new RelayNamespaceProperties(
@@ -537,6 +562,7 @@ namespace Azure.ResourceManager.Relay.Models
                     minimumTlsVersion,
                     default,
                     default),
+                name,
                 sku,
                 default);
         }
@@ -588,6 +614,22 @@ namespace Azure.ResourceManager.Relay.Models
                 default);
         }
 
+        /// <summary> Description of topic resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="trustedServiceAccessEnabled"> Value that indicates whether Trusted Service Access is Enabled or not. </param>
+        /// <param name="defaultAction"> Default Action for Network Rule Set. </param>
+        /// <param name="publicNetworkAccess"> This determines if traffic is allowed over public network. By default it is enabled. </param>
+        /// <param name="ipRules"> List of IpRules. </param>
+        /// <returns> A new <see cref="Relay.RelayNetworkRuleSetData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RelayNetworkRuleSetData RelayNetworkRuleSetData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, bool? trustedServiceAccessEnabled, RelayNetworkRuleSetDefaultAction? defaultAction, RelayPublicNetworkAccess? publicNetworkAccess, IEnumerable<RelayNetworkRuleSetIPRule> ipRules)
+        {
+            return new RelayNetworkRuleSetData(trustedServiceAccessEnabled is null && defaultAction is null && publicNetworkAccess is null && ipRules is null ? default : new NetworkRuleSetProperties(trustedServiceAccessEnabled, defaultAction, publicNetworkAccess, (ipRules ?? new ChangeTrackingList<RelayNetworkRuleSetIPRule>()).ToList(), default), name, default);
+        }
+
         /// <summary> Description of a namespace resource. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
@@ -630,10 +672,10 @@ namespace Azure.ResourceManager.Relay.Models
         }
 
         /// <summary> Description of a namespace resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The namespace name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="sku"> SKU of the namespace. </param>
@@ -650,10 +692,6 @@ namespace Azure.ResourceManager.Relay.Models
         public static RelayNamespaceData RelayNamespaceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, RelaySku sku, string provisioningState, string status, DateTimeOffset? createdOn, DateTimeOffset? updatedOn, string serviceBusEndpoint, string metricId, IEnumerable<RelayPrivateEndpointConnectionData> privateEndpointConnections, RelayPublicNetworkAccess? publicNetworkAccess)
         {
             return new RelayNamespaceData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 provisioningState is null && status is null && createdOn is null && updatedOn is null && serviceBusEndpoint is null && metricId is null && privateEndpointConnections is null && publicNetworkAccess is null ? default : new RelayNamespaceProperties(
@@ -668,15 +706,16 @@ namespace Azure.ResourceManager.Relay.Models
                     default,
                     default,
                     default),
+                name,
                 sku,
                 default);
         }
 
         /// <summary> Properties of the PrivateEndpointConnection. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The PrivateEndpointConnection name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="privateEndpointId"> The ARM identifier for Private Endpoint. </param>
         /// <param name="connectionState"> Details about the state of the connection. </param>
         /// <param name="provisioningState"> Provisioning state of the Private Endpoint Connection. </param>
@@ -685,21 +724,14 @@ namespace Azure.ResourceManager.Relay.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static RelayPrivateEndpointConnectionData RelayPrivateEndpointConnectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ResourceIdentifier privateEndpointId, RelayPrivateLinkServiceConnectionState connectionState, RelayPrivateEndpointConnectionProvisioningState? provisioningState, AzureLocation? location)
         {
-            return new RelayPrivateEndpointConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                privateEndpointId is null && connectionState is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), connectionState, provisioningState, default),
-                location,
-                default);
+            return new RelayPrivateEndpointConnectionData(privateEndpointId is null && connectionState is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), connectionState, provisioningState, default), name, location, default);
         }
 
         /// <summary> Description of topic resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="defaultAction"> Default Action for Network Rule Set. </param>
         /// <param name="publicNetworkAccess"> This determines if traffic is allowed over public network. By default it is enabled. </param>
         /// <param name="ipRules"> List of IpRules. </param>
@@ -707,13 +739,7 @@ namespace Azure.ResourceManager.Relay.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static RelayNetworkRuleSetData RelayNetworkRuleSetData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, RelayNetworkRuleSetDefaultAction? defaultAction, RelayPublicNetworkAccess? publicNetworkAccess, IEnumerable<RelayNetworkRuleSetIPRule> ipRules)
         {
-            return new RelayNetworkRuleSetData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                defaultAction is null && publicNetworkAccess is null && ipRules is null ? default : new NetworkRuleSetProperties(default, defaultAction, publicNetworkAccess, (ipRules ?? new ChangeTrackingList<RelayNetworkRuleSetIPRule>()).ToList(), default),
-                default);
+            return new RelayNetworkRuleSetData(defaultAction is null && publicNetworkAccess is null && ipRules is null ? default : new NetworkRuleSetProperties(default, defaultAction, publicNetworkAccess, (ipRules ?? new ChangeTrackingList<RelayNetworkRuleSetIPRule>()).ToList(), default), name, default);
         }
     }
 }

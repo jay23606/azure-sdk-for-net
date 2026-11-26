@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.Models;
 using Azure.ResourceManager.RedHatOpenShiftHcp.Models;
 
@@ -25,19 +24,20 @@ namespace Azure.ResourceManager.RedHatOpenShiftHcp
         }
 
         /// <summary> Initializes a new instance of <see cref="HcpOpenShiftClusterExternalAuthData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the ExternalAuth. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal HcpOpenShiftClusterExternalAuthData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, HcpOpenShiftClusterExternalAuthProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal HcpOpenShiftClusterExternalAuthData(HcpOpenShiftClusterExternalAuthProperties properties, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The resource-specific properties for this resource. </summary>
         public HcpOpenShiftClusterExternalAuthProperties Properties { get; set; }
+
+        /// <summary> The name of the ExternalAuth. </summary>
+        public string Name { get; }
     }
 }

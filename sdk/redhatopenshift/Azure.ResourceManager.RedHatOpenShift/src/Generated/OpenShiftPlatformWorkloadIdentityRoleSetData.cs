@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.Models;
 using Azure.ResourceManager.RedHatOpenShift.Models;
 
@@ -25,20 +24,21 @@ namespace Azure.ResourceManager.RedHatOpenShift
         }
 
         /// <summary> Initializes a new instance of <see cref="OpenShiftPlatformWorkloadIdentityRoleSetData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The properties for the PlatformWorkloadIdentityRoleSet resource. </param>
+        /// <param name="name"> The desired version value of the PlatformWorkloadIdentityRoleSet resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal OpenShiftPlatformWorkloadIdentityRoleSetData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, PlatformWorkloadIdentityRoleSetProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal OpenShiftPlatformWorkloadIdentityRoleSetData(PlatformWorkloadIdentityRoleSetProperties properties, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The properties for the PlatformWorkloadIdentityRoleSet resource. </summary>
         internal PlatformWorkloadIdentityRoleSetProperties Properties { get; }
+
+        /// <summary> The desired version value of the PlatformWorkloadIdentityRoleSet resource. </summary>
+        public string Name { get; }
 
         /// <summary> OpenShiftVersion represents the version associated with this set of roles. </summary>
         public string OpenShiftVersion

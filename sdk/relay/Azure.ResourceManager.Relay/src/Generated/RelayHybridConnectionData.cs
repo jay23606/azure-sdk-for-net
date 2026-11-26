@@ -25,22 +25,23 @@ namespace Azure.ResourceManager.Relay
         }
 
         /// <summary> Initializes a new instance of <see cref="RelayHybridConnectionData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Properties of the HybridConnection. </param>
+        /// <param name="name"> The hybrid connection name. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal RelayHybridConnectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, HybridConnectionProperties properties, AzureLocation? location, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal RelayHybridConnectionData(HybridConnectionProperties properties, string name, AzureLocation? location, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             Location = location;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Properties of the HybridConnection. </summary>
         internal HybridConnectionProperties Properties { get; set; }
+
+        /// <summary> The hybrid connection name. </summary>
+        public string Name { get; }
 
         /// <summary> The geo-location where the resource lives. </summary>
         public AzureLocation? Location { get; }

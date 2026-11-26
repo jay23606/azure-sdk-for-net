@@ -25,19 +25,17 @@ namespace Azure.ResourceManager.Reservations
         }
 
         /// <summary> Initializes a new instance of <see cref="ReservationDetailData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The properties associated to this reservation . </param>
+        /// <param name="name"> Id of the reservation item. </param>
         /// <param name="location"> The Azure region where the reserved resource lives. </param>
         /// <param name="version"></param>
         /// <param name="sku"> The sku information associated to this reservation. </param>
         /// <param name="kind"> Resource Provider type to be reserved. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ReservationDetailData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ReservationProperties properties, AzureLocation? location, int? version, ReservationsSkuName sku, ReservationKind? kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal ReservationDetailData(ReservationProperties properties, Guid name, AzureLocation? location, int? version, ReservationsSkuName sku, ReservationKind? kind, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             Location = location;
             Version = version;
             Sku = sku;
@@ -47,6 +45,9 @@ namespace Azure.ResourceManager.Reservations
 
         /// <summary> The properties associated to this reservation . </summary>
         public ReservationProperties Properties { get; }
+
+        /// <summary> Id of the reservation item. </summary>
+        public Guid Name { get; }
 
         /// <summary> The Azure region where the reserved resource lives. </summary>
         public AzureLocation? Location { get; }

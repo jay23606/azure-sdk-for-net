@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using Azure;
 using Azure.Core;
@@ -20,21 +21,12 @@ namespace Azure.ResourceManager.RecoveryServicesDataReplication.Models
     {
 
         /// <summary> Email configuration model. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The email configuration name. </param>
         /// <returns> A new <see cref="RecoveryServicesDataReplication.DataReplicationEmailConfigurationData"/> instance for mocking. </returns>
-        public static DataReplicationEmailConfigurationData DataReplicationEmailConfigurationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DataReplicationEmailConfigurationProperties properties = default)
+        public static DataReplicationEmailConfigurationData DataReplicationEmailConfigurationData(DataReplicationEmailConfigurationProperties properties = default, string name = default)
         {
-            return new DataReplicationEmailConfigurationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new DataReplicationEmailConfigurationData(properties, name, default);
         }
 
         /// <summary> Email configuration model properties. </summary>
@@ -51,27 +43,21 @@ namespace Azure.ResourceManager.RecoveryServicesDataReplication.Models
         }
 
         /// <summary> Vault model. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The vault name. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <returns> A new <see cref="RecoveryServicesDataReplication.DataReplicationVaultData"/> instance for mocking. </returns>
-        public static DataReplicationVaultData DataReplicationVaultData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, DataReplicationVaultProperties properties = default, ManagedServiceIdentity identity = default)
+        public static DataReplicationVaultData DataReplicationVaultData(IDictionary<string, string> tags = default, AzureLocation location = default, DataReplicationVaultProperties properties = default, string name = default, ManagedServiceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new DataReplicationVaultData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 properties,
+                name,
                 identity,
                 default);
         }
@@ -111,21 +97,12 @@ namespace Azure.ResourceManager.RecoveryServicesDataReplication.Models
         }
 
         /// <summary> Event model. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The event name. </param>
         /// <returns> A new <see cref="RecoveryServicesDataReplication.DataReplicationEventData"/> instance for mocking. </returns>
-        public static DataReplicationEventData DataReplicationEventData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DataReplicationEventProperties properties = default)
+        public static DataReplicationEventData DataReplicationEventData(DataReplicationEventProperties properties = default, string name = default)
         {
-            return new DataReplicationEventData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new DataReplicationEventData(properties, name, default);
         }
 
         /// <summary> Event model properties. </summary>
@@ -279,27 +256,16 @@ namespace Azure.ResourceManager.RecoveryServicesDataReplication.Models
         }
 
         /// <summary> Fabric model. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The fabric name. </param>
         /// <returns> A new <see cref="RecoveryServicesDataReplication.DataReplicationFabricData"/> instance for mocking. </returns>
-        public static DataReplicationFabricData DataReplicationFabricData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, DataReplicationFabricProperties properties = default)
+        public static DataReplicationFabricData DataReplicationFabricData(IDictionary<string, string> tags = default, AzureLocation location = default, DataReplicationFabricProperties properties = default, string name = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DataReplicationFabricData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                properties,
-                default);
+            return new DataReplicationFabricData(tags ?? new ChangeTrackingDictionary<string, string>(), location, properties, name, default);
         }
 
         /// <summary> Fabric model properties. </summary>
@@ -433,21 +399,12 @@ namespace Azure.ResourceManager.RecoveryServicesDataReplication.Models
         }
 
         /// <summary> Fabric agent model. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The fabric agent name. </param>
         /// <returns> A new <see cref="RecoveryServicesDataReplication.DataReplicationFabricAgentData"/> instance for mocking. </returns>
-        public static DataReplicationFabricAgentData DataReplicationFabricAgentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DataReplicationFabricAgentProperties properties = default)
+        public static DataReplicationFabricAgentData DataReplicationFabricAgentData(DataReplicationFabricAgentProperties properties = default, string name = default)
         {
-            return new DataReplicationFabricAgentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new DataReplicationFabricAgentData(properties, name, default);
         }
 
         /// <summary> Fabric agent model properties. </summary>
@@ -521,21 +478,12 @@ namespace Azure.ResourceManager.RecoveryServicesDataReplication.Models
         }
 
         /// <summary> Job model. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The job name. </param>
         /// <returns> A new <see cref="RecoveryServicesDataReplication.DataReplicationJobData"/> instance for mocking. </returns>
-        public static DataReplicationJobData DataReplicationJobData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DataReplicationJobProperties properties = default)
+        public static DataReplicationJobData DataReplicationJobData(DataReplicationJobProperties properties = default, string name = default)
         {
-            return new DataReplicationJobData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new DataReplicationJobData(properties, name, default);
         }
 
         /// <summary> Job model properties. </summary>
@@ -704,21 +652,12 @@ namespace Azure.ResourceManager.RecoveryServicesDataReplication.Models
         }
 
         /// <summary> Policy model. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The policy name. </param>
         /// <returns> A new <see cref="RecoveryServicesDataReplication.DataReplicationPolicyData"/> instance for mocking. </returns>
-        public static DataReplicationPolicyData DataReplicationPolicyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DataReplicationPolicyProperties properties = default)
+        public static DataReplicationPolicyData DataReplicationPolicyData(DataReplicationPolicyProperties properties = default, string name = default)
         {
-            return new DataReplicationPolicyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new DataReplicationPolicyData(properties, name, default);
         }
 
         /// <summary> Policy model properties. </summary>
@@ -762,21 +701,12 @@ namespace Azure.ResourceManager.RecoveryServicesDataReplication.Models
         }
 
         /// <summary> Represents private endpoint connection. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The private endpoint connection name. </param>
         /// <returns> A new <see cref="RecoveryServicesDataReplication.DataReplicationPrivateEndpointConnectionData"/> instance for mocking. </returns>
-        public static DataReplicationPrivateEndpointConnectionData DataReplicationPrivateEndpointConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DataReplicationPrivateEndpointConnectionProperties properties = default)
+        public static DataReplicationPrivateEndpointConnectionData DataReplicationPrivateEndpointConnectionData(DataReplicationPrivateEndpointConnectionProperties properties = default, string name = default)
         {
-            return new DataReplicationPrivateEndpointConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new DataReplicationPrivateEndpointConnectionData(properties, name, default);
         }
 
         /// <param name="provisioningState"> Gets or sets provisioning state of the private endpoint connection. </param>
@@ -798,23 +728,14 @@ namespace Azure.ResourceManager.RecoveryServicesDataReplication.Models
             return new DataReplicationPrivateLinkServiceConnectionState(status, description, actionsRequired, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <summary> Represents private endpoint connection proxy request. </summary>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <param name="etag"> Gets or sets ETag. </param>
+        /// <param name="name"> The private endpoint connection proxy name. </param>
+        /// <param name="eTag"> Gets or sets ETag. </param>
         /// <returns> A new <see cref="RecoveryServicesDataReplication.DataReplicationPrivateEndpointConnectionProxyData"/> instance for mocking. </returns>
-        public static DataReplicationPrivateEndpointConnectionProxyData DataReplicationPrivateEndpointConnectionProxyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DataReplicationPrivateEndpointConnectionProxyProperties properties = default, ETag? etag = default)
+        public static DataReplicationPrivateEndpointConnectionProxyData DataReplicationPrivateEndpointConnectionProxyData(DataReplicationPrivateEndpointConnectionProxyProperties properties = default, string name = default, ETag? eTag = default)
         {
-            return new DataReplicationPrivateEndpointConnectionProxyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                etag,
-                default);
+            return new DataReplicationPrivateEndpointConnectionProxyData(properties, name, eTag, default);
         }
 
         /// <summary> Represents private endpoint connection proxy request. </summary>
@@ -914,21 +835,12 @@ namespace Azure.ResourceManager.RecoveryServicesDataReplication.Models
         }
 
         /// <summary> Represents private link resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The private link name. </param>
         /// <returns> A new <see cref="RecoveryServicesDataReplication.DataReplicationPrivateLinkResourceData"/> instance for mocking. </returns>
-        public static DataReplicationPrivateLinkResourceData DataReplicationPrivateLinkResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DataReplicationPrivateLinkResourceProperties properties = default)
+        public static DataReplicationPrivateLinkResourceData DataReplicationPrivateLinkResourceData(DataReplicationPrivateLinkResourceProperties properties = default, string name = default)
         {
-            return new DataReplicationPrivateLinkResourceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new DataReplicationPrivateLinkResourceData(properties, name, default);
         }
 
         /// <summary> Represents private link resource properties. </summary>
@@ -946,21 +858,12 @@ namespace Azure.ResourceManager.RecoveryServicesDataReplication.Models
         }
 
         /// <summary> Protected item model. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The protected item name. </param>
         /// <returns> A new <see cref="RecoveryServicesDataReplication.DataReplicationProtectedItemData"/> instance for mocking. </returns>
-        public static DataReplicationProtectedItemData DataReplicationProtectedItemData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DataReplicationProtectedItemProperties properties = default)
+        public static DataReplicationProtectedItemData DataReplicationProtectedItemData(DataReplicationProtectedItemProperties properties = default, string name = default)
         {
-            return new DataReplicationProtectedItemData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new DataReplicationProtectedItemData(properties, name, default);
         }
 
         /// <summary> Protected item model properties. </summary>
@@ -1623,21 +1526,12 @@ namespace Azure.ResourceManager.RecoveryServicesDataReplication.Models
         }
 
         /// <summary> Recovery point model. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The recovery point name. </param>
         /// <returns> A new <see cref="RecoveryServicesDataReplication.DataReplicationRecoveryPointData"/> instance for mocking. </returns>
-        public static DataReplicationRecoveryPointData DataReplicationRecoveryPointData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DataReplicationRecoveryPointProperties properties = default)
+        public static DataReplicationRecoveryPointData DataReplicationRecoveryPointData(DataReplicationRecoveryPointProperties properties = default, string name = default)
         {
-            return new DataReplicationRecoveryPointData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new DataReplicationRecoveryPointData(properties, name, default);
         }
 
         /// <summary> Recovery point model properties. </summary>
@@ -1683,21 +1577,12 @@ namespace Azure.ResourceManager.RecoveryServicesDataReplication.Models
         }
 
         /// <summary> Replication extension model. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The replication extension name. </param>
         /// <returns> A new <see cref="RecoveryServicesDataReplication.DataReplicationExtensionData"/> instance for mocking. </returns>
-        public static DataReplicationExtensionData DataReplicationExtensionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DataReplicationExtensionProperties properties = default)
+        public static DataReplicationExtensionData DataReplicationExtensionData(DataReplicationExtensionProperties properties = default, string name = default)
         {
-            return new DataReplicationExtensionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new DataReplicationExtensionData(properties, name, default);
         }
 
         /// <summary> Replication extension model properties. </summary>
@@ -1847,6 +1732,187 @@ namespace Azure.ResourceManager.RecoveryServicesDataReplication.Models
                 apiVersion,
                 properties,
                 default);
+        }
+
+        /// <summary> Email configuration model. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The email configuration name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="RecoveryServicesDataReplication.DataReplicationEmailConfigurationData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DataReplicationEmailConfigurationData DataReplicationEmailConfigurationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DataReplicationEmailConfigurationProperties properties)
+        {
+            return new DataReplicationEmailConfigurationData(properties, name, default);
+        }
+
+        /// <summary> Vault model. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The vault name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="identity"> The managed service identities assigned to this resource. </param>
+        /// <returns> A new <see cref="RecoveryServicesDataReplication.DataReplicationVaultData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DataReplicationVaultData DataReplicationVaultData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, DataReplicationVaultProperties properties, ManagedServiceIdentity identity)
+        {
+            return new DataReplicationVaultData(
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                properties,
+                name,
+                identity,
+                default);
+        }
+
+        /// <summary> Event model. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The event name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="RecoveryServicesDataReplication.DataReplicationEventData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DataReplicationEventData DataReplicationEventData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DataReplicationEventProperties properties)
+        {
+            return new DataReplicationEventData(properties, name, default);
+        }
+
+        /// <summary> Fabric model. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The fabric name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="RecoveryServicesDataReplication.DataReplicationFabricData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DataReplicationFabricData DataReplicationFabricData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, DataReplicationFabricProperties properties)
+        {
+            return new DataReplicationFabricData(tags ?? new ChangeTrackingDictionary<string, string>(), location, properties, name, default);
+        }
+
+        /// <summary> Fabric agent model. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The fabric agent name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="RecoveryServicesDataReplication.DataReplicationFabricAgentData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DataReplicationFabricAgentData DataReplicationFabricAgentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DataReplicationFabricAgentProperties properties)
+        {
+            return new DataReplicationFabricAgentData(properties, name, default);
+        }
+
+        /// <summary> Job model. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The job name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="RecoveryServicesDataReplication.DataReplicationJobData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DataReplicationJobData DataReplicationJobData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DataReplicationJobProperties properties)
+        {
+            return new DataReplicationJobData(properties, name, default);
+        }
+
+        /// <summary> Policy model. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The policy name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="RecoveryServicesDataReplication.DataReplicationPolicyData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DataReplicationPolicyData DataReplicationPolicyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DataReplicationPolicyProperties properties)
+        {
+            return new DataReplicationPolicyData(properties, name, default);
+        }
+
+        /// <summary> Represents private endpoint connection. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The private endpoint connection name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="RecoveryServicesDataReplication.DataReplicationPrivateEndpointConnectionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DataReplicationPrivateEndpointConnectionData DataReplicationPrivateEndpointConnectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DataReplicationPrivateEndpointConnectionProperties properties)
+        {
+            return new DataReplicationPrivateEndpointConnectionData(properties, name, default);
+        }
+
+        /// <summary> Represents private endpoint connection proxy request. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The private endpoint connection proxy name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="etag"> Gets or sets ETag. </param>
+        /// <returns> A new <see cref="RecoveryServicesDataReplication.DataReplicationPrivateEndpointConnectionProxyData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DataReplicationPrivateEndpointConnectionProxyData DataReplicationPrivateEndpointConnectionProxyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DataReplicationPrivateEndpointConnectionProxyProperties properties, ETag? etag)
+        {
+            return new DataReplicationPrivateEndpointConnectionProxyData(properties, name, etag, default);
+        }
+
+        /// <summary> Represents private link resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The private link name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="RecoveryServicesDataReplication.DataReplicationPrivateLinkResourceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DataReplicationPrivateLinkResourceData DataReplicationPrivateLinkResourceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DataReplicationPrivateLinkResourceProperties properties)
+        {
+            return new DataReplicationPrivateLinkResourceData(properties, name, default);
+        }
+
+        /// <summary> Protected item model. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The protected item name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="RecoveryServicesDataReplication.DataReplicationProtectedItemData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DataReplicationProtectedItemData DataReplicationProtectedItemData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DataReplicationProtectedItemProperties properties)
+        {
+            return new DataReplicationProtectedItemData(properties, name, default);
+        }
+
+        /// <summary> Recovery point model. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The recovery point name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="RecoveryServicesDataReplication.DataReplicationRecoveryPointData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DataReplicationRecoveryPointData DataReplicationRecoveryPointData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DataReplicationRecoveryPointProperties properties)
+        {
+            return new DataReplicationRecoveryPointData(properties, name, default);
+        }
+
+        /// <summary> Replication extension model. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The replication extension name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="RecoveryServicesDataReplication.DataReplicationExtensionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DataReplicationExtensionData DataReplicationExtensionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DataReplicationExtensionProperties properties)
+        {
+            return new DataReplicationExtensionData(properties, name, default);
         }
     }
 }

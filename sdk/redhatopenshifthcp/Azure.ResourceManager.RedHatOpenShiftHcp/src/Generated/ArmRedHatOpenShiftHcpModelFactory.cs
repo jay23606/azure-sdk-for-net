@@ -649,21 +649,12 @@ namespace Azure.ResourceManager.RedHatOpenShiftHcp.Models
         }
 
         /// <summary> ExternalAuth resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the ExternalAuth. </param>
         /// <returns> A new <see cref="RedHatOpenShiftHcp.HcpOpenShiftClusterExternalAuthData"/> instance for mocking. </returns>
-        public static HcpOpenShiftClusterExternalAuthData HcpOpenShiftClusterExternalAuthData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, HcpOpenShiftClusterExternalAuthProperties properties = default)
+        public static HcpOpenShiftClusterExternalAuthData HcpOpenShiftClusterExternalAuthData(HcpOpenShiftClusterExternalAuthProperties properties = default, string name = default)
         {
-            return new HcpOpenShiftClusterExternalAuthData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new HcpOpenShiftClusterExternalAuthData(properties, name, default);
         }
 
         /// <param name="provisioningState"> Provisioning state. </param>
@@ -874,21 +865,12 @@ namespace Azure.ResourceManager.RedHatOpenShiftHcp.Models
         }
 
         /// <summary> HcpOpenShiftVersion represents a location based available HCP OpenShift version. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the HcpOpenShiftVersion. </param>
         /// <returns> A new <see cref="RedHatOpenShiftHcp.HcpOpenShiftVersionData"/> instance for mocking. </returns>
-        public static HcpOpenShiftVersionData HcpOpenShiftVersionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, HcpOpenShiftVersionProperties properties = default)
+        public static HcpOpenShiftVersionData HcpOpenShiftVersionData(HcpOpenShiftVersionProperties properties = default, string name = default)
         {
-            return new HcpOpenShiftVersionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new HcpOpenShiftVersionData(properties, name, default);
         }
 
         /// <summary> HcpOpenShiftVersionProperties contains details of an available HCP Openshift version. </summary>
@@ -906,21 +888,12 @@ namespace Azure.ResourceManager.RedHatOpenShiftHcp.Models
         /// the required platform workload identities and their required roles for a given
         /// OpenShift version
         /// </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The OpenShift minor version these identities are required for. </param>
         /// <returns> A new <see cref="RedHatOpenShiftHcp.HcpOperatorIdentityRoleSetData"/> instance for mocking. </returns>
-        public static HcpOperatorIdentityRoleSetData HcpOperatorIdentityRoleSetData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, HcpOperatorIdentityRoleSetProperties properties = default)
+        public static HcpOperatorIdentityRoleSetData HcpOperatorIdentityRoleSetData(HcpOperatorIdentityRoleSetProperties properties = default, string name = default)
         {
-            return new HcpOperatorIdentityRoleSetData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new HcpOperatorIdentityRoleSetData(properties, name, default);
         }
 
         /// <summary> HCP Operator Identity Roles properties. </summary>

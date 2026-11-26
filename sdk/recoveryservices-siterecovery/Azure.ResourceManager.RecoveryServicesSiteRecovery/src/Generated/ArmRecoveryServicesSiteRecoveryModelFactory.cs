@@ -20,23 +20,13 @@ namespace Azure.ResourceManager.RecoveryServicesSiteRecovery.Models
     public static partial class ArmRecoveryServicesSiteRecoveryModelFactory
     {
         /// <summary> Recovery point for a migration item. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Recovery point properties. </param>
+        /// <param name="name"> The migration recovery point name. </param>
         /// <param name="location"> Resource Location. </param>
         /// <returns> A new <see cref="RecoveryServicesSiteRecovery.MigrationRecoveryPointData"/> instance for mocking. </returns>
-        public static MigrationRecoveryPointData MigrationRecoveryPointData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, MigrationRecoveryPointProperties properties = default, AzureLocation? location = default)
+        public static MigrationRecoveryPointData MigrationRecoveryPointData(MigrationRecoveryPointProperties properties = default, string name = default, AzureLocation? location = default)
         {
-            return new MigrationRecoveryPointData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                location,
-                default);
+            return new MigrationRecoveryPointData(properties, name, location, default);
         }
 
         /// <summary> Migration item recovery point properties. </summary>
@@ -49,23 +39,13 @@ namespace Azure.ResourceManager.RecoveryServicesSiteRecovery.Models
         }
 
         /// <summary> Replication protected item. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The custom data. </param>
+        /// <param name="name"> Replication protected item name. </param>
         /// <param name="location"> Resource Location. </param>
         /// <returns> A new <see cref="RecoveryServicesSiteRecovery.ReplicationProtectedItemData"/> instance for mocking. </returns>
-        public static ReplicationProtectedItemData ReplicationProtectedItemData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ReplicationProtectedItemProperties properties = default, AzureLocation? location = default)
+        public static ReplicationProtectedItemData ReplicationProtectedItemData(ReplicationProtectedItemProperties properties = default, string name = default, AzureLocation? location = default)
         {
-            return new ReplicationProtectedItemData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                location,
-                default);
+            return new ReplicationProtectedItemData(properties, name, location, default);
         }
 
         /// <summary> Replication protected item custom data details. </summary>
@@ -3674,23 +3654,13 @@ namespace Azure.ResourceManager.RecoveryServicesSiteRecovery.Models
         }
 
         /// <summary> Recovery point. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The recovery point properties. </param>
+        /// <param name="name"> The recovery point name. </param>
         /// <param name="location"> Resource Location. </param>
         /// <returns> A new <see cref="RecoveryServicesSiteRecovery.SiteRecoveryPointData"/> instance for mocking. </returns>
-        public static SiteRecoveryPointData SiteRecoveryPointData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SiteRecoveryPointProperties properties = default, AzureLocation? location = default)
+        public static SiteRecoveryPointData SiteRecoveryPointData(SiteRecoveryPointProperties properties = default, string name = default, AzureLocation? location = default)
         {
-            return new SiteRecoveryPointData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                location,
-                default);
+            return new SiteRecoveryPointData(properties, name, location, default);
         }
 
         /// <summary> Recovery point properties. </summary>
@@ -3742,21 +3712,12 @@ namespace Azure.ResourceManager.RecoveryServicesSiteRecovery.Models
         }
 
         /// <summary> Replication protection Cluster. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The custom data. </param>
+        /// <param name="name"> Replication protection cluster name. </param>
         /// <returns> A new <see cref="RecoveryServicesSiteRecovery.SiteRecoveryReplicationProtectionClusterData"/> instance for mocking. </returns>
-        public static SiteRecoveryReplicationProtectionClusterData SiteRecoveryReplicationProtectionClusterData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SiteRecoveryReplicationProtectionClusterProperties properties = default)
+        public static SiteRecoveryReplicationProtectionClusterData SiteRecoveryReplicationProtectionClusterData(SiteRecoveryReplicationProtectionClusterProperties properties = default, string name = default)
         {
-            return new SiteRecoveryReplicationProtectionClusterData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new SiteRecoveryReplicationProtectionClusterData(properties, name, default);
         }
 
         /// <summary> Replication protection cluster custom data details. </summary>
@@ -4173,23 +4134,13 @@ namespace Azure.ResourceManager.RecoveryServicesSiteRecovery.Models
         }
 
         /// <summary> Replication protection intent. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The custom data. </param>
+        /// <param name="name"> Replication protection intent name. </param>
         /// <param name="location"> Resource Location. </param>
         /// <returns> A new <see cref="RecoveryServicesSiteRecovery.ReplicationProtectionIntentData"/> instance for mocking. </returns>
-        public static ReplicationProtectionIntentData ReplicationProtectionIntentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ReplicationProtectionIntentProperties properties = default, AzureLocation? location = default)
+        public static ReplicationProtectionIntentData ReplicationProtectionIntentData(ReplicationProtectionIntentProperties properties = default, string name = default, AzureLocation? location = default)
         {
-            return new ReplicationProtectionIntentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                location,
-                default);
+            return new ReplicationProtectionIntentData(properties, name, location, default);
         }
 
         /// <summary> Replication protection intent custom data details. </summary>
@@ -4529,23 +4480,13 @@ namespace Azure.ResourceManager.RecoveryServicesSiteRecovery.Models
         }
 
         /// <summary> Implements the Alert class. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Alert related data. </param>
+        /// <param name="name"> The name of the email notification configuration. </param>
         /// <param name="location"> Resource Location. </param>
         /// <returns> A new <see cref="RecoveryServicesSiteRecovery.SiteRecoveryAlertData"/> instance for mocking. </returns>
-        public static SiteRecoveryAlertData SiteRecoveryAlertData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SiteRecoveryAlertProperties properties = default, AzureLocation? location = default)
+        public static SiteRecoveryAlertData SiteRecoveryAlertData(SiteRecoveryAlertProperties properties = default, string name = default, AzureLocation? location = default)
         {
-            return new SiteRecoveryAlertData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                location,
-                default);
+            return new SiteRecoveryAlertData(properties, name, location, default);
         }
 
         /// <summary> The properties of an alert. </summary>
@@ -4581,21 +4522,12 @@ namespace Azure.ResourceManager.RecoveryServicesSiteRecovery.Models
         }
 
         /// <summary> Replication eligibility results response model. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Gets properties model for replication eligibility results API. </param>
+        /// <param name="name"></param>
         /// <returns> A new <see cref="RecoveryServicesSiteRecovery.ReplicationEligibilityResultData"/> instance for mocking. </returns>
-        public static ReplicationEligibilityResultData ReplicationEligibilityResultData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ReplicationEligibilityResultProperties properties = default)
+        public static ReplicationEligibilityResultData ReplicationEligibilityResultData(ReplicationEligibilityResultProperties properties = default, string name = default)
         {
-            return new ReplicationEligibilityResultData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ReplicationEligibilityResultData(properties, name, default);
         }
 
         /// <summary> Properties model for replication eligibility results API. </summary>
@@ -4638,23 +4570,13 @@ namespace Azure.ResourceManager.RecoveryServicesSiteRecovery.Models
         }
 
         /// <summary> Implements the Event class. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Event related data. </param>
+        /// <param name="name"> The name of the Azure Site Recovery event. </param>
         /// <param name="location"> Resource Location. </param>
         /// <returns> A new <see cref="RecoveryServicesSiteRecovery.SiteRecoveryEventData"/> instance for mocking. </returns>
-        public static SiteRecoveryEventData SiteRecoveryEventData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SiteRecoveryEventProperties properties = default, AzureLocation? location = default)
+        public static SiteRecoveryEventData SiteRecoveryEventData(SiteRecoveryEventProperties properties = default, string name = default, AzureLocation? location = default)
         {
-            return new SiteRecoveryEventData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                location,
-                default);
+            return new SiteRecoveryEventData(properties, name, location, default);
         }
 
         /// <summary> The properties of a monitoring event. </summary>
@@ -4886,23 +4808,13 @@ namespace Azure.ResourceManager.RecoveryServicesSiteRecovery.Models
         }
 
         /// <summary> Fabric definition. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Fabric related data. </param>
+        /// <param name="name"> Fabric name. </param>
         /// <param name="location"> Resource Location. </param>
         /// <returns> A new <see cref="RecoveryServicesSiteRecovery.SiteRecoveryFabricData"/> instance for mocking. </returns>
-        public static SiteRecoveryFabricData SiteRecoveryFabricData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SiteRecoveryFabricProperties properties = default, AzureLocation? location = default)
+        public static SiteRecoveryFabricData SiteRecoveryFabricData(SiteRecoveryFabricProperties properties = default, string name = default, AzureLocation? location = default)
         {
-            return new SiteRecoveryFabricData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                location,
-                default);
+            return new SiteRecoveryFabricData(properties, name, location, default);
         }
 
         /// <summary> Fabric properties. </summary>
@@ -5821,23 +5733,13 @@ namespace Azure.ResourceManager.RecoveryServicesSiteRecovery.Models
         }
 
         /// <summary> Logical network data model. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The Logical Network Properties. </param>
+        /// <param name="name"> Logical network name. </param>
         /// <param name="location"> Resource Location. </param>
         /// <returns> A new <see cref="RecoveryServicesSiteRecovery.SiteRecoveryLogicalNetworkData"/> instance for mocking. </returns>
-        public static SiteRecoveryLogicalNetworkData SiteRecoveryLogicalNetworkData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SiteRecoveryLogicalNetworkProperties properties = default, AzureLocation? location = default)
+        public static SiteRecoveryLogicalNetworkData SiteRecoveryLogicalNetworkData(SiteRecoveryLogicalNetworkProperties properties = default, string name = default, AzureLocation? location = default)
         {
-            return new SiteRecoveryLogicalNetworkData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                location,
-                default);
+            return new SiteRecoveryLogicalNetworkData(properties, name, location, default);
         }
 
         /// <summary> Logical Network Properties. </summary>
@@ -5852,23 +5754,13 @@ namespace Azure.ResourceManager.RecoveryServicesSiteRecovery.Models
         }
 
         /// <summary> Network model. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The Network Properties. </param>
+        /// <param name="name"> Primary network name. </param>
         /// <param name="location"> Resource Location. </param>
         /// <returns> A new <see cref="RecoveryServicesSiteRecovery.SiteRecoveryNetworkData"/> instance for mocking. </returns>
-        public static SiteRecoveryNetworkData SiteRecoveryNetworkData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SiteRecoveryNetworkProperties properties = default, AzureLocation? location = default)
+        public static SiteRecoveryNetworkData SiteRecoveryNetworkData(SiteRecoveryNetworkProperties properties = default, string name = default, AzureLocation? location = default)
         {
-            return new SiteRecoveryNetworkData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                location,
-                default);
+            return new SiteRecoveryNetworkData(properties, name, location, default);
         }
 
         /// <summary> Network Properties. </summary>
@@ -5897,23 +5789,13 @@ namespace Azure.ResourceManager.RecoveryServicesSiteRecovery.Models
         }
 
         /// <summary> Network Mapping model. Ideally it should have been possible to inherit this class from prev version in InheritedModels as long as there is no difference in structure or method signature. Since there were no base Models for certain fields and methods viz NetworkMappingProperties and Load with required return type, the class has been introduced in its entirety with references to base models to facilitate extensions in subsequent versions. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The Network Mapping Properties. </param>
+        /// <param name="name"> Network mapping name. </param>
         /// <param name="location"> Resource Location. </param>
         /// <returns> A new <see cref="RecoveryServicesSiteRecovery.SiteRecoveryNetworkMappingData"/> instance for mocking. </returns>
-        public static SiteRecoveryNetworkMappingData SiteRecoveryNetworkMappingData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SiteRecoveryNetworkMappingProperties properties = default, AzureLocation? location = default)
+        public static SiteRecoveryNetworkMappingData SiteRecoveryNetworkMappingData(SiteRecoveryNetworkMappingProperties properties = default, string name = default, AzureLocation? location = default)
         {
-            return new SiteRecoveryNetworkMappingData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                location,
-                default);
+            return new SiteRecoveryNetworkMappingData(properties, name, location, default);
         }
 
         /// <summary> Network Mapping Properties. </summary>
@@ -6079,23 +5961,13 @@ namespace Azure.ResourceManager.RecoveryServicesSiteRecovery.Models
         }
 
         /// <summary> Protection container details. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The custom data. </param>
+        /// <param name="name"> Protection container name. </param>
         /// <param name="location"> Resource Location. </param>
         /// <returns> A new <see cref="RecoveryServicesSiteRecovery.SiteRecoveryProtectionContainerData"/> instance for mocking. </returns>
-        public static SiteRecoveryProtectionContainerData SiteRecoveryProtectionContainerData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SiteRecoveryProtectionContainerProperties properties = default, AzureLocation? location = default)
+        public static SiteRecoveryProtectionContainerData SiteRecoveryProtectionContainerData(SiteRecoveryProtectionContainerProperties properties = default, string name = default, AzureLocation? location = default)
         {
-            return new SiteRecoveryProtectionContainerData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                location,
-                default);
+            return new SiteRecoveryProtectionContainerData(properties, name, location, default);
         }
 
         /// <param name="fabricFriendlyName"> Fabric friendly name. </param>
@@ -6317,23 +6189,13 @@ namespace Azure.ResourceManager.RecoveryServicesSiteRecovery.Models
         }
 
         /// <summary> Migration item. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The migration item properties. </param>
+        /// <param name="name"> Migration item name. </param>
         /// <param name="location"> Resource Location. </param>
         /// <returns> A new <see cref="RecoveryServicesSiteRecovery.SiteRecoveryMigrationItemData"/> instance for mocking. </returns>
-        public static SiteRecoveryMigrationItemData SiteRecoveryMigrationItemData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SiteRecoveryMigrationItemProperties properties = default, AzureLocation? location = default)
+        public static SiteRecoveryMigrationItemData SiteRecoveryMigrationItemData(SiteRecoveryMigrationItemProperties properties = default, string name = default, AzureLocation? location = default)
         {
-            return new SiteRecoveryMigrationItemData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                location,
-                default);
+            return new SiteRecoveryMigrationItemData(properties, name, location, default);
         }
 
         /// <summary> Migration item properties. </summary>
@@ -7155,23 +7017,13 @@ namespace Azure.ResourceManager.RecoveryServicesSiteRecovery.Models
         }
 
         /// <summary> Replication protected item. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The custom data. </param>
+        /// <param name="name"> Protectable item name. </param>
         /// <param name="location"> Resource Location. </param>
         /// <returns> A new <see cref="RecoveryServicesSiteRecovery.SiteRecoveryProtectableItemData"/> instance for mocking. </returns>
-        public static SiteRecoveryProtectableItemData SiteRecoveryProtectableItemData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SiteRecoveryProtectableItemProperties properties = default, AzureLocation? location = default)
+        public static SiteRecoveryProtectableItemData SiteRecoveryProtectableItemData(SiteRecoveryProtectableItemProperties properties = default, string name = default, AzureLocation? location = default)
         {
-            return new SiteRecoveryProtectableItemData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                location,
-                default);
+            return new SiteRecoveryProtectableItemData(properties, name, location, default);
         }
 
         /// <summary> Replication protected item custom data details. </summary>
@@ -7335,23 +7187,13 @@ namespace Azure.ResourceManager.RecoveryServicesSiteRecovery.Models
         }
 
         /// <summary> Protection container mapping object. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The custom data. </param>
+        /// <param name="name"> Protection Container mapping name. </param>
         /// <param name="location"> Resource Location. </param>
         /// <returns> A new <see cref="RecoveryServicesSiteRecovery.ProtectionContainerMappingData"/> instance for mocking. </returns>
-        public static ProtectionContainerMappingData ProtectionContainerMappingData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ProtectionContainerMappingProperties properties = default, AzureLocation? location = default)
+        public static ProtectionContainerMappingData ProtectionContainerMappingData(ProtectionContainerMappingProperties properties = default, string name = default, AzureLocation? location = default)
         {
-            return new ProtectionContainerMappingData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                location,
-                default);
+            return new ProtectionContainerMappingData(properties, name, location, default);
         }
 
         /// <summary> Protection container mapping properties. </summary>
@@ -7556,23 +7398,13 @@ namespace Azure.ResourceManager.RecoveryServicesSiteRecovery.Models
         }
 
         /// <summary> Provider details. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Provider properties. </param>
+        /// <param name="name"> Recovery services provider name. </param>
         /// <param name="location"> Resource Location. </param>
         /// <returns> A new <see cref="RecoveryServicesSiteRecovery.SiteRecoveryServicesProviderData"/> instance for mocking. </returns>
-        public static SiteRecoveryServicesProviderData SiteRecoveryServicesProviderData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SiteRecoveryServicesProviderProperties properties = default, AzureLocation? location = default)
+        public static SiteRecoveryServicesProviderData SiteRecoveryServicesProviderData(SiteRecoveryServicesProviderProperties properties = default, string name = default, AzureLocation? location = default)
         {
-            return new SiteRecoveryServicesProviderData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                location,
-                default);
+            return new SiteRecoveryServicesProviderData(properties, name, location, default);
         }
 
         /// <summary> Recovery services provider properties. </summary>
@@ -7654,42 +7486,22 @@ namespace Azure.ResourceManager.RecoveryServicesSiteRecovery.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="storageClassificationFriendlyName"> Friendly name of the Storage classification. </param>
+        /// <param name="name"> Storage classification name. </param>
         /// <param name="location"> Resource Location. </param>
         /// <returns> A new <see cref="RecoveryServicesSiteRecovery.StorageClassificationData"/> instance for mocking. </returns>
-        public static StorageClassificationData StorageClassificationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string storageClassificationFriendlyName = default, AzureLocation? location = default)
+        public static StorageClassificationData StorageClassificationData(string storageClassificationFriendlyName = default, string name = default, AzureLocation? location = default)
         {
-            return new StorageClassificationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                storageClassificationFriendlyName is null ? default : new StorageClassificationProperties(storageClassificationFriendlyName, default),
-                location,
-                default);
+            return new StorageClassificationData(storageClassificationFriendlyName is null ? default : new StorageClassificationProperties(storageClassificationFriendlyName, default), name, location, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="targetStorageClassificationId"> Target storage object Id. </param>
+        /// <param name="name"> Storage classification mapping name. </param>
         /// <param name="location"> Resource Location. </param>
         /// <returns> A new <see cref="RecoveryServicesSiteRecovery.StorageClassificationMappingData"/> instance for mocking. </returns>
-        public static StorageClassificationMappingData StorageClassificationMappingData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ResourceIdentifier targetStorageClassificationId = default, AzureLocation? location = default)
+        public static StorageClassificationMappingData StorageClassificationMappingData(ResourceIdentifier targetStorageClassificationId = default, string name = default, AzureLocation? location = default)
         {
-            return new StorageClassificationMappingData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                targetStorageClassificationId is null ? default : new StorageClassificationMappingProperties(targetStorageClassificationId, default),
-                location,
-                default);
+            return new StorageClassificationMappingData(targetStorageClassificationId is null ? default : new StorageClassificationMappingProperties(targetStorageClassificationId, default), name, location, default);
         }
 
         /// <param name="targetStorageClassificationId"> The ID of the storage object. </param>
@@ -7700,23 +7512,13 @@ namespace Azure.ResourceManager.RecoveryServicesSiteRecovery.Models
         }
 
         /// <summary> vCenter definition. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> VCenter related data. </param>
+        /// <param name="name"> vcenter name. </param>
         /// <param name="location"> Resource Location. </param>
         /// <returns> A new <see cref="RecoveryServicesSiteRecovery.SiteRecoveryVCenterData"/> instance for mocking. </returns>
-        public static SiteRecoveryVCenterData SiteRecoveryVCenterData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SiteRecoveryVCenterProperties properties = default, AzureLocation? location = default)
+        public static SiteRecoveryVCenterData SiteRecoveryVCenterData(SiteRecoveryVCenterProperties properties = default, string name = default, AzureLocation? location = default)
         {
-            return new SiteRecoveryVCenterData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                location,
-                default);
+            return new SiteRecoveryVCenterData(properties, name, location, default);
         }
 
         /// <summary> vCenter properties. </summary>
@@ -7804,23 +7606,13 @@ namespace Azure.ResourceManager.RecoveryServicesSiteRecovery.Models
         }
 
         /// <summary> Job details. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The custom data. </param>
+        /// <param name="name"> Job identifier. </param>
         /// <param name="location"> Resource Location. </param>
         /// <returns> A new <see cref="RecoveryServicesSiteRecovery.SiteRecoveryJobData"/> instance for mocking. </returns>
-        public static SiteRecoveryJobData SiteRecoveryJobData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SiteRecoveryJobProperties properties = default, AzureLocation? location = default)
+        public static SiteRecoveryJobData SiteRecoveryJobData(SiteRecoveryJobProperties properties = default, string name = default, AzureLocation? location = default)
         {
-            return new SiteRecoveryJobData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                location,
-                default);
+            return new SiteRecoveryJobData(properties, name, location, default);
         }
 
         /// <summary> Job custom data details. </summary>
@@ -8355,23 +8147,13 @@ namespace Azure.ResourceManager.RecoveryServicesSiteRecovery.Models
         }
 
         /// <summary> Protection profile details. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The custom data. </param>
+        /// <param name="name"> Replication policy name. </param>
         /// <param name="location"> Resource Location. </param>
         /// <returns> A new <see cref="RecoveryServicesSiteRecovery.SiteRecoveryPolicyData"/> instance for mocking. </returns>
-        public static SiteRecoveryPolicyData SiteRecoveryPolicyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SiteRecoveryPolicyProperties properties = default, AzureLocation? location = default)
+        public static SiteRecoveryPolicyData SiteRecoveryPolicyData(SiteRecoveryPolicyProperties properties = default, string name = default, AzureLocation? location = default)
         {
-            return new SiteRecoveryPolicyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                location,
-                default);
+            return new SiteRecoveryPolicyData(properties, name, location, default);
         }
 
         /// <summary> Protection profile custom data details. </summary>
@@ -8815,23 +8597,13 @@ namespace Azure.ResourceManager.RecoveryServicesSiteRecovery.Models
         }
 
         /// <summary> Recovery plan details. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The custom details. </param>
+        /// <param name="name"> Name of the recovery plan. </param>
         /// <param name="location"> Resource Location. </param>
         /// <returns> A new <see cref="RecoveryServicesSiteRecovery.SiteRecoveryRecoveryPlanData"/> instance for mocking. </returns>
-        public static SiteRecoveryRecoveryPlanData SiteRecoveryRecoveryPlanData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SiteRecoveryRecoveryPlanProperties properties = default, AzureLocation? location = default)
+        public static SiteRecoveryRecoveryPlanData SiteRecoveryRecoveryPlanData(SiteRecoveryRecoveryPlanProperties properties = default, string name = default, AzureLocation? location = default)
         {
-            return new SiteRecoveryRecoveryPlanData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                location,
-                default);
+            return new SiteRecoveryRecoveryPlanData(properties, name, location, default);
         }
 
         /// <summary> Recovery plan properties. </summary>
@@ -9199,23 +8971,13 @@ namespace Azure.ResourceManager.RecoveryServicesSiteRecovery.Models
         }
 
         /// <summary> Vault setting. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The vault setting properties. </param>
+        /// <param name="name"> Vault setting name. </param>
         /// <param name="location"> Resource Location. </param>
         /// <returns> A new <see cref="RecoveryServicesSiteRecovery.SiteRecoveryVaultSettingData"/> instance for mocking. </returns>
-        public static SiteRecoveryVaultSettingData SiteRecoveryVaultSettingData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SiteRecoveryVaultSettingProperties properties = default, AzureLocation? location = default)
+        public static SiteRecoveryVaultSettingData SiteRecoveryVaultSettingData(SiteRecoveryVaultSettingProperties properties = default, string name = default, AzureLocation? location = default)
         {
-            return new SiteRecoveryVaultSettingData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                location,
-                default);
+            return new SiteRecoveryVaultSettingData(properties, name, location, default);
         }
 
         /// <summary> Vault setting properties. </summary>
@@ -9448,6 +9210,340 @@ namespace Azure.ResourceManager.RecoveryServicesSiteRecovery.Models
                 affectedResourceSubtype,
                 (affectedResourceCorrelationIds ?? new ChangeTrackingList<string>()).ToList(),
                 default);
+        }
+
+        /// <summary> Recovery point for a migration item. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The migration recovery point name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Recovery point properties. </param>
+        /// <param name="location"> Resource Location. </param>
+        /// <returns> A new <see cref="RecoveryServicesSiteRecovery.MigrationRecoveryPointData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static MigrationRecoveryPointData MigrationRecoveryPointData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, MigrationRecoveryPointProperties properties, AzureLocation? location)
+        {
+            return new MigrationRecoveryPointData(properties, name, location, default);
+        }
+
+        /// <summary> Replication protected item. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Replication protected item name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The custom data. </param>
+        /// <param name="location"> Resource Location. </param>
+        /// <returns> A new <see cref="RecoveryServicesSiteRecovery.ReplicationProtectedItemData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ReplicationProtectedItemData ReplicationProtectedItemData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ReplicationProtectedItemProperties properties, AzureLocation? location)
+        {
+            return new ReplicationProtectedItemData(properties, name, location, default);
+        }
+
+        /// <summary> Recovery point. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The recovery point name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The recovery point properties. </param>
+        /// <param name="location"> Resource Location. </param>
+        /// <returns> A new <see cref="RecoveryServicesSiteRecovery.SiteRecoveryPointData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SiteRecoveryPointData SiteRecoveryPointData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SiteRecoveryPointProperties properties, AzureLocation? location)
+        {
+            return new SiteRecoveryPointData(properties, name, location, default);
+        }
+
+        /// <summary> Replication protection Cluster. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Replication protection cluster name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The custom data. </param>
+        /// <returns> A new <see cref="RecoveryServicesSiteRecovery.SiteRecoveryReplicationProtectionClusterData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SiteRecoveryReplicationProtectionClusterData SiteRecoveryReplicationProtectionClusterData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SiteRecoveryReplicationProtectionClusterProperties properties)
+        {
+            return new SiteRecoveryReplicationProtectionClusterData(properties, name, default);
+        }
+
+        /// <summary> Replication protection intent. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Replication protection intent name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The custom data. </param>
+        /// <param name="location"> Resource Location. </param>
+        /// <returns> A new <see cref="RecoveryServicesSiteRecovery.ReplicationProtectionIntentData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ReplicationProtectionIntentData ReplicationProtectionIntentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ReplicationProtectionIntentProperties properties, AzureLocation? location)
+        {
+            return new ReplicationProtectionIntentData(properties, name, location, default);
+        }
+
+        /// <summary> Implements the Alert class. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the email notification configuration. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Alert related data. </param>
+        /// <param name="location"> Resource Location. </param>
+        /// <returns> A new <see cref="RecoveryServicesSiteRecovery.SiteRecoveryAlertData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SiteRecoveryAlertData SiteRecoveryAlertData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SiteRecoveryAlertProperties properties, AzureLocation? location)
+        {
+            return new SiteRecoveryAlertData(properties, name, location, default);
+        }
+
+        /// <summary> Replication eligibility results response model. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Gets properties model for replication eligibility results API. </param>
+        /// <returns> A new <see cref="RecoveryServicesSiteRecovery.ReplicationEligibilityResultData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ReplicationEligibilityResultData ReplicationEligibilityResultData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ReplicationEligibilityResultProperties properties)
+        {
+            return new ReplicationEligibilityResultData(properties, name, default);
+        }
+
+        /// <summary> Implements the Event class. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the Azure Site Recovery event. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Event related data. </param>
+        /// <param name="location"> Resource Location. </param>
+        /// <returns> A new <see cref="RecoveryServicesSiteRecovery.SiteRecoveryEventData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SiteRecoveryEventData SiteRecoveryEventData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SiteRecoveryEventProperties properties, AzureLocation? location)
+        {
+            return new SiteRecoveryEventData(properties, name, location, default);
+        }
+
+        /// <summary> Fabric definition. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Fabric name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Fabric related data. </param>
+        /// <param name="location"> Resource Location. </param>
+        /// <returns> A new <see cref="RecoveryServicesSiteRecovery.SiteRecoveryFabricData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SiteRecoveryFabricData SiteRecoveryFabricData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SiteRecoveryFabricProperties properties, AzureLocation? location)
+        {
+            return new SiteRecoveryFabricData(properties, name, location, default);
+        }
+
+        /// <summary> Logical network data model. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Logical network name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The Logical Network Properties. </param>
+        /// <param name="location"> Resource Location. </param>
+        /// <returns> A new <see cref="RecoveryServicesSiteRecovery.SiteRecoveryLogicalNetworkData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SiteRecoveryLogicalNetworkData SiteRecoveryLogicalNetworkData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SiteRecoveryLogicalNetworkProperties properties, AzureLocation? location)
+        {
+            return new SiteRecoveryLogicalNetworkData(properties, name, location, default);
+        }
+
+        /// <summary> Network model. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Primary network name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The Network Properties. </param>
+        /// <param name="location"> Resource Location. </param>
+        /// <returns> A new <see cref="RecoveryServicesSiteRecovery.SiteRecoveryNetworkData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SiteRecoveryNetworkData SiteRecoveryNetworkData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SiteRecoveryNetworkProperties properties, AzureLocation? location)
+        {
+            return new SiteRecoveryNetworkData(properties, name, location, default);
+        }
+
+        /// <summary> Network Mapping model. Ideally it should have been possible to inherit this class from prev version in InheritedModels as long as there is no difference in structure or method signature. Since there were no base Models for certain fields and methods viz NetworkMappingProperties and Load with required return type, the class has been introduced in its entirety with references to base models to facilitate extensions in subsequent versions. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Network mapping name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The Network Mapping Properties. </param>
+        /// <param name="location"> Resource Location. </param>
+        /// <returns> A new <see cref="RecoveryServicesSiteRecovery.SiteRecoveryNetworkMappingData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SiteRecoveryNetworkMappingData SiteRecoveryNetworkMappingData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SiteRecoveryNetworkMappingProperties properties, AzureLocation? location)
+        {
+            return new SiteRecoveryNetworkMappingData(properties, name, location, default);
+        }
+
+        /// <summary> Protection container details. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Protection container name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The custom data. </param>
+        /// <param name="location"> Resource Location. </param>
+        /// <returns> A new <see cref="RecoveryServicesSiteRecovery.SiteRecoveryProtectionContainerData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SiteRecoveryProtectionContainerData SiteRecoveryProtectionContainerData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SiteRecoveryProtectionContainerProperties properties, AzureLocation? location)
+        {
+            return new SiteRecoveryProtectionContainerData(properties, name, location, default);
+        }
+
+        /// <summary> Migration item. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Migration item name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The migration item properties. </param>
+        /// <param name="location"> Resource Location. </param>
+        /// <returns> A new <see cref="RecoveryServicesSiteRecovery.SiteRecoveryMigrationItemData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SiteRecoveryMigrationItemData SiteRecoveryMigrationItemData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SiteRecoveryMigrationItemProperties properties, AzureLocation? location)
+        {
+            return new SiteRecoveryMigrationItemData(properties, name, location, default);
+        }
+
+        /// <summary> Replication protected item. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Protectable item name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The custom data. </param>
+        /// <param name="location"> Resource Location. </param>
+        /// <returns> A new <see cref="RecoveryServicesSiteRecovery.SiteRecoveryProtectableItemData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SiteRecoveryProtectableItemData SiteRecoveryProtectableItemData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SiteRecoveryProtectableItemProperties properties, AzureLocation? location)
+        {
+            return new SiteRecoveryProtectableItemData(properties, name, location, default);
+        }
+
+        /// <summary> Protection container mapping object. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Protection Container mapping name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The custom data. </param>
+        /// <param name="location"> Resource Location. </param>
+        /// <returns> A new <see cref="RecoveryServicesSiteRecovery.ProtectionContainerMappingData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ProtectionContainerMappingData ProtectionContainerMappingData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ProtectionContainerMappingProperties properties, AzureLocation? location)
+        {
+            return new ProtectionContainerMappingData(properties, name, location, default);
+        }
+
+        /// <summary> Provider details. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Recovery services provider name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Provider properties. </param>
+        /// <param name="location"> Resource Location. </param>
+        /// <returns> A new <see cref="RecoveryServicesSiteRecovery.SiteRecoveryServicesProviderData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SiteRecoveryServicesProviderData SiteRecoveryServicesProviderData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SiteRecoveryServicesProviderProperties properties, AzureLocation? location)
+        {
+            return new SiteRecoveryServicesProviderData(properties, name, location, default);
+        }
+
+        /// <summary> Storage object definition. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Storage classification name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="storageClassificationFriendlyName"> Friendly name of the Storage classification. </param>
+        /// <param name="location"> Resource Location. </param>
+        /// <returns> A new <see cref="RecoveryServicesSiteRecovery.StorageClassificationData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static StorageClassificationData StorageClassificationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string storageClassificationFriendlyName, AzureLocation? location)
+        {
+            return new StorageClassificationData(storageClassificationFriendlyName is null ? default : new StorageClassificationProperties(storageClassificationFriendlyName, default), name, location, default);
+        }
+
+        /// <summary> Storage mapping object. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Storage classification mapping name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="targetStorageClassificationId"> Target storage object Id. </param>
+        /// <param name="location"> Resource Location. </param>
+        /// <returns> A new <see cref="RecoveryServicesSiteRecovery.StorageClassificationMappingData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static StorageClassificationMappingData StorageClassificationMappingData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ResourceIdentifier targetStorageClassificationId, AzureLocation? location)
+        {
+            return new StorageClassificationMappingData(targetStorageClassificationId is null ? default : new StorageClassificationMappingProperties(targetStorageClassificationId, default), name, location, default);
+        }
+
+        /// <summary> vCenter definition. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> vcenter name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> VCenter related data. </param>
+        /// <param name="location"> Resource Location. </param>
+        /// <returns> A new <see cref="RecoveryServicesSiteRecovery.SiteRecoveryVCenterData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SiteRecoveryVCenterData SiteRecoveryVCenterData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SiteRecoveryVCenterProperties properties, AzureLocation? location)
+        {
+            return new SiteRecoveryVCenterData(properties, name, location, default);
+        }
+
+        /// <summary> Job details. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Job identifier. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The custom data. </param>
+        /// <param name="location"> Resource Location. </param>
+        /// <returns> A new <see cref="RecoveryServicesSiteRecovery.SiteRecoveryJobData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SiteRecoveryJobData SiteRecoveryJobData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SiteRecoveryJobProperties properties, AzureLocation? location)
+        {
+            return new SiteRecoveryJobData(properties, name, location, default);
+        }
+
+        /// <summary> Protection profile details. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Replication policy name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The custom data. </param>
+        /// <param name="location"> Resource Location. </param>
+        /// <returns> A new <see cref="RecoveryServicesSiteRecovery.SiteRecoveryPolicyData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SiteRecoveryPolicyData SiteRecoveryPolicyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SiteRecoveryPolicyProperties properties, AzureLocation? location)
+        {
+            return new SiteRecoveryPolicyData(properties, name, location, default);
+        }
+
+        /// <summary> Recovery plan details. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the recovery plan. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The custom details. </param>
+        /// <param name="location"> Resource Location. </param>
+        /// <returns> A new <see cref="RecoveryServicesSiteRecovery.SiteRecoveryRecoveryPlanData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SiteRecoveryRecoveryPlanData SiteRecoveryRecoveryPlanData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SiteRecoveryRecoveryPlanProperties properties, AzureLocation? location)
+        {
+            return new SiteRecoveryRecoveryPlanData(properties, name, location, default);
+        }
+
+        /// <summary> Vault setting. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Vault setting name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The vault setting properties. </param>
+        /// <param name="location"> Resource Location. </param>
+        /// <returns> A new <see cref="RecoveryServicesSiteRecovery.SiteRecoveryVaultSettingData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SiteRecoveryVaultSettingData SiteRecoveryVaultSettingData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SiteRecoveryVaultSettingProperties properties, AzureLocation? location)
+        {
+            return new SiteRecoveryVaultSettingData(properties, name, location, default);
         }
 
         /// <summary> A2A protected managed disk details. </summary>
