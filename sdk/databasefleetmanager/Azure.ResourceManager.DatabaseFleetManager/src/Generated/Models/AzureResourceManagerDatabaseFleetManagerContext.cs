@@ -7,7 +7,6 @@
 
 using System.ClientModel.Primitives;
 using Azure.ResourceManager.DatabaseFleetManager.Models;
-using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.DatabaseFleetManager
 {
@@ -39,7 +38,6 @@ namespace Azure.ResourceManager.DatabaseFleetManager
     [ModelReaderWriterBuildable(typeof(FleetTierProperties))]
     [ModelReaderWriterBuildable(typeof(FleetTierResource))]
     [ModelReaderWriterBuildable(typeof(RegisterServerContent))]
-    [ModelReaderWriterBuildable(typeof(SystemData))]
     public partial class AzureResourceManagerDatabaseFleetManagerContext : ModelReaderWriterContext
     {
     }

@@ -216,24 +216,15 @@ namespace Azure.ResourceManager.CosmosDB.Models
             return new CosmosDBVirtualNetworkRule(id, ignoreMissingVnetServiceEndpoint, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="connectionState"> Connection State of the Private Endpoint Connection. </param>
         /// <param name="groupId"> Group id of the private endpoint. </param>
         /// <param name="provisioningState"> Provisioning state of the private endpoint. </param>
         /// <param name="privateEndpointId"> Resource id of the private endpoint. </param>
+        /// <param name="name"> The name of the private endpoint connection. </param>
         /// <returns> A new <see cref="CosmosDB.CosmosDBPrivateEndpointConnectionData"/> instance for mocking. </returns>
-        public static CosmosDBPrivateEndpointConnectionData CosmosDBPrivateEndpointConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, CosmosDBPrivateLinkServiceConnectionStateProperty connectionState = default, string groupId = default, string provisioningState = default, ResourceIdentifier privateEndpointId = default)
+        public static CosmosDBPrivateEndpointConnectionData CosmosDBPrivateEndpointConnectionData(CosmosDBPrivateLinkServiceConnectionStateProperty connectionState = default, string groupId = default, string provisioningState = default, ResourceIdentifier privateEndpointId = default, string name = default)
         {
-            return new CosmosDBPrivateEndpointConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                privateEndpointId is null && connectionState is null && groupId is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpointProperty(privateEndpointId, default), connectionState, groupId, provisioningState, default),
-                default);
+            return new CosmosDBPrivateEndpointConnectionData(privateEndpointId is null && connectionState is null && groupId is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpointProperty(privateEndpointId, default), connectionState, groupId, provisioningState, default), name, default);
         }
 
         /// <summary> Connection State of the Private Endpoint Connection. </summary>
@@ -803,21 +794,12 @@ namespace Azure.ResourceManager.CosmosDB.Models
         }
 
         /// <summary> A Cosmos DB Copy Job. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The properties of a Copy Job. </param>
+        /// <param name="name"> Name of the Copy Job. </param>
         /// <returns> A new <see cref="CosmosDB.CosmosDBCopyJobData"/> instance for mocking. </returns>
-        public static CosmosDBCopyJobData CosmosDBCopyJobData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, CosmosDBCopyJobProperties properties = default)
+        public static CosmosDBCopyJobData CosmosDBCopyJobData(CosmosDBCopyJobProperties properties = default, string name = default)
         {
-            return new CosmosDBCopyJobData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new CosmosDBCopyJobData(properties, name, default);
         }
 
         /// <param name="jobProperties"> Job Properties. </param>
@@ -1459,21 +1441,12 @@ namespace Azure.ResourceManager.CosmosDB.Models
             return new RedistributeThroughputPropertiesResource(throughputPolicy, (targetPhysicalPartitionThroughputInfo ?? new ChangeTrackingList<CosmosDBPhysicalPartitionThroughputInfo>()).ToList(), (sourcePhysicalPartitionThroughputInfo ?? new ChangeTrackingList<CosmosDBPhysicalPartitionThroughputInfo>()).ToList(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="resource"> Gets or sets the Resource. </param>
+        /// <param name="name"> Cosmos DB ClientEncryptionKey name. </param>
         /// <returns> A new <see cref="CosmosDB.CosmosDBSqlClientEncryptionKeyData"/> instance for mocking. </returns>
-        public static CosmosDBSqlClientEncryptionKeyData CosmosDBSqlClientEncryptionKeyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, CosmosDBSqlClientEncryptionKeyProperties resource = default)
+        public static CosmosDBSqlClientEncryptionKeyData CosmosDBSqlClientEncryptionKeyData(CosmosDBSqlClientEncryptionKeyProperties resource = default, string name = default)
         {
-            return new CosmosDBSqlClientEncryptionKeyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                resource is null ? default : new ClientEncryptionKeyGetProperties(resource, default),
-                default);
+            return new CosmosDBSqlClientEncryptionKeyData(resource is null ? default : new ClientEncryptionKeyGetProperties(resource, default), name, default);
         }
 
         /// <param name="id"> Name of the ClientEncryptionKey. </param>
@@ -2179,24 +2152,15 @@ namespace Azure.ResourceManager.CosmosDB.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="roleName"> A user-friendly name for the Role Definition. Must be unique for the database account. </param>
         /// <param name="roleDefinitionType"> Indicates whether the Role Definition was built-in or user created. </param>
         /// <param name="assignableScopes"> A set of fully qualified Scopes at or below which Role Assignments may be created using this Role Definition. This will allow application of this Role Definition on the entire database account or any underlying Database / Collection. Must have at least one element. Scopes higher than Database account are not enforceable as assignable Scopes. Note that resources referenced in assignable Scopes need not exist. </param>
         /// <param name="permissions"> The set of operations allowed through this Role Definition. </param>
+        /// <param name="name"> The GUID for the Role Definition. </param>
         /// <returns> A new <see cref="CosmosDB.CosmosDBSqlRoleDefinitionData"/> instance for mocking. </returns>
-        public static CosmosDBSqlRoleDefinitionData CosmosDBSqlRoleDefinitionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string roleName = default, CosmosDBSqlRoleDefinitionType? roleDefinitionType = default, IEnumerable<string> assignableScopes = default, IEnumerable<CosmosDBSqlRolePermission> permissions = default)
+        public static CosmosDBSqlRoleDefinitionData CosmosDBSqlRoleDefinitionData(string roleName = default, CosmosDBSqlRoleDefinitionType? roleDefinitionType = default, IEnumerable<string> assignableScopes = default, IEnumerable<CosmosDBSqlRolePermission> permissions = default, string name = default)
         {
-            return new CosmosDBSqlRoleDefinitionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                roleName is null && roleDefinitionType is null && assignableScopes is null && permissions is null ? default : new SqlRoleDefinitionResource(roleName, roleDefinitionType, (assignableScopes ?? new ChangeTrackingList<string>()).ToList(), (permissions ?? new ChangeTrackingList<CosmosDBSqlRolePermission>()).ToList(), default),
-                default);
+            return new CosmosDBSqlRoleDefinitionData(roleName is null && roleDefinitionType is null && assignableScopes is null && permissions is null ? default : new SqlRoleDefinitionResource(roleName, roleDefinitionType, (assignableScopes ?? new ChangeTrackingList<string>()).ToList(), (permissions ?? new ChangeTrackingList<CosmosDBSqlRolePermission>()).ToList(), default), name, default);
         }
 
         /// <summary> The set of data plane operations permitted through this Role Definition. </summary>
@@ -2222,23 +2186,14 @@ namespace Azure.ResourceManager.CosmosDB.Models
             return new CosmosDBSqlRoleDefinitionCreateOrUpdateContent(roleName is null && roleDefinitionType is null && assignableScopes is null && permissions is null ? default : new SqlRoleDefinitionResource(roleName, roleDefinitionType, (assignableScopes ?? new ChangeTrackingList<string>()).ToList(), (permissions ?? new ChangeTrackingList<CosmosDBSqlRolePermission>()).ToList(), default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="roleDefinitionId"> The unique identifier for the associated Role Definition. </param>
         /// <param name="scope"> The data plane resource path for which access is being granted through this Role Assignment. </param>
         /// <param name="principalId"> The unique identifier for the associated AAD principal in the AAD graph to which access is being granted through this Role Assignment. Tenant ID for the principal is inferred using the tenant associated with the subscription. </param>
+        /// <param name="name"> The GUID for the Role Assignment. </param>
         /// <returns> A new <see cref="CosmosDB.CosmosDBSqlRoleAssignmentData"/> instance for mocking. </returns>
-        public static CosmosDBSqlRoleAssignmentData CosmosDBSqlRoleAssignmentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ResourceIdentifier roleDefinitionId = default, string scope = default, Guid? principalId = default)
+        public static CosmosDBSqlRoleAssignmentData CosmosDBSqlRoleAssignmentData(ResourceIdentifier roleDefinitionId = default, string scope = default, Guid? principalId = default, string name = default)
         {
-            return new CosmosDBSqlRoleAssignmentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                roleDefinitionId is null && scope is null && principalId is null ? default : new SqlRoleAssignmentResource(roleDefinitionId, scope, principalId, default),
-                default);
+            return new CosmosDBSqlRoleAssignmentData(roleDefinitionId is null && scope is null && principalId is null ? default : new SqlRoleAssignmentResource(roleDefinitionId, scope, principalId, default), name, default);
         }
 
         /// <param name="roleDefinitionId"> The unique identifier for the associated Role Definition. </param>
@@ -2463,31 +2418,22 @@ namespace Azure.ResourceManager.CosmosDB.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="roleName"> A user-friendly name for the Role Definition. Must be unique for the database account. </param>
         /// <param name="roleDefinitionType"> Indicates whether the Role Definition was built-in or user created. </param>
         /// <param name="databaseName"> The database name for which access is being granted for this Role Definition. </param>
         /// <param name="privileges"> A set of privileges contained by the Role Definition. This will allow application of this Role Definition on the entire database account or any underlying Database / Collection. Scopes higher than Database are not enforceable as privilege. </param>
         /// <param name="roles"> The set of roles inherited by this Role Definition. </param>
+        /// <param name="name"> The ID for the Role Definition {dbName.roleName}. </param>
         /// <returns> A new <see cref="CosmosDB.MongoDBRoleDefinitionData"/> instance for mocking. </returns>
-        public static MongoDBRoleDefinitionData MongoDBRoleDefinitionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string roleName = default, MongoDBRoleDefinitionType? roleDefinitionType = default, string databaseName = default, IEnumerable<MongoDBPrivilege> privileges = default, IEnumerable<MongoDBRole> roles = default)
+        public static MongoDBRoleDefinitionData MongoDBRoleDefinitionData(string roleName = default, MongoDBRoleDefinitionType? roleDefinitionType = default, string databaseName = default, IEnumerable<MongoDBPrivilege> privileges = default, IEnumerable<MongoDBRole> roles = default, string name = default)
         {
-            return new MongoDBRoleDefinitionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                roleName is null && roleDefinitionType is null && databaseName is null && privileges is null && roles is null ? default : new MongoRoleDefinitionResource(
-                    roleName,
-                    roleDefinitionType,
-                    databaseName,
-                    (privileges ?? new ChangeTrackingList<MongoDBPrivilege>()).ToList(),
-                    (roles ?? new ChangeTrackingList<MongoDBRole>()).ToList(),
-                    default),
-                default);
+            return new MongoDBRoleDefinitionData(roleName is null && roleDefinitionType is null && databaseName is null && privileges is null && roles is null ? default : new MongoRoleDefinitionResource(
+                roleName,
+                roleDefinitionType,
+                databaseName,
+                (privileges ?? new ChangeTrackingList<MongoDBPrivilege>()).ToList(),
+                (roles ?? new ChangeTrackingList<MongoDBRole>()).ToList(),
+                default), name, default);
         }
 
         /// <summary> The set of data plane operations permitted through this Role Definition. </summary>
@@ -2536,33 +2482,24 @@ namespace Azure.ResourceManager.CosmosDB.Models
                 default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="userName"> The user name for User Definition. </param>
         /// <param name="password"> The password for User Definition. Response does not contain user password. </param>
         /// <param name="databaseName"> The database name for which access is being granted for this User Definition. </param>
         /// <param name="customData"> A custom definition for the USer Definition. </param>
         /// <param name="roles"> The set of roles inherited by the User Definition. </param>
         /// <param name="mechanisms"> The Mongo Auth mechanism. For now, we only support auth mechanism SCRAM-SHA-256. </param>
+        /// <param name="name"> The ID for the User Definition {dbName.userName}. </param>
         /// <returns> A new <see cref="CosmosDB.MongoDBUserDefinitionData"/> instance for mocking. </returns>
-        public static MongoDBUserDefinitionData MongoDBUserDefinitionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string userName = default, string password = default, string databaseName = default, string customData = default, IEnumerable<MongoDBRole> roles = default, string mechanisms = default)
+        public static MongoDBUserDefinitionData MongoDBUserDefinitionData(string userName = default, string password = default, string databaseName = default, string customData = default, IEnumerable<MongoDBRole> roles = default, string mechanisms = default, string name = default)
         {
-            return new MongoDBUserDefinitionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                userName is null && password is null && databaseName is null && customData is null && roles is null && mechanisms is null ? default : new MongoUserDefinitionResource(
-                    userName,
-                    password,
-                    databaseName,
-                    customData,
-                    (roles ?? new ChangeTrackingList<MongoDBRole>()).ToList(),
-                    mechanisms,
-                    default),
-                default);
+            return new MongoDBUserDefinitionData(userName is null && password is null && databaseName is null && customData is null && roles is null && mechanisms is null ? default : new MongoUserDefinitionResource(
+                userName,
+                password,
+                databaseName,
+                customData,
+                (roles ?? new ChangeTrackingList<MongoDBRole>()).ToList(),
+                mechanisms,
+                default), name, default);
         }
 
         /// <param name="userName"> The user name for User Definition. </param>
@@ -2671,51 +2608,33 @@ namespace Azure.ResourceManager.CosmosDB.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="pathId"> The path id for the Role Definition. </param>
         /// <param name="roleName"> A user-friendly name for the Role Definition. Must be unique for the database account. </param>
         /// <param name="roleDefinitionType"> Indicates whether the Role Definition was built-in or user created. </param>
         /// <param name="assignableScopes"> A set of fully qualified Scopes at or below which Table Role Assignments may be created using this Role Definition. This will allow application of this Role Definition on the entire database account or any underlying Database / Collection. Must have at least one element. Scopes higher than Database account are not enforceable as assignable Scopes. Note that resources referenced in assignable Scopes need not exist. </param>
         /// <param name="permissions"> The set of operations allowed through this Role Definition. </param>
+        /// <param name="name"> The GUID for the Role Definition. </param>
         /// <returns> A new <see cref="CosmosDB.CosmosDBTableRoleDefinitionData"/> instance for mocking. </returns>
-        public static CosmosDBTableRoleDefinitionData CosmosDBTableRoleDefinitionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string pathId = default, string roleName = default, CosmosDBSqlRoleDefinitionType? roleDefinitionType = default, IEnumerable<string> assignableScopes = default, IEnumerable<CosmosDBSqlRolePermission> permissions = default)
+        public static CosmosDBTableRoleDefinitionData CosmosDBTableRoleDefinitionData(string pathId = default, string roleName = default, CosmosDBSqlRoleDefinitionType? roleDefinitionType = default, IEnumerable<string> assignableScopes = default, IEnumerable<CosmosDBSqlRolePermission> permissions = default, string name = default)
         {
-            return new CosmosDBTableRoleDefinitionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                pathId is null && roleName is null && roleDefinitionType is null && assignableScopes is null && permissions is null ? default : new TableRoleDefinitionResourceProperties(
-                    pathId,
-                    roleName,
-                    roleDefinitionType,
-                    (assignableScopes ?? new ChangeTrackingList<string>()).ToList(),
-                    (permissions ?? new ChangeTrackingList<CosmosDBSqlRolePermission>()).ToList(),
-                    default),
-                default);
+            return new CosmosDBTableRoleDefinitionData(pathId is null && roleName is null && roleDefinitionType is null && assignableScopes is null && permissions is null ? default : new TableRoleDefinitionResourceProperties(
+                pathId,
+                roleName,
+                roleDefinitionType,
+                (assignableScopes ?? new ChangeTrackingList<string>()).ToList(),
+                (permissions ?? new ChangeTrackingList<CosmosDBSqlRolePermission>()).ToList(),
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="roleDefinitionId"> The unique identifier for the associated Role Definition. </param>
         /// <param name="scope"> The data plane resource path for which access is being granted through this Table Role Assignment. </param>
         /// <param name="principalId"> The unique identifier for the associated AAD principal in the AAD graph to which access is being granted through this Table Role Assignment. Tenant ID for the principal is inferred using the tenant associated with the subscription. </param>
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
+        /// <param name="name"> The GUID for the Role Assignment. </param>
         /// <returns> A new <see cref="CosmosDB.CosmosDBTableRoleAssignmentData"/> instance for mocking. </returns>
-        public static CosmosDBTableRoleAssignmentData CosmosDBTableRoleAssignmentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ResourceIdentifier roleDefinitionId = default, ResourceIdentifier scope = default, string principalId = default, string provisioningState = default)
+        public static CosmosDBTableRoleAssignmentData CosmosDBTableRoleAssignmentData(ResourceIdentifier roleDefinitionId = default, ResourceIdentifier scope = default, string principalId = default, string provisioningState = default, string name = default)
         {
-            return new CosmosDBTableRoleAssignmentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                roleDefinitionId is null && scope is null && principalId is null && provisioningState is null ? default : new TableRoleAssignmentResourceProperties(roleDefinitionId, scope, principalId, provisioningState, default),
-                default);
+            return new CosmosDBTableRoleAssignmentData(roleDefinitionId is null && scope is null && principalId is null && provisioningState is null ? default : new TableRoleAssignmentResourceProperties(roleDefinitionId, scope, principalId, provisioningState, default), name, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -3009,51 +2928,33 @@ namespace Azure.ResourceManager.CosmosDB.Models
                 resource is null && options is null ? default : new CassandraViewCreateUpdateProperties(resource, options, default));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="roleDefinitionId"> The path id for the Role Definition. </param>
         /// <param name="roleName"> A user-friendly name for the Role Definition. Must be unique for the database account. </param>
         /// <param name="type"> Indicates whether the Role Definition was built-in or user created. </param>
         /// <param name="assignableScopes"> A set of fully qualified Scopes at or below which Cassandra Role Assignments may be created using this Role Definition. This will allow application of this Role Definition on the entire database account or any underlying Database / Collection. Must have at least one element. Scopes higher than Database account are not enforceable as assignable Scopes. Note that resources referenced in assignable Scopes need not exist. </param>
         /// <param name="permissions"> The set of operations allowed through this Role Definition. </param>
+        /// <param name="name"> The GUID for the Role Definition. </param>
         /// <returns> A new <see cref="CosmosDB.CassandraRoleDefinitionData"/> instance for mocking. </returns>
-        public static CassandraRoleDefinitionData CassandraRoleDefinitionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string roleDefinitionId = default, string roleName = default, CosmosDBSqlRoleDefinitionType? @type = default, IEnumerable<string> assignableScopes = default, IEnumerable<CosmosDBSqlRolePermission> permissions = default)
+        public static CassandraRoleDefinitionData CassandraRoleDefinitionData(string roleDefinitionId = default, string roleName = default, CosmosDBSqlRoleDefinitionType? @type = default, IEnumerable<string> assignableScopes = default, IEnumerable<CosmosDBSqlRolePermission> permissions = default, string name = default)
         {
-            return new CassandraRoleDefinitionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                roleDefinitionId is null && roleName is null && @type is null && assignableScopes is null && permissions is null ? default : new CassandraRoleDefinitionResourceProperties(
-                    roleDefinitionId,
-                    roleName,
-                    @type,
-                    (assignableScopes ?? new ChangeTrackingList<string>()).ToList(),
-                    (permissions ?? new ChangeTrackingList<CosmosDBSqlRolePermission>()).ToList(),
-                    default),
-                default);
+            return new CassandraRoleDefinitionData(roleDefinitionId is null && roleName is null && @type is null && assignableScopes is null && permissions is null ? default : new CassandraRoleDefinitionResourceProperties(
+                roleDefinitionId,
+                roleName,
+                @type,
+                (assignableScopes ?? new ChangeTrackingList<string>()).ToList(),
+                (permissions ?? new ChangeTrackingList<CosmosDBSqlRolePermission>()).ToList(),
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="roleDefinitionId"> The unique identifier for the associated Role Definition. </param>
         /// <param name="scope"> The data plane resource path for which access is being granted through this Cassandra Role Assignment. </param>
         /// <param name="principalId"> The unique identifier for the associated AAD principal in the AAD graph to which access is being granted through this Cassandra Role Assignment. Tenant ID for the principal is inferred using the tenant associated with the subscription. </param>
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
+        /// <param name="name"> The GUID for the Role Assignment. </param>
         /// <returns> A new <see cref="CosmosDB.CassandraRoleAssignmentData"/> instance for mocking. </returns>
-        public static CassandraRoleAssignmentData CassandraRoleAssignmentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string roleDefinitionId = default, string scope = default, string principalId = default, string provisioningState = default)
+        public static CassandraRoleAssignmentData CassandraRoleAssignmentData(string roleDefinitionId = default, string scope = default, string principalId = default, string provisioningState = default, string name = default)
         {
-            return new CassandraRoleAssignmentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                roleDefinitionId is null && scope is null && principalId is null && provisioningState is null ? default : new CassandraRoleAssignmentResourceProperties(roleDefinitionId, scope, principalId, provisioningState, default),
-                default);
+            return new CassandraRoleAssignmentData(roleDefinitionId is null && scope is null && principalId is null && provisioningState is null ? default : new CassandraRoleAssignmentResourceProperties(roleDefinitionId, scope, principalId, provisioningState, default), name, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -3257,57 +3158,35 @@ namespace Azure.ResourceManager.CosmosDB.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="roleDefinitionId"> The path id for the Role Definition. </param>
         /// <param name="roleName"> A user-friendly name for the Role Definition. Must be unique for the database account. </param>
         /// <param name="type"> Indicates whether the Role Definition was built-in or user created. </param>
         /// <param name="assignableScopes"> A set of fully qualified Scopes at or below which Gremlin Role Assignments may be created using this Role Definition. This will allow application of this Role Definition on the entire database account or any underlying Database / Collection. Must have at least one element. Scopes higher than Database account are not enforceable as assignable Scopes. Note that resources referenced in assignable Scopes need not exist. </param>
         /// <param name="permissions"> The set of operations allowed through this Role Definition. </param>
+        /// <param name="name"> The GUID for the Role Definition. </param>
         /// <returns> A new <see cref="CosmosDB.GremlinRoleDefinitionData"/> instance for mocking. </returns>
-        public static GremlinRoleDefinitionData GremlinRoleDefinitionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string roleDefinitionId = default, string roleName = default, CosmosDBSqlRoleDefinitionType? @type = default, IEnumerable<string> assignableScopes = default, IEnumerable<CosmosDBSqlRolePermission> permissions = default)
+        public static GremlinRoleDefinitionData GremlinRoleDefinitionData(string roleDefinitionId = default, string roleName = default, CosmosDBSqlRoleDefinitionType? @type = default, IEnumerable<string> assignableScopes = default, IEnumerable<CosmosDBSqlRolePermission> permissions = default, string name = default)
         {
-            return new GremlinRoleDefinitionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                roleDefinitionId is null && roleName is null && @type is null && assignableScopes is null && permissions is null ? default : new GremlinRoleDefinitionResourceProperties(
-                    roleDefinitionId,
-                    roleName,
-                    @type,
-                    (assignableScopes ?? new ChangeTrackingList<string>()).ToList(),
-                    (permissions ?? new ChangeTrackingList<CosmosDBSqlRolePermission>()).ToList(),
-                    default),
-                default);
+            return new GremlinRoleDefinitionData(roleDefinitionId is null && roleName is null && @type is null && assignableScopes is null && permissions is null ? default : new GremlinRoleDefinitionResourceProperties(
+                roleDefinitionId,
+                roleName,
+                @type,
+                (assignableScopes ?? new ChangeTrackingList<string>()).ToList(),
+                (permissions ?? new ChangeTrackingList<CosmosDBSqlRolePermission>()).ToList(),
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="roleDefinitionId"> The unique identifier for the associated Role Definition. </param>
         /// <param name="scope"> The data plane resource path for which access is being granted through this Gremlin Role Assignment. </param>
         /// <param name="principalId"> The unique identifier for the associated AAD principal in the AAD graph to which access is being granted through this Gremlin Role Assignment. Tenant ID for the principal is inferred using the tenant associated with the subscription. </param>
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
+        /// <param name="name"> The GUID for the Role Assignment. </param>
         /// <returns> A new <see cref="CosmosDB.GremlinRoleAssignmentData"/> instance for mocking. </returns>
-        public static GremlinRoleAssignmentData GremlinRoleAssignmentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string roleDefinitionId = default, string scope = default, string principalId = default, string provisioningState = default)
+        public static GremlinRoleAssignmentData GremlinRoleAssignmentData(string roleDefinitionId = default, string scope = default, string principalId = default, string provisioningState = default, string name = default)
         {
-            return new GremlinRoleAssignmentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                roleDefinitionId is null && scope is null && principalId is null && provisioningState is null ? default : new GremlinRoleAssignmentResourceProperties(roleDefinitionId, scope, principalId, provisioningState, default),
-                default);
+            return new GremlinRoleAssignmentData(roleDefinitionId is null && scope is null && principalId is null && provisioningState is null ? default : new GremlinRoleAssignmentResourceProperties(roleDefinitionId, scope, principalId, provisioningState, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="jobName"> Job Name. </param>
         /// <param name="source"> Source DataStore details. </param>
         /// <param name="destination"> Destination DataStore details. </param>
@@ -3319,28 +3198,23 @@ namespace Azure.ResourceManager.CosmosDB.Models
         /// <param name="error"> Error response for Faulted job. </param>
         /// <param name="duration"> Total Duration of Job. </param>
         /// <param name="mode"> Mode of job execution. </param>
+        /// <param name="name"> Name of the Data Transfer Job. </param>
         /// <returns> A new <see cref="CosmosDB.DataTransferJobData"/> instance for mocking. </returns>
-        public static DataTransferJobData DataTransferJobData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string jobName = default, DataTransferDataSourceSink source = default, DataTransferDataSourceSink destination = default, string status = default, long? processedCount = default, long? totalCount = default, DateTimeOffset? lastUpdatedUtcOn = default, int? workerCount = default, CosmosDBErrorResult error = default, string duration = default, DataTransferJobMode? mode = default)
+        public static DataTransferJobData DataTransferJobData(string jobName = default, DataTransferDataSourceSink source = default, DataTransferDataSourceSink destination = default, string status = default, long? processedCount = default, long? totalCount = default, DateTimeOffset? lastUpdatedUtcOn = default, int? workerCount = default, CosmosDBErrorResult error = default, string duration = default, DataTransferJobMode? mode = default, string name = default)
         {
-            return new DataTransferJobData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                jobName is null && source is null && destination is null && status is null && processedCount is null && totalCount is null && lastUpdatedUtcOn is null && workerCount is null && error is null && duration is null && mode is null ? default : new DataTransferJobProperties(
-                    jobName,
-                    source,
-                    destination,
-                    status,
-                    processedCount,
-                    totalCount,
-                    lastUpdatedUtcOn,
-                    workerCount,
-                    error,
-                    duration,
-                    mode,
-                    default),
-                default);
+            return new DataTransferJobData(jobName is null && source is null && destination is null && status is null && processedCount is null && totalCount is null && lastUpdatedUtcOn is null && workerCount is null && error is null && duration is null && mode is null ? default : new DataTransferJobProperties(
+                jobName,
+                source,
+                destination,
+                status,
+                processedCount,
+                totalCount,
+                lastUpdatedUtcOn,
+                workerCount,
+                error,
+                duration,
+                mode,
+                default), name, default);
         }
 
         /// <summary> The properties of a DataTransfer Job. </summary>
@@ -3573,21 +3447,12 @@ namespace Azure.ResourceManager.CosmosDB.Models
         }
 
         /// <summary> Network security perimeter (NSP) configuration resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Network security configuration properties. </param>
+        /// <param name="name"> The name for Network Security Perimeter configuration. </param>
         /// <returns> A new <see cref="CosmosDB.NetworkSecurityPerimeterConfigurationData"/> instance for mocking. </returns>
-        public static NetworkSecurityPerimeterConfigurationData NetworkSecurityPerimeterConfigurationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, NetworkSecurityPerimeterConfigurationProperties properties = default)
+        public static NetworkSecurityPerimeterConfigurationData NetworkSecurityPerimeterConfigurationData(NetworkSecurityPerimeterConfigurationProperties properties = default, string name = default)
         {
-            return new NetworkSecurityPerimeterConfigurationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new NetworkSecurityPerimeterConfigurationData(properties, name, default);
         }
 
         /// <summary> Network security configuration properties. </summary>
@@ -3726,22 +3591,13 @@ namespace Azure.ResourceManager.CosmosDB.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="notebookServerEndpoint"> Specifies the endpoint of Notebook server. </param>
         /// <param name="status"> Status of the notebook workspace. Possible values are: Creating, Online, Deleting, Failed, Updating. </param>
+        /// <param name="name"> The name of the notebook workspace resource. </param>
         /// <returns> A new <see cref="CosmosDB.NotebookWorkspaceData"/> instance for mocking. </returns>
-        public static NotebookWorkspaceData NotebookWorkspaceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string notebookServerEndpoint = default, string status = default)
+        public static NotebookWorkspaceData NotebookWorkspaceData(string notebookServerEndpoint = default, string status = default, NotebookWorkspaceName name = default)
         {
-            return new NotebookWorkspaceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                notebookServerEndpoint is null && status is null ? default : new NotebookWorkspaceProperties(notebookServerEndpoint, status, default),
-                default);
+            return new NotebookWorkspaceData(notebookServerEndpoint is null && status is null ? default : new NotebookWorkspaceProperties(notebookServerEndpoint, status, default), name, default);
         }
 
         /// <summary> Parameters to create a notebook workspace resource. </summary>
@@ -3763,41 +3619,23 @@ namespace Azure.ResourceManager.CosmosDB.Models
             return new NotebookWorkspaceConnectionInfoResult(authToken, notebookServerEndpoint, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="groupId"> The private link resource group id. </param>
         /// <param name="requiredMembers"> The private link resource required member names. </param>
         /// <param name="requiredZoneNames"> The private link resource required zone names. </param>
+        /// <param name="name"> The name of the private link resource. </param>
         /// <returns> A new <see cref="CosmosDB.CosmosDBPrivateLinkResourceData"/> instance for mocking. </returns>
-        public static CosmosDBPrivateLinkResourceData CosmosDBPrivateLinkResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string groupId = default, IEnumerable<string> requiredMembers = default, IEnumerable<string> requiredZoneNames = default)
+        public static CosmosDBPrivateLinkResourceData CosmosDBPrivateLinkResourceData(string groupId = default, IEnumerable<string> requiredMembers = default, IEnumerable<string> requiredZoneNames = default, string name = default)
         {
-            return new CosmosDBPrivateLinkResourceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                groupId is null && requiredMembers is null && requiredZoneNames is null ? default : new CosmosDBPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default),
-                default);
+            return new CosmosDBPrivateLinkResourceData(groupId is null && requiredMembers is null && requiredZoneNames is null ? default : new CosmosDBPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default), name, default);
         }
 
         /// <summary> A Azure Cosmos DB soft-deleted database account. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the SoftDeletedDatabaseAccountGetResult. </param>
         /// <returns> A new <see cref="CosmosDB.SoftDeletedDatabaseAccountGetResultData"/> instance for mocking. </returns>
-        public static SoftDeletedDatabaseAccountGetResultData SoftDeletedDatabaseAccountGetResultData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SoftDeletedDatabaseAccountProperties properties = default)
+        public static SoftDeletedDatabaseAccountGetResultData SoftDeletedDatabaseAccountGetResultData(SoftDeletedDatabaseAccountProperties properties = default, string name = default)
         {
-            return new SoftDeletedDatabaseAccountGetResultData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new SoftDeletedDatabaseAccountGetResultData(properties, name, default);
         }
 
         /// <summary> The properties of a soft-deleted database account. </summary>
@@ -3847,21 +3685,12 @@ namespace Azure.ResourceManager.CosmosDB.Models
         }
 
         /// <summary> An Azure Cosmos DB soft-deleted SQL database. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the SoftDeletedSqlDatabaseGetResult. </param>
         /// <returns> A new <see cref="CosmosDB.SoftDeletedSqlDatabaseGetResultData"/> instance for mocking. </returns>
-        public static SoftDeletedSqlDatabaseGetResultData SoftDeletedSqlDatabaseGetResultData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SoftDeletedSqlDatabaseProperties properties = default)
+        public static SoftDeletedSqlDatabaseGetResultData SoftDeletedSqlDatabaseGetResultData(SoftDeletedSqlDatabaseProperties properties = default, string name = default)
         {
-            return new SoftDeletedSqlDatabaseGetResultData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new SoftDeletedSqlDatabaseGetResultData(properties, name, default);
         }
 
         /// <summary> The properties of a soft-deleted SQL database. </summary>
@@ -3894,21 +3723,12 @@ namespace Azure.ResourceManager.CosmosDB.Models
         }
 
         /// <summary> An Azure Cosmos DB soft-deleted SQL container. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the SoftDeletedSqlContainerGetResult. </param>
         /// <returns> A new <see cref="CosmosDB.SoftDeletedSqlContainerGetResultData"/> instance for mocking. </returns>
-        public static SoftDeletedSqlContainerGetResultData SoftDeletedSqlContainerGetResultData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SoftDeletedSqlContainerProperties properties = default)
+        public static SoftDeletedSqlContainerGetResultData SoftDeletedSqlContainerGetResultData(SoftDeletedSqlContainerProperties properties = default, string name = default)
         {
-            return new SoftDeletedSqlContainerGetResultData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new SoftDeletedSqlContainerGetResultData(properties, name, default);
         }
 
         /// <summary> The properties of a soft-deleted SQL container. </summary>
@@ -3942,31 +3762,22 @@ namespace Azure.ResourceManager.CosmosDB.Models
             return new SoftDeletedSqlContainersListResult((value ?? new ChangeTrackingList<SoftDeletedSqlContainerGetResultData>()).ToList(), nextLink, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="action"> Indicates whether what action to take for the Chaos Fault. </param>
         /// <param name="region"> Region of the account where the Chaos Fault is to be enabled/disabled. </param>
         /// <param name="databaseName"> Database name. </param>
         /// <param name="containerName"> Container name. </param>
         /// <param name="provisioningState"> A provisioning state of the Chaos Fault. </param>
+        /// <param name="name"> The name of the ChaosFault. </param>
         /// <returns> A new <see cref="CosmosDB.ChaosFaultData"/> instance for mocking. </returns>
-        public static ChaosFaultData ChaosFaultData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, CosmosDBChaosFaultSupportedActions? action = default, string region = default, string databaseName = default, string containerName = default, string provisioningState = default)
+        public static ChaosFaultData ChaosFaultData(CosmosDBChaosFaultSupportedActions? action = default, string region = default, string databaseName = default, string containerName = default, string provisioningState = default, string name = default)
         {
-            return new ChaosFaultData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                action is null && region is null && databaseName is null && containerName is null && provisioningState is null ? default : new ChaosFaultProperties(
-                    action,
-                    region,
-                    databaseName,
-                    containerName,
-                    provisioningState,
-                    default),
-                default);
+            return new ChaosFaultData(action is null && region is null && databaseName is null && containerName is null && provisioningState is null ? default : new ChaosFaultProperties(
+                action,
+                region,
+                databaseName,
+                containerName,
+                provisioningState,
+                default), name, default);
         }
 
         /// <summary> Percentile Metric data. </summary>
@@ -4074,21 +3885,12 @@ namespace Azure.ResourceManager.CosmosDB.Models
         }
 
         /// <summary> Cosmos DB location get result. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Cosmos DB location metadata. </param>
+        /// <param name="name"> Cosmos DB region, with spaces between words and each word capitalized. </param>
         /// <returns> A new <see cref="CosmosDB.CosmosDBLocationData"/> instance for mocking. </returns>
-        public static CosmosDBLocationData CosmosDBLocationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, CosmosDBLocationProperties properties = default)
+        public static CosmosDBLocationData CosmosDBLocationData(CosmosDBLocationProperties properties = default, AzureLocation name = default)
         {
-            return new CosmosDBLocationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new CosmosDBLocationData(properties, name, default);
         }
 
         /// <summary> Cosmos DB location metadata. </summary>
@@ -4448,21 +4250,12 @@ namespace Azure.ResourceManager.CosmosDB.Models
         }
 
         /// <summary> A managed Cassandra data center. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Properties of a managed Cassandra data center. </param>
+        /// <param name="name"> Data center name in a managed Cassandra cluster. </param>
         /// <returns> A new <see cref="CosmosDB.CassandraDataCenterData"/> instance for mocking. </returns>
-        public static CassandraDataCenterData CassandraDataCenterData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, CassandraDataCenterProperties properties = default)
+        public static CassandraDataCenterData CassandraDataCenterData(CassandraDataCenterProperties properties = default, string name = default)
         {
-            return new CassandraDataCenterData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new CassandraDataCenterData(properties, name, default);
         }
 
         /// <summary> Properties of a managed Cassandra data center. </summary>
@@ -4533,35 +4326,25 @@ namespace Azure.ResourceManager.CosmosDB.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="accountName"> The name of the global database account. </param>
         /// <param name="createdOn"> The creation time of the restorable database account (ISO-8601 format). </param>
         /// <param name="oldestRestorableOn"> The least recent time at which the database account can be restored to (ISO-8601 format). </param>
         /// <param name="deletedOn"> The time at which the restorable database account has been deleted (ISO-8601 format). </param>
         /// <param name="apiType"> The API type of the restorable database account. </param>
         /// <param name="restorableLocations"> List of regions where the of the database account can be restored from. </param>
+        /// <param name="name"> The instanceId GUID of a restorable database account. </param>
         /// <param name="location"> The location of the resource group to which the resource belongs. </param>
         /// <returns> A new <see cref="CosmosDB.RestorableCosmosDBAccountData"/> instance for mocking. </returns>
-        public static RestorableCosmosDBAccountData RestorableCosmosDBAccountData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string accountName = default, DateTimeOffset? createdOn = default, DateTimeOffset? oldestRestorableOn = default, DateTimeOffset? deletedOn = default, CosmosDBApiType? apiType = default, IEnumerable<RestorableLocationResourceInfo> restorableLocations = default, AzureLocation? location = default)
+        public static RestorableCosmosDBAccountData RestorableCosmosDBAccountData(string accountName = default, DateTimeOffset? createdOn = default, DateTimeOffset? oldestRestorableOn = default, DateTimeOffset? deletedOn = default, CosmosDBApiType? apiType = default, IEnumerable<RestorableLocationResourceInfo> restorableLocations = default, Guid name = default, AzureLocation? location = default)
         {
-            return new RestorableCosmosDBAccountData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                accountName is null && createdOn is null && oldestRestorableOn is null && deletedOn is null && apiType is null && restorableLocations is null ? default : new RestorableDatabaseAccountProperties(
-                    accountName,
-                    createdOn,
-                    oldestRestorableOn,
-                    deletedOn,
-                    apiType,
-                    (restorableLocations ?? new ChangeTrackingList<RestorableLocationResourceInfo>()).ToList(),
-                    default),
-                location,
-                default);
+            return new RestorableCosmosDBAccountData(accountName is null && createdOn is null && oldestRestorableOn is null && deletedOn is null && apiType is null && restorableLocations is null ? default : new RestorableDatabaseAccountProperties(
+                accountName,
+                createdOn,
+                oldestRestorableOn,
+                deletedOn,
+                apiType,
+                (restorableLocations ?? new ChangeTrackingList<RestorableLocationResourceInfo>()).ToList(),
+                default), name, location, default);
         }
 
         /// <summary> Properties of the regional restorable account. </summary>
@@ -4575,21 +4358,14 @@ namespace Azure.ResourceManager.CosmosDB.Models
             return new RestorableLocationResourceInfo(locationName, regionalDatabaseAccountInstanceId, createdOn, deletedOn, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="resource"> The resource of an Azure Cosmos DB SQL database event. </param>
+        /// <param name="id"> The unique resource Identifier of the ARM resource. </param>
+        /// <param name="name"> The name of the ARM resource. </param>
+        /// <param name="type"> The type of Azure resource. </param>
         /// <returns> A new <see cref="Models.RestorableSqlDatabase"/> instance for mocking. </returns>
-        public static RestorableSqlDatabase RestorableSqlDatabase(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ExtendedRestorableSqlDatabaseResourceInfo resource = default)
+        public static RestorableSqlDatabase RestorableSqlDatabase(ExtendedRestorableSqlDatabaseResourceInfo resource = default, string id = default, string name = default, string @type = default)
         {
-            return new RestorableSqlDatabase(
-                id,
-                name,
-                resourceType,
-                systemData,
-                resource is null ? default : new RestorableSqlDatabaseProperties(resource, default),
-                default);
+            return new RestorableSqlDatabase(resource is null ? default : new RestorableSqlDatabaseProperties(resource, default), id, name, @type, default);
         }
 
         /// <summary> The resource of an Azure Cosmos DB SQL database event. </summary>
@@ -4642,21 +4418,14 @@ namespace Azure.ResourceManager.CosmosDB.Models
                 self);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="resource"> The resource of an Azure Cosmos DB SQL container event. </param>
+        /// <param name="id"> The unique resource Identifier of the ARM resource. </param>
+        /// <param name="name"> The name of the ARM resource. </param>
+        /// <param name="type"> The type of Azure resource. </param>
         /// <returns> A new <see cref="Models.RestorableSqlContainer"/> instance for mocking. </returns>
-        public static RestorableSqlContainer RestorableSqlContainer(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ExtendedRestorableSqlContainerResourceInfo resource = default)
+        public static RestorableSqlContainer RestorableSqlContainer(ExtendedRestorableSqlContainerResourceInfo resource = default, string id = default, string name = default, string @type = default)
         {
-            return new RestorableSqlContainer(
-                id,
-                name,
-                resourceType,
-                systemData,
-                resource is null ? default : new RestorableSqlContainerProperties(resource, default),
-                default);
+            return new RestorableSqlContainer(resource is null ? default : new RestorableSqlContainerProperties(resource, default), id, name, @type, default);
         }
 
         /// <summary> The resource of an Azure Cosmos DB SQL container event. </summary>
@@ -4736,42 +4505,33 @@ namespace Azure.ResourceManager.CosmosDB.Models
         }
 
         /// <summary> Specific Databases to restore. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"> The unique resource identifier of the ARM resource. </param>
+        /// <param name="name"> The name of the ARM resource. </param>
+        /// <param name="type"> The type of Azure resource. </param>
         /// <param name="databaseName"> The name of the database available for restore. </param>
         /// <param name="collectionNames"> The names of the collections available for restore. </param>
         /// <returns> A new <see cref="Models.RestorableSqlResourceData"/> instance for mocking. </returns>
-        public static RestorableSqlResourceData RestorableSqlResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string databaseName = default, IEnumerable<string> collectionNames = default)
+        public static RestorableSqlResourceData RestorableSqlResourceData(string id = default, string name = default, string @type = default, string databaseName = default, IEnumerable<string> collectionNames = default)
         {
             collectionNames ??= new ChangeTrackingList<string>();
 
             return new RestorableSqlResourceData(
                 id,
                 name,
-                resourceType,
-                systemData,
+                @type,
                 databaseName,
                 (collectionNames ?? new ChangeTrackingList<string>()).ToList(),
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="resource"> The resource of an Azure Cosmos DB MongoDB database event. </param>
+        /// <param name="id"> The unique resource Identifier of the ARM resource. </param>
+        /// <param name="name"> The name of the ARM resource. </param>
+        /// <param name="type"> The type of Azure resource. </param>
         /// <returns> A new <see cref="Models.RestorableMongoDBDatabase"/> instance for mocking. </returns>
-        public static RestorableMongoDBDatabase RestorableMongoDBDatabase(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ExtendedRestorableMongoDBDatabaseResourceInfo resource = default)
+        public static RestorableMongoDBDatabase RestorableMongoDBDatabase(ExtendedRestorableMongoDBDatabaseResourceInfo resource = default, string id = default, string name = default, string @type = default)
         {
-            return new RestorableMongoDBDatabase(
-                id,
-                name,
-                resourceType,
-                systemData,
-                resource is null ? default : new RestorableMongodbDatabaseProperties(resource, default),
-                default);
+            return new RestorableMongoDBDatabase(resource is null ? default : new RestorableMongodbDatabaseProperties(resource, default), id, name, @type, default);
         }
 
         /// <summary> The resource of an Azure Cosmos DB MongoDB database event. </summary>
@@ -4796,21 +4556,14 @@ namespace Azure.ResourceManager.CosmosDB.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="resource"> The resource of an Azure Cosmos DB MongoDB collection event. </param>
+        /// <param name="id"> The unique resource Identifier of the ARM resource. </param>
+        /// <param name="name"> The name of the ARM resource. </param>
+        /// <param name="type"> The type of Azure resource. </param>
         /// <returns> A new <see cref="Models.RestorableMongoDBCollection"/> instance for mocking. </returns>
-        public static RestorableMongoDBCollection RestorableMongoDBCollection(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ExtendedRestorableMongoDBCollectionResourceInfo resource = default)
+        public static RestorableMongoDBCollection RestorableMongoDBCollection(ExtendedRestorableMongoDBCollectionResourceInfo resource = default, string id = default, string name = default, string @type = default)
         {
-            return new RestorableMongoDBCollection(
-                id,
-                name,
-                resourceType,
-                systemData,
-                resource is null ? default : new RestorableMongodbCollectionProperties(resource, default),
-                default);
+            return new RestorableMongoDBCollection(resource is null ? default : new RestorableMongodbCollectionProperties(resource, default), id, name, @type, default);
         }
 
         /// <summary> The resource of an Azure Cosmos DB MongoDB collection event. </summary>
@@ -4836,42 +4589,33 @@ namespace Azure.ResourceManager.CosmosDB.Models
         }
 
         /// <summary> Specific Databases to restore. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"> The unique resource identifier of the ARM resource. </param>
+        /// <param name="name"> The name of the ARM resource. </param>
+        /// <param name="type"> The type of Azure resource. </param>
         /// <param name="databaseName"> The name of the database available for restore. </param>
         /// <param name="collectionNames"> The names of the collections available for restore. </param>
         /// <returns> A new <see cref="Models.RestorableMongoDBResourceData"/> instance for mocking. </returns>
-        public static RestorableMongoDBResourceData RestorableMongoDBResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string databaseName = default, IEnumerable<string> collectionNames = default)
+        public static RestorableMongoDBResourceData RestorableMongoDBResourceData(string id = default, string name = default, string @type = default, string databaseName = default, IEnumerable<string> collectionNames = default)
         {
             collectionNames ??= new ChangeTrackingList<string>();
 
             return new RestorableMongoDBResourceData(
                 id,
                 name,
-                resourceType,
-                systemData,
+                @type,
                 databaseName,
                 (collectionNames ?? new ChangeTrackingList<string>()).ToList(),
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="resource"> The resource of an Azure Cosmos DB Gremlin database event. </param>
+        /// <param name="id"> The unique resource Identifier of the ARM resource. </param>
+        /// <param name="name"> The name of the ARM resource. </param>
+        /// <param name="type"> The type of Azure resource. </param>
         /// <returns> A new <see cref="Models.RestorableGremlinDatabase"/> instance for mocking. </returns>
-        public static RestorableGremlinDatabase RestorableGremlinDatabase(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ExtendedRestorableGremlinDatabaseResourceInfo resource = default)
+        public static RestorableGremlinDatabase RestorableGremlinDatabase(ExtendedRestorableGremlinDatabaseResourceInfo resource = default, string id = default, string name = default, string @type = default)
         {
-            return new RestorableGremlinDatabase(
-                id,
-                name,
-                resourceType,
-                systemData,
-                resource is null ? default : new RestorableGremlinDatabaseProperties(resource, default),
-                default);
+            return new RestorableGremlinDatabase(resource is null ? default : new RestorableGremlinDatabaseProperties(resource, default), id, name, @type, default);
         }
 
         /// <summary> The resource of an Azure Cosmos DB Gremlin database event. </summary>
@@ -4896,21 +4640,14 @@ namespace Azure.ResourceManager.CosmosDB.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="resource"> The resource of an Azure Cosmos DB Gremlin graph event. </param>
+        /// <param name="id"> The unique resource Identifier of the ARM resource. </param>
+        /// <param name="name"> The name of the ARM resource. </param>
+        /// <param name="type"> The type of Azure resource. </param>
         /// <returns> A new <see cref="Models.RestorableGremlinGraph"/> instance for mocking. </returns>
-        public static RestorableGremlinGraph RestorableGremlinGraph(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ExtendedRestorableGremlinGraphResourceInfo resource = default)
+        public static RestorableGremlinGraph RestorableGremlinGraph(ExtendedRestorableGremlinGraphResourceInfo resource = default, string id = default, string name = default, string @type = default)
         {
-            return new RestorableGremlinGraph(
-                id,
-                name,
-                resourceType,
-                systemData,
-                resource is null ? default : new RestorableGremlinGraphProperties(resource, default),
-                default);
+            return new RestorableGremlinGraph(resource is null ? default : new RestorableGremlinGraphProperties(resource, default), id, name, @type, default);
         }
 
         /// <summary> The resource of an Azure Cosmos DB Gremlin graph event. </summary>
@@ -4936,42 +4673,33 @@ namespace Azure.ResourceManager.CosmosDB.Models
         }
 
         /// <summary> Specific Databases to restore. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"> The unique resource identifier of the ARM resource. </param>
+        /// <param name="name"> The name of the ARM resource. </param>
+        /// <param name="type"> The type of Azure resource. </param>
         /// <param name="databaseName"> The name of the gremlin database available for restore. </param>
         /// <param name="graphNames"> The names of the graphs available for restore. </param>
         /// <returns> A new <see cref="Models.RestorableGremlinResourceData"/> instance for mocking. </returns>
-        public static RestorableGremlinResourceData RestorableGremlinResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string databaseName = default, IEnumerable<string> graphNames = default)
+        public static RestorableGremlinResourceData RestorableGremlinResourceData(string id = default, string name = default, string @type = default, string databaseName = default, IEnumerable<string> graphNames = default)
         {
             graphNames ??= new ChangeTrackingList<string>();
 
             return new RestorableGremlinResourceData(
                 id,
                 name,
-                resourceType,
-                systemData,
+                @type,
                 databaseName,
                 (graphNames ?? new ChangeTrackingList<string>()).ToList(),
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="resource"> The resource of an Azure Cosmos DB Table event. </param>
+        /// <param name="id"> The unique resource Identifier of the ARM resource. </param>
+        /// <param name="name"> The name of the ARM resource. </param>
+        /// <param name="type"> The type of Azure resource. </param>
         /// <returns> A new <see cref="Models.RestorableTable"/> instance for mocking. </returns>
-        public static RestorableTable RestorableTable(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ExtendedRestorableTableResourceInfo resource = default)
+        public static RestorableTable RestorableTable(ExtendedRestorableTableResourceInfo resource = default, string id = default, string name = default, string @type = default)
         {
-            return new RestorableTable(
-                id,
-                name,
-                resourceType,
-                systemData,
-                resource is null ? default : new RestorableTableProperties(resource, default),
-                default);
+            return new RestorableTable(resource is null ? default : new RestorableTableProperties(resource, default), id, name, @type, default);
         }
 
         /// <summary> The resource of an Azure Cosmos DB Table event. </summary>
@@ -5007,21 +4735,12 @@ namespace Azure.ResourceManager.CosmosDB.Models
         }
 
         /// <summary> Properties for the database account. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Services response resource. </param>
+        /// <param name="name"> Cosmos DB service name. </param>
         /// <returns> A new <see cref="CosmosDB.CosmosDBServiceData"/> instance for mocking. </returns>
-        public static CosmosDBServiceData CosmosDBServiceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, CosmosDBServiceProperties properties = default)
+        public static CosmosDBServiceData CosmosDBServiceData(CosmosDBServiceProperties properties = default, string name = default)
         {
-            return new CosmosDBServiceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new CosmosDBServiceData(properties, name, default);
         }
 
         /// <summary>
@@ -5288,71 +5007,44 @@ namespace Azure.ResourceManager.CosmosDB.Models
             return new CosmosDBThroughputPoolPatch(provisioningState is null && maxThroughput is null ? default : new ThroughputPoolProperties(provisioningState, maxThroughput, default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> A provisioning state of the ThroughputPool Account. </param>
         /// <param name="accountResourceIdentifier"> The resource identifier of global database account in the throughputPool. </param>
         /// <param name="accountLocation"> The location of  global database account in the throughputPool. </param>
         /// <param name="accountInstanceId"> The instance id of global database account in the throughputPool. </param>
+        /// <param name="name"> Cosmos DB global database account in a Throughput Pool. </param>
         /// <returns> A new <see cref="CosmosDB.CosmosDBThroughputPoolAccountData"/> instance for mocking. </returns>
-        public static CosmosDBThroughputPoolAccountData CosmosDBThroughputPoolAccountData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, CosmosDBStatus? provisioningState = default, ResourceIdentifier accountResourceIdentifier = default, AzureLocation? accountLocation = default, string accountInstanceId = default)
+        public static CosmosDBThroughputPoolAccountData CosmosDBThroughputPoolAccountData(CosmosDBStatus? provisioningState = default, ResourceIdentifier accountResourceIdentifier = default, AzureLocation? accountLocation = default, string accountInstanceId = default, string name = default)
         {
-            return new CosmosDBThroughputPoolAccountData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && accountResourceIdentifier is null && accountLocation is null && accountInstanceId is null ? default : new ThroughputPoolAccountProperties(provisioningState, accountResourceIdentifier, accountLocation, accountInstanceId, default),
-                default);
+            return new CosmosDBThroughputPoolAccountData(provisioningState is null && accountResourceIdentifier is null && accountLocation is null && accountInstanceId is null ? default : new ThroughputPoolAccountProperties(provisioningState, accountResourceIdentifier, accountLocation, accountInstanceId, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="roleDefinitionId"> The path id for the Role Definition. </param>
         /// <param name="roleName"> A user-friendly name for the Role Definition. Must be unique for the database account. </param>
         /// <param name="type"> Indicates whether the Role Definition was built-in or user created. </param>
         /// <param name="assignableScopes"> A set of fully qualified Scopes at or below which MongoMI Role Assignments may be created using this Role Definition. This will allow application of this Role Definition on the entire database account or any underlying Database / Collection. Must have at least one element. Scopes higher than Database account are not enforceable as assignable Scopes. Note that resources referenced in assignable Scopes need not exist. </param>
         /// <param name="permissions"> The set of operations allowed through this Role Definition. </param>
+        /// <param name="name"> The GUID for the Role Definition. </param>
         /// <returns> A new <see cref="CosmosDB.MongoMIRoleDefinitionData"/> instance for mocking. </returns>
-        public static MongoMIRoleDefinitionData MongoMIRoleDefinitionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string roleDefinitionId = default, string roleName = default, CosmosDBSqlRoleDefinitionType? @type = default, IEnumerable<string> assignableScopes = default, IEnumerable<CosmosDBSqlRolePermission> permissions = default)
+        public static MongoMIRoleDefinitionData MongoMIRoleDefinitionData(string roleDefinitionId = default, string roleName = default, CosmosDBSqlRoleDefinitionType? @type = default, IEnumerable<string> assignableScopes = default, IEnumerable<CosmosDBSqlRolePermission> permissions = default, string name = default)
         {
-            return new MongoMIRoleDefinitionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                roleDefinitionId is null && roleName is null && @type is null && assignableScopes is null && permissions is null ? default : new MongoMIRoleDefinitionResourceProperties(
-                    roleDefinitionId,
-                    roleName,
-                    @type,
-                    (assignableScopes ?? new ChangeTrackingList<string>()).ToList(),
-                    (permissions ?? new ChangeTrackingList<CosmosDBSqlRolePermission>()).ToList(),
-                    default),
-                default);
+            return new MongoMIRoleDefinitionData(roleDefinitionId is null && roleName is null && @type is null && assignableScopes is null && permissions is null ? default : new MongoMIRoleDefinitionResourceProperties(
+                roleDefinitionId,
+                roleName,
+                @type,
+                (assignableScopes ?? new ChangeTrackingList<string>()).ToList(),
+                (permissions ?? new ChangeTrackingList<CosmosDBSqlRolePermission>()).ToList(),
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="roleDefinitionId"> The unique identifier for the associated Role Definition. </param>
         /// <param name="scope"> The data plane resource path for which access is being granted through this MongoMI Role Assignment. </param>
         /// <param name="principalId"> The unique identifier for the associated AAD principal in the AAD graph to which access is being granted through this MongoMI Role Assignment. Tenant ID for the principal is inferred using the tenant associated with the subscription. </param>
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
+        /// <param name="name"> The GUID for the Role Assignment. </param>
         /// <returns> A new <see cref="CosmosDB.MongoMIRoleAssignmentData"/> instance for mocking. </returns>
-        public static MongoMIRoleAssignmentData MongoMIRoleAssignmentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string roleDefinitionId = default, string scope = default, string principalId = default, string provisioningState = default)
+        public static MongoMIRoleAssignmentData MongoMIRoleAssignmentData(string roleDefinitionId = default, string scope = default, string principalId = default, string provisioningState = default, string name = default)
         {
-            return new MongoMIRoleAssignmentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                roleDefinitionId is null && scope is null && principalId is null && provisioningState is null ? default : new MongoMIRoleAssignmentResourceProperties(roleDefinitionId, scope, principalId, provisioningState, default),
-                default);
+            return new MongoMIRoleAssignmentData(roleDefinitionId is null && scope is null && principalId is null && provisioningState is null ? default : new MongoMIRoleAssignmentResourceProperties(roleDefinitionId, scope, principalId, provisioningState, default), name, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -5388,50 +5080,32 @@ namespace Azure.ResourceManager.CosmosDB.Models
             return new CosmosDBFleetPatch(tags ?? new ChangeTrackingDictionary<string, string>(), provisioningState is null ? default : new FleetResourceProperties(provisioningState, default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> A provisioning state of the FleetAnalytics. </param>
         /// <param name="storageLocationType"> The type of the fleet analytics resource. </param>
         /// <param name="storageLocationUri"> The unique identifier of the fleet analytics resource. </param>
+        /// <param name="name"> Cosmos DB fleetAnalytics name. </param>
         /// <returns> A new <see cref="CosmosDB.FleetAnalyticsData"/> instance for mocking. </returns>
-        public static FleetAnalyticsData FleetAnalyticsData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, CosmosDBStatus? provisioningState = default, FleetAnalyticsPropertiesStorageLocationType? storageLocationType = default, string storageLocationUri = default)
+        public static FleetAnalyticsData FleetAnalyticsData(CosmosDBStatus? provisioningState = default, FleetAnalyticsPropertiesStorageLocationType? storageLocationType = default, string storageLocationUri = default, string name = default)
         {
-            return new FleetAnalyticsData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && storageLocationType is null && storageLocationUri is null ? default : new FleetAnalyticsProperties(provisioningState, storageLocationType, storageLocationUri, default),
-                default);
+            return new FleetAnalyticsData(provisioningState is null && storageLocationType is null && storageLocationUri is null ? default : new FleetAnalyticsProperties(provisioningState, storageLocationType, storageLocationUri, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> A provisioning state of the Fleetspace. </param>
         /// <param name="fleetspaceApiKind"> The kind of API this fleetspace belongs to. Acceptable values: 'NoSQL'. </param>
         /// <param name="serviceTier"> Service Tier for the fleetspace. GeneralPurpose types refers to single write region accounts that can be added to this fleetspace, whereas BusinessCritical refers to multi write region. </param>
         /// <param name="dataRegions"> List of data regions assigned to the fleetspace. Eg [westus2]. </param>
         /// <param name="throughputPoolConfiguration"> Configuration for throughput pool in the fleetspace. </param>
+        /// <param name="name"> Cosmos DB fleetspace name. Needs to be unique under a fleet. </param>
         /// <returns> A new <see cref="CosmosDB.CosmosDBFleetspaceData"/> instance for mocking. </returns>
-        public static CosmosDBFleetspaceData CosmosDBFleetspaceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, CosmosDBStatus? provisioningState = default, CosmosDBFleetspaceApiKind? fleetspaceApiKind = default, CosmosDBFleetspaceServiceTier? serviceTier = default, IEnumerable<AzureLocation> dataRegions = default, CosmosDBFleetspaceThroughputPoolConfiguration throughputPoolConfiguration = default)
+        public static CosmosDBFleetspaceData CosmosDBFleetspaceData(CosmosDBStatus? provisioningState = default, CosmosDBFleetspaceApiKind? fleetspaceApiKind = default, CosmosDBFleetspaceServiceTier? serviceTier = default, IEnumerable<AzureLocation> dataRegions = default, CosmosDBFleetspaceThroughputPoolConfiguration throughputPoolConfiguration = default, string name = default)
         {
-            return new CosmosDBFleetspaceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && fleetspaceApiKind is null && serviceTier is null && dataRegions is null && throughputPoolConfiguration is null ? default : new FleetspaceProperties(
-                    provisioningState,
-                    fleetspaceApiKind,
-                    serviceTier,
-                    (dataRegions ?? new ChangeTrackingList<AzureLocation>()).ToList(),
-                    throughputPoolConfiguration,
-                    default),
-                default);
+            return new CosmosDBFleetspaceData(provisioningState is null && fleetspaceApiKind is null && serviceTier is null && dataRegions is null && throughputPoolConfiguration is null ? default : new FleetspaceProperties(
+                provisioningState,
+                fleetspaceApiKind,
+                serviceTier,
+                (dataRegions ?? new ChangeTrackingList<AzureLocation>()).ToList(),
+                throughputPoolConfiguration,
+                default), name, default);
         }
 
         /// <summary> Configuration for throughput pool in the fleetspace. </summary>
@@ -5462,22 +5136,13 @@ namespace Azure.ResourceManager.CosmosDB.Models
                 default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> A provisioning state of the Fleetspace Account. </param>
         /// <param name="globalDatabaseAccountProperties"> Configuration for fleetspace Account in the fleetspace. </param>
+        /// <param name="name"> Cosmos DB fleetspace account name. </param>
         /// <returns> A new <see cref="CosmosDB.CosmosDBFleetspaceAccountData"/> instance for mocking. </returns>
-        public static CosmosDBFleetspaceAccountData CosmosDBFleetspaceAccountData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, CosmosDBStatus? provisioningState = default, CosmosDBFleetspaceAccountConfiguration globalDatabaseAccountProperties = default)
+        public static CosmosDBFleetspaceAccountData CosmosDBFleetspaceAccountData(CosmosDBStatus? provisioningState = default, CosmosDBFleetspaceAccountConfiguration globalDatabaseAccountProperties = default, string name = default)
         {
-            return new CosmosDBFleetspaceAccountData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && globalDatabaseAccountProperties is null ? default : new FleetspaceAccountProperties(provisioningState, globalDatabaseAccountProperties, default),
-                default);
+            return new CosmosDBFleetspaceAccountData(provisioningState is null && globalDatabaseAccountProperties is null ? default : new FleetspaceAccountProperties(provisioningState, globalDatabaseAccountProperties, default), name, default);
         }
 
         /// <summary> Configuration for fleetspace Account in the fleetspace. </summary>
@@ -5654,6 +5319,22 @@ namespace Azure.ResourceManager.CosmosDB.Models
                 identity,
                 kind,
                 default);
+        }
+
+        /// <summary> A private endpoint connection. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the private endpoint connection. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="connectionState"> Connection State of the Private Endpoint Connection. </param>
+        /// <param name="groupId"> Group id of the private endpoint. </param>
+        /// <param name="provisioningState"> Provisioning state of the private endpoint. </param>
+        /// <param name="privateEndpointId"> Resource id of the private endpoint. </param>
+        /// <returns> A new <see cref="CosmosDB.CosmosDBPrivateEndpointConnectionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CosmosDBPrivateEndpointConnectionData CosmosDBPrivateEndpointConnectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, CosmosDBPrivateLinkServiceConnectionStateProperty connectionState, string groupId, string provisioningState, ResourceIdentifier privateEndpointId)
+        {
+            return new CosmosDBPrivateEndpointConnectionData(privateEndpointId is null && connectionState is null && groupId is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpointProperty(privateEndpointId, default), connectionState, groupId, provisioningState, default), name, default);
         }
 
         /// <summary> The metadata related to each access key for the given Cosmos DB database account. </summary>
@@ -5914,6 +5595,19 @@ namespace Azure.ResourceManager.CosmosDB.Models
                 default);
         }
 
+        /// <summary> Client Encryption Key. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Cosmos DB ClientEncryptionKey name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="resource"></param>
+        /// <returns> A new <see cref="CosmosDB.CosmosDBSqlClientEncryptionKeyData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CosmosDBSqlClientEncryptionKeyData CosmosDBSqlClientEncryptionKeyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, CosmosDBSqlClientEncryptionKeyProperties resource)
+        {
+            return new CosmosDBSqlClientEncryptionKeyData(resource is null ? default : new ClientEncryptionKeyGetProperties(resource, default), name, default);
+        }
+
         /// <summary> The ExtendedCosmosDBSqlContainerResourceInfo. </summary>
         /// <param name="containerName"> Name of the Cosmos DB SQL container. </param>
         /// <param name="indexingPolicy"> The configuration of the indexing policy. By default, the indexing is automatic for all document paths within the container. </param>
@@ -5998,6 +5692,244 @@ namespace Azure.ResourceManager.CosmosDB.Models
                 default);
         }
 
+        /// <summary> An Azure Cosmos DB SQL Role Definition. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The GUID for the Role Definition. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="roleName"> A user-friendly name for the Role Definition. Must be unique for the database account. </param>
+        /// <param name="roleDefinitionType"> Indicates whether the Role Definition was built-in or user created. </param>
+        /// <param name="assignableScopes"> A set of fully qualified Scopes at or below which Role Assignments may be created using this Role Definition. This will allow application of this Role Definition on the entire database account or any underlying Database / Collection. Must have at least one element. Scopes higher than Database account are not enforceable as assignable Scopes. Note that resources referenced in assignable Scopes need not exist. </param>
+        /// <param name="permissions"> The set of operations allowed through this Role Definition. </param>
+        /// <returns> A new <see cref="CosmosDB.CosmosDBSqlRoleDefinitionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CosmosDBSqlRoleDefinitionData CosmosDBSqlRoleDefinitionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string roleName, CosmosDBSqlRoleDefinitionType? roleDefinitionType, IEnumerable<string> assignableScopes, IEnumerable<CosmosDBSqlRolePermission> permissions)
+        {
+            return new CosmosDBSqlRoleDefinitionData(roleName is null && roleDefinitionType is null && assignableScopes is null && permissions is null ? default : new SqlRoleDefinitionResource(roleName, roleDefinitionType, (assignableScopes ?? new ChangeTrackingList<string>()).ToList(), (permissions ?? new ChangeTrackingList<CosmosDBSqlRolePermission>()).ToList(), default), name, default);
+        }
+
+        /// <summary> An Azure Cosmos DB Role Assignment. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The GUID for the Role Assignment. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="roleDefinitionId"> The unique identifier for the associated Role Definition. </param>
+        /// <param name="scope"> The data plane resource path for which access is being granted through this Role Assignment. </param>
+        /// <param name="principalId"> The unique identifier for the associated AAD principal in the AAD graph to which access is being granted through this Role Assignment. Tenant ID for the principal is inferred using the tenant associated with the subscription. </param>
+        /// <returns> A new <see cref="CosmosDB.CosmosDBSqlRoleAssignmentData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CosmosDBSqlRoleAssignmentData CosmosDBSqlRoleAssignmentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ResourceIdentifier roleDefinitionId, string scope, Guid? principalId)
+        {
+            return new CosmosDBSqlRoleAssignmentData(roleDefinitionId is null && scope is null && principalId is null ? default : new SqlRoleAssignmentResource(roleDefinitionId, scope, principalId, default), name, default);
+        }
+
+        /// <summary> An Azure Cosmos DB Mongo Role Definition. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The ID for the Role Definition {dbName.roleName}. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="roleName"> A user-friendly name for the Role Definition. Must be unique for the database account. </param>
+        /// <param name="roleDefinitionType"> Indicates whether the Role Definition was built-in or user created. </param>
+        /// <param name="databaseName"> The database name for which access is being granted for this Role Definition. </param>
+        /// <param name="privileges"> A set of privileges contained by the Role Definition. This will allow application of this Role Definition on the entire database account or any underlying Database / Collection. Scopes higher than Database are not enforceable as privilege. </param>
+        /// <param name="roles"> The set of roles inherited by this Role Definition. </param>
+        /// <returns> A new <see cref="CosmosDB.MongoDBRoleDefinitionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static MongoDBRoleDefinitionData MongoDBRoleDefinitionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string roleName, MongoDBRoleDefinitionType? roleDefinitionType, string databaseName, IEnumerable<MongoDBPrivilege> privileges, IEnumerable<MongoDBRole> roles)
+        {
+            return new MongoDBRoleDefinitionData(roleName is null && roleDefinitionType is null && databaseName is null && privileges is null && roles is null ? default : new MongoRoleDefinitionResource(
+                roleName,
+                roleDefinitionType,
+                databaseName,
+                (privileges ?? new ChangeTrackingList<MongoDBPrivilege>()).ToList(),
+                (roles ?? new ChangeTrackingList<MongoDBRole>()).ToList(),
+                default), name, default);
+        }
+
+        /// <summary> An Azure Cosmos DB User Definition. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The ID for the User Definition {dbName.userName}. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="userName"> The user name for User Definition. </param>
+        /// <param name="password"> The password for User Definition. Response does not contain user password. </param>
+        /// <param name="databaseName"> The database name for which access is being granted for this User Definition. </param>
+        /// <param name="customData"> A custom definition for the USer Definition. </param>
+        /// <param name="roles"> The set of roles inherited by the User Definition. </param>
+        /// <param name="mechanisms"> The Mongo Auth mechanism. For now, we only support auth mechanism SCRAM-SHA-256. </param>
+        /// <returns> A new <see cref="CosmosDB.MongoDBUserDefinitionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static MongoDBUserDefinitionData MongoDBUserDefinitionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string userName, string password, string databaseName, string customData, IEnumerable<MongoDBRole> roles, string mechanisms)
+        {
+            return new MongoDBUserDefinitionData(userName is null && password is null && databaseName is null && customData is null && roles is null && mechanisms is null ? default : new MongoUserDefinitionResource(
+                userName,
+                password,
+                databaseName,
+                customData,
+                (roles ?? new ChangeTrackingList<MongoDBRole>()).ToList(),
+                mechanisms,
+                default), name, default);
+        }
+
+        /// <summary> Parameters to create and update an Azure Cosmos DB Table Role Definition. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The GUID for the Role Definition. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="pathId"> The path id for the Role Definition. </param>
+        /// <param name="roleName"> A user-friendly name for the Role Definition. Must be unique for the database account. </param>
+        /// <param name="roleDefinitionType"> Indicates whether the Role Definition was built-in or user created. </param>
+        /// <param name="assignableScopes"> A set of fully qualified Scopes at or below which Table Role Assignments may be created using this Role Definition. This will allow application of this Role Definition on the entire database account or any underlying Database / Collection. Must have at least one element. Scopes higher than Database account are not enforceable as assignable Scopes. Note that resources referenced in assignable Scopes need not exist. </param>
+        /// <param name="permissions"> The set of operations allowed through this Role Definition. </param>
+        /// <returns> A new <see cref="CosmosDB.CosmosDBTableRoleDefinitionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CosmosDBTableRoleDefinitionData CosmosDBTableRoleDefinitionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string pathId, string roleName, CosmosDBSqlRoleDefinitionType? roleDefinitionType, IEnumerable<string> assignableScopes, IEnumerable<CosmosDBSqlRolePermission> permissions)
+        {
+            return new CosmosDBTableRoleDefinitionData(pathId is null && roleName is null && roleDefinitionType is null && assignableScopes is null && permissions is null ? default : new TableRoleDefinitionResourceProperties(
+                pathId,
+                roleName,
+                roleDefinitionType,
+                (assignableScopes ?? new ChangeTrackingList<string>()).ToList(),
+                (permissions ?? new ChangeTrackingList<CosmosDBSqlRolePermission>()).ToList(),
+                default), name, default);
+        }
+
+        /// <summary> Parameters to create and update an Azure Cosmos DB Table Role Assignment. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The GUID for the Role Assignment. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="roleDefinitionId"> The unique identifier for the associated Role Definition. </param>
+        /// <param name="scope"> The data plane resource path for which access is being granted through this Table Role Assignment. </param>
+        /// <param name="principalId"> The unique identifier for the associated AAD principal in the AAD graph to which access is being granted through this Table Role Assignment. Tenant ID for the principal is inferred using the tenant associated with the subscription. </param>
+        /// <param name="provisioningState"> Provisioning state of the resource. </param>
+        /// <returns> A new <see cref="CosmosDB.CosmosDBTableRoleAssignmentData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CosmosDBTableRoleAssignmentData CosmosDBTableRoleAssignmentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ResourceIdentifier roleDefinitionId, ResourceIdentifier scope, string principalId, string provisioningState)
+        {
+            return new CosmosDBTableRoleAssignmentData(roleDefinitionId is null && scope is null && principalId is null && provisioningState is null ? default : new TableRoleAssignmentResourceProperties(roleDefinitionId, scope, principalId, provisioningState, default), name, default);
+        }
+
+        /// <summary> Parameters to create and update an Azure Cosmos DB Cassandra Role Definition. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The GUID for the Role Definition. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="roleDefinitionId"> The path id for the Role Definition. </param>
+        /// <param name="roleName"> A user-friendly name for the Role Definition. Must be unique for the database account. </param>
+        /// <param name="type"> Indicates whether the Role Definition was built-in or user created. </param>
+        /// <param name="assignableScopes"> A set of fully qualified Scopes at or below which Cassandra Role Assignments may be created using this Role Definition. This will allow application of this Role Definition on the entire database account or any underlying Database / Collection. Must have at least one element. Scopes higher than Database account are not enforceable as assignable Scopes. Note that resources referenced in assignable Scopes need not exist. </param>
+        /// <param name="permissions"> The set of operations allowed through this Role Definition. </param>
+        /// <returns> A new <see cref="CosmosDB.CassandraRoleDefinitionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CassandraRoleDefinitionData CassandraRoleDefinitionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string roleDefinitionId, string roleName, CosmosDBSqlRoleDefinitionType? @type, IEnumerable<string> assignableScopes, IEnumerable<CosmosDBSqlRolePermission> permissions)
+        {
+            return new CassandraRoleDefinitionData(roleDefinitionId is null && roleName is null && @type is null && assignableScopes is null && permissions is null ? default : new CassandraRoleDefinitionResourceProperties(
+                roleDefinitionId,
+                roleName,
+                @type,
+                (assignableScopes ?? new ChangeTrackingList<string>()).ToList(),
+                (permissions ?? new ChangeTrackingList<CosmosDBSqlRolePermission>()).ToList(),
+                default), name, default);
+        }
+
+        /// <summary> Parameters to create and update an Azure Cosmos DB Cassandra Role Assignment. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The GUID for the Role Assignment. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="roleDefinitionId"> The unique identifier for the associated Role Definition. </param>
+        /// <param name="scope"> The data plane resource path for which access is being granted through this Cassandra Role Assignment. </param>
+        /// <param name="principalId"> The unique identifier for the associated AAD principal in the AAD graph to which access is being granted through this Cassandra Role Assignment. Tenant ID for the principal is inferred using the tenant associated with the subscription. </param>
+        /// <param name="provisioningState"> Provisioning state of the resource. </param>
+        /// <returns> A new <see cref="CosmosDB.CassandraRoleAssignmentData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CassandraRoleAssignmentData CassandraRoleAssignmentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string roleDefinitionId, string scope, string principalId, string provisioningState)
+        {
+            return new CassandraRoleAssignmentData(roleDefinitionId is null && scope is null && principalId is null && provisioningState is null ? default : new CassandraRoleAssignmentResourceProperties(roleDefinitionId, scope, principalId, provisioningState, default), name, default);
+        }
+
+        /// <summary> Parameters to create and update an Azure Cosmos DB Gremlin Role Definition. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The GUID for the Role Definition. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="roleDefinitionId"> The path id for the Role Definition. </param>
+        /// <param name="roleName"> A user-friendly name for the Role Definition. Must be unique for the database account. </param>
+        /// <param name="type"> Indicates whether the Role Definition was built-in or user created. </param>
+        /// <param name="assignableScopes"> A set of fully qualified Scopes at or below which Gremlin Role Assignments may be created using this Role Definition. This will allow application of this Role Definition on the entire database account or any underlying Database / Collection. Must have at least one element. Scopes higher than Database account are not enforceable as assignable Scopes. Note that resources referenced in assignable Scopes need not exist. </param>
+        /// <param name="permissions"> The set of operations allowed through this Role Definition. </param>
+        /// <returns> A new <see cref="CosmosDB.GremlinRoleDefinitionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static GremlinRoleDefinitionData GremlinRoleDefinitionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string roleDefinitionId, string roleName, CosmosDBSqlRoleDefinitionType? @type, IEnumerable<string> assignableScopes, IEnumerable<CosmosDBSqlRolePermission> permissions)
+        {
+            return new GremlinRoleDefinitionData(roleDefinitionId is null && roleName is null && @type is null && assignableScopes is null && permissions is null ? default : new GremlinRoleDefinitionResourceProperties(
+                roleDefinitionId,
+                roleName,
+                @type,
+                (assignableScopes ?? new ChangeTrackingList<string>()).ToList(),
+                (permissions ?? new ChangeTrackingList<CosmosDBSqlRolePermission>()).ToList(),
+                default), name, default);
+        }
+
+        /// <summary> Parameters to create and update an Azure Cosmos DB Gremlin Role Assignment. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The GUID for the Role Assignment. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="roleDefinitionId"> The unique identifier for the associated Role Definition. </param>
+        /// <param name="scope"> The data plane resource path for which access is being granted through this Gremlin Role Assignment. </param>
+        /// <param name="principalId"> The unique identifier for the associated AAD principal in the AAD graph to which access is being granted through this Gremlin Role Assignment. Tenant ID for the principal is inferred using the tenant associated with the subscription. </param>
+        /// <param name="provisioningState"> Provisioning state of the resource. </param>
+        /// <returns> A new <see cref="CosmosDB.GremlinRoleAssignmentData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static GremlinRoleAssignmentData GremlinRoleAssignmentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string roleDefinitionId, string scope, string principalId, string provisioningState)
+        {
+            return new GremlinRoleAssignmentData(roleDefinitionId is null && scope is null && principalId is null && provisioningState is null ? default : new GremlinRoleAssignmentResourceProperties(roleDefinitionId, scope, principalId, provisioningState, default), name, default);
+        }
+
+        /// <summary> A notebook workspace resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="notebookServerEndpoint"> Specifies the endpoint of Notebook server. </param>
+        /// <param name="status"> Status of the notebook workspace. Possible values are: Creating, Online, Deleting, Failed, Updating. </param>
+        /// <returns> A new <see cref="CosmosDB.NotebookWorkspaceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static NotebookWorkspaceData NotebookWorkspaceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string notebookServerEndpoint, string status)
+        {
+            return new NotebookWorkspaceData(notebookServerEndpoint is null && status is null ? default : new NotebookWorkspaceProperties(notebookServerEndpoint, status, default), default, default);
+        }
+
+        /// <summary> A private link resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the private link resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="groupId"> The private link resource group id. </param>
+        /// <param name="requiredMembers"> The private link resource required member names. </param>
+        /// <param name="requiredZoneNames"> The private link resource required zone names. </param>
+        /// <returns> A new <see cref="CosmosDB.CosmosDBPrivateLinkResourceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CosmosDBPrivateLinkResourceData CosmosDBPrivateLinkResourceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string groupId, IEnumerable<string> requiredMembers, IEnumerable<string> requiredZoneNames)
+        {
+            return new CosmosDBPrivateLinkResourceData(groupId is null && requiredMembers is null && requiredZoneNames is null ? default : new CosmosDBPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default), name, default);
+        }
+
+        /// <summary> Cosmos DB location get result. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Cosmos DB location metadata. </param>
+        /// <returns> A new <see cref="CosmosDB.CosmosDBLocationData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CosmosDBLocationData CosmosDBLocationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, CosmosDBLocationProperties properties)
+        {
+            return new CosmosDBLocationData(properties, default, default);
+        }
+
         /// <summary> Properties of a managed Cassandra cluster. </summary>
         /// <param name="provisioningState"> The status of the resource at the time the operation was called. </param>
         /// <param name="restoreFromBackupId"> To create an empty cluster, omit this field or set it to null. To restore a backup into a new cluster, set this field to the resource id of the backup. </param>
@@ -6058,6 +5990,71 @@ namespace Azure.ResourceManager.CosmosDB.Models
                 default);
         }
 
+        /// <summary> A managed Cassandra data center. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Data center name in a managed Cassandra cluster. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Properties of a managed Cassandra data center. </param>
+        /// <returns> A new <see cref="CosmosDB.CassandraDataCenterData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CassandraDataCenterData CassandraDataCenterData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, CassandraDataCenterProperties properties)
+        {
+            return new CassandraDataCenterData(properties, name, default);
+        }
+
+        /// <summary> A Azure Cosmos DB restorable database account. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="accountName"> The name of the global database account. </param>
+        /// <param name="createdOn"> The creation time of the restorable database account (ISO-8601 format). </param>
+        /// <param name="oldestRestorableOn"> The least recent time at which the database account can be restored to (ISO-8601 format). </param>
+        /// <param name="deletedOn"> The time at which the restorable database account has been deleted (ISO-8601 format). </param>
+        /// <param name="apiType"> The API type of the restorable database account. </param>
+        /// <param name="restorableLocations"> List of regions where the of the database account can be restored from. </param>
+        /// <param name="location"> The location of the resource group to which the resource belongs. </param>
+        /// <returns> A new <see cref="CosmosDB.RestorableCosmosDBAccountData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RestorableCosmosDBAccountData RestorableCosmosDBAccountData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string accountName, DateTimeOffset? createdOn, DateTimeOffset? oldestRestorableOn, DateTimeOffset? deletedOn, CosmosDBApiType? apiType, IEnumerable<RestorableLocationResourceInfo> restorableLocations, AzureLocation? location)
+        {
+            return new RestorableCosmosDBAccountData(accountName is null && createdOn is null && oldestRestorableOn is null && deletedOn is null && apiType is null && restorableLocations is null ? default : new RestorableDatabaseAccountProperties(
+                accountName,
+                createdOn,
+                oldestRestorableOn,
+                deletedOn,
+                apiType,
+                (restorableLocations ?? new ChangeTrackingList<RestorableLocationResourceInfo>()).ToList(),
+                default), default, location, default);
+        }
+
+        /// <summary> An Azure Cosmos DB SQL database event. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the ARM resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="resource"> The resource of an Azure Cosmos DB SQL database event. </param>
+        /// <returns> A new <see cref="Models.RestorableSqlDatabase"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RestorableSqlDatabase RestorableSqlDatabase(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ExtendedRestorableSqlDatabaseResourceInfo resource)
+        {
+            return new RestorableSqlDatabase(resource is null ? default : new RestorableSqlDatabaseProperties(resource, default), default, name, default, default);
+        }
+
+        /// <summary> An Azure Cosmos DB SQL container event. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the ARM resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="resource"> The resource of an Azure Cosmos DB SQL container event. </param>
+        /// <returns> A new <see cref="Models.RestorableSqlContainer"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RestorableSqlContainer RestorableSqlContainer(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ExtendedRestorableSqlContainerResourceInfo resource)
+        {
+            return new RestorableSqlContainer(resource is null ? default : new RestorableSqlContainerProperties(resource, default), default, name, default, default);
+        }
+
         /// <summary> Cosmos DB SQL container resource object. </summary>
         /// <param name="containerName"> Name of the Cosmos DB SQL container. </param>
         /// <param name="indexingPolicy"> The configuration of the indexing policy. By default, the indexing is automatic for all document paths within the container. </param>
@@ -6103,6 +6100,220 @@ namespace Azure.ResourceManager.CosmosDB.Models
                 timestamp,
                 eTag,
                 self);
+        }
+
+        /// <summary> Specific Databases to restore. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the ARM resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="databaseName"> The name of the database available for restore. </param>
+        /// <param name="collectionNames"> The names of the collections available for restore. </param>
+        /// <returns> A new <see cref="Models.RestorableSqlResourceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RestorableSqlResourceData RestorableSqlResourceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string databaseName, IEnumerable<string> collectionNames)
+        {
+            return new RestorableSqlResourceData(
+                default,
+                name,
+                default,
+                databaseName,
+                (collectionNames ?? new ChangeTrackingList<string>()).ToList(),
+                default);
+        }
+
+        /// <summary> An Azure Cosmos DB MongoDB database event. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the ARM resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="resource"> The resource of an Azure Cosmos DB MongoDB database event. </param>
+        /// <returns> A new <see cref="Models.RestorableMongoDBDatabase"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RestorableMongoDBDatabase RestorableMongoDBDatabase(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ExtendedRestorableMongoDBDatabaseResourceInfo resource)
+        {
+            return new RestorableMongoDBDatabase(resource is null ? default : new RestorableMongodbDatabaseProperties(resource, default), default, name, default, default);
+        }
+
+        /// <summary> An Azure Cosmos DB MongoDB collection event. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the ARM resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="resource"> The resource of an Azure Cosmos DB MongoDB collection event. </param>
+        /// <returns> A new <see cref="Models.RestorableMongoDBCollection"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RestorableMongoDBCollection RestorableMongoDBCollection(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ExtendedRestorableMongoDBCollectionResourceInfo resource)
+        {
+            return new RestorableMongoDBCollection(resource is null ? default : new RestorableMongodbCollectionProperties(resource, default), default, name, default, default);
+        }
+
+        /// <summary> Specific Databases to restore. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the ARM resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="databaseName"> The name of the database available for restore. </param>
+        /// <param name="collectionNames"> The names of the collections available for restore. </param>
+        /// <returns> A new <see cref="Models.RestorableMongoDBResourceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RestorableMongoDBResourceData RestorableMongoDBResourceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string databaseName, IEnumerable<string> collectionNames)
+        {
+            return new RestorableMongoDBResourceData(
+                default,
+                name,
+                default,
+                databaseName,
+                (collectionNames ?? new ChangeTrackingList<string>()).ToList(),
+                default);
+        }
+
+        /// <summary> An Azure Cosmos DB Gremlin database event. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the ARM resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="resource"> The resource of an Azure Cosmos DB Gremlin database event. </param>
+        /// <returns> A new <see cref="Models.RestorableGremlinDatabase"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RestorableGremlinDatabase RestorableGremlinDatabase(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ExtendedRestorableGremlinDatabaseResourceInfo resource)
+        {
+            return new RestorableGremlinDatabase(resource is null ? default : new RestorableGremlinDatabaseProperties(resource, default), default, name, default, default);
+        }
+
+        /// <summary> An Azure Cosmos DB Gremlin graph event. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the ARM resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="resource"> The resource of an Azure Cosmos DB Gremlin graph event. </param>
+        /// <returns> A new <see cref="Models.RestorableGremlinGraph"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RestorableGremlinGraph RestorableGremlinGraph(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ExtendedRestorableGremlinGraphResourceInfo resource)
+        {
+            return new RestorableGremlinGraph(resource is null ? default : new RestorableGremlinGraphProperties(resource, default), default, name, default, default);
+        }
+
+        /// <summary> Specific Databases to restore. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the ARM resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="databaseName"> The name of the gremlin database available for restore. </param>
+        /// <param name="graphNames"> The names of the graphs available for restore. </param>
+        /// <returns> A new <see cref="Models.RestorableGremlinResourceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RestorableGremlinResourceData RestorableGremlinResourceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string databaseName, IEnumerable<string> graphNames)
+        {
+            return new RestorableGremlinResourceData(
+                default,
+                name,
+                default,
+                databaseName,
+                (graphNames ?? new ChangeTrackingList<string>()).ToList(),
+                default);
+        }
+
+        /// <summary> An Azure Cosmos DB Table event. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the ARM resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="resource"> The resource of an Azure Cosmos DB Table event. </param>
+        /// <returns> A new <see cref="Models.RestorableTable"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RestorableTable RestorableTable(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ExtendedRestorableTableResourceInfo resource)
+        {
+            return new RestorableTable(resource is null ? default : new RestorableTableProperties(resource, default), default, name, default, default);
+        }
+
+        /// <summary> Properties for the database account. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Cosmos DB service name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Services response resource. </param>
+        /// <returns> A new <see cref="CosmosDB.CosmosDBServiceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CosmosDBServiceData CosmosDBServiceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, CosmosDBServiceProperties properties)
+        {
+            return new CosmosDBServiceData(properties, name, default);
+        }
+
+        /// <summary> Parameters to create and update an Azure Cosmos DB MongoMI Role Definition. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The GUID for the Role Definition. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="roleDefinitionId"> The path id for the Role Definition. </param>
+        /// <param name="roleName"> A user-friendly name for the Role Definition. Must be unique for the database account. </param>
+        /// <param name="type"> Indicates whether the Role Definition was built-in or user created. </param>
+        /// <param name="assignableScopes"> A set of fully qualified Scopes at or below which MongoMI Role Assignments may be created using this Role Definition. This will allow application of this Role Definition on the entire database account or any underlying Database / Collection. Must have at least one element. Scopes higher than Database account are not enforceable as assignable Scopes. Note that resources referenced in assignable Scopes need not exist. </param>
+        /// <param name="permissions"> The set of operations allowed through this Role Definition. </param>
+        /// <returns> A new <see cref="CosmosDB.MongoMIRoleDefinitionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static MongoMIRoleDefinitionData MongoMIRoleDefinitionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string roleDefinitionId, string roleName, CosmosDBSqlRoleDefinitionType? @type, IEnumerable<string> assignableScopes, IEnumerable<CosmosDBSqlRolePermission> permissions)
+        {
+            return new MongoMIRoleDefinitionData(roleDefinitionId is null && roleName is null && @type is null && assignableScopes is null && permissions is null ? default : new MongoMIRoleDefinitionResourceProperties(
+                roleDefinitionId,
+                roleName,
+                @type,
+                (assignableScopes ?? new ChangeTrackingList<string>()).ToList(),
+                (permissions ?? new ChangeTrackingList<CosmosDBSqlRolePermission>()).ToList(),
+                default), name, default);
+        }
+
+        /// <summary> Parameters to create and update an Azure Cosmos DB MongoMI Role Assignment. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The GUID for the Role Assignment. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="roleDefinitionId"> The unique identifier for the associated Role Definition. </param>
+        /// <param name="scope"> The data plane resource path for which access is being granted through this MongoMI Role Assignment. </param>
+        /// <param name="principalId"> The unique identifier for the associated AAD principal in the AAD graph to which access is being granted through this MongoMI Role Assignment. Tenant ID for the principal is inferred using the tenant associated with the subscription. </param>
+        /// <param name="provisioningState"> Provisioning state of the resource. </param>
+        /// <returns> A new <see cref="CosmosDB.MongoMIRoleAssignmentData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static MongoMIRoleAssignmentData MongoMIRoleAssignmentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string roleDefinitionId, string scope, string principalId, string provisioningState)
+        {
+            return new MongoMIRoleAssignmentData(roleDefinitionId is null && scope is null && principalId is null && provisioningState is null ? default : new MongoMIRoleAssignmentResourceProperties(roleDefinitionId, scope, principalId, provisioningState, default), name, default);
+        }
+
+        /// <summary> An Azure Cosmos DB Fleetspace. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Cosmos DB fleetspace name. Needs to be unique under a fleet. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="provisioningState"> A provisioning state of the Fleetspace. </param>
+        /// <param name="fleetspaceApiKind"> The kind of API this fleetspace belongs to. Acceptable values: 'NoSQL'. </param>
+        /// <param name="serviceTier"> Service Tier for the fleetspace. GeneralPurpose types refers to single write region accounts that can be added to this fleetspace, whereas BusinessCritical refers to multi write region. </param>
+        /// <param name="dataRegions"> List of data regions assigned to the fleetspace. Eg [westus2]. </param>
+        /// <param name="throughputPoolConfiguration"> Configuration for throughput pool in the fleetspace. </param>
+        /// <returns> A new <see cref="CosmosDB.CosmosDBFleetspaceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CosmosDBFleetspaceData CosmosDBFleetspaceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, CosmosDBStatus? provisioningState, CosmosDBFleetspaceApiKind? fleetspaceApiKind, CosmosDBFleetspaceServiceTier? serviceTier, IEnumerable<AzureLocation> dataRegions, CosmosDBFleetspaceThroughputPoolConfiguration throughputPoolConfiguration)
+        {
+            return new CosmosDBFleetspaceData(provisioningState is null && fleetspaceApiKind is null && serviceTier is null && dataRegions is null && throughputPoolConfiguration is null ? default : new FleetspaceProperties(
+                provisioningState,
+                fleetspaceApiKind,
+                serviceTier,
+                (dataRegions ?? new ChangeTrackingList<AzureLocation>()).ToList(),
+                throughputPoolConfiguration,
+                default), name, default);
+        }
+
+        /// <summary> An Azure Cosmos DB Fleetspace Account. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Cosmos DB fleetspace account name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="provisioningState"> A provisioning state of the Fleetspace Account. </param>
+        /// <param name="globalDatabaseAccountProperties"> Configuration for fleetspace Account in the fleetspace. </param>
+        /// <returns> A new <see cref="CosmosDB.CosmosDBFleetspaceAccountData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CosmosDBFleetspaceAccountData CosmosDBFleetspaceAccountData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, CosmosDBStatus? provisioningState, CosmosDBFleetspaceAccountConfiguration globalDatabaseAccountProperties)
+        {
+            return new CosmosDBFleetspaceAccountData(provisioningState is null && globalDatabaseAccountProperties is null ? default : new FleetspaceAccountProperties(provisioningState, globalDatabaseAccountProperties, default), name, default);
         }
 
         /// <summary> An Azure Cosmos DB database account. </summary>
@@ -6228,10 +6439,10 @@ namespace Azure.ResourceManager.CosmosDB.Models
         }
 
         /// <summary> A private endpoint connection. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the private endpoint connection. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="privateEndpointId"> Resource id of the private endpoint. </param>
         /// <param name="connectionState"> Connection State of the Private Endpoint Connection. </param>
         /// <param name="groupId"> Group id of the private endpoint. </param>
@@ -6240,13 +6451,7 @@ namespace Azure.ResourceManager.CosmosDB.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static CosmosDBPrivateEndpointConnectionData CosmosDBPrivateEndpointConnectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ResourceIdentifier privateEndpointId, CosmosDBPrivateLinkServiceConnectionStateProperty connectionState, string groupId, string provisioningState)
         {
-            return new CosmosDBPrivateEndpointConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                privateEndpointId is null && connectionState is null && groupId is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpointProperty(privateEndpointId, default), connectionState, groupId, provisioningState, default),
-                default);
+            return new CosmosDBPrivateEndpointConnectionData(privateEndpointId is null && connectionState is null && groupId is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpointProperty(privateEndpointId, default), connectionState, groupId, provisioningState, default), name, default);
         }
 
         /// <summary> Parameters for patching Azure Cosmos DB database account properties. </summary>
@@ -6860,10 +7065,10 @@ namespace Azure.ResourceManager.CosmosDB.Models
         }
 
         /// <summary> A Azure Cosmos DB restorable database account. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="location"> The location of the resource group to which the resource belongs. </param>
         /// <param name="accountName"> The name of the global database account. </param>
         /// <param name="createdOn"> The creation time of the restorable database account (ISO-8601 format). </param>
@@ -6875,21 +7080,14 @@ namespace Azure.ResourceManager.CosmosDB.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static RestorableCosmosDBAccountData RestorableCosmosDBAccountData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AzureLocation? location, string accountName, DateTimeOffset? createdOn, DateTimeOffset? deletedOn, DateTimeOffset? oldestRestorableOn, CosmosDBApiType? apiType, IEnumerable<RestorableLocationResourceInfo> restorableLocations)
         {
-            return new RestorableCosmosDBAccountData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                accountName is null && createdOn is null && oldestRestorableOn is null && deletedOn is null && apiType is null && restorableLocations is null ? default : new RestorableDatabaseAccountProperties(
-                    accountName,
-                    createdOn,
-                    oldestRestorableOn,
-                    deletedOn,
-                    apiType,
-                    (restorableLocations ?? new ChangeTrackingList<RestorableLocationResourceInfo>()).ToList(),
-                    default),
-                location,
-                default);
+            return new RestorableCosmosDBAccountData(accountName is null && createdOn is null && oldestRestorableOn is null && deletedOn is null && apiType is null && restorableLocations is null ? default : new RestorableDatabaseAccountProperties(
+                accountName,
+                createdOn,
+                oldestRestorableOn,
+                deletedOn,
+                apiType,
+                (restorableLocations ?? new ChangeTrackingList<RestorableLocationResourceInfo>()).ToList(),
+                default), default, location, default);
         }
 
         /// <summary> Cosmos DB SQL database resource object. </summary>

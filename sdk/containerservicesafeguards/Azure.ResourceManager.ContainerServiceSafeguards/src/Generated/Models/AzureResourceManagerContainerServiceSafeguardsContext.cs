@@ -7,7 +7,6 @@
 
 using System.ClientModel.Primitives;
 using Azure.ResourceManager.ContainerServiceSafeguards.Models;
-using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.ContainerServiceSafeguards
 {
@@ -18,7 +17,6 @@ namespace Azure.ResourceManager.ContainerServiceSafeguards
     [ModelReaderWriterBuildable(typeof(DeploymentSafeguardData))]
     [ModelReaderWriterBuildable(typeof(DeploymentSafeguardResource))]
     [ModelReaderWriterBuildable(typeof(DeploymentSafeguardsProperties))]
-    [ModelReaderWriterBuildable(typeof(SystemData))]
     public partial class AzureResourceManagerContainerServiceSafeguardsContext : ModelReaderWriterContext
     {
     }

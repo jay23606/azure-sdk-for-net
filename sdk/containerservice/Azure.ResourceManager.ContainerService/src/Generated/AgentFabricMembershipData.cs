@@ -32,17 +32,15 @@ namespace Azure.ResourceManager.ContainerService
         }
 
         /// <summary> Initializes a new instance of <see cref="AgentFabricMembershipData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the AgentFabricMembership. </param>
         /// <param name="sku"> The SKU of the AgentFabric membership. Determines which AgentFabric components are deployed to the cluster. </param>
         /// <param name="managedBy"> Resource ID of the AgentFabric that this cluster is a member of. The AgentFabric must be in the same tenant and subscription as the managed cluster. As the ARM envelope property, it also stops a complete mode deployment from deleting the membership and silently detaching the cluster. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AgentFabricMembershipData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AgentFabricMembershipProperties properties, AgentFabricMembershipSku sku, ResourceIdentifier managedBy, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal AgentFabricMembershipData(AgentFabricMembershipProperties properties, string name, AgentFabricMembershipSku sku, ResourceIdentifier managedBy, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             Sku = sku;
             ManagedBy = managedBy;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -51,6 +49,10 @@ namespace Azure.ResourceManager.ContainerService
         /// <summary> The resource-specific properties for this resource. </summary>
         [WirePath("properties")]
         internal AgentFabricMembershipProperties Properties { get; set; }
+
+        /// <summary> The name of the AgentFabricMembership. </summary>
+        [WirePath("name")]
+        public string Name { get; }
 
         /// <summary> The SKU of the AgentFabric membership. Determines which AgentFabric components are deployed to the cluster. </summary>
         [WirePath("sku")]

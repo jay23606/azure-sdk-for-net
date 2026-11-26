@@ -25,20 +25,22 @@ namespace Azure.ResourceManager.CosmosDB
         }
 
         /// <summary> Initializes a new instance of <see cref="CosmosDBLocationData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Cosmos DB location metadata. </param>
+        /// <param name="name"> Cosmos DB region, with spaces between words and each word capitalized. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CosmosDBLocationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, CosmosDBLocationProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal CosmosDBLocationData(CosmosDBLocationProperties properties, AzureLocation name, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Cosmos DB location metadata. </summary>
         [WirePath("properties")]
         public CosmosDBLocationProperties Properties { get; set; }
+
+        /// <summary> Cosmos DB region, with spaces between words and each word capitalized. </summary>
+        [WirePath("name")]
+        public AzureLocation Name { get; }
     }
 }

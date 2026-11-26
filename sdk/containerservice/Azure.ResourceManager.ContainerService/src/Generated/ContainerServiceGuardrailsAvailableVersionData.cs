@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.ContainerService.Models;
 using Azure.ResourceManager.Models;
 
@@ -27,20 +26,22 @@ namespace Azure.ResourceManager.ContainerService
         }
 
         /// <summary> Initializes a new instance of <see cref="ContainerServiceGuardrailsAvailableVersionData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Whether the version is default or not and support info. </param>
+        /// <param name="name"> Safeguards version. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ContainerServiceGuardrailsAvailableVersionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ContainerServiceGuardrailsAvailableVersionsProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal ContainerServiceGuardrailsAvailableVersionData(ContainerServiceGuardrailsAvailableVersionsProperties properties, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Whether the version is default or not and support info. </summary>
         [WirePath("properties")]
         public ContainerServiceGuardrailsAvailableVersionsProperties Properties { get; }
+
+        /// <summary> Safeguards version. </summary>
+        [WirePath("name")]
+        public string Name { get; }
     }
 }

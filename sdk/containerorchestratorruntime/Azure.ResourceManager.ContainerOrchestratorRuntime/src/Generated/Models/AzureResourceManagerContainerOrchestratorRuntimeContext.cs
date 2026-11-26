@@ -7,7 +7,6 @@
 
 using System.ClientModel.Primitives;
 using Azure.ResourceManager.ContainerOrchestratorRuntime.Models;
-using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.ContainerOrchestratorRuntime
 {
@@ -36,7 +35,6 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime
     [ModelReaderWriterBuildable(typeof(StorageClassPropertiesUpdate))]
     [ModelReaderWriterBuildable(typeof(StorageClassTypeProperties))]
     [ModelReaderWriterBuildable(typeof(StorageClassTypePropertiesUpdate))]
-    [ModelReaderWriterBuildable(typeof(SystemData))]
     public partial class AzureResourceManagerContainerOrchestratorRuntimeContext : ModelReaderWriterContext
     {
     }

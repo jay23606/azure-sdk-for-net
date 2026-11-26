@@ -10,7 +10,6 @@ using System.Collections.Generic;
 using System.Linq;
 using Azure.Core;
 using Azure.ResourceManager.DatabaseFleetManager;
-using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.DatabaseFleetManager.Models
 {
@@ -19,21 +18,12 @@ namespace Azure.ResourceManager.DatabaseFleetManager.Models
     {
 
         /// <summary> A fleet database. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Fleet database properties. </param>
+        /// <param name="name"> Name of the database. </param>
         /// <returns> A new <see cref="DatabaseFleetManager.FleetDatabaseData"/> instance for mocking. </returns>
-        public static FleetDatabaseData FleetDatabaseData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, FleetDatabaseProperties properties = default)
+        public static FleetDatabaseData FleetDatabaseData(FleetDatabaseProperties properties = default, string name = default)
         {
-            return new FleetDatabaseData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new FleetDatabaseData(properties, name, default);
         }
 
         /// <summary> Fleet database properties. </summary>
@@ -129,21 +119,12 @@ namespace Azure.ResourceManager.DatabaseFleetManager.Models
         }
 
         /// <summary> A fleetspace. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> A Fleetspace properties. </param>
+        /// <param name="name"> Name of the fleetspace. </param>
         /// <returns> A new <see cref="DatabaseFleetManager.DatabaseFleetspaceData"/> instance for mocking. </returns>
-        public static DatabaseFleetspaceData DatabaseFleetspaceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, FleetspaceProperties properties = default)
+        public static DatabaseFleetspaceData DatabaseFleetspaceData(FleetspaceProperties properties = default, string name = default)
         {
-            return new DatabaseFleetspaceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new DatabaseFleetspaceData(properties, name, default);
         }
 
         /// <summary> A Fleetspace properties. </summary>
@@ -205,27 +186,16 @@ namespace Azure.ResourceManager.DatabaseFleetManager.Models
         }
 
         /// <summary> A Database Fleet. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The fleet properties. </param>
+        /// <param name="name"> Name of the database fleet. </param>
         /// <returns> A new <see cref="DatabaseFleetManager.DatabaseFleetData"/> instance for mocking. </returns>
-        public static DatabaseFleetData DatabaseFleetData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, FleetProperties properties = default)
+        public static DatabaseFleetData DatabaseFleetData(IDictionary<string, string> tags = default, AzureLocation location = default, FleetProperties properties = default, string name = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DatabaseFleetData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                properties,
-                default);
+            return new DatabaseFleetData(tags ?? new ChangeTrackingDictionary<string, string>(), location, properties, name, default);
         }
 
         /// <summary> The Database Fleet properties. </summary>
@@ -249,21 +219,12 @@ namespace Azure.ResourceManager.DatabaseFleetManager.Models
         }
 
         /// <summary> A firewall rule. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> A Firewall rule properties. </param>
+        /// <param name="name"> Name of the firewall rule. </param>
         /// <returns> A new <see cref="DatabaseFleetManager.FirewallRuleData"/> instance for mocking. </returns>
-        public static FirewallRuleData FirewallRuleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, FirewallRuleProperties properties = default)
+        public static FirewallRuleData FirewallRuleData(FirewallRuleProperties properties = default, string name = default)
         {
-            return new FirewallRuleData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new FirewallRuleData(properties, name, default);
         }
 
         /// <summary> A Firewall rule properties. </summary>
@@ -277,21 +238,12 @@ namespace Azure.ResourceManager.DatabaseFleetManager.Models
         }
 
         /// <summary> A SQL Database Fleet tier. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> A Fleet tier properties. </param>
+        /// <param name="name"> Name of the tier. </param>
         /// <returns> A new <see cref="DatabaseFleetManager.FleetTierData"/> instance for mocking. </returns>
-        public static FleetTierData FleetTierData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, FleetTierProperties properties = default)
+        public static FleetTierData FleetTierData(FleetTierProperties properties = default, string name = default)
         {
-            return new FleetTierData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new FleetTierData(properties, name, default);
         }
 
         /// <summary> A Fleet tier properties. </summary>

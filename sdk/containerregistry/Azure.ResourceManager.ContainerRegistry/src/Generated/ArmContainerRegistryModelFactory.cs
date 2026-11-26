@@ -208,23 +208,14 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the private link resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="connectionState"> A collection of information about the state of the connection between service consumer and provider. </param>
         /// <param name="provisioningState"> The provisioning state of private endpoint connection resource. </param>
         /// <param name="privateEndpointId"> This is private endpoint resource created with Microsoft.Network resource provider. </param>
+        /// <param name="name"> The name of the private endpoint connection. </param>
         /// <returns> A new <see cref="ContainerRegistry.ContainerRegistryPrivateEndpointConnectionData"/> instance for mocking. </returns>
-        public static ContainerRegistryPrivateEndpointConnectionData ContainerRegistryPrivateEndpointConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ContainerRegistryPrivateLinkServiceConnectionState connectionState = default, ContainerRegistryProvisioningState? provisioningState = default, ResourceIdentifier privateEndpointId = default)
+        public static ContainerRegistryPrivateEndpointConnectionData ContainerRegistryPrivateEndpointConnectionData(ContainerRegistryPrivateLinkServiceConnectionState connectionState = default, ContainerRegistryProvisioningState? provisioningState = default, ResourceIdentifier privateEndpointId = default, string name = default)
         {
-            return new ContainerRegistryPrivateEndpointConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                privateEndpointId is null && connectionState is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), connectionState, provisioningState, default),
-                default);
+            return new ContainerRegistryPrivateEndpointConnectionData(privateEndpointId is null && connectionState is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), connectionState, provisioningState, default), name, default);
         }
 
         /// <summary> The state of a private link service connection. </summary>
@@ -437,31 +428,22 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the private link resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="packageSource"> The package source of the archive. </param>
         /// <param name="publishedVersion"> The published version of the archive. </param>
         /// <param name="repositoryEndpointPrefix"> Gets or sets the RepositoryEndpointPrefix. </param>
         /// <param name="repositoryEndpoint"> Gets the RepositoryEndpoint. </param>
         /// <param name="provisioningState"> The provisioning state of the archive at the time the operation was called. </param>
+        /// <param name="name"> The name of the archive resource. </param>
         /// <returns> A new <see cref="ContainerRegistry.ContainerRegistryArchiveData"/> instance for mocking. </returns>
-        public static ContainerRegistryArchiveData ContainerRegistryArchiveData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ContainerRegistryArchivePackageSourceProperties packageSource = default, string publishedVersion = default, string repositoryEndpointPrefix = default, string repositoryEndpoint = default, ContainerRegistryProvisioningState? provisioningState = default)
+        public static ContainerRegistryArchiveData ContainerRegistryArchiveData(ContainerRegistryArchivePackageSourceProperties packageSource = default, string publishedVersion = default, string repositoryEndpointPrefix = default, string repositoryEndpoint = default, ContainerRegistryProvisioningState? provisioningState = default, string name = default)
         {
-            return new ContainerRegistryArchiveData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                packageSource is null && publishedVersion is null && repositoryEndpointPrefix is null && repositoryEndpoint is null && provisioningState is null ? default : new ArchiveProperties(
-                    packageSource,
-                    publishedVersion,
-                    repositoryEndpointPrefix,
-                    repositoryEndpoint,
-                    provisioningState,
-                    default),
-                default);
+            return new ContainerRegistryArchiveData(packageSource is null && publishedVersion is null && repositoryEndpointPrefix is null && repositoryEndpoint is null && provisioningState is null ? default : new ArchiveProperties(
+                packageSource,
+                publishedVersion,
+                repositoryEndpointPrefix,
+                repositoryEndpoint,
+                provisioningState,
+                default), name, default);
         }
 
         /// <summary> The properties of the archive package source. </summary>
@@ -480,28 +462,15 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
             return new ContainerRegistryArchivePatch(publishedVersion is null ? default : new ArchiveUpdateProperties(publishedVersion, default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the private link resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> The provisioning state of the archive at the time the operation was called. </param>
         /// <param name="archiveVersionErrorMessage"> The detailed error message for the archive version in the case of failure. </param>
+        /// <param name="name"> The name of the archive version resource. </param>
         /// <returns> A new <see cref="ContainerRegistry.ContainerRegistryArchiveVersionData"/> instance for mocking. </returns>
-        public static ContainerRegistryArchiveVersionData ContainerRegistryArchiveVersionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ContainerRegistryProvisioningState? provisioningState = default, string archiveVersionErrorMessage = default)
+        public static ContainerRegistryArchiveVersionData ContainerRegistryArchiveVersionData(ContainerRegistryProvisioningState? provisioningState = default, string archiveVersionErrorMessage = default, string name = default)
         {
-            return new ContainerRegistryArchiveVersionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && archiveVersionErrorMessage is null ? default : new ArchiveVersionProperties(provisioningState, archiveVersionErrorMessage, default),
-                default);
+            return new ContainerRegistryArchiveVersionData(provisioningState is null && archiveVersionErrorMessage is null ? default : new ArchiveVersionProperties(provisioningState, archiveVersionErrorMessage, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the private link resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="credentialSetResourceId"> The ARM resource ID of the credential store which is associated with the cache rule. </param>
         /// <param name="additionalAuthenticationProperties"> Authentication configuration used by the cache rule to access the upstream source repository. </param>
         /// <param name="sourceRepository"> Source repository pulled from upstream. </param>
@@ -511,25 +480,19 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
         /// </param>
         /// <param name="createdOn"> The creation date of the cache rule. </param>
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
+        /// <param name="name"> The name of the cache rule. </param>
         /// <param name="identity"> The identity of the cache rule. </param>
         /// <returns> A new <see cref="ContainerRegistry.ContainerRegistryCacheRuleData"/> instance for mocking. </returns>
-        public static ContainerRegistryCacheRuleData ContainerRegistryCacheRuleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ResourceIdentifier credentialSetResourceId = default, ContainerRegistryCacheAuthentication additionalAuthenticationProperties = default, string sourceRepository = default, string targetRepository = default, DateTimeOffset? createdOn = default, ContainerRegistryProvisioningState? provisioningState = default, ManagedServiceIdentity identity = default)
+        public static ContainerRegistryCacheRuleData ContainerRegistryCacheRuleData(ResourceIdentifier credentialSetResourceId = default, ContainerRegistryCacheAuthentication additionalAuthenticationProperties = default, string sourceRepository = default, string targetRepository = default, DateTimeOffset? createdOn = default, ContainerRegistryProvisioningState? provisioningState = default, string name = default, ManagedServiceIdentity identity = default)
         {
-            return new ContainerRegistryCacheRuleData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                credentialSetResourceId is null && additionalAuthenticationProperties is null && sourceRepository is null && targetRepository is null && createdOn is null && provisioningState is null ? default : new CacheRuleProperties(
-                    credentialSetResourceId,
-                    additionalAuthenticationProperties,
-                    sourceRepository,
-                    targetRepository,
-                    createdOn,
-                    provisioningState,
-                    default),
-                identity,
-                default);
+            return new ContainerRegistryCacheRuleData(credentialSetResourceId is null && additionalAuthenticationProperties is null && sourceRepository is null && targetRepository is null && createdOn is null && provisioningState is null ? default : new CacheRuleProperties(
+                credentialSetResourceId,
+                additionalAuthenticationProperties,
+                sourceRepository,
+                targetRepository,
+                createdOn,
+                provisioningState,
+                default), name, identity, default);
         }
 
         /// <summary>
@@ -565,10 +528,6 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
             return new ContainerRegistryCacheRulePatch(credentialSetResourceId is null && additionalAuthenticationProperties is null ? default : new CacheRuleUpdateProperties(credentialSetResourceId, additionalAuthenticationProperties, default), identity, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the private link resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="loginServer"> The credentials are stored for this upstream or login server. </param>
         /// <param name="authCredentials">
         /// List of authentication credentials stored for an upstream.
@@ -576,18 +535,12 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
         /// </param>
         /// <param name="createdOn"> The creation date of credential store resource. </param>
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
+        /// <param name="name"> The name of the credential set. </param>
         /// <param name="identity"> Identities associated with the resource. This is used to access the KeyVault secrets. </param>
         /// <returns> A new <see cref="ContainerRegistry.ContainerRegistryCredentialSetData"/> instance for mocking. </returns>
-        public static ContainerRegistryCredentialSetData ContainerRegistryCredentialSetData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string loginServer = default, IEnumerable<ContainerRegistryAuthCredential> authCredentials = default, DateTimeOffset? createdOn = default, ContainerRegistryProvisioningState? provisioningState = default, ManagedServiceIdentity identity = default)
+        public static ContainerRegistryCredentialSetData ContainerRegistryCredentialSetData(string loginServer = default, IEnumerable<ContainerRegistryAuthCredential> authCredentials = default, DateTimeOffset? createdOn = default, ContainerRegistryProvisioningState? provisioningState = default, string name = default, ManagedServiceIdentity identity = default)
         {
-            return new ContainerRegistryCredentialSetData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                loginServer is null && authCredentials is null && createdOn is null && provisioningState is null ? default : new CredentialSetProperties(loginServer, (authCredentials ?? new ChangeTrackingList<ContainerRegistryAuthCredential>()).ToList(), createdOn, provisioningState, default),
-                identity,
-                default);
+            return new ContainerRegistryCredentialSetData(loginServer is null && authCredentials is null && createdOn is null && provisioningState is null ? default : new CredentialSetProperties(loginServer, (authCredentials ?? new ChangeTrackingList<ContainerRegistryAuthCredential>()).ToList(), createdOn, provisioningState, default), name, identity, default);
         }
 
         /// <summary> Authentication credential stored for an upstream. </summary>
@@ -622,10 +575,6 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
             return new ContainerRegistryCredentialSetPatch(authCredentials is null ? default : new CredentialSetUpdateProperties((authCredentials ?? new ChangeTrackingList<ContainerRegistryAuthCredential>()).ToList(), default), identity, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the private link resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
         /// <param name="mode"> The mode of the connected registry resource that indicates the permissions of the registry. </param>
         /// <param name="version"> The current version of ACR runtime on the connected registry. </param>
@@ -640,33 +589,27 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
         /// <param name="garbageCollection"> The garbage collection properties of the connected registry. </param>
         /// <param name="registrySyncResult"> The result of the connected registry's most recent sync with its parent. </param>
         /// <param name="activationStatus"> The activation status of the connected registry. </param>
+        /// <param name="name"> The name of the connected registry. </param>
         /// <param name="identity"> The user-assigned managed identity used by the on-prem connected registry to authenticate with the cloud registry for sync operations. Requires authType to be ManagedIdentity. </param>
         /// <returns> A new <see cref="ContainerRegistry.ConnectedRegistryData"/> instance for mocking. </returns>
-        public static ConnectedRegistryData ConnectedRegistryData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ContainerRegistryProvisioningState? provisioningState = default, ConnectedRegistryMode? mode = default, string version = default, ConnectedRegistryConnectionState? connectionState = default, DateTimeOffset? lastActivityOn = default, ConnectedRegistryParent parent = default, IEnumerable<ResourceIdentifier> clientTokenIds = default, ConnectedRegistryLoginServer loginServer = default, ConnectedRegistryLogging logging = default, IEnumerable<ConnectedRegistryStatusDetail> statusDetails = default, IEnumerable<string> notificationsList = default, GarbageCollectionProperties garbageCollection = default, ContainerRegistrySyncResult registrySyncResult = default, ConnectedRegistryActivationStatus? activationStatus = default, ManagedServiceIdentity identity = default)
+        public static ConnectedRegistryData ConnectedRegistryData(ContainerRegistryProvisioningState? provisioningState = default, ConnectedRegistryMode? mode = default, string version = default, ConnectedRegistryConnectionState? connectionState = default, DateTimeOffset? lastActivityOn = default, ConnectedRegistryParent parent = default, IEnumerable<ResourceIdentifier> clientTokenIds = default, ConnectedRegistryLoginServer loginServer = default, ConnectedRegistryLogging logging = default, IEnumerable<ConnectedRegistryStatusDetail> statusDetails = default, IEnumerable<string> notificationsList = default, GarbageCollectionProperties garbageCollection = default, ContainerRegistrySyncResult registrySyncResult = default, ConnectedRegistryActivationStatus? activationStatus = default, string name = default, ManagedServiceIdentity identity = default)
         {
-            return new ConnectedRegistryData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && mode is null && version is null && connectionState is null && lastActivityOn is null && activationStatus is null && parent is null && clientTokenIds is null && loginServer is null && logging is null && statusDetails is null && notificationsList is null && garbageCollection is null && registrySyncResult is null ? default : new ConnectedRegistryProperties(
-                    provisioningState,
-                    mode.GetValueOrDefault(),
-                    version,
-                    connectionState,
-                    lastActivityOn,
-                    activationStatus is null ? default : new ActivationProperties(activationStatus, default),
-                    parent,
-                    (clientTokenIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
-                    loginServer,
-                    logging,
-                    (statusDetails ?? new ChangeTrackingList<ConnectedRegistryStatusDetail>()).ToList(),
-                    (notificationsList ?? new ChangeTrackingList<string>()).ToList(),
-                    garbageCollection,
-                    registrySyncResult,
-                    default),
-                identity,
-                default);
+            return new ConnectedRegistryData(provisioningState is null && mode is null && version is null && connectionState is null && lastActivityOn is null && activationStatus is null && parent is null && clientTokenIds is null && loginServer is null && logging is null && statusDetails is null && notificationsList is null && garbageCollection is null && registrySyncResult is null ? default : new ConnectedRegistryProperties(
+                provisioningState,
+                mode.GetValueOrDefault(),
+                version,
+                connectionState,
+                lastActivityOn,
+                activationStatus is null ? default : new ActivationProperties(activationStatus, default),
+                parent,
+                (clientTokenIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
+                loginServer,
+                logging,
+                (statusDetails ?? new ChangeTrackingList<ConnectedRegistryStatusDetail>()).ToList(),
+                (notificationsList ?? new ChangeTrackingList<string>()).ToList(),
+                garbageCollection,
+                registrySyncResult,
+                default), name, identity, default);
         }
 
         /// <summary> The properties of the connected registry parent. </summary>
@@ -850,10 +793,6 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
             return new ContainerRegistryReplicationPatch(tags ?? new ChangeTrackingDictionary<string, string>(), isRegionEndpointEnabled is null ? default : new ReplicationUpdateParametersProperties(isRegionEndpointEnabled, default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the private link resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="description"> The user friendly description of the scope map. </param>
         /// <param name="scopeMapType"> The type of the scope map. E.g. BuildIn scope map. </param>
         /// <param name="createdOn"> The creation date of scope map. </param>
@@ -863,22 +802,17 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
         /// E.g. repositories/repository-name/content/read,
         /// repositories/repository-name/metadata/write
         /// </param>
+        /// <param name="name"> The name of the scope map. </param>
         /// <returns> A new <see cref="ContainerRegistry.ScopeMapData"/> instance for mocking. </returns>
-        public static ScopeMapData ScopeMapData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default, string scopeMapType = default, DateTimeOffset? createdOn = default, ContainerRegistryProvisioningState? provisioningState = default, IEnumerable<string> actions = default)
+        public static ScopeMapData ScopeMapData(string description = default, string scopeMapType = default, DateTimeOffset? createdOn = default, ContainerRegistryProvisioningState? provisioningState = default, IEnumerable<string> actions = default, string name = default)
         {
-            return new ScopeMapData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                description is null && scopeMapType is null && createdOn is null && provisioningState is null && actions is null ? default : new ScopeMapProperties(
-                    description,
-                    scopeMapType,
-                    createdOn,
-                    provisioningState,
-                    (actions ?? new ChangeTrackingList<string>()).ToList(),
-                    default),
-                default);
+            return new ScopeMapData(description is null && scopeMapType is null && createdOn is null && provisioningState is null && actions is null ? default : new ScopeMapProperties(
+                description,
+                scopeMapType,
+                createdOn,
+                provisioningState,
+                (actions ?? new ChangeTrackingList<string>()).ToList(),
+                default), name, default);
         }
 
         /// <param name="description"> The user friendly description of the scope map. </param>
@@ -893,31 +827,22 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
             return new ScopeMapPatch(description is null && actions is null ? default : new ScopeMapPropertiesUpdateParameters(description, (actions ?? new ChangeTrackingList<string>()).ToList(), default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the private link resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="createdOn"> The creation date of scope map. </param>
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
         /// <param name="scopeMapId"> The resource ID of the scope map to which the token will be associated with. </param>
         /// <param name="credentials"> The credentials that can be used for authenticating the token. </param>
         /// <param name="status"> The status of the token example enabled or disabled. </param>
+        /// <param name="name"> The name of the token. </param>
         /// <returns> A new <see cref="ContainerRegistry.ContainerRegistryTokenData"/> instance for mocking. </returns>
-        public static ContainerRegistryTokenData ContainerRegistryTokenData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DateTimeOffset? createdOn = default, ContainerRegistryProvisioningState? provisioningState = default, ResourceIdentifier scopeMapId = default, ContainerRegistryTokenCredentials credentials = default, ContainerRegistryTokenStatus? status = default)
+        public static ContainerRegistryTokenData ContainerRegistryTokenData(DateTimeOffset? createdOn = default, ContainerRegistryProvisioningState? provisioningState = default, ResourceIdentifier scopeMapId = default, ContainerRegistryTokenCredentials credentials = default, ContainerRegistryTokenStatus? status = default, string name = default)
         {
-            return new ContainerRegistryTokenData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                createdOn is null && provisioningState is null && scopeMapId is null && credentials is null && status is null ? default : new TokenProperties(
-                    createdOn,
-                    provisioningState,
-                    scopeMapId,
-                    credentials,
-                    status,
-                    default),
-                default);
+            return new ContainerRegistryTokenData(createdOn is null && provisioningState is null && scopeMapId is null && credentials is null && status is null ? default : new TokenProperties(
+                createdOn,
+                provisioningState,
+                scopeMapId,
+                credentials,
+                status,
+                default), name, default);
         }
 
         /// <summary> The properties of the credentials that can be used for authenticating the token. </summary>
@@ -952,27 +877,16 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
             return new ContainerRegistryTokenPatch(scopeMapId is null && status is null && credentials is null ? default : new TokenUpdateProperties(scopeMapId, status, credentials, default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the private link resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="target"> The target properties of the export pipeline. </param>
         /// <param name="options"> The list of all options configured for the pipeline. </param>
         /// <param name="provisioningState"> The provisioning state of the pipeline at the time the operation was called. </param>
+        /// <param name="name"> The name of the export pipeline. </param>
         /// <param name="location"> The location of the export pipeline. </param>
         /// <param name="identity"> The identity of the export pipeline. </param>
         /// <returns> A new <see cref="ContainerRegistry.ContainerRegistryExportPipelineData"/> instance for mocking. </returns>
-        public static ContainerRegistryExportPipelineData ContainerRegistryExportPipelineData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ContainerRegistryExportPipelineTargetProperties target = default, IEnumerable<ContainerRegistryPipelineOption> options = default, ContainerRegistryProvisioningState? provisioningState = default, AzureLocation? location = default, ManagedServiceIdentity identity = default)
+        public static ContainerRegistryExportPipelineData ContainerRegistryExportPipelineData(ContainerRegistryExportPipelineTargetProperties target = default, IEnumerable<ContainerRegistryPipelineOption> options = default, ContainerRegistryProvisioningState? provisioningState = default, string name = default, AzureLocation? location = default, ManagedServiceIdentity identity = default)
         {
-            return new ContainerRegistryExportPipelineData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                target is null && options is null && provisioningState is null ? default : new ExportPipelineProperties(target, (options ?? new ChangeTrackingList<ContainerRegistryPipelineOption>()).ToList(), provisioningState, default),
-                location,
-                identity,
-                default);
+            return new ContainerRegistryExportPipelineData(target is null && options is null && provisioningState is null ? default : new ExportPipelineProperties(target, (options ?? new ChangeTrackingList<ContainerRegistryPipelineOption>()).ToList(), provisioningState, default), name, location, identity, default);
         }
 
         /// <summary> The properties of the export pipeline target. </summary>
@@ -990,28 +904,17 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
             return new ContainerRegistryExportPipelineTargetProperties(exportPipelineTargetPropertiesType, uri, keyVaultUri, storageAccessMode, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the private link resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="source"> The source properties of the import pipeline. </param>
         /// <param name="options"> The list of all options configured for the pipeline. </param>
         /// <param name="provisioningState"> The provisioning state of the pipeline at the time the operation was called. </param>
         /// <param name="sourceTriggerStatus"> The current status of the source trigger. </param>
+        /// <param name="name"> The name of the import pipeline. </param>
         /// <param name="location"> The location of the import pipeline. </param>
         /// <param name="identity"> The identity of the import pipeline. </param>
         /// <returns> A new <see cref="ContainerRegistry.ContainerRegistryImportPipelineData"/> instance for mocking. </returns>
-        public static ContainerRegistryImportPipelineData ContainerRegistryImportPipelineData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ContainerRegistryImportPipelineSourceProperties source = default, IEnumerable<ContainerRegistryPipelineOption> options = default, ContainerRegistryProvisioningState? provisioningState = default, ContainerRegistryTriggerStatus? sourceTriggerStatus = default, AzureLocation? location = default, ManagedServiceIdentity identity = default)
+        public static ContainerRegistryImportPipelineData ContainerRegistryImportPipelineData(ContainerRegistryImportPipelineSourceProperties source = default, IEnumerable<ContainerRegistryPipelineOption> options = default, ContainerRegistryProvisioningState? provisioningState = default, ContainerRegistryTriggerStatus? sourceTriggerStatus = default, string name = default, AzureLocation? location = default, ManagedServiceIdentity identity = default)
         {
-            return new ContainerRegistryImportPipelineData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                source is null && sourceTriggerStatus is null && options is null && provisioningState is null ? default : new ImportPipelineProperties(source, sourceTriggerStatus is null ? default : new PipelineTriggerProperties(sourceTriggerStatus is null ? default : new PipelineSourceTriggerProperties(sourceTriggerStatus.GetValueOrDefault(), default), default), (options ?? new ChangeTrackingList<ContainerRegistryPipelineOption>()).ToList(), provisioningState, default),
-                location,
-                identity,
-                default);
+            return new ContainerRegistryImportPipelineData(source is null && sourceTriggerStatus is null && options is null && provisioningState is null ? default : new ImportPipelineProperties(source, sourceTriggerStatus is null ? default : new PipelineTriggerProperties(sourceTriggerStatus is null ? default : new PipelineSourceTriggerProperties(sourceTriggerStatus.GetValueOrDefault(), default), default), (options ?? new ChangeTrackingList<ContainerRegistryPipelineOption>()).ToList(), provisioningState, default), name, location, identity, default);
         }
 
         /// <summary> The properties of the import pipeline source. </summary>
@@ -1029,24 +932,15 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
             return new ContainerRegistryImportPipelineSourceProperties(sourceType, uri, keyVaultUri, storageAccessMode, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the private link resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> The provisioning state of a pipeline run. </param>
         /// <param name="request"> The request parameters for a pipeline run. </param>
         /// <param name="response"> The response of a pipeline run. </param>
         /// <param name="forceUpdateTag"> How the pipeline run should be forced to recreate even if the pipeline run configuration has not changed. </param>
+        /// <param name="name"> The name of the pipeline run. </param>
         /// <returns> A new <see cref="ContainerRegistry.ContainerRegistryPipelineRunData"/> instance for mocking. </returns>
-        public static ContainerRegistryPipelineRunData ContainerRegistryPipelineRunData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ContainerRegistryProvisioningState? provisioningState = default, ContainerRegistryPipelineRunContent request = default, ContainerRegistryPipelineRunResult response = default, string forceUpdateTag = default)
+        public static ContainerRegistryPipelineRunData ContainerRegistryPipelineRunData(ContainerRegistryProvisioningState? provisioningState = default, ContainerRegistryPipelineRunContent request = default, ContainerRegistryPipelineRunResult response = default, string forceUpdateTag = default, string name = default)
         {
-            return new ContainerRegistryPipelineRunData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && request is null && response is null && forceUpdateTag is null ? default : new PipelineRunProperties(provisioningState, request, response, forceUpdateTag, default),
-                default);
+            return new ContainerRegistryPipelineRunData(provisioningState is null && request is null && response is null && forceUpdateTag is null ? default : new PipelineRunProperties(provisioningState, request, response, forceUpdateTag, default), name, default);
         }
 
         /// <summary> The request properties provided for a pipeline run. </summary>
@@ -1379,10 +1273,10 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
         }
 
         /// <summary> An object that represents a private endpoint connection for a container registry. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the private link resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the private endpoint connection. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="privateEndpointId"> This is private endpoint resource created with Microsoft.Network resource provider. </param>
         /// <param name="connectionState"> A collection of information about the state of the connection between service consumer and provider. </param>
         /// <param name="provisioningState"> The provisioning state of private endpoint connection resource. </param>
@@ -1390,20 +1284,14 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static ContainerRegistryPrivateEndpointConnectionData ContainerRegistryPrivateEndpointConnectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ResourceIdentifier privateEndpointId, ContainerRegistryPrivateLinkServiceConnectionState connectionState, ContainerRegistryProvisioningState? provisioningState)
         {
-            return new ContainerRegistryPrivateEndpointConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                privateEndpointId is null && connectionState is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), connectionState, provisioningState, default),
-                default);
+            return new ContainerRegistryPrivateEndpointConnectionData(privateEndpointId is null && connectionState is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), connectionState, provisioningState, default), name, default);
         }
 
         /// <summary> An object that represents a cache rule for a container registry. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the private link resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the cache rule. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="credentialSetResourceId"> The ARM resource ID of the credential store which is associated with the cache rule. </param>
         /// <param name="sourceRepository"> Source repository pulled from upstream. </param>
         /// <param name="targetRepository">
@@ -1416,28 +1304,21 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static ContainerRegistryCacheRuleData ContainerRegistryCacheRuleData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ResourceIdentifier credentialSetResourceId, string sourceRepository, string targetRepository, DateTimeOffset? createdOn, ContainerRegistryProvisioningState? provisioningState)
         {
-            return new ContainerRegistryCacheRuleData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                credentialSetResourceId is null && sourceRepository is null && targetRepository is null && createdOn is null && provisioningState is null ? default : new CacheRuleProperties(
-                    credentialSetResourceId,
-                    default,
-                    sourceRepository,
-                    targetRepository,
-                    createdOn,
-                    provisioningState,
-                    default),
+            return new ContainerRegistryCacheRuleData(credentialSetResourceId is null && sourceRepository is null && targetRepository is null && createdOn is null && provisioningState is null ? default : new CacheRuleProperties(
+                credentialSetResourceId,
                 default,
-                default);
+                sourceRepository,
+                targetRepository,
+                createdOn,
+                provisioningState,
+                default), name, default, default);
         }
 
         /// <summary> An object that represents a connected registry for a container registry. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the private link resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the connected registry. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
         /// <param name="mode"> The mode of the connected registry resource that indicates the permissions of the registry. </param>
         /// <param name="version"> The current version of ACR runtime on the connected registry. </param>
@@ -1455,29 +1336,22 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static ConnectedRegistryData ConnectedRegistryData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ContainerRegistryProvisioningState? provisioningState, ConnectedRegistryMode? mode, string version, ConnectedRegistryConnectionState? connectionState, DateTimeOffset? lastActivityOn, ConnectedRegistryActivationStatus? activationStatus, ConnectedRegistryParent parent, IEnumerable<ResourceIdentifier> clientTokenIds, ConnectedRegistryLoginServer loginServer, ConnectedRegistryLogging logging, IEnumerable<ConnectedRegistryStatusDetail> statusDetails, IEnumerable<string> notificationsList, GarbageCollectionProperties garbageCollection)
         {
-            return new ConnectedRegistryData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && mode is null && version is null && connectionState is null && lastActivityOn is null && activationStatus is null && parent is null && clientTokenIds is null && loginServer is null && logging is null && statusDetails is null && notificationsList is null && garbageCollection is null ? default : new ConnectedRegistryProperties(
-                    provisioningState,
-                    mode.GetValueOrDefault(),
-                    version,
-                    connectionState,
-                    lastActivityOn,
-                    activationStatus is null ? default : new ActivationProperties(activationStatus, default),
-                    parent,
-                    (clientTokenIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
-                    loginServer,
-                    logging,
-                    (statusDetails ?? new ChangeTrackingList<ConnectedRegistryStatusDetail>()).ToList(),
-                    (notificationsList ?? new ChangeTrackingList<string>()).ToList(),
-                    garbageCollection,
-                    default,
-                    default),
+            return new ConnectedRegistryData(provisioningState is null && mode is null && version is null && connectionState is null && lastActivityOn is null && activationStatus is null && parent is null && clientTokenIds is null && loginServer is null && logging is null && statusDetails is null && notificationsList is null && garbageCollection is null ? default : new ConnectedRegistryProperties(
+                provisioningState,
+                mode.GetValueOrDefault(),
+                version,
+                connectionState,
+                lastActivityOn,
+                activationStatus is null ? default : new ActivationProperties(activationStatus, default),
+                parent,
+                (clientTokenIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
+                loginServer,
+                logging,
+                (statusDetails ?? new ChangeTrackingList<ConnectedRegistryStatusDetail>()).ToList(),
+                (notificationsList ?? new ChangeTrackingList<string>()).ToList(),
+                garbageCollection,
                 default,
-                default);
+                default), name, default, default);
         }
 
         /// <summary> The sync properties of the connected registry with its parent. </summary>
@@ -1524,10 +1398,10 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
         }
 
         /// <summary> An object that represents a credential set resource for a container registry. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the private link resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the credential set. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="identity"> Identities associated with the resource. This is used to access the KeyVault secrets. </param>
         /// <param name="loginServer"> The credentials are stored for this upstream or login server. </param>
         /// <param name="authCredentials">
@@ -1540,14 +1414,57 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static ContainerRegistryCredentialSetData ContainerRegistryCredentialSetData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ManagedServiceIdentity identity, string loginServer, IEnumerable<ContainerRegistryAuthCredential> authCredentials, DateTimeOffset? createdOn, ContainerRegistryProvisioningState? provisioningState)
         {
-            return new ContainerRegistryCredentialSetData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                loginServer is null && authCredentials is null && createdOn is null && provisioningState is null ? default : new CredentialSetProperties(loginServer, (authCredentials ?? new ChangeTrackingList<ContainerRegistryAuthCredential>()).ToList(), createdOn, provisioningState, default),
-                identity,
-                default);
+            return new ContainerRegistryCredentialSetData(loginServer is null && authCredentials is null && createdOn is null && provisioningState is null ? default : new CredentialSetProperties(loginServer, (authCredentials ?? new ChangeTrackingList<ContainerRegistryAuthCredential>()).ToList(), createdOn, provisioningState, default), name, identity, default);
+        }
+
+        /// <summary> An object that represents a scope map for a container registry. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the scope map. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="description"> The user friendly description of the scope map. </param>
+        /// <param name="scopeMapType"> The type of the scope map. E.g. BuildIn scope map. </param>
+        /// <param name="createdOn"> The creation date of scope map. </param>
+        /// <param name="provisioningState"> Provisioning state of the resource. </param>
+        /// <param name="actions">
+        /// The list of scoped permissions for registry artifacts.
+        /// E.g. repositories/repository-name/content/read,
+        /// repositories/repository-name/metadata/write
+        /// </param>
+        /// <returns> A new <see cref="ContainerRegistry.ScopeMapData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ScopeMapData ScopeMapData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string description, string scopeMapType, DateTimeOffset? createdOn, ContainerRegistryProvisioningState? provisioningState, IEnumerable<string> actions)
+        {
+            return new ScopeMapData(description is null && scopeMapType is null && createdOn is null && provisioningState is null && actions is null ? default : new ScopeMapProperties(
+                description,
+                scopeMapType,
+                createdOn,
+                provisioningState,
+                (actions ?? new ChangeTrackingList<string>()).ToList(),
+                default), name, default);
+        }
+
+        /// <summary> An object that represents a token for a container registry. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the token. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="createdOn"> The creation date of scope map. </param>
+        /// <param name="provisioningState"> Provisioning state of the resource. </param>
+        /// <param name="scopeMapId"> The resource ID of the scope map to which the token will be associated with. </param>
+        /// <param name="credentials"> The credentials that can be used for authenticating the token. </param>
+        /// <param name="status"> The status of the token example enabled or disabled. </param>
+        /// <returns> A new <see cref="ContainerRegistry.ContainerRegistryTokenData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ContainerRegistryTokenData ContainerRegistryTokenData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DateTimeOffset? createdOn, ContainerRegistryProvisioningState? provisioningState, ResourceIdentifier scopeMapId, ContainerRegistryTokenCredentials credentials, ContainerRegistryTokenStatus? status)
+        {
+            return new ContainerRegistryTokenData(createdOn is null && provisioningState is null && scopeMapId is null && credentials is null && status is null ? default : new TokenProperties(
+                createdOn,
+                provisioningState,
+                scopeMapId,
+                credentials,
+                status,
+                default), name, default);
         }
 
         /// <summary> The parameters for creating a webhook. </summary>

@@ -68,10 +68,6 @@ namespace Azure.ResourceManager.ContainerRegistry.Tasks.Models
             return new ContainerRegistryAgentPoolQueueStatus(count, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="runId"> The unique identifier for the run. </param>
         /// <param name="status"> The current status of the run. </param>
         /// <param name="lastUpdatedOn"> The last updated time for the run. </param>
@@ -94,39 +90,34 @@ namespace Azure.ResourceManager.ContainerRegistry.Tasks.Models
         /// <param name="provisioningState"> The provisioning state of a run. </param>
         /// <param name="isArchiveEnabled"> The value that indicates whether archiving is enabled or not. </param>
         /// <param name="agentCpu"> The CPU configuration in terms of number of cores required for the run. </param>
+        /// <param name="name"> The run ID. </param>
         /// <returns> A new <see cref="Tasks.ContainerRegistryRunData"/> instance for mocking. </returns>
-        public static ContainerRegistryRunData ContainerRegistryRunData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string runId = default, ContainerRegistryTaskRunStatus? status = default, DateTimeOffset? lastUpdatedOn = default, ContainerRegistryTaskRunType? runType = default, string agentPoolName = default, DateTimeOffset? createdOn = default, DateTimeOffset? startsOn = default, DateTimeOffset? finishOn = default, IEnumerable<ContainerRegistryTaskImageDescriptor> outputImages = default, string task = default, ContainerRegistryTaskImageUpdateTrigger imageUpdateTrigger = default, ContainerRegistryTaskSourceTriggerDescriptor sourceTrigger = default, ContainerRegistryTaskTimerTriggerDescriptor timerTrigger = default, ContainerRegistryTaskPlatformProperties platform = default, string sourceRegistryAuth = default, IEnumerable<string> customRegistries = default, string runErrorMessage = default, string updateTriggerToken = default, ContainerRegistryTaskImageDescriptor logArtifact = default, ContainerRegistryTaskProvisioningState? provisioningState = default, bool? isArchiveEnabled = default, int? agentCpu = default)
+        public static ContainerRegistryRunData ContainerRegistryRunData(string runId = default, ContainerRegistryTaskRunStatus? status = default, DateTimeOffset? lastUpdatedOn = default, ContainerRegistryTaskRunType? runType = default, string agentPoolName = default, DateTimeOffset? createdOn = default, DateTimeOffset? startsOn = default, DateTimeOffset? finishOn = default, IEnumerable<ContainerRegistryTaskImageDescriptor> outputImages = default, string task = default, ContainerRegistryTaskImageUpdateTrigger imageUpdateTrigger = default, ContainerRegistryTaskSourceTriggerDescriptor sourceTrigger = default, ContainerRegistryTaskTimerTriggerDescriptor timerTrigger = default, ContainerRegistryTaskPlatformProperties platform = default, string sourceRegistryAuth = default, IEnumerable<string> customRegistries = default, string runErrorMessage = default, string updateTriggerToken = default, ContainerRegistryTaskImageDescriptor logArtifact = default, ContainerRegistryTaskProvisioningState? provisioningState = default, bool? isArchiveEnabled = default, int? agentCpu = default, string name = default)
         {
-            return new ContainerRegistryRunData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                runId is null && status is null && lastUpdatedOn is null && runType is null && agentPoolName is null && createdOn is null && startsOn is null && finishOn is null && outputImages is null && task is null && imageUpdateTrigger is null && sourceTrigger is null && timerTrigger is null && platform is null && agentCpu is null && sourceRegistryAuth is null && customRegistries is null && runErrorMessage is null && updateTriggerToken is null && logArtifact is null && provisioningState is null && isArchiveEnabled is null ? default : new RunProperties(
-                    runId,
-                    status,
-                    lastUpdatedOn,
-                    runType,
-                    agentPoolName,
-                    createdOn,
-                    startsOn,
-                    finishOn,
-                    (outputImages ?? new ChangeTrackingList<ContainerRegistryTaskImageDescriptor>()).ToList(),
-                    task,
-                    imageUpdateTrigger,
-                    sourceTrigger,
-                    timerTrigger,
-                    platform,
-                    agentCpu is null ? default : new AgentProperties(agentCpu, default),
-                    sourceRegistryAuth,
-                    (customRegistries ?? new ChangeTrackingList<string>()).ToList(),
-                    runErrorMessage,
-                    updateTriggerToken,
-                    logArtifact,
-                    provisioningState,
-                    isArchiveEnabled,
-                    default),
-                default);
+            return new ContainerRegistryRunData(runId is null && status is null && lastUpdatedOn is null && runType is null && agentPoolName is null && createdOn is null && startsOn is null && finishOn is null && outputImages is null && task is null && imageUpdateTrigger is null && sourceTrigger is null && timerTrigger is null && platform is null && agentCpu is null && sourceRegistryAuth is null && customRegistries is null && runErrorMessage is null && updateTriggerToken is null && logArtifact is null && provisioningState is null && isArchiveEnabled is null ? default : new RunProperties(
+                runId,
+                status,
+                lastUpdatedOn,
+                runType,
+                agentPoolName,
+                createdOn,
+                startsOn,
+                finishOn,
+                (outputImages ?? new ChangeTrackingList<ContainerRegistryTaskImageDescriptor>()).ToList(),
+                task,
+                imageUpdateTrigger,
+                sourceTrigger,
+                timerTrigger,
+                platform,
+                agentCpu is null ? default : new AgentProperties(agentCpu, default),
+                sourceRegistryAuth,
+                (customRegistries ?? new ChangeTrackingList<string>()).ToList(),
+                runErrorMessage,
+                updateTriggerToken,
+                logArtifact,
+                provisioningState,
+                isArchiveEnabled,
+                default), name, default);
         }
 
         /// <summary> Properties for a registry image. </summary>
@@ -210,28 +201,17 @@ namespace Azure.ResourceManager.ContainerRegistry.Tasks.Models
             return new ContainerRegistryTaskRunLogResult(logLink, logArtifactLink, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> The provisioning state of this task run. </param>
         /// <param name="runRequest"> The request (parameters) for the run. </param>
         /// <param name="runResult"> The result of this task run. </param>
         /// <param name="forceUpdateTag"> How the run should be forced to rerun even if the run request configuration has not changed. </param>
+        /// <param name="name"> The name of the task run. </param>
         /// <param name="identity"> Identity for the resource. </param>
         /// <param name="location"> The location of the resource. </param>
         /// <returns> A new <see cref="Tasks.ContainerRegistryTaskRunData"/> instance for mocking. </returns>
-        public static ContainerRegistryTaskRunData ContainerRegistryTaskRunData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ContainerRegistryTaskProvisioningState? provisioningState = default, ContainerRegistryRunContent runRequest = default, ContainerRegistryRunData runResult = default, string forceUpdateTag = default, ContainerRegistryTaskIdentityProperties identity = default, AzureLocation? location = default)
+        public static ContainerRegistryTaskRunData ContainerRegistryTaskRunData(ContainerRegistryTaskProvisioningState? provisioningState = default, ContainerRegistryRunContent runRequest = default, ContainerRegistryRunData runResult = default, string forceUpdateTag = default, string name = default, ContainerRegistryTaskIdentityProperties identity = default, AzureLocation? location = default)
         {
-            return new ContainerRegistryTaskRunData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && runRequest is null && runResult is null && forceUpdateTag is null ? default : new TaskRunProperties(provisioningState, runRequest, runResult, forceUpdateTag, default),
-                identity,
-                location,
-                default);
+            return new ContainerRegistryTaskRunData(provisioningState is null && runRequest is null && runResult is null && forceUpdateTag is null ? default : new TaskRunProperties(provisioningState, runRequest, runResult, forceUpdateTag, default), name, identity, location, default);
         }
 
         /// <summary>

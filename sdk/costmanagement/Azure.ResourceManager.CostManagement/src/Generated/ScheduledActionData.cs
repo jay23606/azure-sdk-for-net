@@ -26,17 +26,15 @@ namespace Azure.ResourceManager.CostManagement
         }
 
         /// <summary> Initializes a new instance of <see cref="ScheduledActionData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The properties of the scheduled action. </param>
+        /// <param name="name"> Scheduled action name. </param>
         /// <param name="eTag"> Resource Etag. For update calls, eTag is optional and can be specified to achieve optimistic concurrency. Fetch the resource's eTag by doing a 'GET' call first and then including the latest eTag as part of the request body or 'If-Match' header while performing the update. For create calls, eTag is not required. </param>
         /// <param name="kind"> Kind of the scheduled action. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ScheduledActionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ScheduledActionProperties properties, ETag? eTag, ScheduledActionKind? kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal ScheduledActionData(ScheduledActionProperties properties, string name, ETag? eTag, ScheduledActionKind? kind, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             ETag = eTag;
             Kind = kind;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -44,6 +42,9 @@ namespace Azure.ResourceManager.CostManagement
 
         /// <summary> The properties of the scheduled action. </summary>
         internal ScheduledActionProperties Properties { get; set; }
+
+        /// <summary> Scheduled action name. </summary>
+        public string Name { get; }
 
         /// <summary> Resource Etag. For update calls, eTag is optional and can be specified to achieve optimistic concurrency. Fetch the resource's eTag by doing a 'GET' call first and then including the latest eTag as part of the request body or 'If-Match' header while performing the update. For create calls, eTag is not required. </summary>
         public ETag? ETag { get; set; }

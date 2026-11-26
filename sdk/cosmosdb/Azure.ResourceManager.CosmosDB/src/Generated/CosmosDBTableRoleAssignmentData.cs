@@ -25,21 +25,23 @@ namespace Azure.ResourceManager.CosmosDB
         }
 
         /// <summary> Initializes a new instance of <see cref="CosmosDBTableRoleAssignmentData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Properties to create and update an Azure Cosmos DB Table Role Assignment. </param>
+        /// <param name="name"> The GUID for the Role Assignment. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CosmosDBTableRoleAssignmentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, TableRoleAssignmentResourceProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal CosmosDBTableRoleAssignmentData(TableRoleAssignmentResourceProperties properties, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Properties to create and update an Azure Cosmos DB Table Role Assignment. </summary>
         [WirePath("properties")]
         internal TableRoleAssignmentResourceProperties Properties { get; set; }
+
+        /// <summary> The GUID for the Role Assignment. </summary>
+        [WirePath("name")]
+        public string Name { get; }
 
         /// <summary> The unique identifier for the associated Role Definition. </summary>
         [WirePath("properties.roleDefinitionId")]

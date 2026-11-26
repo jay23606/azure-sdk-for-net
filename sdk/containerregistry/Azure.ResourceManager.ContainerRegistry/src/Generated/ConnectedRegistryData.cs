@@ -25,16 +25,14 @@ namespace Azure.ResourceManager.ContainerRegistry
         }
 
         /// <summary> Initializes a new instance of <see cref="ConnectedRegistryData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the private link resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The properties of the connected registry. </param>
+        /// <param name="name"> The name of the connected registry. </param>
         /// <param name="identity"> The user-assigned managed identity used by the on-prem connected registry to authenticate with the cloud registry for sync operations. Requires authType to be ManagedIdentity. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ConnectedRegistryData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ConnectedRegistryProperties properties, ManagedServiceIdentity identity, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal ConnectedRegistryData(ConnectedRegistryProperties properties, string name, ManagedServiceIdentity identity, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             Identity = identity;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -42,6 +40,10 @@ namespace Azure.ResourceManager.ContainerRegistry
         /// <summary> The properties of the connected registry. </summary>
         [WirePath("properties")]
         internal ConnectedRegistryProperties Properties { get; set; }
+
+        /// <summary> The name of the connected registry. </summary>
+        [WirePath("name")]
+        public string Name { get; }
 
         /// <summary> The user-assigned managed identity used by the on-prem connected registry to authenticate with the cloud registry for sync operations. Requires authType to be ManagedIdentity. </summary>
         [WirePath("identity")]

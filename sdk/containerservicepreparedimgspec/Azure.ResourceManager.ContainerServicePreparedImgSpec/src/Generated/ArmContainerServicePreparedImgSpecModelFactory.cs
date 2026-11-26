@@ -116,21 +116,12 @@ namespace Azure.ResourceManager.ContainerServicePreparedImgSpec.Models
         }
 
         /// <summary> A version of the Prepared Image Specification resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The version of the Prepared Image Specification. </param>
         /// <returns> A new <see cref="ContainerServicePreparedImgSpec.PreparedImageSpecificationVersionData"/> instance for mocking. </returns>
-        public static PreparedImageSpecificationVersionData PreparedImageSpecificationVersionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, PreparedImageSpecificationProperties properties = default)
+        public static PreparedImageSpecificationVersionData PreparedImageSpecificationVersionData(PreparedImageSpecificationProperties properties = default, string name = default)
         {
-            return new PreparedImageSpecificationVersionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new PreparedImageSpecificationVersionData(properties, name, default);
         }
     }
 }

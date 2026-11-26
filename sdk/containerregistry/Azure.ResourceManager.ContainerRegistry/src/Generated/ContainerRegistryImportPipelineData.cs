@@ -25,17 +25,15 @@ namespace Azure.ResourceManager.ContainerRegistry
         }
 
         /// <summary> Initializes a new instance of <see cref="ContainerRegistryImportPipelineData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the private link resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The properties of the import pipeline. </param>
+        /// <param name="name"> The name of the import pipeline. </param>
         /// <param name="location"> The location of the import pipeline. </param>
         /// <param name="identity"> The identity of the import pipeline. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ContainerRegistryImportPipelineData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ImportPipelineProperties properties, AzureLocation? location, ManagedServiceIdentity identity, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal ContainerRegistryImportPipelineData(ImportPipelineProperties properties, string name, AzureLocation? location, ManagedServiceIdentity identity, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             Location = location;
             Identity = identity;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -44,6 +42,10 @@ namespace Azure.ResourceManager.ContainerRegistry
         /// <summary> The properties of the import pipeline. </summary>
         [WirePath("properties")]
         internal ImportPipelineProperties Properties { get; set; }
+
+        /// <summary> The name of the import pipeline. </summary>
+        [WirePath("name")]
+        public string Name { get; }
 
         /// <summary> The location of the import pipeline. </summary>
         [WirePath("location")]

@@ -99,21 +99,12 @@ namespace Azure.ResourceManager.DatabaseWatcher.Models
         }
 
         /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The alert rule proxy resource name. </param>
         /// <returns> A new <see cref="DatabaseWatcher.DatabaseWatcherAlertRuleData"/> instance for mocking. </returns>
-        public static DatabaseWatcherAlertRuleData DatabaseWatcherAlertRuleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DatabaseWatcherAlertRuleProperties properties = default)
+        public static DatabaseWatcherAlertRuleData DatabaseWatcherAlertRuleData(DatabaseWatcherAlertRuleProperties properties = default, string name = default)
         {
-            return new DatabaseWatcherAlertRuleData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new DatabaseWatcherAlertRuleData(properties, name, default);
         }
 
         /// <summary> The generic properties of the alert rule proxy resource. </summary>
@@ -137,21 +128,12 @@ namespace Azure.ResourceManager.DatabaseWatcher.Models
         }
 
         /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The health validation resource name. </param>
         /// <returns> A new <see cref="DatabaseWatcher.DatabaseWatcherHealthValidationData"/> instance for mocking. </returns>
-        public static DatabaseWatcherHealthValidationData DatabaseWatcherHealthValidationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DatabaseWatcherHealthValidationProperties properties = default)
+        public static DatabaseWatcherHealthValidationData DatabaseWatcherHealthValidationData(DatabaseWatcherHealthValidationProperties properties = default, string name = default)
         {
-            return new DatabaseWatcherHealthValidationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new DatabaseWatcherHealthValidationData(properties, name, default);
         }
 
         /// <summary> The generic properties of the health validation resource. </summary>
@@ -197,21 +179,12 @@ namespace Azure.ResourceManager.DatabaseWatcher.Models
         }
 
         /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The target resource name. </param>
         /// <returns> A new <see cref="DatabaseWatcher.DatabaseWatcherTargetData"/> instance for mocking. </returns>
-        public static DatabaseWatcherTargetData DatabaseWatcherTargetData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DatabaseWatcherTargetProperties properties = default)
+        public static DatabaseWatcherTargetData DatabaseWatcherTargetData(DatabaseWatcherTargetProperties properties = default, string name = default)
         {
-            return new DatabaseWatcherTargetData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new DatabaseWatcherTargetData(properties, name, default);
         }
 
         /// <summary>
@@ -313,21 +286,12 @@ namespace Azure.ResourceManager.DatabaseWatcher.Models
         }
 
         /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The Shared Private Link resource name. </param>
         /// <returns> A new <see cref="DatabaseWatcher.DatabaseWatcherSharedPrivateLinkResourceData"/> instance for mocking. </returns>
-        public static DatabaseWatcherSharedPrivateLinkResourceData DatabaseWatcherSharedPrivateLinkResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DatabaseWatcherSharedPrivateLinkResourceProperties properties = default)
+        public static DatabaseWatcherSharedPrivateLinkResourceData DatabaseWatcherSharedPrivateLinkResourceData(DatabaseWatcherSharedPrivateLinkResourceProperties properties = default, string name = default)
         {
-            return new DatabaseWatcherSharedPrivateLinkResourceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new DatabaseWatcherSharedPrivateLinkResourceData(properties, name, default);
         }
 
         /// <summary> The generic properties of a Shared Private Link resource. </summary>

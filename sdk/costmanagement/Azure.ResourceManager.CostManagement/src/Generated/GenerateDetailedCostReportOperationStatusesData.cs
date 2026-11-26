@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.CostManagement.Models;
 using Azure.ResourceManager.Models;
 
@@ -25,19 +24,17 @@ namespace Azure.ResourceManager.CostManagement
         }
 
         /// <summary> Initializes a new instance of <see cref="GenerateDetailedCostReportOperationStatusesData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The properties of the usage file generated. </param>
+        /// <param name="name"> The target operation Id. </param>
         /// <param name="status"> The status of the long running operation. </param>
         /// <param name="startTime"> The startTime of the operation. </param>
         /// <param name="endTime"> The endTime of the operation. </param>
         /// <param name="error"> The details of the error. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal GenerateDetailedCostReportOperationStatusesData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DownloadURL properties, ReportOperationStatus status, string startTime, string endTime, ExportRunErrorDetails error, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal GenerateDetailedCostReportOperationStatusesData(DownloadURL properties, string name, ReportOperationStatus status, string startTime, string endTime, ExportRunErrorDetails error, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             Status = status;
             StartTime = startTime;
             EndTime = endTime;
@@ -47,6 +44,9 @@ namespace Azure.ResourceManager.CostManagement
 
         /// <summary> The properties of the usage file generated. </summary>
         internal DownloadURL Properties { get; }
+
+        /// <summary> The target operation Id. </summary>
+        public string Name { get; }
 
         /// <summary> The status of the long running operation. </summary>
         internal ReportOperationStatus Status { get; }

@@ -8,9 +8,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Azure.Core;
 using Azure.ResourceManager.ContainerOrchestratorRuntime;
-using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.ContainerOrchestratorRuntime.Models
 {
@@ -18,21 +16,12 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime.Models
     public static partial class ArmContainerOrchestratorRuntimeModelFactory
     {
         /// <summary> A StorageClass resource for an Arc connected cluster (Microsoft.Kubernetes/connectedClusters). </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the the storage class. </param>
         /// <returns> A new <see cref="ContainerOrchestratorRuntime.ConnectedClusterStorageClassData"/> instance for mocking. </returns>
-        public static ConnectedClusterStorageClassData ConnectedClusterStorageClassData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ConnectedClusterStorageClassProperties properties = default)
+        public static ConnectedClusterStorageClassData ConnectedClusterStorageClassData(ConnectedClusterStorageClassProperties properties = default, string name = default)
         {
-            return new ConnectedClusterStorageClassData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ConnectedClusterStorageClassData(properties, name, default);
         }
 
         /// <summary> Details of the StorageClass StorageClass. </summary>
@@ -215,21 +204,12 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime.Models
         }
 
         /// <summary> A LoadBalancer resource for an Arc connected cluster (Microsoft.Kubernetes/connectedClusters). </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the LoadBalancer. </param>
         /// <returns> A new <see cref="ContainerOrchestratorRuntime.ConnectedClusterLoadBalancerData"/> instance for mocking. </returns>
-        public static ConnectedClusterLoadBalancerData ConnectedClusterLoadBalancerData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ConnectedClusterLoadBalancerProperties properties = default)
+        public static ConnectedClusterLoadBalancerData ConnectedClusterLoadBalancerData(ConnectedClusterLoadBalancerProperties properties = default, string name = default)
         {
-            return new ConnectedClusterLoadBalancerData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ConnectedClusterLoadBalancerData(properties, name, default);
         }
 
         /// <summary> Details of the LoadBalancer. </summary>
@@ -255,21 +235,12 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime.Models
         }
 
         /// <summary> A BgpPeer resource for an Arc connected cluster (Microsoft.Kubernetes/connectedClusters). </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the BgpPeer. </param>
         /// <returns> A new <see cref="ContainerOrchestratorRuntime.ConnectedClusterBgpPeerData"/> instance for mocking. </returns>
-        public static ConnectedClusterBgpPeerData ConnectedClusterBgpPeerData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ConnectedClusterBgpPeerProperties properties = default)
+        public static ConnectedClusterBgpPeerData ConnectedClusterBgpPeerData(ConnectedClusterBgpPeerProperties properties = default, string name = default)
         {
-            return new ConnectedClusterBgpPeerData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ConnectedClusterBgpPeerData(properties, name, default);
         }
 
         /// <summary> Details of the BgpPeer. </summary>
@@ -284,21 +255,12 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime.Models
         }
 
         /// <summary> A Service resource for an Arc connected cluster (Microsoft.Kubernetes/connectedClusters). </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the the service. </param>
         /// <returns> A new <see cref="ContainerOrchestratorRuntime.ConnectedClusterServiceData"/> instance for mocking. </returns>
-        public static ConnectedClusterServiceData ConnectedClusterServiceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ConnectedClusterServiceProperties properties = default)
+        public static ConnectedClusterServiceData ConnectedClusterServiceData(ConnectedClusterServiceProperties properties = default, string name = default)
         {
-            return new ConnectedClusterServiceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ConnectedClusterServiceData(properties, name, default);
         }
 
         /// <summary> Properties for the service resource. </summary>
