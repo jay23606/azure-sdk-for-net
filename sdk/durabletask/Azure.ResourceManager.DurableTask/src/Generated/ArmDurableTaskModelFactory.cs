@@ -20,21 +20,12 @@ namespace Azure.ResourceManager.DurableTask.Models
     {
 
         /// <summary> A diagnostic detector resource belonging to the scheduler. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the Detector. </param>
         /// <returns> A new <see cref="DurableTask.DurableTaskDetectorData"/> instance for mocking. </returns>
-        public static DurableTaskDetectorData DurableTaskDetectorData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DetectorProperties properties = default)
+        public static DurableTaskDetectorData DurableTaskDetectorData(DetectorProperties properties = default, string name = default)
         {
-            return new DurableTaskDetectorData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new DurableTaskDetectorData(properties, name, default);
         }
 
         /// <summary> The diagnostic response returned for a detector. </summary>
@@ -131,27 +122,21 @@ namespace Azure.ResourceManager.DurableTask.Models
         }
 
         /// <summary> A Durable Task Scheduler resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the Scheduler. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <returns> A new <see cref="DurableTask.DurableTaskSchedulerData"/> instance for mocking. </returns>
-        public static DurableTaskSchedulerData DurableTaskSchedulerData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, DurableTaskSchedulerProperties properties = default, ManagedServiceIdentity identity = default)
+        public static DurableTaskSchedulerData DurableTaskSchedulerData(IDictionary<string, string> tags = default, AzureLocation location = default, DurableTaskSchedulerProperties properties = default, string name = default, ManagedServiceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new DurableTaskSchedulerData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 properties,
+                name,
                 identity,
                 default);
         }
@@ -486,10 +471,10 @@ namespace Azure.ResourceManager.DurableTask.Models
         }
 
         /// <summary> A Durable Task Scheduler resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the Scheduler. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
@@ -498,13 +483,10 @@ namespace Azure.ResourceManager.DurableTask.Models
         public static DurableTaskSchedulerData DurableTaskSchedulerData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, DurableTaskSchedulerProperties properties)
         {
             return new DurableTaskSchedulerData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 properties,
+                name,
                 default,
                 default);
         }

@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using Azure.Core;
 using Azure.ResourceManager.EdgeZones;
 using Azure.ResourceManager.Models;
@@ -18,21 +19,12 @@ namespace Azure.ResourceManager.EdgeZones.Models
     {
 
         /// <summary> Resource that represents an Azure Extended Zone available to a subscription for registering and unregistering. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the ExtendedZone. </param>
         /// <returns> A new <see cref="EdgeZones.ExtendedZoneData"/> instance for mocking. </returns>
-        public static ExtendedZoneData ExtendedZoneData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ExtendedZoneProperties properties = default)
+        public static ExtendedZoneData ExtendedZoneData(ExtendedZoneProperties properties = default, string name = default)
         {
-            return new ExtendedZoneData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ExtendedZoneData(properties, name, default);
         }
 
         /// <summary> The properties of an Extended Zone resource. </summary>
@@ -63,6 +55,19 @@ namespace Azure.ResourceManager.EdgeZones.Models
                 latitude,
                 homeLocation,
                 default);
+        }
+
+        /// <summary> Resource that represents an Azure Extended Zone available to a subscription for registering and unregistering. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the ExtendedZone. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="EdgeZones.ExtendedZoneData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ExtendedZoneData ExtendedZoneData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ExtendedZoneProperties properties)
+        {
+            return new ExtendedZoneData(properties, name, default);
         }
     }
 }

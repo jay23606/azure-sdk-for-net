@@ -88,21 +88,11 @@ namespace Azure.ResourceManager.Discovery.Models
         }
 
         /// <summary> The private endpoint connection resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The private endpoint connection properties. </param>
         /// <returns> A new <see cref="Models.DiscoveryPrivateEndpointConnection"/> instance for mocking. </returns>
-        public static DiscoveryPrivateEndpointConnection DiscoveryPrivateEndpointConnection(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DiscoveryPrivateEndpointConnectionProperties properties = default)
+        public static DiscoveryPrivateEndpointConnection DiscoveryPrivateEndpointConnection(DiscoveryPrivateEndpointConnectionProperties properties = default)
         {
-            return new DiscoveryPrivateEndpointConnection(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new DiscoveryPrivateEndpointConnection(properties, default);
         }
 
         /// <param name="groupIds"> The group ids for the private endpoint resource. </param>
@@ -136,39 +126,21 @@ namespace Azure.ResourceManager.Discovery.Models
         }
 
         /// <summary> The Private Endpoint Connection resource for Bookshelf. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the private endpoint connection associated with the Azure resource. </param>
         /// <returns> A new <see cref="Discovery.BookshelfPrivateEndpointConnectionData"/> instance for mocking. </returns>
-        public static BookshelfPrivateEndpointConnectionData BookshelfPrivateEndpointConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DiscoveryPrivateEndpointConnectionProperties properties = default)
+        public static BookshelfPrivateEndpointConnectionData BookshelfPrivateEndpointConnectionData(DiscoveryPrivateEndpointConnectionProperties properties = default, string name = default)
         {
-            return new BookshelfPrivateEndpointConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new BookshelfPrivateEndpointConnectionData(properties, name, default);
         }
 
         /// <summary> A private link resource for Bookshelf. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the private link associated with the Azure resource. </param>
         /// <returns> A new <see cref="Discovery.BookshelfPrivateLinkResourceData"/> instance for mocking. </returns>
-        public static BookshelfPrivateLinkResourceData BookshelfPrivateLinkResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DiscoveryPrivateLinkResourceProperties properties = default)
+        public static BookshelfPrivateLinkResourceData BookshelfPrivateLinkResourceData(DiscoveryPrivateLinkResourceProperties properties = default, string name = default)
         {
-            return new BookshelfPrivateLinkResourceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new BookshelfPrivateLinkResourceData(properties, name, default);
         }
 
         /// <summary> Properties of a private link resource. </summary>
@@ -343,21 +315,12 @@ namespace Azure.ResourceManager.Discovery.Models
         }
 
         /// <summary> The Private Endpoint Connection resource for Workspace. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the private endpoint connection associated with the Azure resource. </param>
         /// <returns> A new <see cref="Discovery.WorkspacePrivateEndpointConnectionData"/> instance for mocking. </returns>
-        public static WorkspacePrivateEndpointConnectionData WorkspacePrivateEndpointConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DiscoveryPrivateEndpointConnectionProperties properties = default)
+        public static WorkspacePrivateEndpointConnectionData WorkspacePrivateEndpointConnectionData(DiscoveryPrivateEndpointConnectionProperties properties = default, string name = default)
         {
-            return new WorkspacePrivateEndpointConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new WorkspacePrivateEndpointConnectionData(properties, name, default);
         }
 
         /// <summary> Represents a deployment that ties a specific model family to a user defined deployment name used when invoking the chat model. </summary>
@@ -405,21 +368,12 @@ namespace Azure.ResourceManager.Discovery.Models
         }
 
         /// <summary> A private link resource for Workspace. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the private link associated with the Azure resource. </param>
         /// <returns> A new <see cref="Discovery.WorkspacePrivateLinkResourceData"/> instance for mocking. </returns>
-        public static WorkspacePrivateLinkResourceData WorkspacePrivateLinkResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DiscoveryPrivateLinkResourceProperties properties = default)
+        public static WorkspacePrivateLinkResourceData WorkspacePrivateLinkResourceData(DiscoveryPrivateLinkResourceProperties properties = default, string name = default)
         {
-            return new WorkspacePrivateLinkResourceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new WorkspacePrivateLinkResourceData(properties, name, default);
         }
 
         /// <summary> NodePool tracked resource. </summary>

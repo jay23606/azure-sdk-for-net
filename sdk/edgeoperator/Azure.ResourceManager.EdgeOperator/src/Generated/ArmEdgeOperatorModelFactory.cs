@@ -8,9 +8,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Azure.Core;
 using Azure.ResourceManager.EdgeOperator;
-using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.EdgeOperator.Models
 {
@@ -27,21 +25,12 @@ namespace Azure.ResourceManager.EdgeOperator.Models
         /// have access to the Operator subscription and can therefore invoke the Microsoft.EdgeOperator APIs.
         /// Requests scoped to any other subscription are rejected.
         /// </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the SystemReadiness. </param>
         /// <returns> A new <see cref="EdgeOperator.SystemReadinessData"/> instance for mocking. </returns>
-        public static SystemReadinessData SystemReadinessData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SystemReadinessProperties properties = default)
+        public static SystemReadinessData SystemReadinessData(SystemReadinessProperties properties = default, string name = default)
         {
-            return new SystemReadinessData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new SystemReadinessData(properties, name, default);
         }
 
         /// <summary>

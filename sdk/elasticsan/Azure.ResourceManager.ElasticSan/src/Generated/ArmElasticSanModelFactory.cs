@@ -123,24 +123,15 @@ namespace Azure.ResourceManager.ElasticSan.Models
             return new ElasticSanSku(name, tier, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> Provisioning State of Private Endpoint connection resource. </param>
         /// <param name="connectionState"> Private Link Service Connection State. </param>
         /// <param name="groupIds"> List of resources private endpoint is mapped. </param>
         /// <param name="privateEndpointId"> The ARM identifier for Private Endpoint. </param>
+        /// <param name="name"> The name of the Private Endpoint connection. </param>
         /// <returns> A new <see cref="ElasticSan.ElasticSanPrivateEndpointConnectionData"/> instance for mocking. </returns>
-        public static ElasticSanPrivateEndpointConnectionData ElasticSanPrivateEndpointConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ElasticSanProvisioningState? provisioningState = default, ElasticSanPrivateLinkServiceConnectionState connectionState = default, IEnumerable<string> groupIds = default, ResourceIdentifier privateEndpointId = default)
+        public static ElasticSanPrivateEndpointConnectionData ElasticSanPrivateEndpointConnectionData(ElasticSanProvisioningState? provisioningState = default, ElasticSanPrivateLinkServiceConnectionState connectionState = default, IEnumerable<string> groupIds = default, ResourceIdentifier privateEndpointId = default, string name = default)
         {
-            return new ElasticSanPrivateEndpointConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && privateEndpointId is null && connectionState is null && groupIds is null ? default : new PrivateEndpointConnectionProperties(provisioningState, privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), connectionState, (groupIds ?? new ChangeTrackingList<string>()).ToList(), default),
-                default);
+            return new ElasticSanPrivateEndpointConnectionData(provisioningState is null && privateEndpointId is null && connectionState is null && groupIds is null ? default : new PrivateEndpointConnectionProperties(provisioningState, privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), connectionState, (groupIds ?? new ChangeTrackingList<string>()).ToList(), default), name, default);
         }
 
         /// <summary> Response for Private Link Service Connection state. </summary>
@@ -216,10 +207,7 @@ namespace Azure.ResourceManager.ElasticSan.Models
             return new DiskSnapshotListContent((diskSnapshotIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> The name of the VolumeGroup. </param>
         /// <param name="identity"> The identity of the resource. </param>
         /// <param name="provisioningState"> State of the operation on the resource. </param>
         /// <param name="protocolType"> Type of storage target. </param>
@@ -234,29 +222,22 @@ namespace Azure.ResourceManager.ElasticSan.Models
         /// <param name="deleteRetentionPolicy"> The retention policy for the soft deleted volume group and its associated resources. </param>
         /// <param name="virtualNetworkRules"> The list of virtual network rules. </param>
         /// <returns> A new <see cref="ElasticSan.ElasticSanVolumeGroupData"/> instance for mocking. </returns>
-        public static ElasticSanVolumeGroupData ElasticSanVolumeGroupData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ManagedServiceIdentity identity, ElasticSanProvisioningState? provisioningState, ElasticSanStorageTargetType? protocolType, ElasticSanEncryptionType? encryption, ElasticSanEncryptionProperties encryptionProperties, IEnumerable<ElasticSanPrivateEndpointConnectionData> privateEndpointConnections, bool? enforceDataIntegrityCheckForIscsi, bool? isEncryptionInTransitEnabled, int? reservedIops = default, int? reservedMBps = default, ElasticSanQualityOfService? qualityOfService = default, ElasticSanDeleteRetentionPolicy deleteRetentionPolicy = default, IEnumerable<ElasticSanVirtualNetworkRule> virtualNetworkRules = default)
+        public static ElasticSanVolumeGroupData ElasticSanVolumeGroupData(string name, ManagedServiceIdentity identity, ElasticSanProvisioningState? provisioningState, ElasticSanStorageTargetType? protocolType = default, ElasticSanEncryptionType? encryption = default, ElasticSanEncryptionProperties encryptionProperties = default, IEnumerable<ElasticSanPrivateEndpointConnectionData> privateEndpointConnections = default, bool? enforceDataIntegrityCheckForIscsi = default, bool? isEncryptionInTransitEnabled = default, int? reservedIops = default, int? reservedMBps = default, ElasticSanQualityOfService? qualityOfService = default, ElasticSanDeleteRetentionPolicy deleteRetentionPolicy = default, IEnumerable<ElasticSanVirtualNetworkRule> virtualNetworkRules = default)
         {
-            return new ElasticSanVolumeGroupData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                identity,
-                provisioningState is null && protocolType is null && encryption is null && encryptionProperties is null && virtualNetworkRules is null && privateEndpointConnections is null && enforceDataIntegrityCheckForIscsi is null && isEncryptionInTransitEnabled is null && reservedIops is null && reservedMBps is null && qualityOfService is null && deleteRetentionPolicy is null ? default : new VolumeGroupProperties(
-                    provisioningState,
-                    protocolType,
-                    encryption,
-                    encryptionProperties,
-                    virtualNetworkRules is null ? default : new ElasticSanNetworkRuleSet((virtualNetworkRules ?? new ChangeTrackingList<ElasticSanVirtualNetworkRule>()).ToList(), default),
-                    (privateEndpointConnections ?? new ChangeTrackingList<ElasticSanPrivateEndpointConnectionData>()).ToList(),
-                    enforceDataIntegrityCheckForIscsi,
-                    isEncryptionInTransitEnabled,
-                    reservedIops,
-                    reservedMBps,
-                    qualityOfService,
-                    deleteRetentionPolicy,
-                    default),
-                default);
+            return new ElasticSanVolumeGroupData(name, identity, provisioningState is null && protocolType is null && encryption is null && encryptionProperties is null && virtualNetworkRules is null && privateEndpointConnections is null && enforceDataIntegrityCheckForIscsi is null && isEncryptionInTransitEnabled is null && reservedIops is null && reservedMBps is null && qualityOfService is null && deleteRetentionPolicy is null ? default : new VolumeGroupProperties(
+                provisioningState,
+                protocolType,
+                encryption,
+                encryptionProperties,
+                virtualNetworkRules is null ? default : new ElasticSanNetworkRuleSet((virtualNetworkRules ?? new ChangeTrackingList<ElasticSanVirtualNetworkRule>()).ToList(), default),
+                (privateEndpointConnections ?? new ChangeTrackingList<ElasticSanPrivateEndpointConnectionData>()).ToList(),
+                enforceDataIntegrityCheckForIscsi,
+                isEncryptionInTransitEnabled,
+                reservedIops,
+                reservedMBps,
+                qualityOfService,
+                deleteRetentionPolicy,
+                default), default);
         }
 
         /// <param name="keyVaultProperties"> Properties provided by key vault. </param>
@@ -329,33 +310,24 @@ namespace Azure.ResourceManager.ElasticSan.Models
                 default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> State of the operation on the resource. </param>
         /// <param name="sourceVolumeSizeGiB"> Size of Source Volume. </param>
         /// <param name="volumeName"> Source Volume Name of a snapshot. </param>
         /// <param name="snapshotAccessState"> The state of snapshot which determines the access availability of the snapshot. </param>
         /// <param name="completionPercent"> Percentage complete for the background copy of the snapshot when a snapshot is in InstantAccess state. </param>
         /// <param name="creationDataSourceId"> Fully qualified resource ID of the volume. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ElasticSan/elasticSans/{elasticSanName}/volumegroups/{volumeGroupName}/volumes/{volumeName}". </param>
+        /// <param name="name"> The name of the volume snapshot within the given volume group. </param>
         /// <returns> A new <see cref="ElasticSan.ElasticSanSnapshotData"/> instance for mocking. </returns>
-        public static ElasticSanSnapshotData ElasticSanSnapshotData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ElasticSanProvisioningState? provisioningState = default, long? sourceVolumeSizeGiB = default, string volumeName = default, SnapshotAccessState? snapshotAccessState = default, float? completionPercent = default, ResourceIdentifier creationDataSourceId = default)
+        public static ElasticSanSnapshotData ElasticSanSnapshotData(ElasticSanProvisioningState? provisioningState = default, long? sourceVolumeSizeGiB = default, string volumeName = default, SnapshotAccessState? snapshotAccessState = default, float? completionPercent = default, ResourceIdentifier creationDataSourceId = default, string name = default)
         {
-            return new ElasticSanSnapshotData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                creationDataSourceId is null && provisioningState is null && sourceVolumeSizeGiB is null && volumeName is null && snapshotAccessState is null && completionPercent is null ? default : new SnapshotProperties(
-                    new SnapshotCreationInfo(creationDataSourceId, default),
-                    provisioningState,
-                    sourceVolumeSizeGiB,
-                    volumeName,
-                    snapshotAccessState,
-                    completionPercent,
-                    default),
-                default);
+            return new ElasticSanSnapshotData(creationDataSourceId is null && provisioningState is null && sourceVolumeSizeGiB is null && volumeName is null && snapshotAccessState is null && completionPercent is null ? default : new SnapshotProperties(
+                new SnapshotCreationInfo(creationDataSourceId, default),
+                provisioningState,
+                sourceVolumeSizeGiB,
+                volumeName,
+                snapshotAccessState,
+                completionPercent,
+                default), name, default);
         }
 
         /// <summary> Data used when creating a volume snapshot. </summary>
@@ -366,23 +338,13 @@ namespace Azure.ResourceManager.ElasticSan.Models
             return new SnapshotCreationInfo(sourceId, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="groupId"> The private link resource group id. </param>
         /// <param name="requiredMembers"> The private link resource required member names. </param>
         /// <param name="requiredZoneNames"> The private link resource Private link DNS zone name. </param>
         /// <returns> A new <see cref="Models.ElasticSanPrivateLinkResource"/> instance for mocking. </returns>
-        public static ElasticSanPrivateLinkResource ElasticSanPrivateLinkResource(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string groupId = default, IEnumerable<string> requiredMembers = default, IEnumerable<string> requiredZoneNames = default)
+        public static ElasticSanPrivateLinkResource ElasticSanPrivateLinkResource(string groupId = default, IEnumerable<string> requiredMembers = default, IEnumerable<string> requiredZoneNames = default)
         {
-            return new ElasticSanPrivateLinkResource(
-                id,
-                name,
-                resourceType,
-                systemData,
-                groupId is null && requiredMembers is null && requiredZoneNames is null ? default : new ElasticSanPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default),
-                default);
+            return new ElasticSanPrivateLinkResource(groupId is null && requiredMembers is null && requiredZoneNames is null ? default : new ElasticSanPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default), default);
         }
 
         /// <summary> ElasticSAN SKU and its properties. </summary>
@@ -443,6 +405,22 @@ namespace Azure.ResourceManager.ElasticSan.Models
             return new ElasticSanSkuCapability(name, value, default);
         }
 
+        /// <summary> Response for PrivateEndpoint Connection object. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the Private Endpoint connection. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="provisioningState"> Provisioning State of Private Endpoint connection resource. </param>
+        /// <param name="connectionState"> Private Link Service Connection State. </param>
+        /// <param name="groupIds"> List of resources private endpoint is mapped. </param>
+        /// <param name="privateEndpointId"> The ARM identifier for Private Endpoint. </param>
+        /// <returns> A new <see cref="ElasticSan.ElasticSanPrivateEndpointConnectionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ElasticSanPrivateEndpointConnectionData ElasticSanPrivateEndpointConnectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ElasticSanProvisioningState? provisioningState, ElasticSanPrivateLinkServiceConnectionState connectionState, IEnumerable<string> groupIds, ResourceIdentifier privateEndpointId)
+        {
+            return new ElasticSanPrivateEndpointConnectionData(provisioningState is null && privateEndpointId is null && connectionState is null && groupIds is null ? default : new PrivateEndpointConnectionProperties(provisioningState, privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), connectionState, (groupIds ?? new ChangeTrackingList<string>()).ToList(), default), name, default);
+        }
+
         /// <summary> Response for ElasticSan update request. </summary>
         /// <param name="baseSizeTiB"> Base size of the Elastic San appliance in TiB. </param>
         /// <param name="extendedCapacitySizeTiB"> Extended size of the Elastic San appliance in TiB. </param>
@@ -465,10 +443,10 @@ namespace Azure.ResourceManager.ElasticSan.Models
         }
 
         /// <summary> Response for Volume Group request. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the VolumeGroup. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="identity"> The identity of the resource. </param>
         /// <param name="provisioningState"> State of the operation on the resource. </param>
         /// <param name="protocolType"> Type of storage target. </param>
@@ -481,27 +459,20 @@ namespace Azure.ResourceManager.ElasticSan.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static ElasticSanVolumeGroupData ElasticSanVolumeGroupData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ManagedServiceIdentity identity, ElasticSanProvisioningState? provisioningState, ElasticSanStorageTargetType? protocolType, ElasticSanEncryptionType? encryption, ElasticSanEncryptionProperties encryptionProperties, IEnumerable<ElasticSanPrivateEndpointConnectionData> privateEndpointConnections, bool? enforceDataIntegrityCheckForIscsi, IEnumerable<ElasticSanVirtualNetworkRule> virtualNetworkRules)
         {
-            return new ElasticSanVolumeGroupData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                identity,
-                provisioningState is null && protocolType is null && encryption is null && encryptionProperties is null && virtualNetworkRules is null && privateEndpointConnections is null && enforceDataIntegrityCheckForIscsi is null ? default : new VolumeGroupProperties(
-                    provisioningState,
-                    protocolType,
-                    encryption,
-                    encryptionProperties,
-                    virtualNetworkRules is null ? default : new ElasticSanNetworkRuleSet((virtualNetworkRules ?? new ChangeTrackingList<ElasticSanVirtualNetworkRule>()).ToList(), default),
-                    (privateEndpointConnections ?? new ChangeTrackingList<ElasticSanPrivateEndpointConnectionData>()).ToList(),
-                    enforceDataIntegrityCheckForIscsi,
-                    default,
-                    default,
-                    default,
-                    default,
-                    default,
-                    default),
-                default);
+            return new ElasticSanVolumeGroupData(name, identity, provisioningState is null && protocolType is null && encryption is null && encryptionProperties is null && virtualNetworkRules is null && privateEndpointConnections is null && enforceDataIntegrityCheckForIscsi is null ? default : new VolumeGroupProperties(
+                provisioningState,
+                protocolType,
+                encryption,
+                encryptionProperties,
+                virtualNetworkRules is null ? default : new ElasticSanNetworkRuleSet((virtualNetworkRules ?? new ChangeTrackingList<ElasticSanVirtualNetworkRule>()).ToList(), default),
+                (privateEndpointConnections ?? new ChangeTrackingList<ElasticSanPrivateEndpointConnectionData>()).ToList(),
+                enforceDataIntegrityCheckForIscsi,
+                default,
+                default,
+                default,
+                default,
+                default,
+                default), default);
         }
 
         /// <summary> Volume Group request. </summary>
@@ -528,10 +499,10 @@ namespace Azure.ResourceManager.ElasticSan.Models
         }
 
         /// <summary> Response for Volume Snapshot request. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the volume snapshot within the given volume group. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="provisioningState"> State of the operation on the resource. </param>
         /// <param name="sourceVolumeSizeGiB"> Size of Source Volume. </param>
         /// <param name="volumeName"> Source Volume Name of a snapshot. </param>
@@ -540,20 +511,29 @@ namespace Azure.ResourceManager.ElasticSan.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static ElasticSanSnapshotData ElasticSanSnapshotData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ElasticSanProvisioningState? provisioningState, long? sourceVolumeSizeGiB, string volumeName, ResourceIdentifier creationDataSourceId)
         {
-            return new ElasticSanSnapshotData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                creationDataSourceId is null && provisioningState is null && sourceVolumeSizeGiB is null && volumeName is null ? default : new SnapshotProperties(
-                    new SnapshotCreationInfo(creationDataSourceId, default),
-                    provisioningState,
-                    sourceVolumeSizeGiB,
-                    volumeName,
-                    default,
-                    default,
-                    default),
-                default);
+            return new ElasticSanSnapshotData(creationDataSourceId is null && provisioningState is null && sourceVolumeSizeGiB is null && volumeName is null ? default : new SnapshotProperties(
+                new SnapshotCreationInfo(creationDataSourceId, default),
+                provisioningState,
+                sourceVolumeSizeGiB,
+                volumeName,
+                default,
+                default,
+                default), name, default);
+        }
+
+        /// <summary> A private link resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="groupId"> The private link resource group id. </param>
+        /// <param name="requiredMembers"> The private link resource required member names. </param>
+        /// <param name="requiredZoneNames"> The private link resource Private link DNS zone name. </param>
+        /// <returns> A new <see cref="Models.ElasticSanPrivateLinkResource"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ElasticSanPrivateLinkResource ElasticSanPrivateLinkResource(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string groupId, IEnumerable<string> requiredMembers, IEnumerable<string> requiredZoneNames)
+        {
+            return new ElasticSanPrivateLinkResource(groupId is null && requiredMembers is null && requiredZoneNames is null ? default : new ElasticSanPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default), default);
         }
 
         /// <summary> The location info. </summary>
@@ -619,10 +599,10 @@ namespace Azure.ResourceManager.ElasticSan.Models
         }
 
         /// <summary> Response for PrivateEndpoint Connection object. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the Private Endpoint connection. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="provisioningState"> Provisioning State of Private Endpoint connection resource. </param>
         /// <param name="privateEndpointId"> The ARM identifier for Private Endpoint. </param>
         /// <param name="connectionState"> Private Link Service Connection State. </param>
@@ -631,20 +611,14 @@ namespace Azure.ResourceManager.ElasticSan.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static ElasticSanPrivateEndpointConnectionData ElasticSanPrivateEndpointConnectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ElasticSanProvisioningState? provisioningState, ResourceIdentifier privateEndpointId, ElasticSanPrivateLinkServiceConnectionState connectionState, IEnumerable<string> groupIds)
         {
-            return new ElasticSanPrivateEndpointConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && privateEndpointId is null && connectionState is null && groupIds is null ? default : new PrivateEndpointConnectionProperties(provisioningState, privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), connectionState, (groupIds ?? new ChangeTrackingList<string>()).ToList(), default),
-                default);
+            return new ElasticSanPrivateEndpointConnectionData(provisioningState is null && privateEndpointId is null && connectionState is null && groupIds is null ? default : new PrivateEndpointConnectionProperties(provisioningState, privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), connectionState, (groupIds ?? new ChangeTrackingList<string>()).ToList(), default), name, default);
         }
 
         /// <summary> Response for Volume Group request. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the VolumeGroup. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="identity"> The identity of the resource. </param>
         /// <param name="provisioningState"> State of the operation on the resource. </param>
         /// <param name="protocolType"> Type of storage target. </param>
@@ -657,34 +631,27 @@ namespace Azure.ResourceManager.ElasticSan.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static ElasticSanVolumeGroupData ElasticSanVolumeGroupData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ManagedServiceIdentity identity, ElasticSanProvisioningState? provisioningState, ElasticSanStorageTargetType? protocolType, ElasticSanEncryptionType? encryption, ElasticSanEncryptionProperties encryptionProperties, IEnumerable<ElasticSanVirtualNetworkRule> virtualNetworkRules, IEnumerable<ElasticSanPrivateEndpointConnectionData> privateEndpointConnections, bool? enforceDataIntegrityCheckForIscsi)
         {
-            return new ElasticSanVolumeGroupData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                identity,
-                provisioningState is null && protocolType is null && encryption is null && encryptionProperties is null && virtualNetworkRules is null && privateEndpointConnections is null && enforceDataIntegrityCheckForIscsi is null ? default : new VolumeGroupProperties(
-                    provisioningState,
-                    protocolType,
-                    encryption,
-                    encryptionProperties,
-                    virtualNetworkRules is null ? default : new ElasticSanNetworkRuleSet((virtualNetworkRules ?? new ChangeTrackingList<ElasticSanVirtualNetworkRule>()).ToList(), default),
-                    (privateEndpointConnections ?? new ChangeTrackingList<ElasticSanPrivateEndpointConnectionData>()).ToList(),
-                    enforceDataIntegrityCheckForIscsi,
-                    default,
-                    default,
-                    default,
-                    default,
-                    default,
-                    default),
-                default);
+            return new ElasticSanVolumeGroupData(name, identity, provisioningState is null && protocolType is null && encryption is null && encryptionProperties is null && virtualNetworkRules is null && privateEndpointConnections is null && enforceDataIntegrityCheckForIscsi is null ? default : new VolumeGroupProperties(
+                provisioningState,
+                protocolType,
+                encryption,
+                encryptionProperties,
+                virtualNetworkRules is null ? default : new ElasticSanNetworkRuleSet((virtualNetworkRules ?? new ChangeTrackingList<ElasticSanVirtualNetworkRule>()).ToList(), default),
+                (privateEndpointConnections ?? new ChangeTrackingList<ElasticSanPrivateEndpointConnectionData>()).ToList(),
+                enforceDataIntegrityCheckForIscsi,
+                default,
+                default,
+                default,
+                default,
+                default,
+                default), default);
         }
 
         /// <summary> Response for Volume Snapshot request. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the volume snapshot within the given volume group. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="creationDataSourceId"> Fully qualified resource ID of the volume. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ElasticSan/elasticSans/{elasticSanName}/volumegroups/{volumeGroupName}/volumes/{volumeName}". </param>
         /// <param name="provisioningState"> State of the operation on the resource. </param>
         /// <param name="sourceVolumeSizeGiB"> Size of Source Volume. </param>
@@ -693,20 +660,14 @@ namespace Azure.ResourceManager.ElasticSan.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static ElasticSanSnapshotData ElasticSanSnapshotData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ResourceIdentifier creationDataSourceId, ElasticSanProvisioningState? provisioningState, long? sourceVolumeSizeGiB, string volumeName)
         {
-            return new ElasticSanSnapshotData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                creationDataSourceId is null && provisioningState is null && sourceVolumeSizeGiB is null && volumeName is null ? default : new SnapshotProperties(
-                    new SnapshotCreationInfo(creationDataSourceId, default),
-                    provisioningState,
-                    sourceVolumeSizeGiB,
-                    volumeName,
-                    default,
-                    default,
-                    default),
-                default);
+            return new ElasticSanSnapshotData(creationDataSourceId is null && provisioningState is null && sourceVolumeSizeGiB is null && volumeName is null ? default : new SnapshotProperties(
+                new SnapshotCreationInfo(creationDataSourceId, default),
+                provisioningState,
+                sourceVolumeSizeGiB,
+                volumeName,
+                default,
+                default,
+                default), name, default);
         }
     }
 }

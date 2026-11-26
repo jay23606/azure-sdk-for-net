@@ -190,33 +190,23 @@ namespace Azure.ResourceManager.DnsResolver.Models
             return new VirtualNetworkDnsForwardingRuleset(id, virtualNetworkLinkId is null ? default : new VirtualNetworkLinkSubResourceProperties(virtualNetworkLinkId is null ? default : new SubResource(virtualNetworkLinkId, default), default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="domainName"> The domain name for the forwarding rule. </param>
         /// <param name="targetDnsServers"> DNS servers to forward the DNS query to. </param>
         /// <param name="metadata"> Metadata attached to the forwarding rule. </param>
         /// <param name="dnsForwardingRuleState"> The state of forwarding rule. </param>
         /// <param name="provisioningState"> The current provisioning state of the forwarding rule. This is a read-only property and any attempt to set this value will be ignored. </param>
+        /// <param name="name"> The name of the forwarding rule. </param>
         /// <param name="eTag"> "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields."). </param>
         /// <returns> A new <see cref="DnsResolver.DnsForwardingRuleData"/> instance for mocking. </returns>
-        public static DnsForwardingRuleData DnsForwardingRuleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string domainName = default, IEnumerable<TargetDnsServer> targetDnsServers = default, IDictionary<string, string> metadata = default, DnsForwardingRuleState? dnsForwardingRuleState = default, DnsResolverProvisioningState? provisioningState = default, ETag? eTag = default)
+        public static DnsForwardingRuleData DnsForwardingRuleData(string domainName = default, IEnumerable<TargetDnsServer> targetDnsServers = default, IDictionary<string, string> metadata = default, DnsForwardingRuleState? dnsForwardingRuleState = default, DnsResolverProvisioningState? provisioningState = default, string name = default, ETag? eTag = default)
         {
-            return new DnsForwardingRuleData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                domainName is null && targetDnsServers is null && metadata is null && dnsForwardingRuleState is null && provisioningState is null ? default : new ForwardingRuleProperties(
-                    domainName,
-                    (targetDnsServers ?? new ChangeTrackingList<TargetDnsServer>()).ToList(),
-                    metadata ?? new ChangeTrackingDictionary<string, string>(),
-                    dnsForwardingRuleState,
-                    provisioningState,
-                    default),
-                eTag,
-                default);
+            return new DnsForwardingRuleData(domainName is null && targetDnsServers is null && metadata is null && dnsForwardingRuleState is null && provisioningState is null ? default : new ForwardingRuleProperties(
+                domainName,
+                (targetDnsServers ?? new ChangeTrackingList<TargetDnsServer>()).ToList(),
+                metadata ?? new ChangeTrackingDictionary<string, string>(),
+                dnsForwardingRuleState,
+                provisioningState,
+                default), name, eTag, default);
         }
 
         /// <summary> Describes a server to forward the DNS queries to. </summary>
@@ -237,25 +227,15 @@ namespace Azure.ResourceManager.DnsResolver.Models
             return new DnsForwardingRulePatch(targetDnsServers is null && metadata is null && dnsForwardingRuleState is null ? default : new ForwardingRulePatchProperties((targetDnsServers ?? new ChangeTrackingList<TargetDnsServer>()).ToList(), metadata ?? new ChangeTrackingDictionary<string, string>(), dnsForwardingRuleState, default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="metadata"> Metadata attached to the virtual network link. </param>
         /// <param name="provisioningState"> The current provisioning state of the virtual network link. This is a read-only property and any attempt to set this value will be ignored. </param>
         /// <param name="virtualNetworkId"> Resource ID. </param>
+        /// <param name="name"> The name of the virtual network link. </param>
         /// <param name="eTag"> "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields."). </param>
         /// <returns> A new <see cref="DnsResolver.DnsForwardingRulesetVirtualNetworkLinkData"/> instance for mocking. </returns>
-        public static DnsForwardingRulesetVirtualNetworkLinkData DnsForwardingRulesetVirtualNetworkLinkData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> metadata = default, DnsResolverProvisioningState? provisioningState = default, ResourceIdentifier virtualNetworkId = default, ETag? eTag = default)
+        public static DnsForwardingRulesetVirtualNetworkLinkData DnsForwardingRulesetVirtualNetworkLinkData(IDictionary<string, string> metadata = default, DnsResolverProvisioningState? provisioningState = default, ResourceIdentifier virtualNetworkId = default, string name = default, ETag? eTag = default)
         {
-            return new DnsForwardingRulesetVirtualNetworkLinkData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                virtualNetworkId is null && metadata is null && provisioningState is null ? default : new VirtualNetworkLinkProperties(new SubResource(virtualNetworkId, default), metadata ?? new ChangeTrackingDictionary<string, string>(), provisioningState, default),
-                eTag,
-                default);
+            return new DnsForwardingRulesetVirtualNetworkLinkData(virtualNetworkId is null && metadata is null && provisioningState is null ? default : new VirtualNetworkLinkProperties(new SubResource(virtualNetworkId, default), metadata ?? new ChangeTrackingDictionary<string, string>(), provisioningState, default), name, eTag, default);
         }
 
         /// <param name="metadata"> Metadata attached to the virtual network link. </param>
@@ -449,10 +429,10 @@ namespace Azure.ResourceManager.DnsResolver.Models
         }
 
         /// <summary> Describes a virtual network link. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the virtual network link. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="etag"> "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields."). </param>
         /// <param name="virtualNetworkId"> Resource ID. </param>
         /// <param name="metadata"> Metadata attached to the virtual network link. </param>
@@ -461,14 +441,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static DnsForwardingRulesetVirtualNetworkLinkData DnsForwardingRulesetVirtualNetworkLinkData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ETag? etag, ResourceIdentifier virtualNetworkId, IDictionary<string, string> metadata, DnsResolverProvisioningState? provisioningState)
         {
-            return new DnsForwardingRulesetVirtualNetworkLinkData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                virtualNetworkId is null && metadata is null && provisioningState is null ? default : new VirtualNetworkLinkProperties(new SubResource(virtualNetworkId, default), metadata ?? new ChangeTrackingDictionary<string, string>(), provisioningState, default),
-                etag,
-                default);
+            return new DnsForwardingRulesetVirtualNetworkLinkData(virtualNetworkId is null && metadata is null && provisioningState is null ? default : new VirtualNetworkLinkProperties(new SubResource(virtualNetworkId, default), metadata ?? new ChangeTrackingDictionary<string, string>(), provisioningState, default), name, etag, default);
         }
     }
 }

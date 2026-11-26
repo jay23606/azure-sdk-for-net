@@ -11,17 +11,12 @@ using System.Linq;
 using Azure;
 using Azure.Core;
 using Azure.ResourceManager.DomainServices;
-using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.DomainServices.Models
 {
     /// <summary> A factory class for creating instances of the models for mocking. </summary>
     public static partial class ArmDomainServicesModelFactory
     {
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="version"> Data Model Version. </param>
         /// <param name="tenantId"> Azure Active Directory Tenant Id. </param>
         /// <param name="domainName"> The name of the Azure domain that the user would like to deploy Domain Services to. </param>
@@ -40,19 +35,16 @@ namespace Azure.ResourceManager.DomainServices.Models
         /// <param name="migrationProperties"> Migration Properties. </param>
         /// <param name="provisioningState"> the current deployment or provisioning state, which only appears in the response. </param>
         /// <param name="configDiagnostics"> Configuration diagnostics data containing latest execution from client. </param>
+        /// <param name="name"> The name of the domain service. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="eTag"> Resource etag. </param>
         /// <returns> A new <see cref="DomainServices.DomainServiceData"/> instance for mocking. </returns>
-        public static DomainServiceData DomainServiceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, int? version = default, string tenantId = default, string domainName = default, string deploymentId = default, string syncOwner = default, string syncApplicationId = default, IEnumerable<DomainServiceReplicaSet> replicaSets = default, LdapsSettings ldapsSettings = default, ResourceForestSettings resourceForestSettings = default, DomainSecuritySettings domainSecuritySettings = default, string domainConfigurationType = default, string sku = default, FilteredSync? filteredSync = default, DomainServiceSyncScope? syncScope = default, DomainServiceNotificationSettings notificationSettings = default, DomainServiceMigrationProperties migrationProperties = default, string provisioningState = default, DomainServiceConfigDiagnostics configDiagnostics = default, IDictionary<string, string> tags = default, AzureLocation? location = default, ETag? eTag = default)
+        public static DomainServiceData DomainServiceData(int? version = default, string tenantId = default, string domainName = default, string deploymentId = default, string syncOwner = default, string syncApplicationId = default, IEnumerable<DomainServiceReplicaSet> replicaSets = default, LdapsSettings ldapsSettings = default, ResourceForestSettings resourceForestSettings = default, DomainSecuritySettings domainSecuritySettings = default, string domainConfigurationType = default, string sku = default, FilteredSync? filteredSync = default, DomainServiceSyncScope? syncScope = default, DomainServiceNotificationSettings notificationSettings = default, DomainServiceMigrationProperties migrationProperties = default, string provisioningState = default, DomainServiceConfigDiagnostics configDiagnostics = default, string name = default, IDictionary<string, string> tags = default, AzureLocation? location = default, ETag? eTag = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new DomainServiceData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 version is null && tenantId is null && domainName is null && deploymentId is null && syncOwner is null && syncApplicationId is null && replicaSets is null && ldapsSettings is null && resourceForestSettings is null && domainSecuritySettings is null && domainConfigurationType is null && sku is null && filteredSync is null && syncScope is null && notificationSettings is null && migrationProperties is null && provisioningState is null && configDiagnostics is null ? default : new DomainServiceProperties(
                     version,
                     tenantId,
@@ -73,6 +65,7 @@ namespace Azure.ResourceManager.DomainServices.Models
                     provisioningState,
                     configDiagnostics,
                     default),
+                name,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 eTag,
@@ -298,10 +291,6 @@ namespace Azure.ResourceManager.DomainServices.Models
             return new DomainServiceUnsuspendResult(message, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tenantId"> Azure Active Directory tenant id. </param>
         /// <param name="domainName"> The domain name of Domain Services. </param>
         /// <param name="deploymentId"> The Deployment id. </param>
@@ -310,19 +299,16 @@ namespace Azure.ResourceManager.DomainServices.Models
         /// <param name="serviceStatus"> Status of OuContainer instance. </param>
         /// <param name="distinguishedName"> Distinguished Name of OuContainer instance. </param>
         /// <param name="provisioningState"> The current deployment or provisioning state, which only appears in the response. </param>
+        /// <param name="name"> The name of the OuContainer. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="eTag"> Resource etag. </param>
         /// <returns> A new <see cref="DomainServices.OuContainerData"/> instance for mocking. </returns>
-        public static OuContainerData OuContainerData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string tenantId = default, string domainName = default, string deploymentId = default, string containerId = default, IEnumerable<OuContainerCreateOrUpdateContent> accounts = default, string serviceStatus = default, string distinguishedName = default, string provisioningState = default, IDictionary<string, string> tags = default, AzureLocation? location = default, ETag? eTag = default)
+        public static OuContainerData OuContainerData(string tenantId = default, string domainName = default, string deploymentId = default, string containerId = default, IEnumerable<OuContainerCreateOrUpdateContent> accounts = default, string serviceStatus = default, string distinguishedName = default, string provisioningState = default, string name = default, IDictionary<string, string> tags = default, AzureLocation? location = default, ETag? eTag = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new OuContainerData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tenantId is null && domainName is null && deploymentId is null && containerId is null && accounts is null && serviceStatus is null && distinguishedName is null && provisioningState is null ? default : new OuContainerProperties(
                     tenantId,
                     domainName,
@@ -333,6 +319,7 @@ namespace Azure.ResourceManager.DomainServices.Models
                     distinguishedName,
                     provisioningState,
                     default),
+                name,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 eTag,

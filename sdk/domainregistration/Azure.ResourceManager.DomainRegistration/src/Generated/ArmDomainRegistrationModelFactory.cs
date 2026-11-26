@@ -166,10 +166,6 @@ namespace Azure.ResourceManager.DomainRegistration.Models
             return new DomainPurchaseConsent((agreementKeys ?? new ChangeTrackingList<string>()).ToList(), agreedBy, agreedOn, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="contactAdmin"> Administrative contact. </param>
         /// <param name="contactBilling"> Billing contact. </param>
         /// <param name="contactRegistrant"> Registrant contact. </param>
@@ -193,78 +189,50 @@ namespace Azure.ResourceManager.DomainRegistration.Models
         /// <param name="kind"> Kind of resource. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <returns> A new <see cref="Models.AppServiceDomainPatch"/> instance for mocking. </returns>
-        public static AppServiceDomainPatch AppServiceDomainPatch(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, RegistrationContactInfo contactAdmin = default, RegistrationContactInfo contactBilling = default, RegistrationContactInfo contactRegistrant = default, RegistrationContactInfo contactTech = default, AppServiceDomainStatus? registrationStatus = default, AppServiceDomainProvisioningState? provisioningState = default, IEnumerable<string> nameServers = default, bool? isDomainPrivacyEnabled = default, DateTimeOffset? createdOn = default, DateTimeOffset? expiresOn = default, DateTimeOffset? lastRenewedOn = default, bool? isAutoRenew = default, bool? isDnsRecordManagementReady = default, IEnumerable<AppServiceHostName> managedHostNames = default, DomainPurchaseConsent consent = default, IEnumerable<DomainNotRenewableReason> domainNotRenewableReasons = default, AppServiceDnsType? dnsType = default, ResourceIdentifier dnsZoneId = default, AppServiceDnsType? targetDnsType = default, string authCode = default, string kind = default, IDictionary<string, string> tags = default)
+        public static AppServiceDomainPatch AppServiceDomainPatch(RegistrationContactInfo contactAdmin = default, RegistrationContactInfo contactBilling = default, RegistrationContactInfo contactRegistrant = default, RegistrationContactInfo contactTech = default, AppServiceDomainStatus? registrationStatus = default, AppServiceDomainProvisioningState? provisioningState = default, IEnumerable<string> nameServers = default, bool? isDomainPrivacyEnabled = default, DateTimeOffset? createdOn = default, DateTimeOffset? expiresOn = default, DateTimeOffset? lastRenewedOn = default, bool? isAutoRenew = default, bool? isDnsRecordManagementReady = default, IEnumerable<AppServiceHostName> managedHostNames = default, DomainPurchaseConsent consent = default, IEnumerable<DomainNotRenewableReason> domainNotRenewableReasons = default, AppServiceDnsType? dnsType = default, ResourceIdentifier dnsZoneId = default, AppServiceDnsType? targetDnsType = default, string authCode = default, string kind = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new AppServiceDomainPatch(
-                id,
-                name,
-                resourceType,
-                systemData,
-                contactAdmin is null && contactBilling is null && contactRegistrant is null && contactTech is null && registrationStatus is null && provisioningState is null && nameServers is null && isDomainPrivacyEnabled is null && createdOn is null && expiresOn is null && lastRenewedOn is null && isAutoRenew is null && isDnsRecordManagementReady is null && managedHostNames is null && consent is null && domainNotRenewableReasons is null && dnsType is null && dnsZoneId is null && targetDnsType is null && authCode is null ? default : new DomainPatchResourceProperties(
-                    contactAdmin,
-                    contactBilling,
-                    contactRegistrant,
-                    contactTech,
-                    registrationStatus,
-                    provisioningState,
-                    (nameServers ?? new ChangeTrackingList<string>()).ToList(),
-                    isDomainPrivacyEnabled,
-                    createdOn,
-                    expiresOn,
-                    lastRenewedOn,
-                    isAutoRenew,
-                    isDnsRecordManagementReady,
-                    (managedHostNames ?? new ChangeTrackingList<AppServiceHostName>()).ToList(),
-                    consent,
-                    (domainNotRenewableReasons ?? new ChangeTrackingList<DomainNotRenewableReason>()).ToList(),
-                    dnsType,
-                    dnsZoneId,
-                    targetDnsType,
-                    authCode,
-                    default),
-                kind,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new AppServiceDomainPatch(contactAdmin is null && contactBilling is null && contactRegistrant is null && contactTech is null && registrationStatus is null && provisioningState is null && nameServers is null && isDomainPrivacyEnabled is null && createdOn is null && expiresOn is null && lastRenewedOn is null && isAutoRenew is null && isDnsRecordManagementReady is null && managedHostNames is null && consent is null && domainNotRenewableReasons is null && dnsType is null && dnsZoneId is null && targetDnsType is null && authCode is null ? default : new DomainPatchResourceProperties(
+                contactAdmin,
+                contactBilling,
+                contactRegistrant,
+                contactTech,
+                registrationStatus,
+                provisioningState,
+                (nameServers ?? new ChangeTrackingList<string>()).ToList(),
+                isDomainPrivacyEnabled,
+                createdOn,
+                expiresOn,
+                lastRenewedOn,
+                isAutoRenew,
+                isDnsRecordManagementReady,
+                (managedHostNames ?? new ChangeTrackingList<AppServiceHostName>()).ToList(),
+                consent,
+                (domainNotRenewableReasons ?? new ChangeTrackingList<DomainNotRenewableReason>()).ToList(),
+                dnsType,
+                dnsZoneId,
+                targetDnsType,
+                authCode,
+                default), kind, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="ownershipId"> Ownership Id. </param>
+        /// <param name="name"> Name of identifier. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="DomainRegistration.DomainOwnershipIdentifierData"/> instance for mocking. </returns>
-        public static DomainOwnershipIdentifierData DomainOwnershipIdentifierData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string ownershipId = default, string kind = default)
+        public static DomainOwnershipIdentifierData DomainOwnershipIdentifierData(string ownershipId = default, string name = default, string kind = default)
         {
-            return new DomainOwnershipIdentifierData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                ownershipId is null ? default : new DomainOwnershipIdentifierProperties(ownershipId, default),
-                kind,
-                default);
+            return new DomainOwnershipIdentifierData(ownershipId is null ? default : new DomainOwnershipIdentifierProperties(ownershipId, default), name, kind, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="isDomainPrivacySupported"> If &lt;code&gt;true&lt;/code&gt;, then the top level domain supports domain privacy; otherwise, &lt;code&gt;false&lt;/code&gt;. </param>
+        /// <param name="name"> Name of the top-level domain. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="DomainRegistration.TopLevelDomainData"/> instance for mocking. </returns>
-        public static TopLevelDomainData TopLevelDomainData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, bool? isDomainPrivacySupported = default, string kind = default)
+        public static TopLevelDomainData TopLevelDomainData(bool? isDomainPrivacySupported = default, string name = default, string kind = default)
         {
-            return new TopLevelDomainData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                isDomainPrivacySupported is null ? default : new TopLevelDomainProperties(isDomainPrivacySupported, default),
-                kind,
-                default);
+            return new TopLevelDomainData(isDomainPrivacySupported is null ? default : new TopLevelDomainProperties(isDomainPrivacySupported, default), name, kind, default);
         }
 
         /// <summary> Options for retrieving the list of top level domain legal agreements. </summary>

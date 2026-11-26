@@ -8,7 +8,6 @@
 using System;
 using System.Collections.Generic;
 using Azure;
-using Azure.Core;
 using Azure.ResourceManager.Dns.Models;
 using Azure.ResourceManager.Models;
 
@@ -26,22 +25,23 @@ namespace Azure.ResourceManager.Dns
         }
 
         /// <summary> Initializes a new instance of <see cref="DnssecConfigData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The DNSSEC properties. </param>
+        /// <param name="name"></param>
         /// <param name="eTag"> The etag of the DNSSEC configuration. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DnssecConfigData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DnssecProperties properties, ETag? eTag, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal DnssecConfigData(DnssecProperties properties, string name, ETag? eTag, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             ETag = eTag;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The DNSSEC properties. </summary>
         internal DnssecProperties Properties { get; }
+
+        /// <summary> Gets the Name. </summary>
+        public string Name { get; }
 
         /// <summary> The etag of the DNSSEC configuration. </summary>
         public ETag? ETag { get; }

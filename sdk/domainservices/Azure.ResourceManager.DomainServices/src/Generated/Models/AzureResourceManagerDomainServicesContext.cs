@@ -7,7 +7,6 @@
 
 using System.ClientModel.Primitives;
 using Azure.ResourceManager.DomainServices.Models;
-using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.DomainServices
 {
@@ -34,7 +33,6 @@ namespace Azure.ResourceManager.DomainServices
     [ModelReaderWriterBuildable(typeof(OuContainerData))]
     [ModelReaderWriterBuildable(typeof(OuContainerResource))]
     [ModelReaderWriterBuildable(typeof(ResourceForestSettings))]
-    [ModelReaderWriterBuildable(typeof(SystemData))]
     public partial class AzureResourceManagerDomainServicesContext : ModelReaderWriterContext
     {
     }

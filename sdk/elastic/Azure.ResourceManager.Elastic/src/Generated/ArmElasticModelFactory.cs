@@ -454,21 +454,12 @@ namespace Azure.ResourceManager.Elastic.Models
         }
 
         /// <summary> The request to update subscriptions needed to be monitored by the Elastic monitor resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The request to update subscriptions needed to be monitored by the Elastic monitor resource. </param>
+        /// <param name="name"> The configuration name. Only 'default' value is supported. </param>
         /// <returns> A new <see cref="Elastic.ElasticMonitoredSubscriptionData"/> instance for mocking. </returns>
-        public static ElasticMonitoredSubscriptionData ElasticMonitoredSubscriptionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ElasticMonitoredSubscriptionProperties properties = default)
+        public static ElasticMonitoredSubscriptionData ElasticMonitoredSubscriptionData(ElasticMonitoredSubscriptionProperties properties = default, string name = default)
         {
-            return new ElasticMonitoredSubscriptionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ElasticMonitoredSubscriptionData(properties, name, default);
         }
 
         /// <summary> The request to update subscriptions needed to be monitored by the Elastic monitor resource. </summary>
@@ -527,21 +518,12 @@ namespace Azure.ResourceManager.Elastic.Models
         }
 
         /// <summary> Capture properties of Open AI resource Integration. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Open AI Integration details. </param>
+        /// <param name="name"> OpenAI Integration name. </param>
         /// <returns> A new <see cref="Elastic.ElasticOpenAIIntegrationData"/> instance for mocking. </returns>
-        public static ElasticOpenAIIntegrationData ElasticOpenAIIntegrationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ElasticOpenAIIntegrationProperties properties = default)
+        public static ElasticOpenAIIntegrationData ElasticOpenAIIntegrationData(ElasticOpenAIIntegrationProperties properties = default, string name = default)
         {
-            return new ElasticOpenAIIntegrationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ElasticOpenAIIntegrationData(properties, name, default);
         }
 
         /// <summary> Open AI Integration details. </summary>
@@ -570,21 +552,12 @@ namespace Azure.ResourceManager.Elastic.Models
         }
 
         /// <summary> Capture logs and metrics of Azure resources based on ARM tags. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Properties of the monitoring tag rules. </param>
+        /// <param name="name"> Tag Rule Set resource name. </param>
         /// <returns> A new <see cref="Elastic.ElasticTagRuleData"/> instance for mocking. </returns>
-        public static ElasticTagRuleData ElasticTagRuleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ElasticTagRuleProperties properties = default)
+        public static ElasticTagRuleData ElasticTagRuleData(ElasticTagRuleProperties properties = default, string name = default)
         {
-            return new ElasticTagRuleData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ElasticTagRuleData(properties, name, default);
         }
 
         /// <param name="availableVersion"> Available elastic version of the given region. </param>
@@ -626,6 +599,45 @@ namespace Azure.ResourceManager.Elastic.Models
         public static ElasticOrganizationToAzureSubscriptionMappingProperties ElasticOrganizationToAzureSubscriptionMappingProperties(string billedAzureSubscriptionId = default, MarketplaceSaaSInfo marketplaceSaasInfo = default, string elasticOrganizationId = default, string elasticOrganizationName = default)
         {
             return new ElasticOrganizationToAzureSubscriptionMappingProperties(billedAzureSubscriptionId, marketplaceSaasInfo, elasticOrganizationId, elasticOrganizationName, default);
+        }
+
+        /// <summary> The request to update subscriptions needed to be monitored by the Elastic monitor resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The configuration name. Only 'default' value is supported. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The request to update subscriptions needed to be monitored by the Elastic monitor resource. </param>
+        /// <returns> A new <see cref="Elastic.ElasticMonitoredSubscriptionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ElasticMonitoredSubscriptionData ElasticMonitoredSubscriptionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ElasticMonitoredSubscriptionProperties properties)
+        {
+            return new ElasticMonitoredSubscriptionData(properties, name, default);
+        }
+
+        /// <summary> Capture properties of Open AI resource Integration. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> OpenAI Integration name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Open AI Integration details. </param>
+        /// <returns> A new <see cref="Elastic.ElasticOpenAIIntegrationData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ElasticOpenAIIntegrationData ElasticOpenAIIntegrationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ElasticOpenAIIntegrationProperties properties)
+        {
+            return new ElasticOpenAIIntegrationData(properties, name, default);
+        }
+
+        /// <summary> Capture logs and metrics of Azure resources based on ARM tags. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Tag Rule Set resource name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Properties of the monitoring tag rules. </param>
+        /// <returns> A new <see cref="Elastic.ElasticTagRuleData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ElasticTagRuleData ElasticTagRuleData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ElasticTagRuleProperties properties)
+        {
+            return new ElasticTagRuleData(properties, name, default);
         }
 
         /// <summary> Marketplace SAAS Info of the resource. </summary>

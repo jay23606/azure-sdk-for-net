@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using Azure.Core;
 using Azure.ResourceManager.Dynatrace;
@@ -19,21 +20,12 @@ namespace Azure.ResourceManager.Dynatrace.Models
     {
 
         /// <summary> The request to update subscriptions needed to be monitored by the Dynatrace monitor resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The request to update subscriptions needed to be monitored by the Dynatrace monitor resource. </param>
+        /// <param name="name"></param>
         /// <returns> A new <see cref="Dynatrace.DynatraceMonitoredSubscriptionData"/> instance for mocking. </returns>
-        public static DynatraceMonitoredSubscriptionData DynatraceMonitoredSubscriptionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DynatraceMonitoredSubscriptionProperties properties = default)
+        public static DynatraceMonitoredSubscriptionData DynatraceMonitoredSubscriptionData(DynatraceMonitoredSubscriptionProperties properties = default, string name = default)
         {
-            return new DynatraceMonitoredSubscriptionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new DynatraceMonitoredSubscriptionData(properties, name, default);
         }
 
         /// <summary> The request to update subscriptions needed to be monitored by the Dynatrace monitor resource. </summary>
@@ -106,29 +98,16 @@ namespace Azure.ResourceManager.Dynatrace.Models
             return new DynatraceMonitorResourceMetricRules(sendingMetrics, (filteringTags ?? new ChangeTrackingList<DynatraceMonitorResourceFilteringTag>()).ToList(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="logRules"> Set of rules for sending logs for the Monitor resource. </param>
         /// <param name="metricRules"> Set of rules for sending metrics for the Monitor resource. </param>
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
+        /// <param name="name"> Monitor resource name. </param>
         /// <returns> A new <see cref="Dynatrace.DynatraceTagRuleData"/> instance for mocking. </returns>
-        public static DynatraceTagRuleData DynatraceTagRuleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DynatraceMonitorResourceLogRules logRules = default, DynatraceMonitorResourceMetricRules metricRules = default, DynatraceProvisioningState? provisioningState = default)
+        public static DynatraceTagRuleData DynatraceTagRuleData(DynatraceMonitorResourceLogRules logRules = default, DynatraceMonitorResourceMetricRules metricRules = default, DynatraceProvisioningState? provisioningState = default, string name = default)
         {
-            return new DynatraceTagRuleData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                logRules is null && metricRules is null && provisioningState is null ? default : new DynatraceTagRuleProperties(logRules, metricRules, provisioningState, default),
-                default);
+            return new DynatraceTagRuleData(logRules is null && metricRules is null && provisioningState is null ? default : new DynatraceTagRuleProperties(logRules, metricRules, provisioningState, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="monitoringStatus"> Status of the monitor. </param>
@@ -140,17 +119,14 @@ namespace Azure.ResourceManager.Dynatrace.Models
         /// <param name="liftrResourceCategory"> Liftr Resource category. </param>
         /// <param name="liftrResourcePreference"> The priority of the resource. </param>
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
+        /// <param name="name"> Monitor resource name. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <returns> A new <see cref="Dynatrace.DynatraceMonitorData"/> instance for mocking. </returns>
-        public static DynatraceMonitorData DynatraceMonitorData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, DynatraceMonitoringStatus? monitoringStatus = default, DynatraceMonitorMarketplaceSubscriptionStatus? marketplaceSubscriptionStatus = default, MarketplaceSaasAutoRenew? marketplaceSaasAutoRenew = default, DynatraceEnvironmentProperties dynatraceEnvironmentProperties = default, DynatraceMonitorUserInfo userInfo = default, DynatraceBillingPlanInfo planData = default, LiftrResourceCategory? liftrResourceCategory = default, int? liftrResourcePreference = default, DynatraceProvisioningState? provisioningState = default, ManagedServiceIdentity identity = default)
+        public static DynatraceMonitorData DynatraceMonitorData(IDictionary<string, string> tags = default, AzureLocation location = default, DynatraceMonitoringStatus? monitoringStatus = default, DynatraceMonitorMarketplaceSubscriptionStatus? marketplaceSubscriptionStatus = default, MarketplaceSaasAutoRenew? marketplaceSaasAutoRenew = default, DynatraceEnvironmentProperties dynatraceEnvironmentProperties = default, DynatraceMonitorUserInfo userInfo = default, DynatraceBillingPlanInfo planData = default, LiftrResourceCategory? liftrResourceCategory = default, int? liftrResourcePreference = default, DynatraceProvisioningState? provisioningState = default, string name = default, ManagedServiceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new DynatraceMonitorData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 monitoringStatus is null && marketplaceSubscriptionStatus is null && marketplaceSaasAutoRenew is null && dynatraceEnvironmentProperties is null && userInfo is null && planData is null && liftrResourceCategory is null && liftrResourcePreference is null && provisioningState is null ? default : new DynatraceMonitorProperties(
@@ -164,6 +140,7 @@ namespace Azure.ResourceManager.Dynatrace.Models
                     liftrResourcePreference,
                     provisioningState,
                     default),
+                name,
                 identity,
                 default);
         }
@@ -464,31 +441,113 @@ namespace Azure.ResourceManager.Dynatrace.Models
             return new MarketplaceSaaSResourceDetailsResult(marketplaceSaaSResourceId, planId, marketplaceSubscriptionStatus, marketplaceSaaSResourceName, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="singleSignOnState"> State of Single Sign On. </param>
+        /// <param name="enterpriseAppId"> Version of the Dynatrace agent installed on the VM. </param>
+        /// <param name="singleSignOnUri"> The login URL specific to this Dynatrace Environment. </param>
+        /// <param name="aadDomains"> array of Aad(azure active directory) domains. </param>
+        /// <param name="provisioningState"> Provisioning state of the resource. </param>
+        /// <param name="name"> Single Sign On Configuration Name. </param>
+        /// <returns> A new <see cref="Dynatrace.DynatraceSingleSignOnData"/> instance for mocking. </returns>
+        public static DynatraceSingleSignOnData DynatraceSingleSignOnData(DynatraceSingleSignOnState? singleSignOnState = default, Guid? enterpriseAppId = default, Uri singleSignOnUri = default, IEnumerable<string> aadDomains = default, DynatraceProvisioningState? provisioningState = default, string name = default)
+        {
+            return new DynatraceSingleSignOnData(singleSignOnState is null && enterpriseAppId is null && singleSignOnUri is null && aadDomains is null && provisioningState is null ? default : new DynatraceSingleSignOnProperties(
+                singleSignOnState,
+                enterpriseAppId,
+                singleSignOnUri,
+                (aadDomains ?? new ChangeTrackingList<string>()).ToList(),
+                provisioningState,
+                default), name, default);
+        }
+
+        /// <summary> The request to update subscriptions needed to be monitored by the Dynatrace monitor resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The request to update subscriptions needed to be monitored by the Dynatrace monitor resource. </param>
+        /// <returns> A new <see cref="Dynatrace.DynatraceMonitoredSubscriptionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DynatraceMonitoredSubscriptionData DynatraceMonitoredSubscriptionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DynatraceMonitoredSubscriptionProperties properties)
+        {
+            return new DynatraceMonitoredSubscriptionData(properties, name, default);
+        }
+
+        /// <summary> Tag rules for a monitor resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Monitor resource name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="logRules"> Set of rules for sending logs for the Monitor resource. </param>
+        /// <param name="metricRules"> Set of rules for sending metrics for the Monitor resource. </param>
+        /// <param name="provisioningState"> Provisioning state of the resource. </param>
+        /// <returns> A new <see cref="Dynatrace.DynatraceTagRuleData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DynatraceTagRuleData DynatraceTagRuleData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DynatraceMonitorResourceLogRules logRules, DynatraceMonitorResourceMetricRules metricRules, DynatraceProvisioningState? provisioningState)
+        {
+            return new DynatraceTagRuleData(logRules is null && metricRules is null && provisioningState is null ? default : new DynatraceTagRuleProperties(logRules, metricRules, provisioningState, default), name, default);
+        }
+
+        /// <summary> Dynatrace Monitor Resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Monitor resource name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="monitoringStatus"> Status of the monitor. </param>
+        /// <param name="marketplaceSubscriptionStatus"> Marketplace subscription status. </param>
+        /// <param name="marketplaceSaasAutoRenew"> Marketplace resource autorenew flag. </param>
+        /// <param name="dynatraceEnvironmentProperties"> Properties of the Dynatrace environment. </param>
+        /// <param name="userInfo"> User info. </param>
+        /// <param name="planData"> Billing plan information. </param>
+        /// <param name="liftrResourceCategory"> Liftr Resource category. </param>
+        /// <param name="liftrResourcePreference"> The priority of the resource. </param>
+        /// <param name="provisioningState"> Provisioning state of the resource. </param>
+        /// <param name="identity"> The managed service identities assigned to this resource. </param>
+        /// <returns> A new <see cref="Dynatrace.DynatraceMonitorData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DynatraceMonitorData DynatraceMonitorData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, DynatraceMonitoringStatus? monitoringStatus, DynatraceMonitorMarketplaceSubscriptionStatus? marketplaceSubscriptionStatus, MarketplaceSaasAutoRenew? marketplaceSaasAutoRenew, DynatraceEnvironmentProperties dynatraceEnvironmentProperties, DynatraceMonitorUserInfo userInfo, DynatraceBillingPlanInfo planData, LiftrResourceCategory? liftrResourceCategory, int? liftrResourcePreference, DynatraceProvisioningState? provisioningState, ManagedServiceIdentity identity)
+        {
+            return new DynatraceMonitorData(
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                monitoringStatus is null && marketplaceSubscriptionStatus is null && marketplaceSaasAutoRenew is null && dynatraceEnvironmentProperties is null && userInfo is null && planData is null && liftrResourceCategory is null && liftrResourcePreference is null && provisioningState is null ? default : new DynatraceMonitorProperties(
+                    monitoringStatus,
+                    marketplaceSubscriptionStatus,
+                    marketplaceSaasAutoRenew,
+                    dynatraceEnvironmentProperties,
+                    userInfo,
+                    planData,
+                    liftrResourceCategory,
+                    liftrResourcePreference,
+                    provisioningState,
+                    default),
+                name,
+                identity,
+                default);
+        }
+
+        /// <summary> Single sign-on configurations for a given monitor resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Single Sign On Configuration Name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="singleSignOnState"> State of Single Sign On. </param>
         /// <param name="enterpriseAppId"> Version of the Dynatrace agent installed on the VM. </param>
         /// <param name="singleSignOnUri"> The login URL specific to this Dynatrace Environment. </param>
         /// <param name="aadDomains"> array of Aad(azure active directory) domains. </param>
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
         /// <returns> A new <see cref="Dynatrace.DynatraceSingleSignOnData"/> instance for mocking. </returns>
-        public static DynatraceSingleSignOnData DynatraceSingleSignOnData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DynatraceSingleSignOnState? singleSignOnState = default, Guid? enterpriseAppId = default, Uri singleSignOnUri = default, IEnumerable<string> aadDomains = default, DynatraceProvisioningState? provisioningState = default)
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DynatraceSingleSignOnData DynatraceSingleSignOnData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DynatraceSingleSignOnState? singleSignOnState, Guid? enterpriseAppId, Uri singleSignOnUri, IEnumerable<string> aadDomains, DynatraceProvisioningState? provisioningState)
         {
-            return new DynatraceSingleSignOnData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                singleSignOnState is null && enterpriseAppId is null && singleSignOnUri is null && aadDomains is null && provisioningState is null ? default : new DynatraceSingleSignOnProperties(
-                    singleSignOnState,
-                    enterpriseAppId,
-                    singleSignOnUri,
-                    (aadDomains ?? new ChangeTrackingList<string>()).ToList(),
-                    provisioningState,
-                    default),
-                default);
+            return new DynatraceSingleSignOnData(singleSignOnState is null && enterpriseAppId is null && singleSignOnUri is null && aadDomains is null && provisioningState is null ? default : new DynatraceSingleSignOnProperties(
+                singleSignOnState,
+                enterpriseAppId,
+                singleSignOnUri,
+                (aadDomains ?? new ChangeTrackingList<string>()).ToList(),
+                provisioningState,
+                default), name, default);
         }
     }
 }

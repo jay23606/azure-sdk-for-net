@@ -7,9 +7,7 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.Education;
-using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.Education.Models
 {
@@ -26,33 +24,24 @@ namespace Azure.ResourceManager.Education.Models
             return new EducationRedeemContent(redeemCode, firstName, lastName, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="offerCap"> Offer Cap. </param>
         /// <param name="effectiveOn"> Grant Effective Date. </param>
         /// <param name="offerType"> Grant Offer Type. </param>
         /// <param name="expiresOn"> Expiration Date. </param>
         /// <param name="status"> Grant status. </param>
         /// <param name="allocatedBudget"> allocated budget. </param>
+        /// <param name="name"></param>
         /// <returns> A new <see cref="Education.GrantDetailsData"/> instance for mocking. </returns>
-        public static GrantDetailsData GrantDetailsData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, EducationAmount offerCap = default, DateTimeOffset? effectiveOn = default, EducationGrantType? offerType = default, DateTimeOffset? expiresOn = default, EducationGrantStatus? status = default, EducationAmount allocatedBudget = default)
+        public static GrantDetailsData GrantDetailsData(EducationAmount offerCap = default, DateTimeOffset? effectiveOn = default, EducationGrantType? offerType = default, DateTimeOffset? expiresOn = default, EducationGrantStatus? status = default, EducationAmount allocatedBudget = default, string name = default)
         {
-            return new GrantDetailsData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                offerCap is null && effectiveOn is null && offerType is null && expiresOn is null && status is null && allocatedBudget is null ? default : new GrantDetailProperties(
-                    offerCap,
-                    effectiveOn,
-                    offerType,
-                    expiresOn,
-                    status,
-                    allocatedBudget,
-                    default),
-                default);
+            return new GrantDetailsData(offerCap is null && effectiveOn is null && offerType is null && expiresOn is null && status is null && allocatedBudget is null ? default : new GrantDetailProperties(
+                offerCap,
+                effectiveOn,
+                offerType,
+                expiresOn,
+                status,
+                allocatedBudget,
+                default), name, default);
         }
 
         /// <summary> The amount. </summary>
@@ -64,10 +53,6 @@ namespace Azure.ResourceManager.Education.Models
             return new EducationAmount(currency, value, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="displayName"> Lab Display Name. </param>
         /// <param name="budgetPerStudent"> Default monetary cap for each student in this lab. </param>
         /// <param name="description"> Detail description of this lab. </param>
@@ -78,27 +63,22 @@ namespace Azure.ResourceManager.Education.Models
         /// <param name="invitationCode"> invitation code for redeemable lab. </param>
         /// <param name="totalBudget"> Total budget. </param>
         /// <param name="totalAllocatedBudget"> Total allocated budget. </param>
+        /// <param name="name"></param>
         /// <returns> A new <see cref="Education.EducationLabData"/> instance for mocking. </returns>
-        public static EducationLabData EducationLabData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string displayName = default, EducationAmount budgetPerStudent = default, string description = default, DateTimeOffset? expiresOn = default, DateTimeOffset? effectiveOn = default, LabStatus? status = default, int? maxStudentCount = default, string invitationCode = default, EducationAmount totalBudget = default, EducationAmount totalAllocatedBudget = default)
+        public static EducationLabData EducationLabData(string displayName = default, EducationAmount budgetPerStudent = default, string description = default, DateTimeOffset? expiresOn = default, DateTimeOffset? effectiveOn = default, LabStatus? status = default, int? maxStudentCount = default, string invitationCode = default, EducationAmount totalBudget = default, EducationAmount totalAllocatedBudget = default, string name = default)
         {
-            return new EducationLabData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                displayName is null && budgetPerStudent is null && description is null && expiresOn is null && effectiveOn is null && status is null && maxStudentCount is null && invitationCode is null && totalBudget is null && totalAllocatedBudget is null ? default : new LabProperties(
-                    displayName,
-                    budgetPerStudent,
-                    description,
-                    expiresOn.GetValueOrDefault(),
-                    effectiveOn,
-                    status,
-                    maxStudentCount,
-                    invitationCode,
-                    totalBudget,
-                    totalAllocatedBudget,
-                    default),
-                default);
+            return new EducationLabData(displayName is null && budgetPerStudent is null && description is null && expiresOn is null && effectiveOn is null && status is null && maxStudentCount is null && invitationCode is null && totalBudget is null && totalAllocatedBudget is null ? default : new LabProperties(
+                displayName,
+                budgetPerStudent,
+                description,
+                expiresOn.GetValueOrDefault(),
+                effectiveOn,
+                status,
+                maxStudentCount,
+                invitationCode,
+                totalBudget,
+                totalAllocatedBudget,
+                default), name, default);
         }
 
         /// <summary> invite code generate request. </summary>
@@ -109,30 +89,17 @@ namespace Azure.ResourceManager.Education.Models
             return new EducationInviteCodeGenerateContent(maxStudentCount, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="firstName"> First Name. </param>
         /// <param name="lastName"> Last Name. </param>
         /// <param name="email"> join request email. </param>
         /// <param name="status"> Join request status. </param>
+        /// <param name="name"> The ID that uniquely identifies a join request. </param>
         /// <returns> A new <see cref="Education.EducationJoinContentData"/> instance for mocking. </returns>
-        public static EducationJoinContentData EducationJoinContentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string firstName = default, string lastName = default, string email = default, JoinRequestStatus? status = default)
+        public static EducationJoinContentData EducationJoinContentData(string firstName = default, string lastName = default, string email = default, JoinRequestStatus? status = default, string name = default)
         {
-            return new EducationJoinContentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                firstName is null && lastName is null && email is null && status is null ? default : new JoinRequestProperties(firstName, lastName, email, status, default),
-                default);
+            return new EducationJoinContentData(firstName is null && lastName is null && email is null && status is null ? default : new JoinRequestProperties(firstName, lastName, email, status, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="firstName"> First Name. </param>
         /// <param name="lastName"> Last Name. </param>
         /// <param name="email"> Student Email. </param>
@@ -144,34 +111,25 @@ namespace Azure.ResourceManager.Education.Models
         /// <param name="effectiveOn"> Date student was added to the lab. </param>
         /// <param name="subscriptionAlias"> Subscription alias. </param>
         /// <param name="subscriptionInviteLastSentOn"> subscription invite last sent date. </param>
+        /// <param name="name"> Student alias. </param>
         /// <returns> A new <see cref="Education.EducationStudentData"/> instance for mocking. </returns>
-        public static EducationStudentData EducationStudentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string firstName = default, string lastName = default, string email = default, StudentRole? role = default, EducationAmount budget = default, string subscriptionId = default, DateTimeOffset? expiresOn = default, StudentLabStatus? status = default, DateTimeOffset? effectiveOn = default, string subscriptionAlias = default, DateTimeOffset? subscriptionInviteLastSentOn = default)
+        public static EducationStudentData EducationStudentData(string firstName = default, string lastName = default, string email = default, StudentRole? role = default, EducationAmount budget = default, string subscriptionId = default, DateTimeOffset? expiresOn = default, StudentLabStatus? status = default, DateTimeOffset? effectiveOn = default, string subscriptionAlias = default, DateTimeOffset? subscriptionInviteLastSentOn = default, string name = default)
         {
-            return new EducationStudentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                firstName is null && lastName is null && email is null && role is null && budget is null && subscriptionId is null && expiresOn is null && status is null && effectiveOn is null && subscriptionAlias is null && subscriptionInviteLastSentOn is null ? default : new StudentProperties(
-                    firstName,
-                    lastName,
-                    email,
-                    role.GetValueOrDefault(),
-                    budget,
-                    subscriptionId,
-                    expiresOn.GetValueOrDefault(),
-                    status,
-                    effectiveOn,
-                    subscriptionAlias,
-                    subscriptionInviteLastSentOn,
-                    default),
-                default);
+            return new EducationStudentData(firstName is null && lastName is null && email is null && role is null && budget is null && subscriptionId is null && expiresOn is null && status is null && effectiveOn is null && subscriptionAlias is null && subscriptionInviteLastSentOn is null ? default : new StudentProperties(
+                firstName,
+                lastName,
+                email,
+                role.GetValueOrDefault(),
+                budget,
+                subscriptionId,
+                expiresOn.GetValueOrDefault(),
+                status,
+                effectiveOn,
+                subscriptionAlias,
+                subscriptionInviteLastSentOn,
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="displayName"> Student lab Display Name. </param>
         /// <param name="description"> Detail description of this lab. </param>
         /// <param name="expiresOn"> Date the lab will expire and by default will be the expiration date for each student in this lab. </param>
@@ -181,26 +139,21 @@ namespace Azure.ResourceManager.Education.Models
         /// <param name="status"> Student Lab Status. </param>
         /// <param name="effectiveOn"> User Added Date. </param>
         /// <param name="labScope"> Lab Scope. /providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/invoiceSections/{invoiceSectionName}/providers/Microsoft.Education/labs/default. </param>
+        /// <param name="name"> The ID that uniquely identifies a student lab. </param>
         /// <returns> A new <see cref="Education.StudentLabDetailsData"/> instance for mocking. </returns>
-        public static StudentLabDetailsData StudentLabDetailsData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string displayName = default, string description = default, DateTimeOffset? expiresOn = default, StudentRole? role = default, EducationAmount budget = default, string subscriptionId = default, StudentLabStatus? status = default, DateTimeOffset? effectiveOn = default, string labScope = default)
+        public static StudentLabDetailsData StudentLabDetailsData(string displayName = default, string description = default, DateTimeOffset? expiresOn = default, StudentRole? role = default, EducationAmount budget = default, string subscriptionId = default, StudentLabStatus? status = default, DateTimeOffset? effectiveOn = default, string labScope = default, string name = default)
         {
-            return new StudentLabDetailsData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                displayName is null && description is null && expiresOn is null && role is null && budget is null && subscriptionId is null && status is null && effectiveOn is null && labScope is null ? default : new StudentLabProperties(
-                    displayName,
-                    description,
-                    expiresOn,
-                    role,
-                    budget,
-                    subscriptionId,
-                    status,
-                    effectiveOn,
-                    labScope,
-                    default),
-                default);
+            return new StudentLabDetailsData(displayName is null && description is null && expiresOn is null && role is null && budget is null && subscriptionId is null && status is null && effectiveOn is null && labScope is null ? default : new StudentLabProperties(
+                displayName,
+                description,
+                expiresOn,
+                role,
+                budget,
+                subscriptionId,
+                status,
+                effectiveOn,
+                labScope,
+                default), name, default);
         }
     }
 }

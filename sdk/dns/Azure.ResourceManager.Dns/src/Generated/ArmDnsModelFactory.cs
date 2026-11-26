@@ -11,31 +11,20 @@ using System.Linq;
 using Azure;
 using Azure.Core;
 using Azure.ResourceManager.Dns;
-using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.Dns.Models
 {
     /// <summary> A factory class for creating instances of the models for mocking. </summary>
     public static partial class ArmDnsModelFactory
     {
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> Provisioning State of the DNSSEC configuration. </param>
         /// <param name="signingKeys"> The list of signing keys. </param>
+        /// <param name="name"></param>
         /// <param name="eTag"> The etag of the DNSSEC configuration. </param>
         /// <returns> A new <see cref="Dns.DnssecConfigData"/> instance for mocking. </returns>
-        public static DnssecConfigData DnssecConfigData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string provisioningState = default, IEnumerable<DnsSigningKey> signingKeys = default, ETag? eTag = default)
+        public static DnssecConfigData DnssecConfigData(string provisioningState = default, IEnumerable<DnsSigningKey> signingKeys = default, string name = default, ETag? eTag = default)
         {
-            return new DnssecConfigData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && signingKeys is null ? default : new DnssecProperties(provisioningState, (signingKeys ?? new ChangeTrackingList<DnsSigningKey>()).ToList(), default),
-                eTag,
-                default);
+            return new DnssecConfigData(provisioningState is null && signingKeys is null ? default : new DnssecProperties(provisioningState, (signingKeys ?? new ChangeTrackingList<DnsSigningKey>()).ToList(), default), name, eTag, default);
         }
 
         /// <summary> Represents the signing key. </summary>
@@ -264,10 +253,6 @@ namespace Azure.ResourceManager.Dns.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="maxNumberOfRecords"> The maximum number of record sets that can be created in this DNS zone.  This is a read-only property and any attempt to set this value will be ignored. </param>
@@ -278,17 +263,14 @@ namespace Azure.ResourceManager.Dns.Models
         /// <param name="registrationVirtualNetworkReferences"> A list of references to virtual networks that register hostnames in this DNS zone. This is a only when ZoneType is Private. </param>
         /// <param name="resolutionVirtualNetworkReferences"> A list of references to virtual networks that resolve records in this DNS zone. This is a only when ZoneType is Private. </param>
         /// <param name="signingKeys"> The list of signing keys. </param>
+        /// <param name="name"> The name of the DNS zone (without a terminating dot). </param>
         /// <param name="eTag"> The etag of the zone. </param>
         /// <returns> A new <see cref="Dns.DnsZoneData"/> instance for mocking. </returns>
-        public static DnsZoneData DnsZoneData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, long? maxNumberOfRecords, long? maxNumberOfRecordsPerRecord, long? numberOfRecords, IEnumerable<string> nameServers, DnsZoneType? zoneType, IEnumerable<DnsSubResourceInfo> registrationVirtualNetworkReferences, IEnumerable<DnsSubResourceInfo> resolutionVirtualNetworkReferences, IEnumerable<DnsSigningKey> signingKeys, ETag? eTag)
+        public static DnsZoneData DnsZoneData(IDictionary<string, string> tags, AzureLocation location, long? maxNumberOfRecords = default, long? maxNumberOfRecordsPerRecord = default, long? numberOfRecords = default, IEnumerable<string> nameServers = default, DnsZoneType? zoneType = default, IEnumerable<DnsSubResourceInfo> registrationVirtualNetworkReferences = default, IEnumerable<DnsSubResourceInfo> resolutionVirtualNetworkReferences = default, IEnumerable<DnsSigningKey> signingKeys = default, string name = default, ETag? eTag = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new DnsZoneData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 maxNumberOfRecords is null && maxNumberOfRecordsPerRecord is null && numberOfRecords is null && nameServers is null && zoneType is null && registrationVirtualNetworkReferences is null && resolutionVirtualNetworkReferences is null && signingKeys is null ? default : new ZoneProperties(
@@ -301,6 +283,7 @@ namespace Azure.ResourceManager.Dns.Models
                     (resolutionVirtualNetworkReferences ?? new ChangeTrackingList<DnsSubResourceInfo>()).ToList(),
                     (signingKeys ?? new ChangeTrackingList<DnsSigningKey>()).ToList(),
                     default),
+                name,
                 eTag,
                 default);
         }

@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.Education.Models;
 using Azure.ResourceManager.Models;
 
@@ -25,20 +24,21 @@ namespace Azure.ResourceManager.Education
         }
 
         /// <summary> Initializes a new instance of <see cref="StudentLabDetailsData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Student lab properties. </param>
+        /// <param name="name"> The ID that uniquely identifies a student lab. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal StudentLabDetailsData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, StudentLabProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal StudentLabDetailsData(StudentLabProperties properties, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Student lab properties. </summary>
         internal StudentLabProperties Properties { get; }
+
+        /// <summary> The ID that uniquely identifies a student lab. </summary>
+        public string Name { get; }
 
         /// <summary> Student lab Display Name. </summary>
         public string DisplayName

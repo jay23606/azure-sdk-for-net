@@ -7,7 +7,6 @@
 
 using System.ClientModel.Primitives;
 using Azure.ResourceManager.Education.Models;
-using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.Education
 {
@@ -28,7 +27,6 @@ namespace Azure.ResourceManager.Education
     [ModelReaderWriterBuildable(typeof(GrantDetailsResource))]
     [ModelReaderWriterBuildable(typeof(StudentLabDetailsData))]
     [ModelReaderWriterBuildable(typeof(StudentLabDetailsResource))]
-    [ModelReaderWriterBuildable(typeof(SystemData))]
     public partial class AzureResourceManagerEducationContext : ModelReaderWriterContext
     {
     }
