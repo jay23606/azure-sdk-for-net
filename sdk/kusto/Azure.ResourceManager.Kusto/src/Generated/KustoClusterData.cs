@@ -33,21 +33,19 @@ namespace Azure.ResourceManager.Kusto
         }
 
         /// <summary> Initializes a new instance of <see cref="KustoClusterData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The cluster properties. </param>
+        /// <param name="name"> The name of the Kusto cluster. </param>
         /// <param name="sku"> The SKU of the cluster. </param>
         /// <param name="zones"> The availability zones. </param>
         /// <param name="identity"> The identity of the cluster, if configured. </param>
         /// <param name="eTag"> "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields."). </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal KustoClusterData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ClusterProperties properties, KustoSku sku, IList<string> zones, ManagedServiceIdentity identity, ETag? eTag, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, tags, location)
+        internal KustoClusterData(IDictionary<string, string> tags, AzureLocation location, ClusterProperties properties, string name, KustoSku sku, IList<string> zones, ManagedServiceIdentity identity, ETag? eTag, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(tags, location)
         {
             Properties = properties;
+            Name = name;
             Sku = sku;
             Zones = zones;
             Identity = identity;
@@ -58,6 +56,10 @@ namespace Azure.ResourceManager.Kusto
         /// <summary> The cluster properties. </summary>
         [WirePath("properties")]
         internal ClusterProperties Properties { get; set; }
+
+        /// <summary> The name of the Kusto cluster. </summary>
+        [WirePath("name")]
+        public string Name { get; }
 
         /// <summary> The SKU of the cluster. </summary>
         [WirePath("sku")]

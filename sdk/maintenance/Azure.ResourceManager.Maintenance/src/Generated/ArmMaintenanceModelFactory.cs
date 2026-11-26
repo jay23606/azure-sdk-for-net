@@ -103,44 +103,25 @@ namespace Azure.ResourceManager.Maintenance.Models
             return new MaintenanceLinuxPatchSettings((packageNameMasksToExclude ?? new ChangeTrackingList<string>()).ToList(), (packageNameMasksToInclude ?? new ChangeTrackingList<string>()).ToList(), (classificationsToInclude ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="status"> The status. </param>
         /// <param name="resourceId"> The resourceId. </param>
         /// <param name="lastUpdatedOn"> Last Update time. </param>
+        /// <param name="name"> applyUpdate Id. </param>
         /// <returns> A new <see cref="Maintenance.MaintenanceApplyUpdateData"/> instance for mocking. </returns>
-        public static MaintenanceApplyUpdateData MaintenanceApplyUpdateData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, MaintenanceUpdateStatus? status = default, ResourceIdentifier resourceId = default, DateTimeOffset? lastUpdatedOn = default)
+        public static MaintenanceApplyUpdateData MaintenanceApplyUpdateData(MaintenanceUpdateStatus? status = default, ResourceIdentifier resourceId = default, DateTimeOffset? lastUpdatedOn = default, string name = default)
         {
-            return new MaintenanceApplyUpdateData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                status is null && resourceId is null && lastUpdatedOn is null ? default : new ApplyUpdateProperties(status, resourceId, lastUpdatedOn, default),
-                default);
+            return new MaintenanceApplyUpdateData(status is null && resourceId is null && lastUpdatedOn is null ? default : new ApplyUpdateProperties(status, resourceId, lastUpdatedOn, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="maintenanceConfigurationId"> The maintenance configuration Id. </param>
         /// <param name="resourceId"> The unique resourceId. </param>
         /// <param name="filter"> Properties of the configuration assignment. </param>
+        /// <param name="name"> Configuration assignment name. </param>
         /// <param name="location"> Location of the resource. </param>
         /// <returns> A new <see cref="Maintenance.MaintenanceConfigurationAssignmentData"/> instance for mocking. </returns>
-        public static Maintenance.MaintenanceConfigurationAssignmentData MaintenanceConfigurationAssignmentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ResourceIdentifier maintenanceConfigurationId = default, ResourceIdentifier resourceId = default, MaintenanceConfigurationAssignmentFilter filter = default, AzureLocation? location = default)
+        public static Maintenance.MaintenanceConfigurationAssignmentData MaintenanceConfigurationAssignmentData(ResourceIdentifier maintenanceConfigurationId = default, ResourceIdentifier resourceId = default, MaintenanceConfigurationAssignmentFilter filter = default, string name = default, AzureLocation? location = default)
         {
-            return new Maintenance.MaintenanceConfigurationAssignmentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                maintenanceConfigurationId is null && resourceId is null && filter is null ? default : new ConfigurationAssignmentProperties(maintenanceConfigurationId, resourceId, filter, default),
-                location,
-                default);
+            return new Maintenance.MaintenanceConfigurationAssignmentData(maintenanceConfigurationId is null && resourceId is null && filter is null ? default : new ConfigurationAssignmentProperties(maintenanceConfigurationId, resourceId, filter, default), name, location, default);
         }
 
         /// <summary> Azure query for the update configuration. </summary>
@@ -286,6 +267,21 @@ namespace Azure.ResourceManager.Maintenance.Models
                     default,
                     default),
                 default);
+        }
+
+        /// <summary> Apply Update request. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> applyUpdate Id. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="status"> The status. </param>
+        /// <param name="resourceId"> The resourceId. </param>
+        /// <param name="lastUpdatedOn"> Last Update time. </param>
+        /// <returns> A new <see cref="Maintenance.MaintenanceApplyUpdateData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static MaintenanceApplyUpdateData MaintenanceApplyUpdateData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, MaintenanceUpdateStatus? status, ResourceIdentifier resourceId, DateTimeOffset? lastUpdatedOn)
+        {
+            return new MaintenanceApplyUpdateData(status is null && resourceId is null && lastUpdatedOn is null ? default : new ApplyUpdateProperties(status, resourceId, lastUpdatedOn, default), name, default);
         }
     }
 }

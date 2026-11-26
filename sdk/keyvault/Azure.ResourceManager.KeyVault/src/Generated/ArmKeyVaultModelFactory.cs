@@ -280,6 +280,23 @@ namespace Azure.ResourceManager.KeyVault.Models
                 default);
         }
 
+        /// <param name="id"> The resource id of the access policy. </param>
+        /// <param name="name"> The resource name of the access policy. </param>
+        /// <param name="type"> The resource name of the access policy. </param>
+        /// <param name="location"> The resource type of the access policy. </param>
+        /// <param name="accessPolicies"> An array of 0 to 16 identities that have access to the key vault. All identities in the array must use the same tenant ID as the key vault's tenant ID. </param>
+        /// <returns> A new <see cref="Models.KeyVaultAccessPolicyParameters"/> instance for mocking. </returns>
+        public static KeyVaultAccessPolicyParameters KeyVaultAccessPolicyParameters(string id, string name, string @type, AzureLocation? location = default, IEnumerable<KeyVaultAccessPolicy> accessPolicies = default)
+        {
+            return new KeyVaultAccessPolicyParameters(
+                id,
+                name,
+                @type,
+                location,
+                accessPolicies is null ? default : new KeyVaultAccessPolicyProperties((accessPolicies ?? new ChangeTrackingList<KeyVaultAccessPolicy>()).ToList(), default),
+                default);
+        }
+
         /// <summary> Properties of the vault access policy. </summary>
         /// <param name="accessPolicies"> An array of 0 to 16 identities that have access to the key vault. All identities in the array must use the same tenant ID as the key vault's tenant ID. </param>
         /// <returns> A new <see cref="Models.KeyVaultAccessPolicyProperties"/> instance for mocking. </returns>
@@ -290,47 +307,26 @@ namespace Azure.ResourceManager.KeyVault.Models
             return new KeyVaultAccessPolicyProperties((accessPolicies ?? new ChangeTrackingList<KeyVaultAccessPolicy>()).ToList(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="groupId"> Group identifier of private link resource. </param>
         /// <param name="requiredMembers"> Required member names of private link resource. </param>
         /// <param name="requiredZoneNames"> Required DNS zone names of the the private link resource. </param>
         /// <param name="location"> Azure location of the key vault resource. </param>
         /// <param name="tags"> Tags assigned to the key vault resource. </param>
         /// <returns> A new <see cref="Models.KeyVaultPrivateLinkResourceData"/> instance for mocking. </returns>
-        public static KeyVaultPrivateLinkResourceData KeyVaultPrivateLinkResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string groupId = default, IEnumerable<string> requiredMembers = default, IEnumerable<string> requiredZoneNames = default, AzureLocation? location = default, IReadOnlyDictionary<string, string> tags = default)
+        public static KeyVaultPrivateLinkResourceData KeyVaultPrivateLinkResourceData(string groupId, IEnumerable<string> requiredMembers, IEnumerable<string> requiredZoneNames, AzureLocation? location = default, IReadOnlyDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new KeyVaultPrivateLinkResourceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                groupId is null && requiredMembers is null && requiredZoneNames is null ? default : new KeyVaultPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default),
-                location,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new KeyVaultPrivateLinkResourceData(groupId is null && requiredMembers is null && requiredZoneNames is null ? default : new KeyVaultPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default), location, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> Deleted vault information with extended details. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Properties of the vault. </param>
+        /// <param name="name"> The name of the vault. </param>
         /// <returns> A new <see cref="KeyVault.DeletedKeyVaultData"/> instance for mocking. </returns>
-        public static DeletedKeyVaultData DeletedKeyVaultData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DeletedKeyVaultProperties properties = default)
+        public static DeletedKeyVaultData DeletedKeyVaultData(DeletedKeyVaultProperties properties = default, string name = default)
         {
-            return new DeletedKeyVaultData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new DeletedKeyVaultData(properties, name, default);
         }
 
         /// <summary> Properties of the deleted vault. </summary>
@@ -355,49 +351,33 @@ namespace Azure.ResourceManager.KeyVault.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="connectionState"> Approval state of the private link connection. </param>
         /// <param name="provisioningState"> Provisioning state of the private endpoint connection. </param>
         /// <param name="privateEndpointId"> Full identifier of the private endpoint resource. </param>
+        /// <param name="name"> Name of the private endpoint connection associated with the key vault. </param>
         /// <param name="location"> Azure location of the key vault resource. </param>
         /// <param name="tags"> Tags assigned to the key vault resource. </param>
-        /// <param name="etag"> Modified whenever there is a change in the state of private endpoint connection. </param>
+        /// <param name="eTag"> Modified whenever there is a change in the state of private endpoint connection. </param>
         /// <returns> A new <see cref="KeyVault.KeyVaultPrivateEndpointConnectionData"/> instance for mocking. </returns>
-        public static KeyVaultPrivateEndpointConnectionData KeyVaultPrivateEndpointConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, KeyVaultPrivateLinkServiceConnectionState connectionState = default, KeyVaultPrivateEndpointConnectionProvisioningState? provisioningState = default, ResourceIdentifier privateEndpointId = default, AzureLocation? location = default, IReadOnlyDictionary<string, string> tags = default, ETag? etag = default)
+        public static KeyVaultPrivateEndpointConnectionData KeyVaultPrivateEndpointConnectionData(KeyVaultPrivateLinkServiceConnectionState connectionState, KeyVaultPrivateEndpointConnectionProvisioningState? provisioningState, ResourceIdentifier privateEndpointId, string name = default, AzureLocation? location = default, IReadOnlyDictionary<string, string> tags = default, ETag? eTag = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new KeyVaultPrivateEndpointConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 privateEndpointId is null && connectionState is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), connectionState, provisioningState, default),
+                name,
                 location,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
-                etag,
+                eTag,
                 default);
         }
 
         /// <summary> Network security perimeter (NSP) configuration resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Network security configuration properties. </param>
         /// <returns> A new <see cref="Models.KeyVaultNetworkSecurityPerimeterConfiguration"/> instance for mocking. </returns>
-        public static KeyVaultNetworkSecurityPerimeterConfiguration KeyVaultNetworkSecurityPerimeterConfiguration(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, KeyVaultNetworkSecurityPerimeterConfigurationProperties properties = default)
+        public static KeyVaultNetworkSecurityPerimeterConfiguration KeyVaultNetworkSecurityPerimeterConfiguration(KeyVaultNetworkSecurityPerimeterConfigurationProperties properties = default)
         {
-            return new KeyVaultNetworkSecurityPerimeterConfiguration(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new KeyVaultNetworkSecurityPerimeterConfiguration(properties, default);
         }
 
         /// <summary> Network security configuration properties. </summary>
@@ -674,21 +654,12 @@ namespace Azure.ResourceManager.KeyVault.Models
         }
 
         /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Properties of the deleted managed HSM. </param>
+        /// <param name="name"> The name of the deleted managed HSM. </param>
         /// <returns> A new <see cref="KeyVault.DeletedManagedHsmData"/> instance for mocking. </returns>
-        public static DeletedManagedHsmData DeletedManagedHsmData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DeletedManagedHsmProperties properties = default)
+        public static DeletedManagedHsmData DeletedManagedHsmData(DeletedManagedHsmProperties properties = default, string name = default)
         {
-            return new DeletedManagedHsmData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new DeletedManagedHsmData(properties, name, default);
         }
 
         /// <summary> Properties of the deleted managed HSM. </summary>
@@ -714,27 +685,16 @@ namespace Azure.ResourceManager.KeyVault.Models
         }
 
         /// <summary> Resource information with extended details. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Properties of the secret. </param>
+        /// <param name="name"> The name of the secret. </param>
         /// <param name="location"> Azure location of the key vault resource. </param>
         /// <param name="tags"> Tags assigned to the key vault resource. </param>
         /// <returns> A new <see cref="KeyVault.KeyVaultSecretData"/> instance for mocking. </returns>
-        public static KeyVaultSecretData KeyVaultSecretData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SecretProperties properties = default, AzureLocation? location = default, IReadOnlyDictionary<string, string> tags = default)
+        public static KeyVaultSecretData KeyVaultSecretData(SecretProperties properties = default, string name = default, AzureLocation? location = default, IReadOnlyDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new KeyVaultSecretData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                location,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new KeyVaultSecretData(properties, name, location, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> Properties of the secret. </summary>
@@ -965,6 +925,88 @@ namespace Azure.ResourceManager.KeyVault.Models
                 default);
         }
 
+        /// <summary> A private link resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="groupId"> Group identifier of private link resource. </param>
+        /// <param name="requiredMembers"> Required member names of private link resource. </param>
+        /// <param name="requiredZoneNames"> Required DNS zone names of the the private link resource. </param>
+        /// <param name="location"> Azure location of the key vault resource. </param>
+        /// <param name="tags"> Tags assigned to the key vault resource. </param>
+        /// <returns> A new <see cref="Models.KeyVaultPrivateLinkResourceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static KeyVaultPrivateLinkResourceData KeyVaultPrivateLinkResourceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string groupId, IEnumerable<string> requiredMembers, IEnumerable<string> requiredZoneNames, AzureLocation? location, IReadOnlyDictionary<string, string> tags)
+        {
+            return new KeyVaultPrivateLinkResourceData(groupId is null && requiredMembers is null && requiredZoneNames is null ? default : new KeyVaultPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default), location, tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
+        /// <summary> Deleted vault information with extended details. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the vault. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Properties of the vault. </param>
+        /// <returns> A new <see cref="KeyVault.DeletedKeyVaultData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DeletedKeyVaultData DeletedKeyVaultData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DeletedKeyVaultProperties properties)
+        {
+            return new DeletedKeyVaultData(properties, name, default);
+        }
+
+        /// <summary> Private endpoint connection resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the private endpoint connection associated with the key vault. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="connectionState"> Approval state of the private link connection. </param>
+        /// <param name="provisioningState"> Provisioning state of the private endpoint connection. </param>
+        /// <param name="privateEndpointId"> Full identifier of the private endpoint resource. </param>
+        /// <param name="location"> Azure location of the key vault resource. </param>
+        /// <param name="tags"> Tags assigned to the key vault resource. </param>
+        /// <param name="etag"> Modified whenever there is a change in the state of private endpoint connection. </param>
+        /// <returns> A new <see cref="KeyVault.KeyVaultPrivateEndpointConnectionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static KeyVaultPrivateEndpointConnectionData KeyVaultPrivateEndpointConnectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, KeyVaultPrivateLinkServiceConnectionState connectionState, KeyVaultPrivateEndpointConnectionProvisioningState? provisioningState, ResourceIdentifier privateEndpointId, AzureLocation? location, IReadOnlyDictionary<string, string> tags, ETag? etag)
+        {
+            return new KeyVaultPrivateEndpointConnectionData(
+                privateEndpointId is null && connectionState is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), connectionState, provisioningState, default),
+                name,
+                location,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                etag,
+                default);
+        }
+
+        /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the deleted managed HSM. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Properties of the deleted managed HSM. </param>
+        /// <returns> A new <see cref="KeyVault.DeletedManagedHsmData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DeletedManagedHsmData DeletedManagedHsmData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DeletedManagedHsmProperties properties)
+        {
+            return new DeletedManagedHsmData(properties, name, default);
+        }
+
+        /// <summary> Resource information with extended details. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the secret. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Properties of the secret. </param>
+        /// <param name="location"> Azure location of the key vault resource. </param>
+        /// <param name="tags"> Tags assigned to the key vault resource. </param>
+        /// <returns> A new <see cref="KeyVault.KeyVaultSecretData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static KeyVaultSecretData KeyVaultSecretData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SecretProperties properties, AzureLocation? location, IReadOnlyDictionary<string, string> tags)
+        {
+            return new KeyVaultSecretData(properties, name, location, tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
         /// <summary> Resource information with extended details. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
@@ -990,10 +1032,10 @@ namespace Azure.ResourceManager.KeyVault.Models
         }
 
         /// <summary> Parameters for updating the access policy in a vault. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="name"> The name of the resource. </param>
+        /// <param name="id"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="name"> The resource name of the access policy. </param>
         /// <param name="location"> The resource type of the access policy. </param>
         /// <param name="accessPolicies"> An array of 0 to 16 identities that have access to the key vault. All identities in the array must use the same tenant ID as the key vault's tenant ID. </param>
         /// <returns> A new <see cref="Models.KeyVaultAccessPolicyParameters"/> instance for mocking. </returns>
@@ -1001,10 +1043,9 @@ namespace Azure.ResourceManager.KeyVault.Models
         public static KeyVaultAccessPolicyParameters KeyVaultAccessPolicyParameters(ResourceIdentifier id, ResourceType resourceType, SystemData systemData, string name, AzureLocation? location, IEnumerable<KeyVaultAccessPolicy> accessPolicies)
         {
             return new KeyVaultAccessPolicyParameters(
-                id,
+                default,
                 name,
-                resourceType,
-                systemData,
+                default,
                 location,
                 accessPolicies is null ? default : new KeyVaultAccessPolicyProperties((accessPolicies ?? new ChangeTrackingList<KeyVaultAccessPolicy>()).ToList(), default),
                 default);

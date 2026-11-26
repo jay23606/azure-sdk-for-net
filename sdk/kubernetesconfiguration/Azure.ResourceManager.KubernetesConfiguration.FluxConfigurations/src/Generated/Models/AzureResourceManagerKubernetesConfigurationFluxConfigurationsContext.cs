@@ -7,7 +7,6 @@
 
 using System.ClientModel.Primitives;
 using Azure.ResourceManager.KubernetesConfiguration.FluxConfigurations.Models;
-using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.KubernetesConfiguration.FluxConfigurations
 {
@@ -49,7 +48,6 @@ namespace Azure.ResourceManager.KubernetesConfiguration.FluxConfigurations
     [ModelReaderWriterBuildable(typeof(OciRepositoryRefPatch))]
     [ModelReaderWriterBuildable(typeof(OciRepositoryVerify))]
     [ModelReaderWriterBuildable(typeof(OciRepositoryVerifyPatch))]
-    [ModelReaderWriterBuildable(typeof(SystemData))]
     public partial class AzureResourceManagerKubernetesConfigurationFluxConfigurationsContext : ModelReaderWriterContext
     {
     }

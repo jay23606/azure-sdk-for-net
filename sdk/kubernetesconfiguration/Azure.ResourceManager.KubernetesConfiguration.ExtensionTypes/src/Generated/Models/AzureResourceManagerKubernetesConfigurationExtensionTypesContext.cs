@@ -7,7 +7,6 @@
 
 using System.ClientModel.Primitives;
 using Azure.ResourceManager.KubernetesConfiguration.ExtensionTypes.Models;
-using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.KubernetesConfiguration.ExtensionTypes
 {
@@ -28,7 +27,6 @@ namespace Azure.ResourceManager.KubernetesConfiguration.ExtensionTypes
     [ModelReaderWriterBuildable(typeof(KubernetesConfigurationExtensionTypeVersionUnsupportedKubernetesMatrixItem))]
     [ModelReaderWriterBuildable(typeof(LocationExtensionTypeResource))]
     [ModelReaderWriterBuildable(typeof(LocationExtensionTypeVersionResource))]
-    [ModelReaderWriterBuildable(typeof(SystemData))]
     public partial class AzureResourceManagerKubernetesConfigurationExtensionTypesContext : ModelReaderWriterContext
     {
     }

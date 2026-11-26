@@ -30,15 +30,13 @@ namespace Azure.ResourceManager.Kusto
         }
 
         /// <summary> Initializes a new instance of <see cref="KustoDatabaseData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> The name of the database in the Kusto cluster. </param>
         /// <param name="location"> Resource location. </param>
         /// <param name="kind"> Kind of the database. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal KustoDatabaseData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AzureLocation? location, KustoKind kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal KustoDatabaseData(string name, AzureLocation? location, KustoKind kind, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
+            Name = name;
             Location = location;
             Kind = kind;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -48,6 +46,10 @@ namespace Azure.ResourceManager.Kusto
         public KustoDatabaseData() : this(default)
         {
         }
+
+        /// <summary> The name of the database in the Kusto cluster. </summary>
+        [WirePath("name")]
+        public string Name { get; }
 
         /// <summary> Resource location. </summary>
         [WirePath("location")]

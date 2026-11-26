@@ -288,21 +288,11 @@ namespace Azure.ResourceManager.KoreAIArtemis.Models
         }
 
         /// <summary> Marketplace SaaS resource details. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="saasId"> SaaS subscription identifier (GUID) issued by the Azure Marketplace fulfillment API for the activated SaaS resource. </param>
         /// <returns> A new <see cref="Models.SaaSResourceDetailsResult"/> instance for mocking. </returns>
-        public static SaaSResourceDetailsResult SaaSResourceDetailsResult(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, Guid? saasId = default)
+        public static SaaSResourceDetailsResult SaaSResourceDetailsResult(Guid? saasId = default)
         {
-            return new SaaSResourceDetailsResult(
-                id,
-                name,
-                resourceType,
-                systemData,
-                saasId,
-                default);
+            return new SaaSResourceDetailsResult(saasId, default);
         }
 
         /// <summary>
@@ -315,21 +305,12 @@ namespace Azure.ResourceManager.KoreAIArtemis.Models
         /// Organization is created (see `OrganizationProperties.defaultWorkspace`);
         /// additional Workspaces are managed via the operations defined here.
         /// </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Name of the Workspace. </param>
         /// <returns> A new <see cref="KoreAIArtemis.KoreAIArtemisWorkspaceData"/> instance for mocking. </returns>
-        public static KoreAIArtemisWorkspaceData KoreAIArtemisWorkspaceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, KoreAIArtemisWorkspaceProperties properties = default)
+        public static KoreAIArtemisWorkspaceData KoreAIArtemisWorkspaceData(KoreAIArtemisWorkspaceProperties properties = default, string name = default)
         {
-            return new KoreAIArtemisWorkspaceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new KoreAIArtemisWorkspaceData(properties, name, default);
         }
 
         /// <summary> Properties of a Kore.AgentPlatform Workspace. </summary>

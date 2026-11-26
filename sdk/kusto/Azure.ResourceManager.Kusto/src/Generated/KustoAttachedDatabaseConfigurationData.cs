@@ -25,16 +25,14 @@ namespace Azure.ResourceManager.Kusto
         }
 
         /// <summary> Initializes a new instance of <see cref="KustoAttachedDatabaseConfigurationData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The properties of the attached database configuration. </param>
+        /// <param name="name"> The name of the attached database configuration. </param>
         /// <param name="location"> Resource location. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal KustoAttachedDatabaseConfigurationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AttachedDatabaseConfigurationProperties properties, AzureLocation? location, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal KustoAttachedDatabaseConfigurationData(AttachedDatabaseConfigurationProperties properties, string name, AzureLocation? location, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             Location = location;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -42,6 +40,10 @@ namespace Azure.ResourceManager.Kusto
         /// <summary> The properties of the attached database configuration. </summary>
         [WirePath("properties")]
         internal AttachedDatabaseConfigurationProperties Properties { get; set; }
+
+        /// <summary> The name of the attached database configuration. </summary>
+        [WirePath("name")]
+        public string Name { get; }
 
         /// <summary> Resource location. </summary>
         [WirePath("location")]

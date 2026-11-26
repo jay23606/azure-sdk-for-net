@@ -9,21 +9,17 @@ using System;
 using System.Collections.Generic;
 using Azure.Core;
 using Azure.ResourceManager.Kusto;
-using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.Kusto.Models
 {
     internal partial class UnknownKustoDatabase : KustoDatabaseData
     {
         /// <summary> Initializes a new instance of <see cref="UnknownKustoDatabase"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> The name of the database in the Kusto cluster. </param>
         /// <param name="location"> Resource location. </param>
         /// <param name="kind"> Kind of the database. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownKustoDatabase(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AzureLocation? location, KustoKind kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, location, kind != default ? kind : "unknown", additionalBinaryDataProperties)
+        internal UnknownKustoDatabase(string name, AzureLocation? location, KustoKind kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(name, location, kind != default ? kind : "unknown", additionalBinaryDataProperties)
         {
         }
     }

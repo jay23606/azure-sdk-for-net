@@ -20,10 +20,6 @@ namespace Azure.ResourceManager.Kusto.Models
     public static partial class ArmKustoModelFactory
     {
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="clusterPrincipalId"> The principal ID assigned to the cluster principal. It can be a user email, application ID, or security group name. </param>
         /// <param name="role"> Cluster principal role. </param>
         /// <param name="tenantId"> The tenant id of the principal. </param>
@@ -32,25 +28,20 @@ namespace Azure.ResourceManager.Kusto.Models
         /// <param name="principalName"> The principal name. </param>
         /// <param name="provisioningState"> The provisioned state of the resource. </param>
         /// <param name="aadObjectId"> The service principal object id in AAD (Azure active directory). </param>
+        /// <param name="name"> The name of the Kusto principalAssignment. </param>
         /// <returns> A new <see cref="Kusto.KustoClusterPrincipalAssignmentData"/> instance for mocking. </returns>
-        public static KustoClusterPrincipalAssignmentData KustoClusterPrincipalAssignmentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string clusterPrincipalId = default, KustoClusterPrincipalRole? role = default, Guid? tenantId = default, KustoPrincipalAssignmentType? principalType = default, string tenantName = default, string principalName = default, KustoProvisioningState? provisioningState = default, Guid? aadObjectId = default)
+        public static KustoClusterPrincipalAssignmentData KustoClusterPrincipalAssignmentData(string clusterPrincipalId = default, KustoClusterPrincipalRole? role = default, Guid? tenantId = default, KustoPrincipalAssignmentType? principalType = default, string tenantName = default, string principalName = default, KustoProvisioningState? provisioningState = default, Guid? aadObjectId = default, string name = default)
         {
-            return new KustoClusterPrincipalAssignmentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                clusterPrincipalId is null && role is null && tenantId is null && principalType is null && tenantName is null && principalName is null && provisioningState is null && aadObjectId is null ? default : new ClusterPrincipalProperties(
-                    clusterPrincipalId,
-                    role.GetValueOrDefault(),
-                    tenantId,
-                    principalType.GetValueOrDefault(),
-                    tenantName,
-                    principalName,
-                    provisioningState,
-                    aadObjectId,
-                    default),
-                default);
+            return new KustoClusterPrincipalAssignmentData(clusterPrincipalId is null && role is null && tenantId is null && principalType is null && tenantName is null && principalName is null && provisioningState is null && aadObjectId is null ? default : new ClusterPrincipalProperties(
+                clusterPrincipalId,
+                role.GetValueOrDefault(),
+                tenantId,
+                principalType.GetValueOrDefault(),
+                tenantName,
+                principalName,
+                provisioningState,
+                aadObjectId,
+                default), name, default);
         }
 
         /// <summary> A principal assignment check name availability request. </summary>
@@ -115,10 +106,6 @@ namespace Azure.ResourceManager.Kusto.Models
             return new KustoDatabasePrincipalAssignmentNameAvailabilityContent(name, resourceType, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="scriptUri"> The url to the KQL script blob file. Must not be used together with scriptContent property. </param>
         /// <param name="scriptUriSasToken"> The SaS token that provide read access to the file which contain the script. Must be provided when using scriptUrl property. </param>
         /// <param name="scriptContent"> The script content. This property should be used when the script is provide inline and not through file in a SA. Must not be used together with scriptUrl and scriptUrlSasToken properties. </param>
@@ -128,26 +115,21 @@ namespace Azure.ResourceManager.Kusto.Models
         /// <param name="scriptLevel"> Differentiates between the type of script commands included - Database or Cluster. The default is Database. </param>
         /// <param name="principalPermissionsAction"> Indicates if the permissions for the script caller are kept following completion of the script. </param>
         /// <param name="managedIdentityResourceId"> The resource identifier of the managed identity to be used. When provided, the managed identity will be used to read the script content from the scriptUrl. </param>
+        /// <param name="name"> The name of the Kusto database script. </param>
         /// <returns> A new <see cref="Kusto.KustoScriptData"/> instance for mocking. </returns>
-        public static KustoScriptData KustoScriptData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, Uri scriptUri = default, string scriptUriSasToken = default, string scriptContent = default, string forceUpdateTag = default, bool? shouldContinueOnErrors = default, KustoProvisioningState? provisioningState = default, KustoScriptLevel? scriptLevel = default, PrincipalPermissionsAction? principalPermissionsAction = default, ResourceIdentifier managedIdentityResourceId = default)
+        public static KustoScriptData KustoScriptData(Uri scriptUri = default, string scriptUriSasToken = default, string scriptContent = default, string forceUpdateTag = default, bool? shouldContinueOnErrors = default, KustoProvisioningState? provisioningState = default, KustoScriptLevel? scriptLevel = default, PrincipalPermissionsAction? principalPermissionsAction = default, ResourceIdentifier managedIdentityResourceId = default, string name = default)
         {
-            return new KustoScriptData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                scriptUri is null && scriptUriSasToken is null && scriptContent is null && forceUpdateTag is null && shouldContinueOnErrors is null && provisioningState is null && scriptLevel is null && principalPermissionsAction is null && managedIdentityResourceId is null ? default : new ScriptProperties(
-                    scriptUri,
-                    scriptUriSasToken,
-                    scriptContent,
-                    forceUpdateTag,
-                    shouldContinueOnErrors,
-                    provisioningState,
-                    scriptLevel,
-                    principalPermissionsAction,
-                    managedIdentityResourceId,
-                    default),
-                default);
+            return new KustoScriptData(scriptUri is null && scriptUriSasToken is null && scriptContent is null && forceUpdateTag is null && shouldContinueOnErrors is null && provisioningState is null && scriptLevel is null && principalPermissionsAction is null && managedIdentityResourceId is null ? default : new ScriptProperties(
+                scriptUri,
+                scriptUriSasToken,
+                scriptContent,
+                forceUpdateTag,
+                shouldContinueOnErrors,
+                provisioningState,
+                scriptLevel,
+                principalPermissionsAction,
+                managedIdentityResourceId,
+                default), name, default);
         }
 
         /// <summary> A script name availability request. </summary>
@@ -163,29 +145,16 @@ namespace Azure.ResourceManager.Kusto.Models
         /// Class representing an data connection.
         /// Please note this is the base class. The derived classes available for instantiation are: <see cref="Models.EventGridDataConnectionWithManagedIdentity"/>, <see cref="Models.EventHubDataConnectionWithManagedIdentity"/>, <see cref="Models.KustoCosmosDBDataConnection"/>, <see cref="Models.KustoEventGridDataConnection"/>, <see cref="Models.KustoEventHubDataConnection"/>, and <see cref="Models.KustoIotHubDataConnection"/>.
         /// </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> The name of the data connection. </param>
         /// <param name="location"> Resource location. </param>
         /// <param name="kind"> Kind of the endpoint for the data connection. </param>
         /// <returns> A new <see cref="Kusto.KustoDataConnectionData"/> instance for mocking. </returns>
-        public static KustoDataConnectionData KustoDataConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AzureLocation? location = default, string kind = default)
+        public static KustoDataConnectionData KustoDataConnectionData(string name = default, AzureLocation? location = default, string kind = default)
         {
-            return new KustoDataConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                location,
-                kind is null ? default : new DataConnectionKind(kind),
-                default);
+            return new KustoDataConnectionData(name, location, kind is null ? default : new DataConnectionKind(kind), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> The name of the data connection. </param>
         /// <param name="location"> Resource location. </param>
         /// <param name="eventHubResourceId"> The resource ID of the event hub to be used to create a data connection. </param>
         /// <param name="consumerGroup"> The event hub consumer group. </param>
@@ -200,36 +169,25 @@ namespace Azure.ResourceManager.Kusto.Models
         /// <param name="databaseRouting"> Indication for database routing information from the data connection, by default only database routing information is allowed. </param>
         /// <param name="retrievalStartOn"> When defined, the data connection retrieves existing Event hub events created since the Retrieval start date. It can only retrieve events retained by the Event hub, based on its retention period. </param>
         /// <returns> A new <see cref="Models.KustoEventHubDataConnection"/> instance for mocking. </returns>
-        public static KustoEventHubDataConnection KustoEventHubDataConnection(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AzureLocation? location = default, ResourceIdentifier eventHubResourceId = default, string consumerGroup = default, string tableName = default, string mappingRuleName = default, KustoEventHubDataFormat? dataFormat = default, IEnumerable<string> eventSystemProperties = default, EventHubMessagesCompressionType? compression = default, KustoProvisioningState? provisioningState = default, ResourceIdentifier managedIdentityResourceId = default, Guid? managedIdentityObjectId = default, KustoDatabaseRouting? databaseRouting = default, DateTimeOffset? retrievalStartOn = default)
+        public static KustoEventHubDataConnection KustoEventHubDataConnection(string name = default, AzureLocation? location = default, ResourceIdentifier eventHubResourceId = default, string consumerGroup = default, string tableName = default, string mappingRuleName = default, KustoEventHubDataFormat? dataFormat = default, IEnumerable<string> eventSystemProperties = default, EventHubMessagesCompressionType? compression = default, KustoProvisioningState? provisioningState = default, ResourceIdentifier managedIdentityResourceId = default, Guid? managedIdentityObjectId = default, KustoDatabaseRouting? databaseRouting = default, DateTimeOffset? retrievalStartOn = default)
         {
-            return new KustoEventHubDataConnection(
-                id,
-                name,
-                resourceType,
-                systemData,
-                location,
-                DataConnectionKind.EventHub,
-                default,
-                eventHubResourceId is null && consumerGroup is null && tableName is null && mappingRuleName is null && dataFormat is null && eventSystemProperties is null && compression is null && provisioningState is null && managedIdentityResourceId is null && managedIdentityObjectId is null && databaseRouting is null && retrievalStartOn is null ? default : new EventHubConnectionProperties(
-                    eventHubResourceId,
-                    consumerGroup,
-                    tableName,
-                    mappingRuleName,
-                    dataFormat,
-                    (eventSystemProperties ?? new ChangeTrackingList<string>()).ToList(),
-                    compression,
-                    provisioningState,
-                    managedIdentityResourceId,
-                    managedIdentityObjectId,
-                    databaseRouting,
-                    retrievalStartOn,
-                    default));
+            return new KustoEventHubDataConnection(name, location, DataConnectionKind.EventHub, default, eventHubResourceId is null && consumerGroup is null && tableName is null && mappingRuleName is null && dataFormat is null && eventSystemProperties is null && compression is null && provisioningState is null && managedIdentityResourceId is null && managedIdentityObjectId is null && databaseRouting is null && retrievalStartOn is null ? default : new EventHubConnectionProperties(
+                eventHubResourceId,
+                consumerGroup,
+                tableName,
+                mappingRuleName,
+                dataFormat,
+                (eventSystemProperties ?? new ChangeTrackingList<string>()).ToList(),
+                compression,
+                provisioningState,
+                managedIdentityResourceId,
+                managedIdentityObjectId,
+                databaseRouting,
+                retrievalStartOn,
+                default));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> The name of the data connection. </param>
         /// <param name="location"> Resource location. </param>
         /// <param name="iotHubResourceId"> The resource ID of the Iot hub to be used to create a data connection. </param>
         /// <param name="consumerGroup"> The iot hub consumer group. </param>
@@ -242,34 +200,23 @@ namespace Azure.ResourceManager.Kusto.Models
         /// <param name="retrievalStartOn"> When defined, the data connection retrieves existing Event hub events created since the Retrieval start date. It can only retrieve events retained by the Event hub, based on its retention period. </param>
         /// <param name="provisioningState"> The provisioned state of the resource. </param>
         /// <returns> A new <see cref="Models.KustoIotHubDataConnection"/> instance for mocking. </returns>
-        public static KustoIotHubDataConnection KustoIotHubDataConnection(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AzureLocation? location = default, ResourceIdentifier iotHubResourceId = default, string consumerGroup = default, string tableName = default, string mappingRuleName = default, KustoIotHubDataFormat? dataFormat = default, IEnumerable<string> eventSystemProperties = default, string sharedAccessPolicyName = default, KustoDatabaseRouting? databaseRouting = default, DateTimeOffset? retrievalStartOn = default, KustoProvisioningState? provisioningState = default)
+        public static KustoIotHubDataConnection KustoIotHubDataConnection(string name = default, AzureLocation? location = default, ResourceIdentifier iotHubResourceId = default, string consumerGroup = default, string tableName = default, string mappingRuleName = default, KustoIotHubDataFormat? dataFormat = default, IEnumerable<string> eventSystemProperties = default, string sharedAccessPolicyName = default, KustoDatabaseRouting? databaseRouting = default, DateTimeOffset? retrievalStartOn = default, KustoProvisioningState? provisioningState = default)
         {
-            return new KustoIotHubDataConnection(
-                id,
-                name,
-                resourceType,
-                systemData,
-                location,
-                DataConnectionKind.IotHub,
-                default,
-                iotHubResourceId is null && consumerGroup is null && tableName is null && mappingRuleName is null && dataFormat is null && eventSystemProperties is null && sharedAccessPolicyName is null && databaseRouting is null && retrievalStartOn is null && provisioningState is null ? default : new IotHubConnectionProperties(
-                    iotHubResourceId,
-                    consumerGroup,
-                    tableName,
-                    mappingRuleName,
-                    dataFormat,
-                    (eventSystemProperties ?? new ChangeTrackingList<string>()).ToList(),
-                    sharedAccessPolicyName,
-                    databaseRouting,
-                    retrievalStartOn,
-                    provisioningState,
-                    default));
+            return new KustoIotHubDataConnection(name, location, DataConnectionKind.IotHub, default, iotHubResourceId is null && consumerGroup is null && tableName is null && mappingRuleName is null && dataFormat is null && eventSystemProperties is null && sharedAccessPolicyName is null && databaseRouting is null && retrievalStartOn is null && provisioningState is null ? default : new IotHubConnectionProperties(
+                iotHubResourceId,
+                consumerGroup,
+                tableName,
+                mappingRuleName,
+                dataFormat,
+                (eventSystemProperties ?? new ChangeTrackingList<string>()).ToList(),
+                sharedAccessPolicyName,
+                databaseRouting,
+                retrievalStartOn,
+                provisioningState,
+                default));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> The name of the data connection. </param>
         /// <param name="location"> Resource location. </param>
         /// <param name="storageAccountResourceId"> The resource ID of the storage account where the data resides. </param>
         /// <param name="eventGridResourceId"> The resource ID of the event grid that is subscribed to the storage account events. </param>
@@ -285,37 +232,26 @@ namespace Azure.ResourceManager.Kusto.Models
         /// <param name="databaseRouting"> Indication for database routing information from the data connection, by default only database routing information is allowed. </param>
         /// <param name="provisioningState"> The provisioned state of the resource. </param>
         /// <returns> A new <see cref="Models.KustoEventGridDataConnection"/> instance for mocking. </returns>
-        public static KustoEventGridDataConnection KustoEventGridDataConnection(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AzureLocation? location = default, ResourceIdentifier storageAccountResourceId = default, ResourceIdentifier eventGridResourceId = default, ResourceIdentifier eventHubResourceId = default, string consumerGroup = default, string tableName = default, string mappingRuleName = default, KustoEventGridDataFormat? dataFormat = default, bool? isFirstRecordIgnored = default, BlobStorageEventType? blobStorageEventType = default, ResourceIdentifier managedIdentityResourceId = default, Guid? managedIdentityObjectId = default, KustoDatabaseRouting? databaseRouting = default, KustoProvisioningState? provisioningState = default)
+        public static KustoEventGridDataConnection KustoEventGridDataConnection(string name = default, AzureLocation? location = default, ResourceIdentifier storageAccountResourceId = default, ResourceIdentifier eventGridResourceId = default, ResourceIdentifier eventHubResourceId = default, string consumerGroup = default, string tableName = default, string mappingRuleName = default, KustoEventGridDataFormat? dataFormat = default, bool? isFirstRecordIgnored = default, BlobStorageEventType? blobStorageEventType = default, ResourceIdentifier managedIdentityResourceId = default, Guid? managedIdentityObjectId = default, KustoDatabaseRouting? databaseRouting = default, KustoProvisioningState? provisioningState = default)
         {
-            return new KustoEventGridDataConnection(
-                id,
-                name,
-                resourceType,
-                systemData,
-                location,
-                DataConnectionKind.EventGrid,
-                default,
-                storageAccountResourceId is null && eventGridResourceId is null && eventHubResourceId is null && consumerGroup is null && tableName is null && mappingRuleName is null && dataFormat is null && isFirstRecordIgnored is null && blobStorageEventType is null && managedIdentityResourceId is null && managedIdentityObjectId is null && databaseRouting is null && provisioningState is null ? default : new EventGridConnectionProperties(
-                    storageAccountResourceId,
-                    eventGridResourceId,
-                    eventHubResourceId,
-                    consumerGroup,
-                    tableName,
-                    mappingRuleName,
-                    dataFormat,
-                    isFirstRecordIgnored,
-                    blobStorageEventType,
-                    managedIdentityResourceId,
-                    managedIdentityObjectId,
-                    databaseRouting,
-                    provisioningState,
-                    default));
+            return new KustoEventGridDataConnection(name, location, DataConnectionKind.EventGrid, default, storageAccountResourceId is null && eventGridResourceId is null && eventHubResourceId is null && consumerGroup is null && tableName is null && mappingRuleName is null && dataFormat is null && isFirstRecordIgnored is null && blobStorageEventType is null && managedIdentityResourceId is null && managedIdentityObjectId is null && databaseRouting is null && provisioningState is null ? default : new EventGridConnectionProperties(
+                storageAccountResourceId,
+                eventGridResourceId,
+                eventHubResourceId,
+                consumerGroup,
+                tableName,
+                mappingRuleName,
+                dataFormat,
+                isFirstRecordIgnored,
+                blobStorageEventType,
+                managedIdentityResourceId,
+                managedIdentityObjectId,
+                databaseRouting,
+                provisioningState,
+                default));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> The name of the data connection. </param>
         /// <param name="location"> Resource location. </param>
         /// <param name="tableName"> The case-sensitive name of the existing target table in your cluster. Retrieved data is ingested into this table. </param>
         /// <param name="mappingRuleName"> The name of an existing mapping rule to use when ingesting the retrieved data. </param>
@@ -327,33 +263,22 @@ namespace Azure.ResourceManager.Kusto.Models
         /// <param name="retrievalStartOn"> Optional. If defined, the data connection retrieves Cosmos DB documents created or updated after the specified retrieval start date. </param>
         /// <param name="provisioningState"> The provisioned state of the resource. </param>
         /// <returns> A new <see cref="Models.KustoCosmosDBDataConnection"/> instance for mocking. </returns>
-        public static KustoCosmosDBDataConnection KustoCosmosDBDataConnection(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AzureLocation? location = default, string tableName = default, string mappingRuleName = default, ResourceIdentifier managedIdentityResourceId = default, Guid? managedIdentityObjectId = default, ResourceIdentifier cosmosDBAccountResourceId = default, string cosmosDBDatabase = default, string cosmosDBContainer = default, DateTimeOffset? retrievalStartOn = default, KustoProvisioningState? provisioningState = default)
+        public static KustoCosmosDBDataConnection KustoCosmosDBDataConnection(string name = default, AzureLocation? location = default, string tableName = default, string mappingRuleName = default, ResourceIdentifier managedIdentityResourceId = default, Guid? managedIdentityObjectId = default, ResourceIdentifier cosmosDBAccountResourceId = default, string cosmosDBDatabase = default, string cosmosDBContainer = default, DateTimeOffset? retrievalStartOn = default, KustoProvisioningState? provisioningState = default)
         {
-            return new KustoCosmosDBDataConnection(
-                id,
-                name,
-                resourceType,
-                systemData,
-                location,
-                DataConnectionKind.CosmosDB,
-                default,
-                tableName is null && mappingRuleName is null && managedIdentityResourceId is null && managedIdentityObjectId is null && cosmosDBAccountResourceId is null && cosmosDBDatabase is null && cosmosDBContainer is null && retrievalStartOn is null && provisioningState is null ? default : new CosmosDBDataConnectionProperties(
-                    tableName,
-                    mappingRuleName,
-                    managedIdentityResourceId,
-                    managedIdentityObjectId,
-                    cosmosDBAccountResourceId,
-                    cosmosDBDatabase,
-                    cosmosDBContainer,
-                    retrievalStartOn,
-                    provisioningState,
-                    default));
+            return new KustoCosmosDBDataConnection(name, location, DataConnectionKind.CosmosDB, default, tableName is null && mappingRuleName is null && managedIdentityResourceId is null && managedIdentityObjectId is null && cosmosDBAccountResourceId is null && cosmosDBDatabase is null && cosmosDBContainer is null && retrievalStartOn is null && provisioningState is null ? default : new CosmosDBDataConnectionProperties(
+                tableName,
+                mappingRuleName,
+                managedIdentityResourceId,
+                managedIdentityObjectId,
+                cosmosDBAccountResourceId,
+                cosmosDBDatabase,
+                cosmosDBContainer,
+                retrievalStartOn,
+                provisioningState,
+                default));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> The name of the data connection. </param>
         /// <param name="location"> Resource location. </param>
         /// <param name="storageAccountResourceIdForManagedIdentity"> The resource ID of the storage account where the data resides. </param>
         /// <param name="eventHubResourceIdForManagedIdentity"> The resource ID of the event hub that is subscribed to the storage account events. </param>
@@ -369,37 +294,26 @@ namespace Azure.ResourceManager.Kusto.Models
         /// <param name="databaseRouting"> Indication for database routing information from the data connection, by default only database routing information is allowed. </param>
         /// <param name="provisioningState"> The provisioned state of the resource. </param>
         /// <returns> A new <see cref="Models.EventGridDataConnectionWithManagedIdentity"/> instance for mocking. </returns>
-        public static EventGridDataConnectionWithManagedIdentity EventGridDataConnectionWithManagedIdentity(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AzureLocation? location = default, ResourceIdentifier storageAccountResourceIdForManagedIdentity = default, ResourceIdentifier eventHubResourceIdForManagedIdentity = default, ResourceIdentifier eventGridResourceId = default, string consumerGroup = default, string tableName = default, string mappingRuleName = default, KustoEventGridDataFormat? dataFormat = default, bool? shouldIgnoreFirstRecord = default, BlobStorageEventType? blobStorageEventType = default, ResourceIdentifier managedIdentityResourceId = default, Guid? managedIdentityObjectId = default, KustoDatabaseRouting? databaseRouting = default, KustoProvisioningState? provisioningState = default)
+        public static EventGridDataConnectionWithManagedIdentity EventGridDataConnectionWithManagedIdentity(string name = default, AzureLocation? location = default, ResourceIdentifier storageAccountResourceIdForManagedIdentity = default, ResourceIdentifier eventHubResourceIdForManagedIdentity = default, ResourceIdentifier eventGridResourceId = default, string consumerGroup = default, string tableName = default, string mappingRuleName = default, KustoEventGridDataFormat? dataFormat = default, bool? shouldIgnoreFirstRecord = default, BlobStorageEventType? blobStorageEventType = default, ResourceIdentifier managedIdentityResourceId = default, Guid? managedIdentityObjectId = default, KustoDatabaseRouting? databaseRouting = default, KustoProvisioningState? provisioningState = default)
         {
-            return new EventGridDataConnectionWithManagedIdentity(
-                id,
-                name,
-                resourceType,
-                systemData,
-                location,
-                DataConnectionKind.EventGridWithManagedIdentity,
-                default,
-                storageAccountResourceIdForManagedIdentity is null && eventHubResourceIdForManagedIdentity is null && eventGridResourceId is null && consumerGroup is null && tableName is null && mappingRuleName is null && dataFormat is null && shouldIgnoreFirstRecord is null && blobStorageEventType is null && managedIdentityResourceId is null && managedIdentityObjectId is null && databaseRouting is null && provisioningState is null ? default : new EventGridConnectionWithManagedIdentityProperties(
-                    storageAccountResourceIdForManagedIdentity,
-                    eventHubResourceIdForManagedIdentity,
-                    eventGridResourceId,
-                    consumerGroup,
-                    tableName,
-                    mappingRuleName,
-                    dataFormat,
-                    shouldIgnoreFirstRecord,
-                    blobStorageEventType,
-                    managedIdentityResourceId,
-                    managedIdentityObjectId,
-                    databaseRouting,
-                    provisioningState,
-                    default));
+            return new EventGridDataConnectionWithManagedIdentity(name, location, DataConnectionKind.EventGridWithManagedIdentity, default, storageAccountResourceIdForManagedIdentity is null && eventHubResourceIdForManagedIdentity is null && eventGridResourceId is null && consumerGroup is null && tableName is null && mappingRuleName is null && dataFormat is null && shouldIgnoreFirstRecord is null && blobStorageEventType is null && managedIdentityResourceId is null && managedIdentityObjectId is null && databaseRouting is null && provisioningState is null ? default : new EventGridConnectionWithManagedIdentityProperties(
+                storageAccountResourceIdForManagedIdentity,
+                eventHubResourceIdForManagedIdentity,
+                eventGridResourceId,
+                consumerGroup,
+                tableName,
+                mappingRuleName,
+                dataFormat,
+                shouldIgnoreFirstRecord,
+                blobStorageEventType,
+                managedIdentityResourceId,
+                managedIdentityObjectId,
+                databaseRouting,
+                provisioningState,
+                default));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> The name of the data connection. </param>
         /// <param name="location"> Resource location. </param>
         /// <param name="eventHubResourceIdForManagedIdentity"> The resource ID of the event hub to be used to create a data connection. </param>
         /// <param name="consumerGroup"> The event hub consumer group. </param>
@@ -414,30 +328,22 @@ namespace Azure.ResourceManager.Kusto.Models
         /// <param name="databaseRouting"> Indication for database routing information from the data connection, by default only database routing information is allowed. </param>
         /// <param name="retrievalStartsOn"> When defined, the data connection retrieves existing Event hub events created since the Retrieval start date. It can only retrieve events retained by the Event hub, based on its retention period. </param>
         /// <returns> A new <see cref="Models.EventHubDataConnectionWithManagedIdentity"/> instance for mocking. </returns>
-        public static EventHubDataConnectionWithManagedIdentity EventHubDataConnectionWithManagedIdentity(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AzureLocation? location = default, ResourceIdentifier eventHubResourceIdForManagedIdentity = default, string consumerGroup = default, string tableName = default, string mappingRuleName = default, KustoEventHubDataFormat? dataFormat = default, IEnumerable<string> eventSystemProperties = default, EventHubMessagesCompressionType? compression = default, KustoProvisioningState? provisioningState = default, ResourceIdentifier managedIdentityResourceId = default, Guid? managedIdentityObjectId = default, KustoDatabaseRouting? databaseRouting = default, DateTimeOffset? retrievalStartsOn = default)
+        public static EventHubDataConnectionWithManagedIdentity EventHubDataConnectionWithManagedIdentity(string name = default, AzureLocation? location = default, ResourceIdentifier eventHubResourceIdForManagedIdentity = default, string consumerGroup = default, string tableName = default, string mappingRuleName = default, KustoEventHubDataFormat? dataFormat = default, IEnumerable<string> eventSystemProperties = default, EventHubMessagesCompressionType? compression = default, KustoProvisioningState? provisioningState = default, ResourceIdentifier managedIdentityResourceId = default, Guid? managedIdentityObjectId = default, KustoDatabaseRouting? databaseRouting = default, DateTimeOffset? retrievalStartsOn = default)
         {
-            return new EventHubDataConnectionWithManagedIdentity(
-                id,
-                name,
-                resourceType,
-                systemData,
-                location,
-                DataConnectionKind.EventHubWithManagedIdentity,
-                default,
-                eventHubResourceIdForManagedIdentity is null && consumerGroup is null && tableName is null && mappingRuleName is null && dataFormat is null && eventSystemProperties is null && compression is null && provisioningState is null && managedIdentityResourceId is null && managedIdentityObjectId is null && databaseRouting is null && retrievalStartsOn is null ? default : new EventHubConnectionWithManagedIdentityProperties(
-                    eventHubResourceIdForManagedIdentity,
-                    consumerGroup,
-                    tableName,
-                    mappingRuleName,
-                    dataFormat,
-                    (eventSystemProperties ?? new ChangeTrackingList<string>()).ToList(),
-                    compression,
-                    provisioningState,
-                    managedIdentityResourceId,
-                    managedIdentityObjectId,
-                    databaseRouting,
-                    retrievalStartsOn,
-                    default));
+            return new EventHubDataConnectionWithManagedIdentity(name, location, DataConnectionKind.EventHubWithManagedIdentity, default, eventHubResourceIdForManagedIdentity is null && consumerGroup is null && tableName is null && mappingRuleName is null && dataFormat is null && eventSystemProperties is null && compression is null && provisioningState is null && managedIdentityResourceId is null && managedIdentityObjectId is null && databaseRouting is null && retrievalStartsOn is null ? default : new EventHubConnectionWithManagedIdentityProperties(
+                eventHubResourceIdForManagedIdentity,
+                consumerGroup,
+                tableName,
+                mappingRuleName,
+                dataFormat,
+                (eventSystemProperties ?? new ChangeTrackingList<string>()).ToList(),
+                compression,
+                provisioningState,
+                managedIdentityResourceId,
+                managedIdentityObjectId,
+                databaseRouting,
+                retrievalStartsOn,
+                default));
         }
 
         /// <summary> Class representing an data connection validation. </summary>
@@ -480,29 +386,16 @@ namespace Azure.ResourceManager.Kusto.Models
         /// Class representing a Kusto database.
         /// Please note this is the base class. The derived classes available for instantiation are: <see cref="Models.KustoReadOnlyFollowingDatabase"/> and <see cref="Models.KustoReadWriteDatabase"/>.
         /// </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> The name of the database in the Kusto cluster. </param>
         /// <param name="location"> Resource location. </param>
         /// <param name="kind"> Kind of the database. </param>
         /// <returns> A new <see cref="Kusto.KustoDatabaseData"/> instance for mocking. </returns>
-        public static KustoDatabaseData KustoDatabaseData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AzureLocation? location = default, string kind = default)
+        public static KustoDatabaseData KustoDatabaseData(string name = default, AzureLocation? location = default, string kind = default)
         {
-            return new KustoDatabaseData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                location,
-                kind is null ? default : new KustoKind(kind),
-                default);
+            return new KustoDatabaseData(name, location, kind is null ? default : new KustoKind(kind), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> The name of the database in the Kusto cluster. </param>
         /// <param name="location"> Resource location. </param>
         /// <param name="provisioningState"> The provisioned state of the resource. </param>
         /// <param name="softDeletePeriod"> The time the data should be kept before it stops being accessible to queries in TimeSpan. </param>
@@ -512,25 +405,17 @@ namespace Azure.ResourceManager.Kusto.Models
         /// <param name="statisticsSize"> The database size - the total size of compressed data and index in bytes. </param>
         /// <param name="suspensionStartOn"> The starting date and time of the suspension state. </param>
         /// <returns> A new <see cref="Models.KustoReadWriteDatabase"/> instance for mocking. </returns>
-        public static KustoReadWriteDatabase KustoReadWriteDatabase(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AzureLocation? location = default, KustoProvisioningState? provisioningState = default, TimeSpan? softDeletePeriod = default, TimeSpan? hotCachePeriod = default, bool? isFollowed = default, KustoKeyVaultProperties keyVaultProperties = default, float? statisticsSize = default, DateTimeOffset? suspensionStartOn = default)
+        public static KustoReadWriteDatabase KustoReadWriteDatabase(string name = default, AzureLocation? location = default, KustoProvisioningState? provisioningState = default, TimeSpan? softDeletePeriod = default, TimeSpan? hotCachePeriod = default, bool? isFollowed = default, KustoKeyVaultProperties keyVaultProperties = default, float? statisticsSize = default, DateTimeOffset? suspensionStartOn = default)
         {
-            return new KustoReadWriteDatabase(
-                id,
-                name,
-                resourceType,
-                systemData,
-                location,
-                KustoKind.ReadWrite,
-                default,
-                provisioningState is null && softDeletePeriod is null && hotCachePeriod is null && statisticsSize is null && isFollowed is null && keyVaultProperties is null && suspensionStartOn is null ? default : new ReadWriteDatabaseProperties(
-                    provisioningState,
-                    softDeletePeriod,
-                    hotCachePeriod,
-                    statisticsSize is null ? default : new DatabaseStatistics(statisticsSize, default),
-                    isFollowed,
-                    keyVaultProperties,
-                    suspensionStartOn is null ? default : new SuspensionDetails(suspensionStartOn, default),
-                    default));
+            return new KustoReadWriteDatabase(name, location, KustoKind.ReadWrite, default, provisioningState is null && softDeletePeriod is null && hotCachePeriod is null && statisticsSize is null && isFollowed is null && keyVaultProperties is null && suspensionStartOn is null ? default : new ReadWriteDatabaseProperties(
+                provisioningState,
+                softDeletePeriod,
+                hotCachePeriod,
+                statisticsSize is null ? default : new DatabaseStatistics(statisticsSize, default),
+                isFollowed,
+                keyVaultProperties,
+                suspensionStartOn is null ? default : new SuspensionDetails(suspensionStartOn, default),
+                default));
         }
 
         /// <summary> Properties of the key vault. </summary>
@@ -551,10 +436,7 @@ namespace Azure.ResourceManager.Kusto.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> The name of the database in the Kusto cluster. </param>
         /// <param name="location"> Resource location. </param>
         /// <param name="provisioningState"> The provisioned state of the resource. </param>
         /// <param name="softDeletePeriod"> The time the data should be kept before it stops being accessible to queries in TimeSpan. </param>
@@ -568,29 +450,21 @@ namespace Azure.ResourceManager.Kusto.Models
         /// <param name="statisticsSize"> The database size - the total size of compressed data and index in bytes. </param>
         /// <param name="suspensionStartOn"> The starting date and time of the suspension state. </param>
         /// <returns> A new <see cref="Models.KustoReadOnlyFollowingDatabase"/> instance for mocking. </returns>
-        public static KustoReadOnlyFollowingDatabase KustoReadOnlyFollowingDatabase(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AzureLocation? location = default, KustoProvisioningState? provisioningState = default, TimeSpan? softDeletePeriod = default, TimeSpan? hotCachePeriod = default, string leaderClusterResourceId = default, string attachedDatabaseConfigurationName = default, KustoDatabasePrincipalsModificationKind? principalsModificationKind = default, KustoDatabaseTableLevelSharingProperties tableLevelSharingProperties = default, string originalDatabaseName = default, KustoDatabaseShareOrigin? databaseShareOrigin = default, float? statisticsSize = default, DateTimeOffset? suspensionStartOn = default)
+        public static KustoReadOnlyFollowingDatabase KustoReadOnlyFollowingDatabase(string name = default, AzureLocation? location = default, KustoProvisioningState? provisioningState = default, TimeSpan? softDeletePeriod = default, TimeSpan? hotCachePeriod = default, string leaderClusterResourceId = default, string attachedDatabaseConfigurationName = default, KustoDatabasePrincipalsModificationKind? principalsModificationKind = default, KustoDatabaseTableLevelSharingProperties tableLevelSharingProperties = default, string originalDatabaseName = default, KustoDatabaseShareOrigin? databaseShareOrigin = default, float? statisticsSize = default, DateTimeOffset? suspensionStartOn = default)
         {
-            return new KustoReadOnlyFollowingDatabase(
-                id,
-                name,
-                resourceType,
-                systemData,
-                location,
-                KustoKind.ReadOnlyFollowing,
-                default,
-                provisioningState is null && softDeletePeriod is null && hotCachePeriod is null && statisticsSize is null && leaderClusterResourceId is null && attachedDatabaseConfigurationName is null && principalsModificationKind is null && tableLevelSharingProperties is null && originalDatabaseName is null && databaseShareOrigin is null && suspensionStartOn is null ? default : new ReadOnlyFollowingDatabaseProperties(
-                    provisioningState,
-                    softDeletePeriod,
-                    hotCachePeriod,
-                    statisticsSize is null ? default : new DatabaseStatistics(statisticsSize, default),
-                    leaderClusterResourceId,
-                    attachedDatabaseConfigurationName,
-                    principalsModificationKind,
-                    tableLevelSharingProperties,
-                    originalDatabaseName,
-                    databaseShareOrigin,
-                    suspensionStartOn is null ? default : new SuspensionDetails(suspensionStartOn, default),
-                    default));
+            return new KustoReadOnlyFollowingDatabase(name, location, KustoKind.ReadOnlyFollowing, default, provisioningState is null && softDeletePeriod is null && hotCachePeriod is null && statisticsSize is null && leaderClusterResourceId is null && attachedDatabaseConfigurationName is null && principalsModificationKind is null && tableLevelSharingProperties is null && originalDatabaseName is null && databaseShareOrigin is null && suspensionStartOn is null ? default : new ReadOnlyFollowingDatabaseProperties(
+                provisioningState,
+                softDeletePeriod,
+                hotCachePeriod,
+                statisticsSize is null ? default : new DatabaseStatistics(statisticsSize, default),
+                leaderClusterResourceId,
+                attachedDatabaseConfigurationName,
+                principalsModificationKind,
+                tableLevelSharingProperties,
+                originalDatabaseName,
+                databaseShareOrigin,
+                suspensionStartOn is null ? default : new SuspensionDetails(suspensionStartOn, default),
+                default));
         }
 
         /// <summary> Tables that will be included and excluded in the follower database. </summary>
@@ -667,10 +541,6 @@ namespace Azure.ResourceManager.Kusto.Models
             return new KustoDatabaseNameAvailabilityContent(name, resourceType, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> The provisioned state of the resource. </param>
         /// <param name="databaseName"> The name of the database which you would like to attach, use * if you want to follow all current and future databases. </param>
         /// <param name="clusterResourceId"> The resource id of the cluster where the databases you would like to attach reside. </param>
@@ -679,27 +549,21 @@ namespace Azure.ResourceManager.Kusto.Models
         /// <param name="tableLevelSharingProperties"> Table level sharing specifications. </param>
         /// <param name="databaseNameOverride"> Overrides the original database name. Relevant only when attaching to a specific database. </param>
         /// <param name="databaseNamePrefix"> Adds a prefix to the attached databases name. When following an entire cluster, that prefix would be added to all of the databases original names from leader cluster. </param>
+        /// <param name="name"> The name of the attached database configuration. </param>
         /// <param name="location"> Resource location. </param>
         /// <returns> A new <see cref="Kusto.KustoAttachedDatabaseConfigurationData"/> instance for mocking. </returns>
-        public static KustoAttachedDatabaseConfigurationData KustoAttachedDatabaseConfigurationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, KustoProvisioningState? provisioningState = default, string databaseName = default, ResourceIdentifier clusterResourceId = default, IEnumerable<string> attachedDatabaseNames = default, KustoDatabaseDefaultPrincipalsModificationKind? defaultPrincipalsModificationKind = default, KustoDatabaseTableLevelSharingProperties tableLevelSharingProperties = default, string databaseNameOverride = default, string databaseNamePrefix = default, AzureLocation? location = default)
+        public static KustoAttachedDatabaseConfigurationData KustoAttachedDatabaseConfigurationData(KustoProvisioningState? provisioningState = default, string databaseName = default, ResourceIdentifier clusterResourceId = default, IEnumerable<string> attachedDatabaseNames = default, KustoDatabaseDefaultPrincipalsModificationKind? defaultPrincipalsModificationKind = default, KustoDatabaseTableLevelSharingProperties tableLevelSharingProperties = default, string databaseNameOverride = default, string databaseNamePrefix = default, string name = default, AzureLocation? location = default)
         {
-            return new KustoAttachedDatabaseConfigurationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && databaseName is null && clusterResourceId is null && attachedDatabaseNames is null && defaultPrincipalsModificationKind is null && tableLevelSharingProperties is null && databaseNameOverride is null && databaseNamePrefix is null ? default : new AttachedDatabaseConfigurationProperties(
-                    provisioningState,
-                    databaseName,
-                    clusterResourceId,
-                    (attachedDatabaseNames ?? new ChangeTrackingList<string>()).ToList(),
-                    defaultPrincipalsModificationKind.GetValueOrDefault(),
-                    tableLevelSharingProperties,
-                    databaseNameOverride,
-                    databaseNamePrefix,
-                    default),
-                location,
-                default);
+            return new KustoAttachedDatabaseConfigurationData(provisioningState is null && databaseName is null && clusterResourceId is null && attachedDatabaseNames is null && defaultPrincipalsModificationKind is null && tableLevelSharingProperties is null && databaseNameOverride is null && databaseNamePrefix is null ? default : new AttachedDatabaseConfigurationProperties(
+                provisioningState,
+                databaseName,
+                clusterResourceId,
+                (attachedDatabaseNames ?? new ChangeTrackingList<string>()).ToList(),
+                defaultPrincipalsModificationKind.GetValueOrDefault(),
+                tableLevelSharingProperties,
+                databaseNameOverride,
+                databaseNamePrefix,
+                default), name, location, default);
         }
 
         /// <summary> The result returned from a AttachedDatabaseConfigurations check name availability request. </summary>
@@ -711,31 +575,22 @@ namespace Azure.ResourceManager.Kusto.Models
             return new KustoAttachedDatabaseConfigurationNameAvailabilityContent(name, resourceType, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="privateLinkResourceId"> The ARM resource ID of the resource for which the managed private endpoint is created. </param>
         /// <param name="privateLinkResourceRegion"> The region of the resource to which the managed private endpoint is created. </param>
         /// <param name="groupId"> The groupId in which the managed private endpoint is created. </param>
         /// <param name="requestMessage"> The user request message. </param>
         /// <param name="provisioningState"> The provisioned state of the resource. </param>
+        /// <param name="name"> The name of the managed private endpoint. </param>
         /// <returns> A new <see cref="Kusto.KustoManagedPrivateEndpointData"/> instance for mocking. </returns>
-        public static KustoManagedPrivateEndpointData KustoManagedPrivateEndpointData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ResourceIdentifier privateLinkResourceId = default, string privateLinkResourceRegion = default, string groupId = default, string requestMessage = default, KustoProvisioningState? provisioningState = default)
+        public static KustoManagedPrivateEndpointData KustoManagedPrivateEndpointData(ResourceIdentifier privateLinkResourceId = default, string privateLinkResourceRegion = default, string groupId = default, string requestMessage = default, KustoProvisioningState? provisioningState = default, string name = default)
         {
-            return new KustoManagedPrivateEndpointData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                privateLinkResourceId is null && privateLinkResourceRegion is null && groupId is null && requestMessage is null && provisioningState is null ? default : new ManagedPrivateEndpointProperties(
-                    privateLinkResourceId,
-                    privateLinkResourceRegion,
-                    groupId,
-                    requestMessage,
-                    provisioningState,
-                    default),
-                default);
+            return new KustoManagedPrivateEndpointData(privateLinkResourceId is null && privateLinkResourceRegion is null && groupId is null && requestMessage is null && provisioningState is null ? default : new ManagedPrivateEndpointProperties(
+                privateLinkResourceId,
+                privateLinkResourceRegion,
+                groupId,
+                requestMessage,
+                provisioningState,
+                default), name, default);
         }
 
         /// <summary> The result returned from a managedPrivateEndpoints check name availability request. </summary>
@@ -747,31 +602,22 @@ namespace Azure.ResourceManager.Kusto.Models
             return new KustoManagedPrivateEndpointNameAvailabilityContent(name, resourceType, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="language"> The language name, for example Python. </param>
         /// <param name="languageVersion"> The version of the language. Either this property or baseImageName should be specified. </param>
         /// <param name="baseImageName"> The base image name on which the custom image is built on top of. It can be one of the LanguageExtensionImageName (e.g.: 'Python3_10_8', 'Python3_10_8_DL') or the name of an existing custom image. Either this property or languageVersion should be specified. </param>
         /// <param name="requirementsFileContent"> The requirements file content. </param>
         /// <param name="provisioningState"> The provisioned state of the resource. </param>
+        /// <param name="name"> The name of the sandbox custom image. </param>
         /// <returns> A new <see cref="Kusto.SandboxCustomImageData"/> instance for mocking. </returns>
-        public static SandboxCustomImageData SandboxCustomImageData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SandboxCustomImageLanguage? language = default, string languageVersion = default, string baseImageName = default, string requirementsFileContent = default, KustoProvisioningState? provisioningState = default)
+        public static SandboxCustomImageData SandboxCustomImageData(SandboxCustomImageLanguage? language = default, string languageVersion = default, string baseImageName = default, string requirementsFileContent = default, KustoProvisioningState? provisioningState = default, string name = default)
         {
-            return new SandboxCustomImageData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                language is null && languageVersion is null && baseImageName is null && requirementsFileContent is null && provisioningState is null ? default : new SandboxCustomImageProperties(
-                    language.GetValueOrDefault(),
-                    languageVersion,
-                    baseImageName,
-                    requirementsFileContent,
-                    provisioningState,
-                    default),
-                default);
+            return new SandboxCustomImageData(language is null && languageVersion is null && baseImageName is null && requirementsFileContent is null && provisioningState is null ? default : new SandboxCustomImageProperties(
+                language.GetValueOrDefault(),
+                languageVersion,
+                baseImageName,
+                requirementsFileContent,
+                provisioningState,
+                default), name, default);
         }
 
         /// <summary> The result returned from a sandboxCustomImage check name availability request. </summary>
@@ -783,10 +629,6 @@ namespace Azure.ResourceManager.Kusto.Models
             return new SandboxCustomImagesCheckNameContent(name, imageType, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="state"> The state of the resource. </param>
@@ -817,21 +659,18 @@ namespace Azure.ResourceManager.Kusto.Models
         /// <param name="zoneStatus"> Indicates whether the cluster is zonal or non-zonal. </param>
         /// <param name="value"> The list of language extensions. </param>
         /// <param name="nextLink"> The link to the next page of resources. </param>
+        /// <param name="name"> The name of the Kusto cluster. </param>
         /// <param name="sku"> The SKU of the cluster. </param>
         /// <param name="zones"> The availability zones. </param>
         /// <param name="identity"> The identity of the cluster, if configured. </param>
         /// <param name="eTag"> "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields."). </param>
         /// <returns> A new <see cref="Kusto.KustoClusterData"/> instance for mocking. </returns>
-        public static KustoClusterData KustoClusterData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, KustoClusterState? state = default, KustoProvisioningState? provisioningState = default, Uri clusterUri = default, Uri dataIngestionUri = default, string stateReason = default, IEnumerable<KustoClusterTrustedExternalTenant> trustedExternalTenants = default, OptimizedAutoscale optimizedAutoscale = default, bool? isDiskEncryptionEnabled = default, bool? isStreamingIngestEnabled = default, KustoClusterVirtualNetworkConfiguration virtualNetworkConfiguration = default, KustoKeyVaultProperties keyVaultProperties = default, bool? isPurgeEnabled = default, bool? isDoubleEncryptionEnabled = default, KustoClusterPublicNetworkAccess? publicNetworkAccess = default, IEnumerable<string> allowedIPRangeList = default, KustoClusterEngineType? engineType = default, IEnumerable<AcceptedAudience> acceptedAudiences = default, bool? isAutoStopEnabled = default, KustoClusterNetworkAccessFlag? restrictOutboundNetworkAccess = default, IEnumerable<string> allowedFqdnList = default, IEnumerable<KustoCalloutPolicy> calloutPolicies = default, KustoClusterPublicIPType? publicIPType = default, string virtualClusterGraduationProperties = default, IEnumerable<KustoPrivateEndpointConnectionData> privateEndpointConnections = default, MigrationClusterProperties migrationCluster = default, KustoClusterZoneStatus? zoneStatus = default, IEnumerable<KustoLanguageExtension> value = default, string nextLink = default, KustoSku sku = default, IEnumerable<string> zones = default, ManagedServiceIdentity identity = default, ETag? eTag = default)
+        public static KustoClusterData KustoClusterData(IDictionary<string, string> tags = default, AzureLocation location = default, KustoClusterState? state = default, KustoProvisioningState? provisioningState = default, Uri clusterUri = default, Uri dataIngestionUri = default, string stateReason = default, IEnumerable<KustoClusterTrustedExternalTenant> trustedExternalTenants = default, OptimizedAutoscale optimizedAutoscale = default, bool? isDiskEncryptionEnabled = default, bool? isStreamingIngestEnabled = default, KustoClusterVirtualNetworkConfiguration virtualNetworkConfiguration = default, KustoKeyVaultProperties keyVaultProperties = default, bool? isPurgeEnabled = default, bool? isDoubleEncryptionEnabled = default, KustoClusterPublicNetworkAccess? publicNetworkAccess = default, IEnumerable<string> allowedIPRangeList = default, KustoClusterEngineType? engineType = default, IEnumerable<AcceptedAudience> acceptedAudiences = default, bool? isAutoStopEnabled = default, KustoClusterNetworkAccessFlag? restrictOutboundNetworkAccess = default, IEnumerable<string> allowedFqdnList = default, IEnumerable<KustoCalloutPolicy> calloutPolicies = default, KustoClusterPublicIPType? publicIPType = default, string virtualClusterGraduationProperties = default, IEnumerable<KustoPrivateEndpointConnectionData> privateEndpointConnections = default, MigrationClusterProperties migrationCluster = default, KustoClusterZoneStatus? zoneStatus = default, IEnumerable<KustoLanguageExtension> value = default, string nextLink = default, string name = default, KustoSku sku = default, IEnumerable<string> zones = default, ManagedServiceIdentity identity = default, ETag? eTag = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
             zones ??= new ChangeTrackingList<string>();
 
             return new KustoClusterData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 state is null && provisioningState is null && clusterUri is null && dataIngestionUri is null && stateReason is null && trustedExternalTenants is null && optimizedAutoscale is null && isDiskEncryptionEnabled is null && isStreamingIngestEnabled is null && virtualNetworkConfiguration is null && keyVaultProperties is null && isPurgeEnabled is null && value is null && nextLink is null && isDoubleEncryptionEnabled is null && publicNetworkAccess is null && allowedIPRangeList is null && engineType is null && acceptedAudiences is null && isAutoStopEnabled is null && restrictOutboundNetworkAccess is null && allowedFqdnList is null && calloutPolicies is null && publicIPType is null && virtualClusterGraduationProperties is null && privateEndpointConnections is null && migrationCluster is null && zoneStatus is null ? default : new ClusterProperties(
@@ -863,6 +702,7 @@ namespace Azure.ResourceManager.Kusto.Models
                     migrationCluster,
                     zoneStatus,
                     default),
+                name,
                 sku,
                 (zones ?? new ChangeTrackingList<string>()).ToList(),
                 identity,
@@ -940,24 +780,15 @@ namespace Azure.ResourceManager.Kusto.Models
             return new KustoCalloutPolicy(calloutUriRegex, calloutType, outboundAccess, calloutId, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="connectionState"> Connection State of the Private Endpoint Connection. </param>
         /// <param name="groupId"> Group id of the private endpoint. </param>
         /// <param name="provisioningState"> Provisioning state of the private endpoint. </param>
         /// <param name="privateEndpointId"> Resource id of the private endpoint. </param>
+        /// <param name="name"> The name of the private endpoint connection. </param>
         /// <returns> A new <see cref="Kusto.KustoPrivateEndpointConnectionData"/> instance for mocking. </returns>
-        public static KustoPrivateEndpointConnectionData KustoPrivateEndpointConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, KustoPrivateLinkServiceConnectionStateProperty connectionState = default, string groupId = default, string provisioningState = default, ResourceIdentifier privateEndpointId = default)
+        public static KustoPrivateEndpointConnectionData KustoPrivateEndpointConnectionData(KustoPrivateLinkServiceConnectionStateProperty connectionState = default, string groupId = default, string provisioningState = default, ResourceIdentifier privateEndpointId = default, string name = default)
         {
-            return new KustoPrivateEndpointConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                privateEndpointId is null && connectionState is null && groupId is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpointProperty(privateEndpointId, default), connectionState, groupId, provisioningState, default),
-                default);
+            return new KustoPrivateEndpointConnectionData(privateEndpointId is null && connectionState is null && groupId is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpointProperty(privateEndpointId, default), connectionState, groupId, provisioningState, default), name, default);
         }
 
         /// <summary> Connection State of the Private Endpoint Connection. </summary>
@@ -991,10 +822,6 @@ namespace Azure.ResourceManager.Kusto.Models
             return new KustoSku(name, capacity, tier, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="sku"> The SKU of the cluster. </param>
@@ -1029,16 +856,12 @@ namespace Azure.ResourceManager.Kusto.Models
         /// <param name="value"> The list of language extensions. </param>
         /// <param name="nextLink"> The link to the next page of resources. </param>
         /// <returns> A new <see cref="Models.KustoClusterPatch"/> instance for mocking. </returns>
-        public static KustoClusterPatch KustoClusterPatch(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, KustoSku sku = default, IEnumerable<string> zones = default, ManagedServiceIdentity identity = default, KustoClusterState? state = default, KustoProvisioningState? provisioningState = default, Uri clusterUri = default, Uri dataIngestionUri = default, string stateReason = default, IEnumerable<KustoClusterTrustedExternalTenant> trustedExternalTenants = default, OptimizedAutoscale optimizedAutoscale = default, bool? isDiskEncryptionEnabled = default, bool? isStreamingIngestEnabled = default, KustoClusterVirtualNetworkConfiguration virtualNetworkConfiguration = default, KustoKeyVaultProperties keyVaultProperties = default, bool? isPurgeEnabled = default, bool? isDoubleEncryptionEnabled = default, KustoClusterPublicNetworkAccess? publicNetworkAccess = default, IEnumerable<string> allowedIPRangeList = default, KustoClusterEngineType? engineType = default, IEnumerable<AcceptedAudience> acceptedAudiences = default, bool? isAutoStopEnabled = default, KustoClusterNetworkAccessFlag? restrictOutboundNetworkAccess = default, IEnumerable<string> allowedFqdnList = default, IEnumerable<KustoCalloutPolicy> calloutPolicies = default, KustoClusterPublicIPType? publicIPType = default, string virtualClusterGraduationProperties = default, IEnumerable<KustoPrivateEndpointConnectionData> privateEndpointConnections = default, MigrationClusterProperties migrationCluster = default, KustoClusterZoneStatus? zoneStatus = default, IEnumerable<KustoLanguageExtension> value = default, string nextLink = default)
+        public static KustoClusterPatch KustoClusterPatch(IDictionary<string, string> tags = default, AzureLocation location = default, KustoSku sku = default, IEnumerable<string> zones = default, ManagedServiceIdentity identity = default, KustoClusterState? state = default, KustoProvisioningState? provisioningState = default, Uri clusterUri = default, Uri dataIngestionUri = default, string stateReason = default, IEnumerable<KustoClusterTrustedExternalTenant> trustedExternalTenants = default, OptimizedAutoscale optimizedAutoscale = default, bool? isDiskEncryptionEnabled = default, bool? isStreamingIngestEnabled = default, KustoClusterVirtualNetworkConfiguration virtualNetworkConfiguration = default, KustoKeyVaultProperties keyVaultProperties = default, bool? isPurgeEnabled = default, bool? isDoubleEncryptionEnabled = default, KustoClusterPublicNetworkAccess? publicNetworkAccess = default, IEnumerable<string> allowedIPRangeList = default, KustoClusterEngineType? engineType = default, IEnumerable<AcceptedAudience> acceptedAudiences = default, bool? isAutoStopEnabled = default, KustoClusterNetworkAccessFlag? restrictOutboundNetworkAccess = default, IEnumerable<string> allowedFqdnList = default, IEnumerable<KustoCalloutPolicy> calloutPolicies = default, KustoClusterPublicIPType? publicIPType = default, string virtualClusterGraduationProperties = default, IEnumerable<KustoPrivateEndpointConnectionData> privateEndpointConnections = default, MigrationClusterProperties migrationCluster = default, KustoClusterZoneStatus? zoneStatus = default, IEnumerable<KustoLanguageExtension> value = default, string nextLink = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
             zones ??= new ChangeTrackingList<string>();
 
             return new KustoClusterPatch(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 sku,
@@ -1277,23 +1100,14 @@ namespace Azure.ResourceManager.Kusto.Models
             return new KustoClusterNameAvailabilityContent(name, resourceType, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="groupId"> The private link resource group id. </param>
         /// <param name="requiredMembers"> The private link resource required member names. </param>
         /// <param name="requiredZoneNames"> The private link resource required zone names. </param>
+        /// <param name="name"> The name of the private link resource. </param>
         /// <returns> A new <see cref="Kusto.KustoPrivateLinkResourceData"/> instance for mocking. </returns>
-        public static KustoPrivateLinkResourceData KustoPrivateLinkResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string groupId = default, IEnumerable<string> requiredMembers = default, IEnumerable<string> requiredZoneNames = default)
+        public static KustoPrivateLinkResourceData KustoPrivateLinkResourceData(string groupId = default, IEnumerable<string> requiredMembers = default, IEnumerable<string> requiredZoneNames = default, string name = default)
         {
-            return new KustoPrivateLinkResourceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                groupId is null && requiredMembers is null && requiredZoneNames is null ? default : new KustoPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default),
-                default);
+            return new KustoPrivateLinkResourceData(groupId is null && requiredMembers is null && requiredZoneNames is null ? default : new KustoPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default), name, default);
         }
 
         /// <summary> The request to invite a follower to a database. </summary>
@@ -1314,10 +1128,10 @@ namespace Azure.ResourceManager.Kusto.Models
         }
 
         /// <summary> Class representing a Kusto cluster. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the Kusto cluster. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="sku"> The SKU of the cluster. </param>
@@ -1356,10 +1170,6 @@ namespace Azure.ResourceManager.Kusto.Models
         public static KustoClusterData KustoClusterData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, KustoSku sku, IEnumerable<string> zones, ManagedServiceIdentity identity, ETag? etag, KustoClusterState? state, KustoProvisioningState? provisioningState, Uri clusterUri, Uri dataIngestionUri, string stateReason, IEnumerable<KustoClusterTrustedExternalTenant> trustedExternalTenants, OptimizedAutoscale optimizedAutoscale, bool? isDiskEncryptionEnabled, bool? isStreamingIngestEnabled, KustoClusterVirtualNetworkConfiguration virtualNetworkConfiguration, KustoKeyVaultProperties keyVaultProperties, bool? isPurgeEnabled, IEnumerable<KustoLanguageExtension> languageExtensionsValue, bool? isDoubleEncryptionEnabled, KustoClusterPublicNetworkAccess? publicNetworkAccess, IEnumerable<string> allowedIPRangeList, KustoClusterEngineType? engineType, IEnumerable<AcceptedAudience> acceptedAudiences, bool? isAutoStopEnabled, KustoClusterNetworkAccessFlag? restrictOutboundNetworkAccess, IEnumerable<string> allowedFqdnList, IEnumerable<KustoCalloutPolicy> calloutPolicies, KustoClusterPublicIPType? publicIPType, string virtualClusterGraduationProperties, IEnumerable<KustoPrivateEndpointConnectionData> privateEndpointConnections, MigrationClusterProperties migrationCluster, KustoClusterZoneStatus? zoneStatus)
         {
             return new KustoClusterData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 state is null && provisioningState is null && clusterUri is null && dataIngestionUri is null && stateReason is null && trustedExternalTenants is null && optimizedAutoscale is null && isDiskEncryptionEnabled is null && isStreamingIngestEnabled is null && virtualNetworkConfiguration is null && keyVaultProperties is null && isPurgeEnabled is null && languageExtensionsValue is null && isDoubleEncryptionEnabled is null && publicNetworkAccess is null && allowedIPRangeList is null && engineType is null && acceptedAudiences is null && isAutoStopEnabled is null && restrictOutboundNetworkAccess is null && allowedFqdnList is null && calloutPolicies is null && publicIPType is null && virtualClusterGraduationProperties is null && privateEndpointConnections is null && migrationCluster is null && zoneStatus is null ? default : new ClusterProperties(
@@ -1391,6 +1201,7 @@ namespace Azure.ResourceManager.Kusto.Models
                     migrationCluster,
                     zoneStatus,
                     default),
+                name,
                 sku,
                 (zones ?? new ChangeTrackingList<string>()).ToList(),
                 identity,
@@ -1399,10 +1210,10 @@ namespace Azure.ResourceManager.Kusto.Models
         }
 
         /// <summary> A private endpoint connection. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the private endpoint connection. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="privateEndpointId"> Resource id of the private endpoint. </param>
         /// <param name="connectionState"> Connection State of the Private Endpoint Connection. </param>
         /// <param name="groupId"> Group id of the private endpoint. </param>
@@ -1411,20 +1222,14 @@ namespace Azure.ResourceManager.Kusto.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static KustoPrivateEndpointConnectionData KustoPrivateEndpointConnectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ResourceIdentifier privateEndpointId, KustoPrivateLinkServiceConnectionStateProperty connectionState, string groupId, string provisioningState)
         {
-            return new KustoPrivateEndpointConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                privateEndpointId is null && connectionState is null && groupId is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpointProperty(privateEndpointId, default), connectionState, groupId, provisioningState, default),
-                default);
+            return new KustoPrivateEndpointConnectionData(privateEndpointId is null && connectionState is null && groupId is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpointProperty(privateEndpointId, default), connectionState, groupId, provisioningState, default), name, default);
         }
 
         /// <summary> Class representing an update to a Kusto cluster. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="sku"> The SKU of the cluster. </param>
@@ -1462,10 +1267,6 @@ namespace Azure.ResourceManager.Kusto.Models
         public static KustoClusterPatch KustoClusterPatch(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, KustoSku sku, IEnumerable<string> zones, ManagedServiceIdentity identity, KustoClusterState? state, KustoProvisioningState? provisioningState, Uri uri, Uri dataIngestionUri, string stateReason, IEnumerable<KustoClusterTrustedExternalTenant> trustedExternalTenants, OptimizedAutoscale optimizedAutoscale, bool? isDiskEncryptionEnabled, bool? isStreamingIngestEnabled, KustoClusterVirtualNetworkConfiguration virtualNetworkConfiguration, KustoKeyVaultProperties keyVaultProperties, bool? isPurgeEnabled, IEnumerable<KustoLanguageExtension> languageExtensionsValue, bool? isDoubleEncryptionEnabled, KustoClusterPublicNetworkAccess? publicNetworkAccess, IEnumerable<string> allowedIPRangeList, KustoClusterEngineType? engineType, IEnumerable<AcceptedAudience> acceptedAudiences, bool? isAutoStopEnabled, KustoClusterNetworkAccessFlag? restrictOutboundNetworkAccess, IEnumerable<string> allowedFqdnList, IEnumerable<KustoCalloutPolicy> calloutPolicies, KustoClusterPublicIPType? publicIPType, string virtualClusterGraduationProperties, IEnumerable<KustoPrivateEndpointConnectionData> privateEndpointConnections, MigrationClusterProperties migrationCluster, KustoClusterZoneStatus? zoneStatus)
         {
             return new KustoClusterPatch(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 sku,
@@ -1503,11 +1304,57 @@ namespace Azure.ResourceManager.Kusto.Models
                 default);
         }
 
+        /// <summary> Class representing a cluster principal assignment. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the Kusto principalAssignment. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="clusterPrincipalId"> The principal ID assigned to the cluster principal. It can be a user email, application ID, or security group name. </param>
+        /// <param name="role"> Cluster principal role. </param>
+        /// <param name="tenantId"> The tenant id of the principal. </param>
+        /// <param name="principalType"> Principal type. </param>
+        /// <param name="tenantName"> The tenant name of the principal. </param>
+        /// <param name="principalName"> The principal name. </param>
+        /// <param name="provisioningState"> The provisioned state of the resource. </param>
+        /// <param name="aadObjectId"> The service principal object id in AAD (Azure active directory). </param>
+        /// <returns> A new <see cref="Kusto.KustoClusterPrincipalAssignmentData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static KustoClusterPrincipalAssignmentData KustoClusterPrincipalAssignmentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string clusterPrincipalId, KustoClusterPrincipalRole? role, Guid? tenantId, KustoPrincipalAssignmentType? principalType, string tenantName, string principalName, KustoProvisioningState? provisioningState, Guid? aadObjectId)
+        {
+            return new KustoClusterPrincipalAssignmentData(clusterPrincipalId is null && role is null && tenantId is null && principalType is null && tenantName is null && principalName is null && provisioningState is null && aadObjectId is null ? default : new ClusterPrincipalProperties(
+                clusterPrincipalId,
+                role.GetValueOrDefault(),
+                tenantId,
+                principalType.GetValueOrDefault(),
+                tenantName,
+                principalName,
+                provisioningState,
+                aadObjectId,
+                default), name, default);
+        }
+
+        /// <summary>
+        /// Class representing a Kusto database.
+        /// Please note this is the base class. The derived classes available for instantiation are: <see cref="Models.KustoReadOnlyFollowingDatabase"/> and <see cref="Models.KustoReadWriteDatabase"/>.
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the database in the Kusto cluster. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="location"> Resource location. </param>
+        /// <param name="kind"></param>
+        /// <returns> A new <see cref="Kusto.KustoDatabaseData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static KustoDatabaseData KustoDatabaseData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AzureLocation? location, string kind)
+        {
+            return new KustoDatabaseData(name, location, kind is null ? default : new KustoKind(kind), default);
+        }
+
         /// <summary> Class representing a database script. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the Kusto database script. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="scriptUri"> The url to the KQL script blob file. Must not be used together with scriptContent property. </param>
         /// <param name="scriptUriSasToken"> The SaS token that provide read access to the file which contain the script. Must be provided when using scriptUrl property. </param>
         /// <param name="scriptContent"> The script content. This property should be used when the script is provide inline and not through file in a SA. Must not be used together with scriptUrl and scriptUrlSasToken properties. </param>
@@ -1520,23 +1367,78 @@ namespace Azure.ResourceManager.Kusto.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static KustoScriptData KustoScriptData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, Uri scriptUri, string scriptUriSasToken, string scriptContent, string forceUpdateTag, bool? shouldContinueOnErrors, KustoProvisioningState? provisioningState, KustoScriptLevel? scriptLevel, PrincipalPermissionsAction? principalPermissionsAction)
         {
-            return new KustoScriptData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                scriptUri is null && scriptUriSasToken is null && scriptContent is null && forceUpdateTag is null && shouldContinueOnErrors is null && provisioningState is null && scriptLevel is null && principalPermissionsAction is null ? default : new ScriptProperties(
-                    scriptUri,
-                    scriptUriSasToken,
-                    scriptContent,
-                    forceUpdateTag,
-                    shouldContinueOnErrors,
-                    provisioningState,
-                    scriptLevel,
-                    principalPermissionsAction,
-                    default,
-                    default),
-                default);
+            return new KustoScriptData(scriptUri is null && scriptUriSasToken is null && scriptContent is null && forceUpdateTag is null && shouldContinueOnErrors is null && provisioningState is null && scriptLevel is null && principalPermissionsAction is null ? default : new ScriptProperties(
+                scriptUri,
+                scriptUriSasToken,
+                scriptContent,
+                forceUpdateTag,
+                shouldContinueOnErrors,
+                provisioningState,
+                scriptLevel,
+                principalPermissionsAction,
+                default,
+                default), name, default);
+        }
+
+        /// <summary> Class representing a Kusto sandbox custom image. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the sandbox custom image. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="language"> The language name, for example Python. </param>
+        /// <param name="languageVersion"> The version of the language. Either this property or baseImageName should be specified. </param>
+        /// <param name="baseImageName"> The base image name on which the custom image is built on top of. It can be one of the LanguageExtensionImageName (e.g.: 'Python3_10_8', 'Python3_10_8_DL') or the name of an existing custom image. Either this property or languageVersion should be specified. </param>
+        /// <param name="requirementsFileContent"> The requirements file content. </param>
+        /// <param name="provisioningState"> The provisioned state of the resource. </param>
+        /// <returns> A new <see cref="Kusto.SandboxCustomImageData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SandboxCustomImageData SandboxCustomImageData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SandboxCustomImageLanguage? language, string languageVersion, string baseImageName, string requirementsFileContent, KustoProvisioningState? provisioningState)
+        {
+            return new SandboxCustomImageData(language is null && languageVersion is null && baseImageName is null && requirementsFileContent is null && provisioningState is null ? default : new SandboxCustomImageProperties(
+                language.GetValueOrDefault(),
+                languageVersion,
+                baseImageName,
+                requirementsFileContent,
+                provisioningState,
+                default), name, default);
+        }
+
+        /// <summary> Class representing a managed private endpoint. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the managed private endpoint. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="privateLinkResourceId"> The ARM resource ID of the resource for which the managed private endpoint is created. </param>
+        /// <param name="privateLinkResourceRegion"> The region of the resource to which the managed private endpoint is created. </param>
+        /// <param name="groupId"> The groupId in which the managed private endpoint is created. </param>
+        /// <param name="requestMessage"> The user request message. </param>
+        /// <param name="provisioningState"> The provisioned state of the resource. </param>
+        /// <returns> A new <see cref="Kusto.KustoManagedPrivateEndpointData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static KustoManagedPrivateEndpointData KustoManagedPrivateEndpointData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ResourceIdentifier privateLinkResourceId, string privateLinkResourceRegion, string groupId, string requestMessage, KustoProvisioningState? provisioningState)
+        {
+            return new KustoManagedPrivateEndpointData(privateLinkResourceId is null && privateLinkResourceRegion is null && groupId is null && requestMessage is null && provisioningState is null ? default : new ManagedPrivateEndpointProperties(
+                privateLinkResourceId,
+                privateLinkResourceRegion,
+                groupId,
+                requestMessage,
+                provisioningState,
+                default), name, default);
+        }
+
+        /// <summary> A private link resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the private link resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="groupId"> The private link resource group id. </param>
+        /// <param name="requiredMembers"> The private link resource required member names. </param>
+        /// <param name="requiredZoneNames"> The private link resource required zone names. </param>
+        /// <returns> A new <see cref="Kusto.KustoPrivateLinkResourceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static KustoPrivateLinkResourceData KustoPrivateLinkResourceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string groupId, IEnumerable<string> requiredMembers, IEnumerable<string> requiredZoneNames)
+        {
+            return new KustoPrivateLinkResourceData(groupId is null && requiredMembers is null && requiredZoneNames is null ? default : new KustoPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default), name, default);
         }
 
         /// <summary> Endpoints accessed for a common purpose that the Kusto Service Environment requires outbound network access to. </summary>
@@ -1563,10 +1465,10 @@ namespace Azure.ResourceManager.Kusto.Models
         }
 
         /// <summary> Class representing an attached database configuration. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the attached database configuration. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="location"> Resource location. </param>
         /// <param name="provisioningState"> The provisioned state of the resource. </param>
         /// <param name="databaseName"> The name of the database which you would like to attach, use * if you want to follow all current and future databases. </param>
@@ -1580,30 +1482,40 @@ namespace Azure.ResourceManager.Kusto.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static KustoAttachedDatabaseConfigurationData KustoAttachedDatabaseConfigurationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AzureLocation? location, KustoProvisioningState? provisioningState, string databaseName, ResourceIdentifier clusterResourceId, IEnumerable<string> attachedDatabaseNames, KustoDatabaseDefaultPrincipalsModificationKind? defaultPrincipalsModificationKind, KustoDatabaseTableLevelSharingProperties tableLevelSharingProperties, string databaseNameOverride, string databaseNamePrefix)
         {
-            return new KustoAttachedDatabaseConfigurationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && databaseName is null && clusterResourceId is null && attachedDatabaseNames is null && defaultPrincipalsModificationKind is null && tableLevelSharingProperties is null && databaseNameOverride is null && databaseNamePrefix is null ? default : new AttachedDatabaseConfigurationProperties(
-                    provisioningState,
-                    databaseName,
-                    clusterResourceId,
-                    (attachedDatabaseNames ?? new ChangeTrackingList<string>()).ToList(),
-                    defaultPrincipalsModificationKind.GetValueOrDefault(),
-                    tableLevelSharingProperties,
-                    databaseNameOverride,
-                    databaseNamePrefix,
-                    default),
-                location,
-                default);
+            return new KustoAttachedDatabaseConfigurationData(provisioningState is null && databaseName is null && clusterResourceId is null && attachedDatabaseNames is null && defaultPrincipalsModificationKind is null && tableLevelSharingProperties is null && databaseNameOverride is null && databaseNamePrefix is null ? default : new AttachedDatabaseConfigurationProperties(
+                provisioningState,
+                databaseName,
+                clusterResourceId,
+                (attachedDatabaseNames ?? new ChangeTrackingList<string>()).ToList(),
+                defaultPrincipalsModificationKind.GetValueOrDefault(),
+                tableLevelSharingProperties,
+                databaseNameOverride,
+                databaseNamePrefix,
+                default), name, location, default);
+        }
+
+        /// <summary>
+        /// Class representing an data connection.
+        /// Please note this is the base class. The derived classes available for instantiation are: <see cref="Models.EventGridDataConnectionWithManagedIdentity"/>, <see cref="Models.EventHubDataConnectionWithManagedIdentity"/>, <see cref="Models.KustoCosmosDBDataConnection"/>, <see cref="Models.KustoEventGridDataConnection"/>, <see cref="Models.KustoEventHubDataConnection"/>, and <see cref="Models.KustoIotHubDataConnection"/>.
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the data connection. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="location"> Resource location. </param>
+        /// <param name="kind"></param>
+        /// <returns> A new <see cref="Kusto.KustoDataConnectionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static KustoDataConnectionData KustoDataConnectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AzureLocation? location, string kind)
+        {
+            return new KustoDataConnectionData(name, location, kind is null ? default : new DataConnectionKind(kind), default);
         }
 
         /// <summary> Class representing a read write database. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the database in the Kusto cluster. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="location"> Resource location. </param>
         /// <param name="provisioningState"> The provisioned state of the resource. </param>
         /// <param name="softDeletePeriod"> The time the data should be kept before it stops being accessible to queries in TimeSpan. </param>
@@ -1616,30 +1528,22 @@ namespace Azure.ResourceManager.Kusto.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static KustoReadWriteDatabase KustoReadWriteDatabase(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AzureLocation? location, KustoProvisioningState? provisioningState, TimeSpan? softDeletePeriod, TimeSpan? hotCachePeriod, float? statisticsSize, bool? isFollowed, KustoKeyVaultProperties keyVaultProperties, DateTimeOffset? suspensionStartOn)
         {
-            return new KustoReadWriteDatabase(
-                id,
-                name,
-                resourceType,
-                systemData,
-                location,
-                KustoKind.ReadWrite,
+            return new KustoReadWriteDatabase(name, location, KustoKind.ReadWrite, default, provisioningState is null && softDeletePeriod is null && hotCachePeriod is null && statisticsSize is null && isFollowed is null && keyVaultProperties is null ? default : new ReadWriteDatabaseProperties(
+                provisioningState,
+                softDeletePeriod,
+                hotCachePeriod,
+                statisticsSize is null ? default : new DatabaseStatistics(statisticsSize, default),
+                isFollowed,
+                keyVaultProperties,
                 default,
-                provisioningState is null && softDeletePeriod is null && hotCachePeriod is null && statisticsSize is null && isFollowed is null && keyVaultProperties is null ? default : new ReadWriteDatabaseProperties(
-                    provisioningState,
-                    softDeletePeriod,
-                    hotCachePeriod,
-                    statisticsSize is null ? default : new DatabaseStatistics(statisticsSize, default),
-                    isFollowed,
-                    keyVaultProperties,
-                    default,
-                    default));
+                default));
         }
 
         /// <summary> Class representing a read only following database. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the database in the Kusto cluster. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="location"> Resource location. </param>
         /// <param name="provisioningState"> The provisioned state of the resource. </param>
         /// <param name="softDeletePeriod"> The time the data should be kept before it stops being accessible to queries in TimeSpan. </param>
@@ -1656,34 +1560,170 @@ namespace Azure.ResourceManager.Kusto.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static KustoReadOnlyFollowingDatabase KustoReadOnlyFollowingDatabase(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AzureLocation? location, KustoProvisioningState? provisioningState, TimeSpan? softDeletePeriod, TimeSpan? hotCachePeriod, float? statisticsSize, string leaderClusterResourceId, string attachedDatabaseConfigurationName, KustoDatabasePrincipalsModificationKind? principalsModificationKind, KustoDatabaseTableLevelSharingProperties tableLevelSharingProperties, string originalDatabaseName, KustoDatabaseShareOrigin? databaseShareOrigin, DateTimeOffset? suspensionStartOn)
         {
-            return new KustoReadOnlyFollowingDatabase(
-                id,
-                name,
-                resourceType,
-                systemData,
-                location,
-                KustoKind.ReadOnlyFollowing,
+            return new KustoReadOnlyFollowingDatabase(name, location, KustoKind.ReadOnlyFollowing, default, provisioningState is null && softDeletePeriod is null && hotCachePeriod is null && statisticsSize is null && leaderClusterResourceId is null && attachedDatabaseConfigurationName is null && principalsModificationKind is null && tableLevelSharingProperties is null && originalDatabaseName is null && databaseShareOrigin is null ? default : new ReadOnlyFollowingDatabaseProperties(
+                provisioningState,
+                softDeletePeriod,
+                hotCachePeriod,
+                statisticsSize is null ? default : new DatabaseStatistics(statisticsSize, default),
+                leaderClusterResourceId,
+                attachedDatabaseConfigurationName,
+                principalsModificationKind,
+                tableLevelSharingProperties,
+                originalDatabaseName,
+                databaseShareOrigin,
                 default,
-                provisioningState is null && softDeletePeriod is null && hotCachePeriod is null && statisticsSize is null && leaderClusterResourceId is null && attachedDatabaseConfigurationName is null && principalsModificationKind is null && tableLevelSharingProperties is null && originalDatabaseName is null && databaseShareOrigin is null ? default : new ReadOnlyFollowingDatabaseProperties(
-                    provisioningState,
-                    softDeletePeriod,
-                    hotCachePeriod,
-                    statisticsSize is null ? default : new DatabaseStatistics(statisticsSize, default),
-                    leaderClusterResourceId,
-                    attachedDatabaseConfigurationName,
-                    principalsModificationKind,
-                    tableLevelSharingProperties,
-                    originalDatabaseName,
-                    databaseShareOrigin,
-                    default,
-                    default));
+                default));
+        }
+
+        /// <summary> Class representing an event hub data connection. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the data connection. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="location"> Resource location. </param>
+        /// <param name="eventHubResourceId"> The resource ID of the event hub to be used to create a data connection. </param>
+        /// <param name="consumerGroup"> The event hub consumer group. </param>
+        /// <param name="tableName"> The table where the data should be ingested. Optionally the table information can be added to each message. </param>
+        /// <param name="mappingRuleName"> The mapping rule to be used to ingest the data. Optionally the mapping information can be added to each message. </param>
+        /// <param name="dataFormat"> The data format of the message. Optionally the data format can be added to each message. </param>
+        /// <param name="eventSystemProperties"> System properties of the event hub. </param>
+        /// <param name="compression"> The compression type. </param>
+        /// <param name="provisioningState"> The provisioned state of the resource. </param>
+        /// <param name="managedIdentityResourceId"> The resource ID of a managed identity (system or user assigned) to be used to authenticate with event hub. </param>
+        /// <param name="managedIdentityObjectId"> The object ID of the managedIdentityResourceId. </param>
+        /// <param name="databaseRouting"> Indication for database routing information from the data connection, by default only database routing information is allowed. </param>
+        /// <param name="retrievalStartOn"></param>
+        /// <returns> A new <see cref="Models.KustoEventHubDataConnection"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static KustoEventHubDataConnection KustoEventHubDataConnection(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AzureLocation? location, ResourceIdentifier eventHubResourceId, string consumerGroup, string tableName, string mappingRuleName, KustoEventHubDataFormat? dataFormat, IEnumerable<string> eventSystemProperties, EventHubMessagesCompressionType? compression, KustoProvisioningState? provisioningState, ResourceIdentifier managedIdentityResourceId, Guid? managedIdentityObjectId, KustoDatabaseRouting? databaseRouting, DateTimeOffset? retrievalStartOn)
+        {
+            return new KustoEventHubDataConnection(name, location, DataConnectionKind.EventHub, default, eventHubResourceId is null && consumerGroup is null && tableName is null && mappingRuleName is null && dataFormat is null && eventSystemProperties is null && compression is null && provisioningState is null && managedIdentityResourceId is null && managedIdentityObjectId is null && databaseRouting is null ? default : new EventHubConnectionProperties(
+                eventHubResourceId,
+                consumerGroup,
+                tableName,
+                mappingRuleName,
+                dataFormat,
+                (eventSystemProperties ?? new ChangeTrackingList<string>()).ToList(),
+                compression,
+                provisioningState,
+                managedIdentityResourceId,
+                managedIdentityObjectId,
+                databaseRouting,
+                default,
+                default));
+        }
+
+        /// <summary> Class representing an iot hub data connection. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the data connection. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="location"> Resource location. </param>
+        /// <param name="iotHubResourceId"> The resource ID of the Iot hub to be used to create a data connection. </param>
+        /// <param name="consumerGroup"> The iot hub consumer group. </param>
+        /// <param name="tableName"> The table where the data should be ingested. Optionally the table information can be added to each message. </param>
+        /// <param name="mappingRuleName"> The mapping rule to be used to ingest the data. Optionally the mapping information can be added to each message. </param>
+        /// <param name="dataFormat"> The data format of the message. Optionally the data format can be added to each message. </param>
+        /// <param name="eventSystemProperties"> System properties of the iot hub. </param>
+        /// <param name="sharedAccessPolicyName"> The name of the share access policy. </param>
+        /// <param name="databaseRouting"> Indication for database routing information from the data connection, by default only database routing information is allowed. </param>
+        /// <param name="retrievalStartOn"></param>
+        /// <param name="provisioningState"> The provisioned state of the resource. </param>
+        /// <returns> A new <see cref="Models.KustoIotHubDataConnection"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static KustoIotHubDataConnection KustoIotHubDataConnection(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AzureLocation? location, ResourceIdentifier iotHubResourceId, string consumerGroup, string tableName, string mappingRuleName, KustoIotHubDataFormat? dataFormat, IEnumerable<string> eventSystemProperties, string sharedAccessPolicyName, KustoDatabaseRouting? databaseRouting, DateTimeOffset? retrievalStartOn, KustoProvisioningState? provisioningState)
+        {
+            return new KustoIotHubDataConnection(name, location, DataConnectionKind.IotHub, default, iotHubResourceId is null && consumerGroup is null && tableName is null && mappingRuleName is null && dataFormat is null && eventSystemProperties is null && sharedAccessPolicyName is null && databaseRouting is null && provisioningState is null ? default : new IotHubConnectionProperties(
+                iotHubResourceId,
+                consumerGroup,
+                tableName,
+                mappingRuleName,
+                dataFormat,
+                (eventSystemProperties ?? new ChangeTrackingList<string>()).ToList(),
+                sharedAccessPolicyName,
+                databaseRouting,
+                default,
+                provisioningState,
+                default));
+        }
+
+        /// <summary> Class representing an Event Grid data connection. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the data connection. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="location"> Resource location. </param>
+        /// <param name="storageAccountResourceId"> The resource ID of the storage account where the data resides. </param>
+        /// <param name="eventGridResourceId"> The resource ID of the event grid that is subscribed to the storage account events. </param>
+        /// <param name="eventHubResourceId"> The resource ID where the event grid is configured to send events. </param>
+        /// <param name="consumerGroup"> The event hub consumer group. </param>
+        /// <param name="tableName"> The table where the data should be ingested. Optionally the table information can be added to each message. </param>
+        /// <param name="mappingRuleName"> The mapping rule to be used to ingest the data. Optionally the mapping information can be added to each message. </param>
+        /// <param name="dataFormat"> The data format of the message. Optionally the data format can be added to each message. </param>
+        /// <param name="isFirstRecordIgnored"> A Boolean value that, if set to true, indicates that ingestion should ignore the first record of every file. </param>
+        /// <param name="blobStorageEventType"> The name of blob storage event type to process. </param>
+        /// <param name="managedIdentityResourceId"> The resource ID of a managed identity (system or user assigned) to be used to authenticate with event hub and storage account. </param>
+        /// <param name="managedIdentityObjectId"> The object ID of managedIdentityResourceId. </param>
+        /// <param name="databaseRouting"> Indication for database routing information from the data connection, by default only database routing information is allowed. </param>
+        /// <param name="provisioningState"> The provisioned state of the resource. </param>
+        /// <returns> A new <see cref="Models.KustoEventGridDataConnection"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static KustoEventGridDataConnection KustoEventGridDataConnection(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AzureLocation? location, ResourceIdentifier storageAccountResourceId, ResourceIdentifier eventGridResourceId, ResourceIdentifier eventHubResourceId, string consumerGroup, string tableName, string mappingRuleName, KustoEventGridDataFormat? dataFormat, bool? isFirstRecordIgnored, BlobStorageEventType? blobStorageEventType, ResourceIdentifier managedIdentityResourceId, Guid? managedIdentityObjectId, KustoDatabaseRouting? databaseRouting, KustoProvisioningState? provisioningState)
+        {
+            return new KustoEventGridDataConnection(name, location, DataConnectionKind.EventGrid, default, storageAccountResourceId is null && eventGridResourceId is null && eventHubResourceId is null && consumerGroup is null && tableName is null && mappingRuleName is null && dataFormat is null && isFirstRecordIgnored is null && blobStorageEventType is null && managedIdentityResourceId is null && managedIdentityObjectId is null && databaseRouting is null && provisioningState is null ? default : new EventGridConnectionProperties(
+                storageAccountResourceId,
+                eventGridResourceId,
+                eventHubResourceId,
+                consumerGroup,
+                tableName,
+                mappingRuleName,
+                dataFormat,
+                isFirstRecordIgnored,
+                blobStorageEventType,
+                managedIdentityResourceId,
+                managedIdentityObjectId,
+                databaseRouting,
+                provisioningState,
+                default));
+        }
+
+        /// <summary> Class representing a CosmosDb data connection. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the data connection. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="location"> Resource location. </param>
+        /// <param name="tableName"> The case-sensitive name of the existing target table in your cluster. Retrieved data is ingested into this table. </param>
+        /// <param name="mappingRuleName"> The name of an existing mapping rule to use when ingesting the retrieved data. </param>
+        /// <param name="managedIdentityResourceId"> The resource ID of a managed system or user-assigned identity. The identity is used to authenticate with Cosmos DB. </param>
+        /// <param name="managedIdentityObjectId"> The object ID of the managed identity resource. </param>
+        /// <param name="cosmosDBAccountResourceId"> The resource ID of the Cosmos DB account used to create the data connection. </param>
+        /// <param name="cosmosDBDatabase"> The name of an existing database in the Cosmos DB account. </param>
+        /// <param name="cosmosDBContainer"> The name of an existing container in the Cosmos DB database. </param>
+        /// <param name="retrievalStartOn"></param>
+        /// <param name="provisioningState"> The provisioned state of the resource. </param>
+        /// <returns> A new <see cref="Models.KustoCosmosDBDataConnection"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static KustoCosmosDBDataConnection KustoCosmosDBDataConnection(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AzureLocation? location, string tableName, string mappingRuleName, ResourceIdentifier managedIdentityResourceId, Guid? managedIdentityObjectId, ResourceIdentifier cosmosDBAccountResourceId, string cosmosDBDatabase, string cosmosDBContainer, DateTimeOffset? retrievalStartOn, KustoProvisioningState? provisioningState)
+        {
+            return new KustoCosmosDBDataConnection(name, location, DataConnectionKind.CosmosDB, default, tableName is null && mappingRuleName is null && managedIdentityResourceId is null && managedIdentityObjectId is null && cosmosDBAccountResourceId is null && cosmosDBDatabase is null && cosmosDBContainer is null && provisioningState is null ? default : new CosmosDBDataConnectionProperties(
+                tableName,
+                mappingRuleName,
+                managedIdentityResourceId,
+                managedIdentityObjectId,
+                cosmosDBAccountResourceId,
+                cosmosDBDatabase,
+                cosmosDBContainer,
+                default,
+                provisioningState,
+                default));
         }
 
         /// <summary> Class representing an update to a Kusto cluster. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="sku"> The SKU of the cluster. </param>
@@ -1718,10 +1758,6 @@ namespace Azure.ResourceManager.Kusto.Models
         public static KustoClusterPatch KustoClusterPatch(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, KustoSku sku, ManagedServiceIdentity identity, KustoClusterState? state, KustoProvisioningState? provisioningState, Uri uri, Uri dataIngestionUri, string stateReason, IEnumerable<KustoClusterTrustedExternalTenant> trustedExternalTenants, OptimizedAutoscale optimizedAutoscale, bool? isDiskEncryptionEnabled, bool? isStreamingIngestEnabled, KustoClusterVirtualNetworkConfiguration virtualNetworkConfiguration, KustoKeyVaultProperties keyVaultProperties, bool? isPurgeEnabled, IEnumerable<KustoLanguageExtension> languageExtensionsValue, bool? isDoubleEncryptionEnabled, KustoClusterPublicNetworkAccess? publicNetworkAccess, IEnumerable<string> allowedIPRangeList, KustoClusterEngineType? engineType, IEnumerable<AcceptedAudience> acceptedAudiences, bool? isAutoStopEnabled, KustoClusterNetworkAccessFlag? restrictOutboundNetworkAccess, IEnumerable<string> allowedFqdnList, KustoClusterPublicIPType? publicIPType, string virtualClusterGraduationProperties, IEnumerable<KustoPrivateEndpointConnectionData> privateEndpointConnections, MigrationClusterProperties migrationCluster)
         {
             return new KustoClusterPatch(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 sku,
@@ -1760,10 +1796,10 @@ namespace Azure.ResourceManager.Kusto.Models
         }
 
         /// <summary> Class representing a Kusto cluster. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the Kusto cluster. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="sku"> The SKU of the cluster. </param>
@@ -1800,10 +1836,6 @@ namespace Azure.ResourceManager.Kusto.Models
         public static KustoClusterData KustoClusterData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, KustoSku sku, IEnumerable<string> zones, ManagedServiceIdentity identity, ETag? etag, KustoClusterState? state, KustoProvisioningState? provisioningState, Uri clusterUri, Uri dataIngestionUri, string stateReason, IEnumerable<KustoClusterTrustedExternalTenant> trustedExternalTenants, OptimizedAutoscale optimizedAutoscale, bool? isDiskEncryptionEnabled, bool? isStreamingIngestEnabled, KustoClusterVirtualNetworkConfiguration virtualNetworkConfiguration, KustoKeyVaultProperties keyVaultProperties, bool? isPurgeEnabled, IEnumerable<KustoLanguageExtension> languageExtensionsValue, bool? isDoubleEncryptionEnabled, KustoClusterPublicNetworkAccess? publicNetworkAccess, IEnumerable<string> allowedIPRangeList, KustoClusterEngineType? engineType, IEnumerable<AcceptedAudience> acceptedAudiences, bool? isAutoStopEnabled, KustoClusterNetworkAccessFlag? restrictOutboundNetworkAccess, IEnumerable<string> allowedFqdnList, KustoClusterPublicIPType? publicIPType, string virtualClusterGraduationProperties, IEnumerable<KustoPrivateEndpointConnectionData> privateEndpointConnections, MigrationClusterProperties migrationCluster)
         {
             return new KustoClusterData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 state is null && provisioningState is null && clusterUri is null && dataIngestionUri is null && stateReason is null && trustedExternalTenants is null && optimizedAutoscale is null && isDiskEncryptionEnabled is null && isStreamingIngestEnabled is null && virtualNetworkConfiguration is null && keyVaultProperties is null && isPurgeEnabled is null && languageExtensionsValue is null && isDoubleEncryptionEnabled is null && publicNetworkAccess is null && allowedIPRangeList is null && engineType is null && acceptedAudiences is null && isAutoStopEnabled is null && restrictOutboundNetworkAccess is null && allowedFqdnList is null && publicIPType is null && virtualClusterGraduationProperties is null && privateEndpointConnections is null && migrationCluster is null ? default : new ClusterProperties(
@@ -1835,6 +1867,7 @@ namespace Azure.ResourceManager.Kusto.Models
                     migrationCluster,
                     default,
                     default),
+                name,
                 sku,
                 (zones ?? new ChangeTrackingList<string>()).ToList(),
                 identity,
@@ -1843,10 +1876,10 @@ namespace Azure.ResourceManager.Kusto.Models
         }
 
         /// <summary> Class representing an update to a Kusto cluster. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="sku"> The SKU of the cluster. </param>
@@ -1882,10 +1915,6 @@ namespace Azure.ResourceManager.Kusto.Models
         public static KustoClusterPatch KustoClusterPatch(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, KustoSku sku, IEnumerable<string> zones, ManagedServiceIdentity identity, KustoClusterState? state, KustoProvisioningState? provisioningState, Uri uri, Uri dataIngestionUri, string stateReason, IEnumerable<KustoClusterTrustedExternalTenant> trustedExternalTenants, OptimizedAutoscale optimizedAutoscale, bool? isDiskEncryptionEnabled, bool? isStreamingIngestEnabled, KustoClusterVirtualNetworkConfiguration virtualNetworkConfiguration, KustoKeyVaultProperties keyVaultProperties, bool? isPurgeEnabled, IEnumerable<KustoLanguageExtension> languageExtensionsValue, bool? isDoubleEncryptionEnabled, KustoClusterPublicNetworkAccess? publicNetworkAccess, IEnumerable<string> allowedIPRangeList, KustoClusterEngineType? engineType, IEnumerable<AcceptedAudience> acceptedAudiences, bool? isAutoStopEnabled, KustoClusterNetworkAccessFlag? restrictOutboundNetworkAccess, IEnumerable<string> allowedFqdnList, KustoClusterPublicIPType? publicIPType, string virtualClusterGraduationProperties, IEnumerable<KustoPrivateEndpointConnectionData> privateEndpointConnections, MigrationClusterProperties migrationCluster)
         {
             return new KustoClusterPatch(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 sku,
@@ -1924,10 +1953,10 @@ namespace Azure.ResourceManager.Kusto.Models
         }
 
         /// <summary> Class representing a database script. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the Kusto database script. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="scriptUri"> The url to the KQL script blob file. Must not be used together with scriptContent property. </param>
         /// <param name="scriptUriSasToken"> The SaS token that provide read access to the file which contain the script. Must be provided when using scriptUrl property. </param>
         /// <param name="scriptContent"> The script content. This property should be used when the script is provide inline and not through file in a SA. Must not be used together with scriptUrl and scriptUrlSasToken properties. </param>
@@ -1938,30 +1967,24 @@ namespace Azure.ResourceManager.Kusto.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static KustoScriptData KustoScriptData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, Uri scriptUri, string scriptUriSasToken, string scriptContent, string forceUpdateTag, bool? shouldContinueOnErrors, KustoProvisioningState? provisioningState)
         {
-            return new KustoScriptData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                scriptUri is null && scriptUriSasToken is null && scriptContent is null && forceUpdateTag is null && shouldContinueOnErrors is null && provisioningState is null ? default : new ScriptProperties(
-                    scriptUri,
-                    scriptUriSasToken,
-                    scriptContent,
-                    forceUpdateTag,
-                    shouldContinueOnErrors,
-                    provisioningState,
-                    default,
-                    default,
-                    default,
-                    default),
-                default);
+            return new KustoScriptData(scriptUri is null && scriptUriSasToken is null && scriptContent is null && forceUpdateTag is null && shouldContinueOnErrors is null && provisioningState is null ? default : new ScriptProperties(
+                scriptUri,
+                scriptUriSasToken,
+                scriptContent,
+                forceUpdateTag,
+                shouldContinueOnErrors,
+                provisioningState,
+                default,
+                default,
+                default,
+                default), name, default);
         }
 
         /// <summary> Class representing a Kusto sandbox custom image. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the sandbox custom image. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="language"> The language name, for example Python. </param>
         /// <param name="languageVersion"> The version of the language. Either this property or baseImageName should be specified. </param>
         /// <param name="requirementsFileContent"> The requirements file content. </param>
@@ -1970,19 +1993,13 @@ namespace Azure.ResourceManager.Kusto.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static SandboxCustomImageData SandboxCustomImageData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SandboxCustomImageLanguage? language, string languageVersion, string requirementsFileContent, KustoProvisioningState? provisioningState)
         {
-            return new SandboxCustomImageData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                language is null && languageVersion is null && requirementsFileContent is null && provisioningState is null ? default : new SandboxCustomImageProperties(
-                    language.GetValueOrDefault(),
-                    languageVersion,
-                    default,
-                    requirementsFileContent,
-                    provisioningState,
-                    default),
-                default);
+            return new SandboxCustomImageData(language is null && languageVersion is null && requirementsFileContent is null && provisioningState is null ? default : new SandboxCustomImageProperties(
+                language.GetValueOrDefault(),
+                languageVersion,
+                default,
+                requirementsFileContent,
+                provisioningState,
+                default), name, default);
         }
     }
 }

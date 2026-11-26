@@ -27,20 +27,18 @@ namespace Azure.ResourceManager.MachineLearning
         }
 
         /// <summary> Initializes a new instance of <see cref="MachineLearningRegistryData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> [Required] Additional attributes of the entity. </param>
+        /// <param name="name"> Name of Azure Machine Learning registry. This is case-insensitive. </param>
         /// <param name="identity"> Managed service identity (system assigned and/or user assigned identities). </param>
         /// <param name="kind"> Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type. </param>
         /// <param name="sku"> Sku details required for ARM contract for Autoscaling. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal MachineLearningRegistryData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, RegistryProperties properties, ManagedServiceIdentity identity, string kind, MachineLearningSku sku, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, tags, location)
+        internal MachineLearningRegistryData(IDictionary<string, string> tags, AzureLocation location, RegistryProperties properties, string name, ManagedServiceIdentity identity, string kind, MachineLearningSku sku, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(tags, location)
         {
             Properties = properties;
+            Name = name;
             Identity = identity;
             Kind = kind;
             Sku = sku;
@@ -50,6 +48,10 @@ namespace Azure.ResourceManager.MachineLearning
         /// <summary> [Required] Additional attributes of the entity. </summary>
         [WirePath("properties")]
         internal RegistryProperties Properties { get; set; }
+
+        /// <summary> Name of Azure Machine Learning registry. This is case-insensitive. </summary>
+        [WirePath("name")]
+        public string Name { get; }
 
         /// <summary> Managed service identity (system assigned and/or user assigned identities). </summary>
         [WirePath("identity")]

@@ -17,23 +17,14 @@ namespace Azure.ResourceManager.KubernetesConfiguration.PrivateLinkScopes.Models
     /// <summary> A factory class for creating instances of the models for mocking. </summary>
     public static partial class ArmKubernetesConfigurationPrivateLinkScopesModelFactory
     {
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="groupId"> The private link resource group id. </param>
         /// <param name="requiredMembers"> The private link resource required member names. </param>
         /// <param name="requiredZoneNames"> The private link resource private link DNS zone name. </param>
+        /// <param name="name"> The name of the private link resource. </param>
         /// <returns> A new <see cref="PrivateLinkScopes.KubernetesConfigurationPrivateLinkResourceData"/> instance for mocking. </returns>
-        public static KubernetesConfigurationPrivateLinkResourceData KubernetesConfigurationPrivateLinkResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string groupId = default, IEnumerable<string> requiredMembers = default, IEnumerable<string> requiredZoneNames = default)
+        public static KubernetesConfigurationPrivateLinkResourceData KubernetesConfigurationPrivateLinkResourceData(string groupId = default, IEnumerable<string> requiredMembers = default, IEnumerable<string> requiredZoneNames = default, string name = default)
         {
-            return new KubernetesConfigurationPrivateLinkResourceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                groupId is null && requiredMembers is null && requiredZoneNames is null ? default : new KubernetesConfigurationPrivateLinkScopesPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default),
-                default);
+            return new KubernetesConfigurationPrivateLinkResourceData(groupId is null && requiredMembers is null && requiredZoneNames is null ? default : new KubernetesConfigurationPrivateLinkScopesPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default), name, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -66,27 +57,16 @@ namespace Azure.ResourceManager.KubernetesConfiguration.PrivateLinkScopes.Models
         }
 
         /// <summary> An Azure Arc PrivateLinkScope definition. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> Properties that define a Azure Arc PrivateLinkScope resource. </param>
+        /// <param name="name"> The name of the Azure Arc PrivateLinkScope resource. </param>
         /// <returns> A new <see cref="PrivateLinkScopes.KubernetesConfigurationPrivateLinkScopeData"/> instance for mocking. </returns>
-        public static KubernetesConfigurationPrivateLinkScopeData KubernetesConfigurationPrivateLinkScopeData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, KubernetesConfigurationPrivateLinkScopeProperties properties = default)
+        public static KubernetesConfigurationPrivateLinkScopeData KubernetesConfigurationPrivateLinkScopeData(IDictionary<string, string> tags = default, AzureLocation location = default, KubernetesConfigurationPrivateLinkScopeProperties properties = default, string name = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new KubernetesConfigurationPrivateLinkScopeData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                properties,
-                default);
+            return new KubernetesConfigurationPrivateLinkScopeData(tags ?? new ChangeTrackingDictionary<string, string>(), location, properties, name, default);
         }
 
         /// <summary> Properties that define a Azure Arc PrivateLinkScope resource. </summary>

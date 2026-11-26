@@ -108,43 +108,24 @@ namespace Azure.ResourceManager.LoadTesting.Models
             return new LoadTestingEndpointDetail(port, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="limit"> Current quota limit of the quota bucket. </param>
         /// <param name="usage"> Current quota usage of the quota bucket. </param>
         /// <param name="provisioningState"> Resource provisioning state. </param>
+        /// <param name="name"> The quota name. </param>
         /// <returns> A new <see cref="LoadTesting.LoadTestingQuotaData"/> instance for mocking. </returns>
-        public static LoadTestingQuotaData LoadTestingQuotaData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, int? limit = default, int? usage = default, LoadTestingProvisioningState? provisioningState = default)
+        public static LoadTestingQuotaData LoadTestingQuotaData(int? limit = default, int? usage = default, LoadTestingProvisioningState? provisioningState = default, string name = default)
         {
-            return new LoadTestingQuotaData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                limit is null && usage is null && provisioningState is null ? default : new QuotaResourceProperties(limit, usage, provisioningState, default),
-                default);
+            return new LoadTestingQuotaData(limit is null && usage is null && provisioningState is null ? default : new QuotaResourceProperties(limit, usage, provisioningState, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="currentUsage"> Current quota usage of the quota bucket. </param>
         /// <param name="currentQuota"> Current quota limit of the quota bucket. </param>
         /// <param name="newQuota"> New quota limit of the quota bucket. </param>
         /// <param name="dimensions"> Dimensions for new quota request. </param>
         /// <returns> A new <see cref="Models.LoadTestingQuotaBucketContent"/> instance for mocking. </returns>
-        public static LoadTestingQuotaBucketContent LoadTestingQuotaBucketContent(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, int? currentUsage = default, int? currentQuota = default, int? newQuota = default, LoadTestingQuotaBucketDimensions dimensions = default)
+        public static LoadTestingQuotaBucketContent LoadTestingQuotaBucketContent(int? currentUsage = default, int? currentQuota = default, int? newQuota = default, LoadTestingQuotaBucketDimensions dimensions = default)
         {
-            return new LoadTestingQuotaBucketContent(
-                id,
-                name,
-                resourceType,
-                systemData,
-                currentUsage is null && currentQuota is null && newQuota is null && dimensions is null ? default : new QuotaBucketRequestProperties(currentUsage, currentQuota, newQuota, dimensions, default),
-                default);
+            return new LoadTestingQuotaBucketContent(currentUsage is null && currentQuota is null && newQuota is null && dimensions is null ? default : new QuotaBucketRequestProperties(currentUsage, currentQuota, newQuota, dimensions, default), default);
         }
 
         /// <summary> Dimensions for new quota request. </summary>
@@ -156,40 +137,22 @@ namespace Azure.ResourceManager.LoadTesting.Models
             return new LoadTestingQuotaBucketDimensions(subscriptionId, location, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="isAvailable"> True/False indicating whether the quota request be granted based on availability. </param>
         /// <param name="availabilityStatus"> Message indicating additional details to add to quota support request. </param>
         /// <returns> A new <see cref="Models.LoadTestingQuotaAvailabilityResult"/> instance for mocking. </returns>
-        public static LoadTestingQuotaAvailabilityResult LoadTestingQuotaAvailabilityResult(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, bool? isAvailable = default, string availabilityStatus = default)
+        public static LoadTestingQuotaAvailabilityResult LoadTestingQuotaAvailabilityResult(SystemData systemData = default, bool? isAvailable = default, string availabilityStatus = default)
         {
-            return new LoadTestingQuotaAvailabilityResult(
-                id,
-                name,
-                resourceType,
-                systemData,
-                isAvailable is null && availabilityStatus is null ? default : new CheckQuotaAvailabilityResponseProperties(isAvailable, availabilityStatus, default),
-                default);
+            return new LoadTestingQuotaAvailabilityResult(systemData, isAvailable is null && availabilityStatus is null ? default : new CheckQuotaAvailabilityResponseProperties(isAvailable, availabilityStatus, default), default);
         }
 
         /// <summary> LoadTest mapping resource details. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Load Test Mapping name. </param>
         /// <returns> A new <see cref="LoadTesting.LoadTestMappingData"/> instance for mocking. </returns>
-        public static LoadTestMappingData LoadTestMappingData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, LoadTestMappingProperties properties = default)
+        public static LoadTestMappingData LoadTestMappingData(LoadTestMappingProperties properties = default, string name = default)
         {
-            return new LoadTestMappingData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new LoadTestMappingData(properties, name, default);
         }
 
         /// <summary> Azure LoadTest mapping resource properties. </summary>
@@ -221,21 +184,12 @@ namespace Azure.ResourceManager.LoadTesting.Models
         }
 
         /// <summary> LoadTest profile mapping resource details. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Load Test Profile Mapping name. </param>
         /// <returns> A new <see cref="LoadTesting.LoadTestProfileMappingData"/> instance for mocking. </returns>
-        public static LoadTestProfileMappingData LoadTestProfileMappingData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, LoadTestProfileMappingProperties properties = default)
+        public static LoadTestProfileMappingData LoadTestProfileMappingData(LoadTestProfileMappingProperties properties = default, string name = default)
         {
-            return new LoadTestProfileMappingData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new LoadTestProfileMappingData(properties, name, default);
         }
 
         /// <summary> Azure LoadTest profile mapping resource properties. </summary>
@@ -267,21 +221,11 @@ namespace Azure.ResourceManager.LoadTesting.Models
         }
 
         /// <summary> Max monthly virtual usage hours resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <returns> A new <see cref="LoadTesting.MaxMonthlyVirtualUserHoursData"/> instance for mocking. </returns>
-        public static MaxMonthlyVirtualUserHoursData MaxMonthlyVirtualUserHoursData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, MaxMonthlyVirtualUserHoursProperties properties = default)
+        public static MaxMonthlyVirtualUserHoursData MaxMonthlyVirtualUserHoursData(MaxMonthlyVirtualUserHoursProperties properties = default)
         {
-            return new MaxMonthlyVirtualUserHoursData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new MaxMonthlyVirtualUserHoursData(properties, "maxMonthlyVirtualUserHours", default);
         }
 
         /// <summary> Max monthly virtual usage hours resource limit properties. </summary>
@@ -300,6 +244,51 @@ namespace Azure.ResourceManager.LoadTesting.Models
         public static MaxMonthlyVirtualUserHoursLimitContent MaxMonthlyVirtualUserHoursLimitContent(int? limit = default)
         {
             return new MaxMonthlyVirtualUserHoursLimitContent(limit, default);
+        }
+
+        /// <summary> Quota bucket details object. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The quota name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="limit"> Current quota limit of the quota bucket. </param>
+        /// <param name="usage"> Current quota usage of the quota bucket. </param>
+        /// <param name="provisioningState"> Resource provisioning state. </param>
+        /// <returns> A new <see cref="LoadTesting.LoadTestingQuotaData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static LoadTestingQuotaData LoadTestingQuotaData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, int? limit, int? usage, LoadTestingProvisioningState? provisioningState)
+        {
+            return new LoadTestingQuotaData(limit is null && usage is null && provisioningState is null ? default : new QuotaResourceProperties(limit, usage, provisioningState, default), name, default);
+        }
+
+        /// <summary> Request object of new quota for a quota bucket. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="currentUsage"> Current quota usage of the quota bucket. </param>
+        /// <param name="currentQuota"> Current quota limit of the quota bucket. </param>
+        /// <param name="newQuota"> New quota limit of the quota bucket. </param>
+        /// <param name="dimensions"> Dimensions for new quota request. </param>
+        /// <returns> A new <see cref="Models.LoadTestingQuotaBucketContent"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static LoadTestingQuotaBucketContent LoadTestingQuotaBucketContent(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, int? currentUsage, int? currentQuota, int? newQuota, LoadTestingQuotaBucketDimensions dimensions)
+        {
+            return new LoadTestingQuotaBucketContent(currentUsage is null && currentQuota is null && newQuota is null && dimensions is null ? default : new QuotaBucketRequestProperties(currentUsage, currentQuota, newQuota, dimensions, default), default);
+        }
+
+        /// <summary> Check quota availability response object. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="isAvailable"> True/False indicating whether the quota request be granted based on availability. </param>
+        /// <param name="availabilityStatus"> Message indicating additional details to add to quota support request. </param>
+        /// <returns> A new <see cref="Models.LoadTestingQuotaAvailabilityResult"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static LoadTestingQuotaAvailabilityResult LoadTestingQuotaAvailabilityResult(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, bool? isAvailable, string availabilityStatus)
+        {
+            return new LoadTestingQuotaAvailabilityResult(systemData, isAvailable is null && availabilityStatus is null ? default : new CheckQuotaAvailabilityResponseProperties(isAvailable, availabilityStatus, default), default);
         }
 
         /// <summary> LoadTest details. </summary>

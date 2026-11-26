@@ -26,18 +26,16 @@ namespace Azure.ResourceManager.KubernetesConfiguration.Extensions
         }
 
         /// <summary> Initializes a new instance of <see cref="KubernetesClusterExtensionData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Properties of an Extension resource. </param>
+        /// <param name="name"> Name of the Extension. </param>
         /// <param name="identity"> Identity of the Extension resource. </param>
         /// <param name="managedBy"> The fully qualified resource ID of the resource that manages this resource. Indicates if this resource is managed by another Azure resource. If this is present, complete mode deployment will not delete the resource if it is removed from the template since it is managed by another resource. </param>
         /// <param name="plan"> Details of the resource plan. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal KubernetesClusterExtensionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, KubernetesClusterExtensionProperties properties, ManagedServiceIdentity identity, ResourceIdentifier managedBy, ArmPlan plan, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal KubernetesClusterExtensionData(KubernetesClusterExtensionProperties properties, string name, ManagedServiceIdentity identity, ResourceIdentifier managedBy, ArmPlan plan, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             Identity = identity;
             ManagedBy = managedBy;
             Plan = plan;
@@ -46,6 +44,9 @@ namespace Azure.ResourceManager.KubernetesConfiguration.Extensions
 
         /// <summary> Properties of an Extension resource. </summary>
         internal KubernetesClusterExtensionProperties Properties { get; set; }
+
+        /// <summary> Name of the Extension. </summary>
+        public string Name { get; }
 
         /// <summary> Identity of the Extension resource. </summary>
         public ManagedServiceIdentity Identity { get; set; }

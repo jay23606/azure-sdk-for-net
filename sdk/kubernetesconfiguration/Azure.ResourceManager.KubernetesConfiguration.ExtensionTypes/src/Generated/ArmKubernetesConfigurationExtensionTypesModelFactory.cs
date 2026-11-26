@@ -8,9 +8,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Azure.Core;
 using Azure.ResourceManager.KubernetesConfiguration.ExtensionTypes;
-using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.KubernetesConfiguration.ExtensionTypes.Models
 {
@@ -18,21 +16,12 @@ namespace Azure.ResourceManager.KubernetesConfiguration.ExtensionTypes.Models
     public static partial class ArmKubernetesConfigurationExtensionTypesModelFactory
     {
         /// <summary> The Extension Type object. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"></param>
+        /// <param name="name"> Name of the Extension Type. </param>
         /// <returns> A new <see cref="ExtensionTypes.KubernetesConfigurationExtensionTypeData"/> instance for mocking. </returns>
-        public static KubernetesConfigurationExtensionTypeData KubernetesConfigurationExtensionTypeData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, KubernetesConfigurationExtensionTypeProperties properties = default)
+        public static KubernetesConfigurationExtensionTypeData KubernetesConfigurationExtensionTypeData(KubernetesConfigurationExtensionTypeProperties properties = default, string name = default)
         {
-            return new KubernetesConfigurationExtensionTypeData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new KubernetesConfigurationExtensionTypeData(properties, name, default);
         }
 
         /// <summary> The KubernetesConfigurationExtensionTypeProperties. </summary>
@@ -78,40 +67,21 @@ namespace Azure.ResourceManager.KubernetesConfiguration.ExtensionTypes.Models
             return new KubernetesConfigurationExtensionTypeSupportedScopes(defaultScope, clusterScopeSettings, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="isMultipleInstancesAllowed"> Describes if multiple instances of the extension are allowed. </param>
         /// <param name="defaultReleaseNamespace"> Default extension release namespace. </param>
         /// <returns> A new <see cref="Models.KubernetesConfigurationExtensionTypeClusterScopeSettings"/> instance for mocking. </returns>
-        public static KubernetesConfigurationExtensionTypeClusterScopeSettings KubernetesConfigurationExtensionTypeClusterScopeSettings(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, bool? isMultipleInstancesAllowed = default, string defaultReleaseNamespace = default)
+        public static KubernetesConfigurationExtensionTypeClusterScopeSettings KubernetesConfigurationExtensionTypeClusterScopeSettings(bool? isMultipleInstancesAllowed = default, string defaultReleaseNamespace = default)
         {
-            return new KubernetesConfigurationExtensionTypeClusterScopeSettings(
-                id,
-                name,
-                resourceType,
-                systemData,
-                isMultipleInstancesAllowed is null && defaultReleaseNamespace is null ? default : new KubernetesConfigurationExtensionTypeClusterScopeSettingsProperties(isMultipleInstancesAllowed, defaultReleaseNamespace, default),
-                default);
+            return new KubernetesConfigurationExtensionTypeClusterScopeSettings(isMultipleInstancesAllowed is null && defaultReleaseNamespace is null ? default : new KubernetesConfigurationExtensionTypeClusterScopeSettingsProperties(isMultipleInstancesAllowed, defaultReleaseNamespace, default), default);
         }
 
         /// <summary> The Extension Type Version object. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"></param>
+        /// <param name="name"> Version number of the Extension Type. </param>
         /// <returns> A new <see cref="ExtensionTypes.KubernetesConfigurationExtensionTypeVersionForReleaseTrainData"/> instance for mocking. </returns>
-        public static KubernetesConfigurationExtensionTypeVersionForReleaseTrainData KubernetesConfigurationExtensionTypeVersionForReleaseTrainData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, KubernetesConfigurationExtensionTypeVersionForReleaseTrainProperties properties = default)
+        public static KubernetesConfigurationExtensionTypeVersionForReleaseTrainData KubernetesConfigurationExtensionTypeVersionForReleaseTrainData(KubernetesConfigurationExtensionTypeVersionForReleaseTrainProperties properties = default, string name = default)
         {
-            return new KubernetesConfigurationExtensionTypeVersionForReleaseTrainData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new KubernetesConfigurationExtensionTypeVersionForReleaseTrainData(properties, name, default);
         }
 
         /// <summary> The KubernetesConfigurationExtensionTypeVersionForReleaseTrainProperties. </summary>

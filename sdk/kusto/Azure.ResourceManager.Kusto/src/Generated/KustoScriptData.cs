@@ -25,21 +25,23 @@ namespace Azure.ResourceManager.Kusto
         }
 
         /// <summary> Initializes a new instance of <see cref="KustoScriptData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The database script. </param>
+        /// <param name="name"> The name of the Kusto database script. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal KustoScriptData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ScriptProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal KustoScriptData(ScriptProperties properties, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The database script. </summary>
         [WirePath("properties")]
         internal ScriptProperties Properties { get; set; }
+
+        /// <summary> The name of the Kusto database script. </summary>
+        [WirePath("name")]
+        public string Name { get; }
 
         /// <summary> The url to the KQL script blob file. Must not be used together with scriptContent property. </summary>
         [WirePath("properties.scriptUrl")]

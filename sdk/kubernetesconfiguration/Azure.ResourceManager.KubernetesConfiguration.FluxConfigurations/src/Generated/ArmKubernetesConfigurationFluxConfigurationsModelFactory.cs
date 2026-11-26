@@ -8,19 +8,13 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Azure.Core;
 using Azure.ResourceManager.KubernetesConfiguration.FluxConfigurations;
-using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.KubernetesConfiguration.FluxConfigurations.Models
 {
     /// <summary> A factory class for creating instances of the models for mocking. </summary>
     public static partial class ArmKubernetesConfigurationFluxConfigurationsModelFactory
     {
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="scope"> Scope at which the operator will be installed. </param>
         /// <param name="namespace"> The namespace to which this configuration is installed to. Maximum of 253 lower case alphanumeric characters, hyphen and period only. </param>
         /// <param name="sourceKind"> Source Kind to pull the configuration data from. </param>
@@ -41,37 +35,32 @@ namespace Azure.ResourceManager.KubernetesConfiguration.FluxConfigurations.Model
         /// <param name="complianceState"> Combined status of the Flux Kubernetes resources created by the fluxConfiguration or created by the managed objects. </param>
         /// <param name="provisioningState"> Status of the creation of the fluxConfiguration. </param>
         /// <param name="errorMessage"> Error message returned to the user in the case of provisioning failure. </param>
+        /// <param name="name"> Name of the Flux Configuration. </param>
         /// <returns> A new <see cref="FluxConfigurations.FluxConfigurationData"/> instance for mocking. </returns>
-        public static FluxConfigurationData FluxConfigurationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, FluxConfigurationScopeType? scope = default, string @namespace = default, FluxConfigurationSourceKindType? sourceKind = default, bool? isSuspended = default, FluxGitRepository gitRepository = default, FluxBucket bucket = default, AzureBlob azureBlob = default, OciRepository ociRepository = default, IDictionary<string, FluxConfigurationsKustomization> kustomizations = default, IDictionary<string, string> configurationProtectedSettings = default, IEnumerable<FluxObjectStatus> statuses = default, string repositoryPublicKey = default, string sourceSyncedCommitId = default, DateTimeOffset? sourceUpdatedOn = default, DateTimeOffset? statusUpdatedOn = default, bool? isWaitForReconciliation = default, string reconciliationWaitDuration = default, FluxComplianceState? complianceState = default, FluxConfigurationProvisioningState? provisioningState = default, string errorMessage = default)
+        public static FluxConfigurationData FluxConfigurationData(FluxConfigurationScopeType? scope = default, string @namespace = default, FluxConfigurationSourceKindType? sourceKind = default, bool? isSuspended = default, FluxGitRepository gitRepository = default, FluxBucket bucket = default, AzureBlob azureBlob = default, OciRepository ociRepository = default, IDictionary<string, FluxConfigurationsKustomization> kustomizations = default, IDictionary<string, string> configurationProtectedSettings = default, IEnumerable<FluxObjectStatus> statuses = default, string repositoryPublicKey = default, string sourceSyncedCommitId = default, DateTimeOffset? sourceUpdatedOn = default, DateTimeOffset? statusUpdatedOn = default, bool? isWaitForReconciliation = default, string reconciliationWaitDuration = default, FluxComplianceState? complianceState = default, FluxConfigurationProvisioningState? provisioningState = default, string errorMessage = default, string name = default)
         {
-            return new FluxConfigurationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                scope is null && @namespace is null && sourceKind is null && isSuspended is null && gitRepository is null && bucket is null && azureBlob is null && ociRepository is null && kustomizations is null && configurationProtectedSettings is null && statuses is null && repositoryPublicKey is null && sourceSyncedCommitId is null && sourceUpdatedOn is null && statusUpdatedOn is null && isWaitForReconciliation is null && reconciliationWaitDuration is null && complianceState is null && provisioningState is null && errorMessage is null ? default : new FluxConfigurationProperties(
-                    scope,
-                    @namespace,
-                    sourceKind,
-                    isSuspended,
-                    gitRepository,
-                    bucket,
-                    azureBlob,
-                    ociRepository,
-                    kustomizations ?? new ChangeTrackingDictionary<string, FluxConfigurationsKustomization>(),
-                    configurationProtectedSettings ?? new ChangeTrackingDictionary<string, string>(),
-                    (statuses ?? new ChangeTrackingList<FluxObjectStatus>()).ToList(),
-                    repositoryPublicKey,
-                    sourceSyncedCommitId,
-                    sourceUpdatedOn,
-                    statusUpdatedOn,
-                    isWaitForReconciliation,
-                    reconciliationWaitDuration,
-                    complianceState,
-                    provisioningState,
-                    errorMessage,
-                    default),
-                default);
+            return new FluxConfigurationData(scope is null && @namespace is null && sourceKind is null && isSuspended is null && gitRepository is null && bucket is null && azureBlob is null && ociRepository is null && kustomizations is null && configurationProtectedSettings is null && statuses is null && repositoryPublicKey is null && sourceSyncedCommitId is null && sourceUpdatedOn is null && statusUpdatedOn is null && isWaitForReconciliation is null && reconciliationWaitDuration is null && complianceState is null && provisioningState is null && errorMessage is null ? default : new FluxConfigurationProperties(
+                scope,
+                @namespace,
+                sourceKind,
+                isSuspended,
+                gitRepository,
+                bucket,
+                azureBlob,
+                ociRepository,
+                kustomizations ?? new ChangeTrackingDictionary<string, FluxConfigurationsKustomization>(),
+                configurationProtectedSettings ?? new ChangeTrackingDictionary<string, string>(),
+                (statuses ?? new ChangeTrackingList<FluxObjectStatus>()).ToList(),
+                repositoryPublicKey,
+                sourceSyncedCommitId,
+                sourceUpdatedOn,
+                statusUpdatedOn,
+                isWaitForReconciliation,
+                reconciliationWaitDuration,
+                complianceState,
+                provisioningState,
+                errorMessage,
+                default), name, default);
         }
 
         /// <summary> Parameters to reconcile to the GitRepository source kind type. </summary>
