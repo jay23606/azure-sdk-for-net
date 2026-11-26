@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using Azure;
 using Azure.Core;
@@ -394,23 +395,13 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
             return new AssetEndpointProfileUpdateProperties(targetAddress, endpointProfileType, authentication, additionalConfiguration, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="billingContainerProvisioningState"> Provisioning state of the resource. </param>
-        /// <param name="etag"> Resource ETag. </param>
+        /// <param name="name"> Name of the billing container. </param>
+        /// <param name="eTag"> Resource ETag. </param>
         /// <returns> A new <see cref="DeviceRegistry.DeviceRegistryBillingContainerData"/> instance for mocking. </returns>
-        public static DeviceRegistryBillingContainerData DeviceRegistryBillingContainerData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DeviceRegistryProvisioningState? billingContainerProvisioningState = default, ETag? etag = default)
+        public static DeviceRegistryBillingContainerData DeviceRegistryBillingContainerData(DeviceRegistryProvisioningState? billingContainerProvisioningState = default, string name = default, ETag? eTag = default)
         {
-            return new DeviceRegistryBillingContainerData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                billingContainerProvisioningState is null ? default : new BillingContainerProperties(billingContainerProvisioningState, default),
-                etag,
-                default);
+            return new DeviceRegistryBillingContainerData(billingContainerProvisioningState is null ? default : new BillingContainerProperties(billingContainerProvisioningState, default), name, eTag, default);
         }
 
         /// <summary> Namespace definition. </summary>
@@ -535,21 +526,12 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         }
 
         /// <summary> A Credential Policy. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the Policy proxy resource. </param>
         /// <returns> A new <see cref="DeviceRegistry.PolicyData"/> instance for mocking. </returns>
-        public static PolicyData PolicyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, PolicyProperties properties = default)
+        public static PolicyData PolicyData(PolicyProperties properties = default, string name = default)
         {
-            return new PolicyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new PolicyData(properties, name, default);
         }
 
         /// <summary> Details of the Credential Policy. </summary>
@@ -1882,21 +1864,12 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         }
 
         /// <summary> Schema definition. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Schema name parameter. </param>
         /// <returns> A new <see cref="DeviceRegistry.DeviceRegistrySchemaData"/> instance for mocking. </returns>
-        public static DeviceRegistrySchemaData DeviceRegistrySchemaData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DeviceRegistrySchemaProperties properties = default)
+        public static DeviceRegistrySchemaData DeviceRegistrySchemaData(DeviceRegistrySchemaProperties properties = default, string name = default)
         {
-            return new DeviceRegistrySchemaData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new DeviceRegistrySchemaData(properties, name, default);
         }
 
         /// <summary> Defines the schema properties. </summary>
@@ -1924,21 +1897,12 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         }
 
         /// <summary> Schema version's definition. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Schema version name parameter. </param>
         /// <returns> A new <see cref="DeviceRegistry.DeviceRegistrySchemaVersionData"/> instance for mocking. </returns>
-        public static DeviceRegistrySchemaVersionData DeviceRegistrySchemaVersionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DeviceRegistrySchemaVersionProperties properties = default)
+        public static DeviceRegistrySchemaVersionData DeviceRegistrySchemaVersionData(DeviceRegistrySchemaVersionProperties properties = default, string name = default)
         {
-            return new DeviceRegistrySchemaVersionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new DeviceRegistrySchemaVersionData(properties, name, default);
         }
 
         /// <summary> Defines the schema version properties. </summary>
@@ -1957,6 +1921,20 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
                 hash,
                 provisioningState,
                 default);
+        }
+
+        /// <summary> billingContainer Model as Azure resource whose sole purpose is to keep track of billables resources under a subscription. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the billing container. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="billingContainerProvisioningState"> Provisioning state of the resource. </param>
+        /// <param name="etag"> Resource ETag. </param>
+        /// <returns> A new <see cref="DeviceRegistry.DeviceRegistryBillingContainerData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DeviceRegistryBillingContainerData DeviceRegistryBillingContainerData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DeviceRegistryProvisioningState? billingContainerProvisioningState, ETag? etag)
+        {
+            return new DeviceRegistryBillingContainerData(billingContainerProvisioningState is null ? default : new BillingContainerProperties(billingContainerProvisioningState, default), name, etag, default);
         }
     }
 }

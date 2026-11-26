@@ -21,25 +21,15 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
     {
 
         /// <summary> BackupInstance Resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> BackupInstanceResource properties. </param>
+        /// <param name="name"> The name of the backup instance. </param>
         /// <param name="tags"> Proxy Resource tags. </param>
         /// <returns> A new <see cref="DataProtectionBackup.DataProtectionBackupInstanceData"/> instance for mocking. </returns>
-        public static DataProtectionBackupInstanceData DataProtectionBackupInstanceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DataProtectionBackupInstanceProperties properties = default, IDictionary<string, string> tags = default)
+        public static DataProtectionBackupInstanceData DataProtectionBackupInstanceData(DataProtectionBackupInstanceProperties properties = default, string name = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DataProtectionBackupInstanceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new DataProtectionBackupInstanceData(properties, name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> Backup Instance. </summary>
@@ -642,21 +632,12 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
         }
 
         /// <summary> Deleted Backup Vault Resource (available from version 2025-09-01). </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the DeletedBackupVaultResource. </param>
         /// <returns> A new <see cref="DataProtectionBackup.DataProtectionDeletedBackupVaultData"/> instance for mocking. </returns>
-        public static DataProtectionDeletedBackupVaultData DataProtectionDeletedBackupVaultData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DataProtectionDeletedBackupVaultProperties properties = default)
+        public static DataProtectionDeletedBackupVaultData DataProtectionDeletedBackupVaultData(DataProtectionDeletedBackupVaultProperties properties = default, string name = default)
         {
-            return new DataProtectionDeletedBackupVaultData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new DataProtectionDeletedBackupVaultData(properties, name, default);
         }
 
         /// <param name="monitoringAlertSettingsForAllJobFailures"> Gets or sets the AlertSettingsForAllJobFailures. </param>
@@ -715,21 +696,12 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
         }
 
         /// <summary> BaseBackupPolicy resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> BaseBackupPolicyResource properties. </param>
+        /// <param name="name"></param>
         /// <returns> A new <see cref="DataProtectionBackup.DataProtectionBackupPolicyData"/> instance for mocking. </returns>
-        public static DataProtectionBackupPolicyData DataProtectionBackupPolicyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DataProtectionBackupPolicyPropertiesBase properties = default)
+        public static DataProtectionBackupPolicyData DataProtectionBackupPolicyData(DataProtectionBackupPolicyPropertiesBase properties = default, string name = default)
         {
-            return new DataProtectionBackupPolicyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new DataProtectionBackupPolicyData(properties, name, default);
         }
 
         /// <summary>
@@ -1467,21 +1439,11 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
         }
 
         /// <summary> List Restore Ranges Response. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> AzureBackupFindRestorableTimeRangesResponseResource properties. </param>
         /// <returns> A new <see cref="Models.BackupFindRestorableTimeRangeResult"/> instance for mocking. </returns>
-        public static BackupFindRestorableTimeRangeResult BackupFindRestorableTimeRangeResult(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, BackupFindRestorableTimeRangeResultProperties properties = default)
+        public static BackupFindRestorableTimeRangeResult BackupFindRestorableTimeRangeResult(BackupFindRestorableTimeRangeResultProperties properties = default)
         {
-            return new BackupFindRestorableTimeRangeResult(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new BackupFindRestorableTimeRangeResult(properties, default);
         }
 
         /// <summary> List Restore Ranges Response. </summary>
@@ -1506,21 +1468,12 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
         }
 
         /// <summary> Azure backup recoveryPoint resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> AzureBackupRecoveryPointResource properties. </param>
+        /// <param name="name"></param>
         /// <returns> A new <see cref="DataProtectionBackup.DataProtectionBackupRecoveryPointData"/> instance for mocking. </returns>
-        public static DataProtectionBackupRecoveryPointData DataProtectionBackupRecoveryPointData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DataProtectionBackupRecoveryPointProperties properties = default)
+        public static DataProtectionBackupRecoveryPointData DataProtectionBackupRecoveryPointData(DataProtectionBackupRecoveryPointProperties properties = default, string name = default)
         {
-            return new DataProtectionBackupRecoveryPointData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new DataProtectionBackupRecoveryPointData(properties, name, default);
         }
 
         /// <summary>
@@ -1608,21 +1561,12 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
         }
 
         /// <summary> AzureBackup Job Resource Class. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> AzureBackupJobResource properties. </param>
+        /// <param name="name"> The Job ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000). </param>
         /// <returns> A new <see cref="DataProtectionBackup.DataProtectionBackupJobData"/> instance for mocking. </returns>
-        public static DataProtectionBackupJobData DataProtectionBackupJobData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DataProtectionBackupJobProperties properties = default)
+        public static DataProtectionBackupJobData DataProtectionBackupJobData(DataProtectionBackupJobProperties properties = default, string name = default)
         {
-            return new DataProtectionBackupJobData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new DataProtectionBackupJobData(properties, name, default);
         }
 
         /// <param name="activityId"> Job Activity Id. </param>
@@ -1764,21 +1708,12 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
         }
 
         /// <summary> Deleted Backup Instance. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> DeletedBackupInstanceResource properties. </param>
+        /// <param name="name"> The name of the deleted backup instance. </param>
         /// <returns> A new <see cref="DataProtectionBackup.DeletedDataProtectionBackupInstanceData"/> instance for mocking. </returns>
-        public static DeletedDataProtectionBackupInstanceData DeletedDataProtectionBackupInstanceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DeletedDataProtectionBackupInstanceProperties properties = default)
+        public static DeletedDataProtectionBackupInstanceData DeletedDataProtectionBackupInstanceData(DeletedDataProtectionBackupInstanceProperties properties = default, string name = default)
         {
-            return new DeletedDataProtectionBackupInstanceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new DeletedDataProtectionBackupInstanceData(properties, name, default);
         }
 
         /// <summary> Deleted Backup Instance. </summary>
@@ -1834,14 +1769,11 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
         }
 
         /// <summary> Base resource under Microsoft.DataProtection provider namespace. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"></param>
         /// <returns> A new <see cref="Models.ResourceGuardProtectedObjectData"/> instance for mocking. </returns>
-        public static ResourceGuardProtectedObjectData ResourceGuardProtectedObjectData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default)
+        public static ResourceGuardProtectedObjectData ResourceGuardProtectedObjectData(string name = default)
         {
-            return new ResourceGuardProtectedObjectData(id, name, resourceType, systemData, default);
+            return new ResourceGuardProtectedObjectData(name, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -1910,21 +1842,12 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
         }
 
         /// <summary> ResourceGuardProxyBaseResource object, used for response and request bodies for ResourceGuardProxy APIs. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> ResourceGuardProxyBaseResource properties. </param>
+        /// <param name="name"> name of the resource guard proxy. </param>
         /// <returns> A new <see cref="DataProtectionBackup.ResourceGuardProxyBaseResourceData"/> instance for mocking. </returns>
-        public static ResourceGuardProxyBaseResourceData ResourceGuardProxyBaseResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ResourceGuardProxyBase properties = default)
+        public static ResourceGuardProxyBaseResourceData ResourceGuardProxyBaseResourceData(ResourceGuardProxyBase properties = default, string name = default)
         {
-            return new ResourceGuardProxyBaseResourceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ResourceGuardProxyBaseResourceData(properties, name, default);
         }
 
         /// <summary> ResourceGuardProxyBase object, used in ResourceGuardProxyBaseResource. </summary>
@@ -2100,6 +2023,20 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
             return new CrossRegionRestoreJobsContent(sourceRegion, sourceBackupVaultId, default);
         }
 
+        /// <summary> BackupInstance Resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the backup instance. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> BackupInstanceResource properties. </param>
+        /// <param name="tags"> Proxy Resource tags. </param>
+        /// <returns> A new <see cref="DataProtectionBackup.DataProtectionBackupInstanceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DataProtectionBackupInstanceData DataProtectionBackupInstanceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DataProtectionBackupInstanceProperties properties, IDictionary<string, string> tags)
+        {
+            return new DataProtectionBackupInstanceData(properties, name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
         /// <summary> Class containing security settings of vault. </summary>
         /// <param name="softDeleteSettings"> Soft delete related settings. </param>
         /// <param name="immutabilityState"> Immutability state. </param>
@@ -2109,6 +2046,58 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
         public static BackupVaultSecuritySettings BackupVaultSecuritySettings(BackupVaultSoftDeleteSettings softDeleteSettings, BackupVaultImmutabilityState? immutabilityState, BackupVaultEncryptionSettings encryptionSettings)
         {
             return new BackupVaultSecuritySettings(softDeleteSettings, immutabilityState is null ? default : new ImmutabilitySettings(immutabilityState, default, default), encryptionSettings, default);
+        }
+
+        /// <summary> Deleted Backup Vault Resource (available from version 2025-09-01). </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the DeletedBackupVaultResource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="DataProtectionBackup.DataProtectionDeletedBackupVaultData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DataProtectionDeletedBackupVaultData DataProtectionDeletedBackupVaultData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DataProtectionDeletedBackupVaultProperties properties)
+        {
+            return new DataProtectionDeletedBackupVaultData(properties, name, default);
+        }
+
+        /// <summary> BaseBackupPolicy resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> BaseBackupPolicyResource properties. </param>
+        /// <returns> A new <see cref="DataProtectionBackup.DataProtectionBackupPolicyData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DataProtectionBackupPolicyData DataProtectionBackupPolicyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DataProtectionBackupPolicyPropertiesBase properties)
+        {
+            return new DataProtectionBackupPolicyData(properties, name, default);
+        }
+
+        /// <summary> List Restore Ranges Response. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> AzureBackupFindRestorableTimeRangesResponseResource properties. </param>
+        /// <returns> A new <see cref="Models.BackupFindRestorableTimeRangeResult"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static BackupFindRestorableTimeRangeResult BackupFindRestorableTimeRangeResult(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, BackupFindRestorableTimeRangeResultProperties properties)
+        {
+            return new BackupFindRestorableTimeRangeResult(properties, default);
+        }
+
+        /// <summary> Azure backup recoveryPoint resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> AzureBackupRecoveryPointResource properties. </param>
+        /// <returns> A new <see cref="DataProtectionBackup.DataProtectionBackupRecoveryPointData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DataProtectionBackupRecoveryPointData DataProtectionBackupRecoveryPointData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DataProtectionBackupRecoveryPointProperties properties)
+        {
+            return new DataProtectionBackupRecoveryPointData(properties, name, default);
         }
 
         /// <summary> Azure backup discrete RecoveryPoint. </summary>
@@ -2142,6 +2131,57 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
                 expireOn,
                 recoveryPointState,
                 default);
+        }
+
+        /// <summary> AzureBackup Job Resource Class. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The Job ID. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000). </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> AzureBackupJobResource properties. </param>
+        /// <returns> A new <see cref="DataProtectionBackup.DataProtectionBackupJobData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DataProtectionBackupJobData DataProtectionBackupJobData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DataProtectionBackupJobProperties properties)
+        {
+            return new DataProtectionBackupJobData(properties, name, default);
+        }
+
+        /// <summary> Deleted Backup Instance. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the deleted backup instance. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> DeletedBackupInstanceResource properties. </param>
+        /// <returns> A new <see cref="DataProtectionBackup.DeletedDataProtectionBackupInstanceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DeletedDataProtectionBackupInstanceData DeletedDataProtectionBackupInstanceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DeletedDataProtectionBackupInstanceProperties properties)
+        {
+            return new DeletedDataProtectionBackupInstanceData(properties, name, default);
+        }
+
+        /// <summary> Base resource under Microsoft.DataProtection provider namespace. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <returns> A new <see cref="Models.ResourceGuardProtectedObjectData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ResourceGuardProtectedObjectData ResourceGuardProtectedObjectData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData)
+        {
+            return new ResourceGuardProtectedObjectData(name, default);
+        }
+
+        /// <summary> ResourceGuardProxyBaseResource object, used for response and request bodies for ResourceGuardProxy APIs. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> name of the resource guard proxy. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> ResourceGuardProxyBaseResource properties. </param>
+        /// <returns> A new <see cref="DataProtectionBackup.ResourceGuardProxyBaseResourceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ResourceGuardProxyBaseResourceData ResourceGuardProxyBaseResourceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ResourceGuardProxyBase properties)
+        {
+            return new ResourceGuardProxyBaseResourceData(properties, name, default);
         }
 
         /// <summary> Backup Vault. </summary>

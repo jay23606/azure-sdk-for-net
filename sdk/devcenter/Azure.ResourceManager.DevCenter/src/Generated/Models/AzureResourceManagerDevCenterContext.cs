@@ -137,7 +137,6 @@ namespace Azure.ResourceManager.DevCenter
     [ModelReaderWriterBuildable(typeof(RecommendedMachineConfiguration))]
     [ModelReaderWriterBuildable(typeof(ResponseError))]
     [ModelReaderWriterBuildable(typeof(StopOnDisconnectConfiguration))]
-    [ModelReaderWriterBuildable(typeof(SystemData))]
     [ModelReaderWriterBuildable(typeof(UserAssignedIdentity))]
     public partial class AzureResourceManagerDevCenterContext : ModelReaderWriterContext
     {

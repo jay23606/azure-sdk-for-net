@@ -26,22 +26,23 @@ namespace Azure.ResourceManager.DevCenter
         }
 
         /// <summary> Initializes a new instance of <see cref="DevCenterPoolData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> Pool properties. </param>
+        /// <param name="name"> Name of the pool. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DevCenterPoolData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, PoolProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, tags, location)
+        internal DevCenterPoolData(IDictionary<string, string> tags, AzureLocation location, PoolProperties properties, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(tags, location)
         {
             Properties = properties;
+            Name = name;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Pool properties. </summary>
         internal PoolProperties Properties { get; set; }
+
+        /// <summary> Name of the pool. </summary>
+        public string Name { get; }
 
         /// <summary> Indicates if the pool is created from an existing Dev Box Definition or if one is provided directly. </summary>
         public DevCenterPoolDevBoxDefinitionType? DevBoxDefinitionType

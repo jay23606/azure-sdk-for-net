@@ -27,21 +27,19 @@ namespace Azure.ResourceManager.DataBoxEdge
         }
 
         /// <summary> Initializes a new instance of <see cref="DataBoxEdgeDeviceData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The properties of the Data Box Edge/Gateway device. </param>
+        /// <param name="name"> The device name. </param>
         /// <param name="sku"> The SKU type. </param>
         /// <param name="eTag"> The etag for the devices. </param>
         /// <param name="identity"> Msi identity of the resource. </param>
         /// <param name="kind"> The kind of the device. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DataBoxEdgeDeviceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, DataBoxEdgeDeviceProperties properties, DataBoxEdgeSku sku, ETag? eTag, ManagedServiceIdentity identity, DataBoxEdgeDeviceKind? kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, tags, location)
+        internal DataBoxEdgeDeviceData(IDictionary<string, string> tags, AzureLocation location, DataBoxEdgeDeviceProperties properties, string name, DataBoxEdgeSku sku, ETag? eTag, ManagedServiceIdentity identity, DataBoxEdgeDeviceKind? kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(tags, location)
         {
             Properties = properties;
+            Name = name;
             Sku = sku;
             ETag = eTag;
             Identity = identity;
@@ -51,6 +49,9 @@ namespace Azure.ResourceManager.DataBoxEdge
 
         /// <summary> The properties of the Data Box Edge/Gateway device. </summary>
         internal DataBoxEdgeDeviceProperties Properties { get; set; }
+
+        /// <summary> The device name. </summary>
+        public string Name { get; }
 
         /// <summary> The SKU type. </summary>
         public DataBoxEdgeSku Sku { get; set; }

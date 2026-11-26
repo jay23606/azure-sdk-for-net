@@ -376,23 +376,13 @@ namespace Azure.ResourceManager.DataFactory.Models
         }
 
         /// <summary> Trigger resource type. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Properties of the trigger. </param>
+        /// <param name="name"> The trigger name. </param>
         /// <param name="eTag"> "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields."). </param>
         /// <returns> A new <see cref="DataFactory.DataFactoryTriggerData"/> instance for mocking. </returns>
-        public static DataFactoryTriggerData DataFactoryTriggerData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DataFactoryTriggerProperties properties = default, ETag? eTag = default)
+        public static DataFactoryTriggerData DataFactoryTriggerData(DataFactoryTriggerProperties properties = default, string name = default, ETag? eTag = default)
         {
-            return new DataFactoryTriggerData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                eTag,
-                default);
+            return new DataFactoryTriggerData(properties, name, eTag, default);
         }
 
         /// <summary>
@@ -802,23 +792,12 @@ namespace Azure.ResourceManager.DataFactory.Models
         }
 
         /// <summary> A private link resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Core resource properties. </param>
         /// <param name="eTag"> Etag identifies change in the resource. </param>
         /// <returns> A new <see cref="Models.DataFactoryPrivateLinkResource"/> instance for mocking. </returns>
-        public static DataFactoryPrivateLinkResource DataFactoryPrivateLinkResource(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DataFactoryPrivateLinkResourceProperties properties = default, ETag? eTag = default)
+        public static DataFactoryPrivateLinkResource DataFactoryPrivateLinkResource(DataFactoryPrivateLinkResourceProperties properties = default, ETag? eTag = default)
         {
-            return new DataFactoryPrivateLinkResource(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                eTag,
-                default);
+            return new DataFactoryPrivateLinkResource(properties, eTag, default);
         }
 
         /// <summary> Properties of a private link resource. </summary>
@@ -6534,23 +6513,13 @@ namespace Azure.ResourceManager.DataFactory.Models
         }
 
         /// <summary> Integration runtime resource type. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Integration runtime properties. </param>
+        /// <param name="name"> The integration runtime name. </param>
         /// <param name="eTag"> "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields."). </param>
         /// <returns> A new <see cref="DataFactory.DataFactoryIntegrationRuntimeData"/> instance for mocking. </returns>
-        public static DataFactoryIntegrationRuntimeData DataFactoryIntegrationRuntimeData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DataFactoryIntegrationRuntimeProperties properties = default, ETag? eTag = default)
+        public static DataFactoryIntegrationRuntimeData DataFactoryIntegrationRuntimeData(DataFactoryIntegrationRuntimeProperties properties = default, string name = default, ETag? eTag = default)
         {
-            return new DataFactoryIntegrationRuntimeData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                eTag,
-                default);
+            return new DataFactoryIntegrationRuntimeData(properties, name, eTag, default);
         }
 
         /// <summary> Update integration runtime request. </summary>
@@ -6900,49 +6869,25 @@ namespace Azure.ResourceManager.DataFactory.Models
         }
 
         /// <summary> Linked service resource type. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Properties of linked service. </param>
+        /// <param name="name"> The linked service name. </param>
         /// <param name="eTag"> "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields."). </param>
         /// <returns> A new <see cref="DataFactory.DataFactoryLinkedServiceData"/> instance for mocking. </returns>
-        public static DataFactoryLinkedServiceData DataFactoryLinkedServiceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DataFactoryLinkedServiceProperties properties = default, ETag? eTag = default)
+        public static DataFactoryLinkedServiceData DataFactoryLinkedServiceData(DataFactoryLinkedServiceProperties properties = default, string name = default, ETag? eTag = default)
         {
-            return new DataFactoryLinkedServiceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                eTag,
-                default);
+            return new DataFactoryLinkedServiceData(properties, name, eTag, default);
         }
 
         /// <summary> Dataset resource type. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Dataset properties. </param>
+        /// <param name="name"> The dataset name. </param>
         /// <param name="eTag"> "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields."). </param>
         /// <returns> A new <see cref="DataFactory.DataFactoryDatasetData"/> instance for mocking. </returns>
-        public static DataFactoryDatasetData DataFactoryDatasetData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DataFactoryDatasetProperties properties = default, ETag? eTag = default)
+        public static DataFactoryDatasetData DataFactoryDatasetData(DataFactoryDatasetProperties properties = default, string name = default, ETag? eTag = default)
         {
-            return new DataFactoryDatasetData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                eTag,
-                default);
+            return new DataFactoryDatasetData(properties, name, eTag, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="description"> The description of the pipeline. </param>
         /// <param name="activities"> List of activities in pipeline. </param>
         /// <param name="parameters"> List of parameters for pipeline. </param>
@@ -6952,31 +6897,25 @@ namespace Azure.ResourceManager.DataFactory.Models
         /// <param name="runDimensions"> Dimensions emitted by Pipeline. </param>
         /// <param name="folderName"> The name of the folder that this Pipeline is in. </param>
         /// <param name="elapsedTimeMetricDuration"> TimeSpan value, after which an Azure Monitoring Metric is fired. </param>
+        /// <param name="name"> The pipeline name. </param>
         /// <param name="eTag"> "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields."). </param>
         /// <param name="additionalProperties"></param>
         /// <returns> A new <see cref="DataFactory.DataFactoryPipelineData"/> instance for mocking. </returns>
-        public static DataFactoryPipelineData DataFactoryPipelineData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default, IEnumerable<PipelineActivity> activities = default, IDictionary<string, EntityParameterSpecification> parameters = default, IDictionary<string, PipelineVariableSpecification> variables = default, int? concurrency = default, IEnumerable<BinaryData> annotations = default, IDictionary<string, BinaryData> runDimensions = default, string folderName = default, BinaryData elapsedTimeMetricDuration = default, ETag? eTag = default, IDictionary<string, BinaryData> additionalProperties = default)
+        public static DataFactoryPipelineData DataFactoryPipelineData(string description = default, IEnumerable<PipelineActivity> activities = default, IDictionary<string, EntityParameterSpecification> parameters = default, IDictionary<string, PipelineVariableSpecification> variables = default, int? concurrency = default, IEnumerable<BinaryData> annotations = default, IDictionary<string, BinaryData> runDimensions = default, string folderName = default, BinaryData elapsedTimeMetricDuration = default, string name = default, ETag? eTag = default, IDictionary<string, BinaryData> additionalProperties = default)
         {
             additionalProperties ??= new ChangeTrackingDictionary<string, BinaryData>();
 
-            return new DataFactoryPipelineData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                description is null && activities is null && parameters is null && variables is null && concurrency is null && annotations is null && runDimensions is null && folderName is null && elapsedTimeMetricDuration is null ? default : new Pipeline(
-                    description,
-                    (activities ?? new ChangeTrackingList<PipelineActivity>()).ToList(),
-                    parameters ?? new ChangeTrackingDictionary<string, EntityParameterSpecification>(),
-                    variables ?? new ChangeTrackingDictionary<string, PipelineVariableSpecification>(),
-                    concurrency,
-                    (annotations ?? new ChangeTrackingList<BinaryData>()).ToList(),
-                    runDimensions ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                    folderName is null ? default : new PipelineFolder(folderName, default),
-                    elapsedTimeMetricDuration is null ? default : new PipelinePolicy(elapsedTimeMetricDuration is null ? default : new PipelineElapsedTimeMetricPolicy(elapsedTimeMetricDuration, default), default),
-                    default),
-                eTag,
-                additionalProperties ?? new ChangeTrackingDictionary<string, BinaryData>());
+            return new DataFactoryPipelineData(description is null && activities is null && parameters is null && variables is null && concurrency is null && annotations is null && runDimensions is null && folderName is null && elapsedTimeMetricDuration is null ? default : new Pipeline(
+                description,
+                (activities ?? new ChangeTrackingList<PipelineActivity>()).ToList(),
+                parameters ?? new ChangeTrackingDictionary<string, EntityParameterSpecification>(),
+                variables ?? new ChangeTrackingDictionary<string, PipelineVariableSpecification>(),
+                concurrency,
+                (annotations ?? new ChangeTrackingList<BinaryData>()).ToList(),
+                runDimensions ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                folderName is null ? default : new PipelineFolder(folderName, default),
+                elapsedTimeMetricDuration is null ? default : new PipelinePolicy(elapsedTimeMetricDuration is null ? default : new PipelineElapsedTimeMetricPolicy(elapsedTimeMetricDuration, default), default),
+                default), name, eTag, additionalProperties ?? new ChangeTrackingDictionary<string, BinaryData>());
         }
 
         /// <summary>
@@ -14209,43 +14148,23 @@ namespace Azure.ResourceManager.DataFactory.Models
         }
 
         /// <summary> Data flow resource type. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Data flow properties. </param>
+        /// <param name="name"> The data flow name. </param>
         /// <param name="eTag"> "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields."). </param>
         /// <returns> A new <see cref="DataFactory.DataFactoryDataFlowData"/> instance for mocking. </returns>
-        public static DataFactoryDataFlowData DataFactoryDataFlowData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DataFactoryDataFlowProperties properties = default, ETag? eTag = default)
+        public static DataFactoryDataFlowData DataFactoryDataFlowData(DataFactoryDataFlowProperties properties = default, string name = default, ETag? eTag = default)
         {
-            return new DataFactoryDataFlowData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                eTag,
-                default);
+            return new DataFactoryDataFlowData(properties, name, eTag, default);
         }
 
         /// <summary> Managed Virtual Network resource type. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Managed Virtual Network properties. </param>
+        /// <param name="name"> Managed virtual network name. </param>
         /// <param name="eTag"> "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields."). </param>
         /// <returns> A new <see cref="DataFactory.DataFactoryManagedVirtualNetworkData"/> instance for mocking. </returns>
-        public static DataFactoryManagedVirtualNetworkData DataFactoryManagedVirtualNetworkData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DataFactoryManagedVirtualNetworkProperties properties = default, ETag? eTag = default)
+        public static DataFactoryManagedVirtualNetworkData DataFactoryManagedVirtualNetworkData(DataFactoryManagedVirtualNetworkProperties properties = default, string name = default, ETag? eTag = default)
         {
-            return new DataFactoryManagedVirtualNetworkData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                eTag,
-                default);
+            return new DataFactoryManagedVirtualNetworkData(properties, name, eTag, default);
         }
 
         /// <summary> A managed Virtual Network associated with the Azure Data Factory. </summary>
@@ -14261,23 +14180,13 @@ namespace Azure.ResourceManager.DataFactory.Models
         }
 
         /// <summary> Managed private endpoint resource type. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Managed private endpoint properties. </param>
+        /// <param name="name"> Managed private endpoint name. </param>
         /// <param name="eTag"> "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields."). </param>
         /// <returns> A new <see cref="DataFactory.DataFactoryPrivateEndpointData"/> instance for mocking. </returns>
-        public static DataFactoryPrivateEndpointData DataFactoryPrivateEndpointData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DataFactoryPrivateEndpointProperties properties = default, ETag? eTag = default)
+        public static DataFactoryPrivateEndpointData DataFactoryPrivateEndpointData(DataFactoryPrivateEndpointProperties properties = default, string name = default, ETag? eTag = default)
         {
-            return new DataFactoryPrivateEndpointData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                eTag,
-                default);
+            return new DataFactoryPrivateEndpointData(properties, name, eTag, default);
         }
 
         /// <summary> Properties of a managed private endpoint. </summary>
@@ -14315,23 +14224,13 @@ namespace Azure.ResourceManager.DataFactory.Models
         }
 
         /// <summary> Credential resource type. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Properties of credentials. </param>
+        /// <param name="name"> Credential name. </param>
         /// <param name="eTag"> "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields."). </param>
         /// <returns> A new <see cref="DataFactory.DataFactoryServiceCredentialData"/> instance for mocking. </returns>
-        public static DataFactoryServiceCredentialData DataFactoryServiceCredentialData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DataFactoryCredential properties = default, ETag? eTag = default)
+        public static DataFactoryServiceCredentialData DataFactoryServiceCredentialData(DataFactoryCredential properties = default, string name = default, ETag? eTag = default)
         {
-            return new DataFactoryServiceCredentialData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                eTag,
-                default);
+            return new DataFactoryServiceCredentialData(properties, name, eTag, default);
         }
 
         /// <summary>
@@ -14365,23 +14264,13 @@ namespace Azure.ResourceManager.DataFactory.Models
         }
 
         /// <summary> Private Endpoint Connection ARM resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Core resource properties. </param>
+        /// <param name="name"> The private endpoint connection name. </param>
         /// <param name="eTag"> "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields."). </param>
         /// <returns> A new <see cref="DataFactory.DataFactoryPrivateEndpointConnectionData"/> instance for mocking. </returns>
-        public static DataFactoryPrivateEndpointConnectionData DataFactoryPrivateEndpointConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DataFactoryPrivateEndpointConnectionProperties properties = default, ETag? eTag = default)
+        public static DataFactoryPrivateEndpointConnectionData DataFactoryPrivateEndpointConnectionData(DataFactoryPrivateEndpointConnectionProperties properties = default, string name = default, ETag? eTag = default)
         {
-            return new DataFactoryPrivateEndpointConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                eTag,
-                default);
+            return new DataFactoryPrivateEndpointConnectionData(properties, name, eTag, default);
         }
 
         /// <param name="provisioningState"></param>
@@ -14404,23 +14293,12 @@ namespace Azure.ResourceManager.DataFactory.Models
         }
 
         /// <summary> Private Endpoint Connection Approval ARM resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Core resource properties. </param>
         /// <param name="eTag"> Etag identifies change in the resource. </param>
         /// <returns> A new <see cref="Models.DataFactoryPrivateEndpointConnectionCreateOrUpdateContent"/> instance for mocking. </returns>
-        public static DataFactoryPrivateEndpointConnectionCreateOrUpdateContent DataFactoryPrivateEndpointConnectionCreateOrUpdateContent(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, PrivateLinkConnectionApprovalRequest properties = default, ETag? eTag = default)
+        public static DataFactoryPrivateEndpointConnectionCreateOrUpdateContent DataFactoryPrivateEndpointConnectionCreateOrUpdateContent(PrivateLinkConnectionApprovalRequest properties = default, ETag? eTag = default)
         {
-            return new DataFactoryPrivateEndpointConnectionCreateOrUpdateContent(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                eTag,
-                default);
+            return new DataFactoryPrivateEndpointConnectionCreateOrUpdateContent(properties, eTag, default);
         }
 
         /// <param name="privateLinkServiceConnectionState"> The state of a private link connection. </param>
@@ -14432,31 +14310,17 @@ namespace Azure.ResourceManager.DataFactory.Models
         }
 
         /// <summary> Global parameters resource type. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Properties of the global parameter. </param>
+        /// <param name="name"> The global parameter name. </param>
         /// <param name="eTag"> "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields."). </param>
         /// <returns> A new <see cref="DataFactory.DataFactoryGlobalParameterData"/> instance for mocking. </returns>
-        public static DataFactoryGlobalParameterData DataFactoryGlobalParameterData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, DataFactoryGlobalParameterProperties> properties = default, ETag? eTag = default)
+        public static DataFactoryGlobalParameterData DataFactoryGlobalParameterData(IDictionary<string, DataFactoryGlobalParameterProperties> properties = default, string name = default, ETag? eTag = default)
         {
             properties ??= new ChangeTrackingDictionary<string, DataFactoryGlobalParameterProperties>();
 
-            return new DataFactoryGlobalParameterData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties ?? new ChangeTrackingDictionary<string, DataFactoryGlobalParameterProperties>(),
-                eTag,
-                default);
+            return new DataFactoryGlobalParameterData(properties ?? new ChangeTrackingDictionary<string, DataFactoryGlobalParameterProperties>(), name, eTag, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="description"> The description of the change data capture. </param>
         /// <param name="sourceConnectionsInfo"> List of sources connections that can be used as sources in the CDC. </param>
         /// <param name="targetConnectionsInfo"> List of target connections that can be used as sources in the CDC. </param>
@@ -14464,29 +14328,23 @@ namespace Azure.ResourceManager.DataFactory.Models
         /// <param name="allowVnetOverride"> A boolean to determine if the vnet configuration needs to be overwritten. </param>
         /// <param name="status"> Status of the CDC as to if it is running or stopped. </param>
         /// <param name="folderName"> The name of the folder that this CDC is in. </param>
+        /// <param name="name"> The change data capture name. </param>
         /// <param name="eTag"> "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields."). </param>
         /// <param name="additionalProperties"></param>
         /// <returns> A new <see cref="DataFactory.DataFactoryChangeDataCaptureData"/> instance for mocking. </returns>
-        public static DataFactoryChangeDataCaptureData DataFactoryChangeDataCaptureData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default, IEnumerable<MapperSourceConnectionsInfo> sourceConnectionsInfo = default, IEnumerable<MapperTargetConnectionsInfo> targetConnectionsInfo = default, MapperPolicy policy = default, bool? allowVnetOverride = default, string status = default, string folderName = default, ETag? eTag = default, IDictionary<string, BinaryData> additionalProperties = default)
+        public static DataFactoryChangeDataCaptureData DataFactoryChangeDataCaptureData(string description = default, IEnumerable<MapperSourceConnectionsInfo> sourceConnectionsInfo = default, IEnumerable<MapperTargetConnectionsInfo> targetConnectionsInfo = default, MapperPolicy policy = default, bool? allowVnetOverride = default, string status = default, string folderName = default, string name = default, ETag? eTag = default, IDictionary<string, BinaryData> additionalProperties = default)
         {
             additionalProperties ??= new ChangeTrackingDictionary<string, BinaryData>();
 
-            return new DataFactoryChangeDataCaptureData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                folderName is null && description is null && sourceConnectionsInfo is null && targetConnectionsInfo is null && policy is null && allowVnetOverride is null && status is null ? default : new ChangeDataCapture(
-                    folderName is null ? default : new ChangeDataCaptureFolder(folderName, default),
-                    description,
-                    (sourceConnectionsInfo ?? new ChangeTrackingList<MapperSourceConnectionsInfo>()).ToList(),
-                    (targetConnectionsInfo ?? new ChangeTrackingList<MapperTargetConnectionsInfo>()).ToList(),
-                    policy,
-                    allowVnetOverride,
-                    status,
-                    default),
-                eTag,
-                additionalProperties ?? new ChangeTrackingDictionary<string, BinaryData>());
+            return new DataFactoryChangeDataCaptureData(folderName is null && description is null && sourceConnectionsInfo is null && targetConnectionsInfo is null && policy is null && allowVnetOverride is null && status is null ? default : new ChangeDataCapture(
+                folderName is null ? default : new ChangeDataCaptureFolder(folderName, default),
+                description,
+                (sourceConnectionsInfo ?? new ChangeTrackingList<MapperSourceConnectionsInfo>()).ToList(),
+                (targetConnectionsInfo ?? new ChangeTrackingList<MapperTargetConnectionsInfo>()).ToList(),
+                policy,
+                allowVnetOverride,
+                status,
+                default), name, eTag, additionalProperties ?? new ChangeTrackingDictionary<string, BinaryData>());
         }
 
         /// <summary> A object which contains list of tables and connection details for a source connection. </summary>
@@ -14682,11 +14540,212 @@ namespace Azure.ResourceManager.DataFactory.Models
                 additionalProperties ?? new ChangeTrackingDictionary<string, BinaryData>());
         }
 
+        /// <summary> Integration runtime resource type. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The integration runtime name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Integration runtime properties. </param>
+        /// <param name="eTag"> "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields."). </param>
+        /// <returns> A new <see cref="DataFactory.DataFactoryIntegrationRuntimeData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DataFactoryIntegrationRuntimeData DataFactoryIntegrationRuntimeData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DataFactoryIntegrationRuntimeProperties properties, ETag? eTag)
+        {
+            return new DataFactoryIntegrationRuntimeData(properties, name, eTag, default);
+        }
+
+        /// <summary> Linked service resource type. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The linked service name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Properties of linked service. </param>
+        /// <param name="eTag"> "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields."). </param>
+        /// <returns> A new <see cref="DataFactory.DataFactoryLinkedServiceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DataFactoryLinkedServiceData DataFactoryLinkedServiceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DataFactoryLinkedServiceProperties properties, ETag? eTag)
+        {
+            return new DataFactoryLinkedServiceData(properties, name, eTag, default);
+        }
+
+        /// <summary> Dataset resource type. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The dataset name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Dataset properties. </param>
+        /// <param name="eTag"> "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields."). </param>
+        /// <returns> A new <see cref="DataFactory.DataFactoryDatasetData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DataFactoryDatasetData DataFactoryDatasetData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DataFactoryDatasetProperties properties, ETag? eTag)
+        {
+            return new DataFactoryDatasetData(properties, name, eTag, default);
+        }
+
+        /// <summary> Pipeline resource type. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The pipeline name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="description"> The description of the pipeline. </param>
+        /// <param name="activities"> List of activities in pipeline. </param>
+        /// <param name="parameters"> List of parameters for pipeline. </param>
+        /// <param name="variables"> List of variables for pipeline. </param>
+        /// <param name="concurrency"> The max number of concurrent runs for the pipeline. </param>
+        /// <param name="annotations"> List of tags that can be used for describing the Pipeline. </param>
+        /// <param name="runDimensions"> Dimensions emitted by Pipeline. </param>
+        /// <param name="folderName"> The name of the folder that this Pipeline is in. </param>
+        /// <param name="elapsedTimeMetricDuration"> TimeSpan value, after which an Azure Monitoring Metric is fired. </param>
+        /// <param name="eTag"> "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields."). </param>
+        /// <param name="additionalProperties"></param>
+        /// <returns> A new <see cref="DataFactory.DataFactoryPipelineData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DataFactoryPipelineData DataFactoryPipelineData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string description, IEnumerable<PipelineActivity> activities, IDictionary<string, EntityParameterSpecification> parameters, IDictionary<string, PipelineVariableSpecification> variables, int? concurrency, IEnumerable<BinaryData> annotations, IDictionary<string, BinaryData> runDimensions, string folderName, BinaryData elapsedTimeMetricDuration, ETag? eTag, IDictionary<string, BinaryData> additionalProperties)
+        {
+            return new DataFactoryPipelineData(description is null && activities is null && parameters is null && variables is null && concurrency is null && annotations is null && runDimensions is null && folderName is null && elapsedTimeMetricDuration is null ? default : new Pipeline(
+                description,
+                (activities ?? new ChangeTrackingList<PipelineActivity>()).ToList(),
+                parameters ?? new ChangeTrackingDictionary<string, EntityParameterSpecification>(),
+                variables ?? new ChangeTrackingDictionary<string, PipelineVariableSpecification>(),
+                concurrency,
+                (annotations ?? new ChangeTrackingList<BinaryData>()).ToList(),
+                runDimensions ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                folderName is null ? default : new PipelineFolder(folderName, default),
+                elapsedTimeMetricDuration is null ? default : new PipelinePolicy(elapsedTimeMetricDuration is null ? default : new PipelineElapsedTimeMetricPolicy(elapsedTimeMetricDuration, default), default),
+                default), name, eTag, additionalProperties ?? new ChangeTrackingDictionary<string, BinaryData>());
+        }
+
+        /// <summary> Trigger resource type. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The trigger name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Properties of the trigger. </param>
+        /// <param name="eTag"> "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields."). </param>
+        /// <returns> A new <see cref="DataFactory.DataFactoryTriggerData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DataFactoryTriggerData DataFactoryTriggerData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DataFactoryTriggerProperties properties, ETag? eTag)
+        {
+            return new DataFactoryTriggerData(properties, name, eTag, default);
+        }
+
+        /// <summary> Data flow resource type. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The data flow name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Data flow properties. </param>
+        /// <param name="eTag"> "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields."). </param>
+        /// <returns> A new <see cref="DataFactory.DataFactoryDataFlowData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DataFactoryDataFlowData DataFactoryDataFlowData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DataFactoryDataFlowProperties properties, ETag? eTag)
+        {
+            return new DataFactoryDataFlowData(properties, name, eTag, default);
+        }
+
+        /// <summary> Managed Virtual Network resource type. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Managed virtual network name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Managed Virtual Network properties. </param>
+        /// <param name="eTag"> "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields."). </param>
+        /// <returns> A new <see cref="DataFactory.DataFactoryManagedVirtualNetworkData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DataFactoryManagedVirtualNetworkData DataFactoryManagedVirtualNetworkData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DataFactoryManagedVirtualNetworkProperties properties, ETag? eTag)
+        {
+            return new DataFactoryManagedVirtualNetworkData(properties, name, eTag, default);
+        }
+
+        /// <summary> Managed private endpoint resource type. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Managed private endpoint name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Managed private endpoint properties. </param>
+        /// <param name="eTag"> "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields."). </param>
+        /// <returns> A new <see cref="DataFactory.DataFactoryPrivateEndpointData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DataFactoryPrivateEndpointData DataFactoryPrivateEndpointData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DataFactoryPrivateEndpointProperties properties, ETag? eTag)
+        {
+            return new DataFactoryPrivateEndpointData(properties, name, eTag, default);
+        }
+
+        /// <summary> Credential resource type. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Credential name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Properties of credentials. </param>
+        /// <param name="eTag"> "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields."). </param>
+        /// <returns> A new <see cref="DataFactory.DataFactoryServiceCredentialData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DataFactoryServiceCredentialData DataFactoryServiceCredentialData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DataFactoryCredential properties, ETag? eTag)
+        {
+            return new DataFactoryServiceCredentialData(properties, name, eTag, default);
+        }
+
+        /// <summary> Private Endpoint Connection ARM resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The private endpoint connection name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Core resource properties. </param>
+        /// <param name="eTag"> "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields."). </param>
+        /// <returns> A new <see cref="DataFactory.DataFactoryPrivateEndpointConnectionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DataFactoryPrivateEndpointConnectionData DataFactoryPrivateEndpointConnectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DataFactoryPrivateEndpointConnectionProperties properties, ETag? eTag)
+        {
+            return new DataFactoryPrivateEndpointConnectionData(properties, name, eTag, default);
+        }
+
+        /// <summary> Private Endpoint Connection Approval ARM resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Core resource properties. </param>
+        /// <param name="eTag"> Etag identifies change in the resource. </param>
+        /// <returns> A new <see cref="Models.DataFactoryPrivateEndpointConnectionCreateOrUpdateContent"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DataFactoryPrivateEndpointConnectionCreateOrUpdateContent DataFactoryPrivateEndpointConnectionCreateOrUpdateContent(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, PrivateLinkConnectionApprovalRequest properties, ETag? eTag)
+        {
+            return new DataFactoryPrivateEndpointConnectionCreateOrUpdateContent(properties, eTag, default);
+        }
+
+        /// <summary> A private link resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Core resource properties. </param>
+        /// <param name="eTag"> Etag identifies change in the resource. </param>
+        /// <returns> A new <see cref="Models.DataFactoryPrivateLinkResource"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DataFactoryPrivateLinkResource DataFactoryPrivateLinkResource(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DataFactoryPrivateLinkResourceProperties properties, ETag? eTag)
+        {
+            return new DataFactoryPrivateLinkResource(properties, eTag, default);
+        }
+
+        /// <summary> Global parameters resource type. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The global parameter name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Properties of the global parameter. </param>
+        /// <param name="eTag"> "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields."). </param>
+        /// <returns> A new <see cref="DataFactory.DataFactoryGlobalParameterData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DataFactoryGlobalParameterData DataFactoryGlobalParameterData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, DataFactoryGlobalParameterProperties> properties, ETag? eTag)
+        {
+            return new DataFactoryGlobalParameterData(properties ?? new ChangeTrackingDictionary<string, DataFactoryGlobalParameterProperties>(), name, eTag, default);
+        }
+
         /// <summary> Change data capture resource type. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The change data capture name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="folderName"> The name of the folder that this CDC is in. </param>
         /// <param name="description"> The description of the change data capture. </param>
         /// <param name="sourceConnectionsInfo"> List of sources connections that can be used as sources in the CDC. </param>
@@ -14700,22 +14759,15 @@ namespace Azure.ResourceManager.DataFactory.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static DataFactoryChangeDataCaptureData DataFactoryChangeDataCaptureData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string folderName, string description, IEnumerable<MapperSourceConnectionsInfo> sourceConnectionsInfo, IEnumerable<MapperTargetConnectionsInfo> targetConnectionsInfo, MapperPolicy policy, bool? allowVnetOverride, string status, ETag? eTag, IDictionary<string, BinaryData> additionalProperties)
         {
-            return new DataFactoryChangeDataCaptureData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                folderName is null && description is null && sourceConnectionsInfo is null && targetConnectionsInfo is null && policy is null && allowVnetOverride is null && status is null ? default : new ChangeDataCapture(
-                    folderName is null ? default : new ChangeDataCaptureFolder(folderName, default),
-                    description,
-                    (sourceConnectionsInfo ?? new ChangeTrackingList<MapperSourceConnectionsInfo>()).ToList(),
-                    (targetConnectionsInfo ?? new ChangeTrackingList<MapperTargetConnectionsInfo>()).ToList(),
-                    policy,
-                    allowVnetOverride,
-                    status,
-                    default),
-                eTag,
-                additionalProperties ?? new ChangeTrackingDictionary<string, BinaryData>());
+            return new DataFactoryChangeDataCaptureData(folderName is null && description is null && sourceConnectionsInfo is null && targetConnectionsInfo is null && policy is null && allowVnetOverride is null && status is null ? default : new ChangeDataCapture(
+                folderName is null ? default : new ChangeDataCaptureFolder(folderName, default),
+                description,
+                (sourceConnectionsInfo ?? new ChangeTrackingList<MapperSourceConnectionsInfo>()).ToList(),
+                (targetConnectionsInfo ?? new ChangeTrackingList<MapperTargetConnectionsInfo>()).ToList(),
+                policy,
+                allowVnetOverride,
+                status,
+                default), name, eTag, additionalProperties ?? new ChangeTrackingDictionary<string, BinaryData>());
         }
 
         /// <summary> Managed integration runtime, including managed elastic and managed dedicated integration runtimes. </summary>

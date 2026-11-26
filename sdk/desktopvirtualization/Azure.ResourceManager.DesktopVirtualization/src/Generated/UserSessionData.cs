@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.DesktopVirtualization.Models;
 using Azure.ResourceManager.Models;
 
@@ -25,21 +24,23 @@ namespace Azure.ResourceManager.DesktopVirtualization
         }
 
         /// <summary> Initializes a new instance of <see cref="UserSessionData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Detailed properties for UserSession. </param>
+        /// <param name="name"> The name of the user session within the specified session host. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UserSessionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, UserSessionProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal UserSessionData(UserSessionProperties properties, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Detailed properties for UserSession. </summary>
         [WirePath("properties")]
         internal UserSessionProperties Properties { get; set; }
+
+        /// <summary> The name of the user session within the specified session host. </summary>
+        [WirePath("name")]
+        public string Name { get; }
 
         /// <summary> ObjectId of user session. (internal use). </summary>
         [WirePath("properties.objectId")]

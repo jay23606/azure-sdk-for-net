@@ -11,7 +11,6 @@ using System.Linq;
 using Azure;
 using Azure.Core;
 using Azure.ResourceManager.DevHub;
-using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.DevHub.Models
 {
@@ -52,21 +51,12 @@ namespace Azure.ResourceManager.DevHub.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="gitHubOAuthUsername"> user making request. </param>
+        /// <param name="name"></param>
         /// <returns> A new <see cref="DevHub.GitHubOAuthResultData"/> instance for mocking. </returns>
-        public static GitHubOAuthResultData GitHubOAuthResultData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string gitHubOAuthUsername = default)
+        public static GitHubOAuthResultData GitHubOAuthResultData(string gitHubOAuthUsername = default, string name = default)
         {
-            return new GitHubOAuthResultData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                gitHubOAuthUsername is null ? default : new GitHubOAuthProperties(gitHubOAuthUsername, default),
-                default);
+            return new GitHubOAuthResultData(gitHubOAuthUsername is null ? default : new GitHubOAuthProperties(gitHubOAuthUsername, default), name, default);
         }
 
         /// <summary> The response from List GitHubOAuth operation. </summary>
@@ -153,10 +143,6 @@ namespace Azure.ResourceManager.DevHub.Models
             return new DevHubOperationDisplay(provider, resource, operation, description, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="stages"> Gets the Stages. </param>
@@ -172,17 +158,14 @@ namespace Azure.ResourceManager.DevHub.Models
         /// <param name="storageAccountResourceGroup"> Terraform Storage Account Resource Group. </param>
         /// <param name="storageAccountName"> Terraform Storage Account Name. </param>
         /// <param name="storageContainerName"> Terraform Container Name. </param>
+        /// <param name="name"> The name of the IacProfile. </param>
         /// <param name="eTag"> A unique read-only string that changes whenever the resource is updated. </param>
         /// <returns> A new <see cref="DevHub.IacProfileData"/> instance for mocking. </returns>
-        public static IacProfileData IacProfileData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, IEnumerable<DevHubStageInfo> stages = default, IEnumerable<DevHubIacTemplateProperties> templates = default, string repositoryName = default, string repositoryMainBranch = default, string repositoryOwner = default, DevHubAuthorizationStatus? authStatus = default, int? pullNumber = default, DevHubPullRequestStatus? prStatus = default, string branchName = default, string storageAccountSubscription = default, string storageAccountResourceGroup = default, string storageAccountName = default, string storageContainerName = default, ETag? eTag = default)
+        public static IacProfileData IacProfileData(IDictionary<string, string> tags = default, AzureLocation location = default, IEnumerable<DevHubStageInfo> stages = default, IEnumerable<DevHubIacTemplateProperties> templates = default, string repositoryName = default, string repositoryMainBranch = default, string repositoryOwner = default, DevHubAuthorizationStatus? authStatus = default, int? pullNumber = default, DevHubPullRequestStatus? prStatus = default, string branchName = default, string storageAccountSubscription = default, string storageAccountResourceGroup = default, string storageAccountName = default, string storageContainerName = default, string name = default, ETag? eTag = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new IacProfileData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 repositoryName is null && repositoryMainBranch is null && repositoryOwner is null && authStatus is null && pullNumber is null && prStatus is null && branchName is null && storageAccountSubscription is null && storageAccountResourceGroup is null && storageAccountName is null && storageContainerName is null && stages is null && templates is null ? default : new IacProfileProperties(repositoryName is null && repositoryMainBranch is null && repositoryOwner is null && authStatus is null && pullNumber is null && prStatus is null && branchName is null ? default : new IacGitHubProfile(
@@ -194,6 +177,7 @@ namespace Azure.ResourceManager.DevHub.Models
                     prStatus,
                     branchName,
                     default), storageAccountSubscription is null && storageAccountResourceGroup is null && storageAccountName is null && storageContainerName is null ? default : new TerraformProfile(storageAccountSubscription, storageAccountResourceGroup, storageAccountName, storageContainerName, default), (stages ?? new ChangeTrackingList<DevHubStageInfo>()).ToList(), (templates ?? new ChangeTrackingList<DevHubIacTemplateProperties>()).ToList(), default),
+                name,
                 eTag,
                 default);
         }
@@ -302,27 +286,16 @@ namespace Azure.ResourceManager.DevHub.Models
         }
 
         /// <summary> Workflow. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> Properties of a workflow. </param>
+        /// <param name="name"> The name of the workflow resource. </param>
         /// <returns> A new <see cref="DevHub.DevHubWorkflowData"/> instance for mocking. </returns>
-        public static DevHubWorkflowData DevHubWorkflowData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, DevHubWorkflowProperties properties = default)
+        public static DevHubWorkflowData DevHubWorkflowData(IDictionary<string, string> tags = default, AzureLocation location = default, DevHubWorkflowProperties properties = default, string name = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DevHubWorkflowData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                properties,
-                default);
+            return new DevHubWorkflowData(tags ?? new ChangeTrackingDictionary<string, string>(), location, properties, name, default);
         }
 
         /// <summary> Workflow properties. </summary>
@@ -570,39 +543,21 @@ namespace Azure.ResourceManager.DevHub.Models
             return new AdoProviderProfile(repository, armServiceConnection, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="adoOAuthUsername"> user making request. </param>
+        /// <param name="name"></param>
         /// <returns> A new <see cref="DevHub.AdoOAuthResultData"/> instance for mocking. </returns>
-        public static AdoOAuthResultData AdoOAuthResultData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string adoOAuthUsername = default)
+        public static AdoOAuthResultData AdoOAuthResultData(string adoOAuthUsername = default, string name = default)
         {
-            return new AdoOAuthResultData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                adoOAuthUsername is null ? default : new AdoOAuth(adoOAuthUsername, default),
-                default);
+            return new AdoOAuthResultData(adoOAuthUsername is null ? default : new AdoOAuth(adoOAuthUsername, default), name, default);
         }
 
         /// <summary> Template. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Properties of a Template. </param>
+        /// <param name="name"> The name of the Template. </param>
         /// <returns> A new <see cref="DevHub.DevHubTemplateData"/> instance for mocking. </returns>
-        public static DevHubTemplateData DevHubTemplateData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DevHubTemplateProperties properties = default)
+        public static DevHubTemplateData DevHubTemplateData(DevHubTemplateProperties properties = default, string name = default)
         {
-            return new DevHubTemplateData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new DevHubTemplateData(properties, name, default);
         }
 
         /// <summary> Template properties. </summary>
@@ -626,21 +581,12 @@ namespace Azure.ResourceManager.DevHub.Models
         }
 
         /// <summary> VersionedTemplate. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Properties of a VersionedTemplate. </param>
+        /// <param name="name"> The template version. </param>
         /// <returns> A new <see cref="DevHub.DevHubVersionedTemplateData"/> instance for mocking. </returns>
-        public static DevHubVersionedTemplateData DevHubVersionedTemplateData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DevHubVersionedTemplateProperties properties = default)
+        public static DevHubVersionedTemplateData DevHubVersionedTemplateData(DevHubVersionedTemplateProperties properties = default, string name = default)
         {
-            return new DevHubVersionedTemplateData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new DevHubVersionedTemplateData(properties, name, default);
         }
 
         /// <summary> VersionedTemplate properties. </summary>

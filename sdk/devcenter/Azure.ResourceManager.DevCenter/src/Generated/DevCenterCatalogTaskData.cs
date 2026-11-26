@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.DevCenter.Models;
 using Azure.ResourceManager.Models;
 
@@ -25,20 +24,21 @@ namespace Azure.ResourceManager.DevCenter
         }
 
         /// <summary> Initializes a new instance of <see cref="DevCenterCatalogTaskData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Task properties. </param>
+        /// <param name="name"> The name of the Task. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DevCenterCatalogTaskData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, CustomizationTaskProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal DevCenterCatalogTaskData(CustomizationTaskProperties properties, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Task properties. </summary>
         internal CustomizationTaskProperties Properties { get; }
+
+        /// <summary> The name of the Task. </summary>
+        public string Name { get; }
 
         /// <summary> Inputs to the task. </summary>
         public IReadOnlyDictionary<string, DevCenterCustomizationTaskInput> Inputs

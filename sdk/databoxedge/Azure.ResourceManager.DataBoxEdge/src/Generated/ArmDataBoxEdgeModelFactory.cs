@@ -20,21 +20,12 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
     /// <summary> A factory class for creating instances of the models for mocking. </summary>
     public static partial class ArmDataBoxEdgeModelFactory
     {
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="networkAdapters"> The network adapter list on the device. </param>
+        /// <param name="name"></param>
         /// <returns> A new <see cref="DataBoxEdge.DataBoxEdgeDeviceNetworkSettingsData"/> instance for mocking. </returns>
-        public static DataBoxEdgeDeviceNetworkSettingsData DataBoxEdgeDeviceNetworkSettingsData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<DataBoxEdgeNetworkAdapter> networkAdapters = default)
+        public static DataBoxEdgeDeviceNetworkSettingsData DataBoxEdgeDeviceNetworkSettingsData(IEnumerable<DataBoxEdgeNetworkAdapter> networkAdapters = default, string name = default)
         {
-            return new DataBoxEdgeDeviceNetworkSettingsData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                networkAdapters is null ? default : new NetworkSettingsProperties((networkAdapters ?? new ChangeTrackingList<DataBoxEdgeNetworkAdapter>()).ToList(), default),
-                default);
+            return new DataBoxEdgeDeviceNetworkSettingsData(networkAdapters is null ? default : new NetworkSettingsProperties((networkAdapters ?? new ChangeTrackingList<DataBoxEdgeNetworkAdapter>()).ToList(), default), name, default);
         }
 
         /// <summary> Represents the networkAdapter on a device. </summary>
@@ -106,10 +97,6 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
             return new DataBoxEdgeIPv6Config(ipAddress, prefixLength, gateway, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="dataBoxEdgeSystemData"> DataBoxEdge Device Properties. </param>
@@ -131,20 +118,17 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
         /// <param name="kubernetesWorkloadProfile"> Kubernetes Workload Profile. </param>
         /// <param name="edgeSubscription"> Edge Profile Subscription. </param>
         /// <param name="residencyType"> DataResidencyType enum. </param>
+        /// <param name="name"> The device name. </param>
         /// <param name="sku"> The SKU type. </param>
         /// <param name="eTag"> The etag for the devices. </param>
         /// <param name="identity"> Msi identity of the resource. </param>
         /// <param name="kind"> The kind of the device. </param>
         /// <returns> A new <see cref="DataBoxEdge.DataBoxEdgeDeviceData"/> instance for mocking. </returns>
-        public static DataBoxEdgeDeviceData DataBoxEdgeDeviceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, SystemData dataBoxEdgeSystemData = default, DataBoxEdgeDeviceStatus? dataBoxEdgeDeviceStatus = default, string serialNumber = default, string description = default, string modelDescription = default, DataBoxEdgeDeviceType? deviceType = default, string friendlyName = default, string culture = default, string deviceModel = default, string deviceSoftwareVersion = default, long? deviceLocalCapacity = default, string timeZone = default, string deviceHcsVersion = default, IEnumerable<DataBoxEdgeRoleType> configuredRoleTypes = default, int? nodeCount = default, DataBoxEdgeResourceMoveDetails resourceMoveDetails = default, string kubernetesWorkloadProfile = default, EdgeProfileSubscription edgeSubscription = default, DataBoxEdgeDataResidencyType? residencyType = default, DataBoxEdgeSku sku = default, ETag? eTag = default, ManagedServiceIdentity identity = default, DataBoxEdgeDeviceKind? kind = default)
+        public static DataBoxEdgeDeviceData DataBoxEdgeDeviceData(IDictionary<string, string> tags = default, AzureLocation location = default, SystemData dataBoxEdgeSystemData = default, DataBoxEdgeDeviceStatus? dataBoxEdgeDeviceStatus = default, string serialNumber = default, string description = default, string modelDescription = default, DataBoxEdgeDeviceType? deviceType = default, string friendlyName = default, string culture = default, string deviceModel = default, string deviceSoftwareVersion = default, long? deviceLocalCapacity = default, string timeZone = default, string deviceHcsVersion = default, IEnumerable<DataBoxEdgeRoleType> configuredRoleTypes = default, int? nodeCount = default, DataBoxEdgeResourceMoveDetails resourceMoveDetails = default, string kubernetesWorkloadProfile = default, EdgeProfileSubscription edgeSubscription = default, DataBoxEdgeDataResidencyType? residencyType = default, string name = default, DataBoxEdgeSku sku = default, ETag? eTag = default, ManagedServiceIdentity identity = default, DataBoxEdgeDeviceKind? kind = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new DataBoxEdgeDeviceData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 dataBoxEdgeSystemData is null && dataBoxEdgeDeviceStatus is null && serialNumber is null && description is null && modelDescription is null && deviceType is null && friendlyName is null && culture is null && deviceModel is null && deviceSoftwareVersion is null && deviceLocalCapacity is null && timeZone is null && deviceHcsVersion is null && configuredRoleTypes is null && nodeCount is null && resourceMoveDetails is null && edgeSubscription is null && residencyType is null && kubernetesWorkloadProfile is null ? default : new DataBoxEdgeDeviceProperties(
@@ -168,6 +152,7 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
                     residencyType is null ? default : new DataResidency(residencyType, default),
                     kubernetesWorkloadProfile,
                     default),
+                name,
                 sku,
                 eTag,
                 identity,
@@ -258,10 +243,6 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
             return new GenerateCertResult(publicKey, privateKey, expireOn, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="encryptionKeyThumbprint"> The digital signature of encrypted certificate. </param>
         /// <param name="encryptionKey"> The public part of the encryption certificate. Client uses this to encrypt any secret. </param>
         /// <param name="resourceKey"> The Resource ID of the Resource. </param>
@@ -278,31 +259,25 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
         /// <param name="cloudWitnessContainerName"> The Container for cloud witness in the storage account. </param>
         /// <param name="cloudWitnessStorageEndpoint"> The Azure service endpoint of the cloud witness storage account. </param>
         /// <returns> A new <see cref="Models.DataBoxEdgeDeviceExtendedInfo"/> instance for mocking. </returns>
-        public static DataBoxEdgeDeviceExtendedInfo DataBoxEdgeDeviceExtendedInfo(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string encryptionKeyThumbprint = default, string encryptionKey = default, string resourceKey = default, ResourceIdentifier clientSecretStoreId = default, Uri clientSecretStoreUri = default, string channelIntegrityKeyName = default, string channelIntegrityKeyVersion = default, EdgeKeyVaultSyncStatus? keyVaultSyncStatus = default, IReadOnlyDictionary<string, DataBoxEdgeDeviceSecret> deviceSecrets = default, EdgeClusterWitnessType? clusterWitnessType = default, string fileShareWitnessLocation = default, string fileShareWitnessUsername = default, string cloudWitnessStorageAccountName = default, string cloudWitnessContainerName = default, string cloudWitnessStorageEndpoint = default)
+        public static DataBoxEdgeDeviceExtendedInfo DataBoxEdgeDeviceExtendedInfo(string encryptionKeyThumbprint = default, string encryptionKey = default, string resourceKey = default, ResourceIdentifier clientSecretStoreId = default, Uri clientSecretStoreUri = default, string channelIntegrityKeyName = default, string channelIntegrityKeyVersion = default, EdgeKeyVaultSyncStatus? keyVaultSyncStatus = default, IReadOnlyDictionary<string, DataBoxEdgeDeviceSecret> deviceSecrets = default, EdgeClusterWitnessType? clusterWitnessType = default, string fileShareWitnessLocation = default, string fileShareWitnessUsername = default, string cloudWitnessStorageAccountName = default, string cloudWitnessContainerName = default, string cloudWitnessStorageEndpoint = default)
         {
-            return new DataBoxEdgeDeviceExtendedInfo(
-                id,
-                name,
-                resourceType,
-                systemData,
-                encryptionKeyThumbprint is null && encryptionKey is null && resourceKey is null && clientSecretStoreId is null && clientSecretStoreUri is null && channelIntegrityKeyName is null && channelIntegrityKeyVersion is null && keyVaultSyncStatus is null && deviceSecrets is null && clusterWitnessType is null && fileShareWitnessLocation is null && fileShareWitnessUsername is null && cloudWitnessStorageAccountName is null && cloudWitnessContainerName is null && cloudWitnessStorageEndpoint is null ? default : new DataBoxEdgeDeviceExtendedInfoProperties(
-                    encryptionKeyThumbprint,
-                    encryptionKey,
-                    resourceKey,
-                    clientSecretStoreId,
-                    clientSecretStoreUri,
-                    channelIntegrityKeyName,
-                    channelIntegrityKeyVersion,
-                    keyVaultSyncStatus,
-                    deviceSecrets ?? new ChangeTrackingDictionary<string, DataBoxEdgeDeviceSecret>(),
-                    clusterWitnessType,
-                    fileShareWitnessLocation,
-                    fileShareWitnessUsername,
-                    cloudWitnessStorageAccountName,
-                    cloudWitnessContainerName,
-                    cloudWitnessStorageEndpoint,
-                    default),
-                default);
+            return new DataBoxEdgeDeviceExtendedInfo(encryptionKeyThumbprint is null && encryptionKey is null && resourceKey is null && clientSecretStoreId is null && clientSecretStoreUri is null && channelIntegrityKeyName is null && channelIntegrityKeyVersion is null && keyVaultSyncStatus is null && deviceSecrets is null && clusterWitnessType is null && fileShareWitnessLocation is null && fileShareWitnessUsername is null && cloudWitnessStorageAccountName is null && cloudWitnessContainerName is null && cloudWitnessStorageEndpoint is null ? default : new DataBoxEdgeDeviceExtendedInfoProperties(
+                encryptionKeyThumbprint,
+                encryptionKey,
+                resourceKey,
+                clientSecretStoreId,
+                clientSecretStoreUri,
+                channelIntegrityKeyName,
+                channelIntegrityKeyVersion,
+                keyVaultSyncStatus,
+                deviceSecrets ?? new ChangeTrackingDictionary<string, DataBoxEdgeDeviceSecret>(),
+                clusterWitnessType,
+                fileShareWitnessLocation,
+                fileShareWitnessUsername,
+                cloudWitnessStorageAccountName,
+                cloudWitnessContainerName,
+                cloudWitnessStorageEndpoint,
+                default), default);
         }
 
         /// <summary> Holds device secret either as a KeyVault reference or as an encrypted value. </summary>
@@ -324,21 +299,12 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
             return new AsymmetricEncryptedSecret(value, encryptionCertThumbprint, encryptionAlgorithm, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="deviceAdminPassword"> Device administrator password as an encrypted string (encrypted using RSA PKCS #1) is used to sign into the  local web UI of the device. The Actual password should have at least 8 characters that are a combination of  uppercase, lowercase, numeric, and special characters. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="deviceAdminPassword"/> is null. </exception>
         /// <returns> A new <see cref="Models.DataBoxEdgeSecuritySettings"/> instance for mocking. </returns>
-        public static DataBoxEdgeSecuritySettings DataBoxEdgeSecuritySettings(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AsymmetricEncryptedSecret deviceAdminPassword = default)
+        public static DataBoxEdgeSecuritySettings DataBoxEdgeSecuritySettings(AsymmetricEncryptedSecret deviceAdminPassword = default)
         {
-            return new DataBoxEdgeSecuritySettings(
-                id,
-                name,
-                resourceType,
-                systemData,
-                deviceAdminPassword is null ? default : new SecuritySettingsProperties(deviceAdminPassword, default),
-                default);
+            return new DataBoxEdgeSecuritySettings(deviceAdminPassword is null ? default : new SecuritySettingsProperties(deviceAdminPassword, default), default);
         }
 
         /// <summary> The Data Box Edge/Gateway device extended info patch. </summary>
@@ -392,10 +358,6 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="deviceVersionNumber"> The current version of the device in format: 1.2.17312.13.",. </param>
         /// <param name="friendlyDeviceVersionName"> The current version of the device in text format. </param>
         /// <param name="deviceLastScannedOn"> The last time when a scan was done on the device. </param>
@@ -421,42 +383,37 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
         /// <param name="updates"> The list of updates available for install. </param>
         /// <param name="totalUpdateSizeInBytes"> The total size of updates available for download in bytes. </param>
         /// <param name="totalTimeInMinutes"> The total time in Minutes. </param>
+        /// <param name="name"></param>
         /// <returns> A new <see cref="DataBoxEdge.DataBoxEdgeDeviceUpdateSummaryData"/> instance for mocking. </returns>
-        public static DataBoxEdgeDeviceUpdateSummaryData DataBoxEdgeDeviceUpdateSummaryData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string deviceVersionNumber = default, string friendlyDeviceVersionName = default, DateTimeOffset? deviceLastScannedOn = default, DateTimeOffset? lastCompletedScanJobOn = default, DateTimeOffset? lastSuccessfulScanJobOn = default, DateTimeOffset? lastCompletedDownloadJobOn = default, ResourceIdentifier lastCompletedDownloadJobId = default, DataBoxEdgeJobStatus? lastDownloadJobStatus = default, DateTimeOffset? lastSuccessfulInstallJobOn = default, DateTimeOffset? lastCompletedInstallJobOn = default, ResourceIdentifier lastCompletedInstallJobId = default, DataBoxEdgeJobStatus? lastInstallJobStatus = default, int? totalNumberOfUpdatesAvailable = default, int? totalNumberOfUpdatesPendingDownload = default, int? totalNumberOfUpdatesPendingInstall = default, InstallRebootBehavior? rebootBehavior = default, DataBoxEdgeUpdateOperation? ongoingUpdateOperation = default, ResourceIdentifier inProgressDownloadJobId = default, ResourceIdentifier inProgressInstallJobId = default, DateTimeOffset? inProgressDownloadJobStartedOn = default, DateTimeOffset? inProgressInstallJobStartedOn = default, IEnumerable<string> updateTitles = default, IEnumerable<DataBoxEdgeUpdateDetails> updates = default, double? totalUpdateSizeInBytes = default, int? totalTimeInMinutes = default)
+        public static DataBoxEdgeDeviceUpdateSummaryData DataBoxEdgeDeviceUpdateSummaryData(string deviceVersionNumber = default, string friendlyDeviceVersionName = default, DateTimeOffset? deviceLastScannedOn = default, DateTimeOffset? lastCompletedScanJobOn = default, DateTimeOffset? lastSuccessfulScanJobOn = default, DateTimeOffset? lastCompletedDownloadJobOn = default, ResourceIdentifier lastCompletedDownloadJobId = default, DataBoxEdgeJobStatus? lastDownloadJobStatus = default, DateTimeOffset? lastSuccessfulInstallJobOn = default, DateTimeOffset? lastCompletedInstallJobOn = default, ResourceIdentifier lastCompletedInstallJobId = default, DataBoxEdgeJobStatus? lastInstallJobStatus = default, int? totalNumberOfUpdatesAvailable = default, int? totalNumberOfUpdatesPendingDownload = default, int? totalNumberOfUpdatesPendingInstall = default, InstallRebootBehavior? rebootBehavior = default, DataBoxEdgeUpdateOperation? ongoingUpdateOperation = default, ResourceIdentifier inProgressDownloadJobId = default, ResourceIdentifier inProgressInstallJobId = default, DateTimeOffset? inProgressDownloadJobStartedOn = default, DateTimeOffset? inProgressInstallJobStartedOn = default, IEnumerable<string> updateTitles = default, IEnumerable<DataBoxEdgeUpdateDetails> updates = default, double? totalUpdateSizeInBytes = default, int? totalTimeInMinutes = default, string name = default)
         {
-            return new DataBoxEdgeDeviceUpdateSummaryData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                deviceVersionNumber is null && friendlyDeviceVersionName is null && deviceLastScannedOn is null && lastCompletedScanJobOn is null && lastSuccessfulScanJobOn is null && lastCompletedDownloadJobOn is null && lastCompletedDownloadJobId is null && lastDownloadJobStatus is null && lastSuccessfulInstallJobOn is null && lastCompletedInstallJobOn is null && lastCompletedInstallJobId is null && lastInstallJobStatus is null && totalNumberOfUpdatesAvailable is null && totalNumberOfUpdatesPendingDownload is null && totalNumberOfUpdatesPendingInstall is null && rebootBehavior is null && ongoingUpdateOperation is null && inProgressDownloadJobId is null && inProgressInstallJobId is null && inProgressDownloadJobStartedOn is null && inProgressInstallJobStartedOn is null && updateTitles is null && updates is null && totalUpdateSizeInBytes is null && totalTimeInMinutes is null ? default : new UpdateSummaryProperties(
-                    deviceVersionNumber,
-                    friendlyDeviceVersionName,
-                    deviceLastScannedOn,
-                    lastCompletedScanJobOn,
-                    lastSuccessfulScanJobOn,
-                    lastCompletedDownloadJobOn,
-                    lastCompletedDownloadJobId,
-                    lastDownloadJobStatus,
-                    lastSuccessfulInstallJobOn,
-                    lastCompletedInstallJobOn,
-                    lastCompletedInstallJobId,
-                    lastInstallJobStatus,
-                    totalNumberOfUpdatesAvailable,
-                    totalNumberOfUpdatesPendingDownload,
-                    totalNumberOfUpdatesPendingInstall,
-                    rebootBehavior,
-                    ongoingUpdateOperation,
-                    inProgressDownloadJobId,
-                    inProgressInstallJobId,
-                    inProgressDownloadJobStartedOn,
-                    inProgressInstallJobStartedOn,
-                    (updateTitles ?? new ChangeTrackingList<string>()).ToList(),
-                    (updates ?? new ChangeTrackingList<DataBoxEdgeUpdateDetails>()).ToList(),
-                    totalUpdateSizeInBytes,
-                    totalTimeInMinutes,
-                    default),
-                default);
+            return new DataBoxEdgeDeviceUpdateSummaryData(deviceVersionNumber is null && friendlyDeviceVersionName is null && deviceLastScannedOn is null && lastCompletedScanJobOn is null && lastSuccessfulScanJobOn is null && lastCompletedDownloadJobOn is null && lastCompletedDownloadJobId is null && lastDownloadJobStatus is null && lastSuccessfulInstallJobOn is null && lastCompletedInstallJobOn is null && lastCompletedInstallJobId is null && lastInstallJobStatus is null && totalNumberOfUpdatesAvailable is null && totalNumberOfUpdatesPendingDownload is null && totalNumberOfUpdatesPendingInstall is null && rebootBehavior is null && ongoingUpdateOperation is null && inProgressDownloadJobId is null && inProgressInstallJobId is null && inProgressDownloadJobStartedOn is null && inProgressInstallJobStartedOn is null && updateTitles is null && updates is null && totalUpdateSizeInBytes is null && totalTimeInMinutes is null ? default : new UpdateSummaryProperties(
+                deviceVersionNumber,
+                friendlyDeviceVersionName,
+                deviceLastScannedOn,
+                lastCompletedScanJobOn,
+                lastSuccessfulScanJobOn,
+                lastCompletedDownloadJobOn,
+                lastCompletedDownloadJobId,
+                lastDownloadJobStatus,
+                lastSuccessfulInstallJobOn,
+                lastCompletedInstallJobOn,
+                lastCompletedInstallJobId,
+                lastInstallJobStatus,
+                totalNumberOfUpdatesAvailable,
+                totalNumberOfUpdatesPendingDownload,
+                totalNumberOfUpdatesPendingInstall,
+                rebootBehavior,
+                ongoingUpdateOperation,
+                inProgressDownloadJobId,
+                inProgressInstallJobId,
+                inProgressDownloadJobStartedOn,
+                inProgressInstallJobStartedOn,
+                (updateTitles ?? new ChangeTrackingList<string>()).ToList(),
+                (updates ?? new ChangeTrackingList<DataBoxEdgeUpdateDetails>()).ToList(),
+                totalUpdateSizeInBytes,
+                totalTimeInMinutes,
+                default), name, default);
         }
 
         /// <summary> Update Specific attributes. </summary>
@@ -485,10 +442,6 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="title"> Alert title. </param>
         /// <param name="alertType"> Alert type. </param>
         /// <param name="appearedOn"> UTC time when the alert appeared. </param>
@@ -496,24 +449,19 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
         /// <param name="severity"> Severity of the alert. </param>
         /// <param name="errorDetails"> Error details of the alert. </param>
         /// <param name="detailedInformation"> Alert details. </param>
+        /// <param name="name"> The alert name. </param>
         /// <returns> A new <see cref="DataBoxEdge.DataBoxEdgeAlertData"/> instance for mocking. </returns>
-        public static DataBoxEdgeAlertData DataBoxEdgeAlertData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string title = default, string alertType = default, DateTimeOffset? appearedOn = default, string recommendation = default, DataBoxEdgeAlertSeverity? severity = default, DataBoxEdgeAlertErrorDetails errorDetails = default, IReadOnlyDictionary<string, string> detailedInformation = default)
+        public static DataBoxEdgeAlertData DataBoxEdgeAlertData(string title = default, string alertType = default, DateTimeOffset? appearedOn = default, string recommendation = default, DataBoxEdgeAlertSeverity? severity = default, DataBoxEdgeAlertErrorDetails errorDetails = default, IReadOnlyDictionary<string, string> detailedInformation = default, string name = default)
         {
-            return new DataBoxEdgeAlertData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                title is null && alertType is null && appearedOn is null && recommendation is null && severity is null && errorDetails is null && detailedInformation is null ? default : new AlertProperties(
-                    title,
-                    alertType,
-                    appearedOn,
-                    recommendation,
-                    severity,
-                    errorDetails,
-                    detailedInformation ?? new ChangeTrackingDictionary<string, string>(),
-                    default),
-                default);
+            return new DataBoxEdgeAlertData(title is null && alertType is null && appearedOn is null && recommendation is null && severity is null && errorDetails is null && detailedInformation is null ? default : new AlertProperties(
+                title,
+                alertType,
+                appearedOn,
+                recommendation,
+                severity,
+                errorDetails,
+                detailedInformation ?? new ChangeTrackingDictionary<string, string>(),
+                default), name, default);
         }
 
         /// <summary> Error details for the alert. </summary>
@@ -526,21 +474,31 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
             return new DataBoxEdgeAlertErrorDetails(errorCode, errorMessage, occurrences, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="remoteSupportSettingsList"> Remote support settings list according to the RemoteApplicationType. </param>
-        /// <returns> A new <see cref="DataBoxEdge.DiagnosticRemoteSupportSettingData"/> instance for mocking. </returns>
-        public static DiagnosticRemoteSupportSettingData DiagnosticRemoteSupportSettingData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<EdgeRemoteSupportSettings> remoteSupportSettingsList = default)
+        /// <param name="startOn"> The start time of the schedule in UTC. </param>
+        /// <param name="stopOn"> The stop time of the schedule in UTC. </param>
+        /// <param name="rateInMbps"> The bandwidth rate in Mbps. </param>
+        /// <param name="days"> The days of the week when this schedule is applicable. </param>
+        /// <param name="name"> The bandwidth schedule name. </param>
+        /// <returns> A new <see cref="DataBoxEdge.BandwidthScheduleData"/> instance for mocking. </returns>
+        public static BandwidthScheduleData BandwidthScheduleData(TimeSpan startOn, TimeSpan stopOn = default, int rateInMbps = default, IEnumerable<DataBoxEdgeDayOfWeek> days = default, string name = default)
         {
-            return new DiagnosticRemoteSupportSettingData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                remoteSupportSettingsList is null ? default : new DiagnosticRemoteSupportSettingsProperties((remoteSupportSettingsList ?? new ChangeTrackingList<EdgeRemoteSupportSettings>()).ToList(), default),
-                default);
+            return new BandwidthScheduleData(new BandwidthScheduleProperties(startOn, stopOn, rateInMbps, (days ?? new ChangeTrackingList<DataBoxEdgeDayOfWeek>()).ToList(), default), name, default);
+        }
+
+        /// <param name="userConsent"> Proactive diagnostic collection consent flag. </param>
+        /// <param name="name"></param>
+        /// <returns> A new <see cref="DataBoxEdge.DiagnosticProactiveLogCollectionSettingData"/> instance for mocking. </returns>
+        public static DiagnosticProactiveLogCollectionSettingData DiagnosticProactiveLogCollectionSettingData(ProactiveDiagnosticsConsent userConsent, string name = default)
+        {
+            return new DiagnosticProactiveLogCollectionSettingData(new ProactiveLogCollectionSettingsProperties(userConsent, default), name, default);
+        }
+
+        /// <param name="remoteSupportSettingsList"> Remote support settings list according to the RemoteApplicationType. </param>
+        /// <param name="name"></param>
+        /// <returns> A new <see cref="DataBoxEdge.DiagnosticRemoteSupportSettingData"/> instance for mocking. </returns>
+        public static DiagnosticRemoteSupportSettingData DiagnosticRemoteSupportSettingData(IEnumerable<EdgeRemoteSupportSettings> remoteSupportSettingsList = default, string name = default)
+        {
+            return new DiagnosticRemoteSupportSettingData(remoteSupportSettingsList is null ? default : new DiagnosticRemoteSupportSettingsProperties((remoteSupportSettingsList ?? new ChangeTrackingList<EdgeRemoteSupportSettings>()).ToList(), default), name, default);
         }
 
         /// <summary> RemoteApplicationType for which remote support settings is being modified. </summary>
@@ -553,10 +511,6 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
             return new EdgeRemoteSupportSettings(remoteApplicationType, accessLevel, expireOn, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="jobType"> The type of the job. </param>
         /// <param name="currentStage"> Current stage of the update operation. </param>
         /// <param name="downloadProgress"> The download progress. </param>
@@ -565,19 +519,16 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
         /// <param name="errorManifestFile"> Local share/remote container relative path to the error manifest file of the refresh. </param>
         /// <param name="refreshedEntityId"> ARM ID of the entity that was refreshed. </param>
         /// <param name="folder"> If only subfolders need to be refreshed, then the subfolder path inside the share or container. (The path is empty if there are no subfolders.). </param>
+        /// <param name="name"> The job name. </param>
         /// <param name="status"> The current status of the job. </param>
         /// <param name="startOn"> The UTC date and time at which the job started. </param>
         /// <param name="endOn"> The UTC date and time at which the job completed. </param>
         /// <param name="percentComplete"> The percentage of the job that is complete. </param>
         /// <param name="error"> The error details. </param>
         /// <returns> A new <see cref="DataBoxEdge.DataBoxEdgeJobData"/> instance for mocking. </returns>
-        public static DataBoxEdgeJobData DataBoxEdgeJobData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DataBoxEdgeJobType? jobType = default, UpdateOperationStage? currentStage = default, UpdateDownloadProgress downloadProgress = default, UpdateInstallProgress installProgress = default, int? totalRefreshErrors = default, string errorManifestFile = default, ResourceIdentifier refreshedEntityId = default, string folder = default, DataBoxEdgeJobStatus? status = default, DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, int? percentComplete = default, DataBoxEdgeJobErrorDetails error = default)
+        public static DataBoxEdgeJobData DataBoxEdgeJobData(DataBoxEdgeJobType? jobType = default, UpdateOperationStage? currentStage = default, UpdateDownloadProgress downloadProgress = default, UpdateInstallProgress installProgress = default, int? totalRefreshErrors = default, string errorManifestFile = default, ResourceIdentifier refreshedEntityId = default, string folder = default, string name = default, DataBoxEdgeJobStatus? status = default, DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, int? percentComplete = default, DataBoxEdgeJobErrorDetails error = default)
         {
             return new DataBoxEdgeJobData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 jobType is null && currentStage is null && downloadProgress is null && installProgress is null && totalRefreshErrors is null && errorManifestFile is null && refreshedEntityId is null && folder is null ? default : new JobProperties(
                     jobType,
                     currentStage,
@@ -588,6 +539,7 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
                     refreshedEntityId,
                     folder,
                     default),
+                name,
                 status,
                 startOn,
                 endOn,
@@ -650,10 +602,6 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
             return new DataBoxEdgeJobErrorItem((recommendations ?? new ChangeTrackingList<string>()).ToList(), code, message, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="orderId"> It specify the order resource id. </param>
         /// <param name="contactInformation"> The contact details. </param>
         /// <param name="shippingAddress"> The shipping address. </param>
@@ -663,28 +611,22 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
         /// <param name="deliveryTrackingInfo"> Tracking information for the package delivered to the customer whether it has an original or a replacement device. </param>
         /// <param name="returnTrackingInfo"> Tracking information for the package returned from the customer whether it has an original or a replacement device. </param>
         /// <param name="shipmentType"> ShipmentType of the order. </param>
+        /// <param name="name"></param>
         /// <param name="kind"> It specify the order api version. </param>
         /// <returns> A new <see cref="DataBoxEdge.DataBoxEdgeOrderData"/> instance for mocking. </returns>
-        public static DataBoxEdgeOrderData DataBoxEdgeOrderData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string orderId = default, DataBoxEdgeContactDetails contactInformation = default, DataBoxEdgeShippingAddress shippingAddress = default, DataBoxEdgeOrderStatus currentStatus = default, IEnumerable<DataBoxEdgeOrderStatus> orderHistory = default, string serialNumber = default, IEnumerable<DataBoxEdgeTrackingInfo> deliveryTrackingInfo = default, IEnumerable<DataBoxEdgeTrackingInfo> returnTrackingInfo = default, DataBoxEdgeShipmentType? shipmentType = default, string kind = default)
+        public static DataBoxEdgeOrderData DataBoxEdgeOrderData(string orderId = default, DataBoxEdgeContactDetails contactInformation = default, DataBoxEdgeShippingAddress shippingAddress = default, DataBoxEdgeOrderStatus currentStatus = default, IEnumerable<DataBoxEdgeOrderStatus> orderHistory = default, string serialNumber = default, IEnumerable<DataBoxEdgeTrackingInfo> deliveryTrackingInfo = default, IEnumerable<DataBoxEdgeTrackingInfo> returnTrackingInfo = default, DataBoxEdgeShipmentType? shipmentType = default, string name = default, string kind = default)
         {
-            return new DataBoxEdgeOrderData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                orderId is null && contactInformation is null && shippingAddress is null && currentStatus is null && orderHistory is null && serialNumber is null && deliveryTrackingInfo is null && returnTrackingInfo is null && shipmentType is null ? default : new OrderProperties(
-                    orderId,
-                    contactInformation,
-                    shippingAddress,
-                    currentStatus,
-                    (orderHistory ?? new ChangeTrackingList<DataBoxEdgeOrderStatus>()).ToList(),
-                    serialNumber,
-                    (deliveryTrackingInfo ?? new ChangeTrackingList<DataBoxEdgeTrackingInfo>()).ToList(),
-                    (returnTrackingInfo ?? new ChangeTrackingList<DataBoxEdgeTrackingInfo>()).ToList(),
-                    shipmentType,
-                    default),
-                kind,
-                default);
+            return new DataBoxEdgeOrderData(orderId is null && contactInformation is null && shippingAddress is null && currentStatus is null && orderHistory is null && serialNumber is null && deliveryTrackingInfo is null && returnTrackingInfo is null && shipmentType is null ? default : new OrderProperties(
+                orderId,
+                contactInformation,
+                shippingAddress,
+                currentStatus,
+                (orderHistory ?? new ChangeTrackingList<DataBoxEdgeOrderStatus>()).ToList(),
+                serialNumber,
+                (deliveryTrackingInfo ?? new ChangeTrackingList<DataBoxEdgeTrackingInfo>()).ToList(),
+                (returnTrackingInfo ?? new ChangeTrackingList<DataBoxEdgeTrackingInfo>()).ToList(),
+                shipmentType,
+                default), name, kind, default);
         }
 
         /// <summary> Contains all the contact details of the customer. </summary>
@@ -767,47 +709,25 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
         /// Compute role.
         /// Please note this is the base class. The derived classes available for instantiation are: <see cref="Models.CloudEdgeManagementRole"/>, <see cref="Models.EdgeIotRole"/>, <see cref="Models.EdgeKubernetesRole"/>, and <see cref="Models.MecRole"/>.
         /// </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="kind"> Role type. </param>
+        /// <param name="name"> The role name. </param>
         /// <returns> A new <see cref="DataBoxEdge.DataBoxEdgeRoleData"/> instance for mocking. </returns>
-        public static DataBoxEdgeRoleData DataBoxEdgeRoleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string kind = default)
+        public static DataBoxEdgeRoleData DataBoxEdgeRoleData(string kind = default, string name = default)
         {
-            return new DataBoxEdgeRoleData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                kind is null ? default : new DataBoxEdgeRoleType(kind),
-                default);
+            return new DataBoxEdgeRoleData(kind is null ? default : new DataBoxEdgeRoleType(kind), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> The role name. </param>
         /// <param name="localManagementStatus"> Local Edge Management Status. </param>
         /// <param name="roleStatus"> Role status. </param>
         /// <param name="edgeSubscription"> Edge Profile Subscription. </param>
         /// <returns> A new <see cref="Models.CloudEdgeManagementRole"/> instance for mocking. </returns>
-        public static CloudEdgeManagementRole CloudEdgeManagementRole(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DataBoxEdgeRoleStatus? localManagementStatus = default, DataBoxEdgeRoleStatus? roleStatus = default, EdgeProfileSubscription edgeSubscription = default)
+        public static CloudEdgeManagementRole CloudEdgeManagementRole(string name = default, DataBoxEdgeRoleStatus? localManagementStatus = default, DataBoxEdgeRoleStatus? roleStatus = default, EdgeProfileSubscription edgeSubscription = default)
         {
-            return new CloudEdgeManagementRole(
-                id,
-                name,
-                resourceType,
-                systemData,
-                DataBoxEdgeRoleType.CloudEdgeManagement,
-                default,
-                localManagementStatus is null && edgeSubscription is null && roleStatus is null ? default : new CloudEdgeManagementRoleProperties(localManagementStatus, edgeSubscription is null ? default : new EdgeProfile(edgeSubscription, default), roleStatus, default));
+            return new CloudEdgeManagementRole(DataBoxEdgeRoleType.CloudEdgeManagement, name, default, localManagementStatus is null && edgeSubscription is null && roleStatus is null ? default : new CloudEdgeManagementRoleProperties(localManagementStatus, edgeSubscription is null ? default : new EdgeProfile(edgeSubscription, default), roleStatus, default));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> The role name. </param>
         /// <param name="hostPlatform"> Host OS supported by the IoT role. </param>
         /// <param name="iotDeviceDetails"> IoT device metadata to which data box edge device needs to be connected. </param>
         /// <param name="iotEdgeDeviceDetails"> IoT edge device to which the IoT role needs to be configured. </param>
@@ -817,25 +737,18 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
         /// <param name="computeResource"> Resource allocation. </param>
         /// <param name="roleStatus"> Role status. </param>
         /// <returns> A new <see cref="Models.EdgeIotRole"/> instance for mocking. </returns>
-        public static EdgeIotRole EdgeIotRole(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DataBoxEdgeOSPlatformType? hostPlatform = default, EdgeIotDeviceInfo iotDeviceDetails = default, EdgeIotDeviceInfo iotEdgeDeviceDetails = default, IEnumerable<DataBoxEdgeMountPointMap> shareMappings = default, IotEdgeAgentInfo iotEdgeAgentInfo = default, HostPlatformType? hostPlatformType = default, EdgeComputeResourceInfo computeResource = default, DataBoxEdgeRoleStatus? roleStatus = default)
+        public static EdgeIotRole EdgeIotRole(string name = default, DataBoxEdgeOSPlatformType? hostPlatform = default, EdgeIotDeviceInfo iotDeviceDetails = default, EdgeIotDeviceInfo iotEdgeDeviceDetails = default, IEnumerable<DataBoxEdgeMountPointMap> shareMappings = default, IotEdgeAgentInfo iotEdgeAgentInfo = default, HostPlatformType? hostPlatformType = default, EdgeComputeResourceInfo computeResource = default, DataBoxEdgeRoleStatus? roleStatus = default)
         {
-            return new EdgeIotRole(
-                id,
-                name,
-                resourceType,
-                systemData,
-                DataBoxEdgeRoleType.IoT,
-                default,
-                hostPlatform is null && iotDeviceDetails is null && iotEdgeDeviceDetails is null && shareMappings is null && iotEdgeAgentInfo is null && hostPlatformType is null && computeResource is null && roleStatus is null ? default : new IoTRoleProperties(
-                    hostPlatform,
-                    iotDeviceDetails,
-                    iotEdgeDeviceDetails,
-                    (shareMappings ?? new ChangeTrackingList<DataBoxEdgeMountPointMap>()).ToList(),
-                    iotEdgeAgentInfo,
-                    hostPlatformType,
-                    computeResource,
-                    roleStatus,
-                    default));
+            return new EdgeIotRole(DataBoxEdgeRoleType.IoT, name, default, hostPlatform is null && iotDeviceDetails is null && iotEdgeDeviceDetails is null && shareMappings is null && iotEdgeAgentInfo is null && hostPlatformType is null && computeResource is null && roleStatus is null ? default : new IoTRoleProperties(
+                hostPlatform,
+                iotDeviceDetails,
+                iotEdgeDeviceDetails,
+                (shareMappings ?? new ChangeTrackingList<DataBoxEdgeMountPointMap>()).ToList(),
+                iotEdgeAgentInfo,
+                hostPlatformType,
+                computeResource,
+                roleStatus,
+                default));
         }
 
         /// <param name="deviceId"> ID of the IoT device/edge device. </param>
@@ -895,10 +808,7 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
             return new EdgeComputeResourceInfo(processorCount, memoryInGB, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> The role name. </param>
         /// <param name="hostPlatform"> Host OS supported by the Kubernetes role. </param>
         /// <param name="provisioningState"> State of Kubernetes deployment. </param>
         /// <param name="hostPlatformType"> Platform where the runtime is hosted. </param>
@@ -906,23 +816,16 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
         /// <param name="kubernetesRoleResources"> Kubernetes role resources. </param>
         /// <param name="roleStatus"> Role status. </param>
         /// <returns> A new <see cref="Models.EdgeKubernetesRole"/> instance for mocking. </returns>
-        public static EdgeKubernetesRole EdgeKubernetesRole(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DataBoxEdgeOSPlatformType? hostPlatform = default, EdgeKubernetesState? provisioningState = default, HostPlatformType? hostPlatformType = default, EdgeKubernetesClusterInfo kubernetesClusterInfo = default, EdgeKubernetesRoleResources kubernetesRoleResources = default, DataBoxEdgeRoleStatus? roleStatus = default)
+        public static EdgeKubernetesRole EdgeKubernetesRole(string name = default, DataBoxEdgeOSPlatformType? hostPlatform = default, EdgeKubernetesState? provisioningState = default, HostPlatformType? hostPlatformType = default, EdgeKubernetesClusterInfo kubernetesClusterInfo = default, EdgeKubernetesRoleResources kubernetesRoleResources = default, DataBoxEdgeRoleStatus? roleStatus = default)
         {
-            return new EdgeKubernetesRole(
-                id,
-                name,
-                resourceType,
-                systemData,
-                DataBoxEdgeRoleType.Kubernetes,
-                default,
-                hostPlatform is null && provisioningState is null && hostPlatformType is null && kubernetesClusterInfo is null && kubernetesRoleResources is null && roleStatus is null ? default : new KubernetesRoleProperties(
-                    hostPlatform,
-                    provisioningState,
-                    hostPlatformType,
-                    kubernetesClusterInfo,
-                    kubernetesRoleResources,
-                    roleStatus,
-                    default));
+            return new EdgeKubernetesRole(DataBoxEdgeRoleType.Kubernetes, name, default, hostPlatform is null && provisioningState is null && hostPlatformType is null && kubernetesClusterInfo is null && kubernetesRoleResources is null && roleStatus is null ? default : new KubernetesRoleProperties(
+                hostPlatform,
+                provisioningState,
+                hostPlatformType,
+                kubernetesClusterInfo,
+                kubernetesRoleResources,
+                roleStatus,
+                default));
         }
 
         /// <summary> Kubernetes cluster configuration. </summary>
@@ -1041,52 +944,54 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
             return new DataBoxEdgeLoadBalancerConfig(loadBalancerConfigType, version, (ipRange ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> The role name. </param>
         /// <param name="connectionString"> Activation key of the MEC. </param>
         /// <param name="controllerEndpoint"> Controller Endpoint. </param>
         /// <param name="resourceUniqueId"> Unique Id of the Resource. </param>
         /// <param name="roleStatus"> Role status. </param>
         /// <returns> A new <see cref="Models.MecRole"/> instance for mocking. </returns>
-        public static MecRole MecRole(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AsymmetricEncryptedSecret connectionString = default, string controllerEndpoint = default, string resourceUniqueId = default, DataBoxEdgeRoleStatus? roleStatus = default)
+        public static MecRole MecRole(string name = default, AsymmetricEncryptedSecret connectionString = default, string controllerEndpoint = default, string resourceUniqueId = default, DataBoxEdgeRoleStatus? roleStatus = default)
         {
-            return new MecRole(
-                id,
-                name,
-                resourceType,
-                systemData,
-                DataBoxEdgeRoleType.Mec,
-                default,
-                connectionString is null && controllerEndpoint is null && resourceUniqueId is null && roleStatus is null ? default : new MECRoleProperties(connectionString, controllerEndpoint, resourceUniqueId, roleStatus, default));
+            return new MecRole(DataBoxEdgeRoleType.Mec, name, default, connectionString is null && controllerEndpoint is null && resourceUniqueId is null && roleStatus is null ? default : new MECRoleProperties(connectionString, controllerEndpoint, resourceUniqueId, roleStatus, default));
         }
 
         /// <summary>
         /// Role Addon
         /// Please note this is the base class. The derived classes available for instantiation are: <see cref="Models.EdgeArcAddon"/> and <see cref="Models.EdgeIotAddon"/>.
         /// </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="kind"> Addon type. </param>
+        /// <param name="name"> The addon name. </param>
         /// <returns> A new <see cref="DataBoxEdge.DataBoxEdgeRoleAddonData"/> instance for mocking. </returns>
-        public static DataBoxEdgeRoleAddonData DataBoxEdgeRoleAddonData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string kind = default)
+        public static DataBoxEdgeRoleAddonData DataBoxEdgeRoleAddonData(string kind = default, string name = default)
         {
-            return new DataBoxEdgeRoleAddonData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                kind is null ? default : new AddonType(kind),
-                default);
+            return new DataBoxEdgeRoleAddonData(kind is null ? default : new AddonType(kind), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> The addon name. </param>
+        /// <param name="subscriptionId"> Arc resource subscription Id. </param>
+        /// <param name="resourceGroupName"> Arc resource group name. </param>
+        /// <param name="resourceName"> Arc resource Name. </param>
+        /// <param name="resourceLocation"> Arc resource location. </param>
+        /// <param name="version"> Arc resource version. </param>
+        /// <param name="hostPlatform"> Host OS supported by the Arc addon. </param>
+        /// <param name="hostPlatformType"> Platform where the runtime is hosted. </param>
+        /// <param name="provisioningState"> Addon Provisioning State. </param>
+        /// <returns> A new <see cref="Models.EdgeArcAddon"/> instance for mocking. </returns>
+        public static EdgeArcAddon EdgeArcAddon(string name, string subscriptionId, string resourceGroupName, string resourceName = default, AzureLocation resourceLocation = default, string version = default, DataBoxEdgeOSPlatformType? hostPlatform = default, HostPlatformType? hostPlatformType = default, DataBoxEdgeRoleAddonProvisioningState? provisioningState = default)
+        {
+            return new EdgeArcAddon(AddonType.ArcForKubernetes, name, default, new ArcAddonProperties(
+                subscriptionId,
+                resourceGroupName,
+                resourceName,
+                resourceLocation,
+                version,
+                hostPlatform,
+                hostPlatformType,
+                provisioningState,
+                default));
+        }
+
+        /// <param name="name"> The addon name. </param>
         /// <param name="iotDeviceDetails"> IoT device metadata to which appliance needs to be connected. </param>
         /// <param name="iotEdgeDeviceDetails"> IoT edge device to which the IoT Addon needs to be configured. </param>
         /// <param name="version"> Version of IoT running on the appliance. </param>
@@ -1094,23 +999,44 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
         /// <param name="hostPlatformType"> Platform where the runtime is hosted. </param>
         /// <param name="provisioningState"> Addon Provisioning State. </param>
         /// <returns> A new <see cref="Models.EdgeIotAddon"/> instance for mocking. </returns>
-        public static EdgeIotAddon EdgeIotAddon(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, EdgeIotDeviceInfo iotDeviceDetails = default, EdgeIotDeviceInfo iotEdgeDeviceDetails = default, string version = default, DataBoxEdgeOSPlatformType? hostPlatform = default, HostPlatformType? hostPlatformType = default, DataBoxEdgeRoleAddonProvisioningState? provisioningState = default)
+        public static EdgeIotAddon EdgeIotAddon(string name = default, EdgeIotDeviceInfo iotDeviceDetails = default, EdgeIotDeviceInfo iotEdgeDeviceDetails = default, string version = default, DataBoxEdgeOSPlatformType? hostPlatform = default, HostPlatformType? hostPlatformType = default, DataBoxEdgeRoleAddonProvisioningState? provisioningState = default)
         {
-            return new EdgeIotAddon(
-                id,
-                name,
-                resourceType,
-                systemData,
-                AddonType.IotEdge,
-                default,
-                iotDeviceDetails is null && iotEdgeDeviceDetails is null && version is null && hostPlatform is null && hostPlatformType is null && provisioningState is null ? default : new IoTAddonProperties(
-                    iotDeviceDetails,
-                    iotEdgeDeviceDetails,
-                    version,
-                    hostPlatform,
-                    hostPlatformType,
-                    provisioningState,
-                    default));
+            return new EdgeIotAddon(AddonType.IotEdge, name, default, iotDeviceDetails is null && iotEdgeDeviceDetails is null && version is null && hostPlatform is null && hostPlatformType is null && provisioningState is null ? default : new IoTAddonProperties(
+                iotDeviceDetails,
+                iotEdgeDeviceDetails,
+                version,
+                hostPlatform,
+                hostPlatformType,
+                provisioningState,
+                default));
+        }
+
+        /// <param name="description"> Description for the share. </param>
+        /// <param name="shareStatus"> Current status of the share. </param>
+        /// <param name="monitoringStatus"> Current monitoring status of the share. </param>
+        /// <param name="azureContainerInfo"> Azure container mapping for the share. </param>
+        /// <param name="accessProtocol"> Access protocol to be used by the share. </param>
+        /// <param name="userAccessRights"> Mapping of users and corresponding access rights on the share (required for SMB protocol). </param>
+        /// <param name="clientAccessRights"> List of IP addresses and corresponding access rights on the share(required for NFS protocol). </param>
+        /// <param name="refreshDetails"> Details of the refresh job on this share. </param>
+        /// <param name="shareMappings"> Share mount point to the role. </param>
+        /// <param name="dataPolicy"> Data policy of the share. </param>
+        /// <param name="name"> The share name. </param>
+        /// <returns> A new <see cref="DataBoxEdge.DataBoxEdgeShareData"/> instance for mocking. </returns>
+        public static DataBoxEdgeShareData DataBoxEdgeShareData(string description, ShareStatus shareStatus, DataBoxEdgeShareMonitoringStatus monitoringStatus = default, DataBoxEdgeStorageContainerInfo azureContainerInfo = default, ShareAccessProtocol accessProtocol = default, IEnumerable<UserAccessRight> userAccessRights = default, IEnumerable<ClientAccessRight> clientAccessRights = default, DataBoxEdgeRefreshDetails refreshDetails = default, IEnumerable<DataBoxEdgeMountPointMap> shareMappings = default, DataBoxEdgeDataPolicy? dataPolicy = default, string name = default)
+        {
+            return new DataBoxEdgeShareData(new ShareProperties(
+                description,
+                shareStatus,
+                monitoringStatus,
+                azureContainerInfo,
+                accessProtocol,
+                (userAccessRights ?? new ChangeTrackingList<UserAccessRight>()).ToList(),
+                (clientAccessRights ?? new ChangeTrackingList<ClientAccessRight>()).ToList(),
+                refreshDetails,
+                (shareMappings ?? new ChangeTrackingList<DataBoxEdgeMountPointMap>()).ToList(),
+                dataPolicy,
+                default), name, default);
         }
 
         /// <summary> Azure container mapping of the endpoint. </summary>
@@ -1152,45 +1078,81 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
             return new DataBoxEdgeRefreshDetails(inProgressRefreshJobId, lastCompletedRefreshJobTimeInUtc, errorManifestFile, lastJob, default);
         }
 
+        /// <param name="alias"> Alias for the storage account. </param>
+        /// <param name="userName"> Username for the storage account. </param>
+        /// <param name="accountKey"> Encrypted storage key. </param>
+        /// <param name="connectionString"> Connection string for the storage account. Use this string if username and account key are not specified. </param>
+        /// <param name="sslStatus"> Signifies whether SSL needs to be enabled or not. </param>
+        /// <param name="blobDomainName"> Blob end point for private clouds. </param>
+        /// <param name="accountType"> Type of storage accessed on the storage account. </param>
+        /// <param name="storageAccountId"> Id of the storage account. </param>
+        /// <param name="name"> The storage account credential name. </param>
+        /// <returns> A new <see cref="DataBoxEdge.DataBoxEdgeStorageAccountCredentialData"/> instance for mocking. </returns>
+        public static DataBoxEdgeStorageAccountCredentialData DataBoxEdgeStorageAccountCredentialData(string @alias, string userName, AsymmetricEncryptedSecret accountKey, string connectionString = default, DataBoxEdgeStorageAccountSslStatus sslStatus = default, string blobDomainName = default, DataBoxEdgeStorageAccountType accountType = default, ResourceIdentifier storageAccountId = default, string name = default)
+        {
+            return new DataBoxEdgeStorageAccountCredentialData(new StorageAccountCredentialProperties(
+                @alias,
+                userName,
+                accountKey,
+                connectionString,
+                sslStatus,
+                blobDomainName,
+                accountType,
+                storageAccountId,
+                default), name, default);
+        }
+
+        /// <param name="description"> Description for the storage Account. </param>
+        /// <param name="storageAccountStatus"> Current status of the storage account. </param>
+        /// <param name="dataPolicy"> Data policy of the storage Account. </param>
+        /// <param name="storageAccountCredentialId"> Storage Account Credential Id. </param>
+        /// <param name="blobEndpoint"> BlobEndpoint of Storage Account. </param>
+        /// <param name="containerCount"> The Container Count. Present only for Storage Accounts with DataPolicy set to Cloud. </param>
+        /// <param name="name"> The storage account name. </param>
+        /// <returns> A new <see cref="DataBoxEdge.DataBoxEdgeStorageAccountData"/> instance for mocking. </returns>
+        public static DataBoxEdgeStorageAccountData DataBoxEdgeStorageAccountData(string description, DataBoxEdgeStorageAccountStatus? storageAccountStatus, DataBoxEdgeDataPolicy dataPolicy, ResourceIdentifier storageAccountCredentialId = default, string blobEndpoint = default, int? containerCount = default, string name = default)
+        {
+            return new DataBoxEdgeStorageAccountData(new StorageAccountProperties(
+                description,
+                storageAccountStatus,
+                dataPolicy,
+                storageAccountCredentialId,
+                blobEndpoint,
+                containerCount,
+                default), name, default);
+        }
+
+        /// <param name="containerStatus"> Current status of the container. </param>
+        /// <param name="dataFormat"> DataFormat for Container. </param>
+        /// <param name="refreshDetails"> Details of the refresh job on this container. </param>
+        /// <param name="createdOn"> The UTC time when container got created. </param>
+        /// <param name="name"> The container Name. </param>
+        /// <returns> A new <see cref="DataBoxEdge.DataBoxEdgeStorageContainerData"/> instance for mocking. </returns>
+        public static DataBoxEdgeStorageContainerData DataBoxEdgeStorageContainerData(DataBoxEdgeStorageContainerStatus? containerStatus, DataBoxEdgeStorageContainerDataFormat dataFormat, DataBoxEdgeRefreshDetails refreshDetails = default, DateTimeOffset? createdOn = default, string name = default)
+        {
+            return new DataBoxEdgeStorageContainerData(new ContainerProperties(containerStatus, dataFormat, refreshDetails, createdOn, default), name, default);
+        }
+
         /// <summary>
         /// Trigger details.
         /// Please note this is the base class. The derived classes available for instantiation are: <see cref="Models.EdgeFileEventTrigger"/> and <see cref="Models.PeriodicTimerEventTrigger"/>.
         /// </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="kind"> Trigger Kind. </param>
+        /// <param name="name"> The trigger name. </param>
         /// <returns> A new <see cref="DataBoxEdge.DataBoxEdgeTriggerData"/> instance for mocking. </returns>
-        public static DataBoxEdgeTriggerData DataBoxEdgeTriggerData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string kind = default)
+        public static DataBoxEdgeTriggerData DataBoxEdgeTriggerData(string kind = default, string name = default)
         {
-            return new DataBoxEdgeTriggerData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                kind is null ? default : new TriggerEventType(kind),
-                default);
+            return new DataBoxEdgeTriggerData(kind is null ? default : new TriggerEventType(kind), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> The trigger name. </param>
         /// <param name="customContextTag"> A custom context tag typically used to correlate the trigger against its usage. For example, if a periodic timer trigger is intended for certain specific IoT modules in the device, the tag can be the name or the image URL of the module. </param>
         /// <param name="sourceInfoShareId"> File share ID. </param>
         /// <param name="sinkInfoRoleId"> Compute role ID. </param>
         /// <returns> A new <see cref="Models.EdgeFileEventTrigger"/> instance for mocking. </returns>
-        public static EdgeFileEventTrigger EdgeFileEventTrigger(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string customContextTag = default, ResourceIdentifier sourceInfoShareId = default, ResourceIdentifier sinkInfoRoleId = default)
+        public static EdgeFileEventTrigger EdgeFileEventTrigger(string name = default, string customContextTag = default, ResourceIdentifier sourceInfoShareId = default, ResourceIdentifier sinkInfoRoleId = default)
         {
-            return new EdgeFileEventTrigger(
-                id,
-                name,
-                resourceType,
-                systemData,
-                TriggerEventType.FileEvent,
-                default,
-                sourceInfoShareId is null && sinkInfoRoleId is null && customContextTag is null ? default : new FileTriggerProperties(new EdgeFileSourceInfo(sourceInfoShareId, default), new DataBoxEdgeRoleSinkInfo(sinkInfoRoleId, default), customContextTag, default));
+            return new EdgeFileEventTrigger(TriggerEventType.FileEvent, name, default, sourceInfoShareId is null && sinkInfoRoleId is null && customContextTag is null ? default : new FileTriggerProperties(new EdgeFileSourceInfo(sourceInfoShareId, default), new DataBoxEdgeRoleSinkInfo(sinkInfoRoleId, default), customContextTag, default));
         }
 
         /// <summary> File source details. </summary>
@@ -1209,24 +1171,14 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
             return new DataBoxEdgeRoleSinkInfo(roleId, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> The trigger name. </param>
         /// <param name="sourceInfo"> Periodic timer details. </param>
         /// <param name="customContextTag"> A custom context tag typically used to correlate the trigger against its usage. For example, if a periodic timer trigger is intended for certain specific IoT modules in the device, the tag can be the name or the image URL of the module. </param>
         /// <param name="sinkInfoRoleId"> Compute role ID. </param>
         /// <returns> A new <see cref="Models.PeriodicTimerEventTrigger"/> instance for mocking. </returns>
-        public static PeriodicTimerEventTrigger PeriodicTimerEventTrigger(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, PeriodicTimerSourceInfo sourceInfo = default, string customContextTag = default, ResourceIdentifier sinkInfoRoleId = default)
+        public static PeriodicTimerEventTrigger PeriodicTimerEventTrigger(string name = default, PeriodicTimerSourceInfo sourceInfo = default, string customContextTag = default, ResourceIdentifier sinkInfoRoleId = default)
         {
-            return new PeriodicTimerEventTrigger(
-                id,
-                name,
-                resourceType,
-                systemData,
-                TriggerEventType.PeriodicTimerEvent,
-                default,
-                sourceInfo is null && sinkInfoRoleId is null && customContextTag is null ? default : new PeriodicTimerProperties(sourceInfo, new DataBoxEdgeRoleSinkInfo(sinkInfoRoleId, default), customContextTag, default));
+            return new PeriodicTimerEventTrigger(TriggerEventType.PeriodicTimerEvent, name, default, sourceInfo is null && sinkInfoRoleId is null && customContextTag is null ? default : new PeriodicTimerProperties(sourceInfo, new DataBoxEdgeRoleSinkInfo(sinkInfoRoleId, default), customContextTag, default));
         }
 
         /// <summary> Periodic timer event source. </summary>
@@ -1237,6 +1189,16 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
         public static PeriodicTimerSourceInfo PeriodicTimerSourceInfo(DateTimeOffset startOn = default, string schedule = default, string topic = default)
         {
             return new PeriodicTimerSourceInfo(startOn, schedule, topic, default);
+        }
+
+        /// <param name="encryptedPassword"> The password details. </param>
+        /// <param name="shareAccessRights"> List of shares that the user has rights on. This field should not be specified during user creation. </param>
+        /// <param name="userType"> Type of the user. </param>
+        /// <param name="name"> The user name. </param>
+        /// <returns> A new <see cref="DataBoxEdge.DataBoxEdgeUserData"/> instance for mocking. </returns>
+        public static DataBoxEdgeUserData DataBoxEdgeUserData(AsymmetricEncryptedSecret encryptedPassword, IEnumerable<ShareAccessRight> shareAccessRights, DataBoxEdgeUserType userType, string name = default)
+        {
+            return new DataBoxEdgeUserData(new UserProperties(encryptedPassword, (shareAccessRights ?? new ChangeTrackingList<ShareAccessRight>()).ToList(), userType, default), name, default);
         }
 
         /// <summary> Specifies the mapping between this particular user and the type of access he has on shares on this device. </summary>
@@ -1323,24 +1285,15 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="timeStamp"> Timestamp of request in UTC. </param>
         /// <param name="clusterStorageCapacityInfo"> Cluster capacity data for storage resources (CSV). </param>
         /// <param name="clusterComputeCapacityInfo"> Cluster capacity data for compute resources (Memory and GPU). </param>
         /// <param name="nodeCapacityInfos"> The dictionary of individual node names and node capacities in the cluster. </param>
+        /// <param name="name"></param>
         /// <returns> A new <see cref="DataBoxEdge.DataBoxEdgeDeviceCapacityInfoData"/> instance for mocking. </returns>
-        public static DataBoxEdgeDeviceCapacityInfoData DataBoxEdgeDeviceCapacityInfoData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DateTimeOffset? timeStamp = default, EdgeClusterStorageViewInfo clusterStorageCapacityInfo = default, EdgeClusterCapacityViewInfo clusterComputeCapacityInfo = default, IDictionary<string, HostCapacity> nodeCapacityInfos = default)
+        public static DataBoxEdgeDeviceCapacityInfoData DataBoxEdgeDeviceCapacityInfoData(DateTimeOffset? timeStamp = default, EdgeClusterStorageViewInfo clusterStorageCapacityInfo = default, EdgeClusterCapacityViewInfo clusterComputeCapacityInfo = default, IDictionary<string, HostCapacity> nodeCapacityInfos = default, string name = default)
         {
-            return new DataBoxEdgeDeviceCapacityInfoData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                timeStamp is null && clusterStorageCapacityInfo is null && clusterComputeCapacityInfo is null && nodeCapacityInfos is null ? default : new DeviceCapacityInfoProperties(timeStamp, clusterStorageCapacityInfo, clusterComputeCapacityInfo, nodeCapacityInfos ?? new ChangeTrackingDictionary<string, HostCapacity>(), default),
-                default);
+            return new DataBoxEdgeDeviceCapacityInfoData(timeStamp is null && clusterStorageCapacityInfo is null && clusterComputeCapacityInfo is null && nodeCapacityInfos is null ? default : new DeviceCapacityInfoProperties(timeStamp, clusterStorageCapacityInfo, clusterComputeCapacityInfo, nodeCapacityInfos ?? new ChangeTrackingDictionary<string, HostCapacity>(), default), name, default);
         }
 
         /// <summary> Cluster Storage Data. </summary>
@@ -1472,21 +1425,12 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="metricConfigurations"> The metrics configuration details. </param>
+        /// <param name="name"></param>
         /// <returns> A new <see cref="DataBoxEdge.MonitoringMetricConfigurationData"/> instance for mocking. </returns>
-        public static MonitoringMetricConfigurationData MonitoringMetricConfigurationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<DataBoxEdgeMetricConfiguration> metricConfigurations = default)
+        public static MonitoringMetricConfigurationData MonitoringMetricConfigurationData(IEnumerable<DataBoxEdgeMetricConfiguration> metricConfigurations = default, string name = default)
         {
-            return new MonitoringMetricConfigurationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                metricConfigurations is null ? default : new MonitoringMetricConfigurationProperties((metricConfigurations ?? new ChangeTrackingList<DataBoxEdgeMetricConfiguration>()).ToList(), default),
-                default);
+            return new MonitoringMetricConfigurationData(metricConfigurations is null ? default : new MonitoringMetricConfigurationProperties((metricConfigurations ?? new ChangeTrackingList<DataBoxEdgeMetricConfiguration>()).ToList(), default), name, default);
         }
 
         /// <summary> Metric configuration. </summary>
@@ -1612,11 +1556,552 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
             return new DataBoxEdgeSkuCapability(name, value, default);
         }
 
+        /// <summary> The network settings of a device. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="networkAdapters"> The network adapter list on the device. </param>
+        /// <returns> A new <see cref="DataBoxEdge.DataBoxEdgeDeviceNetworkSettingsData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DataBoxEdgeDeviceNetworkSettingsData DataBoxEdgeDeviceNetworkSettingsData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IEnumerable<DataBoxEdgeNetworkAdapter> networkAdapters)
+        {
+            return new DataBoxEdgeDeviceNetworkSettingsData(networkAdapters is null ? default : new NetworkSettingsProperties((networkAdapters ?? new ChangeTrackingList<DataBoxEdgeNetworkAdapter>()).ToList(), default), name, default);
+        }
+
         /// <summary> The Data Box Edge/Gateway device. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The device name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="dataBoxEdgeSystemData"> DataBoxEdge Device Properties. </param>
+        /// <param name="dataBoxEdgeDeviceStatus"> The status of the Data Box Edge/Gateway device. </param>
+        /// <param name="serialNumber"> The Serial Number of Data Box Edge/Gateway device. </param>
+        /// <param name="description"> The Description of the Data Box Edge/Gateway device. </param>
+        /// <param name="modelDescription"> The description of the Data Box Edge/Gateway device model. </param>
+        /// <param name="deviceType"> The type of the Data Box Edge/Gateway device. </param>
+        /// <param name="friendlyName"> The Data Box Edge/Gateway device name. </param>
+        /// <param name="culture"> The Data Box Edge/Gateway device culture. </param>
+        /// <param name="deviceModel"> The Data Box Edge/Gateway device model. </param>
+        /// <param name="deviceSoftwareVersion"> The Data Box Edge/Gateway device software version. </param>
+        /// <param name="deviceLocalCapacity"> The Data Box Edge/Gateway device local capacity in MB. </param>
+        /// <param name="timeZone"> The Data Box Edge/Gateway device timezone. </param>
+        /// <param name="deviceHcsVersion"> The device software version number of the device (eg: 1.2.18105.6). </param>
+        /// <param name="configuredRoleTypes"> Type of compute roles configured. </param>
+        /// <param name="nodeCount"> The number of nodes in the cluster. </param>
+        /// <param name="resourceMoveDetails"> The details of the move operation on this resource. </param>
+        /// <param name="kubernetesWorkloadProfile"> Kubernetes Workload Profile. </param>
+        /// <param name="edgeSubscription"> Edge Profile Subscription. </param>
+        /// <param name="residencyType"> DataResidencyType enum. </param>
+        /// <param name="sku"> The SKU type. </param>
+        /// <param name="eTag"> The etag for the devices. </param>
+        /// <param name="identity"> Msi identity of the resource. </param>
+        /// <param name="kind"> The kind of the device. </param>
+        /// <returns> A new <see cref="DataBoxEdge.DataBoxEdgeDeviceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DataBoxEdgeDeviceData DataBoxEdgeDeviceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, SystemData dataBoxEdgeSystemData, DataBoxEdgeDeviceStatus? dataBoxEdgeDeviceStatus, string serialNumber, string description, string modelDescription, DataBoxEdgeDeviceType? deviceType, string friendlyName, string culture, string deviceModel, string deviceSoftwareVersion, long? deviceLocalCapacity, string timeZone, string deviceHcsVersion, IEnumerable<DataBoxEdgeRoleType> configuredRoleTypes, int? nodeCount, DataBoxEdgeResourceMoveDetails resourceMoveDetails, string kubernetesWorkloadProfile, EdgeProfileSubscription edgeSubscription, DataBoxEdgeDataResidencyType? residencyType, DataBoxEdgeSku sku, ETag? eTag, ManagedServiceIdentity identity, DataBoxEdgeDeviceKind? kind)
+        {
+            return new DataBoxEdgeDeviceData(
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                dataBoxEdgeSystemData is null && dataBoxEdgeDeviceStatus is null && serialNumber is null && description is null && modelDescription is null && deviceType is null && friendlyName is null && culture is null && deviceModel is null && deviceSoftwareVersion is null && deviceLocalCapacity is null && timeZone is null && deviceHcsVersion is null && configuredRoleTypes is null && nodeCount is null && resourceMoveDetails is null && edgeSubscription is null && residencyType is null && kubernetesWorkloadProfile is null ? default : new DataBoxEdgeDeviceProperties(
+                    dataBoxEdgeSystemData,
+                    dataBoxEdgeDeviceStatus,
+                    serialNumber,
+                    description,
+                    modelDescription,
+                    deviceType,
+                    friendlyName,
+                    culture,
+                    deviceModel,
+                    deviceSoftwareVersion,
+                    deviceLocalCapacity,
+                    timeZone,
+                    deviceHcsVersion,
+                    (configuredRoleTypes ?? new ChangeTrackingList<DataBoxEdgeRoleType>()).ToList(),
+                    nodeCount,
+                    resourceMoveDetails,
+                    edgeSubscription is null ? default : new EdgeProfile(edgeSubscription, default),
+                    residencyType is null ? default : new DataResidency(residencyType, default),
+                    kubernetesWorkloadProfile,
+                    default),
+                name,
+                sku,
+                eTag,
+                identity,
+                kind,
+                default);
+        }
+
+        /// <summary> The extended Info of the Data Box Edge/Gateway device. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="encryptionKeyThumbprint"> The digital signature of encrypted certificate. </param>
+        /// <param name="encryptionKey"> The public part of the encryption certificate. Client uses this to encrypt any secret. </param>
+        /// <param name="resourceKey"> The Resource ID of the Resource. </param>
+        /// <param name="clientSecretStoreId"> The Key Vault ARM Id for client secrets. </param>
+        /// <param name="clientSecretStoreUri"> The url to access the Client Key Vault. </param>
+        /// <param name="channelIntegrityKeyName"> The name of Channel Integrity Key stored in the Client Key Vault. </param>
+        /// <param name="channelIntegrityKeyVersion"> The version of Channel Integrity Key stored in the Client Key Vault. </param>
+        /// <param name="keyVaultSyncStatus"> Key vault sync status. </param>
+        /// <param name="deviceSecrets"> Device secrets, will be returned only with ODataFilter $expand=deviceSecrets. </param>
+        /// <param name="clusterWitnessType"> Cluster Witness Type. </param>
+        /// <param name="fileShareWitnessLocation"> The witness location of file share. </param>
+        /// <param name="fileShareWitnessUsername"> The username of file share. </param>
+        /// <param name="cloudWitnessStorageAccountName"> The Cloud Witness Storage account name. </param>
+        /// <param name="cloudWitnessContainerName"> The Container for cloud witness in the storage account. </param>
+        /// <param name="cloudWitnessStorageEndpoint"> The Azure service endpoint of the cloud witness storage account. </param>
+        /// <returns> A new <see cref="Models.DataBoxEdgeDeviceExtendedInfo"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DataBoxEdgeDeviceExtendedInfo DataBoxEdgeDeviceExtendedInfo(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string encryptionKeyThumbprint, string encryptionKey, string resourceKey, ResourceIdentifier clientSecretStoreId, Uri clientSecretStoreUri, string channelIntegrityKeyName, string channelIntegrityKeyVersion, EdgeKeyVaultSyncStatus? keyVaultSyncStatus, IReadOnlyDictionary<string, DataBoxEdgeDeviceSecret> deviceSecrets, EdgeClusterWitnessType? clusterWitnessType, string fileShareWitnessLocation, string fileShareWitnessUsername, string cloudWitnessStorageAccountName, string cloudWitnessContainerName, string cloudWitnessStorageEndpoint)
+        {
+            return new DataBoxEdgeDeviceExtendedInfo(encryptionKeyThumbprint is null && encryptionKey is null && resourceKey is null && clientSecretStoreId is null && clientSecretStoreUri is null && channelIntegrityKeyName is null && channelIntegrityKeyVersion is null && keyVaultSyncStatus is null && deviceSecrets is null && clusterWitnessType is null && fileShareWitnessLocation is null && fileShareWitnessUsername is null && cloudWitnessStorageAccountName is null && cloudWitnessContainerName is null && cloudWitnessStorageEndpoint is null ? default : new DataBoxEdgeDeviceExtendedInfoProperties(
+                encryptionKeyThumbprint,
+                encryptionKey,
+                resourceKey,
+                clientSecretStoreId,
+                clientSecretStoreUri,
+                channelIntegrityKeyName,
+                channelIntegrityKeyVersion,
+                keyVaultSyncStatus,
+                deviceSecrets ?? new ChangeTrackingDictionary<string, DataBoxEdgeDeviceSecret>(),
+                clusterWitnessType,
+                fileShareWitnessLocation,
+                fileShareWitnessUsername,
+                cloudWitnessStorageAccountName,
+                cloudWitnessContainerName,
+                cloudWitnessStorageEndpoint,
+                default), default);
+        }
+
+        /// <summary> The security settings of a device. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="deviceAdminPassword"> Device administrator password as an encrypted string (encrypted using RSA PKCS #1) is used to sign into the  local web UI of the device. The Actual password should have at least 8 characters that are a combination of  uppercase, lowercase, numeric, and special characters. </param>
+        /// <returns> A new <see cref="Models.DataBoxEdgeSecuritySettings"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DataBoxEdgeSecuritySettings DataBoxEdgeSecuritySettings(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AsymmetricEncryptedSecret deviceAdminPassword)
+        {
+            return new DataBoxEdgeSecuritySettings(deviceAdminPassword is null ? default : new SecuritySettingsProperties(deviceAdminPassword, default), default);
+        }
+
+        /// <summary> Details about ongoing updates and availability of updates on the device. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="deviceVersionNumber"> The current version of the device in format: 1.2.17312.13.",. </param>
+        /// <param name="friendlyDeviceVersionName"> The current version of the device in text format. </param>
+        /// <param name="deviceLastScannedOn"> The last time when a scan was done on the device. </param>
+        /// <param name="lastCompletedScanJobOn"> The time when the last scan job was completed (success/cancelled/failed) on the appliance. </param>
+        /// <param name="lastSuccessfulScanJobOn"> Time when the last scan job is successfully completed. </param>
+        /// <param name="lastCompletedDownloadJobOn"> The time when the last Download job was completed (success/cancelled/failed) on the appliance. </param>
+        /// <param name="lastCompletedDownloadJobId"> JobId of the last ran download job.(Can be success/cancelled/failed). </param>
+        /// <param name="lastDownloadJobStatus"> JobStatus of the last ran download job. </param>
+        /// <param name="lastSuccessfulInstallJobOn"> The time when the Last Install job was completed successfully on the appliance. </param>
+        /// <param name="lastCompletedInstallJobOn"> The time when the last Install job was completed (success/cancelled/failed) on the appliance. </param>
+        /// <param name="lastCompletedInstallJobId"> JobId of the last ran install job.(Can be success/cancelled/failed). </param>
+        /// <param name="lastInstallJobStatus"> JobStatus of the last ran install job. </param>
+        /// <param name="totalNumberOfUpdatesAvailable"> The number of updates available for the current device version as per the last device scan. </param>
+        /// <param name="totalNumberOfUpdatesPendingDownload"> The total number of items pending download. </param>
+        /// <param name="totalNumberOfUpdatesPendingInstall"> The total number of items pending install. </param>
+        /// <param name="rebootBehavior"> Indicates if updates are available and at least one of the updates needs a reboot. </param>
+        /// <param name="ongoingUpdateOperation"> The current update operation. </param>
+        /// <param name="inProgressDownloadJobId"> The job ID of the download job in progress. </param>
+        /// <param name="inProgressInstallJobId"> The job ID of the install job in progress. </param>
+        /// <param name="inProgressDownloadJobStartedOn"> The time when the currently running download (if any) started. </param>
+        /// <param name="inProgressInstallJobStartedOn"> The time when the currently running install (if any) started. </param>
+        /// <param name="updateTitles"> The list of updates available for install. </param>
+        /// <param name="updates"> The list of updates available for install. </param>
+        /// <param name="totalUpdateSizeInBytes"> The total size of updates available for download in bytes. </param>
+        /// <param name="totalTimeInMinutes"> The total time in Minutes. </param>
+        /// <returns> A new <see cref="DataBoxEdge.DataBoxEdgeDeviceUpdateSummaryData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DataBoxEdgeDeviceUpdateSummaryData DataBoxEdgeDeviceUpdateSummaryData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string deviceVersionNumber, string friendlyDeviceVersionName, DateTimeOffset? deviceLastScannedOn, DateTimeOffset? lastCompletedScanJobOn, DateTimeOffset? lastSuccessfulScanJobOn, DateTimeOffset? lastCompletedDownloadJobOn, ResourceIdentifier lastCompletedDownloadJobId, DataBoxEdgeJobStatus? lastDownloadJobStatus, DateTimeOffset? lastSuccessfulInstallJobOn, DateTimeOffset? lastCompletedInstallJobOn, ResourceIdentifier lastCompletedInstallJobId, DataBoxEdgeJobStatus? lastInstallJobStatus, int? totalNumberOfUpdatesAvailable, int? totalNumberOfUpdatesPendingDownload, int? totalNumberOfUpdatesPendingInstall, InstallRebootBehavior? rebootBehavior, DataBoxEdgeUpdateOperation? ongoingUpdateOperation, ResourceIdentifier inProgressDownloadJobId, ResourceIdentifier inProgressInstallJobId, DateTimeOffset? inProgressDownloadJobStartedOn, DateTimeOffset? inProgressInstallJobStartedOn, IEnumerable<string> updateTitles, IEnumerable<DataBoxEdgeUpdateDetails> updates, double? totalUpdateSizeInBytes, int? totalTimeInMinutes)
+        {
+            return new DataBoxEdgeDeviceUpdateSummaryData(deviceVersionNumber is null && friendlyDeviceVersionName is null && deviceLastScannedOn is null && lastCompletedScanJobOn is null && lastSuccessfulScanJobOn is null && lastCompletedDownloadJobOn is null && lastCompletedDownloadJobId is null && lastDownloadJobStatus is null && lastSuccessfulInstallJobOn is null && lastCompletedInstallJobOn is null && lastCompletedInstallJobId is null && lastInstallJobStatus is null && totalNumberOfUpdatesAvailable is null && totalNumberOfUpdatesPendingDownload is null && totalNumberOfUpdatesPendingInstall is null && rebootBehavior is null && ongoingUpdateOperation is null && inProgressDownloadJobId is null && inProgressInstallJobId is null && inProgressDownloadJobStartedOn is null && inProgressInstallJobStartedOn is null && updateTitles is null && updates is null && totalUpdateSizeInBytes is null && totalTimeInMinutes is null ? default : new UpdateSummaryProperties(
+                deviceVersionNumber,
+                friendlyDeviceVersionName,
+                deviceLastScannedOn,
+                lastCompletedScanJobOn,
+                lastSuccessfulScanJobOn,
+                lastCompletedDownloadJobOn,
+                lastCompletedDownloadJobId,
+                lastDownloadJobStatus,
+                lastSuccessfulInstallJobOn,
+                lastCompletedInstallJobOn,
+                lastCompletedInstallJobId,
+                lastInstallJobStatus,
+                totalNumberOfUpdatesAvailable,
+                totalNumberOfUpdatesPendingDownload,
+                totalNumberOfUpdatesPendingInstall,
+                rebootBehavior,
+                ongoingUpdateOperation,
+                inProgressDownloadJobId,
+                inProgressInstallJobId,
+                inProgressDownloadJobStartedOn,
+                inProgressInstallJobStartedOn,
+                (updateTitles ?? new ChangeTrackingList<string>()).ToList(),
+                (updates ?? new ChangeTrackingList<DataBoxEdgeUpdateDetails>()).ToList(),
+                totalUpdateSizeInBytes,
+                totalTimeInMinutes,
+                default), name, default);
+        }
+
+        /// <summary> Alert on the data box edge/gateway device. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The alert name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="title"> Alert title. </param>
+        /// <param name="alertType"> Alert type. </param>
+        /// <param name="appearedOn"> UTC time when the alert appeared. </param>
+        /// <param name="recommendation"> Alert recommendation. </param>
+        /// <param name="severity"> Severity of the alert. </param>
+        /// <param name="errorDetails"> Error details of the alert. </param>
+        /// <param name="detailedInformation"> Alert details. </param>
+        /// <returns> A new <see cref="DataBoxEdge.DataBoxEdgeAlertData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DataBoxEdgeAlertData DataBoxEdgeAlertData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string title, string alertType, DateTimeOffset? appearedOn, string recommendation, DataBoxEdgeAlertSeverity? severity, DataBoxEdgeAlertErrorDetails errorDetails, IReadOnlyDictionary<string, string> detailedInformation)
+        {
+            return new DataBoxEdgeAlertData(title is null && alertType is null && appearedOn is null && recommendation is null && severity is null && errorDetails is null && detailedInformation is null ? default : new AlertProperties(
+                title,
+                alertType,
+                appearedOn,
+                recommendation,
+                severity,
+                errorDetails,
+                detailedInformation ?? new ChangeTrackingDictionary<string, string>(),
+                default), name, default);
+        }
+
+        /// <summary> The remote support settings of a device. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="remoteSupportSettingsList"> Remote support settings list according to the RemoteApplicationType. </param>
+        /// <returns> A new <see cref="DataBoxEdge.DiagnosticRemoteSupportSettingData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DiagnosticRemoteSupportSettingData DiagnosticRemoteSupportSettingData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IEnumerable<EdgeRemoteSupportSettings> remoteSupportSettingsList)
+        {
+            return new DiagnosticRemoteSupportSettingData(remoteSupportSettingsList is null ? default : new DiagnosticRemoteSupportSettingsProperties((remoteSupportSettingsList ?? new ChangeTrackingList<EdgeRemoteSupportSettings>()).ToList(), default), name, default);
+        }
+
+        /// <summary> A device job. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The job name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="jobType"> The type of the job. </param>
+        /// <param name="currentStage"> Current stage of the update operation. </param>
+        /// <param name="downloadProgress"> The download progress. </param>
+        /// <param name="installProgress"> The install progress. </param>
+        /// <param name="totalRefreshErrors"> Total number of errors encountered during the refresh process. </param>
+        /// <param name="errorManifestFile"> Local share/remote container relative path to the error manifest file of the refresh. </param>
+        /// <param name="refreshedEntityId"> ARM ID of the entity that was refreshed. </param>
+        /// <param name="folder"> If only subfolders need to be refreshed, then the subfolder path inside the share or container. (The path is empty if there are no subfolders.). </param>
+        /// <param name="status"> The current status of the job. </param>
+        /// <param name="startOn"> The UTC date and time at which the job started. </param>
+        /// <param name="endOn"> The UTC date and time at which the job completed. </param>
+        /// <param name="percentComplete"> The percentage of the job that is complete. </param>
+        /// <param name="error"> The error details. </param>
+        /// <returns> A new <see cref="DataBoxEdge.DataBoxEdgeJobData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DataBoxEdgeJobData DataBoxEdgeJobData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DataBoxEdgeJobType? jobType, UpdateOperationStage? currentStage, UpdateDownloadProgress downloadProgress, UpdateInstallProgress installProgress, int? totalRefreshErrors, string errorManifestFile, ResourceIdentifier refreshedEntityId, string folder, DataBoxEdgeJobStatus? status, DateTimeOffset? startOn, DateTimeOffset? endOn, int? percentComplete, DataBoxEdgeJobErrorDetails error)
+        {
+            return new DataBoxEdgeJobData(
+                jobType is null && currentStage is null && downloadProgress is null && installProgress is null && totalRefreshErrors is null && errorManifestFile is null && refreshedEntityId is null && folder is null ? default : new JobProperties(
+                    jobType,
+                    currentStage,
+                    downloadProgress,
+                    installProgress,
+                    totalRefreshErrors,
+                    errorManifestFile,
+                    refreshedEntityId,
+                    folder,
+                    default),
+                name,
+                status,
+                startOn,
+                endOn,
+                percentComplete,
+                error,
+                default);
+        }
+
+        /// <summary> The order details. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="orderId"> It specify the order resource id. </param>
+        /// <param name="contactInformation"> The contact details. </param>
+        /// <param name="shippingAddress"> The shipping address. </param>
+        /// <param name="currentStatus"> Current status of the order. </param>
+        /// <param name="orderHistory"> List of status changes in the order. </param>
+        /// <param name="serialNumber"> Serial number of the device. </param>
+        /// <param name="deliveryTrackingInfo"> Tracking information for the package delivered to the customer whether it has an original or a replacement device. </param>
+        /// <param name="returnTrackingInfo"> Tracking information for the package returned from the customer whether it has an original or a replacement device. </param>
+        /// <param name="shipmentType"> ShipmentType of the order. </param>
+        /// <param name="kind"> It specify the order api version. </param>
+        /// <returns> A new <see cref="DataBoxEdge.DataBoxEdgeOrderData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DataBoxEdgeOrderData DataBoxEdgeOrderData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string orderId, DataBoxEdgeContactDetails contactInformation, DataBoxEdgeShippingAddress shippingAddress, DataBoxEdgeOrderStatus currentStatus, IEnumerable<DataBoxEdgeOrderStatus> orderHistory, string serialNumber, IEnumerable<DataBoxEdgeTrackingInfo> deliveryTrackingInfo, IEnumerable<DataBoxEdgeTrackingInfo> returnTrackingInfo, DataBoxEdgeShipmentType? shipmentType, string kind)
+        {
+            return new DataBoxEdgeOrderData(orderId is null && contactInformation is null && shippingAddress is null && currentStatus is null && orderHistory is null && serialNumber is null && deliveryTrackingInfo is null && returnTrackingInfo is null && shipmentType is null ? default : new OrderProperties(
+                orderId,
+                contactInformation,
+                shippingAddress,
+                currentStatus,
+                (orderHistory ?? new ChangeTrackingList<DataBoxEdgeOrderStatus>()).ToList(),
+                serialNumber,
+                (deliveryTrackingInfo ?? new ChangeTrackingList<DataBoxEdgeTrackingInfo>()).ToList(),
+                (returnTrackingInfo ?? new ChangeTrackingList<DataBoxEdgeTrackingInfo>()).ToList(),
+                shipmentType,
+                default), name, kind, default);
+        }
+
+        /// <summary>
+        /// Compute role.
+        /// Please note this is the base class. The derived classes available for instantiation are: <see cref="Models.CloudEdgeManagementRole"/>, <see cref="Models.EdgeIotRole"/>, <see cref="Models.EdgeKubernetesRole"/>, and <see cref="Models.MecRole"/>.
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The role name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="kind"></param>
+        /// <returns> A new <see cref="DataBoxEdge.DataBoxEdgeRoleData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DataBoxEdgeRoleData DataBoxEdgeRoleData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind)
+        {
+            return new DataBoxEdgeRoleData(kind is null ? default : new DataBoxEdgeRoleType(kind), name, default);
+        }
+
+        /// <summary>
+        /// The preview of Virtual Machine Cloud Management from the Azure supports deploying and managing VMs on your Azure Stack Edge device from Azure Portal.
+        /// For more information, refer to: https://docs.microsoft.com/en-us/azure/databox-online/azure-stack-edge-gpu-virtual-machine-overview
+        /// By using this feature, you agree to the preview legal terms. See the https://azure.microsoft.com/en-us/support/legal/preview-supplemental-terms/ for additional details.
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The role name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="localManagementStatus"> Local Edge Management Status. </param>
+        /// <param name="roleStatus"> Role status. </param>
+        /// <param name="edgeSubscription"> Edge Profile Subscription. </param>
+        /// <returns> A new <see cref="Models.CloudEdgeManagementRole"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CloudEdgeManagementRole CloudEdgeManagementRole(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DataBoxEdgeRoleStatus? localManagementStatus, DataBoxEdgeRoleStatus? roleStatus, EdgeProfileSubscription edgeSubscription)
+        {
+            return new CloudEdgeManagementRole(DataBoxEdgeRoleType.CloudEdgeManagement, name, default, localManagementStatus is null && edgeSubscription is null && roleStatus is null ? default : new CloudEdgeManagementRoleProperties(localManagementStatus, edgeSubscription is null ? default : new EdgeProfile(edgeSubscription, default), roleStatus, default));
+        }
+
+        /// <summary> Compute role. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The role name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="hostPlatform"> Host OS supported by the IoT role. </param>
+        /// <param name="iotDeviceDetails"> IoT device metadata to which data box edge device needs to be connected. </param>
+        /// <param name="iotEdgeDeviceDetails"> IoT edge device to which the IoT role needs to be configured. </param>
+        /// <param name="shareMappings"> Mount points of shares in role(s). </param>
+        /// <param name="iotEdgeAgentInfo"> Iot edge agent details to download the agent and bootstrap iot runtime. </param>
+        /// <param name="hostPlatformType"> Platform where the Iot runtime is hosted. </param>
+        /// <param name="computeResource"> Resource allocation. </param>
+        /// <param name="roleStatus"> Role status. </param>
+        /// <returns> A new <see cref="Models.EdgeIotRole"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static EdgeIotRole EdgeIotRole(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DataBoxEdgeOSPlatformType? hostPlatform, EdgeIotDeviceInfo iotDeviceDetails, EdgeIotDeviceInfo iotEdgeDeviceDetails, IEnumerable<DataBoxEdgeMountPointMap> shareMappings, IotEdgeAgentInfo iotEdgeAgentInfo, HostPlatformType? hostPlatformType, EdgeComputeResourceInfo computeResource, DataBoxEdgeRoleStatus? roleStatus)
+        {
+            return new EdgeIotRole(DataBoxEdgeRoleType.IoT, name, default, hostPlatform is null && iotDeviceDetails is null && iotEdgeDeviceDetails is null && shareMappings is null && iotEdgeAgentInfo is null && hostPlatformType is null && computeResource is null && roleStatus is null ? default : new IoTRoleProperties(
+                hostPlatform,
+                iotDeviceDetails,
+                iotEdgeDeviceDetails,
+                (shareMappings ?? new ChangeTrackingList<DataBoxEdgeMountPointMap>()).ToList(),
+                iotEdgeAgentInfo,
+                hostPlatformType,
+                computeResource,
+                roleStatus,
+                default));
+        }
+
+        /// <summary>
+        /// The limited preview of Kubernetes Cluster Management from the Azure supports:
+        /// <list type="number"><item><description>Using a simple turn-key option in Azure Portal, deploy a Kubernetes cluster on your Azure Stack Edge device.</description></item><item><description>Configure Kubernetes cluster running on your device with Arc enabled Kubernetes with a click of a button in the Azure Portal.</description></item></list>
+        /// Azure Arc enables organizations to view, manage, and govern their on-premises Kubernetes clusters using the Azure Portal, command line tools, and APIs.
+        /// <list type="number"><item><description>Easily configure Persistent Volumes using SMB and NFS shares for storing container data.</description></item></list>
+        /// For more information, refer to the document here: https://databoxupdatepackages.blob.core.windows.net/documentation/Microsoft-Azure-Stack-Edge-K8-Cloud-Management-20210323.pdf
+        /// Or Demo: https://databoxupdatepackages.blob.core.windows.net/documentation/Microsoft-Azure-Stack-Edge-K8S-Cloud-Management-20210323.mp4
+        /// By using this feature, you agree to the preview legal terms. See the https://azure.microsoft.com/en-us/support/legal/preview-supplemental-terms/
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The role name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="hostPlatform"> Host OS supported by the Kubernetes role. </param>
+        /// <param name="provisioningState"> State of Kubernetes deployment. </param>
+        /// <param name="hostPlatformType"> Platform where the runtime is hosted. </param>
+        /// <param name="kubernetesClusterInfo"> Kubernetes cluster configuration. </param>
+        /// <param name="kubernetesRoleResources"> Kubernetes role resources. </param>
+        /// <param name="roleStatus"> Role status. </param>
+        /// <returns> A new <see cref="Models.EdgeKubernetesRole"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static EdgeKubernetesRole EdgeKubernetesRole(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DataBoxEdgeOSPlatformType? hostPlatform, EdgeKubernetesState? provisioningState, HostPlatformType? hostPlatformType, EdgeKubernetesClusterInfo kubernetesClusterInfo, EdgeKubernetesRoleResources kubernetesRoleResources, DataBoxEdgeRoleStatus? roleStatus)
+        {
+            return new EdgeKubernetesRole(DataBoxEdgeRoleType.Kubernetes, name, default, hostPlatform is null && provisioningState is null && hostPlatformType is null && kubernetesClusterInfo is null && kubernetesRoleResources is null && roleStatus is null ? default : new KubernetesRoleProperties(
+                hostPlatform,
+                provisioningState,
+                hostPlatformType,
+                kubernetesClusterInfo,
+                kubernetesRoleResources,
+                roleStatus,
+                default));
+        }
+
+        /// <summary> MEC role. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The role name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="connectionString"> Activation key of the MEC. </param>
+        /// <param name="controllerEndpoint"> Controller Endpoint. </param>
+        /// <param name="resourceUniqueId"> Unique Id of the Resource. </param>
+        /// <param name="roleStatus"> Role status. </param>
+        /// <returns> A new <see cref="Models.MecRole"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static MecRole MecRole(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AsymmetricEncryptedSecret connectionString, string controllerEndpoint, string resourceUniqueId, DataBoxEdgeRoleStatus? roleStatus)
+        {
+            return new MecRole(DataBoxEdgeRoleType.Mec, name, default, connectionString is null && controllerEndpoint is null && resourceUniqueId is null && roleStatus is null ? default : new MECRoleProperties(connectionString, controllerEndpoint, resourceUniqueId, roleStatus, default));
+        }
+
+        /// <summary>
+        /// Role Addon
+        /// Please note this is the base class. The derived classes available for instantiation are: <see cref="Models.EdgeArcAddon"/> and <see cref="Models.EdgeIotAddon"/>.
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The addon name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="kind"></param>
+        /// <returns> A new <see cref="DataBoxEdge.DataBoxEdgeRoleAddonData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DataBoxEdgeRoleAddonData DataBoxEdgeRoleAddonData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind)
+        {
+            return new DataBoxEdgeRoleAddonData(kind is null ? default : new AddonType(kind), name, default);
+        }
+
+        /// <summary> IoT Addon. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The addon name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="iotDeviceDetails"> IoT device metadata to which appliance needs to be connected. </param>
+        /// <param name="iotEdgeDeviceDetails"> IoT edge device to which the IoT Addon needs to be configured. </param>
+        /// <param name="version"> Version of IoT running on the appliance. </param>
+        /// <param name="hostPlatform"> Host OS supported by the IoT addon. </param>
+        /// <param name="hostPlatformType"> Platform where the runtime is hosted. </param>
+        /// <param name="provisioningState"> Addon Provisioning State. </param>
+        /// <returns> A new <see cref="Models.EdgeIotAddon"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static EdgeIotAddon EdgeIotAddon(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, EdgeIotDeviceInfo iotDeviceDetails, EdgeIotDeviceInfo iotEdgeDeviceDetails, string version, DataBoxEdgeOSPlatformType? hostPlatform, HostPlatformType? hostPlatformType, DataBoxEdgeRoleAddonProvisioningState? provisioningState)
+        {
+            return new EdgeIotAddon(AddonType.IotEdge, name, default, iotDeviceDetails is null && iotEdgeDeviceDetails is null && version is null && hostPlatform is null && hostPlatformType is null && provisioningState is null ? default : new IoTAddonProperties(
+                iotDeviceDetails,
+                iotEdgeDeviceDetails,
+                version,
+                hostPlatform,
+                hostPlatformType,
+                provisioningState,
+                default));
+        }
+
+        /// <summary>
+        /// Trigger details.
+        /// Please note this is the base class. The derived classes available for instantiation are: <see cref="Models.EdgeFileEventTrigger"/> and <see cref="Models.PeriodicTimerEventTrigger"/>.
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The trigger name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="kind"></param>
+        /// <returns> A new <see cref="DataBoxEdge.DataBoxEdgeTriggerData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DataBoxEdgeTriggerData DataBoxEdgeTriggerData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind)
+        {
+            return new DataBoxEdgeTriggerData(kind is null ? default : new TriggerEventType(kind), name, default);
+        }
+
+        /// <summary> Trigger details. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The trigger name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="customContextTag"> A custom context tag typically used to correlate the trigger against its usage. For example, if a periodic timer trigger is intended for certain specific IoT modules in the device, the tag can be the name or the image URL of the module. </param>
+        /// <param name="sourceInfoShareId"> File share ID. </param>
+        /// <param name="sinkInfoRoleId"> Compute role ID. </param>
+        /// <returns> A new <see cref="Models.EdgeFileEventTrigger"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static EdgeFileEventTrigger EdgeFileEventTrigger(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string customContextTag, ResourceIdentifier sourceInfoShareId, ResourceIdentifier sinkInfoRoleId)
+        {
+            return new EdgeFileEventTrigger(TriggerEventType.FileEvent, name, default, sourceInfoShareId is null && sinkInfoRoleId is null && customContextTag is null ? default : new FileTriggerProperties(new EdgeFileSourceInfo(sourceInfoShareId, default), new DataBoxEdgeRoleSinkInfo(sinkInfoRoleId, default), customContextTag, default));
+        }
+
+        /// <summary> Trigger details. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The trigger name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="sourceInfo"> Periodic timer details. </param>
+        /// <param name="customContextTag"> A custom context tag typically used to correlate the trigger against its usage. For example, if a periodic timer trigger is intended for certain specific IoT modules in the device, the tag can be the name or the image URL of the module. </param>
+        /// <param name="sinkInfoRoleId"> Compute role ID. </param>
+        /// <returns> A new <see cref="Models.PeriodicTimerEventTrigger"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static PeriodicTimerEventTrigger PeriodicTimerEventTrigger(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, PeriodicTimerSourceInfo sourceInfo, string customContextTag, ResourceIdentifier sinkInfoRoleId)
+        {
+            return new PeriodicTimerEventTrigger(TriggerEventType.PeriodicTimerEvent, name, default, sourceInfo is null && sinkInfoRoleId is null && customContextTag is null ? default : new PeriodicTimerProperties(sourceInfo, new DataBoxEdgeRoleSinkInfo(sinkInfoRoleId, default), customContextTag, default));
+        }
+
+        /// <summary> Object for Capturing DeviceCapacityInfo. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="timeStamp"> Timestamp of request in UTC. </param>
+        /// <param name="clusterStorageCapacityInfo"> Cluster capacity data for storage resources (CSV). </param>
+        /// <param name="clusterComputeCapacityInfo"> Cluster capacity data for compute resources (Memory and GPU). </param>
+        /// <param name="nodeCapacityInfos"> The dictionary of individual node names and node capacities in the cluster. </param>
+        /// <returns> A new <see cref="DataBoxEdge.DataBoxEdgeDeviceCapacityInfoData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DataBoxEdgeDeviceCapacityInfoData DataBoxEdgeDeviceCapacityInfoData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DateTimeOffset? timeStamp, EdgeClusterStorageViewInfo clusterStorageCapacityInfo, EdgeClusterCapacityViewInfo clusterComputeCapacityInfo, IDictionary<string, HostCapacity> nodeCapacityInfos)
+        {
+            return new DataBoxEdgeDeviceCapacityInfoData(timeStamp is null && clusterStorageCapacityInfo is null && clusterComputeCapacityInfo is null && nodeCapacityInfos is null ? default : new DeviceCapacityInfoProperties(timeStamp, clusterStorageCapacityInfo, clusterComputeCapacityInfo, nodeCapacityInfos ?? new ChangeTrackingDictionary<string, HostCapacity>(), default), name, default);
+        }
+
+        /// <summary> The metric setting details for the role. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="metricConfigurations"> The metrics configuration details. </param>
+        /// <returns> A new <see cref="DataBoxEdge.MonitoringMetricConfigurationData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static MonitoringMetricConfigurationData MonitoringMetricConfigurationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IEnumerable<DataBoxEdgeMetricConfiguration> metricConfigurations)
+        {
+            return new MonitoringMetricConfigurationData(metricConfigurations is null ? default : new MonitoringMetricConfigurationProperties((metricConfigurations ?? new ChangeTrackingList<DataBoxEdgeMetricConfiguration>()).ToList(), default), name, default);
+        }
+
+        /// <summary> The Data Box Edge/Gateway device. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The device name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"> DataBoxEdge Device Properties. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="sku"> The SKU type. </param>
@@ -1645,14 +2130,10 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
         public static DataBoxEdgeDeviceData DataBoxEdgeDeviceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, DataBoxEdgeSku sku, ETag? etag, ManagedServiceIdentity identity, DataBoxEdgeDeviceKind? kind, DataBoxEdgeDeviceStatus? dataBoxEdgeDeviceStatus, string serialNumber, string description, string modelDescription, DataBoxEdgeDeviceType? deviceType, string friendlyName, string culture, string deviceModel, string deviceSoftwareVersion, long? deviceLocalCapacity, string timeZone, string deviceHcsVersion, IEnumerable<DataBoxEdgeRoleType> configuredRoleTypes, int? nodeCount, DataBoxEdgeResourceMoveDetails resourceMoveDetails, EdgeProfileSubscription edgeSubscription, DataBoxEdgeDataResidencyType? residencyType)
         {
             return new DataBoxEdgeDeviceData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                dataBoxEdgeDeviceStatus is null && serialNumber is null && description is null && modelDescription is null && deviceType is null && friendlyName is null && culture is null && deviceModel is null && deviceSoftwareVersion is null && deviceLocalCapacity is null && timeZone is null && deviceHcsVersion is null && configuredRoleTypes is null && nodeCount is null && resourceMoveDetails is null && edgeSubscription is null && residencyType is null ? default : new DataBoxEdgeDeviceProperties(
-                    default,
+                systemData is null && dataBoxEdgeDeviceStatus is null && serialNumber is null && description is null && modelDescription is null && deviceType is null && friendlyName is null && culture is null && deviceModel is null && deviceSoftwareVersion is null && deviceLocalCapacity is null && timeZone is null && deviceHcsVersion is null && configuredRoleTypes is null && nodeCount is null && resourceMoveDetails is null && edgeSubscription is null && residencyType is null ? default : new DataBoxEdgeDeviceProperties(
+                    systemData,
                     dataBoxEdgeDeviceStatus,
                     serialNumber,
                     description,
@@ -1672,6 +2153,7 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
                     residencyType is null ? default : new DataResidency(residencyType, default),
                     default,
                     default),
+                name,
                 sku,
                 etag,
                 identity,
@@ -1680,10 +2162,10 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
         }
 
         /// <summary> A device job. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The job name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="status"> The current status of the job. </param>
         /// <param name="startOn"> The UTC date and time at which the job started. </param>
         /// <param name="endOn"> The UTC date and time at which the job completed. </param>
@@ -1702,10 +2184,6 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
         public static DataBoxEdgeJobData DataBoxEdgeJobData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DataBoxEdgeJobStatus? status, DateTimeOffset? startOn, DateTimeOffset? endOn, int? percentComplete, DataBoxEdgeJobErrorDetails error, DataBoxEdgeJobType? jobType, UpdateOperationStage? currentStage, UpdateDownloadProgress downloadProgress, UpdateInstallProgress installProgress, int? totalRefreshErrors, string errorManifestFile, ResourceIdentifier refreshedEntityId, string folder)
         {
             return new DataBoxEdgeJobData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 jobType is null && currentStage is null && downloadProgress is null && installProgress is null && totalRefreshErrors is null && errorManifestFile is null && refreshedEntityId is null && folder is null ? default : new JobProperties(
                     jobType,
                     currentStage,
@@ -1716,6 +2194,7 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
                     refreshedEntityId,
                     folder,
                     default),
+                name,
                 status,
                 startOn,
                 endOn,
@@ -1725,10 +2204,10 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
         }
 
         /// <summary> The order details. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> It specify the order api version. </param>
         /// <param name="orderId"> It specify the order resource id. </param>
         /// <param name="contactInformation"> The contact details. </param>
@@ -1743,24 +2222,17 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static DataBoxEdgeOrderData DataBoxEdgeOrderData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, string orderId, DataBoxEdgeContactDetails contactInformation, DataBoxEdgeShippingAddress shippingAddress, DataBoxEdgeOrderStatus currentStatus, IEnumerable<DataBoxEdgeOrderStatus> orderHistory, string serialNumber, IEnumerable<DataBoxEdgeTrackingInfo> deliveryTrackingInfo, IEnumerable<DataBoxEdgeTrackingInfo> returnTrackingInfo, DataBoxEdgeShipmentType? shipmentType)
         {
-            return new DataBoxEdgeOrderData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                orderId is null && contactInformation is null && shippingAddress is null && currentStatus is null && orderHistory is null && serialNumber is null && deliveryTrackingInfo is null && returnTrackingInfo is null && shipmentType is null ? default : new OrderProperties(
-                    orderId,
-                    contactInformation,
-                    shippingAddress,
-                    currentStatus,
-                    (orderHistory ?? new ChangeTrackingList<DataBoxEdgeOrderStatus>()).ToList(),
-                    serialNumber,
-                    (deliveryTrackingInfo ?? new ChangeTrackingList<DataBoxEdgeTrackingInfo>()).ToList(),
-                    (returnTrackingInfo ?? new ChangeTrackingList<DataBoxEdgeTrackingInfo>()).ToList(),
-                    shipmentType,
-                    default),
-                kind,
-                default);
+            return new DataBoxEdgeOrderData(orderId is null && contactInformation is null && shippingAddress is null && currentStatus is null && orderHistory is null && serialNumber is null && deliveryTrackingInfo is null && returnTrackingInfo is null && shipmentType is null ? default : new OrderProperties(
+                orderId,
+                contactInformation,
+                shippingAddress,
+                currentStatus,
+                (orderHistory ?? new ChangeTrackingList<DataBoxEdgeOrderStatus>()).ToList(),
+                serialNumber,
+                (deliveryTrackingInfo ?? new ChangeTrackingList<DataBoxEdgeTrackingInfo>()).ToList(),
+                (returnTrackingInfo ?? new ChangeTrackingList<DataBoxEdgeTrackingInfo>()).ToList(),
+                shipmentType,
+                default), name, kind, default);
         }
 
         /// <summary>
@@ -1768,10 +2240,10 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
         /// For more information, refer to: https://docs.microsoft.com/en-us/azure/databox-online/azure-stack-edge-gpu-virtual-machine-overview
         /// By using this feature, you agree to the preview legal terms. See the https://azure.microsoft.com/en-us/support/legal/preview-supplemental-terms/ for additional details.
         /// </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The role name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="localManagementStatus"> Local Edge Management Status. </param>
         /// <param name="edgeSubscription"> Edge Profile Subscription. </param>
         /// <param name="roleStatus"> Role status. </param>
@@ -1779,21 +2251,14 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static CloudEdgeManagementRole CloudEdgeManagementRole(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DataBoxEdgeRoleStatus? localManagementStatus, EdgeProfileSubscription edgeSubscription, DataBoxEdgeRoleStatus? roleStatus)
         {
-            return new CloudEdgeManagementRole(
-                id,
-                name,
-                resourceType,
-                systemData,
-                DataBoxEdgeRoleType.CloudEdgeManagement,
-                default,
-                localManagementStatus is null && edgeSubscription is null && roleStatus is null ? default : new CloudEdgeManagementRoleProperties(localManagementStatus, edgeSubscription is null ? default : new EdgeProfile(edgeSubscription, default), roleStatus, default));
+            return new CloudEdgeManagementRole(DataBoxEdgeRoleType.CloudEdgeManagement, name, default, localManagementStatus is null && edgeSubscription is null && roleStatus is null ? default : new CloudEdgeManagementRoleProperties(localManagementStatus, edgeSubscription is null ? default : new EdgeProfile(edgeSubscription, default), roleStatus, default));
         }
 
         /// <summary> Trigger details. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The trigger name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="sourceInfoShareId"> File share ID. </param>
         /// <param name="sinkInfoRoleId"> Compute role ID. </param>
         /// <param name="customContextTag"> A custom context tag typically used to correlate the trigger against its usage. For example, if a periodic timer trigger is intended for certain specific IoT modules in the device, the tag can be the name or the image URL of the module. </param>
@@ -1801,14 +2266,7 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static EdgeFileEventTrigger EdgeFileEventTrigger(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ResourceIdentifier sourceInfoShareId, ResourceIdentifier sinkInfoRoleId, string customContextTag)
         {
-            return new EdgeFileEventTrigger(
-                id,
-                name,
-                resourceType,
-                systemData,
-                TriggerEventType.FileEvent,
-                default,
-                sourceInfoShareId is null && sinkInfoRoleId is null && customContextTag is null ? default : new FileTriggerProperties(new EdgeFileSourceInfo(sourceInfoShareId, default), new DataBoxEdgeRoleSinkInfo(sinkInfoRoleId, default), customContextTag, default));
+            return new EdgeFileEventTrigger(TriggerEventType.FileEvent, name, default, sourceInfoShareId is null && sinkInfoRoleId is null && customContextTag is null ? default : new FileTriggerProperties(new EdgeFileSourceInfo(sourceInfoShareId, default), new DataBoxEdgeRoleSinkInfo(sinkInfoRoleId, default), customContextTag, default));
         }
 
         /// <summary> Load balancer configuration. </summary>
@@ -1822,10 +2280,10 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
         }
 
         /// <summary> Trigger details. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The trigger name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="sourceInfo"> Periodic timer details. </param>
         /// <param name="sinkInfoRoleId"> Compute role ID. </param>
         /// <param name="customContextTag"> A custom context tag typically used to correlate the trigger against its usage. For example, if a periodic timer trigger is intended for certain specific IoT modules in the device, the tag can be the name or the image URL of the module. </param>
@@ -1833,14 +2291,7 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static PeriodicTimerEventTrigger PeriodicTimerEventTrigger(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, PeriodicTimerSourceInfo sourceInfo, ResourceIdentifier sinkInfoRoleId, string customContextTag)
         {
-            return new PeriodicTimerEventTrigger(
-                id,
-                name,
-                resourceType,
-                systemData,
-                TriggerEventType.PeriodicTimerEvent,
-                default,
-                sourceInfo is null && sinkInfoRoleId is null && customContextTag is null ? default : new PeriodicTimerProperties(sourceInfo, new DataBoxEdgeRoleSinkInfo(sinkInfoRoleId, default), customContextTag, default));
+            return new PeriodicTimerEventTrigger(TriggerEventType.PeriodicTimerEvent, name, default, sourceInfo is null && sinkInfoRoleId is null && customContextTag is null ? default : new PeriodicTimerProperties(sourceInfo, new DataBoxEdgeRoleSinkInfo(sinkInfoRoleId, default), customContextTag, default));
         }
     }
 }

@@ -25,20 +25,21 @@ namespace Azure.ResourceManager.DataMigration
         }
 
         /// <summary> Initializes a new instance of <see cref="DatabaseMigrationCosmosDBMongoData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Database Migration Resource properties for CosmosDb for Mongo. </param>
+        /// <param name="name"> Name of the migration. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DatabaseMigrationCosmosDBMongoData(ResourceIdentifier id, string name, Core.ResourceType resourceType, SystemData systemData, DatabaseMigrationPropertiesCosmosDBMongo properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal DatabaseMigrationCosmosDBMongoData(DatabaseMigrationPropertiesCosmosDBMongo properties, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Database Migration Resource properties for CosmosDb for Mongo. </summary>
         internal DatabaseMigrationPropertiesCosmosDBMongo Properties { get; set; }
+
+        /// <summary> Name of the migration. </summary>
+        public string Name { get; }
 
         /// <summary> Resource Id of the target resource. </summary>
         public string Scope

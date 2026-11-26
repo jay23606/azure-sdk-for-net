@@ -7,7 +7,6 @@
 
 using System.ClientModel.Primitives;
 using Azure.ResourceManager.DevHub.Models;
-using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.DevHub
 {
@@ -65,7 +64,6 @@ namespace Azure.ResourceManager.DevHub
     [ModelReaderWriterBuildable(typeof(GitHubWorkflowProfileOidcCredentials))]
     [ModelReaderWriterBuildable(typeof(IacProfileData))]
     [ModelReaderWriterBuildable(typeof(IacProfileResource))]
-    [ModelReaderWriterBuildable(typeof(SystemData))]
     public partial class AzureResourceManagerDevHubContext : ModelReaderWriterContext
     {
     }

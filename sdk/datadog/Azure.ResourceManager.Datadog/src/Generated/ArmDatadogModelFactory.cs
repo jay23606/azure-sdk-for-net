@@ -152,21 +152,12 @@ namespace Azure.ResourceManager.Datadog.Models
         }
 
         /// <summary> Capture logs and metrics of Azure resources based on ARM tags. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Definition of the properties for a TagRules resource. </param>
+        /// <param name="name"> Rule set name. </param>
         /// <returns> A new <see cref="Datadog.DataMonitoringTagRuleData"/> instance for mocking. </returns>
-        public static DataMonitoringTagRuleData DataMonitoringTagRuleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, MonitoringTagRuleProperties properties = default)
+        public static DataMonitoringTagRuleData DataMonitoringTagRuleData(MonitoringTagRuleProperties properties = default, string name = default)
         {
-            return new DataMonitoringTagRuleData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new DataMonitoringTagRuleData(properties, name, default);
         }
 
         /// <param name="provisioningState"></param>
@@ -223,21 +214,12 @@ namespace Azure.ResourceManager.Datadog.Models
         }
 
         /// <summary> The request to update subscriptions needed to be monitored by the Datadog monitor resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The request to update subscriptions needed to be monitored by the Datadog monitor resource. </param>
+        /// <param name="name"> The configuration name. Only 'default' value is supported. </param>
         /// <returns> A new <see cref="Datadog.DatadogMonitoredSubscriptionData"/> instance for mocking. </returns>
-        public static DatadogMonitoredSubscriptionData DatadogMonitoredSubscriptionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DatadogSubscriptionProperties properties = default)
+        public static DatadogMonitoredSubscriptionData DatadogMonitoredSubscriptionData(DatadogSubscriptionProperties properties = default, string name = default)
         {
-            return new DatadogMonitoredSubscriptionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new DatadogMonitoredSubscriptionData(properties, name, default);
         }
 
         /// <summary> The request to update subscriptions needed to be monitored by the Datadog monitor resource. </summary>
@@ -273,21 +255,11 @@ namespace Azure.ResourceManager.Datadog.Models
         }
 
         /// <summary> Marketplace SaaS resource details. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="saaSId"> Id of the Marketplace SaaS Resource. </param>
         /// <returns> A new <see cref="Models.DatadogSaaSResourceDetailsData"/> instance for mocking. </returns>
-        public static DatadogSaaSResourceDetailsData DatadogSaaSResourceDetailsData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string saaSId = default)
+        public static DatadogSaaSResourceDetailsData DatadogSaaSResourceDetailsData(string saaSId = default)
         {
-            return new DatadogSaaSResourceDetailsData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                saaSId,
-                default);
+            return new DatadogSaaSResourceDetailsData(saaSId, default);
         }
 
         /// <param name="properties"> The set of properties that can be update in a PATCH request to a monitor resource. </param>
@@ -460,21 +432,12 @@ namespace Azure.ResourceManager.Datadog.Models
         }
 
         /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"></param>
+        /// <param name="name"> Configuration name. </param>
         /// <returns> A new <see cref="Datadog.DatadogSingleSignOnData"/> instance for mocking. </returns>
-        public static DatadogSingleSignOnData DatadogSingleSignOnData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DatadogSingleSignOnProperties properties = default)
+        public static DatadogSingleSignOnData DatadogSingleSignOnData(DatadogSingleSignOnProperties properties = default, string name = default)
         {
-            return new DatadogSingleSignOnData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new DatadogSingleSignOnData(properties, name, default);
         }
 
         /// <summary> The DatadogSingleSignOnProperties. </summary>
@@ -489,21 +452,11 @@ namespace Azure.ResourceManager.Datadog.Models
         }
 
         /// <summary> The DatadogAgreement. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Represents the properties of the resource. </param>
         /// <returns> A new <see cref="Models.DatadogAgreement"/> instance for mocking. </returns>
-        public static DatadogAgreement DatadogAgreement(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DatadogAgreementProperties properties = default)
+        public static DatadogAgreement DatadogAgreement(DatadogAgreementProperties properties = default)
         {
-            return new DatadogAgreement(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new DatadogAgreement(properties, default);
         }
 
         /// <summary> Terms properties. </summary>
@@ -545,6 +498,19 @@ namespace Azure.ResourceManager.Datadog.Models
         public static DatadogSubscriptionStatusProperties DatadogSubscriptionStatusProperties(string name = default, bool? isCreationSupported = default)
         {
             return new DatadogSubscriptionStatusProperties(name, isCreationSupported, default);
+        }
+
+        /// <summary> The DatadogAgreement. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Represents the properties of the resource. </param>
+        /// <returns> A new <see cref="Models.DatadogAgreement"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DatadogAgreement DatadogAgreement(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DatadogAgreementProperties properties)
+        {
+            return new DatadogAgreement(properties, default);
         }
 
         /// <summary> Properties specific to the monitor resource. </summary>
@@ -591,6 +557,45 @@ namespace Azure.ResourceManager.Datadog.Models
                 default,
                 isSubscribed,
                 default);
+        }
+
+        /// <summary> The request to update subscriptions needed to be monitored by the Datadog monitor resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The configuration name. Only 'default' value is supported. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The request to update subscriptions needed to be monitored by the Datadog monitor resource. </param>
+        /// <returns> A new <see cref="Datadog.DatadogMonitoredSubscriptionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DatadogMonitoredSubscriptionData DatadogMonitoredSubscriptionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DatadogSubscriptionProperties properties)
+        {
+            return new DatadogMonitoredSubscriptionData(properties, name, default);
+        }
+
+        /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Configuration name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"></param>
+        /// <returns> A new <see cref="Datadog.DatadogSingleSignOnData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DatadogSingleSignOnData DatadogSingleSignOnData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DatadogSingleSignOnProperties properties)
+        {
+            return new DatadogSingleSignOnData(properties, name, default);
+        }
+
+        /// <summary> Capture logs and metrics of Azure resources based on ARM tags. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Rule set name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Definition of the properties for a TagRules resource. </param>
+        /// <returns> A new <see cref="Datadog.DataMonitoringTagRuleData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DataMonitoringTagRuleData DataMonitoringTagRuleData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, MonitoringTagRuleProperties properties)
+        {
+            return new DataMonitoringTagRuleData(properties, name, default);
         }
     }
 }

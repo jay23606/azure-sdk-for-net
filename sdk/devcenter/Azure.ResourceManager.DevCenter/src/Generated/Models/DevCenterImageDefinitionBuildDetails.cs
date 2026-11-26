@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.DevCenter;
 using Azure.ResourceManager.Models;
 
@@ -26,10 +25,6 @@ namespace Azure.ResourceManager.DevCenter.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="DevCenterImageDefinitionBuildDetails"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="imageReference"> The specific image version used by the build. </param>
         /// <param name="status"> The status of the build. </param>
         /// <param name="startsOn"> Start time of the task group. </param>
@@ -37,7 +32,7 @@ namespace Azure.ResourceManager.DevCenter.Models
         /// <param name="errorDetails"> Details for image creation error. Populated when the image creation is not successful. </param>
         /// <param name="taskGroups"> The list of task groups executed during the image definition build. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DevCenterImageDefinitionBuildDetails(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DevCenterImageReference imageReference, DevCenterImageDefinitionBuildStatus? status, DateTimeOffset? startsOn, DateTimeOffset? endsOn, DevCenterImageCreationErrorDetails errorDetails, IReadOnlyList<DevCenterImageDefinitionBuildTaskGroup> taskGroups, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal DevCenterImageDefinitionBuildDetails(DevCenterImageReference imageReference, DevCenterImageDefinitionBuildStatus? status, DateTimeOffset? startsOn, DateTimeOffset? endsOn, DevCenterImageCreationErrorDetails errorDetails, IReadOnlyList<DevCenterImageDefinitionBuildTaskGroup> taskGroups, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ImageReference = imageReference;
             Status = status;

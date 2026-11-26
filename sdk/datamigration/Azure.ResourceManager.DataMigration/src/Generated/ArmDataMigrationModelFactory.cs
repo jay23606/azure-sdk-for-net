@@ -20,10 +20,6 @@ namespace Azure.ResourceManager.DataMigration.Models
     public static partial class ArmDataMigrationModelFactory
     {
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="scope"> Resource Id of the target resource. </param>
         /// <param name="provisioningState"> Provisioning State of migration. ProvisioningState as Succeeded implies that validations have been performed and migration has started. </param>
         /// <param name="migrationStatus"> Migration status. </param>
@@ -36,30 +32,25 @@ namespace Azure.ResourceManager.DataMigration.Models
         /// <param name="sourceMongoConnection"> Source Mongo connection details. </param>
         /// <param name="targetMongoConnection"> Target Cosmos DB Mongo connection details. </param>
         /// <param name="collectionList"> List of Mongo Collections to be migrated. </param>
+        /// <param name="name"> Name of the migration. </param>
         /// <returns> A new <see cref="DataMigration.DatabaseMigrationCosmosDBMongoData"/> instance for mocking. </returns>
-        public static DatabaseMigrationCosmosDBMongoData DatabaseMigrationCosmosDBMongoData(ResourceIdentifier id = default, string name = default, Core.ResourceType resourceType = default, SystemData systemData = default, string scope = default, DataMigrationProvisioningState? provisioningState = default, string migrationStatus = default, DateTimeOffset? startedOn = default, DateTimeOffset? endedOn = default, ResourceIdentifier migrationService = default, string migrationOperationId = default, SqlMigrationErrorInfo migrationFailureError = default, string provisioningError = default, MongoConnectionInformation sourceMongoConnection = default, MongoConnectionInformation targetMongoConnection = default, IEnumerable<DataMigrationMongoMigrationCollectionInfo> collectionList = default)
+        public static DatabaseMigrationCosmosDBMongoData DatabaseMigrationCosmosDBMongoData(string scope = default, DataMigrationProvisioningState? provisioningState = default, string migrationStatus = default, DateTimeOffset? startedOn = default, DateTimeOffset? endedOn = default, ResourceIdentifier migrationService = default, string migrationOperationId = default, SqlMigrationErrorInfo migrationFailureError = default, string provisioningError = default, MongoConnectionInformation sourceMongoConnection = default, MongoConnectionInformation targetMongoConnection = default, IEnumerable<DataMigrationMongoMigrationCollectionInfo> collectionList = default, string name = default)
         {
-            return new DatabaseMigrationCosmosDBMongoData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                scope is null && provisioningState is null && migrationStatus is null && startedOn is null && endedOn is null && migrationService is null && migrationOperationId is null && migrationFailureError is null && provisioningError is null && sourceMongoConnection is null && targetMongoConnection is null && collectionList is null ? default : new DatabaseMigrationPropertiesCosmosDBMongo(
-                    default,
-                    scope,
-                    provisioningState,
-                    migrationStatus,
-                    startedOn,
-                    endedOn,
-                    migrationService,
-                    migrationOperationId,
-                    migrationFailureError,
-                    provisioningError,
-                    default,
-                    sourceMongoConnection,
-                    targetMongoConnection,
-                    (collectionList ?? new ChangeTrackingList<DataMigrationMongoMigrationCollectionInfo>()).ToList()),
-                default);
+            return new DatabaseMigrationCosmosDBMongoData(scope is null && provisioningState is null && migrationStatus is null && startedOn is null && endedOn is null && migrationService is null && migrationOperationId is null && migrationFailureError is null && provisioningError is null && sourceMongoConnection is null && targetMongoConnection is null && collectionList is null ? default : new DatabaseMigrationPropertiesCosmosDBMongo(
+                default,
+                scope,
+                provisioningState,
+                migrationStatus,
+                startedOn,
+                endedOn,
+                migrationService,
+                migrationOperationId,
+                migrationFailureError,
+                provisioningError,
+                default,
+                sourceMongoConnection,
+                targetMongoConnection,
+                (collectionList ?? new ChangeTrackingList<DataMigrationMongoMigrationCollectionInfo>()).ToList()), name, default);
         }
 
         /// <summary> Database Migration Resource properties for CosmosDb for Mongo. </summary>
@@ -585,28 +576,17 @@ namespace Azure.ResourceManager.DataMigration.Models
                 offlineConfiguration);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="provisioningState"> Provisioning state to track the async operation status. </param>
         /// <param name="integrationRuntimeState"> Current state of the Integration runtime. </param>
+        /// <param name="name"> Name of the Migration Service. </param>
         /// <returns> A new <see cref="DataMigration.MigrationServiceData"/> instance for mocking. </returns>
-        public static MigrationServiceData MigrationServiceData(ResourceIdentifier id = default, string name = default, Core.ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, DataMigrationProvisioningState? provisioningState = default, string integrationRuntimeState = default)
+        public static MigrationServiceData MigrationServiceData(IDictionary<string, string> tags = default, AzureLocation location = default, DataMigrationProvisioningState? provisioningState = default, string integrationRuntimeState = default, string name = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new MigrationServiceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                provisioningState is null && integrationRuntimeState is null ? default : new MigrationServiceProperties(provisioningState, integrationRuntimeState, default),
-                default);
+            return new MigrationServiceData(tags ?? new ChangeTrackingDictionary<string, string>(), location, provisioningState is null && integrationRuntimeState is null ? default : new MigrationServiceProperties(provisioningState, integrationRuntimeState, default), name, default);
         }
 
         /// <summary> An update to a Migration Service. </summary>
@@ -637,28 +617,16 @@ namespace Azure.ResourceManager.DataMigration.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="provisioningState"> Provisioning state to track the async operation status. </param>
         /// <param name="integrationRuntimeState"> Current state of the Integration runtime. </param>
         /// <returns> A new <see cref="DataMigration.SqlMigrationServiceData"/> instance for mocking. </returns>
-        public static SqlMigrationServiceData SqlMigrationServiceData(ResourceIdentifier id = default, string name = default, Core.ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string provisioningState = default, string integrationRuntimeState = default)
+        public static SqlMigrationServiceData SqlMigrationServiceData(IDictionary<string, string> tags = default, AzureLocation location = default, string provisioningState = default, string integrationRuntimeState = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new SqlMigrationServiceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                provisioningState is null && integrationRuntimeState is null ? default : new SqlMigrationServiceProperties(provisioningState, integrationRuntimeState, default),
-                default);
+            return new SqlMigrationServiceData(tags ?? new ChangeTrackingDictionary<string, string>(), location, provisioningState is null && integrationRuntimeState is null ? default : new SqlMigrationServiceProperties(provisioningState, integrationRuntimeState, default), default);
         }
 
         /// <summary> An update to a SQL Migration Service. </summary>
@@ -757,23 +725,13 @@ namespace Azure.ResourceManager.DataMigration.Models
         }
 
         /// <summary> A task resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Custom task properties. </param>
+        /// <param name="name"> Name of the Task. </param>
         /// <param name="eTag"> HTTP strong entity tag value. This is ignored if submitted. </param>
         /// <returns> A new <see cref="DataMigration.DataMigrationProjectTaskData"/> instance for mocking. </returns>
-        public static DataMigrationProjectTaskData DataMigrationProjectTaskData(ResourceIdentifier id = default, string name = default, Core.ResourceType resourceType = default, SystemData systemData = default, DataMigrationProjectTaskProperties properties = default, ETag? eTag = default)
+        public static DataMigrationProjectTaskData DataMigrationProjectTaskData(DataMigrationProjectTaskProperties properties = default, string name = default, ETag? eTag = default)
         {
-            return new DataMigrationProjectTaskData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                eTag,
-                default);
+            return new DataMigrationProjectTaskData(properties, name, eTag, default);
         }
 
         /// <summary>
@@ -5226,10 +5184,6 @@ namespace Azure.ResourceManager.DataMigration.Models
                 (exceptionsAndWarnings ?? new ChangeTrackingList<DataMigrationReportableException>()).ToList());
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="sourcePlatform"> Source platform for the project. </param>
@@ -5242,29 +5196,20 @@ namespace Azure.ResourceManager.DataMigration.Models
         /// <param name="provisioningState"> The project's provisioning state. </param>
         /// <param name="eTag"> HTTP strong entity tag value. This is ignored if submitted. </param>
         /// <returns> A new <see cref="DataMigration.DataMigrationProjectData"/> instance for mocking. </returns>
-        public static DataMigrationProjectData DataMigrationProjectData(ResourceIdentifier id = default, string name = default, Core.ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, DataMigrationProjectSourcePlatform? sourcePlatform = default, DataMigrationAadApp azureAuthenticationInfo = default, DataMigrationProjectTargetPlatform? targetPlatform = default, DateTimeOffset? createdOn = default, ServerConnectionInfo sourceConnectionInfo = default, ServerConnectionInfo targetConnectionInfo = default, IEnumerable<DataMigrationProjectDatabaseInfo> databasesInfo = default, DataMigrationProjectProvisioningState? provisioningState = default, ETag? eTag = default)
+        public static DataMigrationProjectData DataMigrationProjectData(IDictionary<string, string> tags = default, AzureLocation location = default, DataMigrationProjectSourcePlatform? sourcePlatform = default, DataMigrationAadApp azureAuthenticationInfo = default, DataMigrationProjectTargetPlatform? targetPlatform = default, DateTimeOffset? createdOn = default, ServerConnectionInfo sourceConnectionInfo = default, ServerConnectionInfo targetConnectionInfo = default, IEnumerable<DataMigrationProjectDatabaseInfo> databasesInfo = default, DataMigrationProjectProvisioningState? provisioningState = default, ETag? eTag = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DataMigrationProjectData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                sourcePlatform is null && azureAuthenticationInfo is null && targetPlatform is null && createdOn is null && sourceConnectionInfo is null && targetConnectionInfo is null && databasesInfo is null && provisioningState is null ? default : new ProjectProperties(
-                    sourcePlatform.GetValueOrDefault(),
-                    azureAuthenticationInfo,
-                    targetPlatform.GetValueOrDefault(),
-                    createdOn,
-                    sourceConnectionInfo,
-                    targetConnectionInfo,
-                    (databasesInfo ?? new ChangeTrackingList<DataMigrationProjectDatabaseInfo>()).ToList(),
-                    provisioningState,
-                    default),
-                eTag,
-                default);
+            return new DataMigrationProjectData(tags ?? new ChangeTrackingDictionary<string, string>(), location, sourcePlatform is null && azureAuthenticationInfo is null && targetPlatform is null && createdOn is null && sourceConnectionInfo is null && targetConnectionInfo is null && databasesInfo is null && provisioningState is null ? default : new ProjectProperties(
+                sourcePlatform.GetValueOrDefault(),
+                azureAuthenticationInfo,
+                targetPlatform.GetValueOrDefault(),
+                createdOn,
+                sourceConnectionInfo,
+                targetConnectionInfo,
+                (databasesInfo ?? new ChangeTrackingList<DataMigrationProjectDatabaseInfo>()).ToList(),
+                provisioningState,
+                default), eTag, default);
         }
 
         /// <summary> Project Database Details. </summary>
@@ -5276,21 +5221,12 @@ namespace Azure.ResourceManager.DataMigration.Models
         }
 
         /// <summary> Database Migration Resource for SQL Database. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Database Migration Resource properties for SQL database. </param>
+        /// <param name="name"> The name of the target database. </param>
         /// <returns> A new <see cref="DataMigration.DatabaseMigrationSqlDBData"/> instance for mocking. </returns>
-        public static DatabaseMigrationSqlDBData DatabaseMigrationSqlDBData(ResourceIdentifier id = default, string name = default, Core.ResourceType resourceType = default, SystemData systemData = default, DatabaseMigrationSqlDBProperties properties = default)
+        public static DatabaseMigrationSqlDBData DatabaseMigrationSqlDBData(DatabaseMigrationSqlDBProperties properties = default, string name = default)
         {
-            return new DatabaseMigrationSqlDBData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new DatabaseMigrationSqlDBData(properties, name, default);
         }
 
         /// <summary> Migration Operation Input. </summary>
@@ -5302,45 +5238,23 @@ namespace Azure.ResourceManager.DataMigration.Models
         }
 
         /// <summary> Database Migration Resource for SQL Managed Instance. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Database Migration Resource properties for SQL Managed Instance. </param>
+        /// <param name="name"> The name of the target database. </param>
         /// <returns> A new <see cref="DataMigration.DatabaseMigrationSqlMIData"/> instance for mocking. </returns>
-        public static DatabaseMigrationSqlMIData DatabaseMigrationSqlMIData(ResourceIdentifier id = default, string name = default, Core.ResourceType resourceType = default, SystemData systemData = default, DatabaseMigrationSqlMIProperties properties = default)
+        public static DatabaseMigrationSqlMIData DatabaseMigrationSqlMIData(DatabaseMigrationSqlMIProperties properties = default, string name = default)
         {
-            return new DatabaseMigrationSqlMIData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new DatabaseMigrationSqlMIData(properties, name, default);
         }
 
         /// <summary> Database Migration Resource for SQL Virtual Machine. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Database Migration Resource properties for SQL Virtual Machine. </param>
+        /// <param name="name"> The name of the target database. </param>
         /// <returns> A new <see cref="DataMigration.DatabaseMigrationSqlVmData"/> instance for mocking. </returns>
-        public static DatabaseMigrationSqlVmData DatabaseMigrationSqlVmData(ResourceIdentifier id = default, string name = default, Core.ResourceType resourceType = default, SystemData systemData = default, DatabaseMigrationSqlVmProperties properties = default)
+        public static DatabaseMigrationSqlVmData DatabaseMigrationSqlVmData(DatabaseMigrationSqlVmProperties properties = default, string name = default)
         {
-            return new DatabaseMigrationSqlVmData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new DatabaseMigrationSqlVmData(properties, name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="provisioningState"> The resource's provisioning state. </param>
@@ -5353,15 +5267,11 @@ namespace Azure.ResourceManager.DataMigration.Models
         /// <param name="kind"> The resource kind. Only 'vm' (the default) is supported. </param>
         /// <param name="sku"> Service SKU. </param>
         /// <returns> A new <see cref="DataMigration.DataMigrationServiceData"/> instance for mocking. </returns>
-        public static DataMigrationServiceData DataMigrationServiceData(ResourceIdentifier id = default, string name = default, Core.ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, DataMigrationServiceProvisioningState? provisioningState = default, string publicKey = default, string virtualSubnetId = default, string virtualNicId = default, string autoStopDelay = default, bool? shouldDeleteResourcesOnStop = default, ETag? eTag = default, string kind = default, DataMigrationServiceSku sku = default)
+        public static DataMigrationServiceData DataMigrationServiceData(IDictionary<string, string> tags = default, AzureLocation location = default, DataMigrationServiceProvisioningState? provisioningState = default, string publicKey = default, string virtualSubnetId = default, string virtualNicId = default, string autoStopDelay = default, bool? shouldDeleteResourcesOnStop = default, ETag? eTag = default, string kind = default, DataMigrationServiceSku sku = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new DataMigrationServiceData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 provisioningState is null && publicKey is null && virtualSubnetId is null && virtualNicId is null && autoStopDelay is null && shouldDeleteResourcesOnStop is null ? default : new DataMigrationServiceProperties(
@@ -5468,23 +5378,13 @@ namespace Azure.ResourceManager.DataMigration.Models
         }
 
         /// <summary> A file resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Custom file properties. </param>
+        /// <param name="name"> Name of the File. </param>
         /// <param name="eTag"> HTTP strong entity tag value. This is ignored if submitted. </param>
         /// <returns> A new <see cref="DataMigration.DataMigrationProjectFileData"/> instance for mocking. </returns>
-        public static DataMigrationProjectFileData DataMigrationProjectFileData(ResourceIdentifier id = default, string name = default, Core.ResourceType resourceType = default, SystemData systemData = default, DataMigrationProjectFileProperties properties = default, ETag? eTag = default)
+        public static DataMigrationProjectFileData DataMigrationProjectFileData(DataMigrationProjectFileProperties properties = default, string name = default, ETag? eTag = default)
         {
-            return new DataMigrationProjectFileData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                eTag,
-                default);
+            return new DataMigrationProjectFileData(properties, name, eTag, default);
         }
 
         /// <summary> Base class for file properties. </summary>
@@ -5623,6 +5523,19 @@ namespace Azure.ResourceManager.DataMigration.Models
             return new DataMigrationQuotaName(localizedValue, value, default);
         }
 
+        /// <summary> Database Migration Resource for SQL Database. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the target database. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Database Migration Resource properties for SQL database. </param>
+        /// <returns> A new <see cref="DataMigration.DatabaseMigrationSqlDBData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DatabaseMigrationSqlDBData DatabaseMigrationSqlDBData(ResourceIdentifier id, string name, Core.ResourceType resourceType, SystemData systemData, DatabaseMigrationSqlDBProperties properties)
+        {
+            return new DatabaseMigrationSqlDBData(properties, name, default);
+        }
+
         /// <summary> Database Migration Resource properties for SQL database. </summary>
         /// <param name="scope"> Resource Id of the target resource. </param>
         /// <param name="provisioningState"> Provisioning State of migration. ProvisioningState as Succeeded implies that validations have been performed and migration has started. </param>
@@ -5705,6 +5618,19 @@ namespace Azure.ResourceManager.DataMigration.Models
                 default);
         }
 
+        /// <summary> Database Migration Resource for SQL Managed Instance. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the target database. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Database Migration Resource properties for SQL Managed Instance. </param>
+        /// <returns> A new <see cref="DataMigration.DatabaseMigrationSqlMIData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DatabaseMigrationSqlMIData DatabaseMigrationSqlMIData(ResourceIdentifier id, string name, Core.ResourceType resourceType, SystemData systemData, DatabaseMigrationSqlMIProperties properties)
+        {
+            return new DatabaseMigrationSqlMIData(properties, name, default);
+        }
+
         /// <summary> Database Migration Resource properties for SQL Managed Instance. </summary>
         /// <param name="scope"> Resource Id of the target resource. </param>
         /// <param name="provisioningState"> Provisioning State of migration. ProvisioningState as Succeeded implies that validations have been performed and migration has started. </param>
@@ -5746,6 +5672,19 @@ namespace Azure.ResourceManager.DataMigration.Models
                 migrationStatusDetails,
                 backupConfiguration,
                 offlineConfiguration);
+        }
+
+        /// <summary> Database Migration Resource for SQL Virtual Machine. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the target database. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Database Migration Resource properties for SQL Virtual Machine. </param>
+        /// <returns> A new <see cref="DataMigration.DatabaseMigrationSqlVmData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DatabaseMigrationSqlVmData DatabaseMigrationSqlVmData(ResourceIdentifier id, string name, Core.ResourceType resourceType, SystemData systemData, DatabaseMigrationSqlVmProperties properties)
+        {
+            return new DatabaseMigrationSqlVmData(properties, name, default);
         }
 
         /// <summary> Database Migration Resource properties for SQL Virtual Machine. </summary>
@@ -5791,11 +5730,27 @@ namespace Azure.ResourceManager.DataMigration.Models
                 offlineConfiguration);
         }
 
+        /// <summary> A SQL Migration Service. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="provisioningState"> Provisioning state to track the async operation status. </param>
+        /// <param name="integrationRuntimeState"> Current state of the Integration runtime. </param>
+        /// <returns> A new <see cref="DataMigration.SqlMigrationServiceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SqlMigrationServiceData SqlMigrationServiceData(ResourceIdentifier id, string name, Core.ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, string provisioningState, string integrationRuntimeState)
+        {
+            return new SqlMigrationServiceData(tags ?? new ChangeTrackingDictionary<string, string>(), location, provisioningState is null && integrationRuntimeState is null ? default : new SqlMigrationServiceProperties(provisioningState, integrationRuntimeState, default), default);
+        }
+
         /// <summary> An Azure Database Migration Service (classic) resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="etag"> HTTP strong entity tag value. Ignored if submitted. </param>
@@ -5812,10 +5767,6 @@ namespace Azure.ResourceManager.DataMigration.Models
         public static DataMigrationServiceData DataMigrationServiceData(ResourceIdentifier id, string name, Core.ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ETag? etag, string kind, DataMigrationServiceSku sku, DataMigrationServiceProvisioningState? provisioningState, string publicKey, string virtualSubnetId, string virtualNicId, string autoStopDelay, bool? shouldDeleteResourcesOnStop)
         {
             return new DataMigrationServiceData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 provisioningState is null && publicKey is null && virtualSubnetId is null && virtualNicId is null && autoStopDelay is null && shouldDeleteResourcesOnStop is null ? default : new DataMigrationServiceProperties(
@@ -5833,31 +5784,24 @@ namespace Azure.ResourceManager.DataMigration.Models
         }
 
         /// <summary> A task resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the Task. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="etag"> HTTP strong entity tag value. This is ignored if submitted. </param>
         /// <param name="properties"> Custom task properties. </param>
         /// <returns> A new <see cref="DataMigration.DataMigrationProjectTaskData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static DataMigrationProjectTaskData DataMigrationProjectTaskData(ResourceIdentifier id, string name, Core.ResourceType resourceType, SystemData systemData, ETag? etag, DataMigrationProjectTaskProperties properties)
         {
-            return new DataMigrationProjectTaskData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                etag,
-                default);
+            return new DataMigrationProjectTaskData(properties, name, etag, default);
         }
 
         /// <summary> A project resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="etag"> HTTP strong entity tag value. This is ignored if submitted. </param>
@@ -5873,46 +5817,30 @@ namespace Azure.ResourceManager.DataMigration.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static DataMigrationProjectData DataMigrationProjectData(ResourceIdentifier id, string name, Core.ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ETag? etag, DataMigrationProjectSourcePlatform? sourcePlatform, DataMigrationAadApp azureAuthenticationInfo, DataMigrationProjectTargetPlatform? targetPlatform, DateTimeOffset? createdOn, ServerConnectionInfo sourceConnectionInfo, ServerConnectionInfo targetConnectionInfo, IEnumerable<DataMigrationProjectDatabaseInfo> databasesInfo, DataMigrationProjectProvisioningState? provisioningState)
         {
-            return new DataMigrationProjectData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                sourcePlatform is null && azureAuthenticationInfo is null && targetPlatform is null && createdOn is null && sourceConnectionInfo is null && targetConnectionInfo is null && databasesInfo is null && provisioningState is null ? default : new ProjectProperties(
-                    sourcePlatform.GetValueOrDefault(),
-                    azureAuthenticationInfo,
-                    targetPlatform.GetValueOrDefault(),
-                    createdOn,
-                    sourceConnectionInfo,
-                    targetConnectionInfo,
-                    (databasesInfo ?? new ChangeTrackingList<DataMigrationProjectDatabaseInfo>()).ToList(),
-                    provisioningState,
-                    default),
-                etag,
-                default);
+            return new DataMigrationProjectData(tags ?? new ChangeTrackingDictionary<string, string>(), location, sourcePlatform is null && azureAuthenticationInfo is null && targetPlatform is null && createdOn is null && sourceConnectionInfo is null && targetConnectionInfo is null && databasesInfo is null && provisioningState is null ? default : new ProjectProperties(
+                sourcePlatform.GetValueOrDefault(),
+                azureAuthenticationInfo,
+                targetPlatform.GetValueOrDefault(),
+                createdOn,
+                sourceConnectionInfo,
+                targetConnectionInfo,
+                (databasesInfo ?? new ChangeTrackingList<DataMigrationProjectDatabaseInfo>()).ToList(),
+                provisioningState,
+                default), etag, default);
         }
 
         /// <summary> A file resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the File. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="etag"> HTTP strong entity tag value. This is ignored if submitted. </param>
         /// <param name="properties"> Custom file properties. </param>
         /// <returns> A new <see cref="DataMigration.DataMigrationProjectFileData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static DataMigrationProjectFileData DataMigrationProjectFileData(ResourceIdentifier id, string name, Core.ResourceType resourceType, SystemData systemData, ETag? etag, DataMigrationProjectFileProperties properties)
         {
-            return new DataMigrationProjectFileData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                etag,
-                default);
+            return new DataMigrationProjectFileData(properties, name, etag, default);
         }
     }
 }

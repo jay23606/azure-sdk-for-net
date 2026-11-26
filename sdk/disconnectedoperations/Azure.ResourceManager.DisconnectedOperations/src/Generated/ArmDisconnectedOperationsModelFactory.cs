@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using Azure.Core;
 using Azure.ResourceManager.DisconnectedOperations;
@@ -154,21 +155,12 @@ namespace Azure.ResourceManager.DisconnectedOperations.Models
         }
 
         /// <summary> Holds the release information of a disconnected operations image. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the Image. </param>
         /// <returns> A new <see cref="DisconnectedOperations.DisconnectedOperationsImageData"/> instance for mocking. </returns>
-        public static DisconnectedOperationsImageData DisconnectedOperationsImageData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DisconnectedOperationsImageProperties properties = default)
+        public static DisconnectedOperationsImageData DisconnectedOperationsImageData(DisconnectedOperationsImageProperties properties = default, string name = default)
         {
-            return new DisconnectedOperationsImageData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new DisconnectedOperationsImageData(properties, name, default);
         }
 
         /// <summary> The image properties. </summary>
@@ -248,21 +240,12 @@ namespace Azure.ResourceManager.DisconnectedOperations.Models
         }
 
         /// <summary> Disconnected operations artifact resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the Artifact. </param>
         /// <returns> A new <see cref="DisconnectedOperations.DisconnectedOperationsArtifactData"/> instance for mocking. </returns>
-        public static DisconnectedOperationsArtifactData DisconnectedOperationsArtifactData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DisconnectedOperationsArtifactProperties properties = default)
+        public static DisconnectedOperationsArtifactData DisconnectedOperationsArtifactData(DisconnectedOperationsArtifactProperties properties = default, string name = default)
         {
-            return new DisconnectedOperationsArtifactData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new DisconnectedOperationsArtifactData(properties, name, default);
         }
 
         /// <summary> The artifact properties. </summary>
@@ -306,21 +289,12 @@ namespace Azure.ResourceManager.DisconnectedOperations.Models
         }
 
         /// <summary> Hardware settings resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the HardwareSetting. </param>
         /// <returns> A new <see cref="DisconnectedOperations.DisconnectedOperationsHardwareSettingData"/> instance for mocking. </returns>
-        public static DisconnectedOperationsHardwareSettingData DisconnectedOperationsHardwareSettingData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DisconnectedOperationsHardwareSettingProperties properties = default)
+        public static DisconnectedOperationsHardwareSettingData DisconnectedOperationsHardwareSettingData(DisconnectedOperationsHardwareSettingProperties properties = default, string name = default)
         {
-            return new DisconnectedOperationsHardwareSettingData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new DisconnectedOperationsHardwareSettingData(properties, name, default);
         }
 
         /// <summary> The hardware setting properties. </summary>
@@ -349,6 +323,45 @@ namespace Azure.ResourceManager.DisconnectedOperations.Models
                 solutionBuilderExtension,
                 deviceId,
                 default);
+        }
+
+        /// <summary> Holds the release information of a disconnected operations image. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the Image. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="DisconnectedOperations.DisconnectedOperationsImageData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DisconnectedOperationsImageData DisconnectedOperationsImageData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DisconnectedOperationsImageProperties properties)
+        {
+            return new DisconnectedOperationsImageData(properties, name, default);
+        }
+
+        /// <summary> Disconnected operations artifact resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the Artifact. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="DisconnectedOperations.DisconnectedOperationsArtifactData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DisconnectedOperationsArtifactData DisconnectedOperationsArtifactData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DisconnectedOperationsArtifactProperties properties)
+        {
+            return new DisconnectedOperationsArtifactData(properties, name, default);
+        }
+
+        /// <summary> Hardware settings resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the HardwareSetting. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="DisconnectedOperations.DisconnectedOperationsHardwareSettingData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DisconnectedOperationsHardwareSettingData DisconnectedOperationsHardwareSettingData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DisconnectedOperationsHardwareSettingProperties properties)
+        {
+            return new DisconnectedOperationsHardwareSettingData(properties, name, default);
         }
     }
 }

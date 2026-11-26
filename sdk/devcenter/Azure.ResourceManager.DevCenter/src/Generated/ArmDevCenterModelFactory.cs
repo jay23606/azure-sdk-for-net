@@ -19,10 +19,6 @@ namespace Azure.ResourceManager.DevCenter.Models
     public static partial class ArmDevCenterModelFactory
     {
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="description"> The description of the image. </param>
         /// <param name="publisher"> The publisher of the image. </param>
         /// <param name="offer"> The name of the image offer. </param>
@@ -31,25 +27,20 @@ namespace Azure.ResourceManager.DevCenter.Models
         /// <param name="provisioningState"> The provisioning state of the resource. </param>
         /// <param name="hibernateSupport"> Indicates whether this image has hibernate enabled. Not all images are capable of supporting hibernation. To find out more see https://aka.ms/devbox/hibernate. </param>
         /// <param name="architecture"> The architecture type of the image. </param>
+        /// <param name="name"> The name of the image. </param>
         /// <returns> A new <see cref="DevCenter.DevCenterImageData"/> instance for mocking. </returns>
-        public static DevCenterImageData DevCenterImageData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default, string publisher = default, string offer = default, string sku = default, RecommendedMachineConfiguration recommendedMachineConfiguration = default, DevCenterProvisioningState? provisioningState = default, DevCenterHibernateSupport? hibernateSupport = default, DevCenterArchitectureType? architecture = default)
+        public static DevCenterImageData DevCenterImageData(string description = default, string publisher = default, string offer = default, string sku = default, RecommendedMachineConfiguration recommendedMachineConfiguration = default, DevCenterProvisioningState? provisioningState = default, DevCenterHibernateSupport? hibernateSupport = default, DevCenterArchitectureType? architecture = default, string name = default)
         {
-            return new DevCenterImageData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                description is null && publisher is null && offer is null && sku is null && recommendedMachineConfiguration is null && provisioningState is null && hibernateSupport is null && architecture is null ? default : new ImageProperties(
-                    description,
-                    publisher,
-                    offer,
-                    sku,
-                    recommendedMachineConfiguration,
-                    provisioningState,
-                    hibernateSupport,
-                    architecture,
-                    default),
-                default);
+            return new DevCenterImageData(description is null && publisher is null && offer is null && sku is null && recommendedMachineConfiguration is null && provisioningState is null && hibernateSupport is null && architecture is null ? default : new ImageProperties(
+                description,
+                publisher,
+                offer,
+                sku,
+                recommendedMachineConfiguration,
+                provisioningState,
+                hibernateSupport,
+                architecture,
+                default), name, default);
         }
 
         /// <summary> Properties for a recommended machine configuration. </summary>
@@ -70,10 +61,6 @@ namespace Azure.ResourceManager.DevCenter.Models
             return new DevCenterResourceRange(min, max, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="displayName"> The display name of the devcenter. </param>
@@ -83,17 +70,14 @@ namespace Azure.ResourceManager.DevCenter.Models
         /// <param name="devBoxProvisioningInstallAzureMonitorAgentEnableStatus"> Indicates whether to install the Azure Monitor Agent service on Dev Boxes that belong to this dev center. </param>
         /// <param name="provisioningState"> The provisioning state of the resource. </param>
         /// <param name="devCenterUri"> The URI of the Dev Center. </param>
+        /// <param name="name"> The name of the devcenter. </param>
         /// <param name="identity"> Managed identity properties. </param>
         /// <returns> A new <see cref="DevCenter.DevCenterData"/> instance for mocking. </returns>
-        public static DevCenterData DevCenterData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string displayName = default, DevCenterCustomerManagedKeyEncryption customerManagedKeyEncryption = default, DevCenterCatalogItemSyncEnableStatus? catalogItemSyncEnableStatus = default, DevCenterMicrosoftHostedNetworkEnableStatus? microsoftHostedNetworkEnableStatus = default, DevCenterInstallAzureMonitorAgentEnableStatus? devBoxProvisioningInstallAzureMonitorAgentEnableStatus = default, DevCenterProvisioningState? provisioningState = default, Uri devCenterUri = default, ManagedServiceIdentity identity = default)
+        public static DevCenterData DevCenterData(IDictionary<string, string> tags = default, AzureLocation location = default, string displayName = default, DevCenterCustomerManagedKeyEncryption customerManagedKeyEncryption = default, DevCenterCatalogItemSyncEnableStatus? catalogItemSyncEnableStatus = default, DevCenterMicrosoftHostedNetworkEnableStatus? microsoftHostedNetworkEnableStatus = default, DevCenterInstallAzureMonitorAgentEnableStatus? devBoxProvisioningInstallAzureMonitorAgentEnableStatus = default, DevCenterProvisioningState? provisioningState = default, Uri devCenterUri = default, string name = default, ManagedServiceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new DevCenterData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 customerManagedKeyEncryption is null && displayName is null && catalogItemSyncEnableStatus is null && microsoftHostedNetworkEnableStatus is null && devBoxProvisioningInstallAzureMonitorAgentEnableStatus is null && provisioningState is null && devCenterUri is null ? default : new DevCenterProperties(
@@ -105,6 +89,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     default,
                     provisioningState,
                     devCenterUri),
+                name,
                 identity,
                 default);
         }
@@ -161,24 +146,15 @@ namespace Azure.ResourceManager.DevCenter.Models
             return new DevCenterTrackedResourceUpdate(tags ?? new ChangeTrackingDictionary<string, string>(), location, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="resourcePolicies"> Resource policies that are a part of this project policy. </param>
         /// <param name="scopes"> Resources that have access to the shared resources that are a part of this project policy. </param>
         /// <param name="configurationPolicies"> Configuration Policies part of this project policy. </param>
         /// <param name="provisioningState"> The provisioning state of the resource. </param>
+        /// <param name="name"> The name of the project policy. </param>
         /// <returns> A new <see cref="DevCenter.DevCenterProjectPolicyData"/> instance for mocking. </returns>
-        public static DevCenterProjectPolicyData DevCenterProjectPolicyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<DevCenterResourcePolicy> resourcePolicies = default, IEnumerable<string> scopes = default, DevCenterConfigurationPolicies configurationPolicies = default, DevCenterProvisioningState? provisioningState = default)
+        public static DevCenterProjectPolicyData DevCenterProjectPolicyData(IEnumerable<DevCenterResourcePolicy> resourcePolicies = default, IEnumerable<string> scopes = default, DevCenterConfigurationPolicies configurationPolicies = default, DevCenterProvisioningState? provisioningState = default, string name = default)
         {
-            return new DevCenterProjectPolicyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                resourcePolicies is null && scopes is null && configurationPolicies is null && provisioningState is null ? default : new ProjectPolicyProperties((resourcePolicies ?? new ChangeTrackingList<DevCenterResourcePolicy>()).ToList(), (scopes ?? new ChangeTrackingList<string>()).ToList(), configurationPolicies, default, provisioningState),
-                default);
+            return new DevCenterProjectPolicyData(resourcePolicies is null && scopes is null && configurationPolicies is null && provisioningState is null ? default : new ProjectPolicyProperties((resourcePolicies ?? new ChangeTrackingList<DevCenterResourcePolicy>()).ToList(), (scopes ?? new ChangeTrackingList<string>()).ToList(), configurationPolicies, default, provisioningState), name, default);
         }
 
         /// <summary> A resource policy. </summary>
@@ -249,10 +225,6 @@ namespace Azure.ResourceManager.DevCenter.Models
             return new DevCenterProjectPolicyPatch(resourcePolicies is null && scopes is null && configurationPolicies is null ? default : new ProjectPolicyUpdateProperties((resourcePolicies ?? new ChangeTrackingList<DevCenterResourcePolicy>()).ToList(), (scopes ?? new ChangeTrackingList<string>()).ToList(), configurationPolicies, default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="devCenterId"> Resource Id of an associated DevCenter. </param>
@@ -268,17 +240,14 @@ namespace Azure.ResourceManager.DevCenter.Models
         /// <param name="workspaceStorageMode"> Indicates whether workspace storage is enabled. </param>
         /// <param name="provisioningState"> The provisioning state of the resource. </param>
         /// <param name="devCenterUri"> The URI of the Dev Center resource this project is associated with. </param>
+        /// <param name="name"> The name of the project. </param>
         /// <param name="identity"> Managed identity properties. </param>
         /// <returns> A new <see cref="DevCenter.DevCenterProjectData"/> instance for mocking. </returns>
-        public static DevCenterProjectData DevCenterProjectData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ResourceIdentifier devCenterId = default, string description = default, int? maxDevBoxesPerUser = default, string displayName = default, DevCenterProjectCustomizationSettings customizationSettings = default, DevCenterDevBoxScheduleDeleteSettings devBoxScheduleDeleteSettings = default, DevCenterServerlessGpuSessionsSettings serverlessGpuSessionsSettings = default, IEnumerable<DevCenterAssignedGroup> assignedGroups = default, IEnumerable<DevCenterCatalogItemType> catalogItemSyncTypes = default, AzureAiServicesMode? azureAiServicesMode = default, DevCenterWorkspaceStorageMode? workspaceStorageMode = default, DevCenterProvisioningState? provisioningState = default, Uri devCenterUri = default, ManagedServiceIdentity identity = default)
+        public static DevCenterProjectData DevCenterProjectData(IDictionary<string, string> tags = default, AzureLocation location = default, ResourceIdentifier devCenterId = default, string description = default, int? maxDevBoxesPerUser = default, string displayName = default, DevCenterProjectCustomizationSettings customizationSettings = default, DevCenterDevBoxScheduleDeleteSettings devBoxScheduleDeleteSettings = default, DevCenterServerlessGpuSessionsSettings serverlessGpuSessionsSettings = default, IEnumerable<DevCenterAssignedGroup> assignedGroups = default, IEnumerable<DevCenterCatalogItemType> catalogItemSyncTypes = default, AzureAiServicesMode? azureAiServicesMode = default, DevCenterWorkspaceStorageMode? workspaceStorageMode = default, DevCenterProvisioningState? provisioningState = default, Uri devCenterUri = default, string name = default, ManagedServiceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new DevCenterProjectData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 devCenterId is null && description is null && maxDevBoxesPerUser is null && displayName is null && catalogItemSyncTypes is null && customizationSettings is null && devBoxScheduleDeleteSettings is null && azureAiServicesMode is null && serverlessGpuSessionsSettings is null && workspaceStorageMode is null && assignedGroups is null && provisioningState is null && devCenterUri is null ? default : new ProjectProperties(
@@ -296,6 +265,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     default,
                     provisioningState,
                     devCenterUri),
+                name,
                 identity,
                 default);
         }
@@ -430,37 +400,24 @@ namespace Azure.ResourceManager.DevCenter.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> The provisioning state of the resource. </param>
         /// <param name="networkConnectionId"> The resource ID of the NetworkConnection you want to attach. </param>
         /// <param name="networkConnectionLocation"> The geo-location where the NetworkConnection resource specified in 'networkConnectionResourceId' property lives. </param>
         /// <param name="healthCheckStatus"> Health check status values. </param>
         /// <param name="domainJoinType"> AAD Join type of the network. This is populated based on the referenced Network Connection. </param>
+        /// <param name="name"> The name of the attached NetworkConnection. </param>
         /// <returns> A new <see cref="DevCenter.AttachedNetworkConnectionData"/> instance for mocking. </returns>
-        public static AttachedNetworkConnectionData AttachedNetworkConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DevCenterProvisioningState? provisioningState = default, ResourceIdentifier networkConnectionId = default, AzureLocation? networkConnectionLocation = default, DevCenterHealthCheckStatus? healthCheckStatus = default, DomainJoinType? domainJoinType = default)
+        public static AttachedNetworkConnectionData AttachedNetworkConnectionData(DevCenterProvisioningState? provisioningState = default, ResourceIdentifier networkConnectionId = default, AzureLocation? networkConnectionLocation = default, DevCenterHealthCheckStatus? healthCheckStatus = default, DomainJoinType? domainJoinType = default, string name = default)
         {
-            return new AttachedNetworkConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && networkConnectionId is null && networkConnectionLocation is null && healthCheckStatus is null && domainJoinType is null ? default : new AttachedNetworkConnectionProperties(
-                    provisioningState,
-                    networkConnectionId,
-                    networkConnectionLocation,
-                    healthCheckStatus,
-                    domainJoinType,
-                    default),
-                default);
+            return new AttachedNetworkConnectionData(provisioningState is null && networkConnectionId is null && networkConnectionLocation is null && healthCheckStatus is null && domainJoinType is null ? default : new AttachedNetworkConnectionProperties(
+                provisioningState,
+                networkConnectionId,
+                networkConnectionLocation,
+                healthCheckStatus,
+                domainJoinType,
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="gitHub"> Properties for a GitHub catalog type. </param>
         /// <param name="adoGit"> Properties for an Azure DevOps catalog type. </param>
         /// <param name="syncType"> Indicates the type of sync that is configured for the catalog. </param>
@@ -472,28 +429,23 @@ namespace Azure.ResourceManager.DevCenter.Models
         /// <param name="connectionState"> The connection state of the catalog. </param>
         /// <param name="lastConnectionOn"> When the catalog was last connected. </param>
         /// <param name="lastSyncOn"> When the catalog was last synced. </param>
+        /// <param name="name"> The name of the Catalog. </param>
         /// <returns> A new <see cref="DevCenter.DevCenterCatalogData"/> instance for mocking. </returns>
-        public static DevCenterCatalogData DevCenterCatalogData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DevCenterGitCatalog gitHub = default, DevCenterGitCatalog adoGit = default, DevCenterCatalogSyncType? syncType = default, DevCenterCatalogAutoImageBuildEnableStatus? autoImageBuildEnableStatus = default, IDictionary<string, string> tags = default, DevCenterProvisioningState? provisioningState = default, DevCenterCatalogSyncState? syncState = default, DevCenterSyncStats lastSyncStats = default, DevCenterCatalogConnectionState? connectionState = default, DateTimeOffset? lastConnectionOn = default, DateTimeOffset? lastSyncOn = default)
+        public static DevCenterCatalogData DevCenterCatalogData(DevCenterGitCatalog gitHub = default, DevCenterGitCatalog adoGit = default, DevCenterCatalogSyncType? syncType = default, DevCenterCatalogAutoImageBuildEnableStatus? autoImageBuildEnableStatus = default, IDictionary<string, string> tags = default, DevCenterProvisioningState? provisioningState = default, DevCenterCatalogSyncState? syncState = default, DevCenterSyncStats lastSyncStats = default, DevCenterCatalogConnectionState? connectionState = default, DateTimeOffset? lastConnectionOn = default, DateTimeOffset? lastSyncOn = default, string name = default)
         {
-            return new DevCenterCatalogData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                gitHub is null && adoGit is null && syncType is null && autoImageBuildEnableStatus is null && tags is null && provisioningState is null && syncState is null && lastSyncStats is null && connectionState is null && lastConnectionOn is null && lastSyncOn is null ? default : new CatalogProperties(
-                    gitHub,
-                    adoGit,
-                    syncType,
-                    autoImageBuildEnableStatus,
-                    tags ?? new ChangeTrackingDictionary<string, string>(),
-                    default,
-                    provisioningState,
-                    syncState,
-                    lastSyncStats,
-                    connectionState,
-                    lastConnectionOn,
-                    lastSyncOn),
-                default);
+            return new DevCenterCatalogData(gitHub is null && adoGit is null && syncType is null && autoImageBuildEnableStatus is null && tags is null && provisioningState is null && syncState is null && lastSyncStats is null && connectionState is null && lastConnectionOn is null && lastSyncOn is null ? default : new CatalogProperties(
+                gitHub,
+                adoGit,
+                syncType,
+                autoImageBuildEnableStatus,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                default,
+                provisioningState,
+                syncState,
+                lastSyncStats,
+                connectionState,
+                lastConnectionOn,
+                lastSyncOn), name, default);
         }
 
         /// <summary> Stats of the synchronization. </summary>
@@ -590,24 +542,15 @@ namespace Azure.ResourceManager.DevCenter.Models
             return new DevCenterCatalogSyncError(path, (errorDetails ?? new ChangeTrackingList<DevCenterCatalogErrorDetails>()).ToList(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="description"> A short description of the environment definition. </param>
         /// <param name="parameters"> Input parameters passed to an environment. </param>
         /// <param name="templatePath"> Path to the Environment Definition entrypoint file. </param>
         /// <param name="validationStatus"> Validation status for the environment definition. </param>
+        /// <param name="name"> The name of the Environment Definition. </param>
         /// <returns> A new <see cref="DevCenter.EnvironmentDefinitionData"/> instance for mocking. </returns>
-        public static EnvironmentDefinitionData EnvironmentDefinitionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default, IEnumerable<DevCenterEnvironmentDefinitionParameterInfo> parameters = default, string templatePath = default, DevCenterCatalogResourceValidationStatus? validationStatus = default)
+        public static EnvironmentDefinitionData EnvironmentDefinitionData(string description = default, IEnumerable<DevCenterEnvironmentDefinitionParameterInfo> parameters = default, string templatePath = default, DevCenterCatalogResourceValidationStatus? validationStatus = default, string name = default)
         {
-            return new EnvironmentDefinitionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                description is null && parameters is null && templatePath is null && validationStatus is null ? default : new EnvironmentDefinitionProperties(description, (parameters ?? new ChangeTrackingList<DevCenterEnvironmentDefinitionParameterInfo>()).ToList(), templatePath, validationStatus, default),
-                default);
+            return new EnvironmentDefinitionData(description is null && parameters is null && templatePath is null && validationStatus is null ? default : new EnvironmentDefinitionProperties(description, (parameters ?? new ChangeTrackingList<DevCenterEnvironmentDefinitionParameterInfo>()).ToList(), templatePath, validationStatus, default), name, default);
         }
 
         /// <summary> Properties of an Environment Definition parameter. </summary>
@@ -640,71 +583,43 @@ namespace Azure.ResourceManager.DevCenter.Models
             return new DevCenterCatalogResourceValidationErrorDetails((errors ?? new ChangeTrackingList<DevCenterCatalogErrorDetails>()).ToList(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> The provisioning state of the resource. </param>
         /// <param name="galleryResourceId"> The resource ID of the backing Azure Compute Gallery. </param>
+        /// <param name="name"> The name of the gallery. </param>
         /// <returns> A new <see cref="DevCenter.DevCenterGalleryData"/> instance for mocking. </returns>
-        public static DevCenterGalleryData DevCenterGalleryData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DevCenterProvisioningState? provisioningState = default, ResourceIdentifier galleryResourceId = default)
+        public static DevCenterGalleryData DevCenterGalleryData(DevCenterProvisioningState? provisioningState = default, ResourceIdentifier galleryResourceId = default, string name = default)
         {
-            return new DevCenterGalleryData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && galleryResourceId is null ? default : new GalleryProperties(provisioningState, galleryResourceId, default),
-                default);
+            return new DevCenterGalleryData(provisioningState is null && galleryResourceId is null ? default : new GalleryProperties(provisioningState, galleryResourceId, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="namePropertiesName"> The semantic version string. </param>
         /// <param name="publishedOn"> The datetime that the backing image version was published. </param>
         /// <param name="isExcludedFromLatest"> If the version should be excluded from being treated as the latest version. </param>
         /// <param name="osDiskImageSizeInGB"> The size of the OS disk image, in GB. </param>
         /// <param name="provisioningState"> The provisioning state of the resource. </param>
+        /// <param name="name"> The version of the image. </param>
         /// <returns> A new <see cref="DevCenter.ImageVersionData"/> instance for mocking. </returns>
-        public static ImageVersionData ImageVersionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string namePropertiesName = default, DateTimeOffset? publishedOn = default, bool? isExcludedFromLatest = default, int? osDiskImageSizeInGB = default, DevCenterProvisioningState? provisioningState = default)
+        public static ImageVersionData ImageVersionData(string namePropertiesName = default, DateTimeOffset? publishedOn = default, bool? isExcludedFromLatest = default, int? osDiskImageSizeInGB = default, DevCenterProvisioningState? provisioningState = default, string name = default)
         {
-            return new ImageVersionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                namePropertiesName is null && publishedOn is null && isExcludedFromLatest is null && osDiskImageSizeInGB is null && provisioningState is null ? default : new ImageVersionProperties(
-                    namePropertiesName,
-                    publishedOn,
-                    isExcludedFromLatest,
-                    osDiskImageSizeInGB,
-                    provisioningState,
-                    default),
-                default);
+            return new ImageVersionData(namePropertiesName is null && publishedOn is null && isExcludedFromLatest is null && osDiskImageSizeInGB is null && provisioningState is null ? default : new ImageVersionProperties(
+                namePropertiesName,
+                publishedOn,
+                isExcludedFromLatest,
+                osDiskImageSizeInGB,
+                provisioningState,
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="displayName"> The display name of the environment type. </param>
         /// <param name="provisioningState"> The provisioning state of the resource. </param>
+        /// <param name="name"> The name of the environment type. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <returns> A new <see cref="DevCenter.DevCenterEnvironmentTypeData"/> instance for mocking. </returns>
-        public static DevCenterEnvironmentTypeData DevCenterEnvironmentTypeData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string displayName = default, DevCenterProvisioningState? provisioningState = default, IDictionary<string, string> tags = default)
+        public static DevCenterEnvironmentTypeData DevCenterEnvironmentTypeData(string displayName = default, DevCenterProvisioningState? provisioningState = default, string name = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DevCenterEnvironmentTypeData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                displayName is null && provisioningState is null ? default : new EnvironmentTypeProperties(displayName, default, provisioningState),
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new DevCenterEnvironmentTypeData(displayName is null && provisioningState is null ? default : new EnvironmentTypeProperties(displayName, default, provisioningState), name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <param name="displayName"> The display name of the environment type. </param>
@@ -717,10 +632,6 @@ namespace Azure.ResourceManager.DevCenter.Models
             return new DevCenterEnvironmentTypePatch(displayName is null ? default : new EnvironmentTypeUpdateProperties(displayName, default), tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="deploymentTargetId"> Id of a subscription that the environment type will be mapped to. The environment's resources will be deployed into this subscription. </param>
@@ -730,17 +641,14 @@ namespace Azure.ResourceManager.DevCenter.Models
         /// <param name="roles"> A map of roles to assign to the environment creator. </param>
         /// <param name="provisioningState"> The provisioning state of the resource. </param>
         /// <param name="environmentCount"> The number of environments of this type. </param>
+        /// <param name="name"> The name of the environment type. </param>
         /// <param name="identity"> Managed identity properties. </param>
         /// <returns> A new <see cref="DevCenter.DevCenterProjectEnvironmentData"/> instance for mocking. </returns>
-        public static DevCenterProjectEnvironmentData DevCenterProjectEnvironmentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ResourceIdentifier deploymentTargetId = default, string displayName = default, EnvironmentTypeEnableStatus? status = default, IDictionary<string, DevCenterUserRoleAssignments> userRoleAssignments = default, IDictionary<string, DevCenterEnvironmentRole> roles = default, DevCenterProvisioningState? provisioningState = default, int? environmentCount = default, ManagedServiceIdentity identity = default)
+        public static DevCenterProjectEnvironmentData DevCenterProjectEnvironmentData(IDictionary<string, string> tags = default, AzureLocation location = default, ResourceIdentifier deploymentTargetId = default, string displayName = default, EnvironmentTypeEnableStatus? status = default, IDictionary<string, DevCenterUserRoleAssignments> userRoleAssignments = default, IDictionary<string, DevCenterEnvironmentRole> roles = default, DevCenterProvisioningState? provisioningState = default, int? environmentCount = default, string name = default, ManagedServiceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new DevCenterProjectEnvironmentData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 deploymentTargetId is null && displayName is null && status is null && roles is null && userRoleAssignments is null && provisioningState is null && environmentCount is null ? default : new ProjectEnvironmentTypeProperties(
@@ -752,6 +660,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     default,
                     provisioningState,
                     environmentCount),
+                name,
                 identity,
                 default);
         }
@@ -796,10 +705,6 @@ namespace Azure.ResourceManager.DevCenter.Models
                 default), tags ?? new ChangeTrackingDictionary<string, string>(), identity, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="imageReference"> Image reference information. </param>
@@ -811,30 +716,23 @@ namespace Azure.ResourceManager.DevCenter.Models
         /// <param name="imageValidationErrorDetails"> Details for image validator error. Populated when the image validation is not successful. </param>
         /// <param name="validationStatus"> Validation status for the Dev Box Definition. </param>
         /// <param name="activeImageReference"> Image reference information for the currently active image (only populated during updates). </param>
+        /// <param name="name"> The name of the Dev Box definition. </param>
         /// <returns> A new <see cref="DevCenter.DevBoxDefinitionData"/> instance for mocking. </returns>
-        public static DevBoxDefinitionData DevBoxDefinitionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, DevCenterImageReference imageReference = default, DevCenterSku sku = default, string osStorageType = default, DevCenterHibernateSupport? hibernateSupport = default, DevCenterProvisioningState? provisioningState = default, ImageValidationStatus? imageValidationStatus = default, ImageValidationErrorDetails imageValidationErrorDetails = default, DevCenterCatalogResourceValidationStatus? validationStatus = default, DevCenterImageReference activeImageReference = default)
+        public static DevBoxDefinitionData DevBoxDefinitionData(IDictionary<string, string> tags = default, AzureLocation location = default, DevCenterImageReference imageReference = default, DevCenterSku sku = default, string osStorageType = default, DevCenterHibernateSupport? hibernateSupport = default, DevCenterProvisioningState? provisioningState = default, ImageValidationStatus? imageValidationStatus = default, ImageValidationErrorDetails imageValidationErrorDetails = default, DevCenterCatalogResourceValidationStatus? validationStatus = default, DevCenterImageReference activeImageReference = default, string name = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DevBoxDefinitionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                imageReference is null && sku is null && osStorageType is null && hibernateSupport is null && provisioningState is null && imageValidationStatus is null && imageValidationErrorDetails is null && validationStatus is null && activeImageReference is null ? default : new DevBoxDefinitionProperties(
-                    imageReference,
-                    sku,
-                    osStorageType,
-                    hibernateSupport,
-                    default,
-                    provisioningState,
-                    imageValidationStatus,
-                    imageValidationErrorDetails,
-                    validationStatus,
-                    activeImageReference),
-                default);
+            return new DevBoxDefinitionData(tags ?? new ChangeTrackingDictionary<string, string>(), location, imageReference is null && sku is null && osStorageType is null && hibernateSupport is null && provisioningState is null && imageValidationStatus is null && imageValidationErrorDetails is null && validationStatus is null && activeImageReference is null ? default : new DevBoxDefinitionProperties(
+                imageReference,
+                sku,
+                osStorageType,
+                hibernateSupport,
+                default,
+                provisioningState,
+                imageValidationStatus,
+                imageValidationErrorDetails,
+                validationStatus,
+                activeImageReference), name, default);
         }
 
         /// <summary> Image validation error details. </summary>
@@ -887,23 +785,14 @@ namespace Azure.ResourceManager.DevCenter.Models
             return new DevBoxDefinitionPatch(tags ?? new ChangeTrackingDictionary<string, string>(), location, default, imageReference is null && sku is null && osStorageType is null && hibernateSupport is null ? default : new DevBoxDefinitionUpdateProperties(imageReference, sku, osStorageType, hibernateSupport, default));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="inputs"> Inputs to the task. </param>
         /// <param name="timeout"> The default timeout for the task. </param>
         /// <param name="validationStatus"> Validation status for the Task. </param>
+        /// <param name="name"> The name of the Task. </param>
         /// <returns> A new <see cref="DevCenter.DevCenterCatalogTaskData"/> instance for mocking. </returns>
-        public static DevCenterCatalogTaskData DevCenterCatalogTaskData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IReadOnlyDictionary<string, DevCenterCustomizationTaskInput> inputs = default, int? timeout = default, DevCenterCatalogResourceValidationStatus? validationStatus = default)
+        public static DevCenterCatalogTaskData DevCenterCatalogTaskData(IReadOnlyDictionary<string, DevCenterCustomizationTaskInput> inputs = default, int? timeout = default, DevCenterCatalogResourceValidationStatus? validationStatus = default, string name = default)
         {
-            return new DevCenterCatalogTaskData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                inputs is null && timeout is null && validationStatus is null ? default : new CustomizationTaskProperties(inputs ?? new ChangeTrackingDictionary<string, DevCenterCustomizationTaskInput>(), timeout, validationStatus, default),
-                default);
+            return new DevCenterCatalogTaskData(inputs is null && timeout is null && validationStatus is null ? default : new CustomizationTaskProperties(inputs ?? new ChangeTrackingDictionary<string, DevCenterCustomizationTaskInput>(), timeout, validationStatus, default), name, default);
         }
 
         /// <summary> Input for a Task. </summary>
@@ -916,10 +805,6 @@ namespace Azure.ResourceManager.DevCenter.Models
             return new DevCenterCustomizationTaskInput(description, @type, @required, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="imageReference"> Image reference information. </param>
         /// <param name="fileUri"> The URL to the repository file containing the image definition. </param>
         /// <param name="latestBuild"> Details about the latest build. </param>
@@ -931,28 +816,23 @@ namespace Azure.ResourceManager.DevCenter.Models
         /// <param name="tasks"> Tasks to run at Dev Box provisioning time. </param>
         /// <param name="userTasks"> Tasks to run when a user first logs into a Dev Box. </param>
         /// <param name="extends"> Another Image Definition that this one extends. </param>
+        /// <param name="name"> The name of the Image Definition. </param>
         /// <returns> A new <see cref="DevCenter.ImageDefinitionData"/> instance for mocking. </returns>
-        public static ImageDefinitionData ImageDefinitionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DevCenterImageReference imageReference = default, string fileUri = default, DevCenterLatestImageBuild latestBuild = default, ImageValidationStatus? imageValidationStatus = default, ImageValidationErrorDetails imageValidationErrorDetails = default, DevCenterCatalogResourceValidationStatus? validationStatus = default, DevCenterImageReference activeImageReference = default, DevCenterAutoImageBuildStatus? autoImageBuild = default, IEnumerable<DevCenterCustomizationTaskInstance> tasks = default, IEnumerable<DevCenterCustomizationTaskInstance> userTasks = default, DevCenterImageDefinitionReference extends = default)
+        public static ImageDefinitionData ImageDefinitionData(DevCenterImageReference imageReference = default, string fileUri = default, DevCenterLatestImageBuild latestBuild = default, ImageValidationStatus? imageValidationStatus = default, ImageValidationErrorDetails imageValidationErrorDetails = default, DevCenterCatalogResourceValidationStatus? validationStatus = default, DevCenterImageReference activeImageReference = default, DevCenterAutoImageBuildStatus? autoImageBuild = default, IEnumerable<DevCenterCustomizationTaskInstance> tasks = default, IEnumerable<DevCenterCustomizationTaskInstance> userTasks = default, DevCenterImageDefinitionReference extends = default, string name = default)
         {
-            return new ImageDefinitionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                imageReference is null && fileUri is null && latestBuild is null && imageValidationStatus is null && imageValidationErrorDetails is null && validationStatus is null && activeImageReference is null && autoImageBuild is null && tasks is null && userTasks is null && extends is null ? default : new ImageDefinitionProperties(
-                    imageReference,
-                    fileUri,
-                    latestBuild,
-                    imageValidationStatus,
-                    imageValidationErrorDetails,
-                    validationStatus,
-                    activeImageReference,
-                    autoImageBuild,
-                    (tasks ?? new ChangeTrackingList<DevCenterCustomizationTaskInstance>()).ToList(),
-                    (userTasks ?? new ChangeTrackingList<DevCenterCustomizationTaskInstance>()).ToList(),
-                    extends,
-                    default),
-                default);
+            return new ImageDefinitionData(imageReference is null && fileUri is null && latestBuild is null && imageValidationStatus is null && imageValidationErrorDetails is null && validationStatus is null && activeImageReference is null && autoImageBuild is null && tasks is null && userTasks is null && extends is null ? default : new ImageDefinitionProperties(
+                imageReference,
+                fileUri,
+                latestBuild,
+                imageValidationStatus,
+                imageValidationErrorDetails,
+                validationStatus,
+                activeImageReference,
+                autoImageBuild,
+                (tasks ?? new ChangeTrackingList<DevCenterCustomizationTaskInstance>()).ToList(),
+                (userTasks ?? new ChangeTrackingList<DevCenterCustomizationTaskInstance>()).ToList(),
+                extends,
+                default), name, default);
         }
 
         /// <summary> Details about the latest build. </summary>
@@ -1006,31 +886,22 @@ namespace Azure.ResourceManager.DevCenter.Models
             return new DevCenterImageDefinitionReference(imageDefinition, (parameters ?? new ChangeTrackingList<DevCenterDefinitionParametersItem>()).ToList(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="imageReference"> The specific image version used by the build. </param>
         /// <param name="status"> The status of the build. </param>
         /// <param name="startsOn"> Start time of the task group. </param>
         /// <param name="endsOn"> End time of the task group. </param>
         /// <param name="errorDetails"> Details for image creation error. Populated when the image creation is not successful. </param>
+        /// <param name="name"> The ID of the Image Definition Build. </param>
         /// <returns> A new <see cref="DevCenter.ImageDefinitionBuildData"/> instance for mocking. </returns>
-        public static ImageDefinitionBuildData ImageDefinitionBuildData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DevCenterImageReference imageReference = default, DevCenterImageDefinitionBuildStatus? status = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, DevCenterImageCreationErrorDetails errorDetails = default)
+        public static ImageDefinitionBuildData ImageDefinitionBuildData(DevCenterImageReference imageReference = default, DevCenterImageDefinitionBuildStatus? status = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, DevCenterImageCreationErrorDetails errorDetails = default, string name = default)
         {
-            return new ImageDefinitionBuildData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                imageReference is null && status is null && startsOn is null && endsOn is null && errorDetails is null ? default : new ImageDefinitionBuildProperties(
-                    imageReference,
-                    status,
-                    startsOn,
-                    endsOn,
-                    errorDetails,
-                    default),
-                default);
+            return new ImageDefinitionBuildData(imageReference is null && status is null && startsOn is null && endsOn is null && errorDetails is null ? default : new ImageDefinitionBuildProperties(
+                imageReference,
+                status,
+                startsOn,
+                endsOn,
+                errorDetails,
+                default), name, default);
         }
 
         /// <summary> Image creation error details. </summary>
@@ -1043,10 +914,6 @@ namespace Azure.ResourceManager.DevCenter.Models
         }
 
         /// <summary> Represents a specific build of an Image Definition. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="imageReference"> The specific image version used by the build. </param>
         /// <param name="status"> The status of the build. </param>
         /// <param name="startsOn"> Start time of the task group. </param>
@@ -1054,15 +921,11 @@ namespace Azure.ResourceManager.DevCenter.Models
         /// <param name="errorDetails"> Details for image creation error. Populated when the image creation is not successful. </param>
         /// <param name="taskGroups"> The list of task groups executed during the image definition build. </param>
         /// <returns> A new <see cref="Models.DevCenterImageDefinitionBuildDetails"/> instance for mocking. </returns>
-        public static DevCenterImageDefinitionBuildDetails DevCenterImageDefinitionBuildDetails(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DevCenterImageReference imageReference = default, DevCenterImageDefinitionBuildStatus? status = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, DevCenterImageCreationErrorDetails errorDetails = default, IEnumerable<DevCenterImageDefinitionBuildTaskGroup> taskGroups = default)
+        public static DevCenterImageDefinitionBuildDetails DevCenterImageDefinitionBuildDetails(DevCenterImageReference imageReference = default, DevCenterImageDefinitionBuildStatus? status = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, DevCenterImageCreationErrorDetails errorDetails = default, IEnumerable<DevCenterImageDefinitionBuildTaskGroup> taskGroups = default)
         {
             taskGroups ??= new ChangeTrackingList<DevCenterImageDefinitionBuildTaskGroup>();
 
             return new DevCenterImageDefinitionBuildDetails(
-                id,
-                name,
-                resourceType,
-                systemData,
                 imageReference,
                 status,
                 startsOn,
@@ -1127,10 +990,6 @@ namespace Azure.ResourceManager.DevCenter.Models
             return new DevCenterImageDefinitionBuildTaskParametersItem(key, value, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="devBoxDefinitionType"> Indicates if the pool is created from an existing Dev Box Definition or if one is provided directly. </param>
@@ -1151,39 +1010,32 @@ namespace Azure.ResourceManager.DevCenter.Models
         /// <param name="healthStatusDetails"> Details on the Pool health status to help diagnose issues. This is only populated when the pool status indicates the pool is in a non-healthy state. </param>
         /// <param name="devBoxCount"> Indicates the number of provisioned Dev Boxes in this pool. </param>
         /// <param name="provisioningState"> The provisioning state of the resource. </param>
+        /// <param name="name"> Name of the pool. </param>
         /// <returns> A new <see cref="DevCenter.DevCenterPoolData"/> instance for mocking. </returns>
-        public static DevCenterPoolData DevCenterPoolData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, DevCenterPoolDevBoxDefinitionType? devBoxDefinitionType = default, string devBoxDefinitionName = default, DevCenterPoolDevBoxDefinitionDetail devBoxDefinition = default, string networkConnectionName = default, DevCenterLicenseType? licenseType = default, LocalAdminStatus? localAdministrator = default, StopOnDisconnectConfiguration stopOnDisconnect = default, DevCenterStopOnNoConnectConfiguration stopOnNoConnect = default, DevCenterSingleSignOnStatus? singleSignOnStatus = default, string displayName = default, DevCenterVirtualNetworkType? virtualNetworkType = default, IEnumerable<string> managedVirtualNetworkRegions = default, DevCenterActiveHoursConfiguration activeHoursConfiguration = default, DevCenterDevBoxTunnelEnableStatus? devBoxTunnelEnableStatus = default, DevCenterHealthStatus? healthStatus = default, IEnumerable<DevCenterHealthStatusDetail> healthStatusDetails = default, int? devBoxCount = default, DevCenterProvisioningState? provisioningState = default)
+        public static DevCenterPoolData DevCenterPoolData(IDictionary<string, string> tags = default, AzureLocation location = default, DevCenterPoolDevBoxDefinitionType? devBoxDefinitionType = default, string devBoxDefinitionName = default, DevCenterPoolDevBoxDefinitionDetail devBoxDefinition = default, string networkConnectionName = default, DevCenterLicenseType? licenseType = default, LocalAdminStatus? localAdministrator = default, StopOnDisconnectConfiguration stopOnDisconnect = default, DevCenterStopOnNoConnectConfiguration stopOnNoConnect = default, DevCenterSingleSignOnStatus? singleSignOnStatus = default, string displayName = default, DevCenterVirtualNetworkType? virtualNetworkType = default, IEnumerable<string> managedVirtualNetworkRegions = default, DevCenterActiveHoursConfiguration activeHoursConfiguration = default, DevCenterDevBoxTunnelEnableStatus? devBoxTunnelEnableStatus = default, DevCenterHealthStatus? healthStatus = default, IEnumerable<DevCenterHealthStatusDetail> healthStatusDetails = default, int? devBoxCount = default, DevCenterProvisioningState? provisioningState = default, string name = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DevCenterPoolData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                devBoxDefinitionType is null && devBoxDefinitionName is null && devBoxDefinition is null && networkConnectionName is null && licenseType is null && localAdministrator is null && stopOnDisconnect is null && stopOnNoConnect is null && singleSignOnStatus is null && displayName is null && virtualNetworkType is null && managedVirtualNetworkRegions is null && activeHoursConfiguration is null && devBoxTunnelEnableStatus is null && healthStatus is null && healthStatusDetails is null && devBoxCount is null && provisioningState is null ? default : new PoolProperties(
-                    devBoxDefinitionType,
-                    devBoxDefinitionName,
-                    devBoxDefinition,
-                    networkConnectionName,
-                    licenseType,
-                    localAdministrator,
-                    stopOnDisconnect,
-                    stopOnNoConnect,
-                    singleSignOnStatus,
-                    displayName,
-                    virtualNetworkType,
-                    (managedVirtualNetworkRegions ?? new ChangeTrackingList<string>()).ToList(),
-                    activeHoursConfiguration,
-                    devBoxTunnelEnableStatus,
-                    default,
-                    healthStatus,
-                    (healthStatusDetails ?? new ChangeTrackingList<DevCenterHealthStatusDetail>()).ToList(),
-                    devBoxCount,
-                    provisioningState),
-                default);
+            return new DevCenterPoolData(tags ?? new ChangeTrackingDictionary<string, string>(), location, devBoxDefinitionType is null && devBoxDefinitionName is null && devBoxDefinition is null && networkConnectionName is null && licenseType is null && localAdministrator is null && stopOnDisconnect is null && stopOnNoConnect is null && singleSignOnStatus is null && displayName is null && virtualNetworkType is null && managedVirtualNetworkRegions is null && activeHoursConfiguration is null && devBoxTunnelEnableStatus is null && healthStatus is null && healthStatusDetails is null && devBoxCount is null && provisioningState is null ? default : new PoolProperties(
+                devBoxDefinitionType,
+                devBoxDefinitionName,
+                devBoxDefinition,
+                networkConnectionName,
+                licenseType,
+                localAdministrator,
+                stopOnDisconnect,
+                stopOnNoConnect,
+                singleSignOnStatus,
+                displayName,
+                virtualNetworkType,
+                (managedVirtualNetworkRegions ?? new ChangeTrackingList<string>()).ToList(),
+                activeHoursConfiguration,
+                devBoxTunnelEnableStatus,
+                default,
+                healthStatus,
+                (healthStatusDetails ?? new ChangeTrackingList<DevCenterHealthStatusDetail>()).ToList(),
+                devBoxCount,
+                provisioningState), name, default);
         }
 
         /// <summary> Pool health status detail. </summary>
@@ -1286,10 +1138,6 @@ namespace Azure.ResourceManager.DevCenter.Models
                 default));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="scheduledType"> Supported type this scheduled task represents. </param>
@@ -1298,25 +1146,20 @@ namespace Azure.ResourceManager.DevCenter.Models
         /// <param name="timeZone"> The IANA timezone id at which the schedule should execute. </param>
         /// <param name="state"> Indicates whether or not this scheduled task is enabled. </param>
         /// <param name="provisioningState"> The provisioning state of the resource. </param>
+        /// <param name="name"> The name of the schedule that uniquely identifies it. </param>
         /// <returns> A new <see cref="DevCenter.DevCenterScheduleData"/> instance for mocking. </returns>
-        public static DevCenterScheduleData DevCenterScheduleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation? location = default, DevCenterScheduledType? scheduledType = default, DevCenterScheduledFrequency? frequency = default, string time = default, string timeZone = default, DevCenterScheduleEnableStatus? state = default, DevCenterProvisioningState? provisioningState = default)
+        public static DevCenterScheduleData DevCenterScheduleData(IDictionary<string, string> tags = default, AzureLocation? location = default, DevCenterScheduledType? scheduledType = default, DevCenterScheduledFrequency? frequency = default, string time = default, string timeZone = default, DevCenterScheduleEnableStatus? state = default, DevCenterProvisioningState? provisioningState = default, string name = default)
         {
-            return new DevCenterScheduleData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags is null && location is null && scheduledType is null && frequency is null && time is null && timeZone is null && state is null && provisioningState is null ? default : new ScheduleProperties(
-                    tags ?? new ChangeTrackingDictionary<string, string>(),
-                    location,
-                    scheduledType,
-                    frequency,
-                    time,
-                    timeZone,
-                    state,
-                    default,
-                    provisioningState),
-                default);
+            return new DevCenterScheduleData(tags is null && location is null && scheduledType is null && frequency is null && time is null && timeZone is null && state is null && provisioningState is null ? default : new ScheduleProperties(
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                scheduledType,
+                frequency,
+                time,
+                timeZone,
+                state,
+                default,
+                provisioningState), name, default);
         }
 
         /// <param name="tags"> Resource tags. </param>
@@ -1340,10 +1183,6 @@ namespace Azure.ResourceManager.DevCenter.Models
                 default));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="subnetId"> The subnet to attach Virtual Machines to. </param>
@@ -1355,30 +1194,23 @@ namespace Azure.ResourceManager.DevCenter.Models
         /// <param name="healthCheckStatus"> Overall health status of the network connection. Health checks are run on creation, update, and periodically to validate the network connection. </param>
         /// <param name="networkingResourceGroupName"> The name for resource group where NICs will be placed. </param>
         /// <param name="domainJoinType"> AAD Join type. </param>
+        /// <param name="name"> Name of the Network Connection that can be applied to a Pool. </param>
         /// <returns> A new <see cref="DevCenter.DevCenterNetworkConnectionData"/> instance for mocking. </returns>
-        public static DevCenterNetworkConnectionData DevCenterNetworkConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ResourceIdentifier subnetId = default, string domainName = default, string organizationUnit = default, string domainUsername = default, string domainPassword = default, DevCenterProvisioningState? provisioningState = default, DevCenterHealthCheckStatus? healthCheckStatus = default, string networkingResourceGroupName = default, DomainJoinType? domainJoinType = default)
+        public static DevCenterNetworkConnectionData DevCenterNetworkConnectionData(IDictionary<string, string> tags = default, AzureLocation location = default, ResourceIdentifier subnetId = default, string domainName = default, string organizationUnit = default, string domainUsername = default, string domainPassword = default, DevCenterProvisioningState? provisioningState = default, DevCenterHealthCheckStatus? healthCheckStatus = default, string networkingResourceGroupName = default, DomainJoinType? domainJoinType = default, string name = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DevCenterNetworkConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                subnetId is null && domainName is null && organizationUnit is null && domainUsername is null && domainPassword is null && provisioningState is null && healthCheckStatus is null && networkingResourceGroupName is null && domainJoinType is null ? default : new NetworkProperties(
-                    subnetId,
-                    domainName,
-                    organizationUnit,
-                    domainUsername,
-                    domainPassword,
-                    default,
-                    provisioningState,
-                    healthCheckStatus,
-                    networkingResourceGroupName,
-                    domainJoinType.GetValueOrDefault()),
-                default);
+            return new DevCenterNetworkConnectionData(tags ?? new ChangeTrackingDictionary<string, string>(), location, subnetId is null && domainName is null && organizationUnit is null && domainUsername is null && domainPassword is null && provisioningState is null && healthCheckStatus is null && networkingResourceGroupName is null && domainJoinType is null ? default : new NetworkProperties(
+                subnetId,
+                domainName,
+                organizationUnit,
+                domainUsername,
+                domainPassword,
+                default,
+                provisioningState,
+                healthCheckStatus,
+                networkingResourceGroupName,
+                domainJoinType.GetValueOrDefault()), name, default);
         }
 
         /// <param name="tags"> Resource tags. </param>
@@ -1433,23 +1265,14 @@ namespace Azure.ResourceManager.DevCenter.Models
             return new DevCenterEndpointDetail(port, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="startOn"> Start time of last execution of the health checks. </param>
         /// <param name="endOn"> End time of last execution of the health checks. </param>
         /// <param name="healthChecks"> Details for each health check item. </param>
+        /// <param name="name"></param>
         /// <returns> A new <see cref="DevCenter.HealthCheckStatusDetailData"/> instance for mocking. </returns>
-        public static HealthCheckStatusDetailData HealthCheckStatusDetailData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, IEnumerable<DevCenterHealthCheck> healthChecks = default)
+        public static HealthCheckStatusDetailData HealthCheckStatusDetailData(DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, IEnumerable<DevCenterHealthCheck> healthChecks = default, string name = default)
         {
-            return new HealthCheckStatusDetailData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                startOn is null && endOn is null && healthChecks is null ? default : new HealthCheckStatusDetailsProperties(startOn, endOn, (healthChecks ?? new ChangeTrackingList<DevCenterHealthCheck>()).ToList(), default),
-                default);
+            return new HealthCheckStatusDetailData(startOn is null && endOn is null && healthChecks is null ? default : new HealthCheckStatusDetailsProperties(startOn, endOn, (healthChecks ?? new ChangeTrackingList<DevCenterHealthCheck>()).ToList(), default), name, default);
         }
 
         /// <summary> An individual health check item. </summary>
@@ -1474,30 +1297,24 @@ namespace Azure.ResourceManager.DevCenter.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="devboxDisksEncryptionEnableStatus"> Devbox disk encryption enable or disable status. Indicates if Devbox disks encryption using DevCenter CMK is enabled or not. </param>
         /// <param name="keyEncryptionKeyUri"> Key encryption key Url, versioned or non-versioned. Ex: https://contosovault.vault.azure.net/keys/contosokek/562a4bb76b524a1493a6afe8e536ee78 or https://contosovault.vault.azure.net/keys/contosokek. </param>
         /// <param name="keyEncryptionKeyIdentity"> The managed identity configuration used for key vault access. </param>
         /// <param name="provisioningState"> The provisioning state of the resource. </param>
+        /// <param name="name"> The name of the devcenter encryption set. </param>
         /// <param name="identity"> Managed identity properties. </param>
         /// <returns> A new <see cref="DevCenter.DevCenterEncryptionSetData"/> instance for mocking. </returns>
-        public static DevCenterEncryptionSetData DevCenterEncryptionSetData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, DevCenterDevboxDisksEncryptionEnableStatus? devboxDisksEncryptionEnableStatus = default, Uri keyEncryptionKeyUri = default, DevCenterKeyEncryptionKeyIdentity keyEncryptionKeyIdentity = default, DevCenterProvisioningState? provisioningState = default, ManagedServiceIdentity identity = default)
+        public static DevCenterEncryptionSetData DevCenterEncryptionSetData(IDictionary<string, string> tags = default, AzureLocation location = default, DevCenterDevboxDisksEncryptionEnableStatus? devboxDisksEncryptionEnableStatus = default, Uri keyEncryptionKeyUri = default, DevCenterKeyEncryptionKeyIdentity keyEncryptionKeyIdentity = default, DevCenterProvisioningState? provisioningState = default, string name = default, ManagedServiceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new DevCenterEncryptionSetData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 devboxDisksEncryptionEnableStatus is null && keyEncryptionKeyUri is null && keyEncryptionKeyIdentity is null && provisioningState is null ? default : new DevCenterEncryptionSetProperties(devboxDisksEncryptionEnableStatus, keyEncryptionKeyUri, keyEncryptionKeyIdentity, default, provisioningState),
+                name,
                 identity,
                 default);
         }
@@ -1561,22 +1378,13 @@ namespace Azure.ResourceManager.DevCenter.Models
             return new DevCenterCapability(name, value, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> The provisioning state of the resource. </param>
         /// <param name="displayName"> The display name of the allowed environment type. </param>
+        /// <param name="name"> The name of the environment type. </param>
         /// <returns> A new <see cref="DevCenter.AllowedEnvironmentTypeData"/> instance for mocking. </returns>
-        public static AllowedEnvironmentTypeData AllowedEnvironmentTypeData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DevCenterProvisioningState? provisioningState = default, string displayName = default)
+        public static AllowedEnvironmentTypeData AllowedEnvironmentTypeData(DevCenterProvisioningState? provisioningState = default, string displayName = default, string name = default)
         {
-            return new AllowedEnvironmentTypeData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && displayName is null ? default : new AllowedEnvironmentTypeProperties(provisioningState, displayName, default),
-                default);
+            return new AllowedEnvironmentTypeData(provisioningState is null && displayName is null ? default : new AllowedEnvironmentTypeProperties(provisioningState, displayName, default), name, default);
         }
 
         /// <summary> The current status of an async operation. </summary>
@@ -1644,10 +1452,10 @@ namespace Azure.ResourceManager.DevCenter.Models
         }
 
         /// <summary> Represents a devcenter resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the devcenter. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="identity"> Managed identity properties. </param>
@@ -1658,10 +1466,6 @@ namespace Azure.ResourceManager.DevCenter.Models
         public static DevCenterData DevCenterData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ManagedServiceIdentity identity, DevCenterProvisioningState? provisioningState, Uri devCenterUri)
         {
             return new DevCenterData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 provisioningState is null && devCenterUri is null ? default : new DevCenterProperties(
@@ -1673,15 +1477,16 @@ namespace Azure.ResourceManager.DevCenter.Models
                     default,
                     provisioningState,
                     devCenterUri),
+                name,
                 identity,
                 default);
         }
 
         /// <summary> Represents a project resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the project. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="devCenterId"> Resource Id of an associated DevCenter. </param>
@@ -1694,10 +1499,6 @@ namespace Azure.ResourceManager.DevCenter.Models
         public static DevCenterProjectData DevCenterProjectData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ResourceIdentifier devCenterId, string description, int? maxDevBoxesPerUser, DevCenterProvisioningState? provisioningState, Uri devCenterUri)
         {
             return new DevCenterProjectData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 devCenterId is null && description is null && maxDevBoxesPerUser is null && provisioningState is null && devCenterUri is null ? default : new ProjectProperties(
@@ -1715,15 +1516,53 @@ namespace Azure.ResourceManager.DevCenter.Models
                     default,
                     provisioningState,
                     devCenterUri),
+                name,
                 default,
                 default);
         }
 
+        /// <summary> Represents an attached NetworkConnection. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the attached NetworkConnection. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="provisioningState"> The provisioning state of the resource. </param>
+        /// <param name="networkConnectionId"> The resource ID of the NetworkConnection you want to attach. </param>
+        /// <param name="networkConnectionLocation"> The geo-location where the NetworkConnection resource specified in 'networkConnectionResourceId' property lives. </param>
+        /// <param name="healthCheckStatus"> Health check status values. </param>
+        /// <param name="domainJoinType"> AAD Join type of the network. This is populated based on the referenced Network Connection. </param>
+        /// <returns> A new <see cref="DevCenter.AttachedNetworkConnectionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AttachedNetworkConnectionData AttachedNetworkConnectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DevCenterProvisioningState? provisioningState, ResourceIdentifier networkConnectionId, AzureLocation? networkConnectionLocation, DevCenterHealthCheckStatus? healthCheckStatus, DomainJoinType? domainJoinType)
+        {
+            return new AttachedNetworkConnectionData(provisioningState is null && networkConnectionId is null && networkConnectionLocation is null && healthCheckStatus is null && domainJoinType is null ? default : new AttachedNetworkConnectionProperties(
+                provisioningState,
+                networkConnectionId,
+                networkConnectionLocation,
+                healthCheckStatus,
+                domainJoinType,
+                default), name, default);
+        }
+
+        /// <summary> Represents a gallery. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the gallery. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="provisioningState"> The provisioning state of the resource. </param>
+        /// <param name="galleryResourceId"> The resource ID of the backing Azure Compute Gallery. </param>
+        /// <returns> A new <see cref="DevCenter.DevCenterGalleryData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DevCenterGalleryData DevCenterGalleryData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DevCenterProvisioningState? provisioningState, ResourceIdentifier galleryResourceId)
+        {
+            return new DevCenterGalleryData(provisioningState is null && galleryResourceId is null ? default : new GalleryProperties(provisioningState, galleryResourceId, default), name, default);
+        }
+
         /// <summary> Represents an image. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the image. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="description"> The description of the image. </param>
         /// <param name="publisher"> The publisher of the image. </param>
         /// <param name="offer"> The name of the image offer. </param>
@@ -1735,29 +1574,46 @@ namespace Azure.ResourceManager.DevCenter.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static DevCenterImageData DevCenterImageData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string description, string publisher, string offer, string sku, RecommendedMachineConfiguration recommendedMachineConfiguration, DevCenterProvisioningState? provisioningState, DevCenterHibernateSupport? hibernateSupport)
         {
-            return new DevCenterImageData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                description is null && publisher is null && offer is null && sku is null && recommendedMachineConfiguration is null && provisioningState is null && hibernateSupport is null ? default : new ImageProperties(
-                    description,
-                    publisher,
-                    offer,
-                    sku,
-                    recommendedMachineConfiguration,
-                    provisioningState,
-                    hibernateSupport,
-                    default,
-                    default),
-                default);
+            return new DevCenterImageData(description is null && publisher is null && offer is null && sku is null && recommendedMachineConfiguration is null && provisioningState is null && hibernateSupport is null ? default : new ImageProperties(
+                description,
+                publisher,
+                offer,
+                sku,
+                recommendedMachineConfiguration,
+                provisioningState,
+                hibernateSupport,
+                default,
+                default), name, default);
+        }
+
+        /// <summary> Represents an image version. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The version of the image. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="namePropertiesName"> The semantic version string. </param>
+        /// <param name="publishedOn"> The datetime that the backing image version was published. </param>
+        /// <param name="isExcludedFromLatest"> If the version should be excluded from being treated as the latest version. </param>
+        /// <param name="osDiskImageSizeInGB"> The size of the OS disk image, in GB. </param>
+        /// <param name="provisioningState"> The provisioning state of the resource. </param>
+        /// <returns> A new <see cref="DevCenter.ImageVersionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ImageVersionData ImageVersionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string namePropertiesName, DateTimeOffset? publishedOn, bool? isExcludedFromLatest, int? osDiskImageSizeInGB, DevCenterProvisioningState? provisioningState)
+        {
+            return new ImageVersionData(namePropertiesName is null && publishedOn is null && isExcludedFromLatest is null && osDiskImageSizeInGB is null && provisioningState is null ? default : new ImageVersionProperties(
+                namePropertiesName,
+                publishedOn,
+                isExcludedFromLatest,
+                osDiskImageSizeInGB,
+                provisioningState,
+                default), name, default);
         }
 
         /// <summary> Represents a catalog. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the Catalog. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="gitHub"> Properties for a GitHub catalog type. </param>
         /// <param name="adoGit"> Properties for an Azure DevOps catalog type. </param>
         /// <param name="provisioningState"> The provisioning state of the resource. </param>
@@ -1767,72 +1623,53 @@ namespace Azure.ResourceManager.DevCenter.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static DevCenterCatalogData DevCenterCatalogData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DevCenterGitCatalog gitHub, DevCenterGitCatalog adoGit, DevCenterProvisioningState? provisioningState, DevCenterCatalogSyncState? syncState, DateTimeOffset? lastSyncOn)
         {
-            return new DevCenterCatalogData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                gitHub is null && adoGit is null && provisioningState is null && syncState is null && lastSyncOn is null ? default : new CatalogProperties(
-                    gitHub,
-                    adoGit,
-                    default,
-                    default,
-                    default,
-                    default,
-                    provisioningState,
-                    syncState,
-                    default,
-                    default,
-                    default,
-                    lastSyncOn),
-                default);
+            return new DevCenterCatalogData(gitHub is null && adoGit is null && provisioningState is null && syncState is null && lastSyncOn is null ? default : new CatalogProperties(
+                gitHub,
+                adoGit,
+                default,
+                default,
+                default,
+                default,
+                provisioningState,
+                syncState,
+                default,
+                default,
+                default,
+                lastSyncOn), name, default);
         }
 
         /// <summary> Represents an environment type. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the environment type. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="provisioningState"> The provisioning state of the resource. </param>
         /// <returns> A new <see cref="DevCenter.DevCenterEnvironmentTypeData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static DevCenterEnvironmentTypeData DevCenterEnvironmentTypeData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, DevCenterProvisioningState? provisioningState)
         {
-            return new DevCenterEnvironmentTypeData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null ? default : new EnvironmentTypeProperties(default, default, provisioningState),
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new DevCenterEnvironmentTypeData(provisioningState is null ? default : new EnvironmentTypeProperties(default, default, provisioningState), name, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> Represents an allowed environment type. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the environment type. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="provisioningState"> The provisioning state of the resource. </param>
         /// <returns> A new <see cref="DevCenter.AllowedEnvironmentTypeData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static AllowedEnvironmentTypeData AllowedEnvironmentTypeData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DevCenterProvisioningState? provisioningState)
         {
-            return new AllowedEnvironmentTypeData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null ? default : new AllowedEnvironmentTypeProperties(provisioningState, default, default),
-                default);
+            return new AllowedEnvironmentTypeData(provisioningState is null ? default : new AllowedEnvironmentTypeProperties(provisioningState, default, default), name, default);
         }
 
         /// <summary> Represents an environment type. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the environment type. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="identity"> Managed identity properties. </param>
@@ -1846,10 +1683,6 @@ namespace Azure.ResourceManager.DevCenter.Models
         public static DevCenterProjectEnvironmentData DevCenterProjectEnvironmentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ManagedServiceIdentity identity, ResourceIdentifier deploymentTargetId, EnvironmentTypeEnableStatus? status, IDictionary<string, DevCenterEnvironmentRole> roles, IDictionary<string, DevCenterUserRoleAssignments> userRoleAssignments, DevCenterProvisioningState? provisioningState)
         {
             return new DevCenterProjectEnvironmentData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 deploymentTargetId is null && status is null && roles is null && userRoleAssignments is null && provisioningState is null ? default : new ProjectEnvironmentTypeProperties(
@@ -1861,15 +1694,16 @@ namespace Azure.ResourceManager.DevCenter.Models
                     default,
                     provisioningState,
                     default),
+                name,
                 identity,
                 default);
         }
 
         /// <summary> Represents a definition for a Developer Machine. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the Dev Box definition. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="imageReference"> Image reference information. </param>
@@ -1884,25 +1718,17 @@ namespace Azure.ResourceManager.DevCenter.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static DevBoxDefinitionData DevBoxDefinitionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, DevCenterImageReference imageReference, DevCenterSku sku, string osStorageType, DevCenterHibernateSupport? hibernateSupport, DevCenterProvisioningState? provisioningState, ImageValidationStatus? imageValidationStatus, ImageValidationErrorDetails imageValidationErrorDetails, DevCenterImageReference activeImageReference)
         {
-            return new DevBoxDefinitionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                imageReference is null && sku is null && osStorageType is null && hibernateSupport is null && provisioningState is null && imageValidationStatus is null && imageValidationErrorDetails is null && activeImageReference is null ? default : new DevBoxDefinitionProperties(
-                    imageReference,
-                    sku,
-                    osStorageType,
-                    hibernateSupport,
-                    default,
-                    provisioningState,
-                    imageValidationStatus,
-                    imageValidationErrorDetails,
-                    default,
-                    activeImageReference),
-                default);
+            return new DevBoxDefinitionData(tags ?? new ChangeTrackingDictionary<string, string>(), location, imageReference is null && sku is null && osStorageType is null && hibernateSupport is null && provisioningState is null && imageValidationStatus is null && imageValidationErrorDetails is null && activeImageReference is null ? default : new DevBoxDefinitionProperties(
+                imageReference,
+                sku,
+                osStorageType,
+                hibernateSupport,
+                default,
+                provisioningState,
+                imageValidationStatus,
+                imageValidationErrorDetails,
+                default,
+                activeImageReference), name, default);
         }
 
         /// <summary> The core usage details. </summary>
@@ -1924,10 +1750,10 @@ namespace Azure.ResourceManager.DevCenter.Models
         }
 
         /// <summary> A pool of Virtual Machines. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"> Image ID, or Image version ID. When Image ID is provided, its latest version will be used. </param>
+        /// <param name="name"> Name of the pool. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="devBoxDefinitionName"> Name of a Dev Box definition in parent Project of this Pool. Will be ignored if devBoxDefinitionType is Value. </param>
@@ -1942,41 +1768,33 @@ namespace Azure.ResourceManager.DevCenter.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static DevCenterPoolData DevCenterPoolData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, string devBoxDefinitionName, string networkConnectionName, DevCenterLicenseType? licenseType, LocalAdminStatus? localAdministrator, StopOnDisconnectConfiguration stopOnDisconnect, DevCenterHealthStatus? healthStatus, IEnumerable<DevCenterHealthStatusDetail> healthStatusDetails, DevCenterProvisioningState? provisioningState)
         {
-            return new DevCenterPoolData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                devBoxDefinitionName is null && networkConnectionName is null && licenseType is null && localAdministrator is null && stopOnDisconnect is null && healthStatus is null && healthStatusDetails is null && provisioningState is null ? default : new PoolProperties(
-                    default,
-                    devBoxDefinitionName,
-                    default,
-                    networkConnectionName,
-                    licenseType,
-                    localAdministrator,
-                    stopOnDisconnect,
-                    default,
-                    default,
-                    default,
-                    default,
-                    default,
-                    default,
-                    default,
-                    default,
-                    healthStatus,
-                    (healthStatusDetails ?? new ChangeTrackingList<DevCenterHealthStatusDetail>()).ToList(),
-                    default,
-                    provisioningState),
-                default);
+            return new DevCenterPoolData(tags ?? new ChangeTrackingDictionary<string, string>(), location, devBoxDefinitionName is null && id is null && id is null && networkConnectionName is null && licenseType is null && localAdministrator is null && stopOnDisconnect is null && healthStatus is null && healthStatusDetails is null && provisioningState is null ? default : new PoolProperties(
+                default,
+                devBoxDefinitionName,
+                id is null && id is null ? default : new DevCenterPoolDevBoxDefinitionDetail(id is null ? default : new DevCenterImageReference(id, default, default), default, id is null ? default : new DevCenterImageReference(id, default, default), default),
+                networkConnectionName,
+                licenseType,
+                localAdministrator,
+                stopOnDisconnect,
+                default,
+                default,
+                default,
+                default,
+                default,
+                default,
+                default,
+                default,
+                healthStatus,
+                (healthStatusDetails ?? new ChangeTrackingList<DevCenterHealthStatusDetail>()).ToList(),
+                default,
+                provisioningState), name, default);
         }
 
         /// <summary> Represents a Schedule to execute a task. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the schedule that uniquely identifies it. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="scheduledType"> Supported type this scheduled task represents. </param>
         /// <param name="frequency"> The frequency of this scheduled task. </param>
         /// <param name="time"> The target time to trigger the action. The format is HH:MM. </param>
@@ -1987,22 +1805,64 @@ namespace Azure.ResourceManager.DevCenter.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static DevCenterScheduleData DevCenterScheduleData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DevCenterScheduledType? scheduledType, DevCenterScheduledFrequency? frequency, string time, string timeZone, DevCenterScheduleEnableStatus? state, DevCenterProvisioningState? provisioningState)
         {
-            return new DevCenterScheduleData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                scheduledType is null && frequency is null && time is null && timeZone is null && state is null && provisioningState is null ? default : new ScheduleProperties(
-                    default,
-                    default,
-                    scheduledType,
-                    frequency,
-                    time,
-                    timeZone,
-                    state,
-                    default,
-                    provisioningState),
-                default);
+            return new DevCenterScheduleData(scheduledType is null && frequency is null && time is null && timeZone is null && state is null && provisioningState is null ? default : new ScheduleProperties(
+                default,
+                default,
+                scheduledType,
+                frequency,
+                time,
+                timeZone,
+                state,
+                default,
+                provisioningState), name, default);
+        }
+
+        /// <summary> Network related settings. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the Network Connection that can be applied to a Pool. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="subnetId"> The subnet to attach Virtual Machines to. </param>
+        /// <param name="domainName"> Active Directory domain name. </param>
+        /// <param name="organizationUnit"> Active Directory domain Organization Unit (OU). </param>
+        /// <param name="domainUsername"> The username of an Active Directory account (user or service account) that has permissions to create computer objects in Active Directory. Required format: admin@contoso.com. </param>
+        /// <param name="domainPassword"> The password for the account used to join domain. </param>
+        /// <param name="provisioningState"> The provisioning state of the resource. </param>
+        /// <param name="healthCheckStatus"> Overall health status of the network connection. Health checks are run on creation, update, and periodically to validate the network connection. </param>
+        /// <param name="networkingResourceGroupName"> The name for resource group where NICs will be placed. </param>
+        /// <param name="domainJoinType"> AAD Join type. </param>
+        /// <returns> A new <see cref="DevCenter.DevCenterNetworkConnectionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DevCenterNetworkConnectionData DevCenterNetworkConnectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ResourceIdentifier subnetId, string domainName, string organizationUnit, string domainUsername, string domainPassword, DevCenterProvisioningState? provisioningState, DevCenterHealthCheckStatus? healthCheckStatus, string networkingResourceGroupName, DomainJoinType? domainJoinType)
+        {
+            return new DevCenterNetworkConnectionData(tags ?? new ChangeTrackingDictionary<string, string>(), location, subnetId is null && domainName is null && organizationUnit is null && domainUsername is null && domainPassword is null && provisioningState is null && healthCheckStatus is null && networkingResourceGroupName is null && domainJoinType is null ? default : new NetworkProperties(
+                subnetId,
+                domainName,
+                organizationUnit,
+                domainUsername,
+                domainPassword,
+                default,
+                provisioningState,
+                healthCheckStatus,
+                networkingResourceGroupName,
+                domainJoinType.GetValueOrDefault()), name, default);
+        }
+
+        /// <summary> Health Check details. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="startOn"></param>
+        /// <param name="endOn"></param>
+        /// <param name="healthChecks"> Details for each health check item. </param>
+        /// <returns> A new <see cref="DevCenter.HealthCheckStatusDetailData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static HealthCheckStatusDetailData HealthCheckStatusDetailData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DateTimeOffset? startOn, DateTimeOffset? endOn, IEnumerable<DevCenterHealthCheck> healthChecks)
+        {
+            return new HealthCheckStatusDetailData(healthChecks is null ? default : new HealthCheckStatusDetailsProperties(default, default, (healthChecks ?? new ChangeTrackingList<DevCenterHealthCheck>()).ToList(), default), name, default);
         }
     }
 }

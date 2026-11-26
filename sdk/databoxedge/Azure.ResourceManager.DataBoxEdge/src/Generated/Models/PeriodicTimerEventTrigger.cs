@@ -9,7 +9,6 @@ using System;
 using System.Collections.Generic;
 using Azure.Core;
 using Azure.ResourceManager.DataBoxEdge;
-using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.DataBoxEdge.Models
 {
@@ -29,14 +28,11 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="PeriodicTimerEventTrigger"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="kind"> Trigger Kind. </param>
+        /// <param name="name"> The trigger name. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="properties"> Periodic timer trigger properties. </param>
-        internal PeriodicTimerEventTrigger(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, TriggerEventType kind, IDictionary<string, BinaryData> additionalBinaryDataProperties, PeriodicTimerProperties properties) : base(id, name, resourceType, systemData, kind, additionalBinaryDataProperties)
+        internal PeriodicTimerEventTrigger(TriggerEventType kind, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties, PeriodicTimerProperties properties) : base(kind, name, additionalBinaryDataProperties)
         {
             Properties = properties;
         }

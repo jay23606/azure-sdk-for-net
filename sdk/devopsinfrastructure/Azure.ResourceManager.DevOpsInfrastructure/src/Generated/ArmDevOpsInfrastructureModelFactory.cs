@@ -427,21 +427,12 @@ namespace Azure.ResourceManager.DevOpsInfrastructure.Models
         }
 
         /// <summary> A ResourceDetailsObject. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the resource. </param>
         /// <returns> A new <see cref="Models.DevOpsResourceDetails"/> instance for mocking. </returns>
-        public static DevOpsResourceDetails DevOpsResourceDetails(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DevOpsResourceDetailsProperties properties = default)
+        public static DevOpsResourceDetails DevOpsResourceDetails(DevOpsResourceDetailsProperties properties = default, string name = default)
         {
-            return new DevOpsResourceDetails(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new DevOpsResourceDetails(properties, name, default);
         }
 
         /// <summary> Details of the ResourceDetailsObject. </summary>
@@ -455,21 +446,12 @@ namespace Azure.ResourceManager.DevOpsInfrastructure.Models
         }
 
         /// <summary> A ResourceSku. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the SKU. </param>
         /// <returns> A new <see cref="Models.DevOpsResourceSku"/> instance for mocking. </returns>
-        public static DevOpsResourceSku DevOpsResourceSku(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DevOpsResourceSkuProperties properties = default)
+        public static DevOpsResourceSku DevOpsResourceSku(DevOpsResourceSkuProperties properties = default, string name = default)
         {
-            return new DevOpsResourceSku(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new DevOpsResourceSku(properties, name, default);
         }
 
         /// <summary> Properties of a ResourceSku. </summary>
@@ -587,21 +569,12 @@ namespace Azure.ResourceManager.DevOpsInfrastructure.Models
             return new DevOpsResourceQuotaName(value, localizedValue, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="imageVersion"> Version of the image. </param>
+        /// <param name="name"> The name of the image version. </param>
         /// <returns> A new <see cref="Models.DevOpsImageVersion"/> instance for mocking. </returns>
-        public static DevOpsImageVersion DevOpsImageVersion(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string imageVersion = default)
+        public static DevOpsImageVersion DevOpsImageVersion(string imageVersion = default, string name = default)
         {
-            return new DevOpsImageVersion(
-                id,
-                name,
-                resourceType,
-                systemData,
-                imageVersion is null ? default : new ImageVersionProperties(imageVersion, default),
-                default);
+            return new DevOpsImageVersion(imageVersion is null ? default : new ImageVersionProperties(imageVersion, default), name, default);
         }
 
         /// <summary> Azure DevOps organization profile. </summary>
@@ -665,6 +638,45 @@ namespace Azure.ResourceManager.DevOpsInfrastructure.Models
                 default,
                 default,
                 default);
+        }
+
+        /// <summary> A ResourceDetailsObject. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="Models.DevOpsResourceDetails"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DevOpsResourceDetails DevOpsResourceDetails(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DevOpsResourceDetailsProperties properties)
+        {
+            return new DevOpsResourceDetails(properties, name, default);
+        }
+
+        /// <summary> A ResourceSku. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the SKU. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="Models.DevOpsResourceSku"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DevOpsResourceSku DevOpsResourceSku(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DevOpsResourceSkuProperties properties)
+        {
+            return new DevOpsResourceSku(properties, name, default);
+        }
+
+        /// <summary> An image version object. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the image version. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="imageVersion"> Version of the image. </param>
+        /// <returns> A new <see cref="Models.DevOpsImageVersion"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DevOpsImageVersion DevOpsImageVersion(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string imageVersion)
+        {
+            return new DevOpsImageVersion(imageVersion is null ? default : new ImageVersionProperties(imageVersion, default), name, default);
         }
     }
 }

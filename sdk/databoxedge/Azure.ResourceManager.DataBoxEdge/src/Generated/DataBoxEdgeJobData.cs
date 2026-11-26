@@ -25,20 +25,18 @@ namespace Azure.ResourceManager.DataBoxEdge
         }
 
         /// <summary> Initializes a new instance of <see cref="DataBoxEdgeJobData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The properties of the job. </param>
+        /// <param name="name"> The job name. </param>
         /// <param name="status"> The current status of the job. </param>
         /// <param name="startOn"> The UTC date and time at which the job started. </param>
         /// <param name="endOn"> The UTC date and time at which the job completed. </param>
         /// <param name="percentComplete"> The percentage of the job that is complete. </param>
         /// <param name="error"> The error details. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DataBoxEdgeJobData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, JobProperties properties, DataBoxEdgeJobStatus? status, DateTimeOffset? startOn, DateTimeOffset? endOn, int? percentComplete, DataBoxEdgeJobErrorDetails error, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal DataBoxEdgeJobData(JobProperties properties, string name, DataBoxEdgeJobStatus? status, DateTimeOffset? startOn, DateTimeOffset? endOn, int? percentComplete, DataBoxEdgeJobErrorDetails error, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             Status = status;
             StartOn = startOn;
             EndOn = endOn;
@@ -49,6 +47,9 @@ namespace Azure.ResourceManager.DataBoxEdge
 
         /// <summary> The properties of the job. </summary>
         internal JobProperties Properties { get; }
+
+        /// <summary> The job name. </summary>
+        public string Name { get; }
 
         /// <summary> The current status of the job. </summary>
         public DataBoxEdgeJobStatus? Status { get; }

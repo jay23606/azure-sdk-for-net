@@ -283,21 +283,12 @@ namespace Azure.ResourceManager.Databricks.Models
         }
 
         /// <summary> The private endpoint connection of a workspace. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The private endpoint connection properties. </param>
+        /// <param name="name"> The name of the private endpoint connection. </param>
         /// <returns> A new <see cref="Databricks.DatabricksPrivateEndpointConnectionData"/> instance for mocking. </returns>
-        public static DatabricksPrivateEndpointConnectionData DatabricksPrivateEndpointConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DatabricksPrivateEndpointConnectionProperties properties = default)
+        public static DatabricksPrivateEndpointConnectionData DatabricksPrivateEndpointConnectionData(DatabricksPrivateEndpointConnectionProperties properties = default, string name = default)
         {
-            return new DatabricksPrivateEndpointConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new DatabricksPrivateEndpointConnectionData(properties, name, default);
         }
 
         /// <param name="privateEndpointId"> The resource identifier. </param>
@@ -442,21 +433,12 @@ namespace Azure.ResourceManager.Databricks.Models
         }
 
         /// <summary> The group information for creating a private endpoint on a workspace. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The group id properties. </param>
+        /// <param name="name"> The name of the private link resource. </param>
         /// <returns> A new <see cref="Databricks.DatabricksPrivateLinkResourceData"/> instance for mocking. </returns>
-        public static DatabricksPrivateLinkResourceData DatabricksPrivateLinkResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DatabricksGroupIdInformationProperties properties = default)
+        public static DatabricksPrivateLinkResourceData DatabricksPrivateLinkResourceData(DatabricksGroupIdInformationProperties properties = default, string name = default)
         {
-            return new DatabricksPrivateLinkResourceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new DatabricksPrivateLinkResourceData(properties, name, default);
         }
 
         /// <summary> The properties for a group information object. </summary>
@@ -472,10 +454,6 @@ namespace Azure.ResourceManager.Databricks.Models
             return new DatabricksGroupIdInformationProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="allowVirtualNetworkAccess"> Whether the VMs in the local virtual network space would be able to access the VMs in remote virtual network space. </param>
         /// <param name="allowForwardedTraffic"> Whether the forwarded traffic from the VMs in the local virtual network will be allowed/disallowed in remote virtual network. </param>
         /// <param name="allowGatewayTransit"> If gateway links can be used in remote virtual networking to link to this virtual network. </param>
@@ -486,27 +464,22 @@ namespace Azure.ResourceManager.Databricks.Models
         /// <param name="databricksAddressPrefixes"> A list of address blocks reserved for this virtual network in CIDR notation. </param>
         /// <param name="remoteVirtualNetworkId"> The Id of the remote virtual network. </param>
         /// <param name="remoteAddressPrefixes"> A list of address blocks reserved for this virtual network in CIDR notation. </param>
+        /// <param name="name"> The name of the workspace vNet peering. </param>
         /// <returns> A new <see cref="Databricks.DatabricksVirtualNetworkPeeringData"/> instance for mocking. </returns>
-        public static DatabricksVirtualNetworkPeeringData DatabricksVirtualNetworkPeeringData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, bool? allowVirtualNetworkAccess = default, bool? allowForwardedTraffic = default, bool? allowGatewayTransit = default, bool? useRemoteGateways = default, DatabricksVirtualNetworkPeeringState? peeringState = default, DatabricksVirtualNetworkPeeringProvisioningState? provisioningState = default, ResourceIdentifier databricksVirtualNetworkId = default, IEnumerable<string> databricksAddressPrefixes = default, ResourceIdentifier remoteVirtualNetworkId = default, IEnumerable<string> remoteAddressPrefixes = default)
+        public static DatabricksVirtualNetworkPeeringData DatabricksVirtualNetworkPeeringData(bool? allowVirtualNetworkAccess = default, bool? allowForwardedTraffic = default, bool? allowGatewayTransit = default, bool? useRemoteGateways = default, DatabricksVirtualNetworkPeeringState? peeringState = default, DatabricksVirtualNetworkPeeringProvisioningState? provisioningState = default, ResourceIdentifier databricksVirtualNetworkId = default, IEnumerable<string> databricksAddressPrefixes = default, ResourceIdentifier remoteVirtualNetworkId = default, IEnumerable<string> remoteAddressPrefixes = default, string name = default)
         {
-            return new DatabricksVirtualNetworkPeeringData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                allowVirtualNetworkAccess is null && allowForwardedTraffic is null && allowGatewayTransit is null && useRemoteGateways is null && databricksVirtualNetworkId is null && databricksAddressPrefixes is null && remoteVirtualNetworkId is null && remoteAddressPrefixes is null && peeringState is null && provisioningState is null ? default : new VirtualNetworkPeeringPropertiesFormat(
-                    allowVirtualNetworkAccess,
-                    allowForwardedTraffic,
-                    allowGatewayTransit,
-                    useRemoteGateways,
-                    databricksVirtualNetworkId is null ? default : new VirtualNetworkPeeringPropertiesFormatDatabricksVirtualNetwork(databricksVirtualNetworkId, default),
-                    databricksAddressPrefixes is null ? default : new AddressSpace((databricksAddressPrefixes ?? new ChangeTrackingList<string>()).ToList(), default),
-                    new VirtualNetworkPeeringPropertiesFormatRemoteVirtualNetwork(remoteVirtualNetworkId, default),
-                    remoteAddressPrefixes is null ? default : new AddressSpace((remoteAddressPrefixes ?? new ChangeTrackingList<string>()).ToList(), default),
-                    peeringState,
-                    provisioningState,
-                    default),
-                default);
+            return new DatabricksVirtualNetworkPeeringData(allowVirtualNetworkAccess is null && allowForwardedTraffic is null && allowGatewayTransit is null && useRemoteGateways is null && databricksVirtualNetworkId is null && databricksAddressPrefixes is null && remoteVirtualNetworkId is null && remoteAddressPrefixes is null && peeringState is null && provisioningState is null ? default : new VirtualNetworkPeeringPropertiesFormat(
+                allowVirtualNetworkAccess,
+                allowForwardedTraffic,
+                allowGatewayTransit,
+                useRemoteGateways,
+                databricksVirtualNetworkId is null ? default : new VirtualNetworkPeeringPropertiesFormatDatabricksVirtualNetwork(databricksVirtualNetworkId, default),
+                databricksAddressPrefixes is null ? default : new AddressSpace((databricksAddressPrefixes ?? new ChangeTrackingList<string>()).ToList(), default),
+                new VirtualNetworkPeeringPropertiesFormatRemoteVirtualNetwork(remoteVirtualNetworkId, default),
+                remoteAddressPrefixes is null ? default : new AddressSpace((remoteAddressPrefixes ?? new ChangeTrackingList<string>()).ToList(), default),
+                peeringState,
+                provisioningState,
+                default), name, default);
         }
     }
 }
