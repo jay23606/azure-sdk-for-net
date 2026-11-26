@@ -6,7 +6,6 @@
 #nullable disable
 
 using System.ClientModel.Primitives;
-using Azure.ResourceManager.Models;
 using Azure.ResourceManager.Resources.Policy.Models;
 
 namespace Azure.ResourceManager.Resources.Policy
@@ -60,7 +59,6 @@ namespace Azure.ResourceManager.Resources.Policy
     [ModelReaderWriterBuildable(typeof(PolicyUserAssignedIdentity))]
     [ModelReaderWriterBuildable(typeof(PolicyVariableColumn))]
     [ModelReaderWriterBuildable(typeof(PolicyVariableValueColumnValue))]
-    [ModelReaderWriterBuildable(typeof(SystemData))]
     [ModelReaderWriterBuildable(typeof(VariableData))]
     [ModelReaderWriterBuildable(typeof(VariableResource))]
     [ModelReaderWriterBuildable(typeof(VariableValueData))]

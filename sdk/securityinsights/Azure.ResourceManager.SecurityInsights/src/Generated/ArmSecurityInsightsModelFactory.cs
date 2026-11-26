@@ -173,29 +173,20 @@ namespace Azure.ResourceManager.SecurityInsights.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <summary>
+        /// Alert rule.
+        /// Please note this is the base class. The derived classes available for instantiation are: <see cref="Models.MLBehaviorAnalyticsAlertRule"/>, <see cref="Models.MicrosoftSecurityIncidentCreationAlertRule"/>, <see cref="Models.NrtAlertRule"/>, <see cref="Models.SecurityInsightsFusionAlertRule"/>, <see cref="Models.SecurityInsightsScheduledAlertRule"/>, and <see cref="Models.ThreatIntelligenceAlertRule"/>.
+        /// </summary>
         /// <param name="kind"> Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type; e.g. ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this value. </param>
-        /// <param name="etag"> Etag of the azure resource. </param>
+        /// <param name="name"> Alert rule ID. </param>
+        /// <param name="eTag"> Etag of the azure resource. </param>
         /// <returns> A new <see cref="SecurityInsights.SecurityInsightsAlertRuleData"/> instance for mocking. </returns>
-        public static SecurityInsightsAlertRuleData SecurityInsightsAlertRuleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string kind = default, ETag? etag = default)
+        public static SecurityInsightsAlertRuleData SecurityInsightsAlertRuleData(string kind = default, string name = default, ETag? eTag = default)
         {
-            return new SecurityInsightsAlertRuleData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                kind is null ? default : new AlertRuleKind(kind),
-                etag,
-                default);
+            return new SecurityInsightsAlertRuleData(kind is null ? default : new AlertRuleKind(kind), name, eTag, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> Alert rule ID. </param>
         /// <param name="eTag"> Etag of the azure resource. </param>
         /// <param name="alertRuleTemplateName"> The Name of the alert rule template used to create this rule. </param>
         /// <param name="description"> The description of the alert rule. </param>
@@ -207,33 +198,22 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="techniques"> The techniques of the alert rule. </param>
         /// <param name="subTechniques"> The sub-techniques of the alert rule. </param>
         /// <returns> A new <see cref="Models.MLBehaviorAnalyticsAlertRule"/> instance for mocking. </returns>
-        public static MLBehaviorAnalyticsAlertRule MLBehaviorAnalyticsAlertRule(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ETag? eTag = default, string alertRuleTemplateName = default, string description = default, string displayName = default, bool? isEnabled = default, DateTimeOffset? lastModifiedOn = default, SecurityInsightsAlertSeverity? severity = default, IEnumerable<SecurityInsightsAttackTactic> tactics = default, IEnumerable<string> techniques = default, IEnumerable<string> subTechniques = default)
+        public static MLBehaviorAnalyticsAlertRule MLBehaviorAnalyticsAlertRule(string name = default, ETag? eTag = default, string alertRuleTemplateName = default, string description = default, string displayName = default, bool? isEnabled = default, DateTimeOffset? lastModifiedOn = default, SecurityInsightsAlertSeverity? severity = default, IEnumerable<SecurityInsightsAttackTactic> tactics = default, IEnumerable<string> techniques = default, IEnumerable<string> subTechniques = default)
         {
-            return new MLBehaviorAnalyticsAlertRule(
-                id,
-                name,
-                resourceType,
-                systemData,
-                AlertRuleKind.MLBehaviorAnalytics,
-                eTag,
-                default,
-                alertRuleTemplateName is null && description is null && displayName is null && isEnabled is null && lastModifiedOn is null && severity is null && tactics is null && techniques is null && subTechniques is null ? default : new MlBehaviorAnalyticsAlertRuleProperties(
-                    alertRuleTemplateName,
-                    description,
-                    displayName,
-                    isEnabled.GetValueOrDefault(),
-                    lastModifiedOn,
-                    severity,
-                    (tactics ?? new ChangeTrackingList<SecurityInsightsAttackTactic>()).ToList(),
-                    (techniques ?? new ChangeTrackingList<string>()).ToList(),
-                    (subTechniques ?? new ChangeTrackingList<string>()).ToList(),
-                    default));
+            return new MLBehaviorAnalyticsAlertRule(AlertRuleKind.MLBehaviorAnalytics, name, eTag, default, alertRuleTemplateName is null && description is null && displayName is null && isEnabled is null && lastModifiedOn is null && severity is null && tactics is null && techniques is null && subTechniques is null ? default : new MlBehaviorAnalyticsAlertRuleProperties(
+                alertRuleTemplateName,
+                description,
+                displayName,
+                isEnabled.GetValueOrDefault(),
+                lastModifiedOn,
+                severity,
+                (tactics ?? new ChangeTrackingList<SecurityInsightsAttackTactic>()).ToList(),
+                (techniques ?? new ChangeTrackingList<string>()).ToList(),
+                (subTechniques ?? new ChangeTrackingList<string>()).ToList(),
+                default));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> Alert rule ID. </param>
         /// <param name="eTag"> Etag of the azure resource. </param>
         /// <param name="alertRuleTemplateName"> The Name of the alert rule template used to create this rule. </param>
         /// <param name="description"> The description of the alert rule. </param>
@@ -247,29 +227,21 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="techniques"> The techniques of the alert rule. </param>
         /// <param name="subTechniques"> The sub-techniques of the alert rule. </param>
         /// <returns> A new <see cref="Models.SecurityInsightsFusionAlertRule"/> instance for mocking. </returns>
-        public static SecurityInsightsFusionAlertRule SecurityInsightsFusionAlertRule(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ETag? eTag = default, string alertRuleTemplateName = default, string description = default, string displayName = default, bool? isEnabled = default, IEnumerable<FusionSourceSettings> sourceSettings = default, IEnumerable<FusionScenarioExclusionPattern> scenarioExclusionPatterns = default, DateTimeOffset? lastModifiedOn = default, SecurityInsightsAlertSeverity? severity = default, IEnumerable<SecurityInsightsAttackTactic> tactics = default, IEnumerable<string> techniques = default, IEnumerable<string> subTechniques = default)
+        public static SecurityInsightsFusionAlertRule SecurityInsightsFusionAlertRule(string name = default, ETag? eTag = default, string alertRuleTemplateName = default, string description = default, string displayName = default, bool? isEnabled = default, IEnumerable<FusionSourceSettings> sourceSettings = default, IEnumerable<FusionScenarioExclusionPattern> scenarioExclusionPatterns = default, DateTimeOffset? lastModifiedOn = default, SecurityInsightsAlertSeverity? severity = default, IEnumerable<SecurityInsightsAttackTactic> tactics = default, IEnumerable<string> techniques = default, IEnumerable<string> subTechniques = default)
         {
-            return new SecurityInsightsFusionAlertRule(
-                id,
-                name,
-                resourceType,
-                systemData,
-                AlertRuleKind.Fusion,
-                eTag,
-                default,
-                alertRuleTemplateName is null && description is null && displayName is null && isEnabled is null && sourceSettings is null && scenarioExclusionPatterns is null && lastModifiedOn is null && severity is null && tactics is null && techniques is null && subTechniques is null ? default : new FusionAlertRuleProperties(
-                    alertRuleTemplateName,
-                    description,
-                    displayName,
-                    isEnabled.GetValueOrDefault(),
-                    (sourceSettings ?? new ChangeTrackingList<FusionSourceSettings>()).ToList(),
-                    (scenarioExclusionPatterns ?? new ChangeTrackingList<FusionScenarioExclusionPattern>()).ToList(),
-                    lastModifiedOn,
-                    severity,
-                    (tactics ?? new ChangeTrackingList<SecurityInsightsAttackTactic>()).ToList(),
-                    (techniques ?? new ChangeTrackingList<string>()).ToList(),
-                    (subTechniques ?? new ChangeTrackingList<string>()).ToList(),
-                    default));
+            return new SecurityInsightsFusionAlertRule(AlertRuleKind.Fusion, name, eTag, default, alertRuleTemplateName is null && description is null && displayName is null && isEnabled is null && sourceSettings is null && scenarioExclusionPatterns is null && lastModifiedOn is null && severity is null && tactics is null && techniques is null && subTechniques is null ? default : new FusionAlertRuleProperties(
+                alertRuleTemplateName,
+                description,
+                displayName,
+                isEnabled.GetValueOrDefault(),
+                (sourceSettings ?? new ChangeTrackingList<FusionSourceSettings>()).ToList(),
+                (scenarioExclusionPatterns ?? new ChangeTrackingList<FusionScenarioExclusionPattern>()).ToList(),
+                lastModifiedOn,
+                severity,
+                (tactics ?? new ChangeTrackingList<SecurityInsightsAttackTactic>()).ToList(),
+                (techniques ?? new ChangeTrackingList<string>()).ToList(),
+                (subTechniques ?? new ChangeTrackingList<string>()).ToList(),
+                default));
         }
 
         /// <summary> Represents a supported source signal configuration in Fusion detection. </summary>
@@ -324,10 +296,7 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             return new FusionScenarioExclusionPattern(exclusionPattern, dateAddedInUTC, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> Alert rule ID. </param>
         /// <param name="eTag"> Etag of the azure resource. </param>
         /// <param name="alertRuleTemplateName"> The Name of the alert rule template used to create this rule. </param>
         /// <param name="description"> The description of the alert rule. </param>
@@ -339,34 +308,23 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="techniques"> The techniques of the alert rule. </param>
         /// <param name="subTechniques"> The sub-techniques of the alert rule. </param>
         /// <returns> A new <see cref="Models.ThreatIntelligenceAlertRule"/> instance for mocking. </returns>
-        public static ThreatIntelligenceAlertRule ThreatIntelligenceAlertRule(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ETag? eTag = default, string alertRuleTemplateName = default, string description = default, string displayName = default, bool? isEnabled = default, DateTimeOffset? lastModifiedOn = default, SecurityInsightsAlertSeverity? severity = default, IEnumerable<SecurityInsightsAttackTactic> tactics = default, IEnumerable<string> techniques = default, IEnumerable<string> subTechniques = default)
+        public static ThreatIntelligenceAlertRule ThreatIntelligenceAlertRule(string name = default, ETag? eTag = default, string alertRuleTemplateName = default, string description = default, string displayName = default, bool? isEnabled = default, DateTimeOffset? lastModifiedOn = default, SecurityInsightsAlertSeverity? severity = default, IEnumerable<SecurityInsightsAttackTactic> tactics = default, IEnumerable<string> techniques = default, IEnumerable<string> subTechniques = default)
         {
-            return new ThreatIntelligenceAlertRule(
-                id,
-                name,
-                resourceType,
-                systemData,
-                AlertRuleKind.ThreatIntelligence,
-                eTag,
-                default,
-                alertRuleTemplateName is null && description is null && displayName is null && isEnabled is null && lastModifiedOn is null && severity is null && tactics is null && techniques is null && subTechniques is null ? default : new ThreatIntelligenceAlertRuleProperties(
-                    alertRuleTemplateName,
-                    description,
-                    displayName,
-                    isEnabled.GetValueOrDefault(),
-                    lastModifiedOn,
-                    severity,
-                    (tactics ?? new ChangeTrackingList<SecurityInsightsAttackTactic>()).ToList(),
-                    (techniques ?? new ChangeTrackingList<string>()).ToList(),
-                    (subTechniques ?? new ChangeTrackingList<string>()).ToList(),
-                    default));
+            return new ThreatIntelligenceAlertRule(AlertRuleKind.ThreatIntelligence, name, eTag, default, alertRuleTemplateName is null && description is null && displayName is null && isEnabled is null && lastModifiedOn is null && severity is null && tactics is null && techniques is null && subTechniques is null ? default : new ThreatIntelligenceAlertRuleProperties(
+                alertRuleTemplateName,
+                description,
+                displayName,
+                isEnabled.GetValueOrDefault(),
+                lastModifiedOn,
+                severity,
+                (tactics ?? new ChangeTrackingList<SecurityInsightsAttackTactic>()).ToList(),
+                (techniques ?? new ChangeTrackingList<string>()).ToList(),
+                (subTechniques ?? new ChangeTrackingList<string>()).ToList(),
+                default));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="etag"> Etag of the azure resource. </param>
+        /// <param name="name"> Alert rule ID. </param>
+        /// <param name="eTag"> Etag of the azure resource. </param>
         /// <param name="displayNamesFilter"> the alerts' displayNames on which the cases will be generated. </param>
         /// <param name="displayNamesExcludeFilter"> the alerts' displayNames on which the cases will not be generated. </param>
         /// <param name="productFilter"> The alerts' productName on which the cases will be generated. </param>
@@ -377,33 +335,22 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="isEnabled"> Determines whether this alert rule is enabled or disabled. </param>
         /// <param name="lastModifiedOn"> The last time that this alert has been modified. </param>
         /// <returns> A new <see cref="Models.MicrosoftSecurityIncidentCreationAlertRule"/> instance for mocking. </returns>
-        public static MicrosoftSecurityIncidentCreationAlertRule MicrosoftSecurityIncidentCreationAlertRule(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ETag? etag = default, IEnumerable<string> displayNamesFilter = default, IEnumerable<string> displayNamesExcludeFilter = default, MicrosoftSecurityProductName? productFilter = default, IEnumerable<SecurityInsightsAlertSeverity> severitiesFilter = default, string alertRuleTemplateName = default, string description = default, string displayName = default, bool? isEnabled = default, DateTimeOffset? lastModifiedOn = default)
+        public static MicrosoftSecurityIncidentCreationAlertRule MicrosoftSecurityIncidentCreationAlertRule(string name = default, ETag? eTag = default, IEnumerable<string> displayNamesFilter = default, IEnumerable<string> displayNamesExcludeFilter = default, MicrosoftSecurityProductName? productFilter = default, IEnumerable<SecurityInsightsAlertSeverity> severitiesFilter = default, string alertRuleTemplateName = default, string description = default, string displayName = default, bool? isEnabled = default, DateTimeOffset? lastModifiedOn = default)
         {
-            return new MicrosoftSecurityIncidentCreationAlertRule(
-                id,
-                name,
-                resourceType,
-                systemData,
-                AlertRuleKind.MicrosoftSecurityIncidentCreation,
-                etag,
+            return new MicrosoftSecurityIncidentCreationAlertRule(AlertRuleKind.MicrosoftSecurityIncidentCreation, name, eTag, default, displayNamesFilter is null && displayNamesExcludeFilter is null && productFilter is null && severitiesFilter is null && alertRuleTemplateName is null && description is null && displayName is null && isEnabled is null && lastModifiedOn is null ? default : new MicrosoftSecurityIncidentCreationAlertRuleProperties(
+                (displayNamesFilter ?? new ChangeTrackingList<string>()).ToList(),
+                (displayNamesExcludeFilter ?? new ChangeTrackingList<string>()).ToList(),
+                productFilter.GetValueOrDefault(),
+                (severitiesFilter ?? new ChangeTrackingList<SecurityInsightsAlertSeverity>()).ToList(),
                 default,
-                displayNamesFilter is null && displayNamesExcludeFilter is null && productFilter is null && severitiesFilter is null && alertRuleTemplateName is null && description is null && displayName is null && isEnabled is null && lastModifiedOn is null ? default : new MicrosoftSecurityIncidentCreationAlertRuleProperties(
-                    (displayNamesFilter ?? new ChangeTrackingList<string>()).ToList(),
-                    (displayNamesExcludeFilter ?? new ChangeTrackingList<string>()).ToList(),
-                    productFilter.GetValueOrDefault(),
-                    (severitiesFilter ?? new ChangeTrackingList<SecurityInsightsAlertSeverity>()).ToList(),
-                    default,
-                    alertRuleTemplateName,
-                    description,
-                    displayName,
-                    isEnabled.GetValueOrDefault(),
-                    lastModifiedOn));
+                alertRuleTemplateName,
+                description,
+                displayName,
+                isEnabled.GetValueOrDefault(),
+                lastModifiedOn));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> Alert rule ID. </param>
         /// <param name="eTag"> Etag of the azure resource. </param>
         /// <param name="query"> The query that creates alerts for this rule. </param>
         /// <param name="queryFrequency"> The frequency (in ISO 8601 duration format) for this alert rule to run. </param>
@@ -429,41 +376,33 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="subTechniques"> The sub-techniques of the alert rule. </param>
         /// <param name="incidentConfiguration"> The settings of the incidents that created from alerts triggered by this analytics rule. </param>
         /// <returns> A new <see cref="Models.SecurityInsightsScheduledAlertRule"/> instance for mocking. </returns>
-        public static SecurityInsightsScheduledAlertRule SecurityInsightsScheduledAlertRule(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ETag? eTag = default, string query = default, TimeSpan? queryFrequency = default, TimeSpan? queryPeriod = default, SecurityInsightsAlertSeverity? severity = default, SecurityInsightsAlertRuleTriggerOperator? triggerOperator = default, int? triggerThreshold = default, IDictionary<string, string> customDetails = default, IEnumerable<SecurityInsightsAlertRuleEntityMapping> entityMappings = default, SecurityInsightsAlertDetailsOverride alertDetailsOverride = default, IEnumerable<SentinelEntityMapping> sentinelEntitiesMappings = default, EventGroupingAggregationKind? eventGroupingAggregationKind = default, string alertRuleTemplateName = default, string templateVersion = default, string description = default, string displayName = default, bool? isEnabled = default, DateTimeOffset? lastModifiedOn = default, TimeSpan? suppressionDuration = default, bool? isSuppressionEnabled = default, IEnumerable<SecurityInsightsAttackTactic> tactics = default, IEnumerable<string> techniques = default, IEnumerable<string> subTechniques = default, SecurityInsightsIncidentConfiguration incidentConfiguration = default)
+        public static SecurityInsightsScheduledAlertRule SecurityInsightsScheduledAlertRule(string name = default, ETag? eTag = default, string query = default, TimeSpan? queryFrequency = default, TimeSpan? queryPeriod = default, SecurityInsightsAlertSeverity? severity = default, SecurityInsightsAlertRuleTriggerOperator? triggerOperator = default, int? triggerThreshold = default, IDictionary<string, string> customDetails = default, IEnumerable<SecurityInsightsAlertRuleEntityMapping> entityMappings = default, SecurityInsightsAlertDetailsOverride alertDetailsOverride = default, IEnumerable<SentinelEntityMapping> sentinelEntitiesMappings = default, EventGroupingAggregationKind? eventGroupingAggregationKind = default, string alertRuleTemplateName = default, string templateVersion = default, string description = default, string displayName = default, bool? isEnabled = default, DateTimeOffset? lastModifiedOn = default, TimeSpan? suppressionDuration = default, bool? isSuppressionEnabled = default, IEnumerable<SecurityInsightsAttackTactic> tactics = default, IEnumerable<string> techniques = default, IEnumerable<string> subTechniques = default, SecurityInsightsIncidentConfiguration incidentConfiguration = default)
         {
-            return new SecurityInsightsScheduledAlertRule(
-                id,
-                name,
-                resourceType,
-                systemData,
-                AlertRuleKind.Scheduled,
-                eTag,
+            return new SecurityInsightsScheduledAlertRule(AlertRuleKind.Scheduled, name, eTag, default, query is null && queryFrequency is null && queryPeriod is null && severity is null && triggerOperator is null && triggerThreshold is null && eventGroupingAggregationKind is null && customDetails is null && entityMappings is null && alertDetailsOverride is null && sentinelEntitiesMappings is null && alertRuleTemplateName is null && templateVersion is null && description is null && displayName is null && isEnabled is null && lastModifiedOn is null && suppressionDuration is null && isSuppressionEnabled is null && tactics is null && techniques is null && subTechniques is null && incidentConfiguration is null ? default : new ScheduledAlertRuleProperties(
+                query,
+                queryFrequency,
+                queryPeriod,
+                severity,
+                triggerOperator,
+                triggerThreshold,
+                eventGroupingAggregationKind is null ? default : new EventGroupingSettings(eventGroupingAggregationKind, default),
+                customDetails ?? new ChangeTrackingDictionary<string, string>(),
+                (entityMappings ?? new ChangeTrackingList<SecurityInsightsAlertRuleEntityMapping>()).ToList(),
+                alertDetailsOverride,
+                (sentinelEntitiesMappings ?? new ChangeTrackingList<SentinelEntityMapping>()).ToList(),
                 default,
-                query is null && queryFrequency is null && queryPeriod is null && severity is null && triggerOperator is null && triggerThreshold is null && eventGroupingAggregationKind is null && customDetails is null && entityMappings is null && alertDetailsOverride is null && sentinelEntitiesMappings is null && alertRuleTemplateName is null && templateVersion is null && description is null && displayName is null && isEnabled is null && lastModifiedOn is null && suppressionDuration is null && isSuppressionEnabled is null && tactics is null && techniques is null && subTechniques is null && incidentConfiguration is null ? default : new ScheduledAlertRuleProperties(
-                    query,
-                    queryFrequency,
-                    queryPeriod,
-                    severity,
-                    triggerOperator,
-                    triggerThreshold,
-                    eventGroupingAggregationKind is null ? default : new EventGroupingSettings(eventGroupingAggregationKind, default),
-                    customDetails ?? new ChangeTrackingDictionary<string, string>(),
-                    (entityMappings ?? new ChangeTrackingList<SecurityInsightsAlertRuleEntityMapping>()).ToList(),
-                    alertDetailsOverride,
-                    (sentinelEntitiesMappings ?? new ChangeTrackingList<SentinelEntityMapping>()).ToList(),
-                    default,
-                    alertRuleTemplateName,
-                    templateVersion,
-                    description,
-                    displayName,
-                    isEnabled.GetValueOrDefault(),
-                    lastModifiedOn,
-                    suppressionDuration.GetValueOrDefault(),
-                    isSuppressionEnabled.GetValueOrDefault(),
-                    (tactics ?? new ChangeTrackingList<SecurityInsightsAttackTactic>()).ToList(),
-                    (techniques ?? new ChangeTrackingList<string>()).ToList(),
-                    (subTechniques ?? new ChangeTrackingList<string>()).ToList(),
-                    incidentConfiguration));
+                alertRuleTemplateName,
+                templateVersion,
+                description,
+                displayName,
+                isEnabled.GetValueOrDefault(),
+                lastModifiedOn,
+                suppressionDuration.GetValueOrDefault(),
+                isSuppressionEnabled.GetValueOrDefault(),
+                (tactics ?? new ChangeTrackingList<SecurityInsightsAttackTactic>()).ToList(),
+                (techniques ?? new ChangeTrackingList<string>()).ToList(),
+                (subTechniques ?? new ChangeTrackingList<string>()).ToList(),
+                incidentConfiguration));
         }
 
         /// <summary> Incident Configuration property bag. </summary>
@@ -558,10 +497,7 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             return new SentinelEntityMapping(columnName, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> Alert rule ID. </param>
         /// <param name="eTag"> Etag of the azure resource. </param>
         /// <param name="alertRuleTemplateName"> The Name of the alert rule template used to create this rule. </param>
         /// <param name="templateVersion"> The version of the alert rule template used to create this rule - in format &lt;a.b.c&gt;, where all are numbers, for example 0 &lt;1.0.2&gt;. </param>
@@ -583,64 +519,44 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="sentinelEntitiesMappings"> Array of the sentinel entity mappings of the alert rule. </param>
         /// <param name="eventGroupingAggregationKind"> The event grouping aggregation kinds. </param>
         /// <returns> A new <see cref="Models.NrtAlertRule"/> instance for mocking. </returns>
-        public static NrtAlertRule NrtAlertRule(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ETag? eTag = default, string alertRuleTemplateName = default, string templateVersion = default, string description = default, string query = default, IEnumerable<SecurityInsightsAttackTactic> tactics = default, IEnumerable<string> techniques = default, IEnumerable<string> subTechniques = default, string displayName = default, bool? isEnabled = default, DateTimeOffset? lastModifiedOn = default, TimeSpan? suppressionDuration = default, bool? isSuppressionEnabled = default, SecurityInsightsAlertSeverity? severity = default, SecurityInsightsIncidentConfiguration incidentConfiguration = default, IDictionary<string, string> customDetails = default, IEnumerable<SecurityInsightsAlertRuleEntityMapping> entityMappings = default, SecurityInsightsAlertDetailsOverride alertDetailsOverride = default, IEnumerable<SentinelEntityMapping> sentinelEntitiesMappings = default, EventGroupingAggregationKind? eventGroupingAggregationKind = default)
+        public static NrtAlertRule NrtAlertRule(string name = default, ETag? eTag = default, string alertRuleTemplateName = default, string templateVersion = default, string description = default, string query = default, IEnumerable<SecurityInsightsAttackTactic> tactics = default, IEnumerable<string> techniques = default, IEnumerable<string> subTechniques = default, string displayName = default, bool? isEnabled = default, DateTimeOffset? lastModifiedOn = default, TimeSpan? suppressionDuration = default, bool? isSuppressionEnabled = default, SecurityInsightsAlertSeverity? severity = default, SecurityInsightsIncidentConfiguration incidentConfiguration = default, IDictionary<string, string> customDetails = default, IEnumerable<SecurityInsightsAlertRuleEntityMapping> entityMappings = default, SecurityInsightsAlertDetailsOverride alertDetailsOverride = default, IEnumerable<SentinelEntityMapping> sentinelEntitiesMappings = default, EventGroupingAggregationKind? eventGroupingAggregationKind = default)
         {
-            return new NrtAlertRule(
-                id,
-                name,
-                resourceType,
-                systemData,
-                AlertRuleKind.NRT,
-                eTag,
-                default,
-                alertRuleTemplateName is null && templateVersion is null && description is null && query is null && tactics is null && techniques is null && subTechniques is null && displayName is null && isEnabled is null && lastModifiedOn is null && suppressionDuration is null && isSuppressionEnabled is null && severity is null && incidentConfiguration is null && customDetails is null && entityMappings is null && alertDetailsOverride is null && eventGroupingAggregationKind is null && sentinelEntitiesMappings is null ? default : new NrtAlertRuleProperties(
-                    alertRuleTemplateName,
-                    templateVersion,
-                    description,
-                    query,
-                    (tactics ?? new ChangeTrackingList<SecurityInsightsAttackTactic>()).ToList(),
-                    (techniques ?? new ChangeTrackingList<string>()).ToList(),
-                    (subTechniques ?? new ChangeTrackingList<string>()).ToList(),
-                    displayName,
-                    isEnabled.GetValueOrDefault(),
-                    lastModifiedOn,
-                    suppressionDuration.GetValueOrDefault(),
-                    isSuppressionEnabled.GetValueOrDefault(),
-                    severity.GetValueOrDefault(),
-                    incidentConfiguration,
-                    customDetails ?? new ChangeTrackingDictionary<string, string>(),
-                    (entityMappings ?? new ChangeTrackingList<SecurityInsightsAlertRuleEntityMapping>()).ToList(),
-                    alertDetailsOverride,
-                    eventGroupingAggregationKind is null ? default : new EventGroupingSettings(eventGroupingAggregationKind, default),
-                    (sentinelEntitiesMappings ?? new ChangeTrackingList<SentinelEntityMapping>()).ToList(),
-                    default));
+            return new NrtAlertRule(AlertRuleKind.NRT, name, eTag, default, alertRuleTemplateName is null && templateVersion is null && description is null && query is null && tactics is null && techniques is null && subTechniques is null && displayName is null && isEnabled is null && lastModifiedOn is null && suppressionDuration is null && isSuppressionEnabled is null && severity is null && incidentConfiguration is null && customDetails is null && entityMappings is null && alertDetailsOverride is null && eventGroupingAggregationKind is null && sentinelEntitiesMappings is null ? default : new NrtAlertRuleProperties(
+                alertRuleTemplateName,
+                templateVersion,
+                description,
+                query,
+                (tactics ?? new ChangeTrackingList<SecurityInsightsAttackTactic>()).ToList(),
+                (techniques ?? new ChangeTrackingList<string>()).ToList(),
+                (subTechniques ?? new ChangeTrackingList<string>()).ToList(),
+                displayName,
+                isEnabled.GetValueOrDefault(),
+                lastModifiedOn,
+                suppressionDuration.GetValueOrDefault(),
+                isSuppressionEnabled.GetValueOrDefault(),
+                severity.GetValueOrDefault(),
+                incidentConfiguration,
+                customDetails ?? new ChangeTrackingDictionary<string, string>(),
+                (entityMappings ?? new ChangeTrackingList<SecurityInsightsAlertRuleEntityMapping>()).ToList(),
+                alertDetailsOverride,
+                eventGroupingAggregationKind is null ? default : new EventGroupingSettings(eventGroupingAggregationKind, default),
+                (sentinelEntitiesMappings ?? new ChangeTrackingList<SentinelEntityMapping>()).ToList(),
+                default));
         }
 
         /// <summary>
         /// Alert rule template.
         /// Please note this is the base class. The derived classes available for instantiation are: <see cref="Models.MLBehaviorAnalyticsAlertRuleTemplate"/>, <see cref="Models.MicrosoftSecurityIncidentCreationAlertRuleTemplate"/>, <see cref="Models.NrtAlertRuleTemplate"/>, <see cref="Models.ScheduledAlertRuleTemplate"/>, <see cref="Models.SecurityInsightsFusionAlertRuleTemplate"/>, and <see cref="Models.ThreatIntelligenceAlertRuleTemplate"/>.
         /// </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="kind"> Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type; e.g. ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this value. </param>
+        /// <param name="name"> Alert rule template ID. </param>
         /// <returns> A new <see cref="SecurityInsights.SecurityInsightsAlertRuleTemplateData"/> instance for mocking. </returns>
-        public static SecurityInsightsAlertRuleTemplateData SecurityInsightsAlertRuleTemplateData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string kind = default)
+        public static SecurityInsightsAlertRuleTemplateData SecurityInsightsAlertRuleTemplateData(string kind = default, string name = default)
         {
-            return new SecurityInsightsAlertRuleTemplateData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                kind is null ? default : new AlertRuleKind(kind),
-                default);
+            return new SecurityInsightsAlertRuleTemplateData(kind is null ? default : new AlertRuleKind(kind), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> Alert rule template ID. </param>
         /// <param name="alertRulesCreatedByTemplateCount"> The number of alert rules that were created by this template. </param>
         /// <param name="lastUpdatedOn"> The last time that this alert rule template has been updated. </param>
         /// <param name="createdOn"> The time that this alert rule template has been added. </param>
@@ -652,27 +568,20 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="techniques"> The techniques of the alert rule. </param>
         /// <param name="severity"> The severity for alerts created by this alert rule. </param>
         /// <returns> A new <see cref="Models.MLBehaviorAnalyticsAlertRuleTemplate"/> instance for mocking. </returns>
-        public static MLBehaviorAnalyticsAlertRuleTemplate MLBehaviorAnalyticsAlertRuleTemplate(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, int? alertRulesCreatedByTemplateCount = default, DateTimeOffset? lastUpdatedOn = default, DateTimeOffset? createdOn = default, string description = default, string displayName = default, IEnumerable<AlertRuleTemplateDataSource> requiredDataConnectors = default, SecurityInsightsAlertRuleTemplateStatus? status = default, IEnumerable<SecurityInsightsAttackTactic> tactics = default, IEnumerable<string> techniques = default, SecurityInsightsAlertSeverity? severity = default)
+        public static MLBehaviorAnalyticsAlertRuleTemplate MLBehaviorAnalyticsAlertRuleTemplate(string name = default, int? alertRulesCreatedByTemplateCount = default, DateTimeOffset? lastUpdatedOn = default, DateTimeOffset? createdOn = default, string description = default, string displayName = default, IEnumerable<AlertRuleTemplateDataSource> requiredDataConnectors = default, SecurityInsightsAlertRuleTemplateStatus? status = default, IEnumerable<SecurityInsightsAttackTactic> tactics = default, IEnumerable<string> techniques = default, SecurityInsightsAlertSeverity? severity = default)
         {
-            return new MLBehaviorAnalyticsAlertRuleTemplate(
-                id,
-                name,
-                resourceType,
-                systemData,
-                AlertRuleKind.MLBehaviorAnalytics,
+            return new MLBehaviorAnalyticsAlertRuleTemplate(AlertRuleKind.MLBehaviorAnalytics, name, default, alertRulesCreatedByTemplateCount is null && lastUpdatedOn is null && createdOn is null && description is null && displayName is null && requiredDataConnectors is null && status is null && tactics is null && techniques is null && severity is null ? default : new MlBehaviorAnalyticsAlertRuleTemplateProperties(
+                alertRulesCreatedByTemplateCount,
+                lastUpdatedOn,
+                createdOn,
+                description,
+                displayName,
+                (requiredDataConnectors ?? new ChangeTrackingList<AlertRuleTemplateDataSource>()).ToList(),
+                status,
                 default,
-                alertRulesCreatedByTemplateCount is null && lastUpdatedOn is null && createdOn is null && description is null && displayName is null && requiredDataConnectors is null && status is null && tactics is null && techniques is null && severity is null ? default : new MlBehaviorAnalyticsAlertRuleTemplateProperties(
-                    alertRulesCreatedByTemplateCount,
-                    lastUpdatedOn,
-                    createdOn,
-                    description,
-                    displayName,
-                    (requiredDataConnectors ?? new ChangeTrackingList<AlertRuleTemplateDataSource>()).ToList(),
-                    status,
-                    default,
-                    (tactics ?? new ChangeTrackingList<SecurityInsightsAttackTactic>()).ToList(),
-                    (techniques ?? new ChangeTrackingList<string>()).ToList(),
-                    severity.GetValueOrDefault()));
+                (tactics ?? new ChangeTrackingList<SecurityInsightsAttackTactic>()).ToList(),
+                (techniques ?? new ChangeTrackingList<string>()).ToList(),
+                severity.GetValueOrDefault()));
         }
 
         /// <summary> alert rule template data sources. </summary>
@@ -686,10 +595,7 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             return new AlertRuleTemplateDataSource(connectorId, (dataTypes ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> Alert rule template ID. </param>
         /// <param name="alertRulesCreatedByTemplateCount"> The number of alert rules that were created by this template. </param>
         /// <param name="createdOn"> The time that this alert rule template has been added. </param>
         /// <param name="lastUpdatedOn"> The time that this alert rule template was last updated. </param>
@@ -703,29 +609,22 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="subTechniques"> The sub-techniques of the alert rule. </param>
         /// <param name="sourceSettings"> All supported source signal configurations consumed in fusion detection. </param>
         /// <returns> A new <see cref="Models.SecurityInsightsFusionAlertRuleTemplate"/> instance for mocking. </returns>
-        public static SecurityInsightsFusionAlertRuleTemplate SecurityInsightsFusionAlertRuleTemplate(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, int? alertRulesCreatedByTemplateCount = default, DateTimeOffset? createdOn = default, DateTimeOffset? lastUpdatedOn = default, string description = default, string displayName = default, IEnumerable<AlertRuleTemplateDataSource> requiredDataConnectors = default, SecurityInsightsAlertRuleTemplateStatus? status = default, SecurityInsightsAlertSeverity? severity = default, IEnumerable<SecurityInsightsAttackTactic> tactics = default, IEnumerable<string> techniques = default, IEnumerable<string> subTechniques = default, IEnumerable<FusionTemplateSourceSetting> sourceSettings = default)
+        public static SecurityInsightsFusionAlertRuleTemplate SecurityInsightsFusionAlertRuleTemplate(string name = default, int? alertRulesCreatedByTemplateCount = default, DateTimeOffset? createdOn = default, DateTimeOffset? lastUpdatedOn = default, string description = default, string displayName = default, IEnumerable<AlertRuleTemplateDataSource> requiredDataConnectors = default, SecurityInsightsAlertRuleTemplateStatus? status = default, SecurityInsightsAlertSeverity? severity = default, IEnumerable<SecurityInsightsAttackTactic> tactics = default, IEnumerable<string> techniques = default, IEnumerable<string> subTechniques = default, IEnumerable<FusionTemplateSourceSetting> sourceSettings = default)
         {
-            return new SecurityInsightsFusionAlertRuleTemplate(
-                id,
-                name,
-                resourceType,
-                systemData,
-                AlertRuleKind.Fusion,
-                default,
-                alertRulesCreatedByTemplateCount is null && createdOn is null && lastUpdatedOn is null && description is null && displayName is null && requiredDataConnectors is null && status is null && severity is null && tactics is null && techniques is null && subTechniques is null && sourceSettings is null ? default : new FusionAlertRuleTemplateProperties(
-                    alertRulesCreatedByTemplateCount,
-                    createdOn,
-                    lastUpdatedOn,
-                    description,
-                    displayName,
-                    (requiredDataConnectors ?? new ChangeTrackingList<AlertRuleTemplateDataSource>()).ToList(),
-                    status,
-                    severity,
-                    (tactics ?? new ChangeTrackingList<SecurityInsightsAttackTactic>()).ToList(),
-                    (techniques ?? new ChangeTrackingList<string>()).ToList(),
-                    (subTechniques ?? new ChangeTrackingList<string>()).ToList(),
-                    (sourceSettings ?? new ChangeTrackingList<FusionTemplateSourceSetting>()).ToList(),
-                    default));
+            return new SecurityInsightsFusionAlertRuleTemplate(AlertRuleKind.Fusion, name, default, alertRulesCreatedByTemplateCount is null && createdOn is null && lastUpdatedOn is null && description is null && displayName is null && requiredDataConnectors is null && status is null && severity is null && tactics is null && techniques is null && subTechniques is null && sourceSettings is null ? default : new FusionAlertRuleTemplateProperties(
+                alertRulesCreatedByTemplateCount,
+                createdOn,
+                lastUpdatedOn,
+                description,
+                displayName,
+                (requiredDataConnectors ?? new ChangeTrackingList<AlertRuleTemplateDataSource>()).ToList(),
+                status,
+                severity,
+                (tactics ?? new ChangeTrackingList<SecurityInsightsAttackTactic>()).ToList(),
+                (techniques ?? new ChangeTrackingList<string>()).ToList(),
+                (subTechniques ?? new ChangeTrackingList<string>()).ToList(),
+                (sourceSettings ?? new ChangeTrackingList<FusionTemplateSourceSetting>()).ToList(),
+                default));
         }
 
         /// <summary> Represents a source signal consumed in Fusion detection. </summary>
@@ -760,10 +659,7 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             return new FusionTemplateSubTypeSeverityFilter(isSupported, (severityFilters ?? new ChangeTrackingList<SecurityInsightsAlertSeverity>()).ToList(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> Alert rule template ID. </param>
         /// <param name="alertRulesCreatedByTemplateCount"> The number of alert rules that were created by this template. </param>
         /// <param name="lastUpdatedOn"> The last time that this alert rule template has been updated. </param>
         /// <param name="createdOn"> The time that this alert rule template has been added. </param>
@@ -775,36 +671,26 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="techniques"> The techniques of the alert rule. </param>
         /// <param name="severity"> The severity for alerts created by this alert rule. </param>
         /// <returns> A new <see cref="Models.ThreatIntelligenceAlertRuleTemplate"/> instance for mocking. </returns>
-        public static ThreatIntelligenceAlertRuleTemplate ThreatIntelligenceAlertRuleTemplate(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, int? alertRulesCreatedByTemplateCount = default, DateTimeOffset? lastUpdatedOn = default, DateTimeOffset? createdOn = default, string description = default, string displayName = default, IEnumerable<AlertRuleTemplateDataSource> requiredDataConnectors = default, SecurityInsightsAlertRuleTemplateStatus? status = default, IEnumerable<SecurityInsightsAttackTactic> tactics = default, IEnumerable<string> techniques = default, SecurityInsightsAlertSeverity? severity = default)
+        public static ThreatIntelligenceAlertRuleTemplate ThreatIntelligenceAlertRuleTemplate(string name = default, int? alertRulesCreatedByTemplateCount = default, DateTimeOffset? lastUpdatedOn = default, DateTimeOffset? createdOn = default, string description = default, string displayName = default, IEnumerable<AlertRuleTemplateDataSource> requiredDataConnectors = default, SecurityInsightsAlertRuleTemplateStatus? status = default, IEnumerable<SecurityInsightsAttackTactic> tactics = default, IEnumerable<string> techniques = default, SecurityInsightsAlertSeverity? severity = default)
         {
-            return new ThreatIntelligenceAlertRuleTemplate(
-                id,
-                name,
-                resourceType,
-                systemData,
-                AlertRuleKind.ThreatIntelligence,
+            return new ThreatIntelligenceAlertRuleTemplate(AlertRuleKind.ThreatIntelligence, name, default, alertRulesCreatedByTemplateCount is null && lastUpdatedOn is null && createdOn is null && description is null && displayName is null && requiredDataConnectors is null && status is null && tactics is null && techniques is null && severity is null ? default : new ThreatIntelligenceAlertRuleTemplateProperties(
+                alertRulesCreatedByTemplateCount,
+                lastUpdatedOn,
+                createdOn,
+                description,
+                displayName,
+                (requiredDataConnectors ?? new ChangeTrackingList<AlertRuleTemplateDataSource>()).ToList(),
+                status,
                 default,
-                alertRulesCreatedByTemplateCount is null && lastUpdatedOn is null && createdOn is null && description is null && displayName is null && requiredDataConnectors is null && status is null && tactics is null && techniques is null && severity is null ? default : new ThreatIntelligenceAlertRuleTemplateProperties(
-                    alertRulesCreatedByTemplateCount,
-                    lastUpdatedOn,
-                    createdOn,
-                    description,
-                    displayName,
-                    (requiredDataConnectors ?? new ChangeTrackingList<AlertRuleTemplateDataSource>()).ToList(),
-                    status,
-                    default,
-                    (tactics ?? new ChangeTrackingList<SecurityInsightsAttackTactic>()).ToList(),
-                    (techniques ?? new ChangeTrackingList<string>()).ToList(),
-                    severity.GetValueOrDefault()));
+                (tactics ?? new ChangeTrackingList<SecurityInsightsAttackTactic>()).ToList(),
+                (techniques ?? new ChangeTrackingList<string>()).ToList(),
+                severity.GetValueOrDefault()));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> Alert rule template ID. </param>
         /// <param name="alertRulesCreatedByTemplateCount"> The number of alert rules that were created by this template. </param>
-        /// <param name="createdOn"> The time that this alert rule template has been added. </param>
         /// <param name="lastUpdatedOn"> The last time that this alert rule template has been updated. </param>
+        /// <param name="createdOn"> The time that this alert rule template has been added. </param>
         /// <param name="description"> The description of the alert rule template. </param>
         /// <param name="displayName"> The display name for alert rule template. </param>
         /// <param name="requiredDataConnectors"> The required data sources for this template. </param>
@@ -814,34 +700,24 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="productFilter"> The alerts' productName on which the cases will be generated. </param>
         /// <param name="severitiesFilter"> the alerts' severities on which the cases will be generated. </param>
         /// <returns> A new <see cref="Models.MicrosoftSecurityIncidentCreationAlertRuleTemplate"/> instance for mocking. </returns>
-        public static MicrosoftSecurityIncidentCreationAlertRuleTemplate MicrosoftSecurityIncidentCreationAlertRuleTemplate(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, int? alertRulesCreatedByTemplateCount = default, DateTimeOffset? createdOn = default, DateTimeOffset? lastUpdatedOn = default, string description = default, string displayName = default, IEnumerable<AlertRuleTemplateDataSource> requiredDataConnectors = default, SecurityInsightsAlertRuleTemplateStatus? status = default, IEnumerable<string> displayNamesFilter = default, IEnumerable<string> displayNamesExcludeFilter = default, MicrosoftSecurityProductName? productFilter = default, IEnumerable<SecurityInsightsAlertSeverity> severitiesFilter = default)
+        public static MicrosoftSecurityIncidentCreationAlertRuleTemplate MicrosoftSecurityIncidentCreationAlertRuleTemplate(string name = default, int? alertRulesCreatedByTemplateCount = default, DateTimeOffset? lastUpdatedOn = default, DateTimeOffset? createdOn = default, string description = default, string displayName = default, IEnumerable<AlertRuleTemplateDataSource> requiredDataConnectors = default, SecurityInsightsAlertRuleTemplateStatus? status = default, IEnumerable<string> displayNamesFilter = default, IEnumerable<string> displayNamesExcludeFilter = default, MicrosoftSecurityProductName? productFilter = default, IEnumerable<SecurityInsightsAlertSeverity> severitiesFilter = default)
         {
-            return new MicrosoftSecurityIncidentCreationAlertRuleTemplate(
-                id,
-                name,
-                resourceType,
-                systemData,
-                AlertRuleKind.MicrosoftSecurityIncidentCreation,
+            return new MicrosoftSecurityIncidentCreationAlertRuleTemplate(AlertRuleKind.MicrosoftSecurityIncidentCreation, name, default, alertRulesCreatedByTemplateCount is null && lastUpdatedOn is null && createdOn is null && description is null && displayName is null && requiredDataConnectors is null && status is null && displayNamesFilter is null && displayNamesExcludeFilter is null && productFilter is null && severitiesFilter is null ? default : new MicrosoftSecurityIncidentCreationAlertRuleTemplateProperties(
+                alertRulesCreatedByTemplateCount,
+                lastUpdatedOn,
+                createdOn,
+                description,
+                displayName,
+                (requiredDataConnectors ?? new ChangeTrackingList<AlertRuleTemplateDataSource>()).ToList(),
+                status,
                 default,
-                alertRulesCreatedByTemplateCount is null && lastUpdatedOn is null && createdOn is null && description is null && displayName is null && requiredDataConnectors is null && status is null && displayNamesFilter is null && displayNamesExcludeFilter is null && productFilter is null && severitiesFilter is null ? default : new MicrosoftSecurityIncidentCreationAlertRuleTemplateProperties(
-                    alertRulesCreatedByTemplateCount,
-                    lastUpdatedOn,
-                    createdOn,
-                    description,
-                    displayName,
-                    (requiredDataConnectors ?? new ChangeTrackingList<AlertRuleTemplateDataSource>()).ToList(),
-                    status,
-                    default,
-                    (displayNamesFilter ?? new ChangeTrackingList<string>()).ToList(),
-                    (displayNamesExcludeFilter ?? new ChangeTrackingList<string>()).ToList(),
-                    productFilter,
-                    (severitiesFilter ?? new ChangeTrackingList<SecurityInsightsAlertSeverity>()).ToList()));
+                (displayNamesFilter ?? new ChangeTrackingList<string>()).ToList(),
+                (displayNamesExcludeFilter ?? new ChangeTrackingList<string>()).ToList(),
+                productFilter,
+                (severitiesFilter ?? new ChangeTrackingList<SecurityInsightsAlertSeverity>()).ToList()));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> Alert rule template ID. </param>
         /// <param name="alertRulesCreatedByTemplateCount"> The number of alert rules that were created by this template. </param>
         /// <param name="createdDateUTC"> The time that this alert rule template has been added. </param>
         /// <param name="lastUpdatedDateUTC"> The time that this alert rule template was last updated. </param>
@@ -865,45 +741,35 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="sentinelEntitiesMappings"> Array of the sentinel entity mappings of the alert rule. </param>
         /// <param name="eventGroupingAggregationKind"> The event grouping aggregation kinds. </param>
         /// <returns> A new <see cref="Models.ScheduledAlertRuleTemplate"/> instance for mocking. </returns>
-        public static ScheduledAlertRuleTemplate ScheduledAlertRuleTemplate(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, int? alertRulesCreatedByTemplateCount = default, DateTimeOffset? createdDateUTC = default, DateTimeOffset? lastUpdatedDateUTC = default, string description = default, string displayName = default, IEnumerable<AlertRuleTemplateDataSource> requiredDataConnectors = default, SecurityInsightsAlertRuleTemplateStatus? status = default, string query = default, TimeSpan? queryFrequency = default, TimeSpan? queryPeriod = default, SecurityInsightsAlertSeverity? severity = default, SecurityInsightsAlertRuleTriggerOperator? triggerOperator = default, int? triggerThreshold = default, IEnumerable<SecurityInsightsAttackTactic> tactics = default, IEnumerable<string> techniques = default, IEnumerable<string> subTechniques = default, string version = default, IDictionary<string, string> customDetails = default, IEnumerable<SecurityInsightsAlertRuleEntityMapping> entityMappings = default, SecurityInsightsAlertDetailsOverride alertDetailsOverride = default, IEnumerable<SentinelEntityMapping> sentinelEntitiesMappings = default, EventGroupingAggregationKind? eventGroupingAggregationKind = default)
+        public static ScheduledAlertRuleTemplate ScheduledAlertRuleTemplate(string name = default, int? alertRulesCreatedByTemplateCount = default, DateTimeOffset? createdDateUTC = default, DateTimeOffset? lastUpdatedDateUTC = default, string description = default, string displayName = default, IEnumerable<AlertRuleTemplateDataSource> requiredDataConnectors = default, SecurityInsightsAlertRuleTemplateStatus? status = default, string query = default, TimeSpan? queryFrequency = default, TimeSpan? queryPeriod = default, SecurityInsightsAlertSeverity? severity = default, SecurityInsightsAlertRuleTriggerOperator? triggerOperator = default, int? triggerThreshold = default, IEnumerable<SecurityInsightsAttackTactic> tactics = default, IEnumerable<string> techniques = default, IEnumerable<string> subTechniques = default, string version = default, IDictionary<string, string> customDetails = default, IEnumerable<SecurityInsightsAlertRuleEntityMapping> entityMappings = default, SecurityInsightsAlertDetailsOverride alertDetailsOverride = default, IEnumerable<SentinelEntityMapping> sentinelEntitiesMappings = default, EventGroupingAggregationKind? eventGroupingAggregationKind = default)
         {
-            return new ScheduledAlertRuleTemplate(
-                id,
-                name,
-                resourceType,
-                systemData,
-                AlertRuleKind.Scheduled,
-                default,
-                alertRulesCreatedByTemplateCount is null && createdDateUTC is null && lastUpdatedDateUTC is null && description is null && displayName is null && requiredDataConnectors is null && status is null && query is null && queryFrequency is null && queryPeriod is null && severity is null && triggerOperator is null && triggerThreshold is null && tactics is null && techniques is null && subTechniques is null && version is null && eventGroupingAggregationKind is null && customDetails is null && entityMappings is null && alertDetailsOverride is null && sentinelEntitiesMappings is null ? default : new ScheduledAlertRuleTemplateProperties(
-                    alertRulesCreatedByTemplateCount,
-                    createdDateUTC,
-                    lastUpdatedDateUTC,
-                    description,
-                    displayName,
-                    (requiredDataConnectors ?? new ChangeTrackingList<AlertRuleTemplateDataSource>()).ToList(),
-                    status,
-                    query,
-                    queryFrequency,
-                    queryPeriod,
-                    severity,
-                    triggerOperator,
-                    triggerThreshold,
-                    (tactics ?? new ChangeTrackingList<SecurityInsightsAttackTactic>()).ToList(),
-                    (techniques ?? new ChangeTrackingList<string>()).ToList(),
-                    (subTechniques ?? new ChangeTrackingList<string>()).ToList(),
-                    version,
-                    eventGroupingAggregationKind is null ? default : new EventGroupingSettings(eventGroupingAggregationKind, default),
-                    customDetails ?? new ChangeTrackingDictionary<string, string>(),
-                    (entityMappings ?? new ChangeTrackingList<SecurityInsightsAlertRuleEntityMapping>()).ToList(),
-                    alertDetailsOverride,
-                    (sentinelEntitiesMappings ?? new ChangeTrackingList<SentinelEntityMapping>()).ToList(),
-                    default));
+            return new ScheduledAlertRuleTemplate(AlertRuleKind.Scheduled, name, default, alertRulesCreatedByTemplateCount is null && createdDateUTC is null && lastUpdatedDateUTC is null && description is null && displayName is null && requiredDataConnectors is null && status is null && query is null && queryFrequency is null && queryPeriod is null && severity is null && triggerOperator is null && triggerThreshold is null && tactics is null && techniques is null && subTechniques is null && version is null && eventGroupingAggregationKind is null && customDetails is null && entityMappings is null && alertDetailsOverride is null && sentinelEntitiesMappings is null ? default : new ScheduledAlertRuleTemplateProperties(
+                alertRulesCreatedByTemplateCount,
+                createdDateUTC,
+                lastUpdatedDateUTC,
+                description,
+                displayName,
+                (requiredDataConnectors ?? new ChangeTrackingList<AlertRuleTemplateDataSource>()).ToList(),
+                status,
+                query,
+                queryFrequency,
+                queryPeriod,
+                severity,
+                triggerOperator,
+                triggerThreshold,
+                (tactics ?? new ChangeTrackingList<SecurityInsightsAttackTactic>()).ToList(),
+                (techniques ?? new ChangeTrackingList<string>()).ToList(),
+                (subTechniques ?? new ChangeTrackingList<string>()).ToList(),
+                version,
+                eventGroupingAggregationKind is null ? default : new EventGroupingSettings(eventGroupingAggregationKind, default),
+                customDetails ?? new ChangeTrackingDictionary<string, string>(),
+                (entityMappings ?? new ChangeTrackingList<SecurityInsightsAlertRuleEntityMapping>()).ToList(),
+                alertDetailsOverride,
+                (sentinelEntitiesMappings ?? new ChangeTrackingList<SentinelEntityMapping>()).ToList(),
+                default));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> Alert rule template ID. </param>
         /// <param name="tactics"> The tactics of the alert rule. </param>
         /// <param name="techniques"> The techniques of the alert rule. </param>
         /// <param name="alertRulesCreatedByTemplateCount"> The number of alert rules that were created by this template. </param>
@@ -922,40 +788,29 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="sentinelEntitiesMappings"> Array of the sentinel entity mappings of the alert rule. </param>
         /// <param name="eventGroupingAggregationKind"> The event grouping aggregation kinds. </param>
         /// <returns> A new <see cref="Models.NrtAlertRuleTemplate"/> instance for mocking. </returns>
-        public static NrtAlertRuleTemplate NrtAlertRuleTemplate(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<SecurityInsightsAttackTactic> tactics = default, IEnumerable<string> techniques = default, int? alertRulesCreatedByTemplateCount = default, DateTimeOffset? lastUpdatedOn = default, DateTimeOffset? createdOn = default, string description = default, string displayName = default, IEnumerable<AlertRuleTemplateDataSource> requiredDataConnectors = default, SecurityInsightsAlertRuleTemplateStatus? status = default, string query = default, SecurityInsightsAlertSeverity? severity = default, string version = default, IDictionary<string, string> customDetails = default, IEnumerable<SecurityInsightsAlertRuleEntityMapping> entityMappings = default, SecurityInsightsAlertDetailsOverride alertDetailsOverride = default, IEnumerable<SentinelEntityMapping> sentinelEntitiesMappings = default, EventGroupingAggregationKind? eventGroupingAggregationKind = default)
+        public static NrtAlertRuleTemplate NrtAlertRuleTemplate(string name = default, IEnumerable<SecurityInsightsAttackTactic> tactics = default, IEnumerable<string> techniques = default, int? alertRulesCreatedByTemplateCount = default, DateTimeOffset? lastUpdatedOn = default, DateTimeOffset? createdOn = default, string description = default, string displayName = default, IEnumerable<AlertRuleTemplateDataSource> requiredDataConnectors = default, SecurityInsightsAlertRuleTemplateStatus? status = default, string query = default, SecurityInsightsAlertSeverity? severity = default, string version = default, IDictionary<string, string> customDetails = default, IEnumerable<SecurityInsightsAlertRuleEntityMapping> entityMappings = default, SecurityInsightsAlertDetailsOverride alertDetailsOverride = default, IEnumerable<SentinelEntityMapping> sentinelEntitiesMappings = default, EventGroupingAggregationKind? eventGroupingAggregationKind = default)
         {
-            return new NrtAlertRuleTemplate(
-                id,
-                name,
-                resourceType,
-                systemData,
-                AlertRuleKind.NRT,
-                default,
-                tactics is null && techniques is null && alertRulesCreatedByTemplateCount is null && lastUpdatedOn is null && createdOn is null && description is null && displayName is null && requiredDataConnectors is null && status is null && query is null && severity is null && version is null && customDetails is null && entityMappings is null && alertDetailsOverride is null && eventGroupingAggregationKind is null && sentinelEntitiesMappings is null ? default : new NrtAlertRuleTemplateProperties(
-                    (tactics ?? new ChangeTrackingList<SecurityInsightsAttackTactic>()).ToList(),
-                    (techniques ?? new ChangeTrackingList<string>()).ToList(),
-                    alertRulesCreatedByTemplateCount,
-                    lastUpdatedOn,
-                    createdOn,
-                    description,
-                    displayName,
-                    (requiredDataConnectors ?? new ChangeTrackingList<AlertRuleTemplateDataSource>()).ToList(),
-                    status,
-                    query,
-                    severity,
-                    version,
-                    customDetails ?? new ChangeTrackingDictionary<string, string>(),
-                    (entityMappings ?? new ChangeTrackingList<SecurityInsightsAlertRuleEntityMapping>()).ToList(),
-                    alertDetailsOverride,
-                    eventGroupingAggregationKind is null ? default : new EventGroupingSettings(eventGroupingAggregationKind, default),
-                    (sentinelEntitiesMappings ?? new ChangeTrackingList<SentinelEntityMapping>()).ToList(),
-                    default));
+            return new NrtAlertRuleTemplate(AlertRuleKind.NRT, name, default, tactics is null && techniques is null && alertRulesCreatedByTemplateCount is null && lastUpdatedOn is null && createdOn is null && description is null && displayName is null && requiredDataConnectors is null && status is null && query is null && severity is null && version is null && customDetails is null && entityMappings is null && alertDetailsOverride is null && eventGroupingAggregationKind is null && sentinelEntitiesMappings is null ? default : new NrtAlertRuleTemplateProperties(
+                (tactics ?? new ChangeTrackingList<SecurityInsightsAttackTactic>()).ToList(),
+                (techniques ?? new ChangeTrackingList<string>()).ToList(),
+                alertRulesCreatedByTemplateCount,
+                lastUpdatedOn,
+                createdOn,
+                description,
+                displayName,
+                (requiredDataConnectors ?? new ChangeTrackingList<AlertRuleTemplateDataSource>()).ToList(),
+                status,
+                query,
+                severity,
+                version,
+                customDetails ?? new ChangeTrackingDictionary<string, string>(),
+                (entityMappings ?? new ChangeTrackingList<SecurityInsightsAlertRuleEntityMapping>()).ToList(),
+                alertDetailsOverride,
+                eventGroupingAggregationKind is null ? default : new EventGroupingSettings(eventGroupingAggregationKind, default),
+                (sentinelEntitiesMappings ?? new ChangeTrackingList<SentinelEntityMapping>()).ToList(),
+                default));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="displayName"> The display name of the automation rule. </param>
         /// <param name="order"> The order of execution of the automation rule. </param>
         /// <param name="triggeringLogic"> Describes automation rule triggering logic. </param>
@@ -964,28 +819,21 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="createdOn"> The time the automation rule was created. </param>
         /// <param name="lastModifiedBy"> Information on the client (user or application) that made some action. </param>
         /// <param name="createdBy"> Information on the client (user or application) that made some action. </param>
-        /// <param name="etag"> Etag of the azure resource. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="displayName"/>, <paramref name="triggeringLogic"/> or <paramref name="actions"/> is null. </exception>
+        /// <param name="name"> Automation rule ID. </param>
+        /// <param name="eTag"> Etag of the azure resource. </param>
         /// <returns> A new <see cref="SecurityInsights.SecurityInsightsAutomationRuleData"/> instance for mocking. </returns>
-        public static SecurityInsightsAutomationRuleData SecurityInsightsAutomationRuleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string displayName = default, int order = default, SecurityInsightsAutomationRuleTriggeringLogic triggeringLogic = default, IEnumerable<SecurityInsightsAutomationRuleAction> actions = default, DateTimeOffset? lastModifiedOn = default, DateTimeOffset? createdOn = default, SecurityInsightsClientInfo lastModifiedBy = default, SecurityInsightsClientInfo createdBy = default, ETag? etag = default)
+        public static SecurityInsightsAutomationRuleData SecurityInsightsAutomationRuleData(string displayName = default, int order = default, SecurityInsightsAutomationRuleTriggeringLogic triggeringLogic = default, IEnumerable<SecurityInsightsAutomationRuleAction> actions = default, DateTimeOffset? lastModifiedOn = default, DateTimeOffset? createdOn = default, SecurityInsightsClientInfo lastModifiedBy = default, SecurityInsightsClientInfo createdBy = default, string name = default, ETag? eTag = default)
         {
-            return new SecurityInsightsAutomationRuleData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                new AutomationRuleProperties(
-                    displayName,
-                    order,
-                    triggeringLogic,
-                    (actions ?? new ChangeTrackingList<SecurityInsightsAutomationRuleAction>()).ToList(),
-                    lastModifiedOn,
-                    createdOn,
-                    lastModifiedBy,
-                    createdBy,
-                    default),
-                etag,
-                default);
+            return new SecurityInsightsAutomationRuleData(new AutomationRuleProperties(
+                displayName,
+                order,
+                triggeringLogic,
+                (actions ?? new ChangeTrackingList<SecurityInsightsAutomationRuleAction>()).ToList(),
+                lastModifiedOn,
+                createdOn,
+                lastModifiedBy,
+                createdBy,
+                default), name, eTag, default);
         }
 
         /// <summary> Describes automation rule triggering logic. </summary>
@@ -1235,10 +1083,6 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             return new SecurityInsightsClientInfo(email, name, objectId, userPrincipalName, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="title"> The title of the incident. </param>
         /// <param name="description"> The description of the incident. </param>
         /// <param name="severity"> The severity of the incident. </param>
@@ -1259,39 +1103,33 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="providerName"> The name of the source provider that generated the incident. </param>
         /// <param name="providerIncidentId"> The incident ID assigned by the incident provider. </param>
         /// <param name="teamInformation"> Describes a team for the incident. </param>
+        /// <param name="name"> Incident ID. </param>
         /// <param name="eTag"> Etag of the azure resource. </param>
         /// <returns> A new <see cref="SecurityInsights.SecurityInsightsIncidentData"/> instance for mocking. </returns>
-        public static SecurityInsightsIncidentData SecurityInsightsIncidentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string title = default, string description = default, SecurityInsightsIncidentSeverity? severity = default, SecurityInsightsIncidentStatus? status = default, SecurityInsightsIncidentClassification? classification = default, SecurityInsightsIncidentClassificationReason? classificationReason = default, string classificationComment = default, SecurityInsightsIncidentOwnerInfo owner = default, IEnumerable<SecurityInsightsIncidentLabel> labels = default, DateTimeOffset? firstActivityOn = default, DateTimeOffset? lastActivityOn = default, DateTimeOffset? lastModifiedOn = default, DateTimeOffset? createdOn = default, int? incidentNumber = default, SecurityInsightsIncidentAdditionalInfo additionalInfo = default, IEnumerable<ResourceIdentifier> relatedAnalyticRuleIds = default, Uri incidentUri = default, string providerName = default, string providerIncidentId = default, TeamInformation teamInformation = default, ETag? eTag = default)
+        public static SecurityInsightsIncidentData SecurityInsightsIncidentData(string title = default, string description = default, SecurityInsightsIncidentSeverity? severity = default, SecurityInsightsIncidentStatus? status = default, SecurityInsightsIncidentClassification? classification = default, SecurityInsightsIncidentClassificationReason? classificationReason = default, string classificationComment = default, SecurityInsightsIncidentOwnerInfo owner = default, IEnumerable<SecurityInsightsIncidentLabel> labels = default, DateTimeOffset? firstActivityOn = default, DateTimeOffset? lastActivityOn = default, DateTimeOffset? lastModifiedOn = default, DateTimeOffset? createdOn = default, int? incidentNumber = default, SecurityInsightsIncidentAdditionalInfo additionalInfo = default, IEnumerable<ResourceIdentifier> relatedAnalyticRuleIds = default, Uri incidentUri = default, string providerName = default, string providerIncidentId = default, TeamInformation teamInformation = default, string name = default, ETag? eTag = default)
         {
-            return new SecurityInsightsIncidentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                title is null && description is null && severity is null && status is null && classification is null && classificationReason is null && classificationComment is null && owner is null && labels is null && firstActivityOn is null && lastActivityOn is null && lastModifiedOn is null && createdOn is null && incidentNumber is null && additionalInfo is null && relatedAnalyticRuleIds is null && incidentUri is null && providerName is null && providerIncidentId is null && teamInformation is null ? default : new IncidentProperties(
-                    title,
-                    description,
-                    severity.GetValueOrDefault(),
-                    status.GetValueOrDefault(),
-                    classification,
-                    classificationReason,
-                    classificationComment,
-                    owner,
-                    (labels ?? new ChangeTrackingList<SecurityInsightsIncidentLabel>()).ToList(),
-                    firstActivityOn,
-                    lastActivityOn,
-                    lastModifiedOn,
-                    createdOn,
-                    incidentNumber,
-                    additionalInfo,
-                    (relatedAnalyticRuleIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
-                    incidentUri,
-                    providerName,
-                    providerIncidentId,
-                    teamInformation,
-                    default),
-                eTag,
-                default);
+            return new SecurityInsightsIncidentData(title is null && description is null && severity is null && status is null && classification is null && classificationReason is null && classificationComment is null && owner is null && labels is null && firstActivityOn is null && lastActivityOn is null && lastModifiedOn is null && createdOn is null && incidentNumber is null && additionalInfo is null && relatedAnalyticRuleIds is null && incidentUri is null && providerName is null && providerIncidentId is null && teamInformation is null ? default : new IncidentProperties(
+                title,
+                description,
+                severity.GetValueOrDefault(),
+                status.GetValueOrDefault(),
+                classification,
+                classificationReason,
+                classificationComment,
+                owner,
+                (labels ?? new ChangeTrackingList<SecurityInsightsIncidentLabel>()).ToList(),
+                firstActivityOn,
+                lastActivityOn,
+                lastModifiedOn,
+                createdOn,
+                incidentNumber,
+                additionalInfo,
+                (relatedAnalyticRuleIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
+                incidentUri,
+                providerName,
+                providerIncidentId,
+                teamInformation,
+                default), name, eTag, default);
         }
 
         /// <summary> Incident additional data property bag. </summary>
@@ -1351,10 +1189,7 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             return new ManualTriggerRequestBody(tenantId, logicAppsResourceId, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> entity ID. </param>
         /// <param name="additionalData"> A bag of custom fields that should be part of the entity and will be presented to the user. </param>
         /// <param name="friendlyName"> The graph item display name which is a short humanly readable description of the graph item instance. This property is optional and might be system generated. </param>
         /// <param name="alertDisplayName"> The display name of the alert. </param>
@@ -1383,44 +1218,37 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="alertLink"> The uri link of the alert. </param>
         /// <param name="resourceIdentifiers"> The list of resource identifiers of the alert. </param>
         /// <returns> A new <see cref="Models.SecurityInsightsAlert"/> instance for mocking. </returns>
-        public static SecurityInsightsAlert SecurityInsightsAlert(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IReadOnlyDictionary<string, BinaryData> additionalData = default, string friendlyName = default, string alertDisplayName = default, string alertType = default, string compromisedEntity = default, SecurityInsightsAlertConfidenceLevel? confidenceLevel = default, IEnumerable<SecurityInsightsAlertConfidenceReason> confidenceReasons = default, double? confidenceScore = default, SecurityInsightsAlertConfidenceScoreStatus? confidenceScoreStatus = default, string description = default, DateTimeOffset? endOn = default, SecurityInsightsKillChainIntent? intent = default, string providerAlertId = default, DateTimeOffset? processingEndOn = default, string productComponentName = default, string productName = default, string productVersion = default, IEnumerable<string> remediationSteps = default, SecurityInsightsAlertSeverity? severity = default, DateTimeOffset? startOn = default, SecurityInsightsAlertStatus? status = default, string systemAlertId = default, IEnumerable<SecurityInsightsAttackTactic> tactics = default, DateTimeOffset? alertGeneratedOn = default, string vendorName = default, string alertLink = default, IEnumerable<BinaryData> resourceIdentifiers = default)
+        public static SecurityInsightsAlert SecurityInsightsAlert(string name = default, IReadOnlyDictionary<string, BinaryData> additionalData = default, string friendlyName = default, string alertDisplayName = default, string alertType = default, string compromisedEntity = default, SecurityInsightsAlertConfidenceLevel? confidenceLevel = default, IEnumerable<SecurityInsightsAlertConfidenceReason> confidenceReasons = default, double? confidenceScore = default, SecurityInsightsAlertConfidenceScoreStatus? confidenceScoreStatus = default, string description = default, DateTimeOffset? endOn = default, SecurityInsightsKillChainIntent? intent = default, string providerAlertId = default, DateTimeOffset? processingEndOn = default, string productComponentName = default, string productName = default, string productVersion = default, IEnumerable<string> remediationSteps = default, SecurityInsightsAlertSeverity? severity = default, DateTimeOffset? startOn = default, SecurityInsightsAlertStatus? status = default, string systemAlertId = default, IEnumerable<SecurityInsightsAttackTactic> tactics = default, DateTimeOffset? alertGeneratedOn = default, string vendorName = default, string alertLink = default, IEnumerable<BinaryData> resourceIdentifiers = default)
         {
-            return new SecurityInsightsAlert(
-                id,
-                name,
-                resourceType,
-                systemData,
-                SecurityInsightsEntityKind.SecurityAlert,
+            return new SecurityInsightsAlert(SecurityInsightsEntityKind.SecurityAlert, name, default, additionalData is null && friendlyName is null && alertDisplayName is null && alertType is null && compromisedEntity is null && confidenceLevel is null && confidenceReasons is null && confidenceScore is null && confidenceScoreStatus is null && description is null && endOn is null && intent is null && providerAlertId is null && processingEndOn is null && productComponentName is null && productName is null && productVersion is null && remediationSteps is null && severity is null && startOn is null && status is null && systemAlertId is null && tactics is null && alertGeneratedOn is null && vendorName is null && alertLink is null && resourceIdentifiers is null ? default : new SecurityAlertProperties(
+                additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                friendlyName,
                 default,
-                additionalData is null && friendlyName is null && alertDisplayName is null && alertType is null && compromisedEntity is null && confidenceLevel is null && confidenceReasons is null && confidenceScore is null && confidenceScoreStatus is null && description is null && endOn is null && intent is null && providerAlertId is null && processingEndOn is null && productComponentName is null && productName is null && productVersion is null && remediationSteps is null && severity is null && startOn is null && status is null && systemAlertId is null && tactics is null && alertGeneratedOn is null && vendorName is null && alertLink is null && resourceIdentifiers is null ? default : new SecurityAlertProperties(
-                    additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                    friendlyName,
-                    default,
-                    alertDisplayName,
-                    alertType,
-                    compromisedEntity,
-                    confidenceLevel,
-                    (confidenceReasons ?? new ChangeTrackingList<SecurityInsightsAlertConfidenceReason>()).ToList(),
-                    confidenceScore,
-                    confidenceScoreStatus,
-                    description,
-                    endOn,
-                    intent,
-                    providerAlertId,
-                    processingEndOn,
-                    productComponentName,
-                    productName,
-                    productVersion,
-                    (remediationSteps ?? new ChangeTrackingList<string>()).ToList(),
-                    severity,
-                    startOn,
-                    status,
-                    systemAlertId,
-                    (tactics ?? new ChangeTrackingList<SecurityInsightsAttackTactic>()).ToList(),
-                    alertGeneratedOn,
-                    vendorName,
-                    alertLink,
-                    (resourceIdentifiers ?? new ChangeTrackingList<BinaryData>()).ToList()));
+                alertDisplayName,
+                alertType,
+                compromisedEntity,
+                confidenceLevel,
+                (confidenceReasons ?? new ChangeTrackingList<SecurityInsightsAlertConfidenceReason>()).ToList(),
+                confidenceScore,
+                confidenceScoreStatus,
+                description,
+                endOn,
+                intent,
+                providerAlertId,
+                processingEndOn,
+                productComponentName,
+                productName,
+                productVersion,
+                (remediationSteps ?? new ChangeTrackingList<string>()).ToList(),
+                severity,
+                startOn,
+                status,
+                systemAlertId,
+                (tactics ?? new ChangeTrackingList<SecurityInsightsAttackTactic>()).ToList(),
+                alertGeneratedOn,
+                vendorName,
+                alertLink,
+                (resourceIdentifiers ?? new ChangeTrackingList<BinaryData>()).ToList()));
         }
 
         /// <summary> confidence reason item. </summary>
@@ -1436,27 +1264,15 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// Specific entity.
         /// Please note this is the base class. The derived classes available for instantiation are: <see cref="Models.NicEntity"/>, <see cref="Models.SecurityInsightsAccountEntity"/>, <see cref="Models.SecurityInsightsAlert"/>, <see cref="Models.SecurityInsightsAzureResourceEntity"/>, <see cref="Models.SecurityInsightsCloudApplicationEntity"/>, <see cref="Models.SecurityInsightsDnsEntity"/>, <see cref="Models.SecurityInsightsFileEntity"/>, <see cref="Models.SecurityInsightsFileHashEntity"/>, <see cref="Models.SecurityInsightsGroupEntity"/>, <see cref="Models.SecurityInsightsHostEntity"/>, <see cref="Models.SecurityInsightsHuntingBookmark"/>, <see cref="Models.SecurityInsightsIPEntity"/>, <see cref="Models.SecurityInsightsIotDeviceEntity"/>, <see cref="Models.SecurityInsightsMailClusterEntity"/>, <see cref="Models.SecurityInsightsMailMessageEntity"/>, <see cref="Models.SecurityInsightsMailboxEntity"/>, <see cref="Models.SecurityInsightsMalwareEntity"/>, <see cref="Models.SecurityInsightsProcessEntity"/>, <see cref="Models.SecurityInsightsRegistryKeyEntity"/>, <see cref="Models.SecurityInsightsRegistryValueEntity"/>, <see cref="Models.SecurityInsightsSubmissionMailEntity"/>, and <see cref="Models.SecurityInsightsUriEntity"/>.
         /// </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="kind"> Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type; e.g. ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this value. </param>
+        /// <param name="name"> entity ID. </param>
         /// <returns> A new <see cref="Models.SecurityInsightsEntity"/> instance for mocking. </returns>
-        public static SecurityInsightsEntity SecurityInsightsEntity(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string kind = default)
+        public static SecurityInsightsEntity SecurityInsightsEntity(string kind = default, string name = default)
         {
-            return new SecurityInsightsEntity(
-                id,
-                name,
-                resourceType,
-                systemData,
-                kind is null ? default : new SecurityInsightsEntityKind(kind),
-                default);
+            return new SecurityInsightsEntity(kind is null ? default : new SecurityInsightsEntityKind(kind), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> entity ID. </param>
         /// <param name="additionalData"> A bag of custom fields that should be part of the entity and will be presented to the user. </param>
         /// <param name="friendlyName"> The graph item display name which is a short humanly readable description of the graph item instance. This property is optional and might be system generated. </param>
         /// <param name="createdOn"> The time the bookmark was created. </param>
@@ -1471,30 +1287,23 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="updatedBy"> Describes a user that updated the bookmark. </param>
         /// <param name="incidentInfo"> Describes an incident that relates to bookmark. </param>
         /// <returns> A new <see cref="Models.SecurityInsightsHuntingBookmark"/> instance for mocking. </returns>
-        public static SecurityInsightsHuntingBookmark SecurityInsightsHuntingBookmark(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IReadOnlyDictionary<string, BinaryData> additionalData = default, string friendlyName = default, DateTimeOffset? createdOn = default, SecurityInsightsUserInfo createdBy = default, string displayName = default, DateTimeOffset? eventOn = default, IEnumerable<string> labels = default, string notes = default, string query = default, string queryResult = default, DateTimeOffset? updatedOn = default, SecurityInsightsUserInfo updatedBy = default, SecurityInsightsBookmarkIncidentInfo incidentInfo = default)
+        public static SecurityInsightsHuntingBookmark SecurityInsightsHuntingBookmark(string name = default, IReadOnlyDictionary<string, BinaryData> additionalData = default, string friendlyName = default, DateTimeOffset? createdOn = default, SecurityInsightsUserInfo createdBy = default, string displayName = default, DateTimeOffset? eventOn = default, IEnumerable<string> labels = default, string notes = default, string query = default, string queryResult = default, DateTimeOffset? updatedOn = default, SecurityInsightsUserInfo updatedBy = default, SecurityInsightsBookmarkIncidentInfo incidentInfo = default)
         {
-            return new SecurityInsightsHuntingBookmark(
-                id,
-                name,
-                resourceType,
-                systemData,
-                SecurityInsightsEntityKind.Bookmark,
+            return new SecurityInsightsHuntingBookmark(SecurityInsightsEntityKind.Bookmark, name, default, additionalData is null && friendlyName is null && createdOn is null && createdBy is null && displayName is null && eventOn is null && labels is null && notes is null && query is null && queryResult is null && updatedOn is null && updatedBy is null && incidentInfo is null ? default : new HuntingBookmarkProperties(
+                additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                friendlyName,
                 default,
-                additionalData is null && friendlyName is null && createdOn is null && createdBy is null && displayName is null && eventOn is null && labels is null && notes is null && query is null && queryResult is null && updatedOn is null && updatedBy is null && incidentInfo is null ? default : new HuntingBookmarkProperties(
-                    additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                    friendlyName,
-                    default,
-                    createdOn,
-                    createdBy,
-                    displayName,
-                    eventOn,
-                    (labels ?? new ChangeTrackingList<string>()).ToList(),
-                    notes,
-                    query,
-                    queryResult,
-                    updatedOn,
-                    updatedBy,
-                    incidentInfo));
+                createdOn,
+                createdBy,
+                displayName,
+                eventOn,
+                (labels ?? new ChangeTrackingList<string>()).ToList(),
+                notes,
+                query,
+                queryResult,
+                updatedOn,
+                updatedBy,
+                incidentInfo));
         }
 
         /// <summary> User information that made some action. </summary>
@@ -1518,10 +1327,7 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             return new SecurityInsightsBookmarkIncidentInfo(incidentId, severity, title, relationName, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> entity ID. </param>
         /// <param name="additionalData"> A bag of custom fields that should be part of the entity and will be presented to the user. </param>
         /// <param name="friendlyName"> The graph item display name which is a short humanly readable description of the graph item instance. This property is optional and might be system generated. </param>
         /// <param name="aadTenantId"> The Azure Active Directory tenant id. </param>
@@ -1537,86 +1343,56 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="upnSuffix"> The user principal name suffix for the account, in some cases it is also the domain name. Examples: contoso.com. </param>
         /// <param name="dnsDomain"> The fully qualified domain DNS name. </param>
         /// <returns> A new <see cref="Models.SecurityInsightsAccountEntity"/> instance for mocking. </returns>
-        public static SecurityInsightsAccountEntity SecurityInsightsAccountEntity(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IReadOnlyDictionary<string, BinaryData> additionalData = default, string friendlyName = default, string aadTenantId = default, string aadUserId = default, string accountName = default, string displayName = default, string hostEntityId = default, bool? isDomainJoined = default, string ntDomain = default, Guid? objectGuid = default, string puid = default, string sid = default, string upnSuffix = default, string dnsDomain = default)
+        public static SecurityInsightsAccountEntity SecurityInsightsAccountEntity(string name = default, IReadOnlyDictionary<string, BinaryData> additionalData = default, string friendlyName = default, string aadTenantId = default, string aadUserId = default, string accountName = default, string displayName = default, string hostEntityId = default, bool? isDomainJoined = default, string ntDomain = default, Guid? objectGuid = default, string puid = default, string sid = default, string upnSuffix = default, string dnsDomain = default)
         {
-            return new SecurityInsightsAccountEntity(
-                id,
-                name,
-                resourceType,
-                systemData,
-                SecurityInsightsEntityKind.Account,
+            return new SecurityInsightsAccountEntity(SecurityInsightsEntityKind.Account, name, default, additionalData is null && friendlyName is null && aadTenantId is null && aadUserId is null && accountName is null && displayName is null && hostEntityId is null && isDomainJoined is null && ntDomain is null && objectGuid is null && puid is null && sid is null && upnSuffix is null && dnsDomain is null ? default : new AccountEntityProperties(
+                additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                friendlyName,
                 default,
-                additionalData is null && friendlyName is null && aadTenantId is null && aadUserId is null && accountName is null && displayName is null && hostEntityId is null && isDomainJoined is null && ntDomain is null && objectGuid is null && puid is null && sid is null && upnSuffix is null && dnsDomain is null ? default : new AccountEntityProperties(
-                    additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                    friendlyName,
-                    default,
-                    aadTenantId,
-                    aadUserId,
-                    accountName,
-                    displayName,
-                    hostEntityId,
-                    isDomainJoined,
-                    ntDomain,
-                    objectGuid,
-                    puid,
-                    sid,
-                    upnSuffix,
-                    dnsDomain));
+                aadTenantId,
+                aadUserId,
+                accountName,
+                displayName,
+                hostEntityId,
+                isDomainJoined,
+                ntDomain,
+                objectGuid,
+                puid,
+                sid,
+                upnSuffix,
+                dnsDomain));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> entity ID. </param>
         /// <param name="additionalData"> A bag of custom fields that should be part of the entity and will be presented to the user. </param>
         /// <param name="friendlyName"> The graph item display name which is a short humanly readable description of the graph item instance. This property is optional and might be system generated. </param>
         /// <param name="resourceId"> The azure resource id of the resource. </param>
         /// <param name="subscriptionId"> The subscription id of the resource. </param>
         /// <returns> A new <see cref="Models.SecurityInsightsAzureResourceEntity"/> instance for mocking. </returns>
-        public static SecurityInsightsAzureResourceEntity SecurityInsightsAzureResourceEntity(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IReadOnlyDictionary<string, BinaryData> additionalData = default, string friendlyName = default, string resourceId = default, string subscriptionId = default)
+        public static SecurityInsightsAzureResourceEntity SecurityInsightsAzureResourceEntity(string name = default, IReadOnlyDictionary<string, BinaryData> additionalData = default, string friendlyName = default, string resourceId = default, string subscriptionId = default)
         {
-            return new SecurityInsightsAzureResourceEntity(
-                id,
-                name,
-                resourceType,
-                systemData,
-                SecurityInsightsEntityKind.AzureResource,
-                default,
-                additionalData is null && friendlyName is null && resourceId is null && subscriptionId is null ? default : new AzureResourceEntityProperties(additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(), friendlyName, default, resourceId, subscriptionId));
+            return new SecurityInsightsAzureResourceEntity(SecurityInsightsEntityKind.AzureResource, name, default, additionalData is null && friendlyName is null && resourceId is null && subscriptionId is null ? default : new AzureResourceEntityProperties(additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(), friendlyName, default, resourceId, subscriptionId));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> entity ID. </param>
         /// <param name="additionalData"> A bag of custom fields that should be part of the entity and will be presented to the user. </param>
         /// <param name="friendlyName"> The graph item display name which is a short humanly readable description of the graph item instance. This property is optional and might be system generated. </param>
         /// <param name="appId"> The technical identifier of the application. </param>
         /// <param name="appName"> The name of the related cloud application. </param>
         /// <param name="instanceName"> The user defined instance name of the cloud application. It is often used to distinguish between several applications of the same type that a customer has. </param>
         /// <returns> A new <see cref="Models.SecurityInsightsCloudApplicationEntity"/> instance for mocking. </returns>
-        public static SecurityInsightsCloudApplicationEntity SecurityInsightsCloudApplicationEntity(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IReadOnlyDictionary<string, BinaryData> additionalData = default, string friendlyName = default, int? appId = default, string appName = default, string instanceName = default)
+        public static SecurityInsightsCloudApplicationEntity SecurityInsightsCloudApplicationEntity(string name = default, IReadOnlyDictionary<string, BinaryData> additionalData = default, string friendlyName = default, int? appId = default, string appName = default, string instanceName = default)
         {
-            return new SecurityInsightsCloudApplicationEntity(
-                id,
-                name,
-                resourceType,
-                systemData,
-                SecurityInsightsEntityKind.CloudApplication,
+            return new SecurityInsightsCloudApplicationEntity(SecurityInsightsEntityKind.CloudApplication, name, default, additionalData is null && friendlyName is null && appId is null && appName is null && instanceName is null ? default : new CloudApplicationEntityProperties(
+                additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                friendlyName,
                 default,
-                additionalData is null && friendlyName is null && appId is null && appName is null && instanceName is null ? default : new CloudApplicationEntityProperties(
-                    additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                    friendlyName,
-                    default,
-                    appId,
-                    appName,
-                    instanceName));
+                appId,
+                appName,
+                instanceName));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> entity ID. </param>
         /// <param name="additionalData"> A bag of custom fields that should be part of the entity and will be presented to the user. </param>
         /// <param name="friendlyName"> The graph item display name which is a short humanly readable description of the graph item instance. This property is optional and might be system generated. </param>
         /// <param name="dnsServerIPEntityId"> An ip entity id for the dns server resolving the request. </param>
@@ -1624,29 +1400,19 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="hostIPAddressEntityId"> An ip entity id for the dns request client. </param>
         /// <param name="ipAddressEntityIds"> Ip entity identifiers for the resolved ip address. </param>
         /// <returns> A new <see cref="Models.SecurityInsightsDnsEntity"/> instance for mocking. </returns>
-        public static SecurityInsightsDnsEntity SecurityInsightsDnsEntity(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IReadOnlyDictionary<string, BinaryData> additionalData = default, string friendlyName = default, string dnsServerIPEntityId = default, string domainName = default, string hostIPAddressEntityId = default, IEnumerable<string> ipAddressEntityIds = default)
+        public static SecurityInsightsDnsEntity SecurityInsightsDnsEntity(string name = default, IReadOnlyDictionary<string, BinaryData> additionalData = default, string friendlyName = default, string dnsServerIPEntityId = default, string domainName = default, string hostIPAddressEntityId = default, IEnumerable<string> ipAddressEntityIds = default)
         {
-            return new SecurityInsightsDnsEntity(
-                id,
-                name,
-                resourceType,
-                systemData,
-                SecurityInsightsEntityKind.DnsResolution,
+            return new SecurityInsightsDnsEntity(SecurityInsightsEntityKind.DnsResolution, name, default, additionalData is null && friendlyName is null && dnsServerIPEntityId is null && domainName is null && hostIPAddressEntityId is null && ipAddressEntityIds is null ? default : new DnsEntityProperties(
+                additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                friendlyName,
                 default,
-                additionalData is null && friendlyName is null && dnsServerIPEntityId is null && domainName is null && hostIPAddressEntityId is null && ipAddressEntityIds is null ? default : new DnsEntityProperties(
-                    additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                    friendlyName,
-                    default,
-                    dnsServerIPEntityId,
-                    domainName,
-                    hostIPAddressEntityId,
-                    (ipAddressEntityIds ?? new ChangeTrackingList<string>()).ToList()));
+                dnsServerIPEntityId,
+                domainName,
+                hostIPAddressEntityId,
+                (ipAddressEntityIds ?? new ChangeTrackingList<string>()).ToList()));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> entity ID. </param>
         /// <param name="additionalData"> A bag of custom fields that should be part of the entity and will be presented to the user. </param>
         /// <param name="friendlyName"> The graph item display name which is a short humanly readable description of the graph item instance. This property is optional and might be system generated. </param>
         /// <param name="directory"> The full path to the file. </param>
@@ -1654,50 +1420,30 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="fileName"> The file name without path (some alerts might not include path). </param>
         /// <param name="hostEntityId"> The Host entity id which the file belongs to. </param>
         /// <returns> A new <see cref="Models.SecurityInsightsFileEntity"/> instance for mocking. </returns>
-        public static SecurityInsightsFileEntity SecurityInsightsFileEntity(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IReadOnlyDictionary<string, BinaryData> additionalData = default, string friendlyName = default, string directory = default, IEnumerable<string> fileHashEntityIds = default, string fileName = default, string hostEntityId = default)
+        public static SecurityInsightsFileEntity SecurityInsightsFileEntity(string name = default, IReadOnlyDictionary<string, BinaryData> additionalData = default, string friendlyName = default, string directory = default, IEnumerable<string> fileHashEntityIds = default, string fileName = default, string hostEntityId = default)
         {
-            return new SecurityInsightsFileEntity(
-                id,
-                name,
-                resourceType,
-                systemData,
-                SecurityInsightsEntityKind.File,
+            return new SecurityInsightsFileEntity(SecurityInsightsEntityKind.File, name, default, additionalData is null && friendlyName is null && directory is null && fileHashEntityIds is null && fileName is null && hostEntityId is null ? default : new FileEntityProperties(
+                additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                friendlyName,
                 default,
-                additionalData is null && friendlyName is null && directory is null && fileHashEntityIds is null && fileName is null && hostEntityId is null ? default : new FileEntityProperties(
-                    additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                    friendlyName,
-                    default,
-                    directory,
-                    (fileHashEntityIds ?? new ChangeTrackingList<string>()).ToList(),
-                    fileName,
-                    hostEntityId));
+                directory,
+                (fileHashEntityIds ?? new ChangeTrackingList<string>()).ToList(),
+                fileName,
+                hostEntityId));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> entity ID. </param>
         /// <param name="additionalData"> A bag of custom fields that should be part of the entity and will be presented to the user. </param>
         /// <param name="friendlyName"> The graph item display name which is a short humanly readable description of the graph item instance. This property is optional and might be system generated. </param>
         /// <param name="algorithm"> The hash algorithm type. </param>
         /// <param name="hashValue"> The file hash value. </param>
         /// <returns> A new <see cref="Models.SecurityInsightsFileHashEntity"/> instance for mocking. </returns>
-        public static SecurityInsightsFileHashEntity SecurityInsightsFileHashEntity(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IReadOnlyDictionary<string, BinaryData> additionalData = default, string friendlyName = default, SecurityInsightsFileHashAlgorithm? algorithm = default, string hashValue = default)
+        public static SecurityInsightsFileHashEntity SecurityInsightsFileHashEntity(string name = default, IReadOnlyDictionary<string, BinaryData> additionalData = default, string friendlyName = default, SecurityInsightsFileHashAlgorithm? algorithm = default, string hashValue = default)
         {
-            return new SecurityInsightsFileHashEntity(
-                id,
-                name,
-                resourceType,
-                systemData,
-                SecurityInsightsEntityKind.FileHash,
-                default,
-                additionalData is null && friendlyName is null && algorithm is null && hashValue is null ? default : new FileHashEntityProperties(additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(), friendlyName, default, algorithm, hashValue));
+            return new SecurityInsightsFileHashEntity(SecurityInsightsEntityKind.FileHash, name, default, additionalData is null && friendlyName is null && algorithm is null && hashValue is null ? default : new FileHashEntityProperties(additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(), friendlyName, default, algorithm, hashValue));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> entity ID. </param>
         /// <param name="additionalData"> A bag of custom fields that should be part of the entity and will be presented to the user. </param>
         /// <param name="friendlyName"> The graph item display name which is a short humanly readable description of the graph item instance. This property is optional and might be system generated. </param>
         /// <param name="azureId"> The azure resource id of the VM. </param>
@@ -1710,34 +1456,24 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="osFamily"> The operating system type. </param>
         /// <param name="osVersion"> A free text representation of the operating system. This field is meant to hold specific versions the are more fine grained than OSFamily or future values not supported by OSFamily enumeration. </param>
         /// <returns> A new <see cref="Models.SecurityInsightsHostEntity"/> instance for mocking. </returns>
-        public static SecurityInsightsHostEntity SecurityInsightsHostEntity(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IReadOnlyDictionary<string, BinaryData> additionalData = default, string friendlyName = default, ResourceIdentifier azureId = default, string dnsDomain = default, string hostName = default, bool? isDomainJoined = default, string netBiosName = default, string ntDomain = default, string omsAgentId = default, SecurityInsightsHostOSFamily? osFamily = default, string osVersion = default)
+        public static SecurityInsightsHostEntity SecurityInsightsHostEntity(string name = default, IReadOnlyDictionary<string, BinaryData> additionalData = default, string friendlyName = default, ResourceIdentifier azureId = default, string dnsDomain = default, string hostName = default, bool? isDomainJoined = default, string netBiosName = default, string ntDomain = default, string omsAgentId = default, SecurityInsightsHostOSFamily? osFamily = default, string osVersion = default)
         {
-            return new SecurityInsightsHostEntity(
-                id,
-                name,
-                resourceType,
-                systemData,
-                SecurityInsightsEntityKind.Host,
+            return new SecurityInsightsHostEntity(SecurityInsightsEntityKind.Host, name, default, additionalData is null && friendlyName is null && azureId is null && dnsDomain is null && hostName is null && isDomainJoined is null && netBiosName is null && ntDomain is null && omsAgentId is null && osFamily is null && osVersion is null ? default : new HostEntityProperties(
+                additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                friendlyName,
                 default,
-                additionalData is null && friendlyName is null && azureId is null && dnsDomain is null && hostName is null && isDomainJoined is null && netBiosName is null && ntDomain is null && omsAgentId is null && osFamily is null && osVersion is null ? default : new HostEntityProperties(
-                    additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                    friendlyName,
-                    default,
-                    azureId,
-                    dnsDomain,
-                    hostName,
-                    isDomainJoined,
-                    netBiosName,
-                    ntDomain,
-                    omsAgentId,
-                    osFamily,
-                    osVersion));
+                azureId,
+                dnsDomain,
+                hostName,
+                isDomainJoined,
+                netBiosName,
+                ntDomain,
+                omsAgentId,
+                osFamily,
+                osVersion));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> entity ID. </param>
         /// <param name="additionalData"> A bag of custom fields that should be part of the entity and will be presented to the user. </param>
         /// <param name="friendlyName"> The graph item display name which is a short humanly readable description of the graph item instance. This property is optional and might be system generated. </param>
         /// <param name="deviceId"> The ID of the IoT Device in the IoT Hub. </param>
@@ -1769,47 +1505,40 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="isProgramming"> Determines whether the device classified as programming device. </param>
         /// <param name="isScanner"> Is the device classified as a scanner device. </param>
         /// <returns> A new <see cref="Models.SecurityInsightsIotDeviceEntity"/> instance for mocking. </returns>
-        public static SecurityInsightsIotDeviceEntity SecurityInsightsIotDeviceEntity(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IReadOnlyDictionary<string, BinaryData> additionalData = default, string friendlyName = default, string deviceId = default, string deviceName = default, string source = default, Guid? iotSecurityAgentId = default, string deviceType = default, string vendor = default, string edgeId = default, string macAddress = default, string model = default, string serialNumber = default, string firmwareVersion = default, string operatingSystem = default, string iotHubEntityId = default, string hostEntityId = default, string ipAddressEntityId = default, IEnumerable<SecurityInsightsThreatIntelligence> threatIntelligence = default, IEnumerable<string> protocols = default, IEnumerable<string> owners = default, IEnumerable<string> nicEntityIds = default, string site = default, string zone = default, string sensor = default, string deviceSubType = default, DeviceImportance? importance = default, string purdueLayer = default, bool? isAuthorized = default, bool? isProgramming = default, bool? isScanner = default)
+        public static SecurityInsightsIotDeviceEntity SecurityInsightsIotDeviceEntity(string name = default, IReadOnlyDictionary<string, BinaryData> additionalData = default, string friendlyName = default, string deviceId = default, string deviceName = default, string source = default, Guid? iotSecurityAgentId = default, string deviceType = default, string vendor = default, string edgeId = default, string macAddress = default, string model = default, string serialNumber = default, string firmwareVersion = default, string operatingSystem = default, string iotHubEntityId = default, string hostEntityId = default, string ipAddressEntityId = default, IEnumerable<SecurityInsightsThreatIntelligence> threatIntelligence = default, IEnumerable<string> protocols = default, IEnumerable<string> owners = default, IEnumerable<string> nicEntityIds = default, string site = default, string zone = default, string sensor = default, string deviceSubType = default, DeviceImportance? importance = default, string purdueLayer = default, bool? isAuthorized = default, bool? isProgramming = default, bool? isScanner = default)
         {
-            return new SecurityInsightsIotDeviceEntity(
-                id,
-                name,
-                resourceType,
-                systemData,
-                SecurityInsightsEntityKind.IotDevice,
+            return new SecurityInsightsIotDeviceEntity(SecurityInsightsEntityKind.IotDevice, name, default, additionalData is null && friendlyName is null && deviceId is null && deviceName is null && source is null && iotSecurityAgentId is null && deviceType is null && vendor is null && edgeId is null && macAddress is null && model is null && serialNumber is null && firmwareVersion is null && operatingSystem is null && iotHubEntityId is null && hostEntityId is null && ipAddressEntityId is null && threatIntelligence is null && protocols is null && owners is null && nicEntityIds is null && site is null && zone is null && sensor is null && deviceSubType is null && importance is null && purdueLayer is null && isAuthorized is null && isProgramming is null && isScanner is null ? default : new IoTDeviceEntityProperties(
+                additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                friendlyName,
                 default,
-                additionalData is null && friendlyName is null && deviceId is null && deviceName is null && source is null && iotSecurityAgentId is null && deviceType is null && vendor is null && edgeId is null && macAddress is null && model is null && serialNumber is null && firmwareVersion is null && operatingSystem is null && iotHubEntityId is null && hostEntityId is null && ipAddressEntityId is null && threatIntelligence is null && protocols is null && owners is null && nicEntityIds is null && site is null && zone is null && sensor is null && deviceSubType is null && importance is null && purdueLayer is null && isAuthorized is null && isProgramming is null && isScanner is null ? default : new IoTDeviceEntityProperties(
-                    additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                    friendlyName,
-                    default,
-                    deviceId,
-                    deviceName,
-                    source,
-                    iotSecurityAgentId,
-                    deviceType,
-                    vendor,
-                    edgeId,
-                    macAddress,
-                    model,
-                    serialNumber,
-                    firmwareVersion,
-                    operatingSystem,
-                    iotHubEntityId,
-                    hostEntityId,
-                    ipAddressEntityId,
-                    (threatIntelligence ?? new ChangeTrackingList<SecurityInsightsThreatIntelligence>()).ToList(),
-                    (protocols ?? new ChangeTrackingList<string>()).ToList(),
-                    (owners ?? new ChangeTrackingList<string>()).ToList(),
-                    (nicEntityIds ?? new ChangeTrackingList<string>()).ToList(),
-                    site,
-                    zone,
-                    sensor,
-                    deviceSubType,
-                    importance,
-                    purdueLayer,
-                    isAuthorized,
-                    isProgramming,
-                    isScanner));
+                deviceId,
+                deviceName,
+                source,
+                iotSecurityAgentId,
+                deviceType,
+                vendor,
+                edgeId,
+                macAddress,
+                model,
+                serialNumber,
+                firmwareVersion,
+                operatingSystem,
+                iotHubEntityId,
+                hostEntityId,
+                ipAddressEntityId,
+                (threatIntelligence ?? new ChangeTrackingList<SecurityInsightsThreatIntelligence>()).ToList(),
+                (protocols ?? new ChangeTrackingList<string>()).ToList(),
+                (owners ?? new ChangeTrackingList<string>()).ToList(),
+                (nicEntityIds ?? new ChangeTrackingList<string>()).ToList(),
+                site,
+                zone,
+                sensor,
+                deviceSubType,
+                importance,
+                purdueLayer,
+                isAuthorized,
+                isProgramming,
+                isScanner));
         }
 
         /// <summary> ThreatIntelligence property bag. </summary>
@@ -1832,32 +1561,22 @@ namespace Azure.ResourceManager.SecurityInsights.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> entity ID. </param>
         /// <param name="additionalData"> A bag of custom fields that should be part of the entity and will be presented to the user. </param>
         /// <param name="friendlyName"> The graph item display name which is a short humanly readable description of the graph item instance. This property is optional and might be system generated. </param>
         /// <param name="address"> The IP address as string, e.g. 127.0.0.1 (either in Ipv4 or Ipv6). </param>
         /// <param name="location"> The geo-location context attached to the ip entity. </param>
         /// <param name="threatIntelligence"> A list of TI contexts attached to the ip entity. </param>
         /// <returns> A new <see cref="Models.SecurityInsightsIPEntity"/> instance for mocking. </returns>
-        public static SecurityInsightsIPEntity SecurityInsightsIPEntity(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IReadOnlyDictionary<string, BinaryData> additionalData = default, string friendlyName = default, IPAddress address = default, SecurityInsightsIPEntityGeoLocation location = default, IEnumerable<SecurityInsightsThreatIntelligence> threatIntelligence = default)
+        public static SecurityInsightsIPEntity SecurityInsightsIPEntity(string name = default, IReadOnlyDictionary<string, BinaryData> additionalData = default, string friendlyName = default, IPAddress address = default, SecurityInsightsIPEntityGeoLocation location = default, IEnumerable<SecurityInsightsThreatIntelligence> threatIntelligence = default)
         {
-            return new SecurityInsightsIPEntity(
-                id,
-                name,
-                resourceType,
-                systemData,
-                SecurityInsightsEntityKind.IP,
+            return new SecurityInsightsIPEntity(SecurityInsightsEntityKind.IP, name, default, additionalData is null && friendlyName is null && address is null && location is null && threatIntelligence is null ? default : new IPEntityProperties(
+                additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                friendlyName,
                 default,
-                additionalData is null && friendlyName is null && address is null && location is null && threatIntelligence is null ? default : new IPEntityProperties(
-                    additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                    friendlyName,
-                    default,
-                    address,
-                    location,
-                    (threatIntelligence ?? new ChangeTrackingList<SecurityInsightsThreatIntelligence>()).ToList()));
+                address,
+                location,
+                (threatIntelligence ?? new ChangeTrackingList<SecurityInsightsThreatIntelligence>()).ToList()));
         }
 
         /// <summary> The geo-location context attached to the ip entity. </summary>
@@ -1882,10 +1601,7 @@ namespace Azure.ResourceManager.SecurityInsights.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> entity ID. </param>
         /// <param name="additionalData"> A bag of custom fields that should be part of the entity and will be presented to the user. </param>
         /// <param name="friendlyName"> The graph item display name which is a short humanly readable description of the graph item instance. This property is optional and might be system generated. </param>
         /// <param name="mailboxPrimaryAddress"> The mailbox's primary address. </param>
@@ -1893,29 +1609,19 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="upn"> The mailbox's UPN. </param>
         /// <param name="externalDirectoryObjectId"> The AzureAD identifier of mailbox. Similar to AadUserId in account entity but this property is specific to mailbox object on office side. </param>
         /// <returns> A new <see cref="Models.SecurityInsightsMailboxEntity"/> instance for mocking. </returns>
-        public static SecurityInsightsMailboxEntity SecurityInsightsMailboxEntity(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IReadOnlyDictionary<string, BinaryData> additionalData = default, string friendlyName = default, string mailboxPrimaryAddress = default, string displayName = default, string upn = default, Guid? externalDirectoryObjectId = default)
+        public static SecurityInsightsMailboxEntity SecurityInsightsMailboxEntity(string name = default, IReadOnlyDictionary<string, BinaryData> additionalData = default, string friendlyName = default, string mailboxPrimaryAddress = default, string displayName = default, string upn = default, Guid? externalDirectoryObjectId = default)
         {
-            return new SecurityInsightsMailboxEntity(
-                id,
-                name,
-                resourceType,
-                systemData,
-                SecurityInsightsEntityKind.Mailbox,
+            return new SecurityInsightsMailboxEntity(SecurityInsightsEntityKind.Mailbox, name, default, additionalData is null && friendlyName is null && mailboxPrimaryAddress is null && displayName is null && upn is null && externalDirectoryObjectId is null ? default : new MailboxEntityProperties(
+                additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                friendlyName,
                 default,
-                additionalData is null && friendlyName is null && mailboxPrimaryAddress is null && displayName is null && upn is null && externalDirectoryObjectId is null ? default : new MailboxEntityProperties(
-                    additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                    friendlyName,
-                    default,
-                    mailboxPrimaryAddress,
-                    displayName,
-                    upn,
-                    externalDirectoryObjectId));
+                mailboxPrimaryAddress,
+                displayName,
+                upn,
+                externalDirectoryObjectId));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> entity ID. </param>
         /// <param name="additionalData"> A bag of custom fields that should be part of the entity and will be presented to the user. </param>
         /// <param name="friendlyName"> The graph item display name which is a short humanly readable description of the graph item instance. This property is optional and might be system generated. </param>
         /// <param name="networkMessageIds"> The mail message IDs that are part of the mail cluster. </param>
@@ -1934,40 +1640,30 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="clusterQueryEndOn"> The cluster query end time. </param>
         /// <param name="clusterGroup"> The cluster group. </param>
         /// <returns> A new <see cref="Models.SecurityInsightsMailClusterEntity"/> instance for mocking. </returns>
-        public static SecurityInsightsMailClusterEntity SecurityInsightsMailClusterEntity(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IReadOnlyDictionary<string, BinaryData> additionalData = default, string friendlyName = default, IEnumerable<string> networkMessageIds = default, BinaryData countByDeliveryStatus = default, BinaryData countByThreatType = default, BinaryData countByProtectionStatus = default, IEnumerable<string> threats = default, string query = default, DateTimeOffset? queryOn = default, int? mailCount = default, bool? isVolumeAnomaly = default, string source = default, string clusterSourceIdentifier = default, string clusterSourceType = default, DateTimeOffset? clusterQueryStartOn = default, DateTimeOffset? clusterQueryEndOn = default, string clusterGroup = default)
+        public static SecurityInsightsMailClusterEntity SecurityInsightsMailClusterEntity(string name = default, IReadOnlyDictionary<string, BinaryData> additionalData = default, string friendlyName = default, IEnumerable<string> networkMessageIds = default, BinaryData countByDeliveryStatus = default, BinaryData countByThreatType = default, BinaryData countByProtectionStatus = default, IEnumerable<string> threats = default, string query = default, DateTimeOffset? queryOn = default, int? mailCount = default, bool? isVolumeAnomaly = default, string source = default, string clusterSourceIdentifier = default, string clusterSourceType = default, DateTimeOffset? clusterQueryStartOn = default, DateTimeOffset? clusterQueryEndOn = default, string clusterGroup = default)
         {
-            return new SecurityInsightsMailClusterEntity(
-                id,
-                name,
-                resourceType,
-                systemData,
-                SecurityInsightsEntityKind.MailCluster,
+            return new SecurityInsightsMailClusterEntity(SecurityInsightsEntityKind.MailCluster, name, default, additionalData is null && friendlyName is null && networkMessageIds is null && countByDeliveryStatus is null && countByThreatType is null && countByProtectionStatus is null && threats is null && query is null && queryOn is null && mailCount is null && isVolumeAnomaly is null && source is null && clusterSourceIdentifier is null && clusterSourceType is null && clusterQueryStartOn is null && clusterQueryEndOn is null && clusterGroup is null ? default : new MailClusterEntityProperties(
+                additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                friendlyName,
                 default,
-                additionalData is null && friendlyName is null && networkMessageIds is null && countByDeliveryStatus is null && countByThreatType is null && countByProtectionStatus is null && threats is null && query is null && queryOn is null && mailCount is null && isVolumeAnomaly is null && source is null && clusterSourceIdentifier is null && clusterSourceType is null && clusterQueryStartOn is null && clusterQueryEndOn is null && clusterGroup is null ? default : new MailClusterEntityProperties(
-                    additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                    friendlyName,
-                    default,
-                    (networkMessageIds ?? new ChangeTrackingList<string>()).ToList(),
-                    countByDeliveryStatus,
-                    countByThreatType,
-                    countByProtectionStatus,
-                    (threats ?? new ChangeTrackingList<string>()).ToList(),
-                    query,
-                    queryOn,
-                    mailCount,
-                    isVolumeAnomaly,
-                    source,
-                    clusterSourceIdentifier,
-                    clusterSourceType,
-                    clusterQueryStartOn,
-                    clusterQueryEndOn,
-                    clusterGroup));
+                (networkMessageIds ?? new ChangeTrackingList<string>()).ToList(),
+                countByDeliveryStatus,
+                countByThreatType,
+                countByProtectionStatus,
+                (threats ?? new ChangeTrackingList<string>()).ToList(),
+                query,
+                queryOn,
+                mailCount,
+                isVolumeAnomaly,
+                source,
+                clusterSourceIdentifier,
+                clusterSourceType,
+                clusterQueryStartOn,
+                clusterQueryEndOn,
+                clusterGroup));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> entity ID. </param>
         /// <param name="additionalData"> A bag of custom fields that should be part of the entity and will be presented to the user. </param>
         /// <param name="friendlyName"> The graph item display name which is a short humanly readable description of the graph item instance. This property is optional and might be system generated. </param>
         /// <param name="fileEntityIds"> The File entity ids of this mail message's attachments. </param>
@@ -1996,50 +1692,40 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="deliveryAction"> The delivery action of this mail message like Delivered, Blocked, Replaced etc. </param>
         /// <param name="deliveryLocation"> The delivery location of this mail message like Inbox, JunkFolder etc. </param>
         /// <returns> A new <see cref="Models.SecurityInsightsMailMessageEntity"/> instance for mocking. </returns>
-        public static SecurityInsightsMailMessageEntity SecurityInsightsMailMessageEntity(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IReadOnlyDictionary<string, BinaryData> additionalData = default, string friendlyName = default, IEnumerable<string> fileEntityIds = default, string recipient = default, IEnumerable<Uri> uris = default, IEnumerable<string> threats = default, string p1Sender = default, string p1SenderDisplayName = default, string p1SenderDomain = default, IPAddress senderIP = default, string p2Sender = default, string p2SenderDisplayName = default, string p2SenderDomain = default, DateTimeOffset? receiveOn = default, Guid? networkMessageId = default, string internetMessageId = default, string subject = default, string language = default, IEnumerable<string> threatDetectionMethods = default, int? bodyFingerprintBin1 = default, int? bodyFingerprintBin2 = default, int? bodyFingerprintBin3 = default, int? bodyFingerprintBin4 = default, int? bodyFingerprintBin5 = default, AntispamMailDirection? antispamDirection = default, SecurityInsightsMailMessageDeliveryAction? deliveryAction = default, SecurityInsightsMailMessageDeliveryLocation? deliveryLocation = default)
+        public static SecurityInsightsMailMessageEntity SecurityInsightsMailMessageEntity(string name = default, IReadOnlyDictionary<string, BinaryData> additionalData = default, string friendlyName = default, IEnumerable<string> fileEntityIds = default, string recipient = default, IEnumerable<Uri> uris = default, IEnumerable<string> threats = default, string p1Sender = default, string p1SenderDisplayName = default, string p1SenderDomain = default, IPAddress senderIP = default, string p2Sender = default, string p2SenderDisplayName = default, string p2SenderDomain = default, DateTimeOffset? receiveOn = default, Guid? networkMessageId = default, string internetMessageId = default, string subject = default, string language = default, IEnumerable<string> threatDetectionMethods = default, int? bodyFingerprintBin1 = default, int? bodyFingerprintBin2 = default, int? bodyFingerprintBin3 = default, int? bodyFingerprintBin4 = default, int? bodyFingerprintBin5 = default, AntispamMailDirection? antispamDirection = default, SecurityInsightsMailMessageDeliveryAction? deliveryAction = default, SecurityInsightsMailMessageDeliveryLocation? deliveryLocation = default)
         {
-            return new SecurityInsightsMailMessageEntity(
-                id,
-                name,
-                resourceType,
-                systemData,
-                SecurityInsightsEntityKind.MailMessage,
+            return new SecurityInsightsMailMessageEntity(SecurityInsightsEntityKind.MailMessage, name, default, additionalData is null && friendlyName is null && fileEntityIds is null && recipient is null && uris is null && threats is null && p1Sender is null && p1SenderDisplayName is null && p1SenderDomain is null && senderIP is null && p2Sender is null && p2SenderDisplayName is null && p2SenderDomain is null && receiveOn is null && networkMessageId is null && internetMessageId is null && subject is null && language is null && threatDetectionMethods is null && bodyFingerprintBin1 is null && bodyFingerprintBin2 is null && bodyFingerprintBin3 is null && bodyFingerprintBin4 is null && bodyFingerprintBin5 is null && antispamDirection is null && deliveryAction is null && deliveryLocation is null ? default : new MailMessageEntityProperties(
+                additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                friendlyName,
                 default,
-                additionalData is null && friendlyName is null && fileEntityIds is null && recipient is null && uris is null && threats is null && p1Sender is null && p1SenderDisplayName is null && p1SenderDomain is null && senderIP is null && p2Sender is null && p2SenderDisplayName is null && p2SenderDomain is null && receiveOn is null && networkMessageId is null && internetMessageId is null && subject is null && language is null && threatDetectionMethods is null && bodyFingerprintBin1 is null && bodyFingerprintBin2 is null && bodyFingerprintBin3 is null && bodyFingerprintBin4 is null && bodyFingerprintBin5 is null && antispamDirection is null && deliveryAction is null && deliveryLocation is null ? default : new MailMessageEntityProperties(
-                    additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                    friendlyName,
-                    default,
-                    (fileEntityIds ?? new ChangeTrackingList<string>()).ToList(),
-                    recipient,
-                    (uris ?? new ChangeTrackingList<Uri>()).ToList(),
-                    (threats ?? new ChangeTrackingList<string>()).ToList(),
-                    p1Sender,
-                    p1SenderDisplayName,
-                    p1SenderDomain,
-                    senderIP,
-                    p2Sender,
-                    p2SenderDisplayName,
-                    p2SenderDomain,
-                    receiveOn,
-                    networkMessageId,
-                    internetMessageId,
-                    subject,
-                    language,
-                    (threatDetectionMethods ?? new ChangeTrackingList<string>()).ToList(),
-                    bodyFingerprintBin1,
-                    bodyFingerprintBin2,
-                    bodyFingerprintBin3,
-                    bodyFingerprintBin4,
-                    bodyFingerprintBin5,
-                    antispamDirection,
-                    deliveryAction,
-                    deliveryLocation));
+                (fileEntityIds ?? new ChangeTrackingList<string>()).ToList(),
+                recipient,
+                (uris ?? new ChangeTrackingList<Uri>()).ToList(),
+                (threats ?? new ChangeTrackingList<string>()).ToList(),
+                p1Sender,
+                p1SenderDisplayName,
+                p1SenderDomain,
+                senderIP,
+                p2Sender,
+                p2SenderDisplayName,
+                p2SenderDomain,
+                receiveOn,
+                networkMessageId,
+                internetMessageId,
+                subject,
+                language,
+                (threatDetectionMethods ?? new ChangeTrackingList<string>()).ToList(),
+                bodyFingerprintBin1,
+                bodyFingerprintBin2,
+                bodyFingerprintBin3,
+                bodyFingerprintBin4,
+                bodyFingerprintBin5,
+                antispamDirection,
+                deliveryAction,
+                deliveryLocation));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> entity ID. </param>
         /// <param name="additionalData"> A bag of custom fields that should be part of the entity and will be presented to the user. </param>
         /// <param name="friendlyName"> The graph item display name which is a short humanly readable description of the graph item instance. This property is optional and might be system generated. </param>
         /// <param name="category"> The malware category by the vendor, e.g. Trojan. </param>
@@ -2047,29 +1733,19 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="malwareName"> The malware name by the vendor, e.g. Win32/Toga!rfn. </param>
         /// <param name="processEntityIds"> List of linked process entity identifiers on which the malware was found. </param>
         /// <returns> A new <see cref="Models.SecurityInsightsMalwareEntity"/> instance for mocking. </returns>
-        public static SecurityInsightsMalwareEntity SecurityInsightsMalwareEntity(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IReadOnlyDictionary<string, BinaryData> additionalData = default, string friendlyName = default, string category = default, IEnumerable<string> fileEntityIds = default, string malwareName = default, IEnumerable<string> processEntityIds = default)
+        public static SecurityInsightsMalwareEntity SecurityInsightsMalwareEntity(string name = default, IReadOnlyDictionary<string, BinaryData> additionalData = default, string friendlyName = default, string category = default, IEnumerable<string> fileEntityIds = default, string malwareName = default, IEnumerable<string> processEntityIds = default)
         {
-            return new SecurityInsightsMalwareEntity(
-                id,
-                name,
-                resourceType,
-                systemData,
-                SecurityInsightsEntityKind.Malware,
+            return new SecurityInsightsMalwareEntity(SecurityInsightsEntityKind.Malware, name, default, additionalData is null && friendlyName is null && category is null && fileEntityIds is null && malwareName is null && processEntityIds is null ? default : new MalwareEntityProperties(
+                additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                friendlyName,
                 default,
-                additionalData is null && friendlyName is null && category is null && fileEntityIds is null && malwareName is null && processEntityIds is null ? default : new MalwareEntityProperties(
-                    additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                    friendlyName,
-                    default,
-                    category,
-                    (fileEntityIds ?? new ChangeTrackingList<string>()).ToList(),
-                    malwareName,
-                    (processEntityIds ?? new ChangeTrackingList<string>()).ToList()));
+                category,
+                (fileEntityIds ?? new ChangeTrackingList<string>()).ToList(),
+                malwareName,
+                (processEntityIds ?? new ChangeTrackingList<string>()).ToList()));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> entity ID. </param>
         /// <param name="additionalData"> A bag of custom fields that should be part of the entity and will be presented to the user. </param>
         /// <param name="friendlyName"> The graph item display name which is a short humanly readable description of the graph item instance. This property is optional and might be system generated. </param>
         /// <param name="accountEntityId"> The account entity id running the processes. </param>
@@ -2082,55 +1758,35 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="parentProcessEntityId"> The parent process entity id. </param>
         /// <param name="processId"> The process ID. </param>
         /// <returns> A new <see cref="Models.SecurityInsightsProcessEntity"/> instance for mocking. </returns>
-        public static SecurityInsightsProcessEntity SecurityInsightsProcessEntity(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IReadOnlyDictionary<string, BinaryData> additionalData = default, string friendlyName = default, string accountEntityId = default, string commandLine = default, DateTimeOffset? createdOn = default, SecurityInsightsProcessElevationToken? elevationToken = default, string hostEntityId = default, string hostLogonSessionEntityId = default, string imageFileEntityId = default, string parentProcessEntityId = default, string processId = default)
+        public static SecurityInsightsProcessEntity SecurityInsightsProcessEntity(string name = default, IReadOnlyDictionary<string, BinaryData> additionalData = default, string friendlyName = default, string accountEntityId = default, string commandLine = default, DateTimeOffset? createdOn = default, SecurityInsightsProcessElevationToken? elevationToken = default, string hostEntityId = default, string hostLogonSessionEntityId = default, string imageFileEntityId = default, string parentProcessEntityId = default, string processId = default)
         {
-            return new SecurityInsightsProcessEntity(
-                id,
-                name,
-                resourceType,
-                systemData,
-                SecurityInsightsEntityKind.Process,
+            return new SecurityInsightsProcessEntity(SecurityInsightsEntityKind.Process, name, default, additionalData is null && friendlyName is null && accountEntityId is null && commandLine is null && createdOn is null && elevationToken is null && hostEntityId is null && hostLogonSessionEntityId is null && imageFileEntityId is null && parentProcessEntityId is null && processId is null ? default : new ProcessEntityProperties(
+                additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                friendlyName,
                 default,
-                additionalData is null && friendlyName is null && accountEntityId is null && commandLine is null && createdOn is null && elevationToken is null && hostEntityId is null && hostLogonSessionEntityId is null && imageFileEntityId is null && parentProcessEntityId is null && processId is null ? default : new ProcessEntityProperties(
-                    additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                    friendlyName,
-                    default,
-                    accountEntityId,
-                    commandLine,
-                    createdOn,
-                    elevationToken,
-                    hostEntityId,
-                    hostLogonSessionEntityId,
-                    imageFileEntityId,
-                    parentProcessEntityId,
-                    processId));
+                accountEntityId,
+                commandLine,
+                createdOn,
+                elevationToken,
+                hostEntityId,
+                hostLogonSessionEntityId,
+                imageFileEntityId,
+                parentProcessEntityId,
+                processId));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> entity ID. </param>
         /// <param name="additionalData"> A bag of custom fields that should be part of the entity and will be presented to the user. </param>
         /// <param name="friendlyName"> The graph item display name which is a short humanly readable description of the graph item instance. This property is optional and might be system generated. </param>
         /// <param name="hive"> the hive that holds the registry key. </param>
         /// <param name="key"> The registry key path. </param>
         /// <returns> A new <see cref="Models.SecurityInsightsRegistryKeyEntity"/> instance for mocking. </returns>
-        public static SecurityInsightsRegistryKeyEntity SecurityInsightsRegistryKeyEntity(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IReadOnlyDictionary<string, BinaryData> additionalData = default, string friendlyName = default, SecurityInsightsRegistryHive? hive = default, string key = default)
+        public static SecurityInsightsRegistryKeyEntity SecurityInsightsRegistryKeyEntity(string name = default, IReadOnlyDictionary<string, BinaryData> additionalData = default, string friendlyName = default, SecurityInsightsRegistryHive? hive = default, string key = default)
         {
-            return new SecurityInsightsRegistryKeyEntity(
-                id,
-                name,
-                resourceType,
-                systemData,
-                SecurityInsightsEntityKind.RegistryKey,
-                default,
-                additionalData is null && friendlyName is null && hive is null && key is null ? default : new RegistryKeyEntityProperties(additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(), friendlyName, default, hive, key));
+            return new SecurityInsightsRegistryKeyEntity(SecurityInsightsEntityKind.RegistryKey, name, default, additionalData is null && friendlyName is null && hive is null && key is null ? default : new RegistryKeyEntityProperties(additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(), friendlyName, default, hive, key));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> entity ID. </param>
         /// <param name="additionalData"> A bag of custom fields that should be part of the entity and will be presented to the user. </param>
         /// <param name="friendlyName"> The graph item display name which is a short humanly readable description of the graph item instance. This property is optional and might be system generated. </param>
         /// <param name="keyEntityId"> The registry key entity id. </param>
@@ -2138,57 +1794,37 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="valueName"> The registry value name. </param>
         /// <param name="valueType"> Specifies the data types to use when storing values in the registry, or identifies the data type of a value in the registry. </param>
         /// <returns> A new <see cref="Models.SecurityInsightsRegistryValueEntity"/> instance for mocking. </returns>
-        public static SecurityInsightsRegistryValueEntity SecurityInsightsRegistryValueEntity(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IReadOnlyDictionary<string, BinaryData> additionalData = default, string friendlyName = default, string keyEntityId = default, string valueData = default, string valueName = default, SecurityInsightsRegistryValueKind? valueType = default)
+        public static SecurityInsightsRegistryValueEntity SecurityInsightsRegistryValueEntity(string name = default, IReadOnlyDictionary<string, BinaryData> additionalData = default, string friendlyName = default, string keyEntityId = default, string valueData = default, string valueName = default, SecurityInsightsRegistryValueKind? valueType = default)
         {
-            return new SecurityInsightsRegistryValueEntity(
-                id,
-                name,
-                resourceType,
-                systemData,
-                SecurityInsightsEntityKind.RegistryValue,
+            return new SecurityInsightsRegistryValueEntity(SecurityInsightsEntityKind.RegistryValue, name, default, additionalData is null && friendlyName is null && keyEntityId is null && valueData is null && valueName is null && valueType is null ? default : new RegistryValueEntityProperties(
+                additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                friendlyName,
                 default,
-                additionalData is null && friendlyName is null && keyEntityId is null && valueData is null && valueName is null && valueType is null ? default : new RegistryValueEntityProperties(
-                    additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                    friendlyName,
-                    default,
-                    keyEntityId,
-                    valueData,
-                    valueName,
-                    valueType));
+                keyEntityId,
+                valueData,
+                valueName,
+                valueType));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> entity ID. </param>
         /// <param name="additionalData"> A bag of custom fields that should be part of the entity and will be presented to the user. </param>
         /// <param name="friendlyName"> The graph item display name which is a short humanly readable description of the graph item instance. This property is optional and might be system generated. </param>
         /// <param name="distinguishedName"> The group distinguished name. </param>
         /// <param name="objectGuid"> A single-value attribute that is the unique identifier for the object, assigned by active directory. </param>
         /// <param name="sid"> The SID attribute is a single-value attribute that specifies the security identifier (SID) of the group. </param>
         /// <returns> A new <see cref="Models.SecurityInsightsGroupEntity"/> instance for mocking. </returns>
-        public static SecurityInsightsGroupEntity SecurityInsightsGroupEntity(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IReadOnlyDictionary<string, BinaryData> additionalData = default, string friendlyName = default, string distinguishedName = default, Guid? objectGuid = default, string sid = default)
+        public static SecurityInsightsGroupEntity SecurityInsightsGroupEntity(string name = default, IReadOnlyDictionary<string, BinaryData> additionalData = default, string friendlyName = default, string distinguishedName = default, Guid? objectGuid = default, string sid = default)
         {
-            return new SecurityInsightsGroupEntity(
-                id,
-                name,
-                resourceType,
-                systemData,
-                SecurityInsightsEntityKind.SecurityGroup,
+            return new SecurityInsightsGroupEntity(SecurityInsightsEntityKind.SecurityGroup, name, default, additionalData is null && friendlyName is null && distinguishedName is null && objectGuid is null && sid is null ? default : new SecurityGroupEntityProperties(
+                additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                friendlyName,
                 default,
-                additionalData is null && friendlyName is null && distinguishedName is null && objectGuid is null && sid is null ? default : new SecurityGroupEntityProperties(
-                    additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                    friendlyName,
-                    default,
-                    distinguishedName,
-                    objectGuid,
-                    sid));
+                distinguishedName,
+                objectGuid,
+                sid));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> entity ID. </param>
         /// <param name="additionalData"> A bag of custom fields that should be part of the entity and will be presented to the user. </param>
         /// <param name="friendlyName"> The graph item display name which is a short humanly readable description of the graph item instance. This property is optional and might be system generated. </param>
         /// <param name="networkMessageId"> The network message id of email to which submission belongs. </param>
@@ -2202,77 +1838,50 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="subject"> The subject of submission mail. </param>
         /// <param name="reportType"> The submission type for the given instance. This maps to Junk, Phish, Malware or NotJunk. </param>
         /// <returns> A new <see cref="Models.SecurityInsightsSubmissionMailEntity"/> instance for mocking. </returns>
-        public static SecurityInsightsSubmissionMailEntity SecurityInsightsSubmissionMailEntity(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IReadOnlyDictionary<string, BinaryData> additionalData = default, string friendlyName = default, Guid? networkMessageId = default, Guid? submissionId = default, string submitter = default, DateTimeOffset? submitOn = default, DateTimeOffset? messageReceivedOn = default, string recipient = default, string sender = default, IPAddress senderIP = default, string subject = default, string reportType = default)
+        public static SecurityInsightsSubmissionMailEntity SecurityInsightsSubmissionMailEntity(string name = default, IReadOnlyDictionary<string, BinaryData> additionalData = default, string friendlyName = default, Guid? networkMessageId = default, Guid? submissionId = default, string submitter = default, DateTimeOffset? submitOn = default, DateTimeOffset? messageReceivedOn = default, string recipient = default, string sender = default, IPAddress senderIP = default, string subject = default, string reportType = default)
         {
-            return new SecurityInsightsSubmissionMailEntity(
-                id,
-                name,
-                resourceType,
-                systemData,
-                SecurityInsightsEntityKind.SubmissionMail,
+            return new SecurityInsightsSubmissionMailEntity(SecurityInsightsEntityKind.SubmissionMail, name, default, additionalData is null && friendlyName is null && networkMessageId is null && submissionId is null && submitter is null && submitOn is null && messageReceivedOn is null && recipient is null && sender is null && senderIP is null && subject is null && reportType is null ? default : new SubmissionMailEntityProperties(
+                additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                friendlyName,
                 default,
-                additionalData is null && friendlyName is null && networkMessageId is null && submissionId is null && submitter is null && submitOn is null && messageReceivedOn is null && recipient is null && sender is null && senderIP is null && subject is null && reportType is null ? default : new SubmissionMailEntityProperties(
-                    additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                    friendlyName,
-                    default,
-                    networkMessageId,
-                    submissionId,
-                    submitter,
-                    submitOn,
-                    messageReceivedOn,
-                    recipient,
-                    sender,
-                    senderIP,
-                    subject,
-                    reportType));
+                networkMessageId,
+                submissionId,
+                submitter,
+                submitOn,
+                messageReceivedOn,
+                recipient,
+                sender,
+                senderIP,
+                subject,
+                reportType));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> entity ID. </param>
         /// <param name="additionalData"> A bag of custom fields that should be part of the entity and will be presented to the user. </param>
         /// <param name="friendlyName"> The graph item display name which is a short humanly readable description of the graph item instance. This property is optional and might be system generated. </param>
         /// <param name="uriString"> A full URL the entity points to. </param>
         /// <returns> A new <see cref="Models.SecurityInsightsUriEntity"/> instance for mocking. </returns>
-        public static SecurityInsightsUriEntity SecurityInsightsUriEntity(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IReadOnlyDictionary<string, BinaryData> additionalData = default, string friendlyName = default, string uriString = default)
+        public static SecurityInsightsUriEntity SecurityInsightsUriEntity(string name = default, IReadOnlyDictionary<string, BinaryData> additionalData = default, string friendlyName = default, string uriString = default)
         {
-            return new SecurityInsightsUriEntity(
-                id,
-                name,
-                resourceType,
-                systemData,
-                SecurityInsightsEntityKind.Uri,
-                default,
-                additionalData is null && friendlyName is null && uriString is null ? default : new UrlEntityProperties(additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(), friendlyName, default, uriString));
+            return new SecurityInsightsUriEntity(SecurityInsightsEntityKind.Uri, name, default, additionalData is null && friendlyName is null && uriString is null ? default : new UrlEntityProperties(additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(), friendlyName, default, uriString));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> entity ID. </param>
         /// <param name="additionalData"> A bag of custom fields that should be part of the entity and will be presented to the user. </param>
         /// <param name="friendlyName"> The graph item display name which is a short humanly readable description of the graph item instance. This property is optional and might be system generated. </param>
         /// <param name="macAddress"> The MAC address of this network interface. </param>
         /// <param name="ipAddressEntityId"> The IP entity id of this network interface. </param>
         /// <param name="vlans"> A list of VLANs of the network interface entity. </param>
         /// <returns> A new <see cref="Models.NicEntity"/> instance for mocking. </returns>
-        public static NicEntity NicEntity(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IReadOnlyDictionary<string, BinaryData> additionalData = default, string friendlyName = default, string macAddress = default, string ipAddressEntityId = default, IEnumerable<string> vlans = default)
+        public static NicEntity NicEntity(string name = default, IReadOnlyDictionary<string, BinaryData> additionalData = default, string friendlyName = default, string macAddress = default, string ipAddressEntityId = default, IEnumerable<string> vlans = default)
         {
-            return new NicEntity(
-                id,
-                name,
-                resourceType,
-                systemData,
-                SecurityInsightsEntityKind.Nic,
+            return new NicEntity(SecurityInsightsEntityKind.Nic, name, default, additionalData is null && friendlyName is null && macAddress is null && ipAddressEntityId is null && vlans is null ? default : new NicEntityProperties(
+                additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                friendlyName,
                 default,
-                additionalData is null && friendlyName is null && macAddress is null && ipAddressEntityId is null && vlans is null ? default : new NicEntityProperties(
-                    additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                    friendlyName,
-                    default,
-                    macAddress,
-                    ipAddressEntityId,
-                    (vlans ?? new ChangeTrackingList<string>()).ToList()));
+                macAddress,
+                ipAddressEntityId,
+                (vlans ?? new ChangeTrackingList<string>()).ToList()));
         }
 
         /// <summary> The incident related entities response. </summary>
@@ -2296,10 +1905,6 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             return new SecurityInsightsIncidentEntitiesMetadata(entityKind, count, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="createdOn"> The time the bookmark was created. </param>
         /// <param name="createdBy"> Describes a user that created the bookmark. </param>
         /// <param name="displayName"> The display name of the bookmark. </param>
@@ -2316,35 +1921,29 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="entityMappings"> Describes the entity mappings of the bookmark. </param>
         /// <param name="tactics"> A list of relevant mitre attacks. </param>
         /// <param name="techniques"> A list of relevant mitre techniques. </param>
+        /// <param name="name"> Bookmark ID. </param>
         /// <param name="eTag"> Etag of the azure resource. </param>
         /// <returns> A new <see cref="SecurityInsights.SecurityInsightsBookmarkData"/> instance for mocking. </returns>
-        public static SecurityInsightsBookmarkData SecurityInsightsBookmarkData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DateTimeOffset? createdOn = default, SecurityInsightsUserInfo createdBy = default, string displayName = default, IEnumerable<string> labels = default, string notes = default, string query = default, string queryResult = default, DateTimeOffset? updatedOn = default, SecurityInsightsUserInfo updatedBy = default, DateTimeOffset? eventOn = default, DateTimeOffset? queryStartOn = default, DateTimeOffset? queryEndOn = default, SecurityInsightsBookmarkIncidentInfo incidentInfo = default, IEnumerable<BookmarkEntityMappings> entityMappings = default, IEnumerable<SecurityInsightsAttackTactic> tactics = default, IEnumerable<string> techniques = default, ETag? eTag = default)
+        public static SecurityInsightsBookmarkData SecurityInsightsBookmarkData(DateTimeOffset? createdOn = default, SecurityInsightsUserInfo createdBy = default, string displayName = default, IEnumerable<string> labels = default, string notes = default, string query = default, string queryResult = default, DateTimeOffset? updatedOn = default, SecurityInsightsUserInfo updatedBy = default, DateTimeOffset? eventOn = default, DateTimeOffset? queryStartOn = default, DateTimeOffset? queryEndOn = default, SecurityInsightsBookmarkIncidentInfo incidentInfo = default, IEnumerable<BookmarkEntityMappings> entityMappings = default, IEnumerable<SecurityInsightsAttackTactic> tactics = default, IEnumerable<string> techniques = default, string name = default, ETag? eTag = default)
         {
-            return new SecurityInsightsBookmarkData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                createdOn is null && createdBy is null && displayName is null && labels is null && notes is null && query is null && queryResult is null && updatedOn is null && updatedBy is null && eventOn is null && queryStartOn is null && queryEndOn is null && incidentInfo is null && entityMappings is null && tactics is null && techniques is null ? default : new BookmarkProperties(
-                    createdOn,
-                    createdBy,
-                    displayName,
-                    (labels ?? new ChangeTrackingList<string>()).ToList(),
-                    notes,
-                    query,
-                    queryResult,
-                    updatedOn,
-                    updatedBy,
-                    eventOn,
-                    queryStartOn,
-                    queryEndOn,
-                    incidentInfo,
-                    (entityMappings ?? new ChangeTrackingList<BookmarkEntityMappings>()).ToList(),
-                    (tactics ?? new ChangeTrackingList<SecurityInsightsAttackTactic>()).ToList(),
-                    (techniques ?? new ChangeTrackingList<string>()).ToList(),
-                    default),
-                eTag,
-                default);
+            return new SecurityInsightsBookmarkData(createdOn is null && createdBy is null && displayName is null && labels is null && notes is null && query is null && queryResult is null && updatedOn is null && updatedBy is null && eventOn is null && queryStartOn is null && queryEndOn is null && incidentInfo is null && entityMappings is null && tactics is null && techniques is null ? default : new BookmarkProperties(
+                createdOn,
+                createdBy,
+                displayName,
+                (labels ?? new ChangeTrackingList<string>()).ToList(),
+                notes,
+                query,
+                queryResult,
+                updatedOn,
+                updatedBy,
+                eventOn,
+                queryStartOn,
+                queryEndOn,
+                incidentInfo,
+                (entityMappings ?? new ChangeTrackingList<BookmarkEntityMappings>()).ToList(),
+                (tactics ?? new ChangeTrackingList<SecurityInsightsAttackTactic>()).ToList(),
+                (techniques ?? new ChangeTrackingList<string>()).ToList(),
+                default), name, eTag, default);
         }
 
         /// <summary> Describes the entity mappings of a single entity. </summary>
@@ -2372,46 +1971,25 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// and the info required to define data connections.
         /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.CustomizableConnectorDefinitionData"/>.
         /// </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="kind"> Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type; e.g. ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this value. </param>
+        /// <param name="name"> The data connector definition name. </param>
         /// <param name="eTag"> Etag of the azure resource. </param>
         /// <returns> A new <see cref="SecurityInsights.SecurityInsightsDataConnectorDefinitionData"/> instance for mocking. </returns>
-        public static SecurityInsightsDataConnectorDefinitionData SecurityInsightsDataConnectorDefinitionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string kind = default, ETag? eTag = default)
+        public static SecurityInsightsDataConnectorDefinitionData SecurityInsightsDataConnectorDefinitionData(string kind = default, string name = default, ETag? eTag = default)
         {
-            return new UnknownSecurityInsightsDataConnectorDefinition(
-                id,
-                name,
-                resourceType,
-                systemData,
-                kind is null ? default : new DataConnectorDefinitionKind(kind),
-                eTag,
-                default);
+            return new UnknownSecurityInsightsDataConnectorDefinition(kind is null ? default : new DataConnectorDefinitionKind(kind), name, eTag, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> The data connector definition name. </param>
         /// <param name="eTag"> Etag of the azure resource. </param>
         /// <param name="createdOn"> Gets or sets the connector definition created date in UTC format. </param>
         /// <param name="lastModifiedOn"> Gets or sets the connector definition last modified date in UTC format. </param>
         /// <param name="connectorUiConfig"> The UiConfig for 'Customizable' connector definition kind. </param>
         /// <param name="connectionsConfig"> The UiConfig for 'Customizable' connector definition kind. </param>
         /// <returns> A new <see cref="Models.CustomizableConnectorDefinitionData"/> instance for mocking. </returns>
-        public static CustomizableConnectorDefinitionData CustomizableConnectorDefinitionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ETag? eTag = default, DateTimeOffset? createdOn = default, DateTimeOffset? lastModifiedOn = default, CustomizableConnectorUiConfig connectorUiConfig = default, CustomizableConnectionsConfig connectionsConfig = default)
+        public static CustomizableConnectorDefinitionData CustomizableConnectorDefinitionData(string name = default, ETag? eTag = default, DateTimeOffset? createdOn = default, DateTimeOffset? lastModifiedOn = default, CustomizableConnectorUiConfig connectorUiConfig = default, CustomizableConnectionsConfig connectionsConfig = default)
         {
-            return new CustomizableConnectorDefinitionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                DataConnectorDefinitionKind.Customizable,
-                eTag,
-                default,
-                createdOn is null && lastModifiedOn is null && connectorUiConfig is null && connectionsConfig is null ? default : new CustomizableConnectorDefinitionProperties(createdOn, lastModifiedOn, connectorUiConfig, connectionsConfig, default));
+            return new CustomizableConnectorDefinitionData(DataConnectorDefinitionKind.Customizable, name, eTag, default, createdOn is null && lastModifiedOn is null && connectorUiConfig is null && connectionsConfig is null ? default : new CustomizableConnectorDefinitionProperties(createdOn, lastModifiedOn, connectorUiConfig, connectionsConfig, default));
         }
 
         /// <summary> The UiConfig for 'Customizable' connector definition kind. </summary>
@@ -2600,23 +2178,17 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             return new CustomizableConnectionsConfig(templateSpecName, templateSpecVersion, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <summary>
+        /// Data connector
+        /// Please note this is the base class. The derived classes available for instantiation are: <see cref="Models.AwsS3DataConnector"/>, <see cref="Models.CodelessApiPollingDataConnector"/>, <see cref="Models.CodelessUiDataConnector"/>, <see cref="Models.Dynamics365DataConnector"/>, <see cref="Models.GcpDataConnector"/>, <see cref="Models.IoTDataConnector"/>, <see cref="Models.McasDataConnector"/>, <see cref="Models.MdatpDataConnector"/>, <see cref="Models.MicrosoftPurviewInformationProtectionDataConnector"/>, <see cref="Models.MstiDataConnector"/>, <see cref="Models.MtpDataConnector"/>, <see cref="Models.Office365ProjectDataConnector"/>, <see cref="Models.OfficeAtpDataConnector"/>, <see cref="Models.OfficeIrmDataConnector"/>, <see cref="Models.OfficePowerBIDataConnector"/>, <see cref="Models.PremiumMicrosoftDefenderForThreatIntelligence"/>, <see cref="Models.PurviewAuditDataConnector"/>, <see cref="Models.RestApiPollerDataConnector"/>, <see cref="Models.SecurityInsightsAadDataConnector"/>, <see cref="Models.SecurityInsightsAatpDataConnector"/>, <see cref="Models.SecurityInsightsAscDataConnector"/>, <see cref="Models.SecurityInsightsAwsCloudTrailDataConnector"/>, <see cref="Models.SecurityInsightsOfficeDataConnector"/>, <see cref="Models.SecurityInsightsTIDataConnector"/>, and <see cref="Models.ThreatIntelligenceTaxiiDataConnector"/>.
+        /// </summary>
         /// <param name="kind"> Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type; e.g. ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this value. </param>
-        /// <param name="etag"> Etag of the azure resource. </param>
+        /// <param name="name"> Connector ID. </param>
+        /// <param name="eTag"> Etag of the azure resource. </param>
         /// <returns> A new <see cref="SecurityInsights.SecurityInsightsDataConnectorData"/> instance for mocking. </returns>
-        public static SecurityInsightsDataConnectorData SecurityInsightsDataConnectorData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string kind = default, ETag? etag = default)
+        public static SecurityInsightsDataConnectorData SecurityInsightsDataConnectorData(string kind = default, string name = default, ETag? eTag = default)
         {
-            return new SecurityInsightsDataConnectorData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                kind is null ? default : new DataConnectorKind(kind),
-                etag,
-                default);
+            return new SecurityInsightsDataConnectorData(kind is null ? default : new DataConnectorKind(kind), name, eTag, default);
         }
 
         /// <param name="alertsState"> Describe whether this data type connection is enabled or not. </param>
@@ -2634,25 +2206,14 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             return new DataConnectorDataTypeCommon(state, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> Connector ID. </param>
         /// <param name="eTag"> Etag of the azure resource. </param>
         /// <param name="tenantId"> The tenant id to connect to, and get the data from. </param>
         /// <param name="dataTypesMicrosoftEmergingThreatFeed"> Data type for Microsoft Threat Intelligence Platforms data connector. </param>
         /// <returns> A new <see cref="Models.MstiDataConnector"/> instance for mocking. </returns>
-        public static MstiDataConnector MstiDataConnector(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ETag? eTag = default, Guid? tenantId = default, MstiDataConnectorDataTypesMicrosoftEmergingThreatFeed dataTypesMicrosoftEmergingThreatFeed = default)
+        public static MstiDataConnector MstiDataConnector(string name = default, ETag? eTag = default, Guid? tenantId = default, MstiDataConnectorDataTypesMicrosoftEmergingThreatFeed dataTypesMicrosoftEmergingThreatFeed = default)
         {
-            return new MstiDataConnector(
-                id,
-                name,
-                resourceType,
-                systemData,
-                DataConnectorKind.MicrosoftThreatIntelligence,
-                eTag,
-                default,
-                tenantId is null && dataTypesMicrosoftEmergingThreatFeed is null ? default : new MstiDataConnectorProperties(tenantId.GetValueOrDefault(), default, new MstiDataConnectorDataTypes(dataTypesMicrosoftEmergingThreatFeed, default)));
+            return new MstiDataConnector(DataConnectorKind.MicrosoftThreatIntelligence, name, eTag, default, tenantId is null && dataTypesMicrosoftEmergingThreatFeed is null ? default : new MstiDataConnectorProperties(tenantId.GetValueOrDefault(), default, new MstiDataConnectorDataTypes(dataTypesMicrosoftEmergingThreatFeed, default)));
         }
 
         /// <summary> Data type for Microsoft Threat Intelligence Platforms data connector. </summary>
@@ -2664,49 +2225,27 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             return new MstiDataConnectorDataTypesMicrosoftEmergingThreatFeed(state, default, lookbackPeriodOn);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> Connector ID. </param>
         /// <param name="eTag"> Etag of the azure resource. </param>
         /// <param name="tenantId"> The tenant id to connect to, and get the data from. </param>
         /// <param name="lookbackPeriodOn"> The lookback period for the feed to be imported. The date-time to begin importing the feed from, for example: 2024-01-01T00:00:00.000Z. </param>
         /// <param name="isRequiredSKUsPresent"> The flag to indicate whether the tenant has the premium SKU required to access this connector. </param>
         /// <param name="dataTypesConnectorState"> Describe whether this data type connection is enabled or not. </param>
         /// <returns> A new <see cref="Models.PremiumMicrosoftDefenderForThreatIntelligence"/> instance for mocking. </returns>
-        public static PremiumMicrosoftDefenderForThreatIntelligence PremiumMicrosoftDefenderForThreatIntelligence(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ETag? eTag = default, Guid? tenantId = default, DateTimeOffset? lookbackPeriodOn = default, bool? isRequiredSKUsPresent = default, SecurityInsightsDataTypeConnectionState? dataTypesConnectorState = default)
+        public static PremiumMicrosoftDefenderForThreatIntelligence PremiumMicrosoftDefenderForThreatIntelligence(string name = default, ETag? eTag = default, Guid? tenantId = default, DateTimeOffset? lookbackPeriodOn = default, bool? isRequiredSKUsPresent = default, SecurityInsightsDataTypeConnectionState? dataTypesConnectorState = default)
         {
-            return new PremiumMicrosoftDefenderForThreatIntelligence(
-                id,
-                name,
-                resourceType,
-                systemData,
-                DataConnectorKind.PremiumMicrosoftDefenderForThreatIntelligence,
-                eTag,
-                default,
-                tenantId is null && lookbackPeriodOn is null && isRequiredSKUsPresent is null && dataTypesConnectorState is null ? default : new PremiumMdtiDataConnectorProperties(tenantId.GetValueOrDefault(), default, lookbackPeriodOn.GetValueOrDefault(), isRequiredSKUsPresent, new PremiumMdtiDataConnectorDataTypes(new PremiumMdtiDataConnectorDataTypesConnector(dataTypesConnectorState.GetValueOrDefault(), default), default)));
+            return new PremiumMicrosoftDefenderForThreatIntelligence(DataConnectorKind.PremiumMicrosoftDefenderForThreatIntelligence, name, eTag, default, tenantId is null && lookbackPeriodOn is null && isRequiredSKUsPresent is null && dataTypesConnectorState is null ? default : new PremiumMdtiDataConnectorProperties(tenantId.GetValueOrDefault(), default, lookbackPeriodOn.GetValueOrDefault(), isRequiredSKUsPresent, new PremiumMdtiDataConnectorDataTypes(new PremiumMdtiDataConnectorDataTypesConnector(dataTypesConnectorState.GetValueOrDefault(), default), default)));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> Connector ID. </param>
         /// <param name="eTag"> Etag of the azure resource. </param>
         /// <param name="tenantId"> The tenant id to connect to, and get the data from. </param>
         /// <param name="dataTypes"> The available data types for the connector. </param>
         /// <param name="filteredProvidersAlerts"> Alerts filtered providers. When filters are not applied, all alerts will stream through the MTP pipeline, still in private preview for all products EXCEPT MDA and MDI, which are in GA state. </param>
         /// <returns> A new <see cref="Models.MtpDataConnector"/> instance for mocking. </returns>
-        public static MtpDataConnector MtpDataConnector(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ETag? eTag = default, Guid? tenantId = default, MtpDataConnectorDataTypes dataTypes = default, IEnumerable<MtpProvider> filteredProvidersAlerts = default)
+        public static MtpDataConnector MtpDataConnector(string name = default, ETag? eTag = default, Guid? tenantId = default, MtpDataConnectorDataTypes dataTypes = default, IEnumerable<MtpProvider> filteredProvidersAlerts = default)
         {
-            return new MtpDataConnector(
-                id,
-                name,
-                resourceType,
-                systemData,
-                DataConnectorKind.MicrosoftThreatProtection,
-                eTag,
-                default,
-                tenantId is null && dataTypes is null && filteredProvidersAlerts is null ? default : new MtpDataConnectorProperties(tenantId.GetValueOrDefault(), default, dataTypes, filteredProvidersAlerts is null ? default : new MtpFilteredProviders((filteredProvidersAlerts ?? new ChangeTrackingList<MtpProvider>()).ToList(), default)));
+            return new MtpDataConnector(DataConnectorKind.MicrosoftThreatProtection, name, eTag, default, tenantId is null && dataTypes is null && filteredProvidersAlerts is null ? default : new MtpDataConnectorProperties(tenantId.GetValueOrDefault(), default, dataTypes, filteredProvidersAlerts is null ? default : new MtpFilteredProviders((filteredProvidersAlerts ?? new ChangeTrackingList<MtpProvider>()).ToList(), default)));
         }
 
         /// <param name="incidentsState"> Describe whether this data type connection is enabled or not. </param>
@@ -2717,75 +2256,39 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             return new MtpDataConnectorDataTypes(new MtpDataConnectorDataTypesIncidents(incidentsState, default), alertsState is null ? default : new MtpDataConnectorDataTypesAlerts(alertsState.GetValueOrDefault(), default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> Connector ID. </param>
         /// <param name="eTag"> Etag of the azure resource. </param>
         /// <param name="dataTypes"> The available data types for the connector. </param>
         /// <param name="subscriptionId"> The subscription id to connect to, and get the data from. </param>
         /// <returns> A new <see cref="Models.SecurityInsightsAscDataConnector"/> instance for mocking. </returns>
-        public static SecurityInsightsAscDataConnector SecurityInsightsAscDataConnector(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ETag? eTag = default, SecurityInsightsAlertsDataTypeOfDataConnector dataTypes = default, string subscriptionId = default)
+        public static SecurityInsightsAscDataConnector SecurityInsightsAscDataConnector(string name = default, ETag? eTag = default, SecurityInsightsAlertsDataTypeOfDataConnector dataTypes = default, string subscriptionId = default)
         {
-            return new SecurityInsightsAscDataConnector(
-                id,
-                name,
-                resourceType,
-                systemData,
-                DataConnectorKind.AzureSecurityCenter,
-                eTag,
-                default,
-                dataTypes is null && subscriptionId is null ? default : new AscDataConnectorProperties(dataTypes, default, subscriptionId));
+            return new SecurityInsightsAscDataConnector(DataConnectorKind.AzureSecurityCenter, name, eTag, default, dataTypes is null && subscriptionId is null ? default : new AscDataConnectorProperties(dataTypes, default, subscriptionId));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="etag"> Etag of the azure resource. </param>
+        /// <param name="name"> Connector ID. </param>
+        /// <param name="eTag"> Etag of the azure resource. </param>
         /// <param name="awsRoleArn"> The Aws Role Arn (with CloudTrailReadOnly policy) that is used to access the Aws account. </param>
-        /// <param name="logsState"> Describe whether this data type connection is enabled or not. </param>
+        /// <param name="dataTypesLogsState"> Describe whether this data type connection is enabled or not. </param>
         /// <returns> A new <see cref="Models.SecurityInsightsAwsCloudTrailDataConnector"/> instance for mocking. </returns>
-        public static SecurityInsightsAwsCloudTrailDataConnector SecurityInsightsAwsCloudTrailDataConnector(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ETag? etag = default, string awsRoleArn = default, SecurityInsightsDataTypeConnectionState? logsState = default)
+        public static SecurityInsightsAwsCloudTrailDataConnector SecurityInsightsAwsCloudTrailDataConnector(string name = default, ETag? eTag = default, string awsRoleArn = default, SecurityInsightsDataTypeConnectionState? dataTypesLogsState = default)
         {
-            return new SecurityInsightsAwsCloudTrailDataConnector(
-                id,
-                name,
-                resourceType,
-                systemData,
-                DataConnectorKind.AmazonWebServicesCloudTrail,
-                etag,
-                default,
-                awsRoleArn is null && logsState is null ? default : new AwsCloudTrailDataConnectorProperties(awsRoleArn, new AwsCloudTrailDataConnectorDataTypes(new AwsCloudTrailDataConnectorDataTypesLogs(logsState.GetValueOrDefault(), default), default), default));
+            return new SecurityInsightsAwsCloudTrailDataConnector(DataConnectorKind.AmazonWebServicesCloudTrail, name, eTag, default, awsRoleArn is null && dataTypesLogsState is null ? default : new AwsCloudTrailDataConnectorProperties(awsRoleArn, new AwsCloudTrailDataConnectorDataTypes(new AwsCloudTrailDataConnectorDataTypesLogs(dataTypesLogsState.GetValueOrDefault(), default), default), default));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> Connector ID. </param>
         /// <param name="eTag"> Etag of the azure resource. </param>
         /// <param name="destinationTable"> The logs destination table name in LogAnalytics. </param>
         /// <param name="sqsUrls"> The AWS sqs urls for the connector. </param>
         /// <param name="roleArn"> The Aws Role Arn that is used to access the Aws account. </param>
         /// <param name="dataTypesLogsState"> Describe whether this data type connection is enabled or not. </param>
         /// <returns> A new <see cref="Models.AwsS3DataConnector"/> instance for mocking. </returns>
-        public static AwsS3DataConnector AwsS3DataConnector(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ETag? eTag = default, string destinationTable = default, IEnumerable<string> sqsUrls = default, string roleArn = default, SecurityInsightsDataTypeConnectionState? dataTypesLogsState = default)
+        public static AwsS3DataConnector AwsS3DataConnector(string name = default, ETag? eTag = default, string destinationTable = default, IEnumerable<string> sqsUrls = default, string roleArn = default, SecurityInsightsDataTypeConnectionState? dataTypesLogsState = default)
         {
-            return new AwsS3DataConnector(
-                id,
-                name,
-                resourceType,
-                systemData,
-                DataConnectorKind.AmazonWebServicesS3,
-                eTag,
-                default,
-                destinationTable is null && sqsUrls is null && roleArn is null && dataTypesLogsState is null ? default : new AwsS3DataConnectorProperties(destinationTable, (sqsUrls ?? new ChangeTrackingList<string>()).ToList(), roleArn, new AwsS3DataConnectorDataTypes(new AwsS3DataConnectorDataTypesLogs(dataTypesLogsState.GetValueOrDefault(), default), default), default));
+            return new AwsS3DataConnector(DataConnectorKind.AmazonWebServicesS3, name, eTag, default, destinationTable is null && sqsUrls is null && roleArn is null && dataTypesLogsState is null ? default : new AwsS3DataConnectorProperties(destinationTable, (sqsUrls ?? new ChangeTrackingList<string>()).ToList(), roleArn, new AwsS3DataConnectorDataTypes(new AwsS3DataConnectorDataTypesLogs(dataTypesLogsState.GetValueOrDefault(), default), default), default));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> Connector ID. </param>
         /// <param name="eTag"> Etag of the azure resource. </param>
         /// <param name="connectorDefinitionName"> The connector definition name (the dataConnectorDefinition resource id). </param>
         /// <param name="auth"> The a authentication model. </param>
@@ -2797,27 +2300,19 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="paging"> The paging configuration. </param>
         /// <param name="addOnAttributes"> The add on attributes. The key name will become attribute name (a column) and the value will become the attribute value in the payload. </param>
         /// <returns> A new <see cref="Models.RestApiPollerDataConnector"/> instance for mocking. </returns>
-        public static RestApiPollerDataConnector RestApiPollerDataConnector(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ETag? eTag = default, string connectorDefinitionName = default, CcpAuthConfig auth = default, RestApiPollerRequestConfig request = default, DcrConfiguration dcrConfig = default, bool? isActive = default, string dataType = default, CcpResponseConfig response = default, RestApiPollerRequestPagingConfig paging = default, IDictionary<string, string> addOnAttributes = default)
+        public static RestApiPollerDataConnector RestApiPollerDataConnector(string name = default, ETag? eTag = default, string connectorDefinitionName = default, CcpAuthConfig auth = default, RestApiPollerRequestConfig request = default, DcrConfiguration dcrConfig = default, bool? isActive = default, string dataType = default, CcpResponseConfig response = default, RestApiPollerRequestPagingConfig paging = default, IDictionary<string, string> addOnAttributes = default)
         {
-            return new RestApiPollerDataConnector(
-                id,
-                name,
-                resourceType,
-                systemData,
-                DataConnectorKind.RestApiPoller,
-                eTag,
-                default,
-                connectorDefinitionName is null && auth is null && request is null && dcrConfig is null && isActive is null && dataType is null && response is null && paging is null && addOnAttributes is null ? default : new RestApiPollerDataConnectorProperties(
-                    connectorDefinitionName,
-                    auth,
-                    request,
-                    dcrConfig,
-                    isActive,
-                    dataType,
-                    response,
-                    paging,
-                    addOnAttributes ?? new ChangeTrackingDictionary<string, string>(),
-                    default));
+            return new RestApiPollerDataConnector(DataConnectorKind.RestApiPoller, name, eTag, default, connectorDefinitionName is null && auth is null && request is null && dcrConfig is null && isActive is null && dataType is null && response is null && paging is null && addOnAttributes is null ? default : new RestApiPollerDataConnectorProperties(
+                connectorDefinitionName,
+                auth,
+                request,
+                dcrConfig,
+                isActive,
+                dataType,
+                response,
+                paging,
+                addOnAttributes ?? new ChangeTrackingDictionary<string, string>(),
+                default));
         }
 
         /// <summary>
@@ -3119,27 +2614,16 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             return new RestApiPollerRequestPagingConfig(pagingType, pageSize, pageSizeParameterName, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> Connector ID. </param>
         /// <param name="eTag"> Etag of the azure resource. </param>
         /// <param name="connectorDefinitionName"> The name of the connector definition that represents the UI config. </param>
         /// <param name="auth"> The auth section of the connector. </param>
         /// <param name="request"> The request section of the connector. </param>
         /// <param name="dcrConfig"> The configuration of the destination of the data. </param>
         /// <returns> A new <see cref="Models.GcpDataConnector"/> instance for mocking. </returns>
-        public static GcpDataConnector GcpDataConnector(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ETag? eTag = default, string connectorDefinitionName = default, GcpAuthProperties auth = default, GcpRequestProperties request = default, DcrConfiguration dcrConfig = default)
+        public static GcpDataConnector GcpDataConnector(string name = default, ETag? eTag = default, string connectorDefinitionName = default, GcpAuthProperties auth = default, GcpRequestProperties request = default, DcrConfiguration dcrConfig = default)
         {
-            return new GcpDataConnector(
-                id,
-                name,
-                resourceType,
-                systemData,
-                DataConnectorKind.GCP,
-                eTag,
-                default,
-                connectorDefinitionName is null && auth is null && request is null && dcrConfig is null ? default : new GcpDataConnectorProperties(connectorDefinitionName, auth, request, dcrConfig, default));
+            return new GcpDataConnector(DataConnectorKind.GCP, name, eTag, default, connectorDefinitionName is null && auth is null && request is null && dcrConfig is null ? default : new GcpDataConnectorProperties(connectorDefinitionName, auth, request, dcrConfig, default));
         }
 
         /// <summary> Google Cloud Platform auth section properties. </summary>
@@ -3163,25 +2647,14 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             return new GcpRequestProperties(projectId, (subscriptionNames ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="etag"> Etag of the azure resource. </param>
+        /// <param name="name"> Connector ID. </param>
+        /// <param name="eTag"> Etag of the azure resource. </param>
         /// <param name="tenantId"> The tenant id to connect to, and get the data from. </param>
         /// <param name="dataTypes"> The available data types for the connector. </param>
         /// <returns> A new <see cref="Models.McasDataConnector"/> instance for mocking. </returns>
-        public static McasDataConnector McasDataConnector(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ETag? etag = default, Guid? tenantId = default, McasDataConnectorDataTypes dataTypes = default)
+        public static McasDataConnector McasDataConnector(string name = default, ETag? eTag = default, Guid? tenantId = default, McasDataConnectorDataTypes dataTypes = default)
         {
-            return new McasDataConnector(
-                id,
-                name,
-                resourceType,
-                systemData,
-                DataConnectorKind.MicrosoftCloudAppSecurity,
-                etag,
-                default,
-                tenantId is null && dataTypes is null ? default : new McasDataConnectorProperties(tenantId.GetValueOrDefault(), default, dataTypes));
+            return new McasDataConnector(DataConnectorKind.MicrosoftCloudAppSecurity, name, eTag, default, tenantId is null && dataTypes is null ? default : new McasDataConnectorProperties(tenantId.GetValueOrDefault(), default, dataTypes));
         }
 
         /// <param name="alertsState"> Describe whether this data type connection is enabled or not. </param>
@@ -3192,115 +2665,57 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             return new McasDataConnectorDataTypes(new DataConnectorDataTypeCommon(alertsState, default), default, discoveryLogsState is null ? default : new DataConnectorDataTypeCommon(discoveryLogsState.GetValueOrDefault(), default));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> Connector ID. </param>
         /// <param name="eTag"> Etag of the azure resource. </param>
         /// <param name="tenantId"> The tenant id to connect to, and get the data from. </param>
         /// <param name="dataTypesDynamics365CdsActivitiesState"> Describe whether this data type connection is enabled or not. </param>
         /// <returns> A new <see cref="Models.Dynamics365DataConnector"/> instance for mocking. </returns>
-        public static Dynamics365DataConnector Dynamics365DataConnector(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ETag? eTag = default, Guid? tenantId = default, SecurityInsightsDataTypeConnectionState? dataTypesDynamics365CdsActivitiesState = default)
+        public static Dynamics365DataConnector Dynamics365DataConnector(string name = default, ETag? eTag = default, Guid? tenantId = default, SecurityInsightsDataTypeConnectionState? dataTypesDynamics365CdsActivitiesState = default)
         {
-            return new Dynamics365DataConnector(
-                id,
-                name,
-                resourceType,
-                systemData,
-                DataConnectorKind.Dynamics365,
-                eTag,
-                default,
-                tenantId is null && dataTypesDynamics365CdsActivitiesState is null ? default : new Dynamics365DataConnectorProperties(tenantId.GetValueOrDefault(), default, new Dynamics365DataConnectorDataTypes(new Dynamics365DataConnectorDataTypesDynamics365CdsActivities(dataTypesDynamics365CdsActivitiesState.GetValueOrDefault(), default), default)));
+            return new Dynamics365DataConnector(DataConnectorKind.Dynamics365, name, eTag, default, tenantId is null && dataTypesDynamics365CdsActivitiesState is null ? default : new Dynamics365DataConnectorProperties(tenantId.GetValueOrDefault(), default, new Dynamics365DataConnectorDataTypes(new Dynamics365DataConnectorDataTypesDynamics365CdsActivities(dataTypesDynamics365CdsActivitiesState.GetValueOrDefault(), default), default)));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> Connector ID. </param>
         /// <param name="eTag"> Etag of the azure resource. </param>
         /// <param name="tenantId"> The tenant id to connect to, and get the data from. </param>
         /// <param name="dataTypes"> The available data types for the connector. </param>
         /// <returns> A new <see cref="Models.OfficeAtpDataConnector"/> instance for mocking. </returns>
-        public static OfficeAtpDataConnector OfficeAtpDataConnector(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ETag? eTag = default, Guid? tenantId = default, SecurityInsightsAlertsDataTypeOfDataConnector dataTypes = default)
+        public static OfficeAtpDataConnector OfficeAtpDataConnector(string name = default, ETag? eTag = default, Guid? tenantId = default, SecurityInsightsAlertsDataTypeOfDataConnector dataTypes = default)
         {
-            return new OfficeAtpDataConnector(
-                id,
-                name,
-                resourceType,
-                systemData,
-                DataConnectorKind.OfficeATP,
-                eTag,
-                default,
-                tenantId is null && dataTypes is null ? default : new OfficeAtpDataConnectorProperties(tenantId.GetValueOrDefault(), dataTypes, default));
+            return new OfficeAtpDataConnector(DataConnectorKind.OfficeATP, name, eTag, default, tenantId is null && dataTypes is null ? default : new OfficeAtpDataConnectorProperties(tenantId.GetValueOrDefault(), dataTypes, default));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> Connector ID. </param>
         /// <param name="eTag"> Etag of the azure resource. </param>
         /// <param name="tenantId"> The tenant id to connect to, and get the data from. </param>
         /// <param name="dataTypesLogsState"> Describe whether this data type connection is enabled or not. </param>
         /// <returns> A new <see cref="Models.MicrosoftPurviewInformationProtectionDataConnector"/> instance for mocking. </returns>
-        public static MicrosoftPurviewInformationProtectionDataConnector MicrosoftPurviewInformationProtectionDataConnector(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ETag? eTag = default, Guid? tenantId = default, SecurityInsightsDataTypeConnectionState? dataTypesLogsState = default)
+        public static MicrosoftPurviewInformationProtectionDataConnector MicrosoftPurviewInformationProtectionDataConnector(string name = default, ETag? eTag = default, Guid? tenantId = default, SecurityInsightsDataTypeConnectionState? dataTypesLogsState = default)
         {
-            return new MicrosoftPurviewInformationProtectionDataConnector(
-                id,
-                name,
-                resourceType,
-                systemData,
-                DataConnectorKind.MicrosoftPurviewInformationProtection,
-                eTag,
-                default,
-                tenantId is null && dataTypesLogsState is null ? default : new MicrosoftPurviewInformationProtectionDataConnectorProperties(tenantId.GetValueOrDefault(), default, new MicrosoftPurviewInformationProtectionConnectorDataTypes(new MicrosoftPurviewInformationProtectionConnectorDataTypesLogs(dataTypesLogsState.GetValueOrDefault(), default), default)));
+            return new MicrosoftPurviewInformationProtectionDataConnector(DataConnectorKind.MicrosoftPurviewInformationProtection, name, eTag, default, tenantId is null && dataTypesLogsState is null ? default : new MicrosoftPurviewInformationProtectionDataConnectorProperties(tenantId.GetValueOrDefault(), default, new MicrosoftPurviewInformationProtectionConnectorDataTypes(new MicrosoftPurviewInformationProtectionConnectorDataTypesLogs(dataTypesLogsState.GetValueOrDefault(), default), default)));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> Connector ID. </param>
         /// <param name="eTag"> Etag of the azure resource. </param>
         /// <param name="tenantId"> The tenant id to connect to, and get the data from. </param>
         /// <param name="dataTypesLogsState"> Describe whether this data type connection is enabled or not. </param>
         /// <returns> A new <see cref="Models.Office365ProjectDataConnector"/> instance for mocking. </returns>
-        public static Office365ProjectDataConnector Office365ProjectDataConnector(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ETag? eTag = default, Guid? tenantId = default, SecurityInsightsDataTypeConnectionState? dataTypesLogsState = default)
+        public static Office365ProjectDataConnector Office365ProjectDataConnector(string name = default, ETag? eTag = default, Guid? tenantId = default, SecurityInsightsDataTypeConnectionState? dataTypesLogsState = default)
         {
-            return new Office365ProjectDataConnector(
-                id,
-                name,
-                resourceType,
-                systemData,
-                DataConnectorKind.Office365Project,
-                eTag,
-                default,
-                tenantId is null && dataTypesLogsState is null ? default : new Office365ProjectDataConnectorProperties(tenantId.GetValueOrDefault(), default, new Office365ProjectConnectorDataTypes(new Office365ProjectConnectorDataTypesLogs(dataTypesLogsState.GetValueOrDefault(), default), default)));
+            return new Office365ProjectDataConnector(DataConnectorKind.Office365Project, name, eTag, default, tenantId is null && dataTypesLogsState is null ? default : new Office365ProjectDataConnectorProperties(tenantId.GetValueOrDefault(), default, new Office365ProjectConnectorDataTypes(new Office365ProjectConnectorDataTypesLogs(dataTypesLogsState.GetValueOrDefault(), default), default)));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> Connector ID. </param>
         /// <param name="eTag"> Etag of the azure resource. </param>
         /// <param name="tenantId"> The tenant id to connect to, and get the data from. </param>
         /// <param name="dataTypesLogsState"> Describe whether this data type connection is enabled or not. </param>
         /// <returns> A new <see cref="Models.OfficePowerBIDataConnector"/> instance for mocking. </returns>
-        public static OfficePowerBIDataConnector OfficePowerBIDataConnector(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ETag? eTag = default, Guid? tenantId = default, SecurityInsightsDataTypeConnectionState? dataTypesLogsState = default)
+        public static OfficePowerBIDataConnector OfficePowerBIDataConnector(string name = default, ETag? eTag = default, Guid? tenantId = default, SecurityInsightsDataTypeConnectionState? dataTypesLogsState = default)
         {
-            return new OfficePowerBIDataConnector(
-                id,
-                name,
-                resourceType,
-                systemData,
-                DataConnectorKind.OfficePowerBI,
-                eTag,
-                default,
-                tenantId is null && dataTypesLogsState is null ? default : new OfficePowerBiDataConnectorProperties(tenantId.GetValueOrDefault(), default, new OfficePowerBiConnectorDataTypes(new OfficePowerBiConnectorDataTypesLogs(dataTypesLogsState.GetValueOrDefault(), default), default)));
+            return new OfficePowerBIDataConnector(DataConnectorKind.OfficePowerBI, name, eTag, default, tenantId is null && dataTypesLogsState is null ? default : new OfficePowerBiDataConnectorProperties(tenantId.GetValueOrDefault(), default, new OfficePowerBiConnectorDataTypes(new OfficePowerBiConnectorDataTypesLogs(dataTypesLogsState.GetValueOrDefault(), default), default)));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> Connector ID. </param>
         /// <param name="eTag"> Etag of the azure resource. </param>
         /// <param name="tenantId"> The tenant id to connect to, and get the data from. </param>
         /// <param name="connectorDefinitionName"> The connector definition name (the dataConnectorDefinition resource id). </param>
@@ -3308,65 +2723,35 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="dcrConfig"> The DCR related properties. </param>
         /// <param name="dataTypesLogsState"> Describe whether this data type connection is enabled or not. </param>
         /// <returns> A new <see cref="Models.PurviewAuditDataConnector"/> instance for mocking. </returns>
-        public static PurviewAuditDataConnector PurviewAuditDataConnector(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ETag? eTag = default, Guid? tenantId = default, string connectorDefinitionName = default, string sourceType = default, DcrConfiguration dcrConfig = default, SecurityInsightsDataTypeConnectionState? dataTypesLogsState = default)
+        public static PurviewAuditDataConnector PurviewAuditDataConnector(string name = default, ETag? eTag = default, Guid? tenantId = default, string connectorDefinitionName = default, string sourceType = default, DcrConfiguration dcrConfig = default, SecurityInsightsDataTypeConnectionState? dataTypesLogsState = default)
         {
-            return new PurviewAuditDataConnector(
-                id,
-                name,
-                resourceType,
-                systemData,
-                DataConnectorKind.PurviewAudit,
-                eTag,
+            return new PurviewAuditDataConnector(DataConnectorKind.PurviewAudit, name, eTag, default, tenantId is null && connectorDefinitionName is null && sourceType is null && dcrConfig is null && dataTypesLogsState is null ? default : new PurviewAuditDataConnectorProperties(
+                tenantId.GetValueOrDefault(),
                 default,
-                tenantId is null && connectorDefinitionName is null && sourceType is null && dcrConfig is null && dataTypesLogsState is null ? default : new PurviewAuditDataConnectorProperties(
-                    tenantId.GetValueOrDefault(),
-                    default,
-                    connectorDefinitionName,
-                    sourceType,
-                    dcrConfig,
-                    new PurviewAuditConnectorDataTypes(new PurviewAuditConnectorDataTypesLogs(dataTypesLogsState.GetValueOrDefault(), default), default)));
+                connectorDefinitionName,
+                sourceType,
+                dcrConfig,
+                new PurviewAuditConnectorDataTypes(new PurviewAuditConnectorDataTypesLogs(dataTypesLogsState.GetValueOrDefault(), default), default)));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> Connector ID. </param>
         /// <param name="eTag"> Etag of the azure resource. </param>
         /// <param name="tenantId"> The tenant id to connect to, and get the data from. </param>
         /// <param name="dataTypes"> The available data types for the connector. </param>
         /// <returns> A new <see cref="Models.OfficeIrmDataConnector"/> instance for mocking. </returns>
-        public static OfficeIrmDataConnector OfficeIrmDataConnector(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ETag? eTag = default, Guid? tenantId = default, SecurityInsightsAlertsDataTypeOfDataConnector dataTypes = default)
+        public static OfficeIrmDataConnector OfficeIrmDataConnector(string name = default, ETag? eTag = default, Guid? tenantId = default, SecurityInsightsAlertsDataTypeOfDataConnector dataTypes = default)
         {
-            return new OfficeIrmDataConnector(
-                id,
-                name,
-                resourceType,
-                systemData,
-                DataConnectorKind.OfficeIRM,
-                eTag,
-                default,
-                tenantId is null && dataTypes is null ? default : new OfficeIrmDataConnectorProperties(tenantId.GetValueOrDefault(), dataTypes, default));
+            return new OfficeIrmDataConnector(DataConnectorKind.OfficeIRM, name, eTag, default, tenantId is null && dataTypes is null ? default : new OfficeIrmDataConnectorProperties(tenantId.GetValueOrDefault(), dataTypes, default));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="etag"> Etag of the azure resource. </param>
+        /// <param name="name"> Connector ID. </param>
+        /// <param name="eTag"> Etag of the azure resource. </param>
         /// <param name="tenantId"> The tenant id to connect to, and get the data from. </param>
         /// <param name="dataTypes"> The available data types for the connector. </param>
         /// <returns> A new <see cref="Models.SecurityInsightsOfficeDataConnector"/> instance for mocking. </returns>
-        public static SecurityInsightsOfficeDataConnector SecurityInsightsOfficeDataConnector(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ETag? etag = default, Guid? tenantId = default, SecurityInsightsOfficeDataConnectorDataTypes dataTypes = default)
+        public static SecurityInsightsOfficeDataConnector SecurityInsightsOfficeDataConnector(string name = default, ETag? eTag = default, Guid? tenantId = default, SecurityInsightsOfficeDataConnectorDataTypes dataTypes = default)
         {
-            return new SecurityInsightsOfficeDataConnector(
-                id,
-                name,
-                resourceType,
-                systemData,
-                DataConnectorKind.Office365,
-                etag,
-                default,
-                tenantId is null && dataTypes is null ? default : new OfficeDataConnectorProperties(tenantId.GetValueOrDefault(), default, dataTypes));
+            return new SecurityInsightsOfficeDataConnector(DataConnectorKind.Office365, name, eTag, default, tenantId is null && dataTypes is null ? default : new OfficeDataConnectorProperties(tenantId.GetValueOrDefault(), default, dataTypes));
         }
 
         /// <param name="exchangeState"> Describe whether this data type connection is enabled or not. </param>
@@ -3378,32 +2763,18 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             return new SecurityInsightsOfficeDataConnectorDataTypes(new DataConnectorDataTypeCommon(exchangeState, default), new DataConnectorDataTypeCommon(sharePointState, default), new DataConnectorDataTypeCommon(teamsState, default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="etag"> Etag of the azure resource. </param>
+        /// <param name="name"> Connector ID. </param>
+        /// <param name="eTag"> Etag of the azure resource. </param>
         /// <param name="tenantId"> The tenant id to connect to, and get the data from. </param>
         /// <param name="tipLookbackOn"> The lookback period for the feed to be imported. </param>
-        /// <param name="indicatorsState"> Describe whether this data type connection is enabled or not. </param>
+        /// <param name="dataTypesIndicatorsState"> Describe whether this data type connection is enabled or not. </param>
         /// <returns> A new <see cref="Models.SecurityInsightsTIDataConnector"/> instance for mocking. </returns>
-        public static SecurityInsightsTIDataConnector SecurityInsightsTIDataConnector(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ETag? etag = default, Guid? tenantId = default, DateTimeOffset? tipLookbackOn = default, SecurityInsightsDataTypeConnectionState? indicatorsState = default)
+        public static SecurityInsightsTIDataConnector SecurityInsightsTIDataConnector(string name = default, ETag? eTag = default, Guid? tenantId = default, DateTimeOffset? tipLookbackOn = default, SecurityInsightsDataTypeConnectionState? dataTypesIndicatorsState = default)
         {
-            return new SecurityInsightsTIDataConnector(
-                id,
-                name,
-                resourceType,
-                systemData,
-                DataConnectorKind.ThreatIntelligence,
-                etag,
-                default,
-                tenantId is null && tipLookbackOn is null && indicatorsState is null ? default : new TiDataConnectorProperties(tenantId.GetValueOrDefault(), default, tipLookbackOn, new TiDataConnectorDataTypes(new TiDataConnectorDataTypesIndicators(indicatorsState.GetValueOrDefault(), default), default)));
+            return new SecurityInsightsTIDataConnector(DataConnectorKind.ThreatIntelligence, name, eTag, default, tenantId is null && tipLookbackOn is null && dataTypesIndicatorsState is null ? default : new TiDataConnectorProperties(tenantId.GetValueOrDefault(), default, tipLookbackOn, new TiDataConnectorDataTypes(new TiDataConnectorDataTypesIndicators(dataTypesIndicatorsState.GetValueOrDefault(), default), default)));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> Connector ID. </param>
         /// <param name="eTag"> Etag of the azure resource. </param>
         /// <param name="tenantId"> The tenant id to connect to, and get the data from. </param>
         /// <param name="workspaceId"> The workspace id. </param>
@@ -3416,69 +2787,39 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="pollingFrequency"> The polling frequency for the TAXII server. </param>
         /// <param name="dataTypesTaxiiClientState"> Describe whether this data type connection is enabled or not. </param>
         /// <returns> A new <see cref="Models.ThreatIntelligenceTaxiiDataConnector"/> instance for mocking. </returns>
-        public static ThreatIntelligenceTaxiiDataConnector ThreatIntelligenceTaxiiDataConnector(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ETag? eTag = default, Guid? tenantId = default, string workspaceId = default, string friendlyName = default, string taxiiServer = default, string collectionId = default, string userName = default, string password = default, DateTimeOffset? taxiiLookbackOn = default, PollingFrequency? pollingFrequency = default, SecurityInsightsDataTypeConnectionState? dataTypesTaxiiClientState = default)
+        public static ThreatIntelligenceTaxiiDataConnector ThreatIntelligenceTaxiiDataConnector(string name = default, ETag? eTag = default, Guid? tenantId = default, string workspaceId = default, string friendlyName = default, string taxiiServer = default, string collectionId = default, string userName = default, string password = default, DateTimeOffset? taxiiLookbackOn = default, PollingFrequency? pollingFrequency = default, SecurityInsightsDataTypeConnectionState? dataTypesTaxiiClientState = default)
         {
-            return new ThreatIntelligenceTaxiiDataConnector(
-                id,
-                name,
-                resourceType,
-                systemData,
-                DataConnectorKind.ThreatIntelligenceTaxii,
-                eTag,
+            return new ThreatIntelligenceTaxiiDataConnector(DataConnectorKind.ThreatIntelligenceTaxii, name, eTag, default, tenantId is null && workspaceId is null && friendlyName is null && taxiiServer is null && collectionId is null && userName is null && password is null && taxiiLookbackOn is null && pollingFrequency is null && dataTypesTaxiiClientState is null ? default : new TiTaxiiDataConnectorProperties(
+                tenantId.GetValueOrDefault(),
                 default,
-                tenantId is null && workspaceId is null && friendlyName is null && taxiiServer is null && collectionId is null && userName is null && password is null && taxiiLookbackOn is null && pollingFrequency is null && dataTypesTaxiiClientState is null ? default : new TiTaxiiDataConnectorProperties(
-                    tenantId.GetValueOrDefault(),
-                    default,
-                    workspaceId,
-                    friendlyName,
-                    taxiiServer,
-                    collectionId,
-                    userName,
-                    password,
-                    taxiiLookbackOn,
-                    pollingFrequency,
-                    new TiTaxiiDataConnectorDataTypes(new TiTaxiiDataConnectorDataTypesTaxiiClientInfo(dataTypesTaxiiClientState.GetValueOrDefault(), default), default)));
+                workspaceId,
+                friendlyName,
+                taxiiServer,
+                collectionId,
+                userName,
+                password,
+                taxiiLookbackOn,
+                pollingFrequency,
+                new TiTaxiiDataConnectorDataTypes(new TiTaxiiDataConnectorDataTypesTaxiiClientInfo(dataTypesTaxiiClientState.GetValueOrDefault(), default), default)));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> Connector ID. </param>
         /// <param name="eTag"> Etag of the azure resource. </param>
         /// <param name="dataTypes"> The available data types for the connector. </param>
         /// <param name="subscriptionId"> The subscription id to connect to, and get the data from. </param>
         /// <returns> A new <see cref="Models.IoTDataConnector"/> instance for mocking. </returns>
-        public static IoTDataConnector IoTDataConnector(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ETag? eTag = default, SecurityInsightsAlertsDataTypeOfDataConnector dataTypes = default, string subscriptionId = default)
+        public static IoTDataConnector IoTDataConnector(string name = default, ETag? eTag = default, SecurityInsightsAlertsDataTypeOfDataConnector dataTypes = default, string subscriptionId = default)
         {
-            return new IoTDataConnector(
-                id,
-                name,
-                resourceType,
-                systemData,
-                DataConnectorKind.IOT,
-                eTag,
-                default,
-                dataTypes is null && subscriptionId is null ? default : new IoTDataConnectorProperties(dataTypes, default, subscriptionId));
+            return new IoTDataConnector(DataConnectorKind.IOT, name, eTag, default, dataTypes is null && subscriptionId is null ? default : new IoTDataConnectorProperties(dataTypes, default, subscriptionId));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> Connector ID. </param>
         /// <param name="eTag"> Etag of the azure resource. </param>
         /// <param name="connectorUiConfig"> Config to describe the instructions blade. </param>
         /// <returns> A new <see cref="Models.CodelessUiDataConnector"/> instance for mocking. </returns>
-        public static CodelessUiDataConnector CodelessUiDataConnector(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ETag? eTag = default, CodelessUiConnectorConfigProperties connectorUiConfig = default)
+        public static CodelessUiDataConnector CodelessUiDataConnector(string name = default, ETag? eTag = default, CodelessUiConnectorConfigProperties connectorUiConfig = default)
         {
-            return new CodelessUiDataConnector(
-                id,
-                name,
-                resourceType,
-                systemData,
-                DataConnectorKind.GenericUI,
-                eTag,
-                default,
-                connectorUiConfig is null ? default : new CodelessParameters(connectorUiConfig, default));
+            return new CodelessUiDataConnector(DataConnectorKind.GenericUI, name, eTag, default, connectorUiConfig is null ? default : new CodelessParameters(connectorUiConfig, default));
         }
 
         /// <summary> Config to describe the instructions blade. </summary>
@@ -3734,25 +3075,14 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             return new ConnectorInstructionModelBase(parameters, settingType, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> Connector ID. </param>
         /// <param name="eTag"> Etag of the azure resource. </param>
         /// <param name="connectorUiConfig"> Config to describe the instructions blade. </param>
         /// <param name="pollingConfig"> Config to describe the polling instructions. </param>
         /// <returns> A new <see cref="Models.CodelessApiPollingDataConnector"/> instance for mocking. </returns>
-        public static CodelessApiPollingDataConnector CodelessApiPollingDataConnector(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ETag? eTag = default, CodelessUiConnectorConfigProperties connectorUiConfig = default, CodelessConnectorPollingConfigProperties pollingConfig = default)
+        public static CodelessApiPollingDataConnector CodelessApiPollingDataConnector(string name = default, ETag? eTag = default, CodelessUiConnectorConfigProperties connectorUiConfig = default, CodelessConnectorPollingConfigProperties pollingConfig = default)
         {
-            return new CodelessApiPollingDataConnector(
-                id,
-                name,
-                resourceType,
-                systemData,
-                DataConnectorKind.APIPolling,
-                eTag,
-                default,
-                connectorUiConfig is null && pollingConfig is null ? default : new ApiPollingParameters(connectorUiConfig, pollingConfig, default));
+            return new CodelessApiPollingDataConnector(DataConnectorKind.APIPolling, name, eTag, default, connectorUiConfig is null && pollingConfig is null ? default : new ApiPollingParameters(connectorUiConfig, pollingConfig, default));
         }
 
         /// <summary> Config to describe the polling config for API poller connector. </summary>
@@ -3910,54 +3240,30 @@ namespace Azure.ResourceManager.SecurityInsights.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="message"> The comment message. </param>
         /// <param name="createdOn"> The time the comment was created. </param>
         /// <param name="lastModifiedOn"> The time the comment was updated. </param>
         /// <param name="author"> Describes the client that created the comment. </param>
+        /// <param name="name"> Incident comment ID. </param>
         /// <param name="eTag"> Etag of the azure resource. </param>
         /// <returns> A new <see cref="SecurityInsights.SecurityInsightsIncidentCommentData"/> instance for mocking. </returns>
-        public static SecurityInsightsIncidentCommentData SecurityInsightsIncidentCommentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string message = default, DateTimeOffset? createdOn = default, DateTimeOffset? lastModifiedOn = default, SecurityInsightsClientInfo author = default, ETag? eTag = default)
+        public static SecurityInsightsIncidentCommentData SecurityInsightsIncidentCommentData(string message = default, DateTimeOffset? createdOn = default, DateTimeOffset? lastModifiedOn = default, SecurityInsightsClientInfo author = default, string name = default, ETag? eTag = default)
         {
-            return new SecurityInsightsIncidentCommentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                message is null && createdOn is null && lastModifiedOn is null && author is null ? default : new IncidentCommentProperties(message, createdOn, lastModifiedOn, author, default),
-                eTag,
-                default);
+            return new SecurityInsightsIncidentCommentData(message is null && createdOn is null && lastModifiedOn is null && author is null ? default : new IncidentCommentProperties(message, createdOn, lastModifiedOn, author, default), name, eTag, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="relatedResourceId"> The resource ID of the related resource. </param>
         /// <param name="relatedResourceName"> The name of the related resource. </param>
         /// <param name="relatedResourceType"> The resource type of the related resource. </param>
         /// <param name="relatedResourceKind"> The resource kind of the related resource. </param>
-        /// <param name="etag"> Etag of the azure resource. </param>
+        /// <param name="name"> Relation Name. </param>
+        /// <param name="eTag"> Etag of the azure resource. </param>
         /// <returns> A new <see cref="SecurityInsights.SecurityInsightsIncidentRelationData"/> instance for mocking. </returns>
-        public static SecurityInsightsIncidentRelationData SecurityInsightsIncidentRelationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ResourceIdentifier relatedResourceId = default, string relatedResourceName = default, ResourceType? relatedResourceType = default, string relatedResourceKind = default, ETag? etag = default)
+        public static SecurityInsightsIncidentRelationData SecurityInsightsIncidentRelationData(ResourceIdentifier relatedResourceId = default, string relatedResourceName = default, ResourceType? relatedResourceType = default, string relatedResourceKind = default, string name = default, ETag? eTag = default)
         {
-            return new SecurityInsightsIncidentRelationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                relatedResourceId is null && relatedResourceName is null && relatedResourceType is null && relatedResourceKind is null ? default : new RelationProperties(relatedResourceId, relatedResourceName, relatedResourceType, relatedResourceKind, default),
-                etag,
-                default);
+            return new SecurityInsightsIncidentRelationData(relatedResourceId is null && relatedResourceName is null && relatedResourceType is null && relatedResourceKind is null ? default : new RelationProperties(relatedResourceId, relatedResourceName, relatedResourceType, relatedResourceKind, default), name, eTag, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="title"> The title of the task. </param>
         /// <param name="description"> The description of the task. </param>
         /// <param name="status"> The status of the task. </param>
@@ -3965,71 +3271,46 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="lastModifiedOn"> The last time the task was updated. </param>
         /// <param name="createdBy"> Information on the client (user or application) that made some action. </param>
         /// <param name="lastModifiedBy"> Information on the client (user or application) that made some action. </param>
+        /// <param name="name"> Incident task ID. </param>
         /// <param name="eTag"> Etag of the azure resource. </param>
         /// <returns> A new <see cref="SecurityInsights.SecurityInsightsIncidentTaskData"/> instance for mocking. </returns>
-        public static SecurityInsightsIncidentTaskData SecurityInsightsIncidentTaskData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string title = default, string description = default, IncidentTaskStatus status = default, DateTimeOffset? createdOn = default, DateTimeOffset? lastModifiedOn = default, SecurityInsightsClientInfo createdBy = default, SecurityInsightsClientInfo lastModifiedBy = default, ETag? eTag = default)
+        public static SecurityInsightsIncidentTaskData SecurityInsightsIncidentTaskData(string title = default, string description = default, IncidentTaskStatus status = default, DateTimeOffset? createdOn = default, DateTimeOffset? lastModifiedOn = default, SecurityInsightsClientInfo createdBy = default, SecurityInsightsClientInfo lastModifiedBy = default, string name = default, ETag? eTag = default)
         {
-            return new SecurityInsightsIncidentTaskData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                new IncidentTaskProperties(
-                    title,
-                    description,
-                    status,
-                    createdOn,
-                    lastModifiedOn,
-                    createdBy,
-                    lastModifiedBy,
-                    default),
-                eTag,
-                default);
+            return new SecurityInsightsIncidentTaskData(new IncidentTaskProperties(
+                title,
+                description,
+                status,
+                createdOn,
+                lastModifiedOn,
+                createdBy,
+                lastModifiedBy,
+                default), name, eTag, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="isCustomerManagedKeySet"> Flag that indicates the status of the CMK setting. </param>
-        /// <param name="etag"> Etag of the azure resource. </param>
+        /// <param name="name"> The Sentinel onboarding state name. Supports - default. </param>
+        /// <param name="eTag"> Etag of the azure resource. </param>
         /// <returns> A new <see cref="SecurityInsights.SecurityInsightsSentinelOnboardingStateData"/> instance for mocking. </returns>
-        public static SecurityInsightsSentinelOnboardingStateData SecurityInsightsSentinelOnboardingStateData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, bool? isCustomerManagedKeySet = default, ETag? etag = default)
+        public static SecurityInsightsSentinelOnboardingStateData SecurityInsightsSentinelOnboardingStateData(bool? isCustomerManagedKeySet = default, string name = default, ETag? eTag = default)
         {
-            return new SecurityInsightsSentinelOnboardingStateData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                isCustomerManagedKeySet is null ? default : new SentinelOnboardingStateProperties(isCustomerManagedKeySet, default),
-                etag,
-                default);
+            return new SecurityInsightsSentinelOnboardingStateData(isCustomerManagedKeySet is null ? default : new SentinelOnboardingStateProperties(isCustomerManagedKeySet, default), name, eTag, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <summary>
+        /// Security ML Analytics Setting
+        /// Please note this is the base class. The derived classes available for instantiation are: <see cref="Models.AnomalySecurityMLAnalyticsSettings"/>.
+        /// </summary>
         /// <param name="kind"> Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type; e.g. ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this value. </param>
-        /// <param name="etag"> Etag of the azure resource. </param>
+        /// <param name="name"> Security ML Analytics Settings resource name. </param>
+        /// <param name="eTag"> Etag of the azure resource. </param>
         /// <returns> A new <see cref="SecurityInsights.SecurityMLAnalyticsSettingData"/> instance for mocking. </returns>
-        public static SecurityMLAnalyticsSettingData SecurityMLAnalyticsSettingData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string kind = default, ETag? etag = default)
+        public static SecurityMLAnalyticsSettingData SecurityMLAnalyticsSettingData(string kind = default, string name = default, ETag? eTag = default)
         {
-            return new SecurityMLAnalyticsSettingData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                kind is null ? default : new SecurityMlAnalyticsSettingsKind(kind),
-                etag,
-                default);
+            return new SecurityMLAnalyticsSettingData(kind is null ? default : new SecurityMlAnalyticsSettingsKind(kind), name, eTag, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="etag"> Etag of the azure resource. </param>
+        /// <param name="name"> Security ML Analytics Settings resource name. </param>
+        /// <param name="eTag"> Etag of the azure resource. </param>
         /// <param name="description"> The description of the SecurityMLAnalyticsSettings. </param>
         /// <param name="displayName"> The display name for settings created by this SecurityMLAnalyticsSettings. </param>
         /// <param name="isEnabled"> Determines whether this settings is enabled or disabled. </param>
@@ -4045,32 +3326,24 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="anomalySettingsVersion"> The anomaly settings version of the Anomaly security ml analytics settings that dictates whether job version gets updated or not. </param>
         /// <param name="settingsDefinitionId"> The anomaly settings definition Id. </param>
         /// <returns> A new <see cref="Models.AnomalySecurityMLAnalyticsSettings"/> instance for mocking. </returns>
-        public static AnomalySecurityMLAnalyticsSettings AnomalySecurityMLAnalyticsSettings(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ETag? etag = default, string description = default, string displayName = default, bool? isEnabled = default, DateTimeOffset? lastModifiedOn = default, IEnumerable<SecurityMLAnalyticsSettingsDataSource> requiredDataConnectors = default, IEnumerable<SecurityInsightsAttackTactic> tactics = default, IEnumerable<string> techniques = default, string anomalyVersion = default, BinaryData customizableObservations = default, TimeSpan? frequency = default, AnomalySecurityMLAnalyticsSettingsStatus? settingsStatus = default, bool? isDefaultSettings = default, int? anomalySettingsVersion = default, Guid? settingsDefinitionId = default)
+        public static AnomalySecurityMLAnalyticsSettings AnomalySecurityMLAnalyticsSettings(string name = default, ETag? eTag = default, string description = default, string displayName = default, bool? isEnabled = default, DateTimeOffset? lastModifiedOn = default, IEnumerable<SecurityMLAnalyticsSettingsDataSource> requiredDataConnectors = default, IEnumerable<SecurityInsightsAttackTactic> tactics = default, IEnumerable<string> techniques = default, string anomalyVersion = default, BinaryData customizableObservations = default, TimeSpan? frequency = default, AnomalySecurityMLAnalyticsSettingsStatus? settingsStatus = default, bool? isDefaultSettings = default, int? anomalySettingsVersion = default, Guid? settingsDefinitionId = default)
         {
-            return new AnomalySecurityMLAnalyticsSettings(
-                id,
-                name,
-                resourceType,
-                systemData,
-                SecurityMlAnalyticsSettingsKind.Anomaly,
-                etag,
-                default,
-                description is null && displayName is null && isEnabled is null && lastModifiedOn is null && requiredDataConnectors is null && tactics is null && techniques is null && anomalyVersion is null && customizableObservations is null && frequency is null && settingsStatus is null && isDefaultSettings is null && anomalySettingsVersion is null && settingsDefinitionId is null ? default : new AnomalySecurityMlAnalyticsSettingsProperties(
-                    description,
-                    displayName,
-                    isEnabled.GetValueOrDefault(),
-                    lastModifiedOn,
-                    (requiredDataConnectors ?? new ChangeTrackingList<SecurityMLAnalyticsSettingsDataSource>()).ToList(),
-                    (tactics ?? new ChangeTrackingList<SecurityInsightsAttackTactic>()).ToList(),
-                    (techniques ?? new ChangeTrackingList<string>()).ToList(),
-                    anomalyVersion,
-                    customizableObservations,
-                    frequency.GetValueOrDefault(),
-                    settingsStatus.GetValueOrDefault(),
-                    isDefaultSettings.GetValueOrDefault(),
-                    anomalySettingsVersion,
-                    settingsDefinitionId,
-                    default));
+            return new AnomalySecurityMLAnalyticsSettings(SecurityMlAnalyticsSettingsKind.Anomaly, name, eTag, default, description is null && displayName is null && isEnabled is null && lastModifiedOn is null && requiredDataConnectors is null && tactics is null && techniques is null && anomalyVersion is null && customizableObservations is null && frequency is null && settingsStatus is null && isDefaultSettings is null && anomalySettingsVersion is null && settingsDefinitionId is null ? default : new AnomalySecurityMlAnalyticsSettingsProperties(
+                description,
+                displayName,
+                isEnabled.GetValueOrDefault(),
+                lastModifiedOn,
+                (requiredDataConnectors ?? new ChangeTrackingList<SecurityMLAnalyticsSettingsDataSource>()).ToList(),
+                (tactics ?? new ChangeTrackingList<SecurityInsightsAttackTactic>()).ToList(),
+                (techniques ?? new ChangeTrackingList<string>()).ToList(),
+                anomalyVersion,
+                customizableObservations,
+                frequency.GetValueOrDefault(),
+                settingsStatus.GetValueOrDefault(),
+                isDefaultSettings.GetValueOrDefault(),
+                anomalySettingsVersion,
+                settingsDefinitionId,
+                default));
         }
 
         /// <summary> security ml analytics settings data sources. </summary>
@@ -4084,10 +3357,6 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             return new SecurityMLAnalyticsSettingsDataSource(connectorId, (dataTypes ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="sourceControlId"> The id (a Guid) of the source control. </param>
         /// <param name="version"> The version number associated with the source control. </param>
         /// <param name="displayName"> The display name of the source control. </param>
@@ -4101,32 +3370,26 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="repositoryResourceInfo"> Information regarding the resources created in user's repository. </param>
         /// <param name="lastDeploymentInfo"> Information regarding the latest deployment for the source control. </param>
         /// <param name="pullRequest"> Information regarding the pull request of the source control. </param>
+        /// <param name="name"> Source control Id. </param>
         /// <param name="eTag"> Etag of the azure resource. </param>
         /// <returns> A new <see cref="SecurityInsights.SecurityInsightsSourceControlData"/> instance for mocking. </returns>
-        public static SecurityInsightsSourceControlData SecurityInsightsSourceControlData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, Guid? sourceControlId = default, SourceControlVersion? version = default, string displayName = default, string description = default, SourceControlRepoType repoType = default, IEnumerable<SourceControlContentType> contentTypes = default, SourceControlRepository repository = default, SourceControlServicePrincipal servicePrincipal = default, WorkloadIdentityFederation workloadIdentityFederation = default, RepositoryAccess repositoryAccess = default, RepositoryResourceInfo repositoryResourceInfo = default, SourceControlDeploymentInfo lastDeploymentInfo = default, PullRequestInfo pullRequest = default, ETag? eTag = default)
+        public static SecurityInsightsSourceControlData SecurityInsightsSourceControlData(Guid? sourceControlId = default, SourceControlVersion? version = default, string displayName = default, string description = default, SourceControlRepoType repoType = default, IEnumerable<SourceControlContentType> contentTypes = default, SourceControlRepository repository = default, SourceControlServicePrincipal servicePrincipal = default, WorkloadIdentityFederation workloadIdentityFederation = default, RepositoryAccess repositoryAccess = default, RepositoryResourceInfo repositoryResourceInfo = default, SourceControlDeploymentInfo lastDeploymentInfo = default, PullRequestInfo pullRequest = default, string name = default, ETag? eTag = default)
         {
-            return new SecurityInsightsSourceControlData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                new SourceControlProperties(
-                    sourceControlId,
-                    version,
-                    displayName,
-                    description,
-                    repoType,
-                    (contentTypes ?? new ChangeTrackingList<SourceControlContentType>()).ToList(),
-                    repository,
-                    servicePrincipal,
-                    workloadIdentityFederation,
-                    repositoryAccess,
-                    repositoryResourceInfo,
-                    lastDeploymentInfo,
-                    pullRequest,
-                    default),
-                eTag,
-                default);
+            return new SecurityInsightsSourceControlData(new SourceControlProperties(
+                sourceControlId,
+                version,
+                displayName,
+                description,
+                repoType,
+                (contentTypes ?? new ChangeTrackingList<SourceControlContentType>()).ToList(),
+                repository,
+                servicePrincipal,
+                workloadIdentityFederation,
+                repositoryAccess,
+                repositoryResourceInfo,
+                lastDeploymentInfo,
+                pullRequest,
+                default), name, eTag, default);
         }
 
         /// <summary> metadata of a repository. </summary>
@@ -4294,10 +3557,6 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             return new SourceControlOperationWarningBody(code, message, (details ?? new ChangeTrackingList<SourceControlOperationWarningBody>()).ToList(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="watchlistId"> The id (a Guid) of the watchlist. </param>
         /// <param name="displayName"> The display name of the watchlist. </param>
         /// <param name="provider"> The provider of the watchlist. </param>
@@ -4320,47 +3579,37 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="contentType"> The content type of the raw content. Example : text/csv or text/tsv. </param>
         /// <param name="uploadStatus"> The status of the Watchlist upload : New, InProgress or Complete. <b>Note</b> : When a Watchlist upload status is InProgress, the Watchlist cannot be deleted. </param>
         /// <param name="provisioningState"> Describes provisioning state. </param>
+        /// <param name="name"> The watchlist alias. </param>
         /// <param name="eTag"> Etag of the azure resource. </param>
         /// <returns> A new <see cref="SecurityInsights.SecurityInsightsWatchlistData"/> instance for mocking. </returns>
-        public static SecurityInsightsWatchlistData SecurityInsightsWatchlistData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, Guid? watchlistId, string displayName, string provider, string sourceString, WatchlistSourceType? sourceType, DateTimeOffset? createdOn, DateTimeOffset? updatedOn, SecurityInsightsUserInfo createdBy, SecurityInsightsUserInfo updatedBy, string description, string watchlistType, string watchlistAlias, bool? isDeleted, IEnumerable<string> labels, TimeSpan? defaultDuration, Guid? tenantId, int? numberOfLinesToSkip, string rawContent, string itemsSearchKey, string contentType, string uploadStatus, WatchlistProvisioningState? provisioningState, ETag? eTag = default)
+        public static SecurityInsightsWatchlistData SecurityInsightsWatchlistData(Guid? watchlistId, string displayName, string provider, string sourceString = default, WatchlistSourceType? sourceType = default, DateTimeOffset? createdOn = default, DateTimeOffset? updatedOn = default, SecurityInsightsUserInfo createdBy = default, SecurityInsightsUserInfo updatedBy = default, string description = default, string watchlistType = default, string watchlistAlias = default, bool? isDeleted = default, IEnumerable<string> labels = default, TimeSpan? defaultDuration = default, Guid? tenantId = default, int? numberOfLinesToSkip = default, string rawContent = default, string itemsSearchKey = default, string contentType = default, string uploadStatus = default, WatchlistProvisioningState? provisioningState = default, string name = default, ETag? eTag = default)
         {
-            return new SecurityInsightsWatchlistData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                watchlistId is null && displayName is null && provider is null && sourceString is null && sourceType is null && createdOn is null && updatedOn is null && createdBy is null && updatedBy is null && description is null && watchlistType is null && watchlistAlias is null && isDeleted is null && labels is null && defaultDuration is null && tenantId is null && numberOfLinesToSkip is null && rawContent is null && itemsSearchKey is null && contentType is null && uploadStatus is null && provisioningState is null ? default : new WatchlistProperties(
-                    watchlistId,
-                    displayName,
-                    provider,
-                    sourceString,
-                    sourceType,
-                    createdOn,
-                    updatedOn,
-                    createdBy,
-                    updatedBy,
-                    description,
-                    watchlistType,
-                    watchlistAlias,
-                    isDeleted,
-                    (labels ?? new ChangeTrackingList<string>()).ToList(),
-                    defaultDuration,
-                    tenantId,
-                    numberOfLinesToSkip,
-                    rawContent,
-                    itemsSearchKey,
-                    contentType,
-                    uploadStatus,
-                    provisioningState,
-                    default),
-                eTag,
-                default);
+            return new SecurityInsightsWatchlistData(watchlistId is null && displayName is null && provider is null && sourceString is null && sourceType is null && createdOn is null && updatedOn is null && createdBy is null && updatedBy is null && description is null && watchlistType is null && watchlistAlias is null && isDeleted is null && labels is null && defaultDuration is null && tenantId is null && numberOfLinesToSkip is null && rawContent is null && itemsSearchKey is null && contentType is null && uploadStatus is null && provisioningState is null ? default : new WatchlistProperties(
+                watchlistId,
+                displayName,
+                provider,
+                sourceString,
+                sourceType,
+                createdOn,
+                updatedOn,
+                createdBy,
+                updatedBy,
+                description,
+                watchlistType,
+                watchlistAlias,
+                isDeleted,
+                (labels ?? new ChangeTrackingList<string>()).ToList(),
+                defaultDuration,
+                tenantId,
+                numberOfLinesToSkip,
+                rawContent,
+                itemsSearchKey,
+                contentType,
+                uploadStatus,
+                provisioningState,
+                default), name, eTag, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="watchlistItemType"> The type of the watchlist item. </param>
         /// <param name="watchlistItemId"> The id (a Guid) of the watchlist item. </param>
         /// <param name="tenantId"> The tenantId to which the watchlist item belongs to. </param>
@@ -4371,72 +3620,45 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="updatedBy"> Describes a user that updated the watchlist item. </param>
         /// <param name="itemsKeyValueDictionary"> key-value pairs for a watchlist item. </param>
         /// <param name="entityMappingDictionary"> key-value pairs for a watchlist item entity mapping. </param>
+        /// <param name="name"> The watchlist item id (GUID). </param>
         /// <param name="eTag"> Etag of the azure resource. </param>
         /// <returns> A new <see cref="SecurityInsights.SecurityInsightsWatchlistItemData"/> instance for mocking. </returns>
-        public static SecurityInsightsWatchlistItemData SecurityInsightsWatchlistItemData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string watchlistItemType = default, string watchlistItemId = default, Guid? tenantId = default, bool? isDeleted = default, DateTimeOffset? createdOn = default, DateTimeOffset? updatedOn = default, SecurityInsightsUserInfo createdBy = default, SecurityInsightsUserInfo updatedBy = default, IDictionary<string, BinaryData> itemsKeyValueDictionary = default, IDictionary<string, BinaryData> entityMappingDictionary = default, ETag? eTag = default)
+        public static SecurityInsightsWatchlistItemData SecurityInsightsWatchlistItemData(string watchlistItemType = default, string watchlistItemId = default, Guid? tenantId = default, bool? isDeleted = default, DateTimeOffset? createdOn = default, DateTimeOffset? updatedOn = default, SecurityInsightsUserInfo createdBy = default, SecurityInsightsUserInfo updatedBy = default, IDictionary<string, BinaryData> itemsKeyValueDictionary = default, IDictionary<string, BinaryData> entityMappingDictionary = default, string name = default, ETag? eTag = default)
         {
-            return new SecurityInsightsWatchlistItemData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                watchlistItemType is null && watchlistItemId is null && tenantId is null && isDeleted is null && createdOn is null && updatedOn is null && createdBy is null && updatedBy is null && itemsKeyValueDictionary is null && entityMappingDictionary is null ? default : new WatchlistItemProperties(
-                    watchlistItemType,
-                    watchlistItemId,
-                    tenantId,
-                    isDeleted,
-                    createdOn,
-                    updatedOn,
-                    createdBy,
-                    updatedBy,
-                    itemsKeyValueDictionary ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                    entityMappingDictionary ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                    default),
-                eTag,
-                default);
+            return new SecurityInsightsWatchlistItemData(watchlistItemType is null && watchlistItemId is null && tenantId is null && isDeleted is null && createdOn is null && updatedOn is null && createdBy is null && updatedBy is null && itemsKeyValueDictionary is null && entityMappingDictionary is null ? default : new WatchlistItemProperties(
+                watchlistItemType,
+                watchlistItemId,
+                tenantId,
+                isDeleted,
+                createdOn,
+                updatedOn,
+                createdBy,
+                updatedBy,
+                itemsKeyValueDictionary ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                entityMappingDictionary ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                default), name, eTag, default);
         }
 
         /// <summary>
         /// Billing statistic
         /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.SapSolutionUsageStatistic"/>.
         /// </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="kind"> Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type; e.g. ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this value. </param>
+        /// <param name="name"> The name of the billing statistic. </param>
         /// <param name="eTag"> Resource Etag. </param>
         /// <returns> A new <see cref="SecurityInsights.SecurityInsightsBillingStatisticData"/> instance for mocking. </returns>
-        public static SecurityInsightsBillingStatisticData SecurityInsightsBillingStatisticData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string kind = default, ETag? eTag = default)
+        public static SecurityInsightsBillingStatisticData SecurityInsightsBillingStatisticData(string kind = default, string name = default, ETag? eTag = default)
         {
-            return new UnknownSecurityInsightsBillingStatistic(
-                id,
-                name,
-                resourceType,
-                systemData,
-                kind is null ? default : new BillingStatisticKind(kind),
-                eTag,
-                default);
+            return new UnknownSecurityInsightsBillingStatistic(kind is null ? default : new BillingStatisticKind(kind), name, eTag, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> The name of the billing statistic. </param>
         /// <param name="eTag"> Resource Etag. </param>
         /// <param name="activeSystemIdCount"> The latest count of active SAP system IDs under the Microsoft Sentinel solution for SAP Usage. </param>
         /// <returns> A new <see cref="Models.SapSolutionUsageStatistic"/> instance for mocking. </returns>
-        public static SapSolutionUsageStatistic SapSolutionUsageStatistic(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ETag? eTag = default, long? activeSystemIdCount = default)
+        public static SapSolutionUsageStatistic SapSolutionUsageStatistic(string name = default, ETag? eTag = default, long? activeSystemIdCount = default)
         {
-            return new SapSolutionUsageStatistic(
-                id,
-                name,
-                resourceType,
-                systemData,
-                BillingStatisticKind.SapSolutionUsage,
-                eTag,
-                default,
-                activeSystemIdCount is null ? default : new SapSolutionUsageStatisticProperties(activeSystemIdCount, default));
+            return new SapSolutionUsageStatistic(BillingStatisticKind.SapSolutionUsage, name, eTag, default, activeSystemIdCount is null ? default : new SapSolutionUsageStatisticProperties(activeSystemIdCount, default));
         }
 
         /// <summary> Describes the request body for triggering a playbook on an entity. </summary>
@@ -4710,29 +3932,16 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// Specific entity query.
         /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.ActivityEntityQuery"/> and <see cref="Models.ExpansionEntityQuery"/>.
         /// </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="kind"> Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type; e.g. ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this value. </param>
+        /// <param name="name"> entity query ID. </param>
         /// <param name="eTag"> Etag of the azure resource. </param>
         /// <returns> A new <see cref="SecurityInsights.SecurityInsightsEntityQueryData"/> instance for mocking. </returns>
-        public static SecurityInsightsEntityQueryData SecurityInsightsEntityQueryData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string kind = default, ETag? eTag = default)
+        public static SecurityInsightsEntityQueryData SecurityInsightsEntityQueryData(string kind = default, string name = default, ETag? eTag = default)
         {
-            return new UnknownSecurityInsightsEntityQuery(
-                id,
-                name,
-                resourceType,
-                systemData,
-                kind is null ? default : new EntityQueryKind(kind),
-                eTag,
-                default);
+            return new UnknownSecurityInsightsEntityQuery(kind is null ? default : new EntityQueryKind(kind), name, eTag, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> entity query ID. </param>
         /// <param name="eTag"> Etag of the azure resource. </param>
         /// <param name="dataSources"> List of the data sources that are required to run the query. </param>
         /// <param name="displayName"> The query display name. </param>
@@ -4741,30 +3950,19 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="outputEntityTypes"> List of the desired output types to be constructed from the result. </param>
         /// <param name="queryTemplate"> The template query string to be parsed and formatted. </param>
         /// <returns> A new <see cref="Models.ExpansionEntityQuery"/> instance for mocking. </returns>
-        public static ExpansionEntityQuery ExpansionEntityQuery(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ETag? eTag = default, IEnumerable<string> dataSources = default, string displayName = default, SecurityInsightsEntityType? inputEntityType = default, IEnumerable<string> inputFields = default, IEnumerable<SecurityInsightsEntityType> outputEntityTypes = default, string queryTemplate = default)
+        public static ExpansionEntityQuery ExpansionEntityQuery(string name = default, ETag? eTag = default, IEnumerable<string> dataSources = default, string displayName = default, SecurityInsightsEntityType? inputEntityType = default, IEnumerable<string> inputFields = default, IEnumerable<SecurityInsightsEntityType> outputEntityTypes = default, string queryTemplate = default)
         {
-            return new ExpansionEntityQuery(
-                id,
-                name,
-                resourceType,
-                systemData,
-                EntityQueryKind.Expansion,
-                eTag,
-                default,
-                dataSources is null && displayName is null && inputEntityType is null && inputFields is null && outputEntityTypes is null && queryTemplate is null ? default : new ExpansionEntityQueriesProperties(
-                    (dataSources ?? new ChangeTrackingList<string>()).ToList(),
-                    displayName,
-                    inputEntityType,
-                    (inputFields ?? new ChangeTrackingList<string>()).ToList(),
-                    (outputEntityTypes ?? new ChangeTrackingList<SecurityInsightsEntityType>()).ToList(),
-                    queryTemplate,
-                    default));
+            return new ExpansionEntityQuery(EntityQueryKind.Expansion, name, eTag, default, dataSources is null && displayName is null && inputEntityType is null && inputFields is null && outputEntityTypes is null && queryTemplate is null ? default : new ExpansionEntityQueriesProperties(
+                (dataSources ?? new ChangeTrackingList<string>()).ToList(),
+                displayName,
+                inputEntityType,
+                (inputFields ?? new ChangeTrackingList<string>()).ToList(),
+                (outputEntityTypes ?? new ChangeTrackingList<SecurityInsightsEntityType>()).ToList(),
+                queryTemplate,
+                default));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> entity query ID. </param>
         /// <param name="eTag"> Etag of the azure resource. </param>
         /// <param name="title"> The entity query title. </param>
         /// <param name="content"> The entity query content to display in timeline. </param>
@@ -4778,29 +3976,21 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="lastModifiedOn"> The last time the activity was updated. </param>
         /// <param name="query"> The Activity query to run on a given entity. </param>
         /// <returns> A new <see cref="Models.ActivityEntityQuery"/> instance for mocking. </returns>
-        public static ActivityEntityQuery ActivityEntityQuery(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ETag? eTag = default, string title = default, string content = default, string description = default, SecurityInsightsEntityType? inputEntityType = default, IEnumerable<IList<string>> requiredInputFieldsSets = default, IDictionary<string, IList<string>> entitiesFilter = default, string templateName = default, bool? isEnabled = default, DateTimeOffset? createdOn = default, DateTimeOffset? lastModifiedOn = default, string query = default)
+        public static ActivityEntityQuery ActivityEntityQuery(string name = default, ETag? eTag = default, string title = default, string content = default, string description = default, SecurityInsightsEntityType? inputEntityType = default, IEnumerable<IList<string>> requiredInputFieldsSets = default, IDictionary<string, IList<string>> entitiesFilter = default, string templateName = default, bool? isEnabled = default, DateTimeOffset? createdOn = default, DateTimeOffset? lastModifiedOn = default, string query = default)
         {
-            return new ActivityEntityQuery(
-                id,
-                name,
-                resourceType,
-                systemData,
-                EntityQueryKind.Activity,
-                eTag,
-                default,
-                title is null && content is null && description is null && query is null && inputEntityType is null && requiredInputFieldsSets is null && entitiesFilter is null && templateName is null && isEnabled is null && createdOn is null && lastModifiedOn is null ? default : new ActivityEntityQueriesProperties(
-                    title,
-                    content,
-                    description,
-                    query is null ? default : new ActivityEntityQueriesPropertiesQueryDefinitions(query, default),
-                    inputEntityType,
-                    (requiredInputFieldsSets ?? new ChangeTrackingList<IList<string>>()).ToList(),
-                    entitiesFilter ?? new ChangeTrackingDictionary<string, IList<string>>(),
-                    templateName,
-                    isEnabled,
-                    createdOn,
-                    lastModifiedOn,
-                    default));
+            return new ActivityEntityQuery(EntityQueryKind.Activity, name, eTag, default, title is null && content is null && description is null && query is null && inputEntityType is null && requiredInputFieldsSets is null && entitiesFilter is null && templateName is null && isEnabled is null && createdOn is null && lastModifiedOn is null ? default : new ActivityEntityQueriesProperties(
+                title,
+                content,
+                description,
+                query is null ? default : new ActivityEntityQueriesPropertiesQueryDefinitions(query, default),
+                inputEntityType,
+                (requiredInputFieldsSets ?? new ChangeTrackingList<IList<string>>()).ToList(),
+                entitiesFilter ?? new ChangeTrackingDictionary<string, IList<string>>(),
+                templateName,
+                isEnabled,
+                createdOn,
+                lastModifiedOn,
+                default));
         }
 
         /// <summary>
@@ -4890,27 +4080,15 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// Specific entity query template.
         /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.ActivityEntityQueryTemplate"/>.
         /// </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="kind"> The kind of the entity query template. </param>
+        /// <param name="name"> entity query template ID. </param>
         /// <returns> A new <see cref="SecurityInsights.SecurityInsightsEntityQueryTemplateData"/> instance for mocking. </returns>
-        public static SecurityInsightsEntityQueryTemplateData SecurityInsightsEntityQueryTemplateData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string kind = default)
+        public static SecurityInsightsEntityQueryTemplateData SecurityInsightsEntityQueryTemplateData(string kind = default, string name = default)
         {
-            return new UnknownSecurityInsightsEntityQueryTemplate(
-                id,
-                name,
-                resourceType,
-                systemData,
-                kind is null ? default : new EntityQueryTemplateKind(kind),
-                default);
+            return new UnknownSecurityInsightsEntityQueryTemplate(kind is null ? default : new EntityQueryTemplateKind(kind), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> entity query template ID. </param>
         /// <param name="title"> The entity query title. </param>
         /// <param name="content"> The entity query content to display in timeline. </param>
         /// <param name="description"> The entity query description. </param>
@@ -4920,25 +4098,18 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="requiredInputFieldsSets"> List of the fields of the source entity that are required to run the query. </param>
         /// <param name="entitiesFilter"> The query applied only to entities matching to all filters. </param>
         /// <returns> A new <see cref="Models.ActivityEntityQueryTemplate"/> instance for mocking. </returns>
-        public static ActivityEntityQueryTemplate ActivityEntityQueryTemplate(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string title = default, string content = default, string description = default, ActivityEntityQueryDefinition queryDefinitions = default, IEnumerable<DataTypeDefinitions> dataTypes = default, SecurityInsightsEntityType? inputEntityType = default, IEnumerable<IList<string>> requiredInputFieldsSets = default, IDictionary<string, IList<string>> entitiesFilter = default)
+        public static ActivityEntityQueryTemplate ActivityEntityQueryTemplate(string name = default, string title = default, string content = default, string description = default, ActivityEntityQueryDefinition queryDefinitions = default, IEnumerable<DataTypeDefinitions> dataTypes = default, SecurityInsightsEntityType? inputEntityType = default, IEnumerable<IList<string>> requiredInputFieldsSets = default, IDictionary<string, IList<string>> entitiesFilter = default)
         {
-            return new ActivityEntityQueryTemplate(
-                id,
-                name,
-                resourceType,
-                systemData,
-                EntityQueryTemplateKind.Activity,
-                default,
-                title is null && content is null && description is null && queryDefinitions is null && dataTypes is null && inputEntityType is null && requiredInputFieldsSets is null && entitiesFilter is null ? default : new ActivityEntityQueryTemplateProperties(
-                    title,
-                    content,
-                    description,
-                    queryDefinitions,
-                    (dataTypes ?? new ChangeTrackingList<DataTypeDefinitions>()).ToList(),
-                    inputEntityType,
-                    (requiredInputFieldsSets ?? new ChangeTrackingList<IList<string>>()).ToList(),
-                    entitiesFilter ?? new ChangeTrackingDictionary<string, IList<string>>(),
-                    default));
+            return new ActivityEntityQueryTemplate(EntityQueryTemplateKind.Activity, name, default, title is null && content is null && description is null && queryDefinitions is null && dataTypes is null && inputEntityType is null && requiredInputFieldsSets is null && entitiesFilter is null ? default : new ActivityEntityQueryTemplateProperties(
+                title,
+                content,
+                description,
+                queryDefinitions,
+                (dataTypes ?? new ChangeTrackingList<DataTypeDefinitions>()).ToList(),
+                inputEntityType,
+                (requiredInputFieldsSets ?? new ChangeTrackingList<IList<string>>()).ToList(),
+                entitiesFilter ?? new ChangeTrackingDictionary<string, IList<string>>(),
+                default));
         }
 
         /// <summary> The Activity query definitions. </summary>
@@ -4958,10 +4129,6 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             return new DataTypeDefinitions(dataType, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="ingestionMode"> Describes how to ingest the records in the file. </param>
         /// <param name="contentType"> The content type of this file. </param>
         /// <param name="createdOn"> The time the file was imported. </param>
@@ -4975,30 +4142,25 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="validRecordCount"> The number of records that have passed validation. </param>
         /// <param name="filesExpiresOn"> The time the files associated with this import are deleted from the storage account. </param>
         /// <param name="importExpiresOn"> The time the file import record is soft deleted from the database and history. </param>
+        /// <param name="name"> File import ID. </param>
         /// <returns> A new <see cref="SecurityInsights.SecurityInsightsFileImportData"/> instance for mocking. </returns>
-        public static SecurityInsightsFileImportData SecurityInsightsFileImportData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IngestionMode? ingestionMode = default, SecurityInsightsFileImportContentType? contentType = default, DateTimeOffset? createdOn = default, SecurityInsightsFileMetadata errorFile = default, IEnumerable<SecurityInsightsFileValidationError> errorsPreview = default, SecurityInsightsFileMetadata importFile = default, int? ingestedRecordCount = default, string source = default, SecurityInsightsFileImportState? state = default, int? totalRecordCount = default, int? validRecordCount = default, DateTimeOffset? filesExpiresOn = default, DateTimeOffset? importExpiresOn = default)
+        public static SecurityInsightsFileImportData SecurityInsightsFileImportData(IngestionMode? ingestionMode = default, SecurityInsightsFileImportContentType? contentType = default, DateTimeOffset? createdOn = default, SecurityInsightsFileMetadata errorFile = default, IEnumerable<SecurityInsightsFileValidationError> errorsPreview = default, SecurityInsightsFileMetadata importFile = default, int? ingestedRecordCount = default, string source = default, SecurityInsightsFileImportState? state = default, int? totalRecordCount = default, int? validRecordCount = default, DateTimeOffset? filesExpiresOn = default, DateTimeOffset? importExpiresOn = default, string name = default)
         {
-            return new SecurityInsightsFileImportData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                ingestionMode is null && contentType is null && createdOn is null && errorFile is null && errorsPreview is null && importFile is null && ingestedRecordCount is null && source is null && state is null && totalRecordCount is null && validRecordCount is null && filesExpiresOn is null && importExpiresOn is null ? default : new FileImportProperties(
-                    ingestionMode.GetValueOrDefault(),
-                    contentType.GetValueOrDefault(),
-                    createdOn,
-                    errorFile,
-                    (errorsPreview ?? new ChangeTrackingList<SecurityInsightsFileValidationError>()).ToList(),
-                    importFile,
-                    ingestedRecordCount,
-                    source,
-                    state,
-                    totalRecordCount,
-                    validRecordCount,
-                    filesExpiresOn,
-                    importExpiresOn,
-                    default),
-                default);
+            return new SecurityInsightsFileImportData(ingestionMode is null && contentType is null && createdOn is null && errorFile is null && errorsPreview is null && importFile is null && ingestedRecordCount is null && source is null && state is null && totalRecordCount is null && validRecordCount is null && filesExpiresOn is null && importExpiresOn is null ? default : new FileImportProperties(
+                ingestionMode.GetValueOrDefault(),
+                contentType.GetValueOrDefault(),
+                createdOn,
+                errorFile,
+                (errorsPreview ?? new ChangeTrackingList<SecurityInsightsFileValidationError>()).ToList(),
+                importFile,
+                ingestedRecordCount,
+                source,
+                state,
+                totalRecordCount,
+                validRecordCount,
+                filesExpiresOn,
+                importExpiresOn,
+                default), name, default);
         }
 
         /// <summary> Represents a file. </summary>
@@ -5030,10 +4192,6 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             return new SecurityInsightsFileValidationError(recordIndex, (errorMessages ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="displayName"> The display name of the hunt. </param>
         /// <param name="description"> The description of the hunt. </param>
         /// <param name="status"> The status of the hunt. </param>
@@ -5042,27 +4200,21 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="attackTechniques"> A list of a mitre attack techniques the hunt is associated with. </param>
         /// <param name="labels"> List of labels relevant to this hunt. </param>
         /// <param name="owner"> Describes a user that the hunt is assigned to. </param>
+        /// <param name="name"> The hunt id (GUID). </param>
         /// <param name="eTag"> Etag of the azure resource. </param>
         /// <returns> A new <see cref="SecurityInsights.SecurityInsightsHuntData"/> instance for mocking. </returns>
-        public static SecurityInsightsHuntData SecurityInsightsHuntData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string displayName = default, string description = default, SecurityInsightsContentStatus? status = default, HypothesisStatus? hypothesisStatus = default, IEnumerable<SecurityInsightsAttackTactic> attackTactics = default, IEnumerable<string> attackTechniques = default, IEnumerable<string> labels = default, SecurityInsightsHuntOwner owner = default, ETag? eTag = default)
+        public static SecurityInsightsHuntData SecurityInsightsHuntData(string displayName = default, string description = default, SecurityInsightsContentStatus? status = default, HypothesisStatus? hypothesisStatus = default, IEnumerable<SecurityInsightsAttackTactic> attackTactics = default, IEnumerable<string> attackTechniques = default, IEnumerable<string> labels = default, SecurityInsightsHuntOwner owner = default, string name = default, ETag? eTag = default)
         {
-            return new SecurityInsightsHuntData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                displayName is null && description is null && status is null && hypothesisStatus is null && attackTactics is null && attackTechniques is null && labels is null && owner is null ? default : new HuntProperties(
-                    displayName,
-                    description,
-                    status,
-                    hypothesisStatus,
-                    (attackTactics ?? new ChangeTrackingList<SecurityInsightsAttackTactic>()).ToList(),
-                    (attackTechniques ?? new ChangeTrackingList<string>()).ToList(),
-                    (labels ?? new ChangeTrackingList<string>()).ToList(),
-                    owner,
-                    default),
-                eTag,
-                default);
+            return new SecurityInsightsHuntData(displayName is null && description is null && status is null && hypothesisStatus is null && attackTactics is null && attackTechniques is null && labels is null && owner is null ? default : new HuntProperties(
+                displayName,
+                description,
+                status,
+                hypothesisStatus,
+                (attackTactics ?? new ChangeTrackingList<SecurityInsightsAttackTactic>()).ToList(),
+                (attackTechniques ?? new ChangeTrackingList<string>()).ToList(),
+                (labels ?? new ChangeTrackingList<string>()).ToList(),
+                owner,
+                default), name, eTag, default);
         }
 
         /// <summary> Describes a user that the hunt is assigned to. </summary>
@@ -5083,222 +4235,120 @@ namespace Azure.ResourceManager.SecurityInsights.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="message"> The message for the comment. </param>
+        /// <param name="name"> The hunt comment id (GUID). </param>
         /// <param name="eTag"> Etag of the azure resource. </param>
         /// <returns> A new <see cref="SecurityInsights.SecurityInsightsHuntCommentData"/> instance for mocking. </returns>
-        public static SecurityInsightsHuntCommentData SecurityInsightsHuntCommentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string message = default, ETag? eTag = default)
+        public static SecurityInsightsHuntCommentData SecurityInsightsHuntCommentData(string message = default, string name = default, ETag? eTag = default)
         {
-            return new SecurityInsightsHuntCommentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                message is null ? default : new HuntCommentProperties(message, default),
-                eTag,
-                default);
+            return new SecurityInsightsHuntCommentData(message is null ? default : new HuntCommentProperties(message, default), name, eTag, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="relatedResourceId"> The id of the related resource. </param>
         /// <param name="relatedResourceName"> The name of the related resource. </param>
         /// <param name="relationType"> The type of the hunt relation. </param>
         /// <param name="relatedResourceKind"> The resource that the relation is related to. </param>
         /// <param name="labels"> List of labels relevant to this hunt. </param>
+        /// <param name="name"> The hunt relation id (GUID). </param>
         /// <returns> A new <see cref="SecurityInsights.SecurityInsightsHuntRelationData"/> instance for mocking. </returns>
-        public static SecurityInsightsHuntRelationData SecurityInsightsHuntRelationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ResourceIdentifier relatedResourceId = default, string relatedResourceName = default, string relationType = default, string relatedResourceKind = default, IEnumerable<string> labels = default)
+        public static SecurityInsightsHuntRelationData SecurityInsightsHuntRelationData(ResourceIdentifier relatedResourceId = default, string relatedResourceName = default, string relationType = default, string relatedResourceKind = default, IEnumerable<string> labels = default, string name = default)
         {
-            return new SecurityInsightsHuntRelationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                relatedResourceId is null && relatedResourceName is null && relationType is null && relatedResourceKind is null && labels is null ? default : new HuntRelationProperties(
-                    relatedResourceId,
-                    relatedResourceName,
-                    relationType,
-                    relatedResourceKind,
-                    (labels ?? new ChangeTrackingList<string>()).ToList(),
-                    default),
-                default);
+            return new SecurityInsightsHuntRelationData(relatedResourceId is null && relatedResourceName is null && relationType is null && relatedResourceKind is null && labels is null ? default : new HuntRelationProperties(
+                relatedResourceId,
+                relatedResourceName,
+                relationType,
+                relatedResourceKind,
+                (labels ?? new ChangeTrackingList<string>()).ToList(),
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tenantId"> The tenantId of the Office365 with the consent. </param>
         /// <param name="consentId"> Help to easily cascade among the data layers. </param>
+        /// <param name="name"> consent ID. </param>
         /// <returns> A new <see cref="SecurityInsights.SecurityInsightsOfficeConsentData"/> instance for mocking. </returns>
-        public static SecurityInsightsOfficeConsentData SecurityInsightsOfficeConsentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, Guid? tenantId = default, string consentId = default)
+        public static SecurityInsightsOfficeConsentData SecurityInsightsOfficeConsentData(Guid? tenantId = default, string consentId = default, string name = default)
         {
-            return new SecurityInsightsOfficeConsentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tenantId is null && consentId is null ? default : new OfficeConsentProperties(tenantId, consentId, default),
-                default);
+            return new SecurityInsightsOfficeConsentData(tenantId is null && consentId is null ? default : new OfficeConsentProperties(tenantId, consentId, default), name, default);
         }
 
         /// <summary>
         /// The Setting.
         /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.EntityAnalytics"/>, <see cref="Models.SecurityInsightsEyesOn"/>, <see cref="Models.SecurityInsightsSettingAnomaliesKind"/>, and <see cref="Models.UebaSettings"/>.
         /// </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="kind"> Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type; e.g. ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this value. </param>
+        /// <param name="name"> The setting name. Supports - Anomalies, EyesOn, EntityAnalytics, Ueba. </param>
         /// <param name="eTag"> Etag of the azure resource. </param>
         /// <returns> A new <see cref="SecurityInsights.SecurityInsightsSettingData"/> instance for mocking. </returns>
-        public static SecurityInsightsSettingData SecurityInsightsSettingData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string kind = default, ETag? eTag = default)
+        public static SecurityInsightsSettingData SecurityInsightsSettingData(string kind = default, string name = default, ETag? eTag = default)
         {
-            return new UnknownSecurityInsightsSetting(
-                id,
-                name,
-                resourceType,
-                systemData,
-                kind is null ? default : new SettingKind(kind),
-                eTag,
-                default);
+            return new UnknownSecurityInsightsSetting(kind is null ? default : new SettingKind(kind), name, eTag, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> The setting name. Supports - Anomalies, EyesOn, EntityAnalytics, Ueba. </param>
         /// <param name="eTag"> Etag of the azure resource. </param>
         /// <param name="isEnabled"> Determines whether the setting is enable or disabled. </param>
         /// <returns> A new <see cref="Models.SecurityInsightsSettingAnomaliesKind"/> instance for mocking. </returns>
-        public static SecurityInsightsSettingAnomaliesKind SecurityInsightsSettingAnomaliesKind(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ETag? eTag = default, bool? isEnabled = default)
+        public static SecurityInsightsSettingAnomaliesKind SecurityInsightsSettingAnomaliesKind(string name = default, ETag? eTag = default, bool? isEnabled = default)
         {
-            return new SecurityInsightsSettingAnomaliesKind(
-                id,
-                name,
-                resourceType,
-                systemData,
-                SettingKind.Anomalies,
-                eTag,
-                default,
-                isEnabled is null ? default : new AnomaliesSettingsProperties(isEnabled, default));
+            return new SecurityInsightsSettingAnomaliesKind(SettingKind.Anomalies, name, eTag, default, isEnabled is null ? default : new AnomaliesSettingsProperties(isEnabled, default));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> The setting name. Supports - Anomalies, EyesOn, EntityAnalytics, Ueba. </param>
         /// <param name="eTag"> Etag of the azure resource. </param>
         /// <param name="isEnabled"> Determines whether the setting is enable or disabled. </param>
         /// <returns> A new <see cref="Models.SecurityInsightsEyesOn"/> instance for mocking. </returns>
-        public static SecurityInsightsEyesOn SecurityInsightsEyesOn(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ETag? eTag = default, bool? isEnabled = default)
+        public static SecurityInsightsEyesOn SecurityInsightsEyesOn(string name = default, ETag? eTag = default, bool? isEnabled = default)
         {
-            return new SecurityInsightsEyesOn(
-                id,
-                name,
-                resourceType,
-                systemData,
-                SettingKind.EyesOn,
-                eTag,
-                default,
-                isEnabled is null ? default : new EyesOnSettingsProperties(isEnabled, default));
+            return new SecurityInsightsEyesOn(SettingKind.EyesOn, name, eTag, default, isEnabled is null ? default : new EyesOnSettingsProperties(isEnabled, default));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> The setting name. Supports - Anomalies, EyesOn, EntityAnalytics, Ueba. </param>
         /// <param name="eTag"> Etag of the azure resource. </param>
         /// <param name="entityProviders"> The relevant entity providers that are synced. </param>
         /// <returns> A new <see cref="Models.EntityAnalytics"/> instance for mocking. </returns>
-        public static EntityAnalytics EntityAnalytics(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ETag? eTag = default, IEnumerable<EntityProvider> entityProviders = default)
+        public static EntityAnalytics EntityAnalytics(string name = default, ETag? eTag = default, IEnumerable<EntityProvider> entityProviders = default)
         {
-            return new EntityAnalytics(
-                id,
-                name,
-                resourceType,
-                systemData,
-                SettingKind.EntityAnalytics,
-                eTag,
-                default,
-                entityProviders is null ? default : new EntityAnalyticsProperties((entityProviders ?? new ChangeTrackingList<EntityProvider>()).ToList(), default));
+            return new EntityAnalytics(SettingKind.EntityAnalytics, name, eTag, default, entityProviders is null ? default : new EntityAnalyticsProperties((entityProviders ?? new ChangeTrackingList<EntityProvider>()).ToList(), default));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> The setting name. Supports - Anomalies, EyesOn, EntityAnalytics, Ueba. </param>
         /// <param name="eTag"> Etag of the azure resource. </param>
         /// <param name="dataSources"> The relevant data sources that enriched by ueba. </param>
         /// <returns> A new <see cref="Models.UebaSettings"/> instance for mocking. </returns>
-        public static UebaSettings UebaSettings(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ETag? eTag = default, IEnumerable<UebaDataSources> dataSources = default)
+        public static UebaSettings UebaSettings(string name = default, ETag? eTag = default, IEnumerable<UebaDataSources> dataSources = default)
         {
-            return new UebaSettings(
-                id,
-                name,
-                resourceType,
-                systemData,
-                SettingKind.Ueba,
-                eTag,
-                default,
-                dataSources is null ? default : new UebaProperties((dataSources ?? new ChangeTrackingList<UebaDataSources>()).ToList(), default));
+            return new UebaSettings(SettingKind.Ueba, name, eTag, default, dataSources is null ? default : new UebaProperties((dataSources ?? new ChangeTrackingList<UebaDataSources>()).ToList(), default));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="executeOn"> Gets or sets the ExecuteOn. </param>
         /// <param name="ruleId"> Gets or sets the RuleId. </param>
         /// <param name="triggeredAnalyticsRuleRunId"> Gets or sets the TriggeredAnalyticsRuleRunId. </param>
         /// <param name="provisioningState"> The triggered analytics rule run provisioning state. </param>
         /// <param name="ruleRunAdditionalData"> Dictionary of &lt;any&gt;. </param>
+        /// <param name="name"> the triggered rule id. </param>
         /// <param name="eTag"> Etag of the azure resource. </param>
         /// <returns> A new <see cref="SecurityInsights.TriggeredAnalyticsRuleRunData"/> instance for mocking. </returns>
-        public static TriggeredAnalyticsRuleRunData TriggeredAnalyticsRuleRunData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DateTimeOffset executeOn = default, string ruleId = default, string triggeredAnalyticsRuleRunId = default, TriggeredAnalyticsRuleRunProvisioningState provisioningState = default, IDictionary<string, BinaryData> ruleRunAdditionalData = default, ETag? eTag = default)
+        public static TriggeredAnalyticsRuleRunData TriggeredAnalyticsRuleRunData(DateTimeOffset executeOn = default, string ruleId = default, string triggeredAnalyticsRuleRunId = default, TriggeredAnalyticsRuleRunProvisioningState provisioningState = default, IDictionary<string, BinaryData> ruleRunAdditionalData = default, string name = default, ETag? eTag = default)
         {
-            return new TriggeredAnalyticsRuleRunData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                new TriggeredAnalyticsRuleRunProperties(
-                    executeOn,
-                    ruleId,
-                    triggeredAnalyticsRuleRunId,
-                    provisioningState,
-                    ruleRunAdditionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                    default),
-                eTag,
-                default);
+            return new TriggeredAnalyticsRuleRunData(new TriggeredAnalyticsRuleRunProperties(
+                executeOn,
+                ruleId,
+                triggeredAnalyticsRuleRunId,
+                provisioningState,
+                ruleRunAdditionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                default), name, eTag, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="targetResourceName"> The resource name of the workspace manager group targeted by the workspace manager assignment. </param>
         /// <param name="lastJobEndsOn"> The time the last job associated to this assignment ended at. </param>
         /// <param name="lastJobProvisioningState"> State of the last job associated to this assignment. </param>
         /// <param name="items"> List of resources included in this workspace manager assignment. </param>
+        /// <param name="name"> The name of the workspace manager assignment. </param>
         /// <param name="eTag"> Resource Etag. </param>
         /// <returns> A new <see cref="SecurityInsights.WorkspaceManagerAssignmentData"/> instance for mocking. </returns>
-        public static WorkspaceManagerAssignmentData WorkspaceManagerAssignmentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string targetResourceName = default, DateTimeOffset? lastJobEndsOn = default, JobProvisioningState? lastJobProvisioningState = default, IEnumerable<WorkspaceManagerAssignmentItem> items = default, ETag? eTag = default)
+        public static WorkspaceManagerAssignmentData WorkspaceManagerAssignmentData(string targetResourceName = default, DateTimeOffset? lastJobEndsOn = default, JobProvisioningState? lastJobProvisioningState = default, IEnumerable<WorkspaceManagerAssignmentItem> items = default, string name = default, ETag? eTag = default)
         {
-            return new WorkspaceManagerAssignmentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                targetResourceName is null && lastJobEndsOn is null && lastJobProvisioningState is null && items is null ? default : new WorkspaceManagerAssignmentProperties(targetResourceName, lastJobEndsOn, lastJobProvisioningState, (items ?? new ChangeTrackingList<WorkspaceManagerAssignmentItem>()).ToList(), default),
-                eTag,
-                default);
+            return new WorkspaceManagerAssignmentData(targetResourceName is null && lastJobEndsOn is null && lastJobProvisioningState is null && items is null ? default : new WorkspaceManagerAssignmentProperties(targetResourceName, lastJobEndsOn, lastJobProvisioningState, (items ?? new ChangeTrackingList<WorkspaceManagerAssignmentItem>()).ToList(), default), name, eTag, default);
         }
 
         /// <summary> An entity describing a content item. </summary>
@@ -5309,64 +4359,34 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             return new WorkspaceManagerAssignmentItem(resourceId, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="mode"> The current mode of the workspace manager configuration. </param>
+        /// <param name="name"> The name of the workspace manager configuration. </param>
         /// <param name="eTag"> Resource Etag. </param>
         /// <returns> A new <see cref="SecurityInsights.WorkspaceManagerConfigurationData"/> instance for mocking. </returns>
-        public static WorkspaceManagerConfigurationData WorkspaceManagerConfigurationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, WorkspaceManagerConfigurationMode? mode = default, ETag? eTag = default)
+        public static WorkspaceManagerConfigurationData WorkspaceManagerConfigurationData(WorkspaceManagerConfigurationMode? mode = default, string name = default, ETag? eTag = default)
         {
-            return new WorkspaceManagerConfigurationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                mode is null ? default : new WorkspaceManagerConfigurationProperties(mode.GetValueOrDefault(), default),
-                eTag,
-                default);
+            return new WorkspaceManagerConfigurationData(mode is null ? default : new WorkspaceManagerConfigurationProperties(mode.GetValueOrDefault(), default), name, eTag, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="description"> The description of the workspace manager group. </param>
         /// <param name="displayName"> The display name of the workspace manager group. </param>
         /// <param name="memberResourceNames"> The names of the workspace manager members participating in this group. </param>
+        /// <param name="name"> The name of the workspace manager group. </param>
         /// <param name="eTag"> Resource Etag. </param>
         /// <returns> A new <see cref="SecurityInsights.WorkspaceManagerGroupData"/> instance for mocking. </returns>
-        public static WorkspaceManagerGroupData WorkspaceManagerGroupData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default, string displayName = default, IEnumerable<string> memberResourceNames = default, ETag? eTag = default)
+        public static WorkspaceManagerGroupData WorkspaceManagerGroupData(string description = default, string displayName = default, IEnumerable<string> memberResourceNames = default, string name = default, ETag? eTag = default)
         {
-            return new WorkspaceManagerGroupData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                description is null && displayName is null && memberResourceNames is null ? default : new WorkspaceManagerGroupProperties(description, displayName, (memberResourceNames ?? new ChangeTrackingList<string>()).ToList(), default),
-                eTag,
-                default);
+            return new WorkspaceManagerGroupData(description is null && displayName is null && memberResourceNames is null ? default : new WorkspaceManagerGroupProperties(description, displayName, (memberResourceNames ?? new ChangeTrackingList<string>()).ToList(), default), name, eTag, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="targetWorkspaceResourceId"> Fully qualified resource ID of the target Sentinel workspace joining the given Sentinel workspace manager. </param>
         /// <param name="targetWorkspaceTenantId"> Tenant id of the target Sentinel workspace joining the given Sentinel workspace manager. </param>
+        /// <param name="name"> The name of the workspace manager member. </param>
         /// <param name="eTag"> Resource Etag. </param>
         /// <returns> A new <see cref="SecurityInsights.WorkspaceManagerMemberData"/> instance for mocking. </returns>
-        public static WorkspaceManagerMemberData WorkspaceManagerMemberData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ResourceIdentifier targetWorkspaceResourceId = default, string targetWorkspaceTenantId = default, ETag? eTag = default)
+        public static WorkspaceManagerMemberData WorkspaceManagerMemberData(ResourceIdentifier targetWorkspaceResourceId = default, string targetWorkspaceTenantId = default, string name = default, ETag? eTag = default)
         {
-            return new WorkspaceManagerMemberData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                targetWorkspaceResourceId is null && targetWorkspaceTenantId is null ? default : new WorkspaceManagerMemberProperties(targetWorkspaceResourceId, targetWorkspaceTenantId, default),
-                eTag,
-                default);
+            return new WorkspaceManagerMemberData(targetWorkspaceResourceId is null && targetWorkspaceTenantId is null ? default : new WorkspaceManagerMemberProperties(targetWorkspaceResourceId, targetWorkspaceTenantId, default), name, eTag, default);
         }
 
         /// <param name="executeOn"> Gets the ExecuteOn. </param>
@@ -5376,24 +4396,14 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             return new AnalyticsRuleRunTrigger(new AnalyticsRuleRunTriggerProperties(executeOn, default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="logicAppResourceId"> Logic App Resource Id, /subscriptions/{my-subscription}/resourceGroups/{my-resource-group}/providers/Microsoft.Logic/workflows/{my-workflow-id}. </param>
         /// <param name="workflowId"> The name of the logic app's workflow. </param>
+        /// <param name="name"> Action ID. </param>
         /// <param name="eTag"> Etag of the action. </param>
         /// <returns> A new <see cref="SecurityInsights.SecurityInsightsAlertRuleActionData"/> instance for mocking. </returns>
-        public static SecurityInsightsAlertRuleActionData SecurityInsightsAlertRuleActionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ResourceIdentifier logicAppResourceId = default, string workflowId = default, ETag? eTag = default)
+        public static SecurityInsightsAlertRuleActionData SecurityInsightsAlertRuleActionData(ResourceIdentifier logicAppResourceId = default, string workflowId = default, string name = default, ETag? eTag = default)
         {
-            return new SecurityInsightsAlertRuleActionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                logicAppResourceId is null && workflowId is null ? default : new ActionResponseProperties(logicAppResourceId, default, workflowId),
-                eTag,
-                default);
+            return new SecurityInsightsAlertRuleActionData(logicAppResourceId is null && workflowId is null ? default : new ActionResponseProperties(logicAppResourceId, default, workflowId), name, eTag, default);
         }
 
         /// <summary> The parameters required to execute an expand operation on the given bookmark. </summary>
@@ -5435,10 +4445,6 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             return new BookmarkConnectedEntity(targetEntityId, additionalData, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="contentId"> The content id of the package. </param>
         /// <param name="contentProductId"> Unique ID for the content. It should be generated based on the contentId, contentKind and the contentVersion of the package. </param>
         /// <param name="contentKind"> The package kind. </param>
@@ -5462,42 +4468,36 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="threatAnalysisTactics"> the tactics the resource covers. </param>
         /// <param name="threatAnalysisTechniques"> the techniques the resource covers, these have to be aligned with the tactics being used. </param>
         /// <param name="icon"> the icon identifier. this id can later be fetched from the content metadata. </param>
+        /// <param name="name"> package Id. </param>
         /// <param name="eTag"> Etag of the azure resource. </param>
         /// <returns> A new <see cref="SecurityInsights.SecurityInsightsPackageData"/> instance for mocking. </returns>
-        public static SecurityInsightsPackageData SecurityInsightsPackageData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string contentId = default, string contentProductId = default, SecurityInsightsMetadataPackageKind? contentKind = default, string contentSchemaVersion = default, SecurityInsightsMetadataFlag? isNew = default, SecurityInsightsMetadataFlag? isPreview = default, SecurityInsightsMetadataFlag? isFeatured = default, SecurityInsightsMetadataFlag? isDeprecated = default, string version = default, string displayName = default, string description = default, string publisherDisplayName = default, SecurityInsightsMetadataSource source = default, SecurityInsightsMetadataAuthor author = default, SecurityInsightsMetadataSupport support = default, SecurityInsightsMetadataDependencies dependencies = default, IEnumerable<string> providers = default, DateTimeOffset? firstPublishOn = default, DateTimeOffset? lastPublishOn = default, SecurityInsightsMetadataCategories categories = default, IEnumerable<string> threatAnalysisTactics = default, IEnumerable<string> threatAnalysisTechniques = default, string icon = default, ETag? eTag = default)
+        public static SecurityInsightsPackageData SecurityInsightsPackageData(string contentId = default, string contentProductId = default, SecurityInsightsMetadataPackageKind? contentKind = default, string contentSchemaVersion = default, SecurityInsightsMetadataFlag? isNew = default, SecurityInsightsMetadataFlag? isPreview = default, SecurityInsightsMetadataFlag? isFeatured = default, SecurityInsightsMetadataFlag? isDeprecated = default, string version = default, string displayName = default, string description = default, string publisherDisplayName = default, SecurityInsightsMetadataSource source = default, SecurityInsightsMetadataAuthor author = default, SecurityInsightsMetadataSupport support = default, SecurityInsightsMetadataDependencies dependencies = default, IEnumerable<string> providers = default, DateTimeOffset? firstPublishOn = default, DateTimeOffset? lastPublishOn = default, SecurityInsightsMetadataCategories categories = default, IEnumerable<string> threatAnalysisTactics = default, IEnumerable<string> threatAnalysisTechniques = default, string icon = default, string name = default, ETag? eTag = default)
         {
-            return new SecurityInsightsPackageData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                contentId is null && contentProductId is null && contentKind is null && contentSchemaVersion is null && isNew is null && isPreview is null && isFeatured is null && isDeprecated is null && version is null && displayName is null && description is null && publisherDisplayName is null && source is null && author is null && support is null && dependencies is null && providers is null && firstPublishOn is null && lastPublishOn is null && categories is null && threatAnalysisTactics is null && threatAnalysisTechniques is null && icon is null ? default : new PackageProperties(
-                    contentId,
-                    contentProductId,
-                    contentKind,
-                    contentSchemaVersion,
-                    isNew,
-                    isPreview,
-                    isFeatured,
-                    isDeprecated,
-                    version,
-                    displayName,
-                    description,
-                    publisherDisplayName,
-                    source,
-                    author,
-                    support,
-                    dependencies,
-                    (providers ?? new ChangeTrackingList<string>()).ToList(),
-                    firstPublishOn,
-                    lastPublishOn,
-                    categories,
-                    (threatAnalysisTactics ?? new ChangeTrackingList<string>()).ToList(),
-                    (threatAnalysisTechniques ?? new ChangeTrackingList<string>()).ToList(),
-                    icon,
-                    default),
-                eTag,
-                default);
+            return new SecurityInsightsPackageData(contentId is null && contentProductId is null && contentKind is null && contentSchemaVersion is null && isNew is null && isPreview is null && isFeatured is null && isDeprecated is null && version is null && displayName is null && description is null && publisherDisplayName is null && source is null && author is null && support is null && dependencies is null && providers is null && firstPublishOn is null && lastPublishOn is null && categories is null && threatAnalysisTactics is null && threatAnalysisTechniques is null && icon is null ? default : new PackageProperties(
+                contentId,
+                contentProductId,
+                contentKind,
+                contentSchemaVersion,
+                isNew,
+                isPreview,
+                isFeatured,
+                isDeprecated,
+                version,
+                displayName,
+                description,
+                publisherDisplayName,
+                source,
+                author,
+                support,
+                dependencies,
+                (providers ?? new ChangeTrackingList<string>()).ToList(),
+                firstPublishOn,
+                lastPublishOn,
+                categories,
+                (threatAnalysisTactics ?? new ChangeTrackingList<string>()).ToList(),
+                (threatAnalysisTechniques ?? new ChangeTrackingList<string>()).ToList(),
+                icon,
+                default), name, eTag, default);
         }
 
         /// <summary> The original source of the content item, where it comes from. </summary>
@@ -5565,10 +4565,6 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             return new SecurityInsightsMetadataCategories((domains ?? new ChangeTrackingList<string>()).ToList(), (verticals ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="contentId"> The content id of the package. </param>
         /// <param name="contentProductId"> Unique ID for the content. It should be generated based on the contentId, contentKind and the contentVersion of the package. </param>
         /// <param name="contentKind"> The package kind. </param>
@@ -5595,51 +4591,41 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="installedVersion"> The version of the installed package, null or absent means not installed. </param>
         /// <param name="metadataResourceId"> The metadata resource id. </param>
         /// <param name="packagedContent"> The json of the ARM template to deploy. Expandable. </param>
+        /// <param name="name"> package Id. </param>
         /// <param name="eTag"> Etag of the azure resource. </param>
         /// <returns> A new <see cref="SecurityInsights.SecurityInsightsProductPackageData"/> instance for mocking. </returns>
-        public static SecurityInsightsProductPackageData SecurityInsightsProductPackageData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string contentId = default, string contentProductId = default, SecurityInsightsMetadataPackageKind? contentKind = default, string contentSchemaVersion = default, SecurityInsightsMetadataFlag? isNew = default, SecurityInsightsMetadataFlag? isPreview = default, SecurityInsightsMetadataFlag? isFeatured = default, SecurityInsightsMetadataFlag? isDeprecated = default, string version = default, string displayName = default, string description = default, string publisherDisplayName = default, SecurityInsightsMetadataSource source = default, SecurityInsightsMetadataAuthor author = default, SecurityInsightsMetadataSupport support = default, SecurityInsightsMetadataDependencies dependencies = default, IEnumerable<string> providers = default, DateTimeOffset? firstPublishOn = default, DateTimeOffset? lastPublishOn = default, SecurityInsightsMetadataCategories categories = default, IEnumerable<string> threatAnalysisTactics = default, IEnumerable<string> threatAnalysisTechniques = default, string icon = default, string installedVersion = default, ResourceIdentifier metadataResourceId = default, BinaryData packagedContent = default, ETag? eTag = default)
+        public static SecurityInsightsProductPackageData SecurityInsightsProductPackageData(string contentId = default, string contentProductId = default, SecurityInsightsMetadataPackageKind? contentKind = default, string contentSchemaVersion = default, SecurityInsightsMetadataFlag? isNew = default, SecurityInsightsMetadataFlag? isPreview = default, SecurityInsightsMetadataFlag? isFeatured = default, SecurityInsightsMetadataFlag? isDeprecated = default, string version = default, string displayName = default, string description = default, string publisherDisplayName = default, SecurityInsightsMetadataSource source = default, SecurityInsightsMetadataAuthor author = default, SecurityInsightsMetadataSupport support = default, SecurityInsightsMetadataDependencies dependencies = default, IEnumerable<string> providers = default, DateTimeOffset? firstPublishOn = default, DateTimeOffset? lastPublishOn = default, SecurityInsightsMetadataCategories categories = default, IEnumerable<string> threatAnalysisTactics = default, IEnumerable<string> threatAnalysisTechniques = default, string icon = default, string installedVersion = default, ResourceIdentifier metadataResourceId = default, BinaryData packagedContent = default, string name = default, ETag? eTag = default)
         {
-            return new SecurityInsightsProductPackageData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                contentId is null && contentProductId is null && contentKind is null && contentSchemaVersion is null && isNew is null && isPreview is null && isFeatured is null && isDeprecated is null && version is null && displayName is null && description is null && publisherDisplayName is null && source is null && author is null && support is null && dependencies is null && providers is null && firstPublishOn is null && lastPublishOn is null && categories is null && threatAnalysisTactics is null && threatAnalysisTechniques is null && icon is null && installedVersion is null && metadataResourceId is null && packagedContent is null ? default : new ProductPackageProperties(
-                    contentId,
-                    contentProductId,
-                    contentKind,
-                    contentSchemaVersion,
-                    isNew,
-                    isPreview,
-                    isFeatured,
-                    isDeprecated,
-                    version,
-                    displayName,
-                    description,
-                    publisherDisplayName,
-                    source,
-                    author,
-                    support,
-                    dependencies,
-                    (providers ?? new ChangeTrackingList<string>()).ToList(),
-                    firstPublishOn,
-                    lastPublishOn,
-                    categories,
-                    (threatAnalysisTactics ?? new ChangeTrackingList<string>()).ToList(),
-                    (threatAnalysisTechniques ?? new ChangeTrackingList<string>()).ToList(),
-                    icon,
-                    installedVersion,
-                    metadataResourceId,
-                    packagedContent,
-                    default),
-                eTag,
-                default);
+            return new SecurityInsightsProductPackageData(contentId is null && contentProductId is null && contentKind is null && contentSchemaVersion is null && isNew is null && isPreview is null && isFeatured is null && isDeprecated is null && version is null && displayName is null && description is null && publisherDisplayName is null && source is null && author is null && support is null && dependencies is null && providers is null && firstPublishOn is null && lastPublishOn is null && categories is null && threatAnalysisTactics is null && threatAnalysisTechniques is null && icon is null && installedVersion is null && metadataResourceId is null && packagedContent is null ? default : new ProductPackageProperties(
+                contentId,
+                contentProductId,
+                contentKind,
+                contentSchemaVersion,
+                isNew,
+                isPreview,
+                isFeatured,
+                isDeprecated,
+                version,
+                displayName,
+                description,
+                publisherDisplayName,
+                source,
+                author,
+                support,
+                dependencies,
+                (providers ?? new ChangeTrackingList<string>()).ToList(),
+                firstPublishOn,
+                lastPublishOn,
+                categories,
+                (threatAnalysisTactics ?? new ChangeTrackingList<string>()).ToList(),
+                (threatAnalysisTechniques ?? new ChangeTrackingList<string>()).ToList(),
+                icon,
+                installedVersion,
+                metadataResourceId,
+                packagedContent,
+                default), name, eTag, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="contentId"> Static ID for the content.  Used to identify dependencies and content from solutions or community.  Hard-coded/static for out of the box content and solutions. Dynamic for user-created.  This is the resource name. </param>
         /// <param name="contentProductId"> Unique ID for the content. It should be generated based on the contentId of the package, contentId of the template, contentKind of the template and the contentVersion of the template. </param>
         /// <param name="packageVersion"> Version of the package.  Default and recommended format is numeric (e.g. 1, 1.0, 1.0.0, 1.0.0.0), following ARM metadata best practices.  Can also be any string, but then we cannot guarantee any version checks. </param>
@@ -5666,51 +4652,41 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="packageName"> the name of the package contains this template. </param>
         /// <param name="isDeprecated"> Flag indicates if this template is deprecated. </param>
         /// <param name="packagedContent"> The json of the ARM template to deploy. </param>
+        /// <param name="name"> template Id. </param>
         /// <param name="eTag"> Etag of the azure resource. </param>
         /// <returns> A new <see cref="SecurityInsights.SecurityInsightsProductTemplateData"/> instance for mocking. </returns>
-        public static SecurityInsightsProductTemplateData SecurityInsightsProductTemplateData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string contentId = default, string contentProductId = default, string packageVersion = default, string version = default, string displayName = default, SecurityInsightsKind? contentKind = default, SecurityInsightsMetadataSource source = default, SecurityInsightsMetadataAuthor author = default, SecurityInsightsMetadataSupport support = default, SecurityInsightsMetadataDependencies dependencies = default, SecurityInsightsMetadataCategories categories = default, IEnumerable<string> providers = default, DateTimeOffset? firstPublishOn = default, DateTimeOffset? lastPublishOn = default, string customVersion = default, string contentSchemaVersion = default, string icon = default, IEnumerable<string> threatAnalysisTactics = default, IEnumerable<string> threatAnalysisTechniques = default, IEnumerable<string> previewImages = default, IEnumerable<string> previewImagesDark = default, string packageId = default, SecurityInsightsMetadataPackageKind? packageKind = default, string packageName = default, SecurityInsightsMetadataFlag? isDeprecated = default, BinaryData packagedContent = default, ETag? eTag = default)
+        public static SecurityInsightsProductTemplateData SecurityInsightsProductTemplateData(string contentId = default, string contentProductId = default, string packageVersion = default, string version = default, string displayName = default, SecurityInsightsKind? contentKind = default, SecurityInsightsMetadataSource source = default, SecurityInsightsMetadataAuthor author = default, SecurityInsightsMetadataSupport support = default, SecurityInsightsMetadataDependencies dependencies = default, SecurityInsightsMetadataCategories categories = default, IEnumerable<string> providers = default, DateTimeOffset? firstPublishOn = default, DateTimeOffset? lastPublishOn = default, string customVersion = default, string contentSchemaVersion = default, string icon = default, IEnumerable<string> threatAnalysisTactics = default, IEnumerable<string> threatAnalysisTechniques = default, IEnumerable<string> previewImages = default, IEnumerable<string> previewImagesDark = default, string packageId = default, SecurityInsightsMetadataPackageKind? packageKind = default, string packageName = default, SecurityInsightsMetadataFlag? isDeprecated = default, BinaryData packagedContent = default, string name = default, ETag? eTag = default)
         {
-            return new SecurityInsightsProductTemplateData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                contentId is null && contentProductId is null && packageVersion is null && version is null && displayName is null && contentKind is null && source is null && author is null && support is null && dependencies is null && categories is null && providers is null && firstPublishOn is null && lastPublishOn is null && customVersion is null && contentSchemaVersion is null && icon is null && threatAnalysisTactics is null && threatAnalysisTechniques is null && previewImages is null && previewImagesDark is null && packageId is null && packageKind is null && packageName is null && isDeprecated is null && packagedContent is null ? default : new ProductTemplateProperties(
-                    contentId,
-                    contentProductId,
-                    packageVersion,
-                    version,
-                    displayName,
-                    contentKind,
-                    source,
-                    author,
-                    support,
-                    dependencies,
-                    categories,
-                    (providers ?? new ChangeTrackingList<string>()).ToList(),
-                    firstPublishOn,
-                    lastPublishOn,
-                    customVersion,
-                    contentSchemaVersion,
-                    icon,
-                    (threatAnalysisTactics ?? new ChangeTrackingList<string>()).ToList(),
-                    (threatAnalysisTechniques ?? new ChangeTrackingList<string>()).ToList(),
-                    (previewImages ?? new ChangeTrackingList<string>()).ToList(),
-                    (previewImagesDark ?? new ChangeTrackingList<string>()).ToList(),
-                    packageId,
-                    packageKind,
-                    packageName,
-                    isDeprecated,
-                    packagedContent,
-                    default),
-                eTag,
-                default);
+            return new SecurityInsightsProductTemplateData(contentId is null && contentProductId is null && packageVersion is null && version is null && displayName is null && contentKind is null && source is null && author is null && support is null && dependencies is null && categories is null && providers is null && firstPublishOn is null && lastPublishOn is null && customVersion is null && contentSchemaVersion is null && icon is null && threatAnalysisTactics is null && threatAnalysisTechniques is null && previewImages is null && previewImagesDark is null && packageId is null && packageKind is null && packageName is null && isDeprecated is null && packagedContent is null ? default : new ProductTemplateProperties(
+                contentId,
+                contentProductId,
+                packageVersion,
+                version,
+                displayName,
+                contentKind,
+                source,
+                author,
+                support,
+                dependencies,
+                categories,
+                (providers ?? new ChangeTrackingList<string>()).ToList(),
+                firstPublishOn,
+                lastPublishOn,
+                customVersion,
+                contentSchemaVersion,
+                icon,
+                (threatAnalysisTactics ?? new ChangeTrackingList<string>()).ToList(),
+                (threatAnalysisTechniques ?? new ChangeTrackingList<string>()).ToList(),
+                (previewImages ?? new ChangeTrackingList<string>()).ToList(),
+                (previewImagesDark ?? new ChangeTrackingList<string>()).ToList(),
+                packageId,
+                packageKind,
+                packageName,
+                isDeprecated,
+                packagedContent,
+                default), name, eTag, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="contentId"> Static ID for the content.  Used to identify dependencies and content from solutions or community.  Hard-coded/static for out of the box content and solutions. Dynamic for user-created.  This is the resource name. </param>
         /// <param name="contentProductId"> Unique ID for the content. It should be generated based on the contentId of the package, contentId of the template, contentKind of the template and the contentVersion of the template. </param>
         /// <param name="packageVersion"> Version of the package.  Default and recommended format is numeric (e.g. 1, 1.0, 1.0.0, 1.0.0.0), following ARM metadata best practices.  Can also be any string, but then we cannot guarantee any version checks. </param>
@@ -5738,46 +4714,40 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="isDeprecated"> Flag indicates if this template is deprecated. </param>
         /// <param name="mainTemplate"> The JSON of the ARM template to deploy active content. Expandable. </param>
         /// <param name="dependantTemplates"> Dependant templates. Expandable. </param>
+        /// <param name="name"> template Id. </param>
         /// <param name="eTag"> Etag of the azure resource. </param>
         /// <returns> A new <see cref="SecurityInsights.SecurityInsightsTemplateData"/> instance for mocking. </returns>
-        public static SecurityInsightsTemplateData SecurityInsightsTemplateData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string contentId = default, string contentProductId = default, string packageVersion = default, string version = default, string displayName = default, SecurityInsightsKind? contentKind = default, SecurityInsightsMetadataSource source = default, SecurityInsightsMetadataAuthor author = default, SecurityInsightsMetadataSupport support = default, SecurityInsightsMetadataDependencies dependencies = default, SecurityInsightsMetadataCategories categories = default, IEnumerable<string> providers = default, DateTimeOffset? firstPublishOn = default, DateTimeOffset? lastPublishOn = default, string customVersion = default, string contentSchemaVersion = default, string icon = default, IEnumerable<string> threatAnalysisTactics = default, IEnumerable<string> threatAnalysisTechniques = default, IEnumerable<string> previewImages = default, IEnumerable<string> previewImagesDark = default, string packageId = default, SecurityInsightsMetadataPackageKind? packageKind = default, string packageName = default, SecurityInsightsMetadataFlag? isDeprecated = default, BinaryData mainTemplate = default, IEnumerable<SecurityInsightsContentTemplateProperties> dependantTemplates = default, ETag? eTag = default)
+        public static SecurityInsightsTemplateData SecurityInsightsTemplateData(string contentId = default, string contentProductId = default, string packageVersion = default, string version = default, string displayName = default, SecurityInsightsKind? contentKind = default, SecurityInsightsMetadataSource source = default, SecurityInsightsMetadataAuthor author = default, SecurityInsightsMetadataSupport support = default, SecurityInsightsMetadataDependencies dependencies = default, SecurityInsightsMetadataCategories categories = default, IEnumerable<string> providers = default, DateTimeOffset? firstPublishOn = default, DateTimeOffset? lastPublishOn = default, string customVersion = default, string contentSchemaVersion = default, string icon = default, IEnumerable<string> threatAnalysisTactics = default, IEnumerable<string> threatAnalysisTechniques = default, IEnumerable<string> previewImages = default, IEnumerable<string> previewImagesDark = default, string packageId = default, SecurityInsightsMetadataPackageKind? packageKind = default, string packageName = default, SecurityInsightsMetadataFlag? isDeprecated = default, BinaryData mainTemplate = default, IEnumerable<SecurityInsightsContentTemplateProperties> dependantTemplates = default, string name = default, ETag? eTag = default)
         {
-            return new SecurityInsightsTemplateData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                contentId is null && contentProductId is null && packageVersion is null && version is null && displayName is null && contentKind is null && source is null && author is null && support is null && dependencies is null && categories is null && providers is null && firstPublishOn is null && lastPublishOn is null && customVersion is null && contentSchemaVersion is null && icon is null && threatAnalysisTactics is null && threatAnalysisTechniques is null && previewImages is null && previewImagesDark is null && packageId is null && packageKind is null && packageName is null && isDeprecated is null && mainTemplate is null && dependantTemplates is null ? default : new SecurityInsightsContentTemplateProperties(
-                    contentId,
-                    contentProductId,
-                    packageVersion,
-                    version,
-                    displayName,
-                    contentKind,
-                    source,
-                    author,
-                    support,
-                    dependencies,
-                    categories,
-                    (providers ?? new ChangeTrackingList<string>()).ToList(),
-                    firstPublishOn,
-                    lastPublishOn,
-                    customVersion,
-                    contentSchemaVersion,
-                    icon,
-                    (threatAnalysisTactics ?? new ChangeTrackingList<string>()).ToList(),
-                    (threatAnalysisTechniques ?? new ChangeTrackingList<string>()).ToList(),
-                    (previewImages ?? new ChangeTrackingList<string>()).ToList(),
-                    (previewImagesDark ?? new ChangeTrackingList<string>()).ToList(),
-                    packageId,
-                    packageKind,
-                    packageName,
-                    isDeprecated,
-                    mainTemplate,
-                    (dependantTemplates ?? new ChangeTrackingList<SecurityInsightsContentTemplateProperties>()).ToList(),
-                    default),
-                eTag,
-                default);
+            return new SecurityInsightsTemplateData(contentId is null && contentProductId is null && packageVersion is null && version is null && displayName is null && contentKind is null && source is null && author is null && support is null && dependencies is null && categories is null && providers is null && firstPublishOn is null && lastPublishOn is null && customVersion is null && contentSchemaVersion is null && icon is null && threatAnalysisTactics is null && threatAnalysisTechniques is null && previewImages is null && previewImagesDark is null && packageId is null && packageKind is null && packageName is null && isDeprecated is null && mainTemplate is null && dependantTemplates is null ? default : new SecurityInsightsContentTemplateProperties(
+                contentId,
+                contentProductId,
+                packageVersion,
+                version,
+                displayName,
+                contentKind,
+                source,
+                author,
+                support,
+                dependencies,
+                categories,
+                (providers ?? new ChangeTrackingList<string>()).ToList(),
+                firstPublishOn,
+                lastPublishOn,
+                customVersion,
+                contentSchemaVersion,
+                icon,
+                (threatAnalysisTactics ?? new ChangeTrackingList<string>()).ToList(),
+                (threatAnalysisTechniques ?? new ChangeTrackingList<string>()).ToList(),
+                (previewImages ?? new ChangeTrackingList<string>()).ToList(),
+                (previewImagesDark ?? new ChangeTrackingList<string>()).ToList(),
+                packageId,
+                packageKind,
+                packageName,
+                isDeprecated,
+                mainTemplate,
+                (dependantTemplates ?? new ChangeTrackingList<SecurityInsightsContentTemplateProperties>()).ToList(),
+                default), name, eTag, default);
         }
 
         /// <summary> Template property bag. </summary>
@@ -5849,10 +4819,6 @@ namespace Azure.ResourceManager.SecurityInsights.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="contentId"> Static ID for the content.  Used to identify dependencies and content from solutions or community.  Hard-coded/static for out of the box content and solutions. Can be optionally set for user created content to define dependencies.  If an active content item is made from a template, both will have the same contentId. </param>
         /// <param name="parentId"> Full parent resource ID of the content item the metadata is for.  This is the full resource ID including the scope (subscription and resource group). </param>
         /// <param name="version"> Version of the content.  Default and recommended format is numeric (e.g. 1, 1.0, 1.0.0, 1.0.0.0), following ARM template best practices.  Can also be any string, but then we cannot guarantee any version checks. </param>
@@ -5872,38 +4838,32 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="threatAnalysisTechniques"> the techniques the resource covers, these have to be aligned with the tactics being used. </param>
         /// <param name="previewImages"> preview image file names. These will be taken from the solution artifacts. </param>
         /// <param name="previewImagesDark"> preview image file names. These will be taken from the solution artifacts. used for dark theme support. </param>
+        /// <param name="name"> The Metadata name. </param>
         /// <param name="eTag"> Etag of the azure resource. </param>
         /// <returns> A new <see cref="SecurityInsights.SecurityInsightsMetadataData"/> instance for mocking. </returns>
-        public static SecurityInsightsMetadataData SecurityInsightsMetadataData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string contentId = default, string parentId = default, string version = default, string kind = default, SecurityInsightsMetadataSource source = default, SecurityInsightsMetadataAuthor author = default, SecurityInsightsMetadataSupport support = default, SecurityInsightsMetadataDependencies dependencies = default, SecurityInsightsMetadataCategories categories = default, IEnumerable<string> providers = default, DateTimeOffset? firstPublishOn = default, DateTimeOffset? lastPublishOn = default, string customVersion = default, string contentSchemaVersion = default, string icon = default, IEnumerable<string> threatAnalysisTactics = default, IEnumerable<string> threatAnalysisTechniques = default, IEnumerable<string> previewImages = default, IEnumerable<string> previewImagesDark = default, ETag? eTag = default)
+        public static SecurityInsightsMetadataData SecurityInsightsMetadataData(string contentId = default, string parentId = default, string version = default, string kind = default, SecurityInsightsMetadataSource source = default, SecurityInsightsMetadataAuthor author = default, SecurityInsightsMetadataSupport support = default, SecurityInsightsMetadataDependencies dependencies = default, SecurityInsightsMetadataCategories categories = default, IEnumerable<string> providers = default, DateTimeOffset? firstPublishOn = default, DateTimeOffset? lastPublishOn = default, string customVersion = default, string contentSchemaVersion = default, string icon = default, IEnumerable<string> threatAnalysisTactics = default, IEnumerable<string> threatAnalysisTechniques = default, IEnumerable<string> previewImages = default, IEnumerable<string> previewImagesDark = default, string name = default, ETag? eTag = default)
         {
-            return new SecurityInsightsMetadataData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                contentId is null && parentId is null && version is null && kind is null && source is null && author is null && support is null && dependencies is null && categories is null && providers is null && firstPublishOn is null && lastPublishOn is null && customVersion is null && contentSchemaVersion is null && icon is null && threatAnalysisTactics is null && threatAnalysisTechniques is null && previewImages is null && previewImagesDark is null ? default : new MetadataProperties(
-                    contentId,
-                    parentId,
-                    version,
-                    kind,
-                    source,
-                    author,
-                    support,
-                    dependencies,
-                    categories,
-                    (providers ?? new ChangeTrackingList<string>()).ToList(),
-                    firstPublishOn,
-                    lastPublishOn,
-                    customVersion,
-                    contentSchemaVersion,
-                    icon,
-                    (threatAnalysisTactics ?? new ChangeTrackingList<string>()).ToList(),
-                    (threatAnalysisTechniques ?? new ChangeTrackingList<string>()).ToList(),
-                    (previewImages ?? new ChangeTrackingList<string>()).ToList(),
-                    (previewImagesDark ?? new ChangeTrackingList<string>()).ToList(),
-                    default),
-                eTag,
-                default);
+            return new SecurityInsightsMetadataData(contentId is null && parentId is null && version is null && kind is null && source is null && author is null && support is null && dependencies is null && categories is null && providers is null && firstPublishOn is null && lastPublishOn is null && customVersion is null && contentSchemaVersion is null && icon is null && threatAnalysisTactics is null && threatAnalysisTechniques is null && previewImages is null && previewImagesDark is null ? default : new MetadataProperties(
+                contentId,
+                parentId,
+                version,
+                kind,
+                source,
+                author,
+                support,
+                dependencies,
+                categories,
+                (providers ?? new ChangeTrackingList<string>()).ToList(),
+                firstPublishOn,
+                lastPublishOn,
+                customVersion,
+                contentSchemaVersion,
+                icon,
+                (threatAnalysisTactics ?? new ChangeTrackingList<string>()).ToList(),
+                (threatAnalysisTechniques ?? new ChangeTrackingList<string>()).ToList(),
+                (previewImages ?? new ChangeTrackingList<string>()).ToList(),
+                (previewImagesDark ?? new ChangeTrackingList<string>()).ToList(),
+                default), name, eTag, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -5963,30 +4923,21 @@ namespace Azure.ResourceManager.SecurityInsights.Models
                     default));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <summary>
+        /// Threat intelligence information object.
+        /// Please note this is the base class. The derived classes available for instantiation are: <see cref="Models.SecurityInsightsThreatIntelligenceIndicatorData"/>.
+        /// </summary>
         /// <param name="kind"> Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type; e.g. ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this value. </param>
-        /// <param name="etag"> Etag of the azure resource. </param>
+        /// <param name="name"> Threat intelligence indicator name field. </param>
+        /// <param name="eTag"> Etag of the azure resource. </param>
         /// <returns> A new <see cref="SecurityInsights.SecurityInsightsThreatIntelligenceIndicatorBaseData"/> instance for mocking. </returns>
-        public static SecurityInsightsThreatIntelligenceIndicatorBaseData SecurityInsightsThreatIntelligenceIndicatorBaseData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string kind = default, ETag? etag = default)
+        public static SecurityInsightsThreatIntelligenceIndicatorBaseData SecurityInsightsThreatIntelligenceIndicatorBaseData(string kind = default, string name = default, ETag? eTag = default)
         {
-            return new SecurityInsightsThreatIntelligenceIndicatorBaseData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                kind is null ? default : new ThreatIntelligenceResourceInnerKind(kind),
-                etag,
-                default);
+            return new SecurityInsightsThreatIntelligenceIndicatorBaseData(kind is null ? default : new ThreatIntelligenceResourceInnerKind(kind), name, eTag, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="etag"> Etag of the azure resource. </param>
+        /// <param name="name"> Threat intelligence indicator name field. </param>
+        /// <param name="eTag"> Etag of the azure resource. </param>
         /// <param name="additionalData"> A bag of custom fields that should be part of the entity and will be presented to the user. </param>
         /// <param name="friendlyName"> The graph item display name which is a short humanly readable description of the graph item instance. This property is optional and might be system generated. </param>
         /// <param name="threatIntelligenceTags"> List of tags. </param>
@@ -6018,48 +4969,40 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="modified"> Modified by. </param>
         /// <param name="extensions"> Extensions map. </param>
         /// <returns> A new <see cref="Models.SecurityInsightsThreatIntelligenceIndicatorData"/> instance for mocking. </returns>
-        public static SecurityInsightsThreatIntelligenceIndicatorData SecurityInsightsThreatIntelligenceIndicatorData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ETag? etag = default, IReadOnlyDictionary<string, BinaryData> additionalData = default, string friendlyName = default, IEnumerable<string> threatIntelligenceTags = default, DateTimeOffset? lastUpdatedOn = default, string source = default, string displayName = default, string description = default, IEnumerable<string> indicatorTypes = default, string pattern = default, string patternType = default, string patternVersion = default, IEnumerable<ThreatIntelligenceKillChainPhase> killChainPhases = default, IEnumerable<ThreatIntelligenceParsedPattern> parsedPattern = default, string externalId = default, string createdByRef = default, bool? isDefanged = default, DateTimeOffset? externalLastUpdatedOn = default, IEnumerable<ThreatIntelligenceExternalReference> externalReferences = default, IEnumerable<ThreatIntelligenceGranularMarkingEntity> granularMarkings = default, IEnumerable<string> labels = default, bool? isRevoked = default, int? confidence = default, IEnumerable<string> objectMarkingRefs = default, string language = default, IEnumerable<string> threatTypes = default, DateTimeOffset? validFrom = default, DateTimeOffset? validUntil = default, DateTimeOffset? createdOn = default, string modified = default, IDictionary<string, BinaryData> extensions = default)
+        public static SecurityInsightsThreatIntelligenceIndicatorData SecurityInsightsThreatIntelligenceIndicatorData(string name = default, ETag? eTag = default, IReadOnlyDictionary<string, BinaryData> additionalData = default, string friendlyName = default, IEnumerable<string> threatIntelligenceTags = default, DateTimeOffset? lastUpdatedOn = default, string source = default, string displayName = default, string description = default, IEnumerable<string> indicatorTypes = default, string pattern = default, string patternType = default, string patternVersion = default, IEnumerable<ThreatIntelligenceKillChainPhase> killChainPhases = default, IEnumerable<ThreatIntelligenceParsedPattern> parsedPattern = default, string externalId = default, string createdByRef = default, bool? isDefanged = default, DateTimeOffset? externalLastUpdatedOn = default, IEnumerable<ThreatIntelligenceExternalReference> externalReferences = default, IEnumerable<ThreatIntelligenceGranularMarkingEntity> granularMarkings = default, IEnumerable<string> labels = default, bool? isRevoked = default, int? confidence = default, IEnumerable<string> objectMarkingRefs = default, string language = default, IEnumerable<string> threatTypes = default, DateTimeOffset? validFrom = default, DateTimeOffset? validUntil = default, DateTimeOffset? createdOn = default, string modified = default, IDictionary<string, BinaryData> extensions = default)
         {
-            return new SecurityInsightsThreatIntelligenceIndicatorData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                ThreatIntelligenceResourceInnerKind.Indicator,
-                etag,
+            return new SecurityInsightsThreatIntelligenceIndicatorData(ThreatIntelligenceResourceInnerKind.Indicator, name, eTag, default, additionalData is null && friendlyName is null && threatIntelligenceTags is null && lastUpdatedOn is null && source is null && displayName is null && description is null && indicatorTypes is null && pattern is null && patternType is null && patternVersion is null && killChainPhases is null && parsedPattern is null && externalId is null && createdByRef is null && isDefanged is null && externalLastUpdatedOn is null && externalReferences is null && granularMarkings is null && labels is null && isRevoked is null && confidence is null && objectMarkingRefs is null && language is null && threatTypes is null && validFrom is null && validUntil is null && createdOn is null && modified is null && extensions is null ? default : new ThreatIntelligenceIndicatorProperties(
+                additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                friendlyName,
                 default,
-                additionalData is null && friendlyName is null && threatIntelligenceTags is null && lastUpdatedOn is null && source is null && displayName is null && description is null && indicatorTypes is null && pattern is null && patternType is null && patternVersion is null && killChainPhases is null && parsedPattern is null && externalId is null && createdByRef is null && isDefanged is null && externalLastUpdatedOn is null && externalReferences is null && granularMarkings is null && labels is null && isRevoked is null && confidence is null && objectMarkingRefs is null && language is null && threatTypes is null && validFrom is null && validUntil is null && createdOn is null && modified is null && extensions is null ? default : new ThreatIntelligenceIndicatorProperties(
-                    additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                    friendlyName,
-                    default,
-                    (threatIntelligenceTags ?? new ChangeTrackingList<string>()).ToList(),
-                    lastUpdatedOn,
-                    source,
-                    displayName,
-                    description,
-                    (indicatorTypes ?? new ChangeTrackingList<string>()).ToList(),
-                    pattern,
-                    patternType,
-                    patternVersion,
-                    (killChainPhases ?? new ChangeTrackingList<ThreatIntelligenceKillChainPhase>()).ToList(),
-                    (parsedPattern ?? new ChangeTrackingList<ThreatIntelligenceParsedPattern>()).ToList(),
-                    externalId,
-                    createdByRef,
-                    isDefanged,
-                    externalLastUpdatedOn,
-                    (externalReferences ?? new ChangeTrackingList<ThreatIntelligenceExternalReference>()).ToList(),
-                    (granularMarkings ?? new ChangeTrackingList<ThreatIntelligenceGranularMarkingEntity>()).ToList(),
-                    (labels ?? new ChangeTrackingList<string>()).ToList(),
-                    isRevoked,
-                    confidence,
-                    (objectMarkingRefs ?? new ChangeTrackingList<string>()).ToList(),
-                    language,
-                    (threatTypes ?? new ChangeTrackingList<string>()).ToList(),
-                    validFrom,
-                    validUntil,
-                    createdOn,
-                    modified,
-                    extensions ?? new ChangeTrackingDictionary<string, BinaryData>()));
+                (threatIntelligenceTags ?? new ChangeTrackingList<string>()).ToList(),
+                lastUpdatedOn,
+                source,
+                displayName,
+                description,
+                (indicatorTypes ?? new ChangeTrackingList<string>()).ToList(),
+                pattern,
+                patternType,
+                patternVersion,
+                (killChainPhases ?? new ChangeTrackingList<ThreatIntelligenceKillChainPhase>()).ToList(),
+                (parsedPattern ?? new ChangeTrackingList<ThreatIntelligenceParsedPattern>()).ToList(),
+                externalId,
+                createdByRef,
+                isDefanged,
+                externalLastUpdatedOn,
+                (externalReferences ?? new ChangeTrackingList<ThreatIntelligenceExternalReference>()).ToList(),
+                (granularMarkings ?? new ChangeTrackingList<ThreatIntelligenceGranularMarkingEntity>()).ToList(),
+                (labels ?? new ChangeTrackingList<string>()).ToList(),
+                isRevoked,
+                confidence,
+                (objectMarkingRefs ?? new ChangeTrackingList<string>()).ToList(),
+                language,
+                (threatTypes ?? new ChangeTrackingList<string>()).ToList(),
+                validFrom,
+                validUntil,
+                createdOn,
+                modified,
+                extensions ?? new ChangeTrackingDictionary<string, BinaryData>()));
         }
 
         /// <summary> Describes threat kill chain phase entity. </summary>
@@ -6855,10 +5798,6 @@ namespace Azure.ResourceManager.SecurityInsights.Models
                 (techniques ?? new ChangeTrackingList<string>()).ToList());
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="recommendationTypeId"> Id of the recommendation type. </param>
         /// <param name="state"> State of the recommendation. </param>
         /// <param name="title"> Title of the recommendation. </param>
@@ -6869,29 +5808,23 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         /// <param name="suggestions"> List of suggestions to take for this recommendation. </param>
         /// <param name="resourceId"> Id of the resource this recommendation refers to. </param>
         /// <param name="additionalProperties"> Collection of additional properties for the recommendation. </param>
+        /// <param name="name"> Recommendation Id. </param>
         /// <param name="eTag"> Etag of the azure resource. </param>
         /// <returns> A new <see cref="SecurityInsights.SecurityInsightsRecommendationData"/> instance for mocking. </returns>
-        public static SecurityInsightsRecommendationData SecurityInsightsRecommendationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string recommendationTypeId = default, RecommendationState? state = default, string title = default, string description = default, DateTimeOffset? createdOn = default, DateTimeOffset? lastEvaluatedOn = default, DateTimeOffset? lastModifiedOn = default, IEnumerable<RecommendedSuggestion> suggestions = default, ResourceIdentifier resourceId = default, IDictionary<string, string> additionalProperties = default, ETag? eTag = default)
+        public static SecurityInsightsRecommendationData SecurityInsightsRecommendationData(string recommendationTypeId = default, RecommendationState? state = default, string title = default, string description = default, DateTimeOffset? createdOn = default, DateTimeOffset? lastEvaluatedOn = default, DateTimeOffset? lastModifiedOn = default, IEnumerable<RecommendedSuggestion> suggestions = default, ResourceIdentifier resourceId = default, IDictionary<string, string> additionalProperties = default, string name = default, ETag? eTag = default)
         {
-            return new SecurityInsightsRecommendationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                recommendationTypeId is null && state is null && title is null && description is null && createdOn is null && lastEvaluatedOn is null && lastModifiedOn is null && suggestions is null && resourceId is null && additionalProperties is null ? default : new RecommendationProperties(
-                    recommendationTypeId,
-                    state.GetValueOrDefault(),
-                    title,
-                    description,
-                    createdOn.GetValueOrDefault(),
-                    lastEvaluatedOn.GetValueOrDefault(),
-                    lastModifiedOn.GetValueOrDefault(),
-                    (suggestions ?? new ChangeTrackingList<RecommendedSuggestion>()).ToList(),
-                    resourceId,
-                    additionalProperties ?? new ChangeTrackingDictionary<string, string>(),
-                    default),
-                eTag,
-                default);
+            return new SecurityInsightsRecommendationData(recommendationTypeId is null && state is null && title is null && description is null && createdOn is null && lastEvaluatedOn is null && lastModifiedOn is null && suggestions is null && resourceId is null && additionalProperties is null ? default : new RecommendationProperties(
+                recommendationTypeId,
+                state.GetValueOrDefault(),
+                title,
+                description,
+                createdOn.GetValueOrDefault(),
+                lastEvaluatedOn.GetValueOrDefault(),
+                lastModifiedOn.GetValueOrDefault(),
+                (suggestions ?? new ChangeTrackingList<RecommendedSuggestion>()).ToList(),
+                resourceId,
+                additionalProperties ?? new ChangeTrackingDictionary<string, string>(),
+                default), name, eTag, default);
         }
 
         /// <summary> What suggestions should be taken to complete the recommendation. </summary>
@@ -6929,33 +5862,23 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             return new ReevaluateResult(lastEvaluatedOn, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="endsOn"> The time the job completed. </param>
         /// <param name="items"> List of items published by the job. </param>
         /// <param name="provisioningState"> State of the job. </param>
         /// <param name="startsOn"> The time the job started. </param>
         /// <param name="errorMessage"> Message to describe error, if an error exists. </param>
+        /// <param name="name"> The job name. </param>
         /// <param name="eTag"> Etag of the azure resource. </param>
         /// <returns> A new <see cref="SecurityInsights.WorkspaceManagerAssignmentJobData"/> instance for mocking. </returns>
-        public static WorkspaceManagerAssignmentJobData WorkspaceManagerAssignmentJobData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DateTimeOffset? endsOn = default, IEnumerable<SecurityInsightsContentJobItem> items = default, JobProvisioningState? provisioningState = default, DateTimeOffset? startsOn = default, string errorMessage = default, ETag? eTag = default)
+        public static WorkspaceManagerAssignmentJobData WorkspaceManagerAssignmentJobData(DateTimeOffset? endsOn = default, IEnumerable<SecurityInsightsContentJobItem> items = default, JobProvisioningState? provisioningState = default, DateTimeOffset? startsOn = default, string errorMessage = default, string name = default, ETag? eTag = default)
         {
-            return new WorkspaceManagerAssignmentJobData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                endsOn is null && items is null && provisioningState is null && startsOn is null && errorMessage is null ? default : new JobProperties(
-                    endsOn,
-                    (items ?? new ChangeTrackingList<SecurityInsightsContentJobItem>()).ToList(),
-                    provisioningState,
-                    startsOn,
-                    errorMessage,
-                    default),
-                eTag,
-                default);
+            return new WorkspaceManagerAssignmentJobData(endsOn is null && items is null && provisioningState is null && startsOn is null && errorMessage is null ? default : new JobProperties(
+                endsOn,
+                (items ?? new ChangeTrackingList<SecurityInsightsContentJobItem>()).ToList(),
+                provisioningState,
+                startsOn,
+                errorMessage,
+                default), name, eTag, default);
         }
 
         /// <summary> An entity describing the publish status of a content item. </summary>
@@ -6980,11 +5903,28 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             return new PublicationFailedError(memberResourceName, errorMessage, default);
         }
 
+        /// <summary>
+        /// Alert rule.
+        /// Please note this is the base class. The derived classes available for instantiation are: <see cref="Models.MLBehaviorAnalyticsAlertRule"/>, <see cref="Models.MicrosoftSecurityIncidentCreationAlertRule"/>, <see cref="Models.NrtAlertRule"/>, <see cref="Models.SecurityInsightsFusionAlertRule"/>, <see cref="Models.SecurityInsightsScheduledAlertRule"/>, and <see cref="Models.ThreatIntelligenceAlertRule"/>.
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Alert rule ID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="kind"></param>
+        /// <param name="etag"> Etag of the azure resource. </param>
+        /// <returns> A new <see cref="SecurityInsights.SecurityInsightsAlertRuleData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SecurityInsightsAlertRuleData SecurityInsightsAlertRuleData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, ETag? etag)
+        {
+            return new SecurityInsightsAlertRuleData(kind is null ? default : new AlertRuleKind(kind), name, etag, default);
+        }
+
         /// <summary> Action for alert rule. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Action ID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="etag"> Etag of the action. </param>
         /// <param name="logicAppResourceId"> Logic App Resource Id, /subscriptions/{my-subscription}/resourceGroups/{my-resource-group}/providers/Microsoft.Logic/workflows/{my-workflow-id}. </param>
         /// <param name="workflowId"> The name of the logic app's workflow. </param>
@@ -6992,14 +5932,7 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static SecurityInsightsAlertRuleActionData SecurityInsightsAlertRuleActionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ETag? etag, ResourceIdentifier logicAppResourceId, string workflowId)
         {
-            return new SecurityInsightsAlertRuleActionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                logicAppResourceId is null && workflowId is null ? default : new ActionResponseProperties(logicAppResourceId, default, workflowId),
-                etag,
-                default);
+            return new SecurityInsightsAlertRuleActionData(logicAppResourceId is null && workflowId is null ? default : new ActionResponseProperties(logicAppResourceId, default, workflowId), name, etag, default);
         }
 
         /// <summary> Action for alert rule. </summary>
@@ -7024,11 +5957,57 @@ namespace Azure.ResourceManager.SecurityInsights.Models
                 logicAppResourceId is null && triggerUri is null ? default : new ActionRequestProperties(logicAppResourceId, default, triggerUri));
         }
 
+        /// <summary>
+        /// Alert rule template.
+        /// Please note this is the base class. The derived classes available for instantiation are: <see cref="Models.MLBehaviorAnalyticsAlertRuleTemplate"/>, <see cref="Models.MicrosoftSecurityIncidentCreationAlertRuleTemplate"/>, <see cref="Models.NrtAlertRuleTemplate"/>, <see cref="Models.ScheduledAlertRuleTemplate"/>, <see cref="Models.SecurityInsightsFusionAlertRuleTemplate"/>, and <see cref="Models.ThreatIntelligenceAlertRuleTemplate"/>.
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Alert rule template ID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="kind"></param>
+        /// <returns> A new <see cref="SecurityInsights.SecurityInsightsAlertRuleTemplateData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SecurityInsightsAlertRuleTemplateData SecurityInsightsAlertRuleTemplateData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind)
+        {
+            return new SecurityInsightsAlertRuleTemplateData(kind is null ? default : new AlertRuleKind(kind), name, default);
+        }
+
+        /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Automation rule ID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="displayName"> The display name of the automation rule. </param>
+        /// <param name="order"> The order of execution of the automation rule. </param>
+        /// <param name="triggeringLogic"> Describes automation rule triggering logic. </param>
+        /// <param name="actions"> The actions to execute when the automation rule is triggered. </param>
+        /// <param name="lastModifiedOn"> The last time the automation rule was updated. </param>
+        /// <param name="createdOn"> The time the automation rule was created. </param>
+        /// <param name="lastModifiedBy"> Information on the client (user or application) that made some action. </param>
+        /// <param name="createdBy"> Information on the client (user or application) that made some action. </param>
+        /// <param name="etag"> Etag of the azure resource. </param>
+        /// <returns> A new <see cref="SecurityInsights.SecurityInsightsAutomationRuleData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SecurityInsightsAutomationRuleData SecurityInsightsAutomationRuleData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string displayName, int order, SecurityInsightsAutomationRuleTriggeringLogic triggeringLogic, IEnumerable<SecurityInsightsAutomationRuleAction> actions, DateTimeOffset? lastModifiedOn, DateTimeOffset? createdOn, SecurityInsightsClientInfo lastModifiedBy, SecurityInsightsClientInfo createdBy, ETag? etag)
+        {
+            return new SecurityInsightsAutomationRuleData(new AutomationRuleProperties(
+                displayName,
+                order,
+                triggeringLogic,
+                (actions ?? new ChangeTrackingList<SecurityInsightsAutomationRuleAction>()).ToList(),
+                lastModifiedOn,
+                createdOn,
+                lastModifiedBy,
+                createdBy,
+                default), name, etag, default);
+        }
+
         /// <summary> Represents a bookmark in Azure Security Insights. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Bookmark ID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="createdOn"> The time the bookmark was created. </param>
         /// <param name="createdBy"> Describes a user that created the bookmark. </param>
         /// <param name="displayName"> The display name of the bookmark. </param>
@@ -7047,38 +6026,48 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static SecurityInsightsBookmarkData SecurityInsightsBookmarkData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DateTimeOffset? createdOn, SecurityInsightsUserInfo createdBy, string displayName, IEnumerable<string> labels, string notes, string query, string queryResult, DateTimeOffset? updatedOn, SecurityInsightsUserInfo updatedBy, DateTimeOffset? eventOn, DateTimeOffset? queryStartOn, DateTimeOffset? queryEndOn, SecurityInsightsBookmarkIncidentInfo incidentInfo, ETag? etag)
         {
-            return new SecurityInsightsBookmarkData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                createdOn is null && createdBy is null && displayName is null && labels is null && notes is null && query is null && queryResult is null && updatedOn is null && updatedBy is null && eventOn is null && incidentInfo is null ? default : new BookmarkProperties(
-                    createdOn,
-                    createdBy,
-                    displayName,
-                    (labels ?? new ChangeTrackingList<string>()).ToList(),
-                    notes,
-                    query,
-                    queryResult,
-                    updatedOn,
-                    updatedBy,
-                    eventOn,
-                    default,
-                    default,
-                    incidentInfo,
-                    default,
-                    default,
-                    default,
-                    default),
-                etag,
-                default);
+            return new SecurityInsightsBookmarkData(createdOn is null && createdBy is null && displayName is null && labels is null && notes is null && query is null && queryResult is null && updatedOn is null && updatedBy is null && eventOn is null && incidentInfo is null ? default : new BookmarkProperties(
+                createdOn,
+                createdBy,
+                displayName,
+                (labels ?? new ChangeTrackingList<string>()).ToList(),
+                notes,
+                query,
+                queryResult,
+                updatedOn,
+                updatedBy,
+                eventOn,
+                default,
+                default,
+                incidentInfo,
+                default,
+                default,
+                default,
+                default), name, etag, default);
+        }
+
+        /// <summary>
+        /// Data connector
+        /// Please note this is the base class. The derived classes available for instantiation are: <see cref="Models.AwsS3DataConnector"/>, <see cref="Models.CodelessApiPollingDataConnector"/>, <see cref="Models.CodelessUiDataConnector"/>, <see cref="Models.Dynamics365DataConnector"/>, <see cref="Models.GcpDataConnector"/>, <see cref="Models.IoTDataConnector"/>, <see cref="Models.McasDataConnector"/>, <see cref="Models.MdatpDataConnector"/>, <see cref="Models.MicrosoftPurviewInformationProtectionDataConnector"/>, <see cref="Models.MstiDataConnector"/>, <see cref="Models.MtpDataConnector"/>, <see cref="Models.Office365ProjectDataConnector"/>, <see cref="Models.OfficeAtpDataConnector"/>, <see cref="Models.OfficeIrmDataConnector"/>, <see cref="Models.OfficePowerBIDataConnector"/>, <see cref="Models.PremiumMicrosoftDefenderForThreatIntelligence"/>, <see cref="Models.PurviewAuditDataConnector"/>, <see cref="Models.RestApiPollerDataConnector"/>, <see cref="Models.SecurityInsightsAadDataConnector"/>, <see cref="Models.SecurityInsightsAatpDataConnector"/>, <see cref="Models.SecurityInsightsAscDataConnector"/>, <see cref="Models.SecurityInsightsAwsCloudTrailDataConnector"/>, <see cref="Models.SecurityInsightsOfficeDataConnector"/>, <see cref="Models.SecurityInsightsTIDataConnector"/>, and <see cref="Models.ThreatIntelligenceTaxiiDataConnector"/>.
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Connector ID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="kind"></param>
+        /// <param name="etag"> Etag of the azure resource. </param>
+        /// <returns> A new <see cref="SecurityInsights.SecurityInsightsDataConnectorData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SecurityInsightsDataConnectorData SecurityInsightsDataConnectorData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, ETag? etag)
+        {
+            return new SecurityInsightsDataConnectorData(kind is null ? default : new DataConnectorKind(kind), name, etag, default);
         }
 
         /// <summary> Represents an incident in Azure Security Insights. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Incident ID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="additionalInfo"> Additional data on the incident. </param>
         /// <param name="classification"> The reason the incident was closed. </param>
         /// <param name="classificationComment"> Describes the reason the incident was closed. </param>
@@ -7101,41 +6090,34 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static SecurityInsightsIncidentData SecurityInsightsIncidentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SecurityInsightsIncidentAdditionalInfo additionalInfo, SecurityInsightsIncidentClassification? classification, string classificationComment, SecurityInsightsIncidentClassificationReason? classificationReason, DateTimeOffset? createdOn, string description, DateTimeOffset? firstActivityOn, Uri incidentUri, int? incidentNumber, IEnumerable<SecurityInsightsIncidentLabel> labels, DateTimeOffset? lastActivityOn, DateTimeOffset? lastModifiedOn, SecurityInsightsIncidentOwnerInfo owner, IEnumerable<ResourceIdentifier> relatedAnalyticRuleIds, SecurityInsightsIncidentSeverity? severity, SecurityInsightsIncidentStatus? status, string title, ETag? etag)
         {
-            return new SecurityInsightsIncidentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                title is null && description is null && severity is null && status is null && classification is null && classificationReason is null && classificationComment is null && owner is null && labels is null && firstActivityOn is null && lastActivityOn is null && lastModifiedOn is null && createdOn is null && incidentNumber is null && additionalInfo is null && relatedAnalyticRuleIds is null && incidentUri is null && createdOn is null && description is null ? default : new IncidentProperties(
-                    title,
-                    description,
-                    severity.GetValueOrDefault(),
-                    status.GetValueOrDefault(),
-                    classification,
-                    classificationReason,
-                    classificationComment,
-                    owner,
-                    (labels ?? new ChangeTrackingList<SecurityInsightsIncidentLabel>()).ToList(),
-                    firstActivityOn,
-                    lastActivityOn,
-                    lastModifiedOn,
+            return new SecurityInsightsIncidentData(title is null && description is null && severity is null && status is null && classification is null && classificationReason is null && classificationComment is null && owner is null && labels is null && firstActivityOn is null && lastActivityOn is null && lastModifiedOn is null && createdOn is null && incidentNumber is null && additionalInfo is null && relatedAnalyticRuleIds is null && incidentUri is null && createdOn is null && description is null ? default : new IncidentProperties(
+                title,
+                description,
+                severity.GetValueOrDefault(),
+                status.GetValueOrDefault(),
+                classification,
+                classificationReason,
+                classificationComment,
+                owner,
+                (labels ?? new ChangeTrackingList<SecurityInsightsIncidentLabel>()).ToList(),
+                firstActivityOn,
+                lastActivityOn,
+                lastModifiedOn,
+                createdOn,
+                incidentNumber,
+                additionalInfo,
+                (relatedAnalyticRuleIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
+                incidentUri,
+                default,
+                default,
+                createdOn is null && description is null ? default : new TeamInformation(
+                    default,
+                    default,
                     createdOn,
-                    incidentNumber,
-                    additionalInfo,
-                    (relatedAnalyticRuleIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
-                    incidentUri,
                     default,
-                    default,
-                    createdOn is null && description is null ? default : new TeamInformation(
-                        default,
-                        default,
-                        createdOn,
-                        default,
-                        description,
-                        default),
+                    description,
                     default),
-                etag,
-                default);
+                default), name, etag, default);
         }
 
         /// <summary> Incident additional data property bag. </summary>
@@ -7161,11 +6143,133 @@ namespace Azure.ResourceManager.SecurityInsights.Models
                 default);
         }
 
+        /// <summary> Represents a security alert entity. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> entity ID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="additionalData"> A bag of custom fields that should be part of the entity and will be presented to the user. </param>
+        /// <param name="friendlyName"> The graph item display name which is a short humanly readable description of the graph item instance. This property is optional and might be system generated. </param>
+        /// <param name="alertDisplayName"> The display name of the alert. </param>
+        /// <param name="alertType"> The type name of the alert. </param>
+        /// <param name="compromisedEntity"> Display name of the main entity being reported on. </param>
+        /// <param name="confidenceLevel"> The confidence level of this alert. </param>
+        /// <param name="confidenceReasons"> The confidence reasons. </param>
+        /// <param name="confidenceScore"> The confidence score of the alert. </param>
+        /// <param name="confidenceScoreStatus"> The confidence score calculation status, i.e. indicating if score calculation is pending for this alert, not applicable or final. </param>
+        /// <param name="description"> Alert description. </param>
+        /// <param name="endOn"></param>
+        /// <param name="intent"> Holds the alert intent stage(s) mapping for this alert. </param>
+        /// <param name="providerAlertId"> The identifier of the alert inside the product which generated the alert. </param>
+        /// <param name="processingEndOn"></param>
+        /// <param name="productComponentName"> The name of a component inside the product which generated the alert. </param>
+        /// <param name="productName"> The name of the product which published this alert. </param>
+        /// <param name="productVersion"> The version of the product generating the alert. </param>
+        /// <param name="remediationSteps"> Manual action items to take to remediate the alert. </param>
+        /// <param name="severity"> The severity of the alert. </param>
+        /// <param name="startOn"></param>
+        /// <param name="status"> The lifecycle status of the alert. </param>
+        /// <param name="systemAlertId"> Holds the product identifier of the alert for the product. </param>
+        /// <param name="tactics"> The tactics of the alert. </param>
+        /// <param name="alertGeneratedOn"> The time the alert was generated. </param>
+        /// <param name="vendorName"> The name of the vendor that raise the alert. </param>
+        /// <param name="alertLink"> The uri link of the alert. </param>
+        /// <param name="resourceIdentifiers"> The list of resource identifiers of the alert. </param>
+        /// <returns> A new <see cref="Models.SecurityInsightsAlert"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SecurityInsightsAlert SecurityInsightsAlert(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IReadOnlyDictionary<string, BinaryData> additionalData, string friendlyName, string alertDisplayName, string alertType, string compromisedEntity, SecurityInsightsAlertConfidenceLevel? confidenceLevel, IEnumerable<SecurityInsightsAlertConfidenceReason> confidenceReasons, double? confidenceScore, SecurityInsightsAlertConfidenceScoreStatus? confidenceScoreStatus, string description, DateTimeOffset? endOn, SecurityInsightsKillChainIntent? intent, string providerAlertId, DateTimeOffset? processingEndOn, string productComponentName, string productName, string productVersion, IEnumerable<string> remediationSteps, SecurityInsightsAlertSeverity? severity, DateTimeOffset? startOn, SecurityInsightsAlertStatus? status, string systemAlertId, IEnumerable<SecurityInsightsAttackTactic> tactics, DateTimeOffset? alertGeneratedOn, string vendorName, string alertLink, IEnumerable<BinaryData> resourceIdentifiers)
+        {
+            return new SecurityInsightsAlert(SecurityInsightsEntityKind.SecurityAlert, name, default, additionalData is null && friendlyName is null && alertDisplayName is null && alertType is null && compromisedEntity is null && confidenceLevel is null && confidenceReasons is null && confidenceScore is null && confidenceScoreStatus is null && description is null && intent is null && providerAlertId is null && productComponentName is null && productName is null && productVersion is null && remediationSteps is null && severity is null && status is null && systemAlertId is null && tactics is null && alertGeneratedOn is null && vendorName is null && alertLink is null && resourceIdentifiers is null ? default : new SecurityAlertProperties(
+                additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                friendlyName,
+                default,
+                alertDisplayName,
+                alertType,
+                compromisedEntity,
+                confidenceLevel,
+                (confidenceReasons ?? new ChangeTrackingList<SecurityInsightsAlertConfidenceReason>()).ToList(),
+                confidenceScore,
+                confidenceScoreStatus,
+                description,
+                default,
+                intent,
+                providerAlertId,
+                default,
+                productComponentName,
+                productName,
+                productVersion,
+                (remediationSteps ?? new ChangeTrackingList<string>()).ToList(),
+                severity,
+                default,
+                status,
+                systemAlertId,
+                (tactics ?? new ChangeTrackingList<SecurityInsightsAttackTactic>()).ToList(),
+                alertGeneratedOn,
+                vendorName,
+                alertLink,
+                (resourceIdentifiers ?? new ChangeTrackingList<BinaryData>()).ToList()));
+        }
+
+        /// <summary>
+        /// Specific entity.
+        /// Please note this is the base class. The derived classes available for instantiation are: <see cref="Models.NicEntity"/>, <see cref="Models.SecurityInsightsAccountEntity"/>, <see cref="Models.SecurityInsightsAlert"/>, <see cref="Models.SecurityInsightsAzureResourceEntity"/>, <see cref="Models.SecurityInsightsCloudApplicationEntity"/>, <see cref="Models.SecurityInsightsDnsEntity"/>, <see cref="Models.SecurityInsightsFileEntity"/>, <see cref="Models.SecurityInsightsFileHashEntity"/>, <see cref="Models.SecurityInsightsGroupEntity"/>, <see cref="Models.SecurityInsightsHostEntity"/>, <see cref="Models.SecurityInsightsHuntingBookmark"/>, <see cref="Models.SecurityInsightsIPEntity"/>, <see cref="Models.SecurityInsightsIotDeviceEntity"/>, <see cref="Models.SecurityInsightsMailClusterEntity"/>, <see cref="Models.SecurityInsightsMailMessageEntity"/>, <see cref="Models.SecurityInsightsMailboxEntity"/>, <see cref="Models.SecurityInsightsMalwareEntity"/>, <see cref="Models.SecurityInsightsProcessEntity"/>, <see cref="Models.SecurityInsightsRegistryKeyEntity"/>, <see cref="Models.SecurityInsightsRegistryValueEntity"/>, <see cref="Models.SecurityInsightsSubmissionMailEntity"/>, and <see cref="Models.SecurityInsightsUriEntity"/>.
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> entity ID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="kind"></param>
+        /// <returns> A new <see cref="Models.SecurityInsightsEntity"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SecurityInsightsEntity SecurityInsightsEntity(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind)
+        {
+            return new SecurityInsightsEntity(kind is null ? default : new SecurityInsightsEntityKind(kind), name, default);
+        }
+
+        /// <summary> Represents a Hunting bookmark entity. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> entity ID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="additionalData"> A bag of custom fields that should be part of the entity and will be presented to the user. </param>
+        /// <param name="friendlyName"> The graph item display name which is a short humanly readable description of the graph item instance. This property is optional and might be system generated. </param>
+        /// <param name="createdOn"> The time the bookmark was created. </param>
+        /// <param name="createdBy"> Describes a user that created the bookmark. </param>
+        /// <param name="displayName"> The display name of the bookmark. </param>
+        /// <param name="eventOn"> The time of the event. </param>
+        /// <param name="labels"> List of labels relevant to this bookmark. </param>
+        /// <param name="notes"> The notes of the bookmark. </param>
+        /// <param name="query"> The query of the bookmark. </param>
+        /// <param name="queryResult"> The query result of the bookmark. </param>
+        /// <param name="updatedOn"> The last time the bookmark was updated. </param>
+        /// <param name="updatedBy"> Describes a user that updated the bookmark. </param>
+        /// <param name="incidentInfo"> Describes an incident that relates to bookmark. </param>
+        /// <returns> A new <see cref="Models.SecurityInsightsHuntingBookmark"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SecurityInsightsHuntingBookmark SecurityInsightsHuntingBookmark(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IReadOnlyDictionary<string, BinaryData> additionalData, string friendlyName, DateTimeOffset? createdOn, SecurityInsightsUserInfo createdBy, string displayName, DateTimeOffset? eventOn, IEnumerable<string> labels, string notes, string query, string queryResult, DateTimeOffset? updatedOn, SecurityInsightsUserInfo updatedBy, SecurityInsightsBookmarkIncidentInfo incidentInfo)
+        {
+            return new SecurityInsightsHuntingBookmark(SecurityInsightsEntityKind.Bookmark, name, default, additionalData is null && friendlyName is null && createdOn is null && createdBy is null && displayName is null && eventOn is null && labels is null && notes is null && query is null && queryResult is null && updatedOn is null && updatedBy is null && incidentInfo is null ? default : new HuntingBookmarkProperties(
+                additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                friendlyName,
+                default,
+                createdOn,
+                createdBy,
+                displayName,
+                eventOn,
+                (labels ?? new ChangeTrackingList<string>()).ToList(),
+                notes,
+                query,
+                queryResult,
+                updatedOn,
+                updatedBy,
+                incidentInfo));
+        }
+
         /// <summary> Represents an incident comment. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Incident comment ID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="createdOn"> The time the comment was created. </param>
         /// <param name="lastModifiedOn"> The time the comment was updated. </param>
         /// <param name="message"> The comment message. </param>
@@ -7175,14 +6279,7 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static SecurityInsightsIncidentCommentData SecurityInsightsIncidentCommentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DateTimeOffset? createdOn, DateTimeOffset? lastModifiedOn, string message, SecurityInsightsClientInfo author, ETag? etag)
         {
-            return new SecurityInsightsIncidentCommentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                message is null && createdOn is null && lastModifiedOn is null && author is null ? default : new IncidentCommentProperties(message, createdOn, lastModifiedOn, author, default),
-                etag,
-                default);
+            return new SecurityInsightsIncidentCommentData(message is null && createdOn is null && lastModifiedOn is null && author is null ? default : new IncidentCommentProperties(message, createdOn, lastModifiedOn, author, default), name, etag, default);
         }
 
         /// <summary> Information of a specific aggregation in the incident related entities result. </summary>
@@ -7195,11 +6292,150 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             return new SecurityInsightsIncidentEntitiesMetadata(entityKind, count, default);
         }
 
+        /// <summary> Represents a relation between two resources. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Relation Name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="relatedResourceId"> The resource ID of the related resource. </param>
+        /// <param name="relatedResourceName"> The name of the related resource. </param>
+        /// <param name="relatedResourceType"> The resource type of the related resource. </param>
+        /// <param name="relatedResourceKind"> The resource kind of the related resource. </param>
+        /// <param name="etag"> Etag of the azure resource. </param>
+        /// <returns> A new <see cref="SecurityInsights.SecurityInsightsIncidentRelationData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SecurityInsightsIncidentRelationData SecurityInsightsIncidentRelationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ResourceIdentifier relatedResourceId, string relatedResourceName, ResourceType? relatedResourceType, string relatedResourceKind, ETag? etag)
+        {
+            return new SecurityInsightsIncidentRelationData(relatedResourceId is null && relatedResourceName is null && relatedResourceType is null && relatedResourceKind is null ? default : new RelationProperties(relatedResourceId, relatedResourceName, relatedResourceType, relatedResourceKind, default), name, etag, default);
+        }
+
+        /// <summary> Sentinel onboarding state. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The Sentinel onboarding state name. Supports - default. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="isCustomerManagedKeySet"> Flag that indicates the status of the CMK setting. </param>
+        /// <param name="etag"> Etag of the azure resource. </param>
+        /// <returns> A new <see cref="SecurityInsights.SecurityInsightsSentinelOnboardingStateData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SecurityInsightsSentinelOnboardingStateData SecurityInsightsSentinelOnboardingStateData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, bool? isCustomerManagedKeySet, ETag? etag)
+        {
+            return new SecurityInsightsSentinelOnboardingStateData(isCustomerManagedKeySet is null ? default : new SentinelOnboardingStateProperties(isCustomerManagedKeySet, default), name, etag, default);
+        }
+
+        /// <summary>
+        /// Security ML Analytics Setting
+        /// Please note this is the base class. The derived classes available for instantiation are: <see cref="Models.AnomalySecurityMLAnalyticsSettings"/>.
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Security ML Analytics Settings resource name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="kind"></param>
+        /// <param name="etag"> Etag of the azure resource. </param>
+        /// <returns> A new <see cref="SecurityInsights.SecurityMLAnalyticsSettingData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SecurityMLAnalyticsSettingData SecurityMLAnalyticsSettingData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, ETag? etag)
+        {
+            return new SecurityMLAnalyticsSettingData(kind is null ? default : new SecurityMlAnalyticsSettingsKind(kind), name, etag, default);
+        }
+
+        /// <summary>
+        /// Threat intelligence information object.
+        /// Please note this is the base class. The derived classes available for instantiation are: <see cref="Models.SecurityInsightsThreatIntelligenceIndicatorData"/>.
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Threat intelligence indicator name field. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="kind"></param>
+        /// <param name="etag"> Etag of the azure resource. </param>
+        /// <returns> A new <see cref="SecurityInsights.SecurityInsightsThreatIntelligenceIndicatorBaseData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SecurityInsightsThreatIntelligenceIndicatorBaseData SecurityInsightsThreatIntelligenceIndicatorBaseData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, ETag? etag)
+        {
+            return new SecurityInsightsThreatIntelligenceIndicatorBaseData(kind is null ? default : new ThreatIntelligenceResourceInnerKind(kind), name, etag, default);
+        }
+
+        /// <summary> Threat intelligence indicator entity. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Threat intelligence indicator name field. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="etag"> Etag of the azure resource. </param>
+        /// <param name="additionalData"> A bag of custom fields that should be part of the entity and will be presented to the user. </param>
+        /// <param name="friendlyName"> The graph item display name which is a short humanly readable description of the graph item instance. This property is optional and might be system generated. </param>
+        /// <param name="threatIntelligenceTags"> List of tags. </param>
+        /// <param name="lastUpdatedOn"> Last updated time in UTC. </param>
+        /// <param name="source"> Source of a threat intelligence entity. </param>
+        /// <param name="displayName"> Display name of a threat intelligence entity. </param>
+        /// <param name="description"> Description of a threat intelligence entity. </param>
+        /// <param name="indicatorTypes"> Indicator types of threat intelligence entities. </param>
+        /// <param name="pattern"> Pattern of a threat intelligence entity. </param>
+        /// <param name="patternType"> Pattern type of a threat intelligence entity. </param>
+        /// <param name="patternVersion"> Pattern version of a threat intelligence entity. </param>
+        /// <param name="killChainPhases"> Kill chain phases. </param>
+        /// <param name="parsedPattern"> Parsed patterns. </param>
+        /// <param name="externalId"> External ID of threat intelligence entity. </param>
+        /// <param name="createdByRef"> Created by reference of threat intelligence entity. </param>
+        /// <param name="isDefanged"> Is threat intelligence entity defanged. </param>
+        /// <param name="externalLastUpdatedOn"> External last updated time in UTC. </param>
+        /// <param name="externalReferences"> External References. </param>
+        /// <param name="granularMarkings"> Granular Markings. </param>
+        /// <param name="labels"> Labels  of threat intelligence entity. </param>
+        /// <param name="isRevoked"> Is threat intelligence entity revoked. </param>
+        /// <param name="confidence"> Confidence of threat intelligence entity. </param>
+        /// <param name="objectMarkingRefs"> Threat intelligence entity object marking references. </param>
+        /// <param name="language"> Language of threat intelligence entity. </param>
+        /// <param name="threatTypes"> Threat types. </param>
+        /// <param name="validFrom"> Valid from. </param>
+        /// <param name="validUntil"> Valid until. </param>
+        /// <param name="createdOn"> Created by. </param>
+        /// <param name="modified"> Modified by. </param>
+        /// <param name="extensions"> Extensions map. </param>
+        /// <returns> A new <see cref="Models.SecurityInsightsThreatIntelligenceIndicatorData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SecurityInsightsThreatIntelligenceIndicatorData SecurityInsightsThreatIntelligenceIndicatorData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ETag? etag, IReadOnlyDictionary<string, BinaryData> additionalData, string friendlyName, IEnumerable<string> threatIntelligenceTags, DateTimeOffset? lastUpdatedOn, string source, string displayName, string description, IEnumerable<string> indicatorTypes, string pattern, string patternType, string patternVersion, IEnumerable<ThreatIntelligenceKillChainPhase> killChainPhases, IEnumerable<ThreatIntelligenceParsedPattern> parsedPattern, string externalId, string createdByRef, bool? isDefanged, DateTimeOffset? externalLastUpdatedOn, IEnumerable<ThreatIntelligenceExternalReference> externalReferences, IEnumerable<ThreatIntelligenceGranularMarkingEntity> granularMarkings, IEnumerable<string> labels, bool? isRevoked, int? confidence, IEnumerable<string> objectMarkingRefs, string language, IEnumerable<string> threatTypes, DateTimeOffset? validFrom, DateTimeOffset? validUntil, DateTimeOffset? createdOn, string modified, IDictionary<string, BinaryData> extensions)
+        {
+            return new SecurityInsightsThreatIntelligenceIndicatorData(ThreatIntelligenceResourceInnerKind.Indicator, name, etag, default, additionalData is null && friendlyName is null && threatIntelligenceTags is null && lastUpdatedOn is null && source is null && displayName is null && description is null && indicatorTypes is null && pattern is null && patternType is null && patternVersion is null && killChainPhases is null && parsedPattern is null && externalId is null && createdByRef is null && isDefanged is null && externalLastUpdatedOn is null && externalReferences is null && granularMarkings is null && labels is null && isRevoked is null && confidence is null && objectMarkingRefs is null && language is null && threatTypes is null && validFrom is null && validUntil is null && createdOn is null && modified is null && extensions is null ? default : new ThreatIntelligenceIndicatorProperties(
+                additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                friendlyName,
+                default,
+                (threatIntelligenceTags ?? new ChangeTrackingList<string>()).ToList(),
+                lastUpdatedOn,
+                source,
+                displayName,
+                description,
+                (indicatorTypes ?? new ChangeTrackingList<string>()).ToList(),
+                pattern,
+                patternType,
+                patternVersion,
+                (killChainPhases ?? new ChangeTrackingList<ThreatIntelligenceKillChainPhase>()).ToList(),
+                (parsedPattern ?? new ChangeTrackingList<ThreatIntelligenceParsedPattern>()).ToList(),
+                externalId,
+                createdByRef,
+                isDefanged,
+                externalLastUpdatedOn,
+                (externalReferences ?? new ChangeTrackingList<ThreatIntelligenceExternalReference>()).ToList(),
+                (granularMarkings ?? new ChangeTrackingList<ThreatIntelligenceGranularMarkingEntity>()).ToList(),
+                (labels ?? new ChangeTrackingList<string>()).ToList(),
+                isRevoked,
+                confidence,
+                (objectMarkingRefs ?? new ChangeTrackingList<string>()).ToList(),
+                language,
+                (threatTypes ?? new ChangeTrackingList<string>()).ToList(),
+                validFrom,
+                validUntil,
+                createdOn,
+                modified,
+                extensions ?? new ChangeTrackingDictionary<string, BinaryData>()));
+        }
+
         /// <summary> Represents a Watchlist Item in Azure Security Insights. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The watchlist item id (GUID). </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="watchlistItemType"> The type of the watchlist item. </param>
         /// <param name="watchlistItemId"> The id (a Guid) of the watchlist item. </param>
         /// <param name="tenantId"> The tenantId to which the watchlist item belongs to. </param>
@@ -7215,32 +6451,25 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static SecurityInsightsWatchlistItemData SecurityInsightsWatchlistItemData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string watchlistItemType, string watchlistItemId, Guid? tenantId, bool? isDeleted, DateTimeOffset? createdOn, DateTimeOffset? updatedOn, SecurityInsightsUserInfo createdBy, SecurityInsightsUserInfo updatedBy, BinaryData itemsKeyValue, BinaryData entityMapping, ETag? etag)
         {
-            return new SecurityInsightsWatchlistItemData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                watchlistItemType is null && watchlistItemId is null && tenantId is null && isDeleted is null && createdOn is null && updatedOn is null && createdBy is null && updatedBy is null ? default : new WatchlistItemProperties(
-                    watchlistItemType,
-                    watchlistItemId,
-                    tenantId,
-                    isDeleted,
-                    createdOn,
-                    updatedOn,
-                    createdBy,
-                    updatedBy,
-                    default,
-                    default,
-                    default),
-                etag,
-                default);
+            return new SecurityInsightsWatchlistItemData(watchlistItemType is null && watchlistItemId is null && tenantId is null && isDeleted is null && createdOn is null && updatedOn is null && createdBy is null && updatedBy is null ? default : new WatchlistItemProperties(
+                watchlistItemType,
+                watchlistItemId,
+                tenantId,
+                isDeleted,
+                createdOn,
+                updatedOn,
+                createdBy,
+                updatedBy,
+                default,
+                default,
+                default), name, etag, default);
         }
 
         /// <summary> Represents Fusion alert rule. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Alert rule ID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="etag"> Etag of the azure resource. </param>
         /// <param name="alertRuleTemplateName"> The Name of the alert rule template used to create this rule. </param>
         /// <param name="description"> The description of the alert rule. </param>
@@ -7254,34 +6483,26 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static SecurityInsightsFusionAlertRule SecurityInsightsFusionAlertRule(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ETag? etag, string alertRuleTemplateName, string description, string displayName, bool? isEnabled, DateTimeOffset? lastModifiedOn, SecurityInsightsAlertSeverity? severity, IEnumerable<SecurityInsightsAttackTactic> tactics, IEnumerable<string> techniques)
         {
-            return new SecurityInsightsFusionAlertRule(
-                id,
-                name,
-                resourceType,
-                systemData,
-                AlertRuleKind.Fusion,
-                etag,
+            return new SecurityInsightsFusionAlertRule(AlertRuleKind.Fusion, name, etag, default, alertRuleTemplateName is null && description is null && displayName is null && isEnabled is null && lastModifiedOn is null && severity is null && tactics is null && techniques is null ? default : new FusionAlertRuleProperties(
+                alertRuleTemplateName,
+                description,
+                displayName,
+                isEnabled.GetValueOrDefault(),
                 default,
-                alertRuleTemplateName is null && description is null && displayName is null && isEnabled is null && lastModifiedOn is null && severity is null && tactics is null && techniques is null ? default : new FusionAlertRuleProperties(
-                    alertRuleTemplateName,
-                    description,
-                    displayName,
-                    isEnabled.GetValueOrDefault(),
-                    default,
-                    default,
-                    lastModifiedOn,
-                    severity,
-                    (tactics ?? new ChangeTrackingList<SecurityInsightsAttackTactic>()).ToList(),
-                    (techniques ?? new ChangeTrackingList<string>()).ToList(),
-                    default,
-                    default));
+                default,
+                lastModifiedOn,
+                severity,
+                (tactics ?? new ChangeTrackingList<SecurityInsightsAttackTactic>()).ToList(),
+                (techniques ?? new ChangeTrackingList<string>()).ToList(),
+                default,
+                default));
         }
 
         /// <summary> Represents Fusion alert rule template. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Alert rule template ID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="alertRulesCreatedByTemplateCount"> The number of alert rules that were created by this template. </param>
         /// <param name="createdOn"> The time that this alert rule template has been added. </param>
         /// <param name="lastUpdatedOn"> The time that this alert rule template was last updated. </param>
@@ -7296,34 +6517,94 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static SecurityInsightsFusionAlertRuleTemplate SecurityInsightsFusionAlertRuleTemplate(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, int? alertRulesCreatedByTemplateCount, DateTimeOffset? createdOn, DateTimeOffset? lastUpdatedOn, string description, string displayName, IEnumerable<AlertRuleTemplateDataSource> requiredDataConnectors, SecurityInsightsAlertRuleTemplateStatus? status, SecurityInsightsAlertSeverity? severity, IEnumerable<SecurityInsightsAttackTactic> tactics, IEnumerable<string> techniques)
         {
-            return new SecurityInsightsFusionAlertRuleTemplate(
-                id,
-                name,
-                resourceType,
-                systemData,
-                AlertRuleKind.Fusion,
+            return new SecurityInsightsFusionAlertRuleTemplate(AlertRuleKind.Fusion, name, default, alertRulesCreatedByTemplateCount is null && createdOn is null && lastUpdatedOn is null && description is null && displayName is null && requiredDataConnectors is null && status is null && severity is null && tactics is null && techniques is null ? default : new FusionAlertRuleTemplateProperties(
+                alertRulesCreatedByTemplateCount,
+                createdOn,
+                lastUpdatedOn,
+                description,
+                displayName,
+                (requiredDataConnectors ?? new ChangeTrackingList<AlertRuleTemplateDataSource>()).ToList(),
+                status,
+                severity,
+                (tactics ?? new ChangeTrackingList<SecurityInsightsAttackTactic>()).ToList(),
+                (techniques ?? new ChangeTrackingList<string>()).ToList(),
                 default,
-                alertRulesCreatedByTemplateCount is null && createdOn is null && lastUpdatedOn is null && description is null && displayName is null && requiredDataConnectors is null && status is null && severity is null && tactics is null && techniques is null ? default : new FusionAlertRuleTemplateProperties(
-                    alertRulesCreatedByTemplateCount,
-                    createdOn,
-                    lastUpdatedOn,
-                    description,
-                    displayName,
-                    (requiredDataConnectors ?? new ChangeTrackingList<AlertRuleTemplateDataSource>()).ToList(),
-                    status,
-                    severity,
-                    (tactics ?? new ChangeTrackingList<SecurityInsightsAttackTactic>()).ToList(),
-                    (techniques ?? new ChangeTrackingList<string>()).ToList(),
-                    default,
-                    default,
-                    default));
+                default,
+                default));
+        }
+
+        /// <summary> Represents MicrosoftSecurityIncidentCreation rule. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Alert rule ID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="etag"> Etag of the azure resource. </param>
+        /// <param name="displayNamesFilter"> the alerts' displayNames on which the cases will be generated. </param>
+        /// <param name="displayNamesExcludeFilter"> the alerts' displayNames on which the cases will not be generated. </param>
+        /// <param name="productFilter"> The alerts' productName on which the cases will be generated. </param>
+        /// <param name="severitiesFilter"> the alerts' severities on which the cases will be generated. </param>
+        /// <param name="alertRuleTemplateName"> The Name of the alert rule template used to create this rule. </param>
+        /// <param name="description"> The description of the alert rule. </param>
+        /// <param name="displayName"> The display name for alerts created by this alert rule. </param>
+        /// <param name="isEnabled"> Determines whether this alert rule is enabled or disabled. </param>
+        /// <param name="lastModifiedOn"> The last time that this alert has been modified. </param>
+        /// <returns> A new <see cref="Models.MicrosoftSecurityIncidentCreationAlertRule"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static MicrosoftSecurityIncidentCreationAlertRule MicrosoftSecurityIncidentCreationAlertRule(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ETag? etag, IEnumerable<string> displayNamesFilter, IEnumerable<string> displayNamesExcludeFilter, MicrosoftSecurityProductName? productFilter, IEnumerable<SecurityInsightsAlertSeverity> severitiesFilter, string alertRuleTemplateName, string description, string displayName, bool? isEnabled, DateTimeOffset? lastModifiedOn)
+        {
+            return new MicrosoftSecurityIncidentCreationAlertRule(AlertRuleKind.MicrosoftSecurityIncidentCreation, name, etag, default, displayNamesFilter is null && displayNamesExcludeFilter is null && productFilter is null && severitiesFilter is null && alertRuleTemplateName is null && description is null && displayName is null && isEnabled is null && lastModifiedOn is null ? default : new MicrosoftSecurityIncidentCreationAlertRuleProperties(
+                (displayNamesFilter ?? new ChangeTrackingList<string>()).ToList(),
+                (displayNamesExcludeFilter ?? new ChangeTrackingList<string>()).ToList(),
+                productFilter.GetValueOrDefault(),
+                (severitiesFilter ?? new ChangeTrackingList<SecurityInsightsAlertSeverity>()).ToList(),
+                default,
+                alertRuleTemplateName,
+                description,
+                displayName,
+                isEnabled.GetValueOrDefault(),
+                lastModifiedOn));
+        }
+
+        /// <summary> Represents MicrosoftSecurityIncidentCreation rule template. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Alert rule template ID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="alertRulesCreatedByTemplateCount"> The number of alert rules that were created by this template. </param>
+        /// <param name="createdOn"> The time that this alert rule template has been added. </param>
+        /// <param name="lastUpdatedOn"> The last time that this alert rule template has been updated. </param>
+        /// <param name="description"> The description of the alert rule template. </param>
+        /// <param name="displayName"> The display name for alert rule template. </param>
+        /// <param name="requiredDataConnectors"> The required data sources for this template. </param>
+        /// <param name="status"> The alert rule template status. </param>
+        /// <param name="displayNamesFilter"> the alerts' displayNames on which the cases will be generated. </param>
+        /// <param name="displayNamesExcludeFilter"> the alerts' displayNames on which the cases will not be generated. </param>
+        /// <param name="productFilter"> The alerts' productName on which the cases will be generated. </param>
+        /// <param name="severitiesFilter"> the alerts' severities on which the cases will be generated. </param>
+        /// <returns> A new <see cref="Models.MicrosoftSecurityIncidentCreationAlertRuleTemplate"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static MicrosoftSecurityIncidentCreationAlertRuleTemplate MicrosoftSecurityIncidentCreationAlertRuleTemplate(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, int? alertRulesCreatedByTemplateCount, DateTimeOffset? createdOn, DateTimeOffset? lastUpdatedOn, string description, string displayName, IEnumerable<AlertRuleTemplateDataSource> requiredDataConnectors, SecurityInsightsAlertRuleTemplateStatus? status, IEnumerable<string> displayNamesFilter, IEnumerable<string> displayNamesExcludeFilter, MicrosoftSecurityProductName? productFilter, IEnumerable<SecurityInsightsAlertSeverity> severitiesFilter)
+        {
+            return new MicrosoftSecurityIncidentCreationAlertRuleTemplate(AlertRuleKind.MicrosoftSecurityIncidentCreation, name, default, alertRulesCreatedByTemplateCount is null && lastUpdatedOn is null && createdOn is null && description is null && displayName is null && requiredDataConnectors is null && status is null && displayNamesFilter is null && displayNamesExcludeFilter is null && productFilter is null && severitiesFilter is null ? default : new MicrosoftSecurityIncidentCreationAlertRuleTemplateProperties(
+                alertRulesCreatedByTemplateCount,
+                lastUpdatedOn,
+                createdOn,
+                description,
+                displayName,
+                (requiredDataConnectors ?? new ChangeTrackingList<AlertRuleTemplateDataSource>()).ToList(),
+                status,
+                default,
+                (displayNamesFilter ?? new ChangeTrackingList<string>()).ToList(),
+                (displayNamesExcludeFilter ?? new ChangeTrackingList<string>()).ToList(),
+                productFilter,
+                (severitiesFilter ?? new ChangeTrackingList<SecurityInsightsAlertSeverity>()).ToList()));
         }
 
         /// <summary> Represents scheduled alert rule. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Alert rule ID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="etag"> Etag of the azure resource. </param>
         /// <param name="query"> The query that creates alerts for this rule. </param>
         /// <param name="queryFrequency"> The frequency (in ISO 8601 duration format) for this alert rule to run. </param>
@@ -7350,46 +6631,38 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static SecurityInsightsScheduledAlertRule SecurityInsightsScheduledAlertRule(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ETag? etag, string query, TimeSpan? queryFrequency, TimeSpan? queryPeriod, SecurityInsightsAlertSeverity? severity, SecurityInsightsAlertRuleTriggerOperator? triggerOperator, int? triggerThreshold, EventGroupingAggregationKind? eventGroupingAggregationKind, IDictionary<string, string> customDetails, IEnumerable<SecurityInsightsAlertRuleEntityMapping> entityMappings, SecurityInsightsAlertDetailsOverride alertDetailsOverride, string alertRuleTemplateName, string templateVersion, string description, string displayName, bool? isEnabled, DateTimeOffset? lastModifiedOn, TimeSpan? suppressionDuration, bool? isSuppressionEnabled, IEnumerable<SecurityInsightsAttackTactic> tactics, IEnumerable<string> techniques, SecurityInsightsIncidentConfiguration incidentConfiguration)
         {
-            return new SecurityInsightsScheduledAlertRule(
-                id,
-                name,
-                resourceType,
-                systemData,
-                AlertRuleKind.Scheduled,
-                etag,
+            return new SecurityInsightsScheduledAlertRule(AlertRuleKind.Scheduled, name, etag, default, query is null && queryFrequency is null && queryPeriod is null && severity is null && triggerOperator is null && triggerThreshold is null && eventGroupingAggregationKind is null && customDetails is null && entityMappings is null && alertDetailsOverride is null && alertRuleTemplateName is null && templateVersion is null && description is null && displayName is null && isEnabled is null && lastModifiedOn is null && suppressionDuration is null && isSuppressionEnabled is null && tactics is null && techniques is null && incidentConfiguration is null ? default : new ScheduledAlertRuleProperties(
+                query,
+                queryFrequency,
+                queryPeriod,
+                severity,
+                triggerOperator,
+                triggerThreshold,
+                eventGroupingAggregationKind is null ? default : new EventGroupingSettings(eventGroupingAggregationKind, default),
+                customDetails ?? new ChangeTrackingDictionary<string, string>(),
+                (entityMappings ?? new ChangeTrackingList<SecurityInsightsAlertRuleEntityMapping>()).ToList(),
+                alertDetailsOverride,
                 default,
-                query is null && queryFrequency is null && queryPeriod is null && severity is null && triggerOperator is null && triggerThreshold is null && eventGroupingAggregationKind is null && customDetails is null && entityMappings is null && alertDetailsOverride is null && alertRuleTemplateName is null && templateVersion is null && description is null && displayName is null && isEnabled is null && lastModifiedOn is null && suppressionDuration is null && isSuppressionEnabled is null && tactics is null && techniques is null && incidentConfiguration is null ? default : new ScheduledAlertRuleProperties(
-                    query,
-                    queryFrequency,
-                    queryPeriod,
-                    severity,
-                    triggerOperator,
-                    triggerThreshold,
-                    eventGroupingAggregationKind is null ? default : new EventGroupingSettings(eventGroupingAggregationKind, default),
-                    customDetails ?? new ChangeTrackingDictionary<string, string>(),
-                    (entityMappings ?? new ChangeTrackingList<SecurityInsightsAlertRuleEntityMapping>()).ToList(),
-                    alertDetailsOverride,
-                    default,
-                    default,
-                    alertRuleTemplateName,
-                    templateVersion,
-                    description,
-                    displayName,
-                    isEnabled.GetValueOrDefault(),
-                    lastModifiedOn,
-                    suppressionDuration.GetValueOrDefault(),
-                    isSuppressionEnabled.GetValueOrDefault(),
-                    (tactics ?? new ChangeTrackingList<SecurityInsightsAttackTactic>()).ToList(),
-                    (techniques ?? new ChangeTrackingList<string>()).ToList(),
-                    default,
-                    incidentConfiguration));
+                default,
+                alertRuleTemplateName,
+                templateVersion,
+                description,
+                displayName,
+                isEnabled.GetValueOrDefault(),
+                lastModifiedOn,
+                suppressionDuration.GetValueOrDefault(),
+                isSuppressionEnabled.GetValueOrDefault(),
+                (tactics ?? new ChangeTrackingList<SecurityInsightsAttackTactic>()).ToList(),
+                (techniques ?? new ChangeTrackingList<string>()).ToList(),
+                default,
+                incidentConfiguration));
         }
 
         /// <summary> Represents scheduled alert rule template. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Alert rule template ID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="alertRulesCreatedByTemplateCount"> The number of alert rules that were created by this template. </param>
         /// <param name="createdDateUTC"> The time that this alert rule template has been added. </param>
         /// <param name="lastUpdatedDateUTC"> The time that this alert rule template was last updated. </param>
@@ -7414,44 +6687,37 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static ScheduledAlertRuleTemplate ScheduledAlertRuleTemplate(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, int? alertRulesCreatedByTemplateCount, DateTimeOffset? createdDateUTC, DateTimeOffset? lastUpdatedDateUTC, string description, string displayName, IEnumerable<AlertRuleTemplateDataSource> requiredDataConnectors, SecurityInsightsAlertRuleTemplateStatus? status, string query, TimeSpan? queryFrequency, TimeSpan? queryPeriod, SecurityInsightsAlertSeverity? severity, SecurityInsightsAlertRuleTriggerOperator? triggerOperator, int? triggerThreshold, IEnumerable<SecurityInsightsAttackTactic> tactics, IEnumerable<string> techniques, string version, EventGroupingAggregationKind? eventGroupingAggregationKind, IDictionary<string, string> customDetails, IEnumerable<SecurityInsightsAlertRuleEntityMapping> entityMappings, SecurityInsightsAlertDetailsOverride alertDetailsOverride)
         {
-            return new ScheduledAlertRuleTemplate(
-                id,
-                name,
-                resourceType,
-                systemData,
-                AlertRuleKind.Scheduled,
+            return new ScheduledAlertRuleTemplate(AlertRuleKind.Scheduled, name, default, alertRulesCreatedByTemplateCount is null && createdDateUTC is null && lastUpdatedDateUTC is null && description is null && displayName is null && requiredDataConnectors is null && status is null && query is null && queryFrequency is null && queryPeriod is null && severity is null && triggerOperator is null && triggerThreshold is null && tactics is null && techniques is null && version is null && eventGroupingAggregationKind is null && customDetails is null && entityMappings is null && alertDetailsOverride is null ? default : new ScheduledAlertRuleTemplateProperties(
+                alertRulesCreatedByTemplateCount,
+                createdDateUTC,
+                lastUpdatedDateUTC,
+                description,
+                displayName,
+                (requiredDataConnectors ?? new ChangeTrackingList<AlertRuleTemplateDataSource>()).ToList(),
+                status,
+                query,
+                queryFrequency,
+                queryPeriod,
+                severity,
+                triggerOperator,
+                triggerThreshold,
+                (tactics ?? new ChangeTrackingList<SecurityInsightsAttackTactic>()).ToList(),
+                (techniques ?? new ChangeTrackingList<string>()).ToList(),
                 default,
-                alertRulesCreatedByTemplateCount is null && createdDateUTC is null && lastUpdatedDateUTC is null && description is null && displayName is null && requiredDataConnectors is null && status is null && query is null && queryFrequency is null && queryPeriod is null && severity is null && triggerOperator is null && triggerThreshold is null && tactics is null && techniques is null && version is null && eventGroupingAggregationKind is null && customDetails is null && entityMappings is null && alertDetailsOverride is null ? default : new ScheduledAlertRuleTemplateProperties(
-                    alertRulesCreatedByTemplateCount,
-                    createdDateUTC,
-                    lastUpdatedDateUTC,
-                    description,
-                    displayName,
-                    (requiredDataConnectors ?? new ChangeTrackingList<AlertRuleTemplateDataSource>()).ToList(),
-                    status,
-                    query,
-                    queryFrequency,
-                    queryPeriod,
-                    severity,
-                    triggerOperator,
-                    triggerThreshold,
-                    (tactics ?? new ChangeTrackingList<SecurityInsightsAttackTactic>()).ToList(),
-                    (techniques ?? new ChangeTrackingList<string>()).ToList(),
-                    default,
-                    version,
-                    eventGroupingAggregationKind is null ? default : new EventGroupingSettings(eventGroupingAggregationKind, default),
-                    customDetails ?? new ChangeTrackingDictionary<string, string>(),
-                    (entityMappings ?? new ChangeTrackingList<SecurityInsightsAlertRuleEntityMapping>()).ToList(),
-                    alertDetailsOverride,
-                    default,
-                    default));
+                version,
+                eventGroupingAggregationKind is null ? default : new EventGroupingSettings(eventGroupingAggregationKind, default),
+                customDetails ?? new ChangeTrackingDictionary<string, string>(),
+                (entityMappings ?? new ChangeTrackingList<SecurityInsightsAlertRuleEntityMapping>()).ToList(),
+                alertDetailsOverride,
+                default,
+                default));
         }
 
         /// <summary> Represents AADIP (Azure Active Directory Identity Protection) data connector. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Connector ID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="etag"> Etag of the azure resource. </param>
         /// <param name="tenantId"> The tenant id to connect to, and get the data from. </param>
         /// <param name="alertsState"> Describe whether this data type connection is enabled or not. </param>
@@ -7459,22 +6725,14 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static SecurityInsightsAadDataConnector SecurityInsightsAadDataConnector(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ETag? etag, Guid? tenantId, SecurityInsightsDataTypeConnectionState? alertsState)
         {
-            return new SecurityInsightsAadDataConnector(
-                id,
-                name,
-                resourceType,
-                systemData,
-                DataConnectorKind.AzureActiveDirectory,
-                etag,
-                default,
-                tenantId is null && alertsState is null ? default : new AadDataConnectorProperties(tenantId.GetValueOrDefault(), alertsState is null ? default : new SecurityInsightsAlertsDataTypeOfDataConnector(new DataConnectorDataTypeCommon(alertsState.GetValueOrDefault(), default), default), default));
+            return new SecurityInsightsAadDataConnector(DataConnectorKind.AzureActiveDirectory, name, etag, default, tenantId is null && alertsState is null ? default : new AadDataConnectorProperties(tenantId.GetValueOrDefault(), alertsState is null ? default : new SecurityInsightsAlertsDataTypeOfDataConnector(new DataConnectorDataTypeCommon(alertsState.GetValueOrDefault(), default), default), default));
         }
 
         /// <summary> Represents AATP (Azure Advanced Threat Protection) data connector. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Connector ID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="etag"> Etag of the azure resource. </param>
         /// <param name="tenantId"> The tenant id to connect to, and get the data from. </param>
         /// <param name="alertsState"> Describe whether this data type connection is enabled or not. </param>
@@ -7482,22 +6740,14 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static SecurityInsightsAatpDataConnector SecurityInsightsAatpDataConnector(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ETag? etag, Guid? tenantId, SecurityInsightsDataTypeConnectionState? alertsState)
         {
-            return new SecurityInsightsAatpDataConnector(
-                id,
-                name,
-                resourceType,
-                systemData,
-                DataConnectorKind.AzureAdvancedThreatProtection,
-                etag,
-                default,
-                tenantId is null && alertsState is null ? default : new AatpDataConnectorProperties(tenantId.GetValueOrDefault(), alertsState is null ? default : new SecurityInsightsAlertsDataTypeOfDataConnector(new DataConnectorDataTypeCommon(alertsState.GetValueOrDefault(), default), default), default));
+            return new SecurityInsightsAatpDataConnector(DataConnectorKind.AzureAdvancedThreatProtection, name, etag, default, tenantId is null && alertsState is null ? default : new AatpDataConnectorProperties(tenantId.GetValueOrDefault(), alertsState is null ? default : new SecurityInsightsAlertsDataTypeOfDataConnector(new DataConnectorDataTypeCommon(alertsState.GetValueOrDefault(), default), default), default));
         }
 
         /// <summary> Represents ASC (Azure Security Center) data connector. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Connector ID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="etag"> Etag of the azure resource. </param>
         /// <param name="alertsState"> Describe whether this data type connection is enabled or not. </param>
         /// <param name="subscriptionId"> The subscription id to connect to, and get the data from. </param>
@@ -7505,22 +6755,44 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static SecurityInsightsAscDataConnector SecurityInsightsAscDataConnector(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ETag? etag, SecurityInsightsDataTypeConnectionState? alertsState, string subscriptionId)
         {
-            return new SecurityInsightsAscDataConnector(
-                id,
-                name,
-                resourceType,
-                systemData,
-                DataConnectorKind.AzureSecurityCenter,
-                etag,
-                default,
-                alertsState is null && subscriptionId is null ? default : new AscDataConnectorProperties(alertsState is null ? default : new SecurityInsightsAlertsDataTypeOfDataConnector(new DataConnectorDataTypeCommon(alertsState.GetValueOrDefault(), default), default), default, subscriptionId));
+            return new SecurityInsightsAscDataConnector(DataConnectorKind.AzureSecurityCenter, name, etag, default, alertsState is null && subscriptionId is null ? default : new AscDataConnectorProperties(alertsState is null ? default : new SecurityInsightsAlertsDataTypeOfDataConnector(new DataConnectorDataTypeCommon(alertsState.GetValueOrDefault(), default), default), default, subscriptionId));
+        }
+
+        /// <summary> Represents Amazon Web Services CloudTrail data connector. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Connector ID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="etag"> Etag of the azure resource. </param>
+        /// <param name="awsRoleArn"> The Aws Role Arn (with CloudTrailReadOnly policy) that is used to access the Aws account. </param>
+        /// <param name="logsState"> Describe whether this data type connection is enabled or not. </param>
+        /// <returns> A new <see cref="Models.SecurityInsightsAwsCloudTrailDataConnector"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SecurityInsightsAwsCloudTrailDataConnector SecurityInsightsAwsCloudTrailDataConnector(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ETag? etag, string awsRoleArn, SecurityInsightsDataTypeConnectionState? logsState)
+        {
+            return new SecurityInsightsAwsCloudTrailDataConnector(DataConnectorKind.AmazonWebServicesCloudTrail, name, etag, default, awsRoleArn is null && logsState is null ? default : new AwsCloudTrailDataConnectorProperties(awsRoleArn, new AwsCloudTrailDataConnectorDataTypes(new AwsCloudTrailDataConnectorDataTypesLogs(logsState.GetValueOrDefault(), default), default), default));
+        }
+
+        /// <summary> Represents MCAS (Microsoft Cloud App Security) data connector. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Connector ID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="etag"> Etag of the azure resource. </param>
+        /// <param name="tenantId"> The tenant id to connect to, and get the data from. </param>
+        /// <param name="dataTypes"> The available data types for the connector. </param>
+        /// <returns> A new <see cref="Models.McasDataConnector"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static McasDataConnector McasDataConnector(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ETag? etag, Guid? tenantId, McasDataConnectorDataTypes dataTypes)
+        {
+            return new McasDataConnector(DataConnectorKind.MicrosoftCloudAppSecurity, name, etag, default, tenantId is null && dataTypes is null ? default : new McasDataConnectorProperties(tenantId.GetValueOrDefault(), default, dataTypes));
         }
 
         /// <summary> Represents MDATP (Microsoft Defender Advanced Threat Protection) data connector. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Connector ID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="etag"> Etag of the azure resource. </param>
         /// <param name="tenantId"> The tenant id to connect to, and get the data from. </param>
         /// <param name="alertsState"> Describe whether this data type connection is enabled or not. </param>
@@ -7528,22 +6800,268 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static MdatpDataConnector MdatpDataConnector(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ETag? etag, Guid? tenantId, SecurityInsightsDataTypeConnectionState? alertsState)
         {
-            return new MdatpDataConnector(
-                id,
-                name,
-                resourceType,
-                systemData,
-                DataConnectorKind.MicrosoftDefenderAdvancedThreatProtection,
-                etag,
+            return new MdatpDataConnector(DataConnectorKind.MicrosoftDefenderAdvancedThreatProtection, name, etag, default, tenantId is null && alertsState is null ? default : new MdatpDataConnectorProperties(tenantId.GetValueOrDefault(), alertsState is null ? default : new SecurityInsightsAlertsDataTypeOfDataConnector(new DataConnectorDataTypeCommon(alertsState.GetValueOrDefault(), default), default), default));
+        }
+
+        /// <summary> Represents threat intelligence data connector. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Connector ID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="etag"> Etag of the azure resource. </param>
+        /// <param name="tenantId"> The tenant id to connect to, and get the data from. </param>
+        /// <param name="tipLookbackOn"> The lookback period for the feed to be imported. </param>
+        /// <param name="indicatorsState"> Describe whether this data type connection is enabled or not. </param>
+        /// <returns> A new <see cref="Models.SecurityInsightsTIDataConnector"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SecurityInsightsTIDataConnector SecurityInsightsTIDataConnector(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ETag? etag, Guid? tenantId, DateTimeOffset? tipLookbackOn, SecurityInsightsDataTypeConnectionState? indicatorsState)
+        {
+            return new SecurityInsightsTIDataConnector(DataConnectorKind.ThreatIntelligence, name, etag, default, tenantId is null && tipLookbackOn is null && indicatorsState is null ? default : new TiDataConnectorProperties(tenantId.GetValueOrDefault(), default, tipLookbackOn, new TiDataConnectorDataTypes(new TiDataConnectorDataTypesIndicators(indicatorsState.GetValueOrDefault(), default), default)));
+        }
+
+        /// <summary> Represents office data connector. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Connector ID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="etag"> Etag of the azure resource. </param>
+        /// <param name="tenantId"> The tenant id to connect to, and get the data from. </param>
+        /// <param name="dataTypes"> The available data types for the connector. </param>
+        /// <returns> A new <see cref="Models.SecurityInsightsOfficeDataConnector"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SecurityInsightsOfficeDataConnector SecurityInsightsOfficeDataConnector(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ETag? etag, Guid? tenantId, SecurityInsightsOfficeDataConnectorDataTypes dataTypes)
+        {
+            return new SecurityInsightsOfficeDataConnector(DataConnectorKind.Office365, name, etag, default, tenantId is null && dataTypes is null ? default : new OfficeDataConnectorProperties(tenantId.GetValueOrDefault(), default, dataTypes));
+        }
+
+        /// <summary> Represents Anomaly Security ML Analytics Settings. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Security ML Analytics Settings resource name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="etag"> Etag of the azure resource. </param>
+        /// <param name="description"> The description of the SecurityMLAnalyticsSettings. </param>
+        /// <param name="displayName"> The display name for settings created by this SecurityMLAnalyticsSettings. </param>
+        /// <param name="isEnabled"> Determines whether this settings is enabled or disabled. </param>
+        /// <param name="lastModifiedOn"> The last time that this SecurityMLAnalyticsSettings has been modified. </param>
+        /// <param name="requiredDataConnectors"> The required data sources for this SecurityMLAnalyticsSettings. </param>
+        /// <param name="tactics"> The tactics of the SecurityMLAnalyticsSettings. </param>
+        /// <param name="techniques"> The techniques of the SecurityMLAnalyticsSettings. </param>
+        /// <param name="anomalyVersion"> The anomaly version of the AnomalySecurityMLAnalyticsSettings. </param>
+        /// <param name="customizableObservations"> The customizable observations of the AnomalySecurityMLAnalyticsSettings. </param>
+        /// <param name="frequency"> The frequency that this SecurityMLAnalyticsSettings will be run. </param>
+        /// <param name="settingsStatus"> The anomaly SecurityMLAnalyticsSettings status. </param>
+        /// <param name="isDefaultSettings"> Determines whether this anomaly security ml analytics settings is a default settings. </param>
+        /// <param name="anomalySettingsVersion"> The anomaly settings version of the Anomaly security ml analytics settings that dictates whether job version gets updated or not. </param>
+        /// <param name="settingsDefinitionId"> The anomaly settings definition Id. </param>
+        /// <returns> A new <see cref="Models.AnomalySecurityMLAnalyticsSettings"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AnomalySecurityMLAnalyticsSettings AnomalySecurityMLAnalyticsSettings(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ETag? etag, string description, string displayName, bool? isEnabled, DateTimeOffset? lastModifiedOn, IEnumerable<SecurityMLAnalyticsSettingsDataSource> requiredDataConnectors, IEnumerable<SecurityInsightsAttackTactic> tactics, IEnumerable<string> techniques, string anomalyVersion, BinaryData customizableObservations, TimeSpan? frequency, AnomalySecurityMLAnalyticsSettingsStatus? settingsStatus, bool? isDefaultSettings, int? anomalySettingsVersion, Guid? settingsDefinitionId)
+        {
+            return new AnomalySecurityMLAnalyticsSettings(SecurityMlAnalyticsSettingsKind.Anomaly, name, etag, default, description is null && displayName is null && isEnabled is null && lastModifiedOn is null && requiredDataConnectors is null && tactics is null && techniques is null && anomalyVersion is null && customizableObservations is null && frequency is null && settingsStatus is null && isDefaultSettings is null && anomalySettingsVersion is null && settingsDefinitionId is null ? default : new AnomalySecurityMlAnalyticsSettingsProperties(
+                description,
+                displayName,
+                isEnabled.GetValueOrDefault(),
+                lastModifiedOn,
+                (requiredDataConnectors ?? new ChangeTrackingList<SecurityMLAnalyticsSettingsDataSource>()).ToList(),
+                (tactics ?? new ChangeTrackingList<SecurityInsightsAttackTactic>()).ToList(),
+                (techniques ?? new ChangeTrackingList<string>()).ToList(),
+                anomalyVersion,
+                customizableObservations,
+                frequency.GetValueOrDefault(),
+                settingsStatus.GetValueOrDefault(),
+                isDefaultSettings.GetValueOrDefault(),
+                anomalySettingsVersion,
+                settingsDefinitionId,
+                default));
+        }
+
+        /// <summary> Represents an account entity. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> entity ID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="additionalData"> A bag of custom fields that should be part of the entity and will be presented to the user. </param>
+        /// <param name="friendlyName"> The graph item display name which is a short humanly readable description of the graph item instance. This property is optional and might be system generated. </param>
+        /// <param name="aadTenantId"> The Azure Active Directory tenant id. </param>
+        /// <param name="aadUserId"> The Azure Active Directory user id. </param>
+        /// <param name="accountName"> The name of the account. This field should hold only the name without any domain added to it, i.e. administrator. </param>
+        /// <param name="displayName"> The display name of the account. </param>
+        /// <param name="hostEntityId"> The Host entity id that contains the account in case it is a local account (not domain joined). </param>
+        /// <param name="isDomainJoined"> Determines whether this is a domain account. </param>
+        /// <param name="ntDomain"> The NetBIOS domain name as it appears in the alert format domain/username. Examples: NT AUTHORITY. </param>
+        /// <param name="objectGuid"> The objectGUID attribute is a single-value attribute that is the unique identifier for the object, assigned by active directory. </param>
+        /// <param name="puid"> The Azure Active Directory Passport User ID. </param>
+        /// <param name="sid"> The account security identifier, e.g. S-1-5-18. </param>
+        /// <param name="upnSuffix"> The user principal name suffix for the account, in some cases it is also the domain name. Examples: contoso.com. </param>
+        /// <param name="dnsDomain"> The fully qualified domain DNS name. </param>
+        /// <returns> A new <see cref="Models.SecurityInsightsAccountEntity"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SecurityInsightsAccountEntity SecurityInsightsAccountEntity(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IReadOnlyDictionary<string, BinaryData> additionalData, string friendlyName, string aadTenantId, string aadUserId, string accountName, string displayName, string hostEntityId, bool? isDomainJoined, string ntDomain, Guid? objectGuid, string puid, string sid, string upnSuffix, string dnsDomain)
+        {
+            return new SecurityInsightsAccountEntity(SecurityInsightsEntityKind.Account, name, default, additionalData is null && friendlyName is null && aadTenantId is null && aadUserId is null && accountName is null && displayName is null && hostEntityId is null && isDomainJoined is null && ntDomain is null && objectGuid is null && puid is null && sid is null && upnSuffix is null && dnsDomain is null ? default : new AccountEntityProperties(
+                additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                friendlyName,
                 default,
-                tenantId is null && alertsState is null ? default : new MdatpDataConnectorProperties(tenantId.GetValueOrDefault(), alertsState is null ? default : new SecurityInsightsAlertsDataTypeOfDataConnector(new DataConnectorDataTypeCommon(alertsState.GetValueOrDefault(), default), default), default));
+                aadTenantId,
+                aadUserId,
+                accountName,
+                displayName,
+                hostEntityId,
+                isDomainJoined,
+                ntDomain,
+                objectGuid,
+                puid,
+                sid,
+                upnSuffix,
+                dnsDomain));
+        }
+
+        /// <summary> Represents an azure resource entity. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> entity ID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="additionalData"> A bag of custom fields that should be part of the entity and will be presented to the user. </param>
+        /// <param name="friendlyName"> The graph item display name which is a short humanly readable description of the graph item instance. This property is optional and might be system generated. </param>
+        /// <param name="resourceId"> The azure resource id of the resource. </param>
+        /// <param name="subscriptionId"> The subscription id of the resource. </param>
+        /// <returns> A new <see cref="Models.SecurityInsightsAzureResourceEntity"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SecurityInsightsAzureResourceEntity SecurityInsightsAzureResourceEntity(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IReadOnlyDictionary<string, BinaryData> additionalData, string friendlyName, string resourceId, string subscriptionId)
+        {
+            return new SecurityInsightsAzureResourceEntity(SecurityInsightsEntityKind.AzureResource, name, default, additionalData is null && friendlyName is null && resourceId is null && subscriptionId is null ? default : new AzureResourceEntityProperties(additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(), friendlyName, default, resourceId, subscriptionId));
+        }
+
+        /// <summary> Represents a cloud application entity. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> entity ID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="additionalData"> A bag of custom fields that should be part of the entity and will be presented to the user. </param>
+        /// <param name="friendlyName"> The graph item display name which is a short humanly readable description of the graph item instance. This property is optional and might be system generated. </param>
+        /// <param name="appId"> The technical identifier of the application. </param>
+        /// <param name="appName"> The name of the related cloud application. </param>
+        /// <param name="instanceName"> The user defined instance name of the cloud application. It is often used to distinguish between several applications of the same type that a customer has. </param>
+        /// <returns> A new <see cref="Models.SecurityInsightsCloudApplicationEntity"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SecurityInsightsCloudApplicationEntity SecurityInsightsCloudApplicationEntity(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IReadOnlyDictionary<string, BinaryData> additionalData, string friendlyName, int? appId, string appName, string instanceName)
+        {
+            return new SecurityInsightsCloudApplicationEntity(SecurityInsightsEntityKind.CloudApplication, name, default, additionalData is null && friendlyName is null && appId is null && appName is null && instanceName is null ? default : new CloudApplicationEntityProperties(
+                additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                friendlyName,
+                default,
+                appId,
+                appName,
+                instanceName));
+        }
+
+        /// <summary> Represents a dns entity. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> entity ID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="additionalData"> A bag of custom fields that should be part of the entity and will be presented to the user. </param>
+        /// <param name="friendlyName"> The graph item display name which is a short humanly readable description of the graph item instance. This property is optional and might be system generated. </param>
+        /// <param name="dnsServerIPEntityId"> An ip entity id for the dns server resolving the request. </param>
+        /// <param name="domainName"> The name of the dns record associated with the alert. </param>
+        /// <param name="hostIPAddressEntityId"> An ip entity id for the dns request client. </param>
+        /// <param name="ipAddressEntityIds"> Ip entity identifiers for the resolved ip address. </param>
+        /// <returns> A new <see cref="Models.SecurityInsightsDnsEntity"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SecurityInsightsDnsEntity SecurityInsightsDnsEntity(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IReadOnlyDictionary<string, BinaryData> additionalData, string friendlyName, string dnsServerIPEntityId, string domainName, string hostIPAddressEntityId, IEnumerable<string> ipAddressEntityIds)
+        {
+            return new SecurityInsightsDnsEntity(SecurityInsightsEntityKind.DnsResolution, name, default, additionalData is null && friendlyName is null && dnsServerIPEntityId is null && domainName is null && hostIPAddressEntityId is null && ipAddressEntityIds is null ? default : new DnsEntityProperties(
+                additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                friendlyName,
+                default,
+                dnsServerIPEntityId,
+                domainName,
+                hostIPAddressEntityId,
+                (ipAddressEntityIds ?? new ChangeTrackingList<string>()).ToList()));
+        }
+
+        /// <summary> Represents a file entity. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> entity ID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="additionalData"> A bag of custom fields that should be part of the entity and will be presented to the user. </param>
+        /// <param name="friendlyName"> The graph item display name which is a short humanly readable description of the graph item instance. This property is optional and might be system generated. </param>
+        /// <param name="directory"> The full path to the file. </param>
+        /// <param name="fileHashEntityIds"> The file hash entity identifiers associated with this file. </param>
+        /// <param name="fileName"> The file name without path (some alerts might not include path). </param>
+        /// <param name="hostEntityId"> The Host entity id which the file belongs to. </param>
+        /// <returns> A new <see cref="Models.SecurityInsightsFileEntity"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SecurityInsightsFileEntity SecurityInsightsFileEntity(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IReadOnlyDictionary<string, BinaryData> additionalData, string friendlyName, string directory, IEnumerable<string> fileHashEntityIds, string fileName, string hostEntityId)
+        {
+            return new SecurityInsightsFileEntity(SecurityInsightsEntityKind.File, name, default, additionalData is null && friendlyName is null && directory is null && fileHashEntityIds is null && fileName is null && hostEntityId is null ? default : new FileEntityProperties(
+                additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                friendlyName,
+                default,
+                directory,
+                (fileHashEntityIds ?? new ChangeTrackingList<string>()).ToList(),
+                fileName,
+                hostEntityId));
+        }
+
+        /// <summary> Represents a file hash entity. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> entity ID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="additionalData"> A bag of custom fields that should be part of the entity and will be presented to the user. </param>
+        /// <param name="friendlyName"> The graph item display name which is a short humanly readable description of the graph item instance. This property is optional and might be system generated. </param>
+        /// <param name="algorithm"> The hash algorithm type. </param>
+        /// <param name="hashValue"> The file hash value. </param>
+        /// <returns> A new <see cref="Models.SecurityInsightsFileHashEntity"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SecurityInsightsFileHashEntity SecurityInsightsFileHashEntity(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IReadOnlyDictionary<string, BinaryData> additionalData, string friendlyName, SecurityInsightsFileHashAlgorithm? algorithm, string hashValue)
+        {
+            return new SecurityInsightsFileHashEntity(SecurityInsightsEntityKind.FileHash, name, default, additionalData is null && friendlyName is null && algorithm is null && hashValue is null ? default : new FileHashEntityProperties(additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(), friendlyName, default, algorithm, hashValue));
+        }
+
+        /// <summary> Represents a host entity. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> entity ID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="additionalData"> A bag of custom fields that should be part of the entity and will be presented to the user. </param>
+        /// <param name="friendlyName"> The graph item display name which is a short humanly readable description of the graph item instance. This property is optional and might be system generated. </param>
+        /// <param name="azureId"> The azure resource id of the VM. </param>
+        /// <param name="dnsDomain"> The DNS domain that this host belongs to. Should contain the compete DNS suffix for the domain. </param>
+        /// <param name="hostName"> The hostname without the domain suffix. </param>
+        /// <param name="isDomainJoined"> Determines whether this host belongs to a domain. </param>
+        /// <param name="netBiosName"> The host name (pre-windows2000). </param>
+        /// <param name="ntDomain"> The NT domain that this host belongs to. </param>
+        /// <param name="omsAgentId"> The OMS agent id, if the host has OMS agent installed. </param>
+        /// <param name="osFamily"> The operating system type. </param>
+        /// <param name="osVersion"> A free text representation of the operating system. This field is meant to hold specific versions the are more fine grained than OSFamily or future values not supported by OSFamily enumeration. </param>
+        /// <returns> A new <see cref="Models.SecurityInsightsHostEntity"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SecurityInsightsHostEntity SecurityInsightsHostEntity(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IReadOnlyDictionary<string, BinaryData> additionalData, string friendlyName, ResourceIdentifier azureId, string dnsDomain, string hostName, bool? isDomainJoined, string netBiosName, string ntDomain, string omsAgentId, SecurityInsightsHostOSFamily? osFamily, string osVersion)
+        {
+            return new SecurityInsightsHostEntity(SecurityInsightsEntityKind.Host, name, default, additionalData is null && friendlyName is null && azureId is null && dnsDomain is null && hostName is null && isDomainJoined is null && netBiosName is null && ntDomain is null && omsAgentId is null && osFamily is null && osVersion is null ? default : new HostEntityProperties(
+                additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                friendlyName,
+                default,
+                azureId,
+                dnsDomain,
+                hostName,
+                isDomainJoined,
+                netBiosName,
+                ntDomain,
+                omsAgentId,
+                osFamily,
+                osVersion));
         }
 
         /// <summary> Represents an IoT device entity. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> entity ID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="additionalData"> A bag of custom fields that should be part of the entity and will be presented to the user. </param>
         /// <param name="friendlyName"> The graph item display name which is a short humanly readable description of the graph item instance. This property is optional and might be system generated. </param>
         /// <param name="deviceId"> The ID of the IoT Device in the IoT Hub. </param>
@@ -7567,52 +7085,368 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static SecurityInsightsIotDeviceEntity SecurityInsightsIotDeviceEntity(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IReadOnlyDictionary<string, BinaryData> additionalData, string friendlyName, string deviceId, string deviceName, string source, Guid? iotSecurityAgentId, string deviceType, string vendor, string edgeId, string macAddress, string model, string serialNumber, string firmwareVersion, string operatingSystem, string iotHubEntityId, string hostEntityId, string ipAddressEntityId, IEnumerable<SecurityInsightsThreatIntelligence> threatIntelligence, IEnumerable<string> protocols)
         {
-            return new SecurityInsightsIotDeviceEntity(
-                id,
-                name,
-                resourceType,
-                systemData,
-                SecurityInsightsEntityKind.IotDevice,
+            return new SecurityInsightsIotDeviceEntity(SecurityInsightsEntityKind.IotDevice, name, default, additionalData is null && friendlyName is null && deviceId is null && deviceName is null && source is null && iotSecurityAgentId is null && deviceType is null && vendor is null && edgeId is null && macAddress is null && model is null && serialNumber is null && firmwareVersion is null && operatingSystem is null && iotHubEntityId is null && hostEntityId is null && ipAddressEntityId is null && threatIntelligence is null && protocols is null ? default : new IoTDeviceEntityProperties(
+                additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                friendlyName,
                 default,
-                additionalData is null && friendlyName is null && deviceId is null && deviceName is null && source is null && iotSecurityAgentId is null && deviceType is null && vendor is null && edgeId is null && macAddress is null && model is null && serialNumber is null && firmwareVersion is null && operatingSystem is null && iotHubEntityId is null && hostEntityId is null && ipAddressEntityId is null && threatIntelligence is null && protocols is null ? default : new IoTDeviceEntityProperties(
-                    additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                    friendlyName,
-                    default,
-                    deviceId,
-                    deviceName,
-                    source,
-                    iotSecurityAgentId,
-                    deviceType,
-                    vendor,
-                    edgeId,
-                    macAddress,
-                    model,
-                    serialNumber,
-                    firmwareVersion,
-                    operatingSystem,
-                    iotHubEntityId,
-                    hostEntityId,
-                    ipAddressEntityId,
-                    (threatIntelligence ?? new ChangeTrackingList<SecurityInsightsThreatIntelligence>()).ToList(),
-                    (protocols ?? new ChangeTrackingList<string>()).ToList(),
-                    default,
-                    default,
-                    default,
-                    default,
-                    default,
-                    default,
-                    default,
-                    default,
-                    default,
-                    default,
-                    default));
+                deviceId,
+                deviceName,
+                source,
+                iotSecurityAgentId,
+                deviceType,
+                vendor,
+                edgeId,
+                macAddress,
+                model,
+                serialNumber,
+                firmwareVersion,
+                operatingSystem,
+                iotHubEntityId,
+                hostEntityId,
+                ipAddressEntityId,
+                (threatIntelligence ?? new ChangeTrackingList<SecurityInsightsThreatIntelligence>()).ToList(),
+                (protocols ?? new ChangeTrackingList<string>()).ToList(),
+                default,
+                default,
+                default,
+                default,
+                default,
+                default,
+                default,
+                default,
+                default,
+                default,
+                default));
+        }
+
+        /// <summary> Represents an ip entity. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> entity ID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="additionalData"> A bag of custom fields that should be part of the entity and will be presented to the user. </param>
+        /// <param name="friendlyName"> The graph item display name which is a short humanly readable description of the graph item instance. This property is optional and might be system generated. </param>
+        /// <param name="address"> The IP address as string, e.g. 127.0.0.1 (either in Ipv4 or Ipv6). </param>
+        /// <param name="location"> The geo-location context attached to the ip entity. </param>
+        /// <param name="threatIntelligence"> A list of TI contexts attached to the ip entity. </param>
+        /// <returns> A new <see cref="Models.SecurityInsightsIPEntity"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SecurityInsightsIPEntity SecurityInsightsIPEntity(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IReadOnlyDictionary<string, BinaryData> additionalData, string friendlyName, IPAddress address, SecurityInsightsIPEntityGeoLocation location, IEnumerable<SecurityInsightsThreatIntelligence> threatIntelligence)
+        {
+            return new SecurityInsightsIPEntity(SecurityInsightsEntityKind.IP, name, default, additionalData is null && friendlyName is null && address is null && location is null && threatIntelligence is null ? default : new IPEntityProperties(
+                additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                friendlyName,
+                default,
+                address,
+                location,
+                (threatIntelligence ?? new ChangeTrackingList<SecurityInsightsThreatIntelligence>()).ToList()));
+        }
+
+        /// <summary> Represents a mailbox entity. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> entity ID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="additionalData"> A bag of custom fields that should be part of the entity and will be presented to the user. </param>
+        /// <param name="friendlyName"> The graph item display name which is a short humanly readable description of the graph item instance. This property is optional and might be system generated. </param>
+        /// <param name="mailboxPrimaryAddress"> The mailbox's primary address. </param>
+        /// <param name="displayName"> The mailbox's display name. </param>
+        /// <param name="upn"> The mailbox's UPN. </param>
+        /// <param name="externalDirectoryObjectId"> The AzureAD identifier of mailbox. Similar to AadUserId in account entity but this property is specific to mailbox object on office side. </param>
+        /// <returns> A new <see cref="Models.SecurityInsightsMailboxEntity"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SecurityInsightsMailboxEntity SecurityInsightsMailboxEntity(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IReadOnlyDictionary<string, BinaryData> additionalData, string friendlyName, string mailboxPrimaryAddress, string displayName, string upn, Guid? externalDirectoryObjectId)
+        {
+            return new SecurityInsightsMailboxEntity(SecurityInsightsEntityKind.Mailbox, name, default, additionalData is null && friendlyName is null && mailboxPrimaryAddress is null && displayName is null && upn is null && externalDirectoryObjectId is null ? default : new MailboxEntityProperties(
+                additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                friendlyName,
+                default,
+                mailboxPrimaryAddress,
+                displayName,
+                upn,
+                externalDirectoryObjectId));
+        }
+
+        /// <summary> Represents a mail cluster entity. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> entity ID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="additionalData"> A bag of custom fields that should be part of the entity and will be presented to the user. </param>
+        /// <param name="friendlyName"> The graph item display name which is a short humanly readable description of the graph item instance. This property is optional and might be system generated. </param>
+        /// <param name="networkMessageIds"> The mail message IDs that are part of the mail cluster. </param>
+        /// <param name="countByDeliveryStatus"> Count of mail messages by DeliveryStatus string representation. </param>
+        /// <param name="countByThreatType"> Count of mail messages by ThreatType string representation. </param>
+        /// <param name="countByProtectionStatus"> Count of mail messages by ProtectionStatus string representation. </param>
+        /// <param name="threats"> The threats of mail messages that are part of the mail cluster. </param>
+        /// <param name="query"> The query that was used to identify the messages of the mail cluster. </param>
+        /// <param name="queryOn"> The query time. </param>
+        /// <param name="mailCount"> The number of mail messages that are part of the mail cluster. </param>
+        /// <param name="isVolumeAnomaly"> Is this a volume anomaly mail cluster. </param>
+        /// <param name="source"> The source of the mail cluster (default is 'O365 ATP'). </param>
+        /// <param name="clusterSourceIdentifier"> The id of the cluster source. </param>
+        /// <param name="clusterSourceType"> The type of the cluster source. </param>
+        /// <param name="clusterQueryStartOn"></param>
+        /// <param name="clusterQueryEndOn"></param>
+        /// <param name="clusterGroup"> The cluster group. </param>
+        /// <returns> A new <see cref="Models.SecurityInsightsMailClusterEntity"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SecurityInsightsMailClusterEntity SecurityInsightsMailClusterEntity(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IReadOnlyDictionary<string, BinaryData> additionalData, string friendlyName, IEnumerable<string> networkMessageIds, BinaryData countByDeliveryStatus, BinaryData countByThreatType, BinaryData countByProtectionStatus, IEnumerable<string> threats, string query, DateTimeOffset? queryOn, int? mailCount, bool? isVolumeAnomaly, string source, string clusterSourceIdentifier, string clusterSourceType, DateTimeOffset? clusterQueryStartOn, DateTimeOffset? clusterQueryEndOn, string clusterGroup)
+        {
+            return new SecurityInsightsMailClusterEntity(SecurityInsightsEntityKind.MailCluster, name, default, additionalData is null && friendlyName is null && networkMessageIds is null && countByDeliveryStatus is null && countByThreatType is null && countByProtectionStatus is null && threats is null && query is null && queryOn is null && mailCount is null && isVolumeAnomaly is null && source is null && clusterSourceIdentifier is null && clusterSourceType is null && clusterGroup is null ? default : new MailClusterEntityProperties(
+                additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                friendlyName,
+                default,
+                (networkMessageIds ?? new ChangeTrackingList<string>()).ToList(),
+                countByDeliveryStatus,
+                countByThreatType,
+                countByProtectionStatus,
+                (threats ?? new ChangeTrackingList<string>()).ToList(),
+                query,
+                queryOn,
+                mailCount,
+                isVolumeAnomaly,
+                source,
+                clusterSourceIdentifier,
+                clusterSourceType,
+                default,
+                default,
+                clusterGroup));
+        }
+
+        /// <summary> Represents a mail message entity. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> entity ID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="additionalData"> A bag of custom fields that should be part of the entity and will be presented to the user. </param>
+        /// <param name="friendlyName"> The graph item display name which is a short humanly readable description of the graph item instance. This property is optional and might be system generated. </param>
+        /// <param name="fileEntityIds"> The File entity ids of this mail message's attachments. </param>
+        /// <param name="recipient"> The recipient of this mail message. Note that in case of multiple recipients the mail message is forked and each copy has one recipient. </param>
+        /// <param name="uris"> The Urls contained in this mail message. </param>
+        /// <param name="threats"> The threats of this mail message. </param>
+        /// <param name="p1Sender"> The p1 sender's email address. </param>
+        /// <param name="p1SenderDisplayName"> The p1 sender's display name. </param>
+        /// <param name="p1SenderDomain"> The p1 sender's domain. </param>
+        /// <param name="senderIP"> The sender's IP address. </param>
+        /// <param name="p2Sender"> The p2 sender's email address. </param>
+        /// <param name="p2SenderDisplayName"> The p2 sender's display name. </param>
+        /// <param name="p2SenderDomain"> The p2 sender's domain. </param>
+        /// <param name="receiveOn"> The receive date of this message. </param>
+        /// <param name="networkMessageId"> The network message id of this mail message. </param>
+        /// <param name="internetMessageId"> The internet message id of this mail message. </param>
+        /// <param name="subject"> The subject of this mail message. </param>
+        /// <param name="language"> The language of this mail message. </param>
+        /// <param name="threatDetectionMethods"> The threat detection methods. </param>
+        /// <param name="bodyFingerprintBin1"> The bodyFingerprintBin1. </param>
+        /// <param name="bodyFingerprintBin2"> The bodyFingerprintBin2. </param>
+        /// <param name="bodyFingerprintBin3"> The bodyFingerprintBin3. </param>
+        /// <param name="bodyFingerprintBin4"> The bodyFingerprintBin4. </param>
+        /// <param name="bodyFingerprintBin5"> The bodyFingerprintBin5. </param>
+        /// <param name="antispamDirection"> The directionality of this mail message. </param>
+        /// <param name="deliveryAction"> The delivery action of this mail message like Delivered, Blocked, Replaced etc. </param>
+        /// <param name="deliveryLocation"> The delivery location of this mail message like Inbox, JunkFolder etc. </param>
+        /// <returns> A new <see cref="Models.SecurityInsightsMailMessageEntity"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SecurityInsightsMailMessageEntity SecurityInsightsMailMessageEntity(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IReadOnlyDictionary<string, BinaryData> additionalData, string friendlyName, IEnumerable<string> fileEntityIds, string recipient, IEnumerable<Uri> uris, IEnumerable<string> threats, string p1Sender, string p1SenderDisplayName, string p1SenderDomain, IPAddress senderIP, string p2Sender, string p2SenderDisplayName, string p2SenderDomain, DateTimeOffset? receiveOn, Guid? networkMessageId, string internetMessageId, string subject, string language, IEnumerable<string> threatDetectionMethods, int? bodyFingerprintBin1, int? bodyFingerprintBin2, int? bodyFingerprintBin3, int? bodyFingerprintBin4, int? bodyFingerprintBin5, AntispamMailDirection? antispamDirection, SecurityInsightsMailMessageDeliveryAction? deliveryAction, SecurityInsightsMailMessageDeliveryLocation? deliveryLocation)
+        {
+            return new SecurityInsightsMailMessageEntity(SecurityInsightsEntityKind.MailMessage, name, default, additionalData is null && friendlyName is null && fileEntityIds is null && recipient is null && uris is null && threats is null && p1Sender is null && p1SenderDisplayName is null && p1SenderDomain is null && senderIP is null && p2Sender is null && p2SenderDisplayName is null && p2SenderDomain is null && receiveOn is null && networkMessageId is null && internetMessageId is null && subject is null && language is null && threatDetectionMethods is null && bodyFingerprintBin1 is null && bodyFingerprintBin2 is null && bodyFingerprintBin3 is null && bodyFingerprintBin4 is null && bodyFingerprintBin5 is null && antispamDirection is null && deliveryAction is null && deliveryLocation is null ? default : new MailMessageEntityProperties(
+                additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                friendlyName,
+                default,
+                (fileEntityIds ?? new ChangeTrackingList<string>()).ToList(),
+                recipient,
+                (uris ?? new ChangeTrackingList<Uri>()).ToList(),
+                (threats ?? new ChangeTrackingList<string>()).ToList(),
+                p1Sender,
+                p1SenderDisplayName,
+                p1SenderDomain,
+                senderIP,
+                p2Sender,
+                p2SenderDisplayName,
+                p2SenderDomain,
+                receiveOn,
+                networkMessageId,
+                internetMessageId,
+                subject,
+                language,
+                (threatDetectionMethods ?? new ChangeTrackingList<string>()).ToList(),
+                bodyFingerprintBin1,
+                bodyFingerprintBin2,
+                bodyFingerprintBin3,
+                bodyFingerprintBin4,
+                bodyFingerprintBin5,
+                antispamDirection,
+                deliveryAction,
+                deliveryLocation));
+        }
+
+        /// <summary> Represents a malware entity. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> entity ID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="additionalData"> A bag of custom fields that should be part of the entity and will be presented to the user. </param>
+        /// <param name="friendlyName"> The graph item display name which is a short humanly readable description of the graph item instance. This property is optional and might be system generated. </param>
+        /// <param name="category"> The malware category by the vendor, e.g. Trojan. </param>
+        /// <param name="fileEntityIds"> List of linked file entity identifiers on which the malware was found. </param>
+        /// <param name="malwareName"> The malware name by the vendor, e.g. Win32/Toga!rfn. </param>
+        /// <param name="processEntityIds"> List of linked process entity identifiers on which the malware was found. </param>
+        /// <returns> A new <see cref="Models.SecurityInsightsMalwareEntity"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SecurityInsightsMalwareEntity SecurityInsightsMalwareEntity(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IReadOnlyDictionary<string, BinaryData> additionalData, string friendlyName, string category, IEnumerable<string> fileEntityIds, string malwareName, IEnumerable<string> processEntityIds)
+        {
+            return new SecurityInsightsMalwareEntity(SecurityInsightsEntityKind.Malware, name, default, additionalData is null && friendlyName is null && category is null && fileEntityIds is null && malwareName is null && processEntityIds is null ? default : new MalwareEntityProperties(
+                additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                friendlyName,
+                default,
+                category,
+                (fileEntityIds ?? new ChangeTrackingList<string>()).ToList(),
+                malwareName,
+                (processEntityIds ?? new ChangeTrackingList<string>()).ToList()));
+        }
+
+        /// <summary> Represents a process entity. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> entity ID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="additionalData"> A bag of custom fields that should be part of the entity and will be presented to the user. </param>
+        /// <param name="friendlyName"> The graph item display name which is a short humanly readable description of the graph item instance. This property is optional and might be system generated. </param>
+        /// <param name="accountEntityId"> The account entity id running the processes. </param>
+        /// <param name="commandLine"> The command line used to create the process. </param>
+        /// <param name="createdOn"> The time when the process started to run. </param>
+        /// <param name="elevationToken"> The elevation token associated with the process. </param>
+        /// <param name="hostEntityId"> The host entity id on which the process was running. </param>
+        /// <param name="hostLogonSessionEntityId"> The session entity id in which the process was running. </param>
+        /// <param name="imageFileEntityId"> Image file entity id. </param>
+        /// <param name="parentProcessEntityId"> The parent process entity id. </param>
+        /// <param name="processId"> The process ID. </param>
+        /// <returns> A new <see cref="Models.SecurityInsightsProcessEntity"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SecurityInsightsProcessEntity SecurityInsightsProcessEntity(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IReadOnlyDictionary<string, BinaryData> additionalData, string friendlyName, string accountEntityId, string commandLine, DateTimeOffset? createdOn, SecurityInsightsProcessElevationToken? elevationToken, string hostEntityId, string hostLogonSessionEntityId, string imageFileEntityId, string parentProcessEntityId, string processId)
+        {
+            return new SecurityInsightsProcessEntity(SecurityInsightsEntityKind.Process, name, default, additionalData is null && friendlyName is null && accountEntityId is null && commandLine is null && createdOn is null && elevationToken is null && hostEntityId is null && hostLogonSessionEntityId is null && imageFileEntityId is null && parentProcessEntityId is null && processId is null ? default : new ProcessEntityProperties(
+                additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                friendlyName,
+                default,
+                accountEntityId,
+                commandLine,
+                createdOn,
+                elevationToken,
+                hostEntityId,
+                hostLogonSessionEntityId,
+                imageFileEntityId,
+                parentProcessEntityId,
+                processId));
+        }
+
+        /// <summary> Represents a registry key entity. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> entity ID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="additionalData"> A bag of custom fields that should be part of the entity and will be presented to the user. </param>
+        /// <param name="friendlyName"> The graph item display name which is a short humanly readable description of the graph item instance. This property is optional and might be system generated. </param>
+        /// <param name="hive"> the hive that holds the registry key. </param>
+        /// <param name="key"> The registry key path. </param>
+        /// <returns> A new <see cref="Models.SecurityInsightsRegistryKeyEntity"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SecurityInsightsRegistryKeyEntity SecurityInsightsRegistryKeyEntity(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IReadOnlyDictionary<string, BinaryData> additionalData, string friendlyName, SecurityInsightsRegistryHive? hive, string key)
+        {
+            return new SecurityInsightsRegistryKeyEntity(SecurityInsightsEntityKind.RegistryKey, name, default, additionalData is null && friendlyName is null && hive is null && key is null ? default : new RegistryKeyEntityProperties(additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(), friendlyName, default, hive, key));
+        }
+
+        /// <summary> Represents a registry value entity. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> entity ID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="additionalData"> A bag of custom fields that should be part of the entity and will be presented to the user. </param>
+        /// <param name="friendlyName"> The graph item display name which is a short humanly readable description of the graph item instance. This property is optional and might be system generated. </param>
+        /// <param name="keyEntityId"> The registry key entity id. </param>
+        /// <param name="valueData"> String formatted representation of the value data. </param>
+        /// <param name="valueName"> The registry value name. </param>
+        /// <param name="valueType"> Specifies the data types to use when storing values in the registry, or identifies the data type of a value in the registry. </param>
+        /// <returns> A new <see cref="Models.SecurityInsightsRegistryValueEntity"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SecurityInsightsRegistryValueEntity SecurityInsightsRegistryValueEntity(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IReadOnlyDictionary<string, BinaryData> additionalData, string friendlyName, string keyEntityId, string valueData, string valueName, SecurityInsightsRegistryValueKind? valueType)
+        {
+            return new SecurityInsightsRegistryValueEntity(SecurityInsightsEntityKind.RegistryValue, name, default, additionalData is null && friendlyName is null && keyEntityId is null && valueData is null && valueName is null && valueType is null ? default : new RegistryValueEntityProperties(
+                additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                friendlyName,
+                default,
+                keyEntityId,
+                valueData,
+                valueName,
+                valueType));
+        }
+
+        /// <summary> Represents a security group entity. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> entity ID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="additionalData"> A bag of custom fields that should be part of the entity and will be presented to the user. </param>
+        /// <param name="friendlyName"> The graph item display name which is a short humanly readable description of the graph item instance. This property is optional and might be system generated. </param>
+        /// <param name="distinguishedName"> The group distinguished name. </param>
+        /// <param name="objectGuid"> A single-value attribute that is the unique identifier for the object, assigned by active directory. </param>
+        /// <param name="sid"> The SID attribute is a single-value attribute that specifies the security identifier (SID) of the group. </param>
+        /// <returns> A new <see cref="Models.SecurityInsightsGroupEntity"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SecurityInsightsGroupEntity SecurityInsightsGroupEntity(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IReadOnlyDictionary<string, BinaryData> additionalData, string friendlyName, string distinguishedName, Guid? objectGuid, string sid)
+        {
+            return new SecurityInsightsGroupEntity(SecurityInsightsEntityKind.SecurityGroup, name, default, additionalData is null && friendlyName is null && distinguishedName is null && objectGuid is null && sid is null ? default : new SecurityGroupEntityProperties(
+                additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                friendlyName,
+                default,
+                distinguishedName,
+                objectGuid,
+                sid));
+        }
+
+        /// <summary> Represents a submission mail entity. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> entity ID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="additionalData"> A bag of custom fields that should be part of the entity and will be presented to the user. </param>
+        /// <param name="friendlyName"> The graph item display name which is a short humanly readable description of the graph item instance. This property is optional and might be system generated. </param>
+        /// <param name="networkMessageId"> The network message id of email to which submission belongs. </param>
+        /// <param name="submissionId"> The submission id. </param>
+        /// <param name="submitter"> The submitter. </param>
+        /// <param name="submitOn"> The submission date. </param>
+        /// <param name="messageReceivedOn"> The Time stamp when the message is received (Mail). </param>
+        /// <param name="recipient"> The recipient of the mail. </param>
+        /// <param name="sender"> The sender of the mail. </param>
+        /// <param name="senderIP"> The sender's IP. </param>
+        /// <param name="subject"> The subject of submission mail. </param>
+        /// <param name="reportType"> The submission type for the given instance. This maps to Junk, Phish, Malware or NotJunk. </param>
+        /// <returns> A new <see cref="Models.SecurityInsightsSubmissionMailEntity"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SecurityInsightsSubmissionMailEntity SecurityInsightsSubmissionMailEntity(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IReadOnlyDictionary<string, BinaryData> additionalData, string friendlyName, Guid? networkMessageId, Guid? submissionId, string submitter, DateTimeOffset? submitOn, DateTimeOffset? messageReceivedOn, string recipient, string sender, IPAddress senderIP, string subject, string reportType)
+        {
+            return new SecurityInsightsSubmissionMailEntity(SecurityInsightsEntityKind.SubmissionMail, name, default, additionalData is null && friendlyName is null && networkMessageId is null && submissionId is null && submitter is null && submitOn is null && messageReceivedOn is null && recipient is null && sender is null && senderIP is null && subject is null && reportType is null ? default : new SubmissionMailEntityProperties(
+                additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                friendlyName,
+                default,
+                networkMessageId,
+                submissionId,
+                submitter,
+                submitOn,
+                messageReceivedOn,
+                recipient,
+                sender,
+                senderIP,
+                subject,
+                reportType));
         }
 
         /// <summary> Represents a url entity. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> entity ID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="additionalData"> A bag of custom fields that should be part of the entity and will be presented to the user. </param>
         /// <param name="friendlyName"> The graph item display name which is a short humanly readable description of the graph item instance. This property is optional and might be system generated. </param>
         /// <param name="uri"></param>
@@ -7620,14 +7454,7 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static SecurityInsightsUriEntity SecurityInsightsUriEntity(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IReadOnlyDictionary<string, BinaryData> additionalData, string friendlyName, Uri uri)
         {
-            return new SecurityInsightsUriEntity(
-                id,
-                name,
-                resourceType,
-                systemData,
-                SecurityInsightsEntityKind.Uri,
-                default,
-                additionalData is null && friendlyName is null ? default : new UrlEntityProperties(additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(), friendlyName, default, default));
+            return new SecurityInsightsUriEntity(SecurityInsightsEntityKind.Uri, name, default, additionalData is null && friendlyName is null ? default : new UrlEntityProperties(additionalData ?? new ChangeTrackingDictionary<string, BinaryData>(), friendlyName, default, default));
         }
     }
 }

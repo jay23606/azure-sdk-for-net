@@ -21,27 +21,16 @@ namespace Azure.ResourceManager.Resources.Deployments.Models
     public static partial class ArmResourcesModelFactory
     {
         /// <summary> Deployment information. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Deployment properties. </param>
+        /// <param name="name"> The name of the deployment. </param>
         /// <param name="location"> the location of the deployment. </param>
         /// <param name="tags"> Deployment tags. </param>
         /// <returns> A new <see cref="Deployments.ArmDeploymentData"/> instance for mocking. </returns>
-        public static ArmDeploymentData ArmDeploymentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ArmDeploymentPropertiesExtended properties = default, AzureLocation? location = default, IDictionary<string, string> tags = default)
+        public static ArmDeploymentData ArmDeploymentData(ArmDeploymentPropertiesExtended properties = default, string name = default, AzureLocation? location = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new ArmDeploymentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                location,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new ArmDeploymentData(properties, name, location, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <param name="provisioningState"> Denotes the state of provisioning. </param>
@@ -327,23 +316,12 @@ namespace Azure.ResourceManager.Resources.Deployments.Models
         }
 
         /// <summary> Information from validate template deployment response. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="error"> The deployment validation error. </param>
         /// <param name="properties"> The template deployment properties. </param>
         /// <returns> A new <see cref="Models.ArmDeploymentValidateResult"/> instance for mocking. </returns>
-        public static ArmDeploymentValidateResult ArmDeploymentValidateResult(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ResponseError error = default, ArmDeploymentPropertiesExtended properties = default)
+        public static ArmDeploymentValidateResult ArmDeploymentValidateResult(ResponseError error = default, ArmDeploymentPropertiesExtended properties = default)
         {
-            return new ArmDeploymentValidateResult(
-                id,
-                name,
-                resourceType,
-                systemData,
-                error,
-                properties,
-                default);
+            return new ArmDeploymentValidateResult(error, properties, default);
         }
 
         /// <summary> The deployment export result. </summary>
@@ -538,6 +516,21 @@ namespace Azure.ResourceManager.Resources.Deployments.Models
             return new TemplateHashResult(minifiedTemplate, templateHash, default);
         }
 
+        /// <summary> Deployment information. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the deployment. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Deployment properties. </param>
+        /// <param name="location"> the location of the deployment. </param>
+        /// <param name="tags"> Deployment tags. </param>
+        /// <returns> A new <see cref="Deployments.ArmDeploymentData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ArmDeploymentData ArmDeploymentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ArmDeploymentPropertiesExtended properties, AzureLocation? location, IDictionary<string, string> tags)
+        {
+            return new ArmDeploymentData(properties, name, location, tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
         /// <summary> The ArmDeploymentExtensionDefinition. </summary>
         /// <param name="alias"> The alias of the extension as defined in the deployment template. </param>
         /// <param name="name"> The extension name. </param>
@@ -556,6 +549,20 @@ namespace Azure.ResourceManager.Resources.Deployments.Models
                 default,
                 config ?? new ChangeTrackingDictionary<string, ArmDeploymentExtensionConfigItem>(),
                 default);
+        }
+
+        /// <summary> Information from validate template deployment response. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="error"> The deployment validation error. </param>
+        /// <param name="properties"> The template deployment properties. </param>
+        /// <returns> A new <see cref="Models.ArmDeploymentValidateResult"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ArmDeploymentValidateResult ArmDeploymentValidateResult(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ResponseError error, ArmDeploymentPropertiesExtended properties)
+        {
+            return new ArmDeploymentValidateResult(error, properties, default);
         }
 
         /// <summary> Information about a single resource change predicted by What-If operation. </summary>

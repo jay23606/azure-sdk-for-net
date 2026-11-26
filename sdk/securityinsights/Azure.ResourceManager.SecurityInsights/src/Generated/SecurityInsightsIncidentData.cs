@@ -26,16 +26,14 @@ namespace Azure.ResourceManager.SecurityInsights
         }
 
         /// <summary> Initializes a new instance of <see cref="SecurityInsightsIncidentData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Incident properties. </param>
+        /// <param name="name"> Incident ID. </param>
         /// <param name="eTag"> Etag of the azure resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SecurityInsightsIncidentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IncidentProperties properties, ETag? eTag, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal SecurityInsightsIncidentData(IncidentProperties properties, string name, ETag? eTag, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             ETag = eTag;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -43,6 +41,10 @@ namespace Azure.ResourceManager.SecurityInsights
         /// <summary> Incident properties. </summary>
         [WirePath("properties")]
         internal IncidentProperties Properties { get; set; }
+
+        /// <summary> Incident ID. </summary>
+        [WirePath("name")]
+        public string Name { get; }
 
         /// <summary> Etag of the azure resource. </summary>
         [WirePath("etag")]

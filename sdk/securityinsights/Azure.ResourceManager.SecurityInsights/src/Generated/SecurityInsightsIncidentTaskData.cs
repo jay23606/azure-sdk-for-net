@@ -8,7 +8,6 @@
 using System;
 using System.Collections.Generic;
 using Azure;
-using Azure.Core;
 using Azure.ResourceManager.Models;
 using Azure.ResourceManager.SecurityInsights.Models;
 
@@ -32,16 +31,14 @@ namespace Azure.ResourceManager.SecurityInsights
         }
 
         /// <summary> Initializes a new instance of <see cref="SecurityInsightsIncidentTaskData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Describes the properties of an incident task. </param>
+        /// <param name="name"> Incident task ID. </param>
         /// <param name="eTag"> Etag of the azure resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SecurityInsightsIncidentTaskData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IncidentTaskProperties properties, ETag? eTag, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal SecurityInsightsIncidentTaskData(IncidentTaskProperties properties, string name, ETag? eTag, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             ETag = eTag;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -49,6 +46,10 @@ namespace Azure.ResourceManager.SecurityInsights
         /// <summary> Describes the properties of an incident task. </summary>
         [WirePath("properties")]
         internal IncidentTaskProperties Properties { get; set; }
+
+        /// <summary> Incident task ID. </summary>
+        [WirePath("name")]
+        public string Name { get; }
 
         /// <summary> Etag of the azure resource. </summary>
         [WirePath("etag")]

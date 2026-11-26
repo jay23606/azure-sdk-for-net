@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.Models;
 using Azure.ResourceManager.SecurityInsights.Models;
 
@@ -25,21 +24,23 @@ namespace Azure.ResourceManager.SecurityInsights
         }
 
         /// <summary> Initializes a new instance of <see cref="SecurityInsightsOfficeConsentData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Office consent properties. </param>
+        /// <param name="name"> consent ID. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SecurityInsightsOfficeConsentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, OfficeConsentProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal SecurityInsightsOfficeConsentData(OfficeConsentProperties properties, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Office consent properties. </summary>
         [WirePath("properties")]
         internal OfficeConsentProperties Properties { get; set; }
+
+        /// <summary> consent ID. </summary>
+        [WirePath("name")]
+        public string Name { get; }
 
         /// <summary> The tenantId of the Office365 with the consent. </summary>
         [WirePath("properties.tenantId")]

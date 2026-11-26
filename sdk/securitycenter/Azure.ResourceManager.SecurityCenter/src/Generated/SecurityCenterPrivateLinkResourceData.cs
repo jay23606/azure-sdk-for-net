@@ -27,22 +27,23 @@ namespace Azure.ResourceManager.SecurityCenter
         }
 
         /// <summary> Initializes a new instance of <see cref="SecurityCenterPrivateLinkResourceData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> Properties specific to the private link resource. </param>
+        /// <param name="name"> The name of the private link resource. Must be unique within the resource group and follow Azure naming conventions. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SecurityCenterPrivateLinkResourceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, PrivateLinkProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, tags, location)
+        internal SecurityCenterPrivateLinkResourceData(IDictionary<string, string> tags, AzureLocation location, PrivateLinkProperties properties, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(tags, location)
         {
             Properties = properties;
+            Name = name;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Properties specific to the private link resource. </summary>
         internal PrivateLinkProperties Properties { get; set; }
+
+        /// <summary> The name of the private link resource. Must be unique within the resource group and follow Azure naming conventions. </summary>
+        public string Name { get; }
 
         /// <summary> The current provisioning state of the private link resource. Indicates whether the resource is being created, updated, deleted, or has completed successfully. </summary>
         public SecurityCenterProvisioningState? ProvisioningState

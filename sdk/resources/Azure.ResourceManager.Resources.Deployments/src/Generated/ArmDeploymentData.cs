@@ -26,17 +26,15 @@ namespace Azure.ResourceManager.Resources.Deployments
         }
 
         /// <summary> Initializes a new instance of <see cref="ArmDeploymentData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Deployment properties. </param>
+        /// <param name="name"> The name of the deployment. </param>
         /// <param name="location"> the location of the deployment. </param>
         /// <param name="tags"> Deployment tags. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ArmDeploymentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ArmDeploymentPropertiesExtended properties, AzureLocation? location, IDictionary<string, string> tags, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal ArmDeploymentData(ArmDeploymentPropertiesExtended properties, string name, AzureLocation? location, IDictionary<string, string> tags, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             Location = location;
             Tags = tags;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -45,6 +43,10 @@ namespace Azure.ResourceManager.Resources.Deployments
         /// <summary> Deployment properties. </summary>
         [WirePath("properties")]
         public ArmDeploymentPropertiesExtended Properties { get; }
+
+        /// <summary> The name of the deployment. </summary>
+        [WirePath("name")]
+        public string Name { get; }
 
         /// <summary> the location of the deployment. </summary>
         [WirePath("location")]

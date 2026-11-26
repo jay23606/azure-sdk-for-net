@@ -9,7 +9,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Azure.Core;
-using Azure.ResourceManager.Models;
 using Azure.ResourceManager.Resources.Policy;
 
 namespace Azure.ResourceManager.Resources.Policy.Models
@@ -17,10 +16,6 @@ namespace Azure.ResourceManager.Resources.Policy.Models
     /// <summary> A factory class for creating instances of the models for mocking. </summary>
     public static partial class ArmResourcesPolicyModelFactory
     {
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="displayName"> The display name of the policy assignment. </param>
         /// <param name="policyDefinitionId"> The ID of the policy definition or policy set definition being assigned. </param>
         /// <param name="definitionVersion"> The version of the policy definition to use. </param>
@@ -38,38 +33,31 @@ namespace Azure.ResourceManager.Resources.Policy.Models
         /// <param name="assignmentType"> The type of policy assignment. Possible values are NotSpecified, System, SystemHidden, and Custom. Immutable. </param>
         /// <param name="instanceId"> The instance ID of the policy assignment. This ID only and always changes when the assignment is deleted and recreated. </param>
         /// <param name="selfServeExemptionSettings"> The self-serve exemption settings for the policy assignment. </param>
+        /// <param name="name"> The name of the policy assignment to get. </param>
         /// <param name="location"> The location of the policy assignment. Only required when utilizing managed identity. </param>
         /// <param name="identity"> The managed identity associated with the policy assignment. </param>
         /// <returns> A new <see cref="Policy.PolicyAssignmentData"/> instance for mocking. </returns>
-        public static PolicyAssignmentData PolicyAssignmentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string displayName = default, string policyDefinitionId = default, string definitionVersion = default, string latestDefinitionVersion = default, string effectiveDefinitionVersion = default, string scope = default, IEnumerable<string> notScopes = default, IDictionary<string, PolicyParameterValue> parameters = default, string description = default, BinaryData metadata = default, PolicyEnforcementMode? enforcementMode = default, IEnumerable<PolicyNonComplianceMessage> nonComplianceMessages = default, IEnumerable<PolicyResourceSelector> resourceSelectors = default, IEnumerable<PolicyOverride> overrides = default, PolicyAssignmentType? assignmentType = default, string instanceId = default, PolicySelfServeExemptionSettings selfServeExemptionSettings = default, AzureLocation? location = default, PolicyAssignmentIdentity identity = default)
+        public static PolicyAssignmentData PolicyAssignmentData(string displayName = default, string policyDefinitionId = default, string definitionVersion = default, string latestDefinitionVersion = default, string effectiveDefinitionVersion = default, string scope = default, IEnumerable<string> notScopes = default, IDictionary<string, PolicyParameterValue> parameters = default, string description = default, BinaryData metadata = default, PolicyEnforcementMode? enforcementMode = default, IEnumerable<PolicyNonComplianceMessage> nonComplianceMessages = default, IEnumerable<PolicyResourceSelector> resourceSelectors = default, IEnumerable<PolicyOverride> overrides = default, PolicyAssignmentType? assignmentType = default, string instanceId = default, PolicySelfServeExemptionSettings selfServeExemptionSettings = default, string name = default, AzureLocation? location = default, PolicyAssignmentIdentity identity = default)
         {
-            return new PolicyAssignmentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                displayName is null && policyDefinitionId is null && definitionVersion is null && latestDefinitionVersion is null && effectiveDefinitionVersion is null && scope is null && notScopes is null && parameters is null && description is null && metadata is null && enforcementMode is null && nonComplianceMessages is null && resourceSelectors is null && overrides is null && assignmentType is null && instanceId is null && selfServeExemptionSettings is null ? default : new PolicyAssignmentProperties(
-                    displayName,
-                    policyDefinitionId,
-                    definitionVersion,
-                    latestDefinitionVersion,
-                    effectiveDefinitionVersion,
-                    scope,
-                    (notScopes ?? new ChangeTrackingList<string>()).ToList(),
-                    parameters ?? new ChangeTrackingDictionary<string, PolicyParameterValue>(),
-                    description,
-                    metadata,
-                    enforcementMode,
-                    (nonComplianceMessages ?? new ChangeTrackingList<PolicyNonComplianceMessage>()).ToList(),
-                    (resourceSelectors ?? new ChangeTrackingList<PolicyResourceSelector>()).ToList(),
-                    (overrides ?? new ChangeTrackingList<PolicyOverride>()).ToList(),
-                    assignmentType,
-                    instanceId,
-                    selfServeExemptionSettings,
-                    default),
-                location,
-                identity,
-                default);
+            return new PolicyAssignmentData(displayName is null && policyDefinitionId is null && definitionVersion is null && latestDefinitionVersion is null && effectiveDefinitionVersion is null && scope is null && notScopes is null && parameters is null && description is null && metadata is null && enforcementMode is null && nonComplianceMessages is null && resourceSelectors is null && overrides is null && assignmentType is null && instanceId is null && selfServeExemptionSettings is null ? default : new PolicyAssignmentProperties(
+                displayName,
+                policyDefinitionId,
+                definitionVersion,
+                latestDefinitionVersion,
+                effectiveDefinitionVersion,
+                scope,
+                (notScopes ?? new ChangeTrackingList<string>()).ToList(),
+                parameters ?? new ChangeTrackingDictionary<string, PolicyParameterValue>(),
+                description,
+                metadata,
+                enforcementMode,
+                (nonComplianceMessages ?? new ChangeTrackingList<PolicyNonComplianceMessage>()).ToList(),
+                (resourceSelectors ?? new ChangeTrackingList<PolicyResourceSelector>()).ToList(),
+                (overrides ?? new ChangeTrackingList<PolicyOverride>()).ToList(),
+                assignmentType,
+                instanceId,
+                selfServeExemptionSettings,
+                default), name, location, identity, default);
         }
 
         /// <summary> The value of a parameter. </summary>
@@ -169,10 +157,6 @@ namespace Azure.ResourceManager.Resources.Policy.Models
             return new PolicyAssignmentPatch(resourceSelectors is null && overrides is null && selfServeExemptionSettings is null ? default : new PolicyAssignmentUpdateProperties((resourceSelectors ?? new ChangeTrackingList<PolicyResourceSelector>()).ToList(), (overrides ?? new ChangeTrackingList<PolicyOverride>()).ToList(), selfServeExemptionSettings, default), location, identity, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="namespaces"> The list of namespaces for the data policy manifest. </param>
         /// <param name="policyMode"> The policy mode of the data policy manifest. </param>
         /// <param name="isBuiltInOnly"> A value indicating whether policy mode is allowed only in built-in definitions. </param>
@@ -181,24 +165,19 @@ namespace Azure.ResourceManager.Resources.Policy.Models
         /// <param name="fieldValues"> The non-alias field accessor values that can be used in the policy rule. </param>
         /// <param name="standard"> The standard resource functions (subscription and/or resourceGroup). </param>
         /// <param name="custom"> An array of data manifest custom resource definitions. </param>
+        /// <param name="name"> The name of the DataPolicyManifest. </param>
         /// <returns> A new <see cref="Policy.DataPolicyManifestData"/> instance for mocking. </returns>
-        public static DataPolicyManifestData DataPolicyManifestData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<string> namespaces = default, string policyMode = default, bool? isBuiltInOnly = default, IEnumerable<PolicyResourceTypeAliases> resourceTypeAliases = default, IEnumerable<PolicyDataEffect> effects = default, IEnumerable<string> fieldValues = default, IEnumerable<string> standard = default, IEnumerable<PolicyDataManifestCustomResourceFunctionDetail> custom = default)
+        public static DataPolicyManifestData DataPolicyManifestData(IEnumerable<string> namespaces = default, string policyMode = default, bool? isBuiltInOnly = default, IEnumerable<PolicyResourceTypeAliases> resourceTypeAliases = default, IEnumerable<PolicyDataEffect> effects = default, IEnumerable<string> fieldValues = default, IEnumerable<string> standard = default, IEnumerable<PolicyDataManifestCustomResourceFunctionDetail> custom = default, string name = default)
         {
-            return new DataPolicyManifestData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                namespaces is null && policyMode is null && isBuiltInOnly is null && resourceTypeAliases is null && effects is null && fieldValues is null && standard is null && custom is null ? default : new DataPolicyManifestProperties(
-                    (namespaces ?? new ChangeTrackingList<string>()).ToList(),
-                    policyMode,
-                    isBuiltInOnly,
-                    (resourceTypeAliases ?? new ChangeTrackingList<PolicyResourceTypeAliases>()).ToList(),
-                    (effects ?? new ChangeTrackingList<PolicyDataEffect>()).ToList(),
-                    (fieldValues ?? new ChangeTrackingList<string>()).ToList(),
-                    standard is null && custom is null ? default : new DataManifestResourceFunctionsDefinition((standard ?? new ChangeTrackingList<string>()).ToList(), (custom ?? new ChangeTrackingList<PolicyDataManifestCustomResourceFunctionDetail>()).ToList(), default),
-                    default),
-                default);
+            return new DataPolicyManifestData(namespaces is null && policyMode is null && isBuiltInOnly is null && resourceTypeAliases is null && effects is null && fieldValues is null && standard is null && custom is null ? default : new DataPolicyManifestProperties(
+                (namespaces ?? new ChangeTrackingList<string>()).ToList(),
+                policyMode,
+                isBuiltInOnly,
+                (resourceTypeAliases ?? new ChangeTrackingList<PolicyResourceTypeAliases>()).ToList(),
+                (effects ?? new ChangeTrackingList<PolicyDataEffect>()).ToList(),
+                (fieldValues ?? new ChangeTrackingList<string>()).ToList(),
+                standard is null && custom is null ? default : new DataManifestResourceFunctionsDefinition((standard ?? new ChangeTrackingList<string>()).ToList(), (custom ?? new ChangeTrackingList<PolicyDataManifestCustomResourceFunctionDetail>()).ToList(), default),
+                default), name, default);
         }
 
         /// <summary> The resource type aliases definition. </summary>
@@ -288,10 +267,6 @@ namespace Azure.ResourceManager.Resources.Policy.Models
             return new PolicyDataManifestCustomResourceFunctionDetail(name, fullyQualifiedResourceType, (defaultProperties ?? new ChangeTrackingList<string>()).ToList(), isCustomPropertiesAllowed, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="policyType"> The type of policy definition. Possible values are NotSpecified, BuiltIn, Custom, and Static. </param>
         /// <param name="mode"> The policy definition mode. Some examples are All, Indexed, Microsoft.KeyVault.Data. </param>
         /// <param name="displayName"> The display name of the policy definition. </param>
@@ -302,27 +277,22 @@ namespace Azure.ResourceManager.Resources.Policy.Models
         /// <param name="version"> The policy definition version in #.#.# format. </param>
         /// <param name="versions"> A list of available versions for this policy definition. </param>
         /// <param name="externalEvaluationEnforcementSettings"> The details of the source of external evaluation results required by the policy during enforcement evaluation. </param>
+        /// <param name="name"> The name of the policy definition to get. </param>
         /// <returns> A new <see cref="Policy.PolicyDefinitionData"/> instance for mocking. </returns>
-        public static PolicyDefinitionData PolicyDefinitionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, PolicyType? policyType = default, string mode = default, string displayName = default, string description = default, BinaryData policyRule = default, BinaryData metadata = default, IDictionary<string, PolicyParameterMetadata> parameters = default, string version = default, IEnumerable<string> versions = default, PolicyExternalEvaluationEnforcementSettings externalEvaluationEnforcementSettings = default)
+        public static PolicyDefinitionData PolicyDefinitionData(PolicyType? policyType = default, string mode = default, string displayName = default, string description = default, BinaryData policyRule = default, BinaryData metadata = default, IDictionary<string, PolicyParameterMetadata> parameters = default, string version = default, IEnumerable<string> versions = default, PolicyExternalEvaluationEnforcementSettings externalEvaluationEnforcementSettings = default, string name = default)
         {
-            return new PolicyDefinitionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                policyType is null && mode is null && displayName is null && description is null && policyRule is null && metadata is null && parameters is null && version is null && versions is null && externalEvaluationEnforcementSettings is null ? default : new PolicyDefinitionProperties(
-                    policyType,
-                    mode,
-                    displayName,
-                    description,
-                    policyRule,
-                    metadata,
-                    parameters ?? new ChangeTrackingDictionary<string, PolicyParameterMetadata>(),
-                    version,
-                    (versions ?? new ChangeTrackingList<string>()).ToList(),
-                    externalEvaluationEnforcementSettings,
-                    default),
-                default);
+            return new PolicyDefinitionData(policyType is null && mode is null && displayName is null && description is null && policyRule is null && metadata is null && parameters is null && version is null && versions is null && externalEvaluationEnforcementSettings is null ? default : new PolicyDefinitionProperties(
+                policyType,
+                mode,
+                displayName,
+                description,
+                policyRule,
+                metadata,
+                parameters ?? new ChangeTrackingDictionary<string, PolicyParameterMetadata>(),
+                version,
+                (versions ?? new ChangeTrackingList<string>()).ToList(),
+                externalEvaluationEnforcementSettings,
+                default), name, default);
         }
 
         /// <summary> The definition of a parameter that can be provided to the policy. </summary>
@@ -381,10 +351,6 @@ namespace Azure.ResourceManager.Resources.Policy.Models
             return new PolicyExternalEvaluationEndpointSettings(kind, details, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="policyType"> The type of policy definition. Possible values are NotSpecified, BuiltIn, Custom, and Static. </param>
         /// <param name="mode"> The policy definition mode. Some examples are All, Indexed, Microsoft.KeyVault.Data. </param>
         /// <param name="displayName"> The display name of the policy definition. </param>
@@ -394,32 +360,23 @@ namespace Azure.ResourceManager.Resources.Policy.Models
         /// <param name="parameters"> The parameter definitions for parameters used in the policy rule. The keys are the parameter names. </param>
         /// <param name="version"> The policy definition version in #.#.# format. </param>
         /// <param name="externalEvaluationEnforcementSettings"> The details of the source of external evaluation results required by the policy during enforcement evaluation. </param>
+        /// <param name="name"> The policy definition version.  The format is x.y.z where x is the major version number, y is the minor version number, and z is the patch number. </param>
         /// <returns> A new <see cref="Policy.PolicyDefinitionVersionData"/> instance for mocking. </returns>
-        public static PolicyDefinitionVersionData PolicyDefinitionVersionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, PolicyType? policyType = default, string mode = default, string displayName = default, string description = default, BinaryData policyRule = default, BinaryData metadata = default, IDictionary<string, PolicyParameterMetadata> parameters = default, string version = default, PolicyExternalEvaluationEnforcementSettings externalEvaluationEnforcementSettings = default)
+        public static PolicyDefinitionVersionData PolicyDefinitionVersionData(PolicyType? policyType = default, string mode = default, string displayName = default, string description = default, BinaryData policyRule = default, BinaryData metadata = default, IDictionary<string, PolicyParameterMetadata> parameters = default, string version = default, PolicyExternalEvaluationEnforcementSettings externalEvaluationEnforcementSettings = default, string name = default)
         {
-            return new PolicyDefinitionVersionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                policyType is null && mode is null && displayName is null && description is null && policyRule is null && metadata is null && parameters is null && version is null && externalEvaluationEnforcementSettings is null ? default : new PolicyDefinitionVersionProperties(
-                    policyType,
-                    mode,
-                    displayName,
-                    description,
-                    policyRule,
-                    metadata,
-                    parameters ?? new ChangeTrackingDictionary<string, PolicyParameterMetadata>(),
-                    version,
-                    externalEvaluationEnforcementSettings,
-                    default),
-                default);
+            return new PolicyDefinitionVersionData(policyType is null && mode is null && displayName is null && description is null && policyRule is null && metadata is null && parameters is null && version is null && externalEvaluationEnforcementSettings is null ? default : new PolicyDefinitionVersionProperties(
+                policyType,
+                mode,
+                displayName,
+                description,
+                policyRule,
+                metadata,
+                parameters ?? new ChangeTrackingDictionary<string, PolicyParameterMetadata>(),
+                version,
+                externalEvaluationEnforcementSettings,
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="policyAssignmentId"> The ID of the policy assignment that is being exempted. </param>
         /// <param name="policyDefinitionReferenceIds"> The policy definition reference ID list when the associated policy assignment is an assignment of a policy set definition. </param>
         /// <param name="exemptionCategory"> The policy exemption category. Possible values are Waiver and Mitigated. </param>
@@ -429,26 +386,21 @@ namespace Azure.ResourceManager.Resources.Policy.Models
         /// <param name="metadata"> The policy exemption metadata. Metadata is an open ended object and is typically a collection of key value pairs. </param>
         /// <param name="resourceSelectors"> The resource selector list to filter policies by resource properties. </param>
         /// <param name="assignmentScopeValidation"> The option whether validate the exemption is at or under the assignment scope. </param>
+        /// <param name="name"> The name of the policy exemption to get. </param>
         /// <returns> A new <see cref="Policy.PolicyExemptionData"/> instance for mocking. </returns>
-        public static PolicyExemptionData PolicyExemptionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string policyAssignmentId = default, IEnumerable<string> policyDefinitionReferenceIds = default, PolicyExemptionCategory? exemptionCategory = default, DateTimeOffset? expiresOn = default, string displayName = default, string description = default, BinaryData metadata = default, IEnumerable<PolicyResourceSelector> resourceSelectors = default, PolicyAssignmentScopeValidation? assignmentScopeValidation = default)
+        public static PolicyExemptionData PolicyExemptionData(string policyAssignmentId = default, IEnumerable<string> policyDefinitionReferenceIds = default, PolicyExemptionCategory? exemptionCategory = default, DateTimeOffset? expiresOn = default, string displayName = default, string description = default, BinaryData metadata = default, IEnumerable<PolicyResourceSelector> resourceSelectors = default, PolicyAssignmentScopeValidation? assignmentScopeValidation = default, string name = default)
         {
-            return new PolicyExemptionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                policyAssignmentId is null && policyDefinitionReferenceIds is null && exemptionCategory is null && expiresOn is null && displayName is null && description is null && metadata is null && resourceSelectors is null && assignmentScopeValidation is null ? default : new PolicyExemptionProperties(
-                    policyAssignmentId,
-                    (policyDefinitionReferenceIds ?? new ChangeTrackingList<string>()).ToList(),
-                    exemptionCategory.GetValueOrDefault(),
-                    expiresOn,
-                    displayName,
-                    description,
-                    metadata,
-                    (resourceSelectors ?? new ChangeTrackingList<PolicyResourceSelector>()).ToList(),
-                    assignmentScopeValidation,
-                    default),
-                default);
+            return new PolicyExemptionData(policyAssignmentId is null && policyDefinitionReferenceIds is null && exemptionCategory is null && expiresOn is null && displayName is null && description is null && metadata is null && resourceSelectors is null && assignmentScopeValidation is null ? default : new PolicyExemptionProperties(
+                policyAssignmentId,
+                (policyDefinitionReferenceIds ?? new ChangeTrackingList<string>()).ToList(),
+                exemptionCategory.GetValueOrDefault(),
+                expiresOn,
+                displayName,
+                description,
+                metadata,
+                (resourceSelectors ?? new ChangeTrackingList<PolicyResourceSelector>()).ToList(),
+                assignmentScopeValidation,
+                default), name, default);
         }
 
         /// <param name="resourceSelectors"> The resource selector list to filter policies by resource properties. </param>
@@ -459,10 +411,6 @@ namespace Azure.ResourceManager.Resources.Policy.Models
             return new PolicyExemptionPatch(resourceSelectors is null && assignmentScopeValidation is null ? default : new PolicyExemptionUpdateProperties((resourceSelectors ?? new ChangeTrackingList<PolicyResourceSelector>()).ToList(), assignmentScopeValidation, default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="policyType"> The type of policy set definition. Possible values are NotSpecified, BuiltIn, Custom, and Static. </param>
         /// <param name="displayName"> The display name of the policy set definition. </param>
         /// <param name="description"> The policy set definition description. </param>
@@ -472,26 +420,21 @@ namespace Azure.ResourceManager.Resources.Policy.Models
         /// <param name="policyDefinitionGroups"> The metadata describing groups of policy definition references within the policy set definition. </param>
         /// <param name="version"> The policy set definition version in #.#.# format. </param>
         /// <param name="versions"> A list of available versions for this policy set definition. </param>
+        /// <param name="name"> The name of the policy set definition to get. </param>
         /// <returns> A new <see cref="Policy.PolicySetDefinitionData"/> instance for mocking. </returns>
-        public static PolicySetDefinitionData PolicySetDefinitionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, PolicyType? policyType = default, string displayName = default, string description = default, BinaryData metadata = default, IDictionary<string, PolicyParameterMetadata> parameters = default, IEnumerable<PolicyDefinitionReference> policyDefinitions = default, IEnumerable<PolicyDefinitionGroup> policyDefinitionGroups = default, string version = default, IEnumerable<string> versions = default)
+        public static PolicySetDefinitionData PolicySetDefinitionData(PolicyType? policyType = default, string displayName = default, string description = default, BinaryData metadata = default, IDictionary<string, PolicyParameterMetadata> parameters = default, IEnumerable<PolicyDefinitionReference> policyDefinitions = default, IEnumerable<PolicyDefinitionGroup> policyDefinitionGroups = default, string version = default, IEnumerable<string> versions = default, string name = default)
         {
-            return new PolicySetDefinitionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                policyType is null && displayName is null && description is null && metadata is null && parameters is null && policyDefinitions is null && policyDefinitionGroups is null && version is null && versions is null ? default : new PolicySetDefinitionProperties(
-                    policyType,
-                    displayName,
-                    description,
-                    metadata,
-                    parameters ?? new ChangeTrackingDictionary<string, PolicyParameterMetadata>(),
-                    (policyDefinitions ?? new ChangeTrackingList<PolicyDefinitionReference>()).ToList(),
-                    (policyDefinitionGroups ?? new ChangeTrackingList<PolicyDefinitionGroup>()).ToList(),
-                    version,
-                    (versions ?? new ChangeTrackingList<string>()).ToList(),
-                    default),
-                default);
+            return new PolicySetDefinitionData(policyType is null && displayName is null && description is null && metadata is null && parameters is null && policyDefinitions is null && policyDefinitionGroups is null && version is null && versions is null ? default : new PolicySetDefinitionProperties(
+                policyType,
+                displayName,
+                description,
+                metadata,
+                parameters ?? new ChangeTrackingDictionary<string, PolicyParameterMetadata>(),
+                (policyDefinitions ?? new ChangeTrackingList<PolicyDefinitionReference>()).ToList(),
+                (policyDefinitionGroups ?? new ChangeTrackingList<PolicyDefinitionGroup>()).ToList(),
+                version,
+                (versions ?? new ChangeTrackingList<string>()).ToList(),
+                default), name, default);
         }
 
         /// <summary> The policy definition reference. </summary>
@@ -537,10 +480,6 @@ namespace Azure.ResourceManager.Resources.Policy.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="policyType"> The type of policy definition. Possible values are NotSpecified, BuiltIn, Custom, and Static. </param>
         /// <param name="displayName"> The display name of the policy set definition. </param>
         /// <param name="description"> The policy set definition description. </param>
@@ -549,42 +488,28 @@ namespace Azure.ResourceManager.Resources.Policy.Models
         /// <param name="policyDefinitions"> An array of policy definition references. </param>
         /// <param name="policyDefinitionGroups"> The metadata describing groups of policy definition references within the policy set definition. </param>
         /// <param name="version"> The policy set definition version in #.#.# format. </param>
+        /// <param name="name"> The policy set definition version.  The format is x.y.z where x is the major version number, y is the minor version number, and z is the patch number. </param>
         /// <returns> A new <see cref="Policy.PolicySetDefinitionVersionData"/> instance for mocking. </returns>
-        public static PolicySetDefinitionVersionData PolicySetDefinitionVersionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, PolicyType? policyType = default, string displayName = default, string description = default, BinaryData metadata = default, IDictionary<string, PolicyParameterMetadata> parameters = default, IEnumerable<PolicyDefinitionReference> policyDefinitions = default, IEnumerable<PolicyDefinitionGroup> policyDefinitionGroups = default, string version = default)
+        public static PolicySetDefinitionVersionData PolicySetDefinitionVersionData(PolicyType? policyType = default, string displayName = default, string description = default, BinaryData metadata = default, IDictionary<string, PolicyParameterMetadata> parameters = default, IEnumerable<PolicyDefinitionReference> policyDefinitions = default, IEnumerable<PolicyDefinitionGroup> policyDefinitionGroups = default, string version = default, string name = default)
         {
-            return new PolicySetDefinitionVersionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                policyType is null && displayName is null && description is null && metadata is null && parameters is null && policyDefinitions is null && policyDefinitionGroups is null && version is null ? default : new PolicySetDefinitionVersionProperties(
-                    policyType,
-                    displayName,
-                    description,
-                    metadata,
-                    parameters ?? new ChangeTrackingDictionary<string, PolicyParameterMetadata>(),
-                    (policyDefinitions ?? new ChangeTrackingList<PolicyDefinitionReference>()).ToList(),
-                    (policyDefinitionGroups ?? new ChangeTrackingList<PolicyDefinitionGroup>()).ToList(),
-                    version,
-                    default),
-                default);
+            return new PolicySetDefinitionVersionData(policyType is null && displayName is null && description is null && metadata is null && parameters is null && policyDefinitions is null && policyDefinitionGroups is null && version is null ? default : new PolicySetDefinitionVersionProperties(
+                policyType,
+                displayName,
+                description,
+                metadata,
+                parameters ?? new ChangeTrackingDictionary<string, PolicyParameterMetadata>(),
+                (policyDefinitions ?? new ChangeTrackingList<PolicyDefinitionReference>()).ToList(),
+                (policyDefinitionGroups ?? new ChangeTrackingList<PolicyDefinitionGroup>()).ToList(),
+                version,
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="columns"> Variable column definitions. </param>
+        /// <param name="name"> The name of the variable to operate on. </param>
         /// <returns> A new <see cref="Policy.VariableData"/> instance for mocking. </returns>
-        public static VariableData VariableData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<PolicyVariableColumn> columns = default)
+        public static VariableData VariableData(IEnumerable<PolicyVariableColumn> columns = default, string name = default)
         {
-            return new VariableData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                columns is null ? default : new PolicyVariableProperties((columns ?? new ChangeTrackingList<PolicyVariableColumn>()).ToList(), default),
-                default);
+            return new VariableData(columns is null ? default : new PolicyVariableProperties((columns ?? new ChangeTrackingList<PolicyVariableColumn>()).ToList(), default), name, default);
         }
 
         /// <summary> The variable column. </summary>
@@ -595,21 +520,12 @@ namespace Azure.ResourceManager.Resources.Policy.Models
             return new PolicyVariableColumn(columnName, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="values"> Variable value column value array. </param>
+        /// <param name="name"> The name of the variable value to operate on. </param>
         /// <returns> A new <see cref="Policy.VariableValueData"/> instance for mocking. </returns>
-        public static VariableValueData VariableValueData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<PolicyVariableValueColumnValue> values = default)
+        public static VariableValueData VariableValueData(IEnumerable<PolicyVariableValueColumnValue> values = default, string name = default)
         {
-            return new VariableValueData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                values is null ? default : new PolicyVariableValueProperties((values ?? new ChangeTrackingList<PolicyVariableValueColumnValue>()).ToList(), default),
-                default);
+            return new VariableValueData(values is null ? default : new PolicyVariableValueProperties((values ?? new ChangeTrackingList<PolicyVariableValueColumnValue>()).ToList(), default), name, default);
         }
 
         /// <summary> The name value tuple for this variable value column. </summary>

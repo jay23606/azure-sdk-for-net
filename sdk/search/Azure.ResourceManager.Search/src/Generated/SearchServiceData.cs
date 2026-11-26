@@ -27,19 +27,17 @@ namespace Azure.ResourceManager.Search
         }
 
         /// <summary> Initializes a new instance of <see cref="SearchServiceData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> Properties of the search service. </param>
+        /// <param name="name"> The name of the Azure AI Search service associated with the specified resource group. </param>
         /// <param name="sku"> The SKU of the search service, which determines price tier and capacity limits. This property is required when creating a new search service. </param>
         /// <param name="identity"> The identity of the resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SearchServiceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, SearchServiceProperties properties, SearchSku sku, ManagedServiceIdentity identity, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, tags, location)
+        internal SearchServiceData(IDictionary<string, string> tags, AzureLocation location, SearchServiceProperties properties, string name, SearchSku sku, ManagedServiceIdentity identity, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(tags, location)
         {
             Properties = properties;
+            Name = name;
             Sku = sku;
             Identity = identity;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -48,6 +46,10 @@ namespace Azure.ResourceManager.Search
         /// <summary> Properties of the search service. </summary>
         [WirePath("properties")]
         internal SearchServiceProperties Properties { get; set; }
+
+        /// <summary> The name of the Azure AI Search service associated with the specified resource group. </summary>
+        [WirePath("name")]
+        public string Name { get; }
 
         /// <summary> The SKU of the search service, which determines price tier and capacity limits. This property is required when creating a new search service. </summary>
         [WirePath("sku")]

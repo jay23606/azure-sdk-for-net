@@ -25,17 +25,15 @@ namespace Azure.ResourceManager.Resources.Policy
         }
 
         /// <summary> Initializes a new instance of <see cref="PolicyAssignmentData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Properties for the policy assignment. </param>
+        /// <param name="name"> The name of the policy assignment to get. </param>
         /// <param name="location"> The location of the policy assignment. Only required when utilizing managed identity. </param>
         /// <param name="identity"> The managed identity associated with the policy assignment. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PolicyAssignmentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, PolicyAssignmentProperties properties, AzureLocation? location, PolicyAssignmentIdentity identity, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal PolicyAssignmentData(PolicyAssignmentProperties properties, string name, AzureLocation? location, PolicyAssignmentIdentity identity, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             Location = location;
             Identity = identity;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -43,6 +41,9 @@ namespace Azure.ResourceManager.Resources.Policy
 
         /// <summary> Properties for the policy assignment. </summary>
         internal PolicyAssignmentProperties Properties { get; set; }
+
+        /// <summary> The name of the policy assignment to get. </summary>
+        public string Name { get; }
 
         /// <summary> The location of the policy assignment. Only required when utilizing managed identity. </summary>
         public AzureLocation? Location { get; set; }

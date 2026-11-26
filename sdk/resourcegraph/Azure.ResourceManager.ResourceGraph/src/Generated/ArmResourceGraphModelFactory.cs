@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using Azure;
 using Azure.Core;
@@ -23,21 +24,12 @@ namespace Azure.ResourceManager.ResourceGraph.Models
         /// An offering, the global product boundary a partner onboards under. It owns the demand side
         /// (ontologies and query endpoints) and the supply side (data onboardings).
         /// </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the Offering. </param>
         /// <returns> A new <see cref="ResourceGraph.OfferingData"/> instance for mocking. </returns>
-        public static OfferingData OfferingData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, OfferingProperties properties = default)
+        public static OfferingData OfferingData(OfferingProperties properties = default, string name = default)
         {
-            return new OfferingData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new OfferingData(properties, name, default);
         }
 
         /// <summary>
@@ -75,21 +67,12 @@ namespace Azure.ResourceManager.ResourceGraph.Models
         /// An ontology, the data-model blueprint that declares the node and edge types a partner's scenario
         /// needs. The definition is global; its per-region rollout lives on the activation children.
         /// </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the Ontology. </param>
         /// <returns> A new <see cref="ResourceGraph.OntologyData"/> instance for mocking. </returns>
-        public static OntologyData OntologyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, OntologyProperties properties = default)
+        public static OntologyData OntologyData(OntologyProperties properties = default, string name = default)
         {
-            return new OntologyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new OntologyData(properties, name, default);
         }
 
         /// <summary>
@@ -213,21 +196,12 @@ namespace Azure.ResourceManager.ResourceGraph.Models
         /// generate unmet supply when `autoOnboard` is enabled; operators approve the generated records.
         /// There is no public data-onboarding write operation.
         /// </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the DataOnboarding. </param>
         /// <returns> A new <see cref="ResourceGraph.DataOnboardingData"/> instance for mocking. </returns>
-        public static DataOnboardingData DataOnboardingData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DataOnboardingProperties properties = default)
+        public static DataOnboardingData DataOnboardingData(DataOnboardingProperties properties = default, string name = default)
         {
-            return new DataOnboardingData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new DataOnboardingData(properties, name, default);
         }
 
         /// <summary>
@@ -379,21 +353,12 @@ namespace Azure.ResourceManager.ResourceGraph.Models
                 expectedEdgeCount);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="onboardingLocationProvisioningState"> The provisioning state of the location grouping. </param>
+        /// <param name="name"> The name of the DataOnboardingLocation. </param>
         /// <returns> A new <see cref="ResourceGraph.DataOnboardingLocationData"/> instance for mocking. </returns>
-        public static DataOnboardingLocationData DataOnboardingLocationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, OnboardingProvisioningState? onboardingLocationProvisioningState = default)
+        public static DataOnboardingLocationData DataOnboardingLocationData(OnboardingProvisioningState? onboardingLocationProvisioningState = default, string name = default)
         {
-            return new DataOnboardingLocationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                onboardingLocationProvisioningState is null ? default : new OnboardingLocationProperties(onboardingLocationProvisioningState, default),
-                default);
+            return new DataOnboardingLocationData(onboardingLocationProvisioningState is null ? default : new OnboardingLocationProperties(onboardingLocationProvisioningState, default), name, default);
         }
 
         /// <summary>
@@ -402,21 +367,12 @@ namespace Azure.ResourceManager.ResourceGraph.Models
         /// review workflow as the supply is rolled out. There is exactly one activation per region, so the
         /// resource is a singleton addressed by the fixed name `default`.
         /// </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the DataOnboardingActivation. </param>
         /// <returns> A new <see cref="ResourceGraph.DataOnboardingActivationData"/> instance for mocking. </returns>
-        public static DataOnboardingActivationData DataOnboardingActivationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, RegionalActivationProperties properties = default)
+        public static DataOnboardingActivationData DataOnboardingActivationData(RegionalActivationProperties properties = default, string name = default)
         {
-            return new DataOnboardingActivationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new DataOnboardingActivationData(properties, name, default);
         }
 
         /// <summary>
@@ -523,21 +479,12 @@ namespace Azure.ResourceManager.ResourceGraph.Models
         /// A query endpoint, the consumer-side activation request that binds an approved ontology to a
         /// queryable surface.
         /// </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the QueryEndpoint. </param>
         /// <returns> A new <see cref="ResourceGraph.QueryEndpointData"/> instance for mocking. </returns>
-        public static QueryEndpointData QueryEndpointData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, QueryEndpointProperties properties = default)
+        public static QueryEndpointData QueryEndpointData(QueryEndpointProperties properties = default, string name = default)
         {
-            return new QueryEndpointData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new QueryEndpointData(properties, name, default);
         }
 
         /// <summary>
@@ -567,80 +514,44 @@ namespace Azure.ResourceManager.ResourceGraph.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="onboardingLocationProvisioningState"> The provisioning state of the location grouping. </param>
+        /// <param name="name"> The name of the OntologyLocation. </param>
         /// <returns> A new <see cref="ResourceGraph.OntologyLocationData"/> instance for mocking. </returns>
-        public static OntologyLocationData OntologyLocationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, OnboardingProvisioningState? onboardingLocationProvisioningState = default)
+        public static OntologyLocationData OntologyLocationData(OnboardingProvisioningState? onboardingLocationProvisioningState = default, string name = default)
         {
-            return new OntologyLocationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                onboardingLocationProvisioningState is null ? default : new OnboardingLocationProperties(onboardingLocationProvisioningState, default),
-                default);
+            return new OntologyLocationData(onboardingLocationProvisioningState is null ? default : new OnboardingLocationProperties(onboardingLocationProvisioningState, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="onboardingLocationProvisioningState"> The provisioning state of the location grouping. </param>
+        /// <param name="name"> The name of the QueryEndpointLocation. </param>
         /// <returns> A new <see cref="ResourceGraph.QueryEndpointLocationData"/> instance for mocking. </returns>
-        public static QueryEndpointLocationData QueryEndpointLocationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, OnboardingProvisioningState? onboardingLocationProvisioningState = default)
+        public static QueryEndpointLocationData QueryEndpointLocationData(OnboardingProvisioningState? onboardingLocationProvisioningState = default, string name = default)
         {
-            return new QueryEndpointLocationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                onboardingLocationProvisioningState is null ? default : new OnboardingLocationProperties(onboardingLocationProvisioningState, default),
-                default);
+            return new QueryEndpointLocationData(onboardingLocationProvisioningState is null ? default : new OnboardingLocationProperties(onboardingLocationProvisioningState, default), name, default);
         }
 
         /// <summary>
         /// The activation of an ontology in a single Azure region. There is exactly one activation per
         /// region, so the resource is a singleton addressed by the fixed name `default`.
         /// </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the OntologyActivation. </param>
         /// <returns> A new <see cref="ResourceGraph.OntologyActivationData"/> instance for mocking. </returns>
-        public static OntologyActivationData OntologyActivationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, RegionalActivationProperties properties = default)
+        public static OntologyActivationData OntologyActivationData(RegionalActivationProperties properties = default, string name = default)
         {
-            return new OntologyActivationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new OntologyActivationData(properties, name, default);
         }
 
         /// <summary>
         /// The activation of a query endpoint in a single Azure region. There is exactly one activation per
         /// region, so the resource is a singleton addressed by the fixed name `default`.
         /// </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the QueryEndpointActivation. </param>
         /// <returns> A new <see cref="ResourceGraph.QueryEndpointActivationData"/> instance for mocking. </returns>
-        public static QueryEndpointActivationData QueryEndpointActivationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, QueryEndpointActivationProperties properties = default)
+        public static QueryEndpointActivationData QueryEndpointActivationData(QueryEndpointActivationProperties properties = default, string name = default)
         {
-            return new QueryEndpointActivationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new QueryEndpointActivationData(properties, name, default);
         }
 
         /// <summary> The properties of a per-region query endpoint activation. </summary>
@@ -986,32 +897,19 @@ namespace Azure.ResourceManager.ResourceGraph.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="modifiedOn"> Date and time in UTC of the last modification that was made to this graph query definition. </param>
         /// <param name="description"> The description of a graph query. </param>
         /// <param name="query"> KQL query that will be graph. </param>
         /// <param name="resultKind"> Enum indicating a type of graph query. </param>
-        /// <param name="etag"> This will be used to handle Optimistic Concurrency. If not present, it will always overwrite the existing resource without checking conflict. </param>
+        /// <param name="eTag"> This will be used to handle Optimistic Concurrency. If not present, it will always overwrite the existing resource without checking conflict. </param>
         /// <returns> A new <see cref="ResourceGraph.ResourceGraphQueryData"/> instance for mocking. </returns>
-        public static ResourceGraphQueryData ResourceGraphQueryData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, DateTimeOffset? modifiedOn = default, string description = default, string query = default, ResultKind? resultKind = default, ETag? etag = default)
+        public static ResourceGraphQueryData ResourceGraphQueryData(IDictionary<string, string> tags = default, AzureLocation location = default, DateTimeOffset? modifiedOn = default, string description = default, string query = default, ResultKind? resultKind = default, ETag? eTag = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new ResourceGraphQueryData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                modifiedOn is null && description is null && query is null && resultKind is null ? default : new GraphQueryProperties(modifiedOn, description, query, resultKind, default),
-                etag,
-                default);
+            return new ResourceGraphQueryData(tags ?? new ChangeTrackingDictionary<string, string>(), location, modifiedOn is null && description is null && query is null && resultKind is null ? default : new GraphQueryProperties(modifiedOn, description, query, resultKind, default), eTag, default);
         }
 
         /// <param name="tags"> Resource tags. </param>
@@ -1024,6 +922,25 @@ namespace Azure.ResourceManager.ResourceGraph.Models
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new ResourceGraphQueryPatch(tags ?? new ChangeTrackingDictionary<string, string>(), eTag, description is null && query is null ? default : new GraphQueryPropertiesUpdateParameters(description, query, default), default);
+        }
+
+        /// <summary> Graph Query entity definition. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="modifiedOn"> Date and time in UTC of the last modification that was made to this graph query definition. </param>
+        /// <param name="description"> The description of a graph query. </param>
+        /// <param name="query"> KQL query that will be graph. </param>
+        /// <param name="resultKind"> Enum indicating a type of graph query. </param>
+        /// <param name="etag"> This will be used to handle Optimistic Concurrency. If not present, it will always overwrite the existing resource without checking conflict. </param>
+        /// <returns> A new <see cref="ResourceGraph.ResourceGraphQueryData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ResourceGraphQueryData ResourceGraphQueryData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, DateTimeOffset? modifiedOn, string description, string query, ResultKind? resultKind, ETag? etag)
+        {
+            return new ResourceGraphQueryData(tags ?? new ChangeTrackingDictionary<string, string>(), location, modifiedOn is null && description is null && query is null && resultKind is null ? default : new GraphQueryProperties(modifiedOn, description, query, resultKind, default), etag, default);
         }
     }
 }

@@ -19,10 +19,6 @@ namespace Azure.ResourceManager.SecurityCenter.Models
     /// <summary> A factory class for creating instances of the models for mocking. </summary>
     public static partial class ArmSecurityCenterModelFactory
     {
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="version"> Schema version. </param>
         /// <param name="alertType"> Unique identifier for the detection logic (all alert instances from the same detection logic will have the same alertType). </param>
         /// <param name="systemAlertId"> Unique identifier for the alert. </param>
@@ -50,44 +46,39 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         /// <param name="techniques"> kill chain related techniques behind the alert. </param>
         /// <param name="subTechniques"> Kill chain related sub-techniques behind the alert. </param>
         /// <param name="supportingEvidence"> Changing set of properties depending on the supportingEvidence type. </param>
+        /// <param name="name"> Name of the alert object. </param>
         /// <returns> A new <see cref="SecurityCenter.SecurityAlertData"/> instance for mocking. </returns>
-        public static SecurityAlertData SecurityAlertData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string version = default, string alertType = default, string systemAlertId = default, string productComponentName = default, string alertDisplayName = default, string description = default, SecurityAlertSeverity? severity = default, KillChainIntent? intent = default, DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, IEnumerable<SecurityAlertResourceIdentifier> resourceIdentifiers = default, IEnumerable<string> remediationSteps = default, string vendorName = default, SecurityAlertStatus? status = default, IEnumerable<IDictionary<string, string>> extendedLinks = default, Uri alertUri = default, DateTimeOffset? generatedOn = default, string productName = default, DateTimeOffset? processingEndOn = default, IEnumerable<SecurityAlertEntity> entities = default, bool? isIncident = default, string correlationKey = default, IDictionary<string, string> extendedProperties = default, string compromisedEntity = default, IEnumerable<string> techniques = default, IEnumerable<string> subTechniques = default, SecurityAlertSupportingEvidence supportingEvidence = default)
+        public static SecurityAlertData SecurityAlertData(string version = default, string alertType = default, string systemAlertId = default, string productComponentName = default, string alertDisplayName = default, string description = default, SecurityAlertSeverity? severity = default, KillChainIntent? intent = default, DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, IEnumerable<SecurityAlertResourceIdentifier> resourceIdentifiers = default, IEnumerable<string> remediationSteps = default, string vendorName = default, SecurityAlertStatus? status = default, IEnumerable<IDictionary<string, string>> extendedLinks = default, Uri alertUri = default, DateTimeOffset? generatedOn = default, string productName = default, DateTimeOffset? processingEndOn = default, IEnumerable<SecurityAlertEntity> entities = default, bool? isIncident = default, string correlationKey = default, IDictionary<string, string> extendedProperties = default, string compromisedEntity = default, IEnumerable<string> techniques = default, IEnumerable<string> subTechniques = default, SecurityAlertSupportingEvidence supportingEvidence = default, string name = default)
         {
-            return new SecurityAlertData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                version is null && alertType is null && systemAlertId is null && productComponentName is null && alertDisplayName is null && description is null && severity is null && intent is null && startOn is null && endOn is null && resourceIdentifiers is null && remediationSteps is null && vendorName is null && status is null && extendedLinks is null && alertUri is null && generatedOn is null && productName is null && processingEndOn is null && entities is null && isIncident is null && correlationKey is null && extendedProperties is null && compromisedEntity is null && techniques is null && subTechniques is null && supportingEvidence is null ? default : new AlertProperties(
-                    version,
-                    alertType,
-                    systemAlertId,
-                    productComponentName,
-                    alertDisplayName,
-                    description,
-                    severity,
-                    intent,
-                    startOn,
-                    endOn,
-                    (resourceIdentifiers ?? new ChangeTrackingList<SecurityAlertResourceIdentifier>()).ToList(),
-                    (remediationSteps ?? new ChangeTrackingList<string>()).ToList(),
-                    vendorName,
-                    status,
-                    (extendedLinks ?? new ChangeTrackingList<IDictionary<string, string>>()).ToList(),
-                    alertUri,
-                    generatedOn,
-                    productName,
-                    processingEndOn,
-                    (entities ?? new ChangeTrackingList<SecurityAlertEntity>()).ToList(),
-                    isIncident,
-                    correlationKey,
-                    extendedProperties ?? new ChangeTrackingDictionary<string, string>(),
-                    compromisedEntity,
-                    (techniques ?? new ChangeTrackingList<string>()).ToList(),
-                    (subTechniques ?? new ChangeTrackingList<string>()).ToList(),
-                    supportingEvidence,
-                    default),
-                default);
+            return new SecurityAlertData(version is null && alertType is null && systemAlertId is null && productComponentName is null && alertDisplayName is null && description is null && severity is null && intent is null && startOn is null && endOn is null && resourceIdentifiers is null && remediationSteps is null && vendorName is null && status is null && extendedLinks is null && alertUri is null && generatedOn is null && productName is null && processingEndOn is null && entities is null && isIncident is null && correlationKey is null && extendedProperties is null && compromisedEntity is null && techniques is null && subTechniques is null && supportingEvidence is null ? default : new AlertProperties(
+                version,
+                alertType,
+                systemAlertId,
+                productComponentName,
+                alertDisplayName,
+                description,
+                severity,
+                intent,
+                startOn,
+                endOn,
+                (resourceIdentifiers ?? new ChangeTrackingList<SecurityAlertResourceIdentifier>()).ToList(),
+                (remediationSteps ?? new ChangeTrackingList<string>()).ToList(),
+                vendorName,
+                status,
+                (extendedLinks ?? new ChangeTrackingList<IDictionary<string, string>>()).ToList(),
+                alertUri,
+                generatedOn,
+                productName,
+                processingEndOn,
+                (entities ?? new ChangeTrackingList<SecurityAlertEntity>()).ToList(),
+                isIncident,
+                correlationKey,
+                extendedProperties ?? new ChangeTrackingDictionary<string, string>(),
+                compromisedEntity,
+                (techniques ?? new ChangeTrackingList<string>()).ToList(),
+                (subTechniques ?? new ChangeTrackingList<string>()).ToList(),
+                supportingEvidence,
+                default), name, default);
         }
 
         /// <summary>
@@ -182,6 +173,28 @@ namespace Azure.ResourceManager.SecurityCenter.Models
             return new SecurityAlertSimulatorBundlesRequestProperties(SecurityCenterKind.Bundles, additionalProperties ?? new ChangeTrackingDictionary<string, BinaryData>(), (bundles ?? new ChangeTrackingList<SecurityAlertSimulatorBundleType>()).ToList());
         }
 
+        /// <param name="alertType"> Type of the alert to automatically suppress. For all alert types, use '*'. </param>
+        /// <param name="lastModifiedOn"> The last time this rule was modified. </param>
+        /// <param name="expiresOn"> Expiration date of the rule, if value is not provided or provided as null there will no expiration at all. </param>
+        /// <param name="reason"> The reason for dismissing the alert. </param>
+        /// <param name="state"> Possible states of the rule. </param>
+        /// <param name="comment"> Any comment regarding the rule. </param>
+        /// <param name="suppressionAlertsScopeAllOf"> All the conditions inside need to be true in order to suppress the alert. </param>
+        /// <param name="name"> The unique name of the suppression alert rule. </param>
+        /// <returns> A new <see cref="SecurityCenter.SecurityAlertsSuppressionRuleData"/> instance for mocking. </returns>
+        public static SecurityAlertsSuppressionRuleData SecurityAlertsSuppressionRuleData(string alertType = default, DateTimeOffset? lastModifiedOn = default, DateTimeOffset? expiresOn = default, string reason = default, SecurityAlertsSuppressionRuleState? state = default, string comment = default, IEnumerable<SuppressionAlertsScopeElement> suppressionAlertsScopeAllOf = default, string name = default)
+        {
+            return new SecurityAlertsSuppressionRuleData(alertType is null && lastModifiedOn is null && expiresOn is null && reason is null && state is null && comment is null && suppressionAlertsScopeAllOf is null ? default : new AlertsSuppressionRuleProperties(
+                alertType,
+                lastModifiedOn,
+                expiresOn,
+                reason,
+                state.GetValueOrDefault(),
+                comment,
+                suppressionAlertsScopeAllOf is null ? default : new SuppressionAlertsScope((suppressionAlertsScopeAllOf ?? new ChangeTrackingList<SuppressionAlertsScopeElement>()).ToList(), default),
+                default), name, default);
+        }
+
         /// <summary> A more specific scope used to identify the alerts to suppress. </summary>
         /// <param name="field"> The alert entity type to suppress by. </param>
         /// <param name="additionalProperties"></param>
@@ -193,30 +206,17 @@ namespace Azure.ResourceManager.SecurityCenter.Models
             return new SuppressionAlertsScopeElement(@field, additionalProperties ?? new ChangeTrackingDictionary<string, BinaryData>());
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="displayName"> display name of the application. </param>
         /// <param name="description"> description of the application. </param>
         /// <param name="sourceResourceType"> The application source, what it affects, e.g. Assessments. </param>
         /// <param name="conditionSets"> The application conditionSets - see examples. </param>
+        /// <param name="name"> The security Application key - unique key for the standard application. </param>
         /// <returns> A new <see cref="SecurityCenter.SecurityApplicationData"/> instance for mocking. </returns>
-        public static SecurityApplicationData SecurityApplicationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string displayName = default, string description = default, ApplicationSourceResourceType? sourceResourceType = default, IEnumerable<BinaryData> conditionSets = default)
+        public static SecurityApplicationData SecurityApplicationData(string displayName = default, string description = default, ApplicationSourceResourceType? sourceResourceType = default, IEnumerable<BinaryData> conditionSets = default, string name = default)
         {
-            return new SecurityApplicationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                displayName is null && description is null && sourceResourceType is null && conditionSets is null ? default : new ApplicationProperties(displayName, description, sourceResourceType.GetValueOrDefault(), (conditionSets ?? new ChangeTrackingList<BinaryData>()).ToList(), default),
-                default);
+            return new SecurityApplicationData(displayName is null && description is null && sourceResourceType is null && conditionSets is null ? default : new ApplicationProperties(displayName, description, sourceResourceType.GetValueOrDefault(), (conditionSets ?? new ChangeTrackingList<BinaryData>()).ToList(), default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="displayName"> User friendly display name of the assessment. </param>
         /// <param name="policyDefinitionId"> Azure resource ID of the policy definition that turns this assessment calculation on. </param>
         /// <param name="description"> Human readable description of the assessment. </param>
@@ -233,33 +233,28 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         /// <param name="plannedDeprecationDate"> Gets or sets the PlannedDeprecationDate. </param>
         /// <param name="tactics"> Gets the Tactics. </param>
         /// <param name="techniques"> Gets the Techniques. </param>
+        /// <param name="name"> The Assessment Key - Unique key for the assessment type. </param>
         /// <returns> A new <see cref="SecurityCenter.SecurityAssessmentMetadataData"/> instance for mocking. </returns>
-        public static SecurityAssessmentMetadataData SecurityAssessmentMetadataData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string displayName = default, ResourceIdentifier policyDefinitionId = default, string description = default, string remediationDescription = default, IEnumerable<SecurityAssessmentResourceCategory> categories = default, SecurityAssessmentSeverity? severity = default, SecurityAssessmentUserImpact? userImpact = default, ImplementationEffort? implementationEffort = default, IEnumerable<SecurityThreat> threats = default, bool? isPreview = default, SecurityAssessmentType? assessmentType = default, SecurityAssessmentMetadataPartner partnerData = default, SecurityAssessmentPublishDates publishDates = default, string plannedDeprecationDate = default, IEnumerable<SecurityAssessmentTactic> tactics = default, IEnumerable<SecurityAssessmentTechnique> techniques = default)
+        public static SecurityAssessmentMetadataData SecurityAssessmentMetadataData(string displayName = default, ResourceIdentifier policyDefinitionId = default, string description = default, string remediationDescription = default, IEnumerable<SecurityAssessmentResourceCategory> categories = default, SecurityAssessmentSeverity? severity = default, SecurityAssessmentUserImpact? userImpact = default, ImplementationEffort? implementationEffort = default, IEnumerable<SecurityThreat> threats = default, bool? isPreview = default, SecurityAssessmentType? assessmentType = default, SecurityAssessmentMetadataPartner partnerData = default, SecurityAssessmentPublishDates publishDates = default, string plannedDeprecationDate = default, IEnumerable<SecurityAssessmentTactic> tactics = default, IEnumerable<SecurityAssessmentTechnique> techniques = default, string name = default)
         {
-            return new SecurityAssessmentMetadataData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                displayName is null && policyDefinitionId is null && description is null && remediationDescription is null && categories is null && severity is null && userImpact is null && implementationEffort is null && threats is null && isPreview is null && assessmentType is null && partnerData is null && publishDates is null && plannedDeprecationDate is null && tactics is null && techniques is null ? default : new SecurityAssessmentMetadataPropertiesResult(
-                    displayName,
-                    policyDefinitionId,
-                    description,
-                    remediationDescription,
-                    (categories ?? new ChangeTrackingList<SecurityAssessmentResourceCategory>()).ToList(),
-                    severity.GetValueOrDefault(),
-                    userImpact,
-                    implementationEffort,
-                    (threats ?? new ChangeTrackingList<SecurityThreat>()).ToList(),
-                    isPreview,
-                    assessmentType.GetValueOrDefault(),
-                    partnerData,
-                    default,
-                    publishDates,
-                    plannedDeprecationDate,
-                    (tactics ?? new ChangeTrackingList<SecurityAssessmentTactic>()).ToList(),
-                    (techniques ?? new ChangeTrackingList<SecurityAssessmentTechnique>()).ToList()),
-                default);
+            return new SecurityAssessmentMetadataData(displayName is null && policyDefinitionId is null && description is null && remediationDescription is null && categories is null && severity is null && userImpact is null && implementationEffort is null && threats is null && isPreview is null && assessmentType is null && partnerData is null && publishDates is null && plannedDeprecationDate is null && tactics is null && techniques is null ? default : new SecurityAssessmentMetadataPropertiesResult(
+                displayName,
+                policyDefinitionId,
+                description,
+                remediationDescription,
+                (categories ?? new ChangeTrackingList<SecurityAssessmentResourceCategory>()).ToList(),
+                severity.GetValueOrDefault(),
+                userImpact,
+                implementationEffort,
+                (threats ?? new ChangeTrackingList<SecurityThreat>()).ToList(),
+                isPreview,
+                assessmentType.GetValueOrDefault(),
+                partnerData,
+                default,
+                publishDates,
+                plannedDeprecationDate,
+                (tactics ?? new ChangeTrackingList<SecurityAssessmentTactic>()).ToList(),
+                (techniques ?? new ChangeTrackingList<SecurityAssessmentTechnique>()).ToList()), name, default);
         }
 
         /// <summary> Describes properties of an assessment metadata response. </summary>
@@ -361,10 +356,6 @@ namespace Azure.ResourceManager.SecurityCenter.Models
             return new SecurityAssessmentMetadataPartner(partnerName, productName, secret, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="description"> The security automation description. </param>
@@ -372,18 +363,15 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         /// <param name="scopes"> A collection of scopes on which the security automations logic is applied. Supported scopes are the subscription itself or a resource group under that subscription. The automation will only apply on defined scopes. </param>
         /// <param name="sources"> A collection of the source event types which evaluate the security automation set of rules. </param>
         /// <param name="actions"> A collection of the actions which are triggered if all the configured rules evaluations, within at least one rule set, are true. </param>
+        /// <param name="name"> The security automation name. </param>
         /// <param name="kind"> Kind of the resource. </param>
         /// <param name="eTag"> Entity tag is used for comparing two or more entities from the same requested resource. </param>
         /// <returns> A new <see cref="SecurityCenter.SecurityAutomationData"/> instance for mocking. </returns>
-        public static SecurityAutomationData SecurityAutomationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string description = default, bool? isEnabled = default, IEnumerable<SecurityAutomationScope> scopes = default, IEnumerable<SecurityAutomationSource> sources = default, IEnumerable<SecurityAutomationAction> actions = default, string kind = default, ETag? eTag = default)
+        public static SecurityAutomationData SecurityAutomationData(IDictionary<string, string> tags = default, AzureLocation location = default, string description = default, bool? isEnabled = default, IEnumerable<SecurityAutomationScope> scopes = default, IEnumerable<SecurityAutomationSource> sources = default, IEnumerable<SecurityAutomationAction> actions = default, string name = default, string kind = default, ETag? eTag = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new SecurityAutomationData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 description is null && isEnabled is null && scopes is null && sources is null && actions is null ? default : new AutomationProperties(
@@ -393,6 +381,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
                     (sources ?? new ChangeTrackingList<SecurityAutomationSource>()).ToList(),
                     (actions ?? new ChangeTrackingList<SecurityAutomationAction>()).ToList(),
                     default),
+                name,
                 kind,
                 eTag,
                 default);
@@ -523,31 +512,22 @@ namespace Azure.ResourceManager.SecurityCenter.Models
             return new SecurityAutomationValidationStatus(isValid, message, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="emails"> List of email addresses which will get notifications from Microsoft Defender for Cloud by the configurations defined in this security contact. </param>
         /// <param name="phone"> The security contact's phone number. </param>
         /// <param name="isEnabled"> Indicates whether the security contact is enabled. </param>
         /// <param name="notificationsSources"> A collection of sources types which evaluate the email notification. </param>
         /// <param name="notificationsByRole"> Defines whether to send email notifications from Microsoft Defender for Cloud to persons with specific RBAC roles on the subscription. </param>
+        /// <param name="name"> Name of the security contact object. </param>
         /// <returns> A new <see cref="SecurityCenter.SecurityContactData"/> instance for mocking. </returns>
-        public static SecurityContactData SecurityContactData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string emails = default, string phone = default, bool? isEnabled = default, IEnumerable<NotificationsSource> notificationsSources = default, SecurityContactPropertiesNotificationsByRole notificationsByRole = default)
+        public static SecurityContactData SecurityContactData(string emails = default, string phone = default, bool? isEnabled = default, IEnumerable<NotificationsSource> notificationsSources = default, SecurityContactPropertiesNotificationsByRole notificationsByRole = default, SecurityContactName name = default)
         {
-            return new SecurityContactData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                emails is null && phone is null && isEnabled is null && notificationsSources is null && notificationsByRole is null ? default : new SecurityContactProperties(
-                    emails,
-                    phone,
-                    isEnabled,
-                    (notificationsSources ?? new ChangeTrackingList<NotificationsSource>()).ToList(),
-                    notificationsByRole,
-                    default),
-                default);
+            return new SecurityContactData(emails is null && phone is null && isEnabled is null && notificationsSources is null && notificationsByRole is null ? default : new SecurityContactProperties(
+                emails,
+                phone,
+                isEnabled,
+                (notificationsSources ?? new ChangeTrackingList<NotificationsSource>()).ToList(),
+                notificationsByRole,
+                default), name, default);
         }
 
         /// <summary>
@@ -588,50 +568,32 @@ namespace Azure.ResourceManager.SecurityCenter.Models
             return new SecurityContactPropertiesNotificationsByRole(state, (roles ?? new ChangeTrackingList<SecurityAlertReceivingRole>()).ToList(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="resourceStatus"> The status of the resource regarding a single assessment. </param>
+        /// <param name="name"> name of the desired assessment compliance result. </param>
         /// <returns> A new <see cref="SecurityCenter.ComplianceResultData"/> instance for mocking. </returns>
-        public static ComplianceResultData ComplianceResultData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SecurityAssessmentResourceStatus? resourceStatus = default)
+        public static ComplianceResultData ComplianceResultData(SecurityAssessmentResourceStatus? resourceStatus = default, string name = default)
         {
-            return new ComplianceResultData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                resourceStatus is null ? default : new ComplianceResultProperties(resourceStatus, default),
-                default);
+            return new ComplianceResultData(resourceStatus is null ? default : new ComplianceResultProperties(resourceStatus, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="owner"> The Owner for the governance assignment - e.g. user@contoso.com - see example. </param>
         /// <param name="remediationDueOn"> The remediation due-date - after this date Secure Score will be affected (in case of  active grace-period). </param>
         /// <param name="remediationEta"> The ETA (estimated time of arrival) for remediation (optional), see example. </param>
         /// <param name="isGracePeriod"> Defines whether there is a grace period on the governance assignment. </param>
         /// <param name="governanceEmailNotification"> The email notifications settings for the governance rule, states whether to disable notifications for mangers and owners. </param>
         /// <param name="additionalData"> The additional data for the governance assignment - e.g. links to ticket (optional), see example. </param>
+        /// <param name="name"> The governance assignment key - the assessment key of the required governance assignment. </param>
         /// <returns> A new <see cref="SecurityCenter.GovernanceAssignmentData"/> instance for mocking. </returns>
-        public static GovernanceAssignmentData GovernanceAssignmentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string owner = default, DateTimeOffset? remediationDueOn = default, RemediationEta remediationEta = default, bool? isGracePeriod = default, GovernanceEmailNotification governanceEmailNotification = default, GovernanceAssignmentAdditionalInfo additionalData = default)
+        public static GovernanceAssignmentData GovernanceAssignmentData(string owner = default, DateTimeOffset? remediationDueOn = default, RemediationEta remediationEta = default, bool? isGracePeriod = default, GovernanceEmailNotification governanceEmailNotification = default, GovernanceAssignmentAdditionalInfo additionalData = default, string name = default)
         {
-            return new GovernanceAssignmentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                owner is null && remediationDueOn is null && remediationEta is null && isGracePeriod is null && governanceEmailNotification is null && additionalData is null ? default : new GovernanceAssignmentProperties(
-                    owner,
-                    remediationDueOn.GetValueOrDefault(),
-                    remediationEta,
-                    isGracePeriod,
-                    governanceEmailNotification,
-                    additionalData,
-                    default),
-                default);
+            return new GovernanceAssignmentData(owner is null && remediationDueOn is null && remediationEta is null && isGracePeriod is null && governanceEmailNotification is null && additionalData is null ? default : new GovernanceAssignmentProperties(
+                owner,
+                remediationDueOn.GetValueOrDefault(),
+                remediationEta,
+                isGracePeriod,
+                governanceEmailNotification,
+                additionalData,
+                default), name, default);
         }
 
         /// <summary> The ETA (estimated time of arrival) for remediation. </summary>
@@ -662,10 +624,6 @@ namespace Azure.ResourceManager.SecurityCenter.Models
             return new GovernanceAssignmentAdditionalInfo(ticketNumber, ticketLink, ticketStatus, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tenantId"> The tenantId (GUID). </param>
         /// <param name="displayName"> Display name of the governance rule. </param>
         /// <param name="description"> Description of the governance rule. </param>
@@ -681,32 +639,27 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         /// <param name="ownerSource"> The owner source for the governance rule - e.g. Manually by user@contoso.com - see example. </param>
         /// <param name="governanceEmailNotification"> The email notifications settings for the governance rule, states whether to disable notifications for mangers and owners. </param>
         /// <param name="metadata"> The governance rule metadata. </param>
+        /// <param name="name"> The governance rule key - unique key for the standard governance rule (GUID). </param>
         /// <returns> A new <see cref="SecurityCenter.GovernanceRuleData"/> instance for mocking. </returns>
-        public static GovernanceRuleData GovernanceRuleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string tenantId = default, string displayName = default, string description = default, string remediationTimeframe = default, bool? isGracePeriod = default, int? rulePriority = default, bool? isDisabled = default, GovernanceRuleType? ruleType = default, GovernanceRuleSourceResourceType? sourceResourceType = default, IEnumerable<string> excludedScopes = default, IEnumerable<BinaryData> conditionSets = default, bool? isIncludeMemberScopes = default, GovernanceRuleOwnerSource ownerSource = default, GovernanceRuleEmailNotification governanceEmailNotification = default, GovernanceRuleMetadata metadata = default)
+        public static GovernanceRuleData GovernanceRuleData(string tenantId = default, string displayName = default, string description = default, string remediationTimeframe = default, bool? isGracePeriod = default, int? rulePriority = default, bool? isDisabled = default, GovernanceRuleType? ruleType = default, GovernanceRuleSourceResourceType? sourceResourceType = default, IEnumerable<string> excludedScopes = default, IEnumerable<BinaryData> conditionSets = default, bool? isIncludeMemberScopes = default, GovernanceRuleOwnerSource ownerSource = default, GovernanceRuleEmailNotification governanceEmailNotification = default, GovernanceRuleMetadata metadata = default, string name = default)
         {
-            return new GovernanceRuleData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tenantId is null && displayName is null && description is null && remediationTimeframe is null && isGracePeriod is null && rulePriority is null && isDisabled is null && ruleType is null && sourceResourceType is null && excludedScopes is null && conditionSets is null && isIncludeMemberScopes is null && ownerSource is null && governanceEmailNotification is null && metadata is null ? default : new GovernanceRuleProperties(
-                    tenantId,
-                    displayName,
-                    description,
-                    remediationTimeframe,
-                    isGracePeriod,
-                    rulePriority.GetValueOrDefault(),
-                    isDisabled,
-                    ruleType.GetValueOrDefault(),
-                    sourceResourceType.GetValueOrDefault(),
-                    (excludedScopes ?? new ChangeTrackingList<string>()).ToList(),
-                    (conditionSets ?? new ChangeTrackingList<BinaryData>()).ToList(),
-                    isIncludeMemberScopes,
-                    ownerSource,
-                    governanceEmailNotification,
-                    metadata,
-                    default),
-                default);
+            return new GovernanceRuleData(tenantId is null && displayName is null && description is null && remediationTimeframe is null && isGracePeriod is null && rulePriority is null && isDisabled is null && ruleType is null && sourceResourceType is null && excludedScopes is null && conditionSets is null && isIncludeMemberScopes is null && ownerSource is null && governanceEmailNotification is null && metadata is null ? default : new GovernanceRuleProperties(
+                tenantId,
+                displayName,
+                description,
+                remediationTimeframe,
+                isGracePeriod,
+                rulePriority.GetValueOrDefault(),
+                isDisabled,
+                ruleType.GetValueOrDefault(),
+                sourceResourceType.GetValueOrDefault(),
+                (excludedScopes ?? new ChangeTrackingList<string>()).ToList(),
+                (conditionSets ?? new ChangeTrackingList<BinaryData>()).ToList(),
+                isIncludeMemberScopes,
+                ownerSource,
+                governanceEmailNotification,
+                metadata,
+                default), name, default);
         }
 
         /// <summary> Describe the owner source of governance rule. </summary>
@@ -754,10 +707,6 @@ namespace Azure.ResourceManager.SecurityCenter.Models
             return new SecurityCenterOperationResult(status, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="resourceDetails"> The resource details of the health report. </param>
         /// <param name="environmentDetails"> The environment details of the resource. </param>
         /// <param name="healthDataClassification"> The classification of the health report. </param>
@@ -766,25 +715,20 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         /// <param name="affectedDefendersSubPlans"> The affected defenders sub plans by unhealthy report. </param>
         /// <param name="reportAdditionalData"> Additional data for the given health report, this field can include more details on the resource and the health scenario. </param>
         /// <param name="issues"> A collection of the issues in the report. </param>
+        /// <param name="name"> The health report Key - Unique key for the health report type. </param>
         /// <returns> A new <see cref="SecurityCenter.HealthReportData"/> instance for mocking. </returns>
-        public static HealthReportData HealthReportData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SecurityCloudResourceDetails resourceDetails = default, SecurityConnectorEnvironmentDetails environmentDetails = default, HealthDataClassification healthDataClassification = default, HealthReportStatus status = default, IEnumerable<string> affectedDefendersPlans = default, IEnumerable<string> affectedDefendersSubPlans = default, IReadOnlyDictionary<string, string> reportAdditionalData = default, IEnumerable<SecurityHealthIssue> issues = default)
+        public static HealthReportData HealthReportData(SecurityCloudResourceDetails resourceDetails = default, SecurityConnectorEnvironmentDetails environmentDetails = default, HealthDataClassification healthDataClassification = default, HealthReportStatus status = default, IEnumerable<string> affectedDefendersPlans = default, IEnumerable<string> affectedDefendersSubPlans = default, IReadOnlyDictionary<string, string> reportAdditionalData = default, IEnumerable<SecurityHealthIssue> issues = default, string name = default)
         {
-            return new HealthReportData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                resourceDetails is null && environmentDetails is null && healthDataClassification is null && status is null && affectedDefendersPlans is null && affectedDefendersSubPlans is null && reportAdditionalData is null && issues is null ? default : new HealthReportProperties(
-                    resourceDetails,
-                    environmentDetails,
-                    healthDataClassification,
-                    status,
-                    (affectedDefendersPlans ?? new ChangeTrackingList<string>()).ToList(),
-                    (affectedDefendersSubPlans ?? new ChangeTrackingList<string>()).ToList(),
-                    reportAdditionalData ?? new ChangeTrackingDictionary<string, string>(),
-                    (issues ?? new ChangeTrackingList<SecurityHealthIssue>()).ToList(),
-                    default),
-                default);
+            return new HealthReportData(resourceDetails is null && environmentDetails is null && healthDataClassification is null && status is null && affectedDefendersPlans is null && affectedDefendersSubPlans is null && reportAdditionalData is null && issues is null ? default : new HealthReportProperties(
+                resourceDetails,
+                environmentDetails,
+                healthDataClassification,
+                status,
+                (affectedDefendersPlans ?? new ChangeTrackingList<string>()).ToList(),
+                (affectedDefendersSubPlans ?? new ChangeTrackingList<string>()).ToList(),
+                reportAdditionalData ?? new ChangeTrackingDictionary<string, string>(),
+                (issues ?? new ChangeTrackingList<SecurityHealthIssue>()).ToList(),
+                default), name, default);
         }
 
         /// <summary> The resource details of the health report. </summary>
@@ -868,24 +812,15 @@ namespace Azure.ResourceManager.SecurityCenter.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="thresholdRules"> The list of custom alert threshold rules. </param>
         /// <param name="timeWindowRules"> The list of custom alert time-window rules. </param>
         /// <param name="allowlistRules"> The allow-list custom alert rules. </param>
         /// <param name="denylistRules"> The deny-list custom alert rules. </param>
+        /// <param name="name"> The name of the device security group. Note that the name of the device security group is case insensitive. </param>
         /// <returns> A new <see cref="SecurityCenter.DeviceSecurityGroupData"/> instance for mocking. </returns>
-        public static DeviceSecurityGroupData DeviceSecurityGroupData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<ThresholdCustomAlertRule> thresholdRules = default, IEnumerable<TimeWindowCustomAlertRule> timeWindowRules = default, IEnumerable<AllowlistCustomAlertRule> allowlistRules = default, IEnumerable<DenylistCustomAlertRule> denylistRules = default)
+        public static DeviceSecurityGroupData DeviceSecurityGroupData(IEnumerable<ThresholdCustomAlertRule> thresholdRules = default, IEnumerable<TimeWindowCustomAlertRule> timeWindowRules = default, IEnumerable<AllowlistCustomAlertRule> allowlistRules = default, IEnumerable<DenylistCustomAlertRule> denylistRules = default, string name = default)
         {
-            return new DeviceSecurityGroupData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                thresholdRules is null && timeWindowRules is null && allowlistRules is null && denylistRules is null ? default : new DeviceSecurityGroupProperties((thresholdRules ?? new ChangeTrackingList<ThresholdCustomAlertRule>()).ToList(), (timeWindowRules ?? new ChangeTrackingList<TimeWindowCustomAlertRule>()).ToList(), (allowlistRules ?? new ChangeTrackingList<AllowlistCustomAlertRule>()).ToList(), (denylistRules ?? new ChangeTrackingList<DenylistCustomAlertRule>()).ToList(), default),
-                default);
+            return new DeviceSecurityGroupData(thresholdRules is null && timeWindowRules is null && allowlistRules is null && denylistRules is null ? default : new DeviceSecurityGroupProperties((thresholdRules ?? new ChangeTrackingList<ThresholdCustomAlertRule>()).ToList(), (timeWindowRules ?? new ChangeTrackingList<TimeWindowCustomAlertRule>()).ToList(), (allowlistRules ?? new ChangeTrackingList<AllowlistCustomAlertRule>()).ToList(), (denylistRules ?? new ChangeTrackingList<DenylistCustomAlertRule>()).ToList(), default), name, default);
         }
 
         /// <summary> A custom alert rule that checks if a value (depends on the custom alert type) is within the given range. </summary>
@@ -1421,40 +1356,22 @@ namespace Azure.ResourceManager.SecurityCenter.Models
                 (allowlistValues ?? new ChangeTrackingList<string>()).ToList());
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="autoProvision"> Describes what kind of security agent provisioning action to take. </param>
+        /// <param name="name"> Auto provisioning setting key. </param>
         /// <returns> A new <see cref="SecurityCenter.AutoProvisioningSettingData"/> instance for mocking. </returns>
-        public static AutoProvisioningSettingData AutoProvisioningSettingData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AutoProvisionState? autoProvision = default)
+        public static AutoProvisioningSettingData AutoProvisioningSettingData(AutoProvisionState? autoProvision = default, string name = default)
         {
-            return new AutoProvisioningSettingData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                autoProvision is null ? default : new AutoProvisioningSettingProperties(autoProvision.GetValueOrDefault(), default),
-                default);
+            return new AutoProvisioningSettingData(autoProvision is null ? default : new AutoProvisioningSettingProperties(autoProvision.GetValueOrDefault(), default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="assessmentTimestampUtcOn"> The timestamp when the Compliance calculation was conducted. </param>
         /// <param name="resourceCount"> The resource count of the given subscription for which the Compliance calculation was conducted (needed for Management Group Compliance calculation). </param>
         /// <param name="assessmentResult"> An array of segment, which is the actually the compliance assessment. </param>
+        /// <param name="name"> name of the Compliance. </param>
         /// <returns> A new <see cref="SecurityCenter.SecurityComplianceData"/> instance for mocking. </returns>
-        public static SecurityComplianceData SecurityComplianceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DateTimeOffset? assessmentTimestampUtcOn = default, int? resourceCount = default, IEnumerable<ComplianceSegment> assessmentResult = default)
+        public static SecurityComplianceData SecurityComplianceData(DateTimeOffset? assessmentTimestampUtcOn = default, int? resourceCount = default, IEnumerable<ComplianceSegment> assessmentResult = default, string name = default)
         {
-            return new SecurityComplianceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                assessmentTimestampUtcOn is null && resourceCount is null && assessmentResult is null ? default : new ComplianceProperties(assessmentTimestampUtcOn, resourceCount, (assessmentResult ?? new ChangeTrackingList<ComplianceSegment>()).ToList(), default),
-                default);
+            return new SecurityComplianceData(assessmentTimestampUtcOn is null && resourceCount is null && assessmentResult is null ? default : new ComplianceProperties(assessmentTimestampUtcOn, resourceCount, (assessmentResult ?? new ChangeTrackingList<ComplianceSegment>()).ToList(), default), name, default);
         }
 
         /// <summary> A segment of a compliance assessment. </summary>
@@ -1466,24 +1383,15 @@ namespace Azure.ResourceManager.SecurityCenter.Models
             return new ComplianceSegment(segmentType, percentage, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="lastModifiedUtc"> Describes the last UTC time the policy was modified. </param>
         /// <param name="version"> Describes the version of the policy. </param>
         /// <param name="labels"> Dictionary of sensitivity labels. </param>
         /// <param name="informationTypes"> The sensitivity information types. </param>
+        /// <param name="name"> Name of the information protection policy. </param>
         /// <returns> A new <see cref="SecurityCenter.InformationProtectionPolicyData"/> instance for mocking. </returns>
-        public static InformationProtectionPolicyData InformationProtectionPolicyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DateTimeOffset? lastModifiedUtc = default, string version = default, IDictionary<string, SensitivityLabel> labels = default, IDictionary<string, SecurityInformationTypeInfo> informationTypes = default)
+        public static InformationProtectionPolicyData InformationProtectionPolicyData(DateTimeOffset? lastModifiedUtc = default, string version = default, IDictionary<string, SensitivityLabel> labels = default, IDictionary<string, SecurityInformationTypeInfo> informationTypes = default, InformationProtectionPolicyName name = default)
         {
-            return new InformationProtectionPolicyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                lastModifiedUtc is null && version is null && labels is null && informationTypes is null ? default : new InformationProtectionPolicyProperties(lastModifiedUtc, version, labels ?? new ChangeTrackingDictionary<string, SensitivityLabel>(), informationTypes ?? new ChangeTrackingDictionary<string, SecurityInformationTypeInfo>(), default),
-                default);
+            return new InformationProtectionPolicyData(lastModifiedUtc is null && version is null && labels is null && informationTypes is null ? default : new InformationProtectionPolicyProperties(lastModifiedUtc, version, labels ?? new ChangeTrackingDictionary<string, SensitivityLabel>(), informationTypes ?? new ChangeTrackingDictionary<string, SecurityInformationTypeInfo>(), default), name, default);
         }
 
         /// <summary> The sensitivity label. </summary>
@@ -1539,40 +1447,22 @@ namespace Azure.ResourceManager.SecurityCenter.Models
             return new InformationProtectionKeyword(pattern, isCustom, canBeNumeric, isExcluded, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="workspaceId"> The full Azure ID of the workspace to save the data in. </param>
         /// <param name="scope"> All the VMs in this scope will send their security data to the mentioned workspace unless overridden by a setting with more specific scope. </param>
+        /// <param name="name"> Name of the security setting. </param>
         /// <returns> A new <see cref="SecurityCenter.SecurityWorkspaceSettingData"/> instance for mocking. </returns>
-        public static SecurityWorkspaceSettingData SecurityWorkspaceSettingData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ResourceIdentifier workspaceId = default, string scope = default)
+        public static SecurityWorkspaceSettingData SecurityWorkspaceSettingData(ResourceIdentifier workspaceId = default, string scope = default, string name = default)
         {
-            return new SecurityWorkspaceSettingData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                workspaceId is null && scope is null ? default : new WorkspaceSettingProperties(workspaceId, scope, default),
-                default);
+            return new SecurityWorkspaceSettingData(workspaceId is null && scope is null ? default : new WorkspaceSettingProperties(workspaceId, scope, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="onboardingPackageWindows"> The onboarding package used to onboard Windows machines to MDE, coded in base64. This can also be used for onboarding using the dedicated VM Extension. </param>
         /// <param name="onboardingPackageLinux"> The onboarding package used to onboard Linux machines to MDE, coded in base64. This can also be used for onboarding using the dedicated VM Extension. </param>
+        /// <param name="name"></param>
         /// <returns> A new <see cref="SecurityCenter.MdeOnboardingData"/> instance for mocking. </returns>
-        public static MdeOnboardingData MdeOnboardingData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, BinaryData onboardingPackageWindows = default, BinaryData onboardingPackageLinux = default)
+        public static MdeOnboardingData MdeOnboardingData(BinaryData onboardingPackageWindows = default, BinaryData onboardingPackageLinux = default, string name = default)
         {
-            return new MdeOnboardingData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                onboardingPackageWindows is null && onboardingPackageLinux is null ? default : new MdeOnboardingDataProperties(onboardingPackageWindows, onboardingPackageLinux, default),
-                default);
+            return new MdeOnboardingData(onboardingPackageWindows is null && onboardingPackageLinux is null ? default : new MdeOnboardingDataProperties(onboardingPackageWindows, onboardingPackageLinux, default), name, default);
         }
 
         /// <summary> List of all MDE onboarding data resources. </summary>
@@ -1585,10 +1475,6 @@ namespace Azure.ResourceManager.SecurityCenter.Models
             return new MdeOnboardingDataList((value ?? new ChangeTrackingList<MdeOnboardingData>()).ToList(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="pricingTier"> Indicates whether the Defender plan is enabled on the selected scope. Microsoft Defender for Cloud is provided in two pricing tiers: free and standard. The standard tier offers advanced security capabilities, while the free tier offers basic security features. </param>
         /// <param name="subPlan"> The sub-plan selected for a Standard pricing configuration, when more than one sub-plan is available. Each sub-plan enables a set of security features. When not specified, full plan is applied. For VirtualMachines plan, available sub plans are 'P1' &amp; 'P2', where for resource level only 'P1' sub plan is supported. </param>
         /// <param name="freeTrialRemainingTime"> The duration left for the subscriptions free trial period - in ISO 8601 format (e.g. P3Y6M4DT12H30M5S). </param>
@@ -1600,28 +1486,23 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         /// <param name="extensions"> Optional. List of extensions offered under a plan. </param>
         /// <param name="isDeprecated"> Optional. True if the plan is deprecated. If there are replacing plans they will appear in `replacedBy` property. </param>
         /// <param name="replacedBy"> Optional. List of plans that replace this plan. This property exists only if this plan is deprecated. </param>
+        /// <param name="name"> name of the pricing configuration. </param>
         /// <returns> A new <see cref="SecurityCenter.SecurityCenterPricingData"/> instance for mocking. </returns>
-        public static SecurityCenterPricingData SecurityCenterPricingData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SecurityCenterPricingTier? pricingTier = default, string subPlan = default, TimeSpan? freeTrialRemainingTime = default, DateTimeOffset? enablementOn = default, SecurityPolicyEnforce? enforce = default, SecurityCenterPricingInheritance? inherited = default, string inheritedFrom = default, SecurityCenterResourcesCoverageStatus? resourcesCoverageStatus = default, IEnumerable<SecurityConnectorExtension> extensions = default, bool? isDeprecated = default, IEnumerable<string> replacedBy = default)
+        public static SecurityCenterPricingData SecurityCenterPricingData(SecurityCenterPricingTier? pricingTier = default, string subPlan = default, TimeSpan? freeTrialRemainingTime = default, DateTimeOffset? enablementOn = default, SecurityPolicyEnforce? enforce = default, SecurityCenterPricingInheritance? inherited = default, string inheritedFrom = default, SecurityCenterResourcesCoverageStatus? resourcesCoverageStatus = default, IEnumerable<SecurityConnectorExtension> extensions = default, bool? isDeprecated = default, IEnumerable<string> replacedBy = default, string name = default)
         {
-            return new SecurityCenterPricingData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                pricingTier is null && subPlan is null && freeTrialRemainingTime is null && enablementOn is null && enforce is null && inherited is null && inheritedFrom is null && resourcesCoverageStatus is null && extensions is null && isDeprecated is null && replacedBy is null ? default : new PricingProperties(
-                    pricingTier.GetValueOrDefault(),
-                    subPlan,
-                    freeTrialRemainingTime,
-                    enablementOn,
-                    enforce,
-                    inherited,
-                    inheritedFrom,
-                    resourcesCoverageStatus,
-                    (extensions ?? new ChangeTrackingList<SecurityConnectorExtension>()).ToList(),
-                    isDeprecated,
-                    (replacedBy ?? new ChangeTrackingList<string>()).ToList(),
-                    default),
-                default);
+            return new SecurityCenterPricingData(pricingTier is null && subPlan is null && freeTrialRemainingTime is null && enablementOn is null && enforce is null && inherited is null && inheritedFrom is null && resourcesCoverageStatus is null && extensions is null && isDeprecated is null && replacedBy is null ? default : new PricingProperties(
+                pricingTier.GetValueOrDefault(),
+                subPlan,
+                freeTrialRemainingTime,
+                enablementOn,
+                enforce,
+                inherited,
+                inheritedFrom,
+                resourcesCoverageStatus,
+                (extensions ?? new ChangeTrackingList<SecurityConnectorExtension>()).ToList(),
+                isDeprecated,
+                (replacedBy ?? new ChangeTrackingList<string>()).ToList(),
+                default), name, default);
         }
 
         /// <summary> A plan's extension properties. </summary>
@@ -1646,23 +1527,14 @@ namespace Azure.ResourceManager.SecurityCenter.Models
             return new SecurityCenterOperationStatus(code, message, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="groupId"> The private link resource group id. </param>
         /// <param name="requiredMembers"> The private link resource required member names. </param>
         /// <param name="requiredZoneNames"> The private link resource private link DNS zone name. </param>
+        /// <param name="name"> The group ID of the private link resource. </param>
         /// <returns> A new <see cref="SecurityCenter.PrivateLinkGroupData"/> instance for mocking. </returns>
-        public static PrivateLinkGroupData PrivateLinkGroupData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string groupId = default, IEnumerable<string> requiredMembers = default, IEnumerable<string> requiredZoneNames = default)
+        public static PrivateLinkGroupData PrivateLinkGroupData(string groupId = default, IEnumerable<string> requiredMembers = default, IEnumerable<string> requiredZoneNames = default, string name = default)
         {
-            return new PrivateLinkGroupData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                groupId is null && requiredMembers is null && requiredZoneNames is null ? default : new SecurityCenterPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default),
-                default);
+            return new PrivateLinkGroupData(groupId is null && requiredMembers is null && requiredZoneNames is null ? default : new SecurityCenterPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default), name, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -1782,10 +1654,6 @@ namespace Azure.ResourceManager.SecurityCenter.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="hierarchyIdentifier"> The multi cloud resource identifier (account id in case of AWS connector, project number in case of GCP connector). </param>
@@ -1793,18 +1661,15 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         /// <param name="environmentName"> The multi cloud resource's cloud name. </param>
         /// <param name="offerings"> A collection of offerings for the security connector. </param>
         /// <param name="environmentData"> The security connector environment data. </param>
+        /// <param name="name"> The security connector name. </param>
         /// <param name="kind"> Kind of the resource. </param>
         /// <param name="eTag"> Entity tag is used for comparing two or more entities from the same requested resource. </param>
         /// <returns> A new <see cref="SecurityCenter.SecurityConnectorData"/> instance for mocking. </returns>
-        public static SecurityConnectorData SecurityConnectorData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string hierarchyIdentifier = default, DateTimeOffset? hierarchyIdentifierTrialEndOn = default, SecurityCenterCloudName? environmentName = default, IEnumerable<SecurityCenterCloudOffering> offerings = default, SecurityConnectorEnvironment environmentData = default, string kind = default, ETag? eTag = default)
+        public static SecurityConnectorData SecurityConnectorData(IDictionary<string, string> tags = default, AzureLocation location = default, string hierarchyIdentifier = default, DateTimeOffset? hierarchyIdentifierTrialEndOn = default, SecurityCenterCloudName? environmentName = default, IEnumerable<SecurityCenterCloudOffering> offerings = default, SecurityConnectorEnvironment environmentData = default, string name = default, string kind = default, ETag? eTag = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new SecurityConnectorData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 hierarchyIdentifier is null && hierarchyIdentifierTrialEndOn is null && environmentName is null && offerings is null && environmentData is null ? default : new SecurityConnectorProperties(
@@ -1814,6 +1679,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
                     (offerings ?? new ChangeTrackingList<SecurityCenterCloudOffering>()).ToList(),
                     environmentData,
                     default),
+                name,
                 kind,
                 eTag,
                 default);
@@ -4524,10 +4390,6 @@ namespace Azure.ResourceManager.SecurityCenter.Models
             return new IoTSecuritySolutionAnalyticsModelList((value ?? new ChangeTrackingList<IotSecuritySolutionAnalyticsModelData>()).ToList(), nextLink, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="workspace"> Workspace resource ID. </param>
@@ -4541,32 +4403,25 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         /// <param name="recommendationsConfiguration"> List of the configuration status for each recommendation type. </param>
         /// <param name="unmaskedIPLoggingStatus"> Unmasked IP address logging status. </param>
         /// <param name="additionalWorkspaces"> List of additional workspaces. </param>
+        /// <param name="name"> The name of the IoT Security solution. </param>
         /// <returns> A new <see cref="SecurityCenter.IotSecuritySolutionData"/> instance for mocking. </returns>
-        public static IotSecuritySolutionData IotSecuritySolutionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string workspace = default, string displayName = default, SecuritySolutionStatus? status = default, IEnumerable<IotSecuritySolutionExportOption> export = default, IEnumerable<IotSecuritySolutionDataSource> disabledDataSources = default, IEnumerable<string> iotHubs = default, UserDefinedResourcesProperties userDefinedResources = default, IEnumerable<string> autoDiscoveredResources = default, IEnumerable<RecommendationConfigurationProperties> recommendationsConfiguration = default, UnmaskedIPLoggingStatus? unmaskedIPLoggingStatus = default, IEnumerable<AdditionalWorkspacesProperties> additionalWorkspaces = default)
+        public static IotSecuritySolutionData IotSecuritySolutionData(IDictionary<string, string> tags = default, AzureLocation location = default, string workspace = default, string displayName = default, SecuritySolutionStatus? status = default, IEnumerable<IotSecuritySolutionExportOption> export = default, IEnumerable<IotSecuritySolutionDataSource> disabledDataSources = default, IEnumerable<string> iotHubs = default, UserDefinedResourcesProperties userDefinedResources = default, IEnumerable<string> autoDiscoveredResources = default, IEnumerable<RecommendationConfigurationProperties> recommendationsConfiguration = default, UnmaskedIPLoggingStatus? unmaskedIPLoggingStatus = default, IEnumerable<AdditionalWorkspacesProperties> additionalWorkspaces = default, string name = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new IotSecuritySolutionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                workspace is null && displayName is null && status is null && export is null && disabledDataSources is null && iotHubs is null && userDefinedResources is null && autoDiscoveredResources is null && recommendationsConfiguration is null && unmaskedIPLoggingStatus is null && additionalWorkspaces is null ? default : new IoTSecuritySolutionProperties(
-                    workspace,
-                    displayName,
-                    status,
-                    (export ?? new ChangeTrackingList<IotSecuritySolutionExportOption>()).ToList(),
-                    (disabledDataSources ?? new ChangeTrackingList<IotSecuritySolutionDataSource>()).ToList(),
-                    (iotHubs ?? new ChangeTrackingList<string>()).ToList(),
-                    userDefinedResources,
-                    (autoDiscoveredResources ?? new ChangeTrackingList<string>()).ToList(),
-                    (recommendationsConfiguration ?? new ChangeTrackingList<RecommendationConfigurationProperties>()).ToList(),
-                    unmaskedIPLoggingStatus,
-                    (additionalWorkspaces ?? new ChangeTrackingList<AdditionalWorkspacesProperties>()).ToList(),
-                    default),
-                default);
+            return new IotSecuritySolutionData(tags ?? new ChangeTrackingDictionary<string, string>(), location, workspace is null && displayName is null && status is null && export is null && disabledDataSources is null && iotHubs is null && userDefinedResources is null && autoDiscoveredResources is null && recommendationsConfiguration is null && unmaskedIPLoggingStatus is null && additionalWorkspaces is null ? default : new IoTSecuritySolutionProperties(
+                workspace,
+                displayName,
+                status,
+                (export ?? new ChangeTrackingList<IotSecuritySolutionExportOption>()).ToList(),
+                (disabledDataSources ?? new ChangeTrackingList<IotSecuritySolutionDataSource>()).ToList(),
+                (iotHubs ?? new ChangeTrackingList<string>()).ToList(),
+                userDefinedResources,
+                (autoDiscoveredResources ?? new ChangeTrackingList<string>()).ToList(),
+                (recommendationsConfiguration ?? new ChangeTrackingList<RecommendationConfigurationProperties>()).ToList(),
+                unmaskedIPLoggingStatus,
+                (additionalWorkspaces ?? new ChangeTrackingList<AdditionalWorkspacesProperties>()).ToList(),
+                default), name, default);
         }
 
         /// <summary> Properties of the IoT Security solution's user defined resources. </summary>
@@ -4739,30 +4594,19 @@ namespace Azure.ResourceManager.SecurityCenter.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="provisioningState"> The current provisioning state of the private link resource. Indicates whether the resource is being created, updated, deleted, or has completed successfully. </param>
         /// <param name="privateEndpointConnections"> List of private endpoint connections associated with this private link. Each connection represents a private endpoint from a customer's virtual network. </param>
         /// <param name="privateLinkResources"> List of private link resources available for connection. For Defender services, this typically includes the 'containers' group with 'api' and regional data endpoints. </param>
         /// <param name="publicNetworkAccess"> This determines if traffic is allowed over public network. By default it is disabled. </param>
+        /// <param name="name"> The name of the private link resource. Must be unique within the resource group and follow Azure naming conventions. </param>
         /// <returns> A new <see cref="SecurityCenter.SecurityCenterPrivateLinkResourceData"/> instance for mocking. </returns>
-        public static SecurityCenterPrivateLinkResourceData SecurityCenterPrivateLinkResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, SecurityCenterProvisioningState? provisioningState = default, IEnumerable<SecurityCenterPrivateEndpointConnectionData> privateEndpointConnections = default, IEnumerable<PrivateLinkGroupData> privateLinkResources = default, SecurityCenterPublicNetworkAccess? publicNetworkAccess = default)
+        public static SecurityCenterPrivateLinkResourceData SecurityCenterPrivateLinkResourceData(IDictionary<string, string> tags = default, AzureLocation location = default, SecurityCenterProvisioningState? provisioningState = default, IEnumerable<SecurityCenterPrivateEndpointConnectionData> privateEndpointConnections = default, IEnumerable<PrivateLinkGroupData> privateLinkResources = default, SecurityCenterPublicNetworkAccess? publicNetworkAccess = default, string name = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new SecurityCenterPrivateLinkResourceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                provisioningState is null && privateEndpointConnections is null && privateLinkResources is null && publicNetworkAccess is null ? default : new PrivateLinkProperties(provisioningState, (privateEndpointConnections ?? new ChangeTrackingList<SecurityCenterPrivateEndpointConnectionData>()).ToList(), (privateLinkResources ?? new ChangeTrackingList<PrivateLinkGroupData>()).ToList(), publicNetworkAccess, default),
-                default);
+            return new SecurityCenterPrivateLinkResourceData(tags ?? new ChangeTrackingDictionary<string, string>(), location, provisioningState is null && privateEndpointConnections is null && privateLinkResources is null && publicNetworkAccess is null ? default : new PrivateLinkProperties(provisioningState, (privateEndpointConnections ?? new ChangeTrackingList<SecurityCenterPrivateEndpointConnectionData>()).ToList(), (privateLinkResources ?? new ChangeTrackingList<PrivateLinkGroupData>()).ToList(), publicNetworkAccess, default), name, default);
         }
 
         /// <summary> Request payload for updating a private link resource. Used in PATCH operations to update specific mutable properties without affecting the entire resource configuration. </summary>

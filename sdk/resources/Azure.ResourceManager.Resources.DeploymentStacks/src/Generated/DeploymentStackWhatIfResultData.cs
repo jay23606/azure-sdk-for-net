@@ -26,17 +26,15 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks
         }
 
         /// <summary> Initializes a new instance of <see cref="DeploymentStackWhatIfResultData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Name of the deployment stack what-if result. </param>
         /// <param name="location"> The geo-location where the resource lives. Required for subscription and management group scoped stacks. The location is inherited from the resource group for resource group scoped stacks. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DeploymentStackWhatIfResultData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DeploymentStackWhatIfResultProperties properties, AzureLocation? location, IDictionary<string, string> tags, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal DeploymentStackWhatIfResultData(DeploymentStackWhatIfResultProperties properties, string name, AzureLocation? location, IDictionary<string, string> tags, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             Location = location;
             Tags = tags;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -44,6 +42,9 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks
 
         /// <summary> The resource-specific properties for this resource. </summary>
         public DeploymentStackWhatIfResultProperties Properties { get; set; }
+
+        /// <summary> Name of the deployment stack what-if result. </summary>
+        public string Name { get; }
 
         /// <summary> The geo-location where the resource lives. Required for subscription and management group scoped stacks. The location is inherited from the resource group for resource group scoped stacks. </summary>
         public AzureLocation? Location { get; set; }
