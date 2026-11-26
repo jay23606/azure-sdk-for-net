@@ -1337,10 +1337,6 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             return new RoutePrefixLimitPatchProperties(hardLimit, threshold, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="annotation"> Switch configuration description. </param>
         /// <param name="extension"> Extension. Example: NoExtension | NPB. </param>
         /// <param name="mtu"> Maximum transmission unit. Default value is 1500. </param>
@@ -1361,37 +1357,32 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         /// <param name="nativeIPv4PrefixLimits"> Prefix limits. </param>
         /// <param name="nativeIPv6PrefixLimits"> Prefix limits. </param>
         /// <param name="lastOperationDetails"> Details status of the last operation performed on the resource. </param>
+        /// <param name="name"> Name of the Internal Network. </param>
         /// <returns> A new <see cref="ManagedNetworkFabric.NetworkFabricInternalNetworkData"/> instance for mocking. </returns>
-        public static NetworkFabricInternalNetworkData NetworkFabricInternalNetworkData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string annotation, StaticRouteConfigurationExtension? extension, int? mtu, IEnumerable<ConnectedSubnet> connectedIPv4Subnets, IEnumerable<ConnectedSubnet> connectedIPv6Subnets, ImportRoutePolicy importRoutePolicy, ExportRoutePolicy exportRoutePolicy, ResourceIdentifier ingressAclId, ResourceIdentifier egressAclId, IsMonitoringEnabled? isMonitoringEnabled, int vlanId, BgpConfiguration bgpSettings, StaticRouteConfiguration staticRouteSettings, ResourceIdentifier networkFabricId, NetworkFabricConfigurationState? configurationState, NetworkFabricProvisioningState? provisioningState, NetworkFabricAdministrativeState? administrativeState, IEnumerable<PrefixLimitProperties> nativeIPv4PrefixLimits, IEnumerable<PrefixLimitProperties> nativeIPv6PrefixLimits, string lastOperationDetails)
+        public static NetworkFabricInternalNetworkData NetworkFabricInternalNetworkData(string annotation, StaticRouteConfigurationExtension? extension, int? mtu, IEnumerable<ConnectedSubnet> connectedIPv4Subnets = default, IEnumerable<ConnectedSubnet> connectedIPv6Subnets = default, ImportRoutePolicy importRoutePolicy = default, ExportRoutePolicy exportRoutePolicy = default, ResourceIdentifier ingressAclId = default, ResourceIdentifier egressAclId = default, IsMonitoringEnabled? isMonitoringEnabled = default, int vlanId = default, BgpConfiguration bgpSettings = default, StaticRouteConfiguration staticRouteSettings = default, ResourceIdentifier networkFabricId = default, NetworkFabricConfigurationState? configurationState = default, NetworkFabricProvisioningState? provisioningState = default, NetworkFabricAdministrativeState? administrativeState = default, IEnumerable<PrefixLimitProperties> nativeIPv4PrefixLimits = default, IEnumerable<PrefixLimitProperties> nativeIPv6PrefixLimits = default, string lastOperationDetails = default, string name = default)
         {
-            return new NetworkFabricInternalNetworkData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                new InternalNetworkProperties(
-                    annotation,
-                    extension,
-                    mtu,
-                    (connectedIPv4Subnets ?? new ChangeTrackingList<ConnectedSubnet>()).ToList(),
-                    (connectedIPv6Subnets ?? new ChangeTrackingList<ConnectedSubnet>()).ToList(),
-                    importRoutePolicy,
-                    exportRoutePolicy,
-                    ingressAclId,
-                    egressAclId,
-                    isMonitoringEnabled,
-                    vlanId,
-                    bgpSettings,
-                    staticRouteSettings,
-                    nativeIPv4PrefixLimits is null ? default : new NativeIPv4PrefixLimitProperties((nativeIPv4PrefixLimits ?? new ChangeTrackingList<PrefixLimitProperties>()).ToList(), default),
-                    nativeIPv6PrefixLimits is null ? default : new NativeIPv6PrefixLimitProperties((nativeIPv6PrefixLimits ?? new ChangeTrackingList<PrefixLimitProperties>()).ToList(), default),
-                    lastOperationDetails is null ? default : new LastOperationProperties(lastOperationDetails, default),
-                    networkFabricId,
-                    configurationState,
-                    provisioningState,
-                    administrativeState,
-                    default),
-                default);
+            return new NetworkFabricInternalNetworkData(new InternalNetworkProperties(
+                annotation,
+                extension,
+                mtu,
+                (connectedIPv4Subnets ?? new ChangeTrackingList<ConnectedSubnet>()).ToList(),
+                (connectedIPv6Subnets ?? new ChangeTrackingList<ConnectedSubnet>()).ToList(),
+                importRoutePolicy,
+                exportRoutePolicy,
+                ingressAclId,
+                egressAclId,
+                isMonitoringEnabled,
+                vlanId,
+                bgpSettings,
+                staticRouteSettings,
+                nativeIPv4PrefixLimits is null ? default : new NativeIPv4PrefixLimitProperties((nativeIPv4PrefixLimits ?? new ChangeTrackingList<PrefixLimitProperties>()).ToList(), default),
+                nativeIPv6PrefixLimits is null ? default : new NativeIPv6PrefixLimitProperties((nativeIPv6PrefixLimits ?? new ChangeTrackingList<PrefixLimitProperties>()).ToList(), default),
+                lastOperationDetails is null ? default : new LastOperationProperties(lastOperationDetails, default),
+                networkFabricId,
+                configurationState,
+                provisioningState,
+                administrativeState,
+                default), name, default);
         }
 
         /// <summary> Connected Subnet properties. </summary>
@@ -1775,10 +1766,6 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             return new NeighborAddressBfdAdministrativeStatus(neighborAddress, administrativeState, error, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="annotation"> Switch configuration description. </param>
         /// <param name="networkToNetworkInterconnectId"> ARM Resource ID of the networkToNetworkInterconnectId of the ExternalNetwork resource. </param>
         /// <param name="importRoutePolicy"> Import Route Policy either IPv4 or IPv6. </param>
@@ -1792,30 +1779,25 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
         /// <param name="administrativeState"> Administrative state of the resource. </param>
         /// <param name="lastOperationDetails"> Details status of the last operation performed on the resource. </param>
+        /// <param name="name"> Name of the External Network. </param>
         /// <returns> A new <see cref="ManagedNetworkFabric.NetworkFabricExternalNetworkData"/> instance for mocking. </returns>
-        public static NetworkFabricExternalNetworkData NetworkFabricExternalNetworkData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string annotation = default, ResourceIdentifier networkToNetworkInterconnectId = default, ImportRoutePolicy importRoutePolicy = default, ExportRoutePolicy exportRoutePolicy = default, PeeringOption peeringOption = default, L3OptionBProperties optionBProperties = default, ExternalNetworkOptionAProperties optionAProperties = default, ExternalNetworkStaticRouteConfiguration staticRouteConfiguration = default, ResourceIdentifier networkFabricId = default, NetworkFabricConfigurationState? configurationState = default, NetworkFabricProvisioningState? provisioningState = default, NetworkFabricAdministrativeState? administrativeState = default, string lastOperationDetails = default)
+        public static NetworkFabricExternalNetworkData NetworkFabricExternalNetworkData(string annotation = default, ResourceIdentifier networkToNetworkInterconnectId = default, ImportRoutePolicy importRoutePolicy = default, ExportRoutePolicy exportRoutePolicy = default, PeeringOption peeringOption = default, L3OptionBProperties optionBProperties = default, ExternalNetworkOptionAProperties optionAProperties = default, ExternalNetworkStaticRouteConfiguration staticRouteConfiguration = default, ResourceIdentifier networkFabricId = default, NetworkFabricConfigurationState? configurationState = default, NetworkFabricProvisioningState? provisioningState = default, NetworkFabricAdministrativeState? administrativeState = default, string lastOperationDetails = default, string name = default)
         {
-            return new NetworkFabricExternalNetworkData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                new ExternalNetworkProperties(
-                    annotation,
-                    networkToNetworkInterconnectId,
-                    importRoutePolicy,
-                    exportRoutePolicy,
-                    peeringOption,
-                    optionBProperties,
-                    optionAProperties,
-                    staticRouteConfiguration,
-                    lastOperationDetails is null ? default : new LastOperationProperties(lastOperationDetails, default),
-                    networkFabricId,
-                    configurationState,
-                    provisioningState,
-                    administrativeState,
-                    default),
-                default);
+            return new NetworkFabricExternalNetworkData(new ExternalNetworkProperties(
+                annotation,
+                networkToNetworkInterconnectId,
+                importRoutePolicy,
+                exportRoutePolicy,
+                peeringOption,
+                optionBProperties,
+                optionAProperties,
+                staticRouteConfiguration,
+                lastOperationDetails is null ? default : new LastOperationProperties(lastOperationDetails, default),
+                networkFabricId,
+                configurationState,
+                provisioningState,
+                administrativeState,
+                default), name, default);
         }
 
         /// <summary> Option B configuration. </summary>
@@ -2185,33 +2167,24 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="model"> Model of the network device. </param>
         /// <param name="manufacturer"> Manufacturer of the network device. </param>
         /// <param name="supportedVersions"> List of supported version details of network device. </param>
         /// <param name="supportedRoleTypes"> Available roles for the network device. </param>
         /// <param name="interfaces"> List of network device interfaces. </param>
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
+        /// <param name="name"> Name of the Network Device SKU. </param>
         /// <returns> A new <see cref="ManagedNetworkFabric.NetworkDeviceSkuData"/> instance for mocking. </returns>
-        public static NetworkDeviceSkuData NetworkDeviceSkuData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string model = default, string manufacturer = default, IEnumerable<SupportedVersionProperties> supportedVersions = default, IEnumerable<NetworkDeviceRoleName> supportedRoleTypes = default, IEnumerable<NetworkDeviceInterfaceProperties> interfaces = default, NetworkFabricProvisioningState? provisioningState = default)
+        public static NetworkDeviceSkuData NetworkDeviceSkuData(string model = default, string manufacturer = default, IEnumerable<SupportedVersionProperties> supportedVersions = default, IEnumerable<NetworkDeviceRoleName> supportedRoleTypes = default, IEnumerable<NetworkDeviceInterfaceProperties> interfaces = default, NetworkFabricProvisioningState? provisioningState = default, string name = default)
         {
-            return new NetworkDeviceSkuData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                model is null && manufacturer is null && supportedVersions is null && supportedRoleTypes is null && interfaces is null && provisioningState is null ? default : new NetworkDeviceSkuProperties(
-                    model,
-                    manufacturer,
-                    (supportedVersions ?? new ChangeTrackingList<SupportedVersionProperties>()).ToList(),
-                    (supportedRoleTypes ?? new ChangeTrackingList<NetworkDeviceRoleName>()).ToList(),
-                    (interfaces ?? new ChangeTrackingList<NetworkDeviceInterfaceProperties>()).ToList(),
-                    provisioningState,
-                    default),
-                default);
+            return new NetworkDeviceSkuData(model is null && manufacturer is null && supportedVersions is null && supportedRoleTypes is null && interfaces is null && provisioningState is null ? default : new NetworkDeviceSkuProperties(
+                model,
+                manufacturer,
+                (supportedVersions ?? new ChangeTrackingList<SupportedVersionProperties>()).ToList(),
+                (supportedRoleTypes ?? new ChangeTrackingList<NetworkDeviceRoleName>()).ToList(),
+                (interfaces ?? new ChangeTrackingList<NetworkDeviceInterfaceProperties>()).ToList(),
+                provisioningState,
+                default), name, default);
         }
 
         /// <summary> Supported version details of the network device. </summary>
@@ -2648,10 +2621,6 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="annotation"> Switch configuration description. </param>
         /// <param name="physicalIdentifier"> Physical Identifier of the network interface. </param>
         /// <param name="connectedTo"> The ARM resource id of the interface or compute server its connected to. </param>
@@ -2665,32 +2634,26 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         /// <param name="administrativeState"> Administrative state of the resource. </param>
         /// <param name="configurationState"> Configuration state of the resource. </param>
         /// <param name="lastOperationDetails"> Details status of the last operation performed on the resource. </param>
+        /// <param name="name"> Name of the Network Interface. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <returns> A new <see cref="ManagedNetworkFabric.NetworkDeviceInterfaceData"/> instance for mocking. </returns>
-        public static NetworkDeviceInterfaceData NetworkDeviceInterfaceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string annotation, string physicalIdentifier, string connectedTo, NetworkDeviceInterfaceType? interfaceType, IPAddress ipv4Address, string ipv6Address, string description, string additionalDescription, ResourceIdentifier networkFabricId, NetworkFabricProvisioningState? provisioningState = default, NetworkFabricAdministrativeState? administrativeState = default, NetworkFabricConfigurationState? configurationState = default, string lastOperationDetails = default, ManagedServiceIdentity identity = default)
+        public static NetworkDeviceInterfaceData NetworkDeviceInterfaceData(string annotation, string physicalIdentifier, string connectedTo, NetworkDeviceInterfaceType? interfaceType = default, IPAddress ipv4Address = default, string ipv6Address = default, string description = default, string additionalDescription = default, ResourceIdentifier networkFabricId = default, NetworkFabricProvisioningState? provisioningState = default, NetworkFabricAdministrativeState? administrativeState = default, NetworkFabricConfigurationState? configurationState = default, string lastOperationDetails = default, string name = default, ManagedServiceIdentity identity = default)
         {
-            return new NetworkDeviceInterfaceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                annotation is null && physicalIdentifier is null && connectedTo is null && interfaceType is null && ipv4Address is null && ipv6Address is null && description is null && additionalDescription is null && lastOperationDetails is null && networkFabricId is null && provisioningState is null && administrativeState is null && configurationState is null ? default : new NetworkInterfaceProperties(
-                    annotation,
-                    default,
-                    physicalIdentifier,
-                    connectedTo,
-                    interfaceType,
-                    ipv4Address,
-                    ipv6Address,
-                    description,
-                    additionalDescription,
-                    lastOperationDetails is null ? default : new LastOperationProperties(lastOperationDetails, default),
-                    networkFabricId,
-                    provisioningState,
-                    administrativeState,
-                    configurationState),
-                identity,
-                default);
+            return new NetworkDeviceInterfaceData(annotation is null && physicalIdentifier is null && connectedTo is null && interfaceType is null && ipv4Address is null && ipv6Address is null && description is null && additionalDescription is null && lastOperationDetails is null && networkFabricId is null && provisioningState is null && administrativeState is null && configurationState is null ? default : new NetworkInterfaceProperties(
+                annotation,
+                default,
+                physicalIdentifier,
+                connectedTo,
+                interfaceType,
+                ipv4Address,
+                ipv6Address,
+                description,
+                additionalDescription,
+                lastOperationDetails is null ? default : new LastOperationProperties(lastOperationDetails, default),
+                networkFabricId,
+                provisioningState,
+                administrativeState,
+                configurationState), name, identity, default);
         }
 
         /// <param name="annotation"> Switch configuration description. </param>
@@ -2744,33 +2707,24 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             return new NetworkFabricControllerPatchContent(tags ?? new ChangeTrackingDictionary<string, string>(), default, infrastructureExpressRouteConnections is null && workloadExpressRouteConnections is null ? default : new NetworkFabricControllerPatchProperties((infrastructureExpressRouteConnections ?? new ChangeTrackingList<ExpressRouteConnectionInformation>()).ToList(), (workloadExpressRouteConnections ?? new ChangeTrackingList<ExpressRouteConnectionInformation>()).ToList(), default), identity);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="typePropertiesType"> Type of Network Fabric SKU. </param>
         /// <param name="maxComputeRacks"> Maximum number of compute racks available for this Network Fabric SKU. The value of max count racks is 4 for 4 rack SKU and 8 for 8 rack SKU. </param>
         /// <param name="maximumServerCount"> Maximum number of servers available for this Network Fabric SKU. </param>
         /// <param name="supportedVersions"> List of supported Network Fabric SKU versions. </param>
         /// <param name="details"> URL providing detailed configuration of the fabric SKU. </param>
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
+        /// <param name="name"> Name of the Network Fabric SKU. </param>
         /// <returns> A new <see cref="ManagedNetworkFabric.NetworkFabricSkuData"/> instance for mocking. </returns>
-        public static NetworkFabricSkuData NetworkFabricSkuData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, NetworkFabricSkuType? typePropertiesType = default, int? maxComputeRacks = default, int? maximumServerCount = default, IEnumerable<string> supportedVersions = default, string details = default, NetworkFabricProvisioningState? provisioningState = default)
+        public static NetworkFabricSkuData NetworkFabricSkuData(NetworkFabricSkuType? typePropertiesType = default, int? maxComputeRacks = default, int? maximumServerCount = default, IEnumerable<string> supportedVersions = default, string details = default, NetworkFabricProvisioningState? provisioningState = default, string name = default)
         {
-            return new NetworkFabricSkuData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                typePropertiesType is null && maxComputeRacks is null && maximumServerCount is null && supportedVersions is null && details is null && provisioningState is null ? default : new NetworkFabricSkuProperties(
-                    typePropertiesType,
-                    maxComputeRacks,
-                    maximumServerCount,
-                    (supportedVersions ?? new ChangeTrackingList<string>()).ToList(),
-                    details,
-                    provisioningState,
-                    default),
-                default);
+            return new NetworkFabricSkuData(typePropertiesType is null && maxComputeRacks is null && maximumServerCount is null && supportedVersions is null && details is null && provisioningState is null ? default : new NetworkFabricSkuProperties(
+                typePropertiesType,
+                maxComputeRacks,
+                maximumServerCount,
+                (supportedVersions ?? new ChangeTrackingList<string>()).ToList(),
+                details,
+                provisioningState,
+                default), name, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -3555,10 +3509,6 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="nniType"> Type of NNI used. Example: CE | NPB. </param>
         /// <param name="isManagementType"> Configuration to use NNI for Infrastructure Management. Example: True/False. </param>
         /// <param name="useOptionB"> Based on this option layer3 parameters are mandatory. Example: True/False. </param>
@@ -3576,34 +3526,29 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
         /// <param name="administrativeState"> Administrative state of the resource. </param>
         /// <param name="lastOperationDetails"> Details status of the last operation performed on the resource. </param>
+        /// <param name="name"> Name of the Network to Network Interconnect. </param>
         /// <returns> A new <see cref="ManagedNetworkFabric.NetworkToNetworkInterconnectData"/> instance for mocking. </returns>
-        public static NetworkToNetworkInterconnectData NetworkToNetworkInterconnectData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, NniType? nniType, IsManagementType? isManagementType, NetworkFabricBooleanValue useOptionB, Layer2Configuration layer2Configuration, OptionBLayer3Configuration optionBLayer3Settings, NpbStaticRouteConfiguration npbStaticRouteConfiguration, NniStaticRouteConfiguration staticRouteConfiguration, ImportRoutePolicyInformation importRoutePolicy, ExportRoutePolicyInformation exportRoutePolicy, ResourceIdentifier egressAclId, ResourceIdentifier ingressAclId, NetworkFabricMicroBfdState? microBfdState, ConditionalDefaultRouteProperties conditionalDefaultRouteConfiguration, NetworkFabricConfigurationState? configurationState, NetworkFabricProvisioningState? provisioningState, NetworkFabricAdministrativeState? administrativeState, string lastOperationDetails)
+        public static NetworkToNetworkInterconnectData NetworkToNetworkInterconnectData(NniType? nniType, IsManagementType? isManagementType, NetworkFabricBooleanValue useOptionB, Layer2Configuration layer2Configuration = default, OptionBLayer3Configuration optionBLayer3Settings = default, NpbStaticRouteConfiguration npbStaticRouteConfiguration = default, NniStaticRouteConfiguration staticRouteConfiguration = default, ImportRoutePolicyInformation importRoutePolicy = default, ExportRoutePolicyInformation exportRoutePolicy = default, ResourceIdentifier egressAclId = default, ResourceIdentifier ingressAclId = default, NetworkFabricMicroBfdState? microBfdState = default, ConditionalDefaultRouteProperties conditionalDefaultRouteConfiguration = default, NetworkFabricConfigurationState? configurationState = default, NetworkFabricProvisioningState? provisioningState = default, NetworkFabricAdministrativeState? administrativeState = default, string lastOperationDetails = default, string name = default)
         {
-            return new NetworkToNetworkInterconnectData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                new NetworkToNetworkInterconnectProperties(
-                    nniType,
-                    isManagementType,
-                    useOptionB,
-                    layer2Configuration,
-                    optionBLayer3Settings,
-                    npbStaticRouteConfiguration,
-                    staticRouteConfiguration,
-                    importRoutePolicy,
-                    exportRoutePolicy,
-                    egressAclId,
-                    ingressAclId,
-                    microBfdState,
-                    conditionalDefaultRouteConfiguration,
-                    lastOperationDetails is null ? default : new LastOperationProperties(lastOperationDetails, default),
-                    configurationState,
-                    provisioningState,
-                    administrativeState,
-                    default),
-                default);
+            return new NetworkToNetworkInterconnectData(new NetworkToNetworkInterconnectProperties(
+                nniType,
+                isManagementType,
+                useOptionB,
+                layer2Configuration,
+                optionBLayer3Settings,
+                npbStaticRouteConfiguration,
+                staticRouteConfiguration,
+                importRoutePolicy,
+                exportRoutePolicy,
+                egressAclId,
+                ingressAclId,
+                microBfdState,
+                conditionalDefaultRouteConfiguration,
+                lastOperationDetails is null ? default : new LastOperationProperties(lastOperationDetails, default),
+                configurationState,
+                provisioningState,
+                administrativeState,
+                default), name, default);
         }
 
         /// <summary> Common properties for Layer2 Configuration. </summary>
@@ -3711,10 +3656,6 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             return new ConditionalDefaultRouteProperties((ipv4Routes ?? new ChangeTrackingList<StaticRouteProperties>()).ToList(), (ipv6Routes ?? new ChangeTrackingList<StaticRouteProperties>()).ToList(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="layer2Settings"> Common properties for Layer2Configuration. </param>
         /// <param name="optionBLayer3Settings"> Common properties for Layer3Configuration. </param>
         /// <param name="npbStaticRouteSettings"> NPB Static Route Configuration properties. </param>
@@ -3725,25 +3666,19 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         /// <param name="ingressAclId"> Ingress Acl. ARM resource ID of Access Control Lists. </param>
         /// <param name="microBfdState"> Micro BFD enabled/disabled state. </param>
         /// <returns> A new <see cref="Models.NetworkToNetworkInterconnectPatch"/> instance for mocking. </returns>
-        public static NetworkToNetworkInterconnectPatch NetworkToNetworkInterconnectPatch(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, Layer2ConfigurationPatch layer2Settings = default, OptionBLayer3ConfigurationPatchProperties optionBLayer3Settings = default, NpbStaticRouteConfigurationPatch npbStaticRouteSettings = default, NniStaticRoutePatchConfiguration staticRouteConfiguration = default, ImportRoutePolicyInformationPatch importRoutePolicySettings = default, ExportRoutePolicyInformationPatch exportRoutePolicySettings = default, ResourceIdentifier egressAclId = default, ResourceIdentifier ingressAclId = default, NetworkFabricMicroBfdState? microBfdState = default)
+        public static NetworkToNetworkInterconnectPatch NetworkToNetworkInterconnectPatch(Layer2ConfigurationPatch layer2Settings = default, OptionBLayer3ConfigurationPatchProperties optionBLayer3Settings = default, NpbStaticRouteConfigurationPatch npbStaticRouteSettings = default, NniStaticRoutePatchConfiguration staticRouteConfiguration = default, ImportRoutePolicyInformationPatch importRoutePolicySettings = default, ExportRoutePolicyInformationPatch exportRoutePolicySettings = default, ResourceIdentifier egressAclId = default, ResourceIdentifier ingressAclId = default, NetworkFabricMicroBfdState? microBfdState = default)
         {
-            return new NetworkToNetworkInterconnectPatch(
-                id,
-                name,
-                resourceType,
-                systemData,
-                layer2Settings is null && optionBLayer3Settings is null && npbStaticRouteSettings is null && staticRouteConfiguration is null && importRoutePolicySettings is null && exportRoutePolicySettings is null && egressAclId is null && ingressAclId is null && microBfdState is null ? default : new NetworkToNetworkInterconnectPatchProperties(
-                    layer2Settings,
-                    optionBLayer3Settings,
-                    npbStaticRouteSettings,
-                    staticRouteConfiguration,
-                    importRoutePolicySettings,
-                    exportRoutePolicySettings,
-                    egressAclId,
-                    ingressAclId,
-                    microBfdState,
-                    default),
-                default);
+            return new NetworkToNetworkInterconnectPatch(layer2Settings is null && optionBLayer3Settings is null && npbStaticRouteSettings is null && staticRouteConfiguration is null && importRoutePolicySettings is null && exportRoutePolicySettings is null && egressAclId is null && ingressAclId is null && microBfdState is null ? default : new NetworkToNetworkInterconnectPatchProperties(
+                layer2Settings,
+                optionBLayer3Settings,
+                npbStaticRouteSettings,
+                staticRouteConfiguration,
+                importRoutePolicySettings,
+                exportRoutePolicySettings,
+                egressAclId,
+                ingressAclId,
+                microBfdState,
+                default), default);
         }
 
         /// <summary> Common properties for Layer2 Configuration. </summary>
@@ -4913,10 +4848,6 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="annotation"> Switch configuration description. </param>
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
         /// <param name="administrativeState"> Administrative state of the resource. </param>
@@ -4929,29 +4860,24 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         /// <param name="ipv4Address"> IPv4Address of the interface. </param>
         /// <param name="ipv6Address"> IPv6Address of the interface. </param>
         /// <param name="serialNumber"> Serial number of the interface. Format of serial Number - Make;Model;HardwareRevisionId;SerialNumber. </param>
+        /// <param name="name"> Name of the Network Bootstrap Interface. </param>
         /// <returns> A new <see cref="ManagedNetworkFabric.NetworkBootstrapInterfaceData"/> instance for mocking. </returns>
-        public static NetworkBootstrapInterfaceData NetworkBootstrapInterfaceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string annotation = default, NetworkFabricProvisioningState? provisioningState = default, NetworkFabricAdministrativeState? administrativeState = default, NetworkFabricConfigurationState? configurationState = default, string physicalIdentifier = default, string connectedTo = default, NetworkDeviceInterfaceType? interfaceType = default, string description = default, string additionalDescription = default, string ipv4Address = default, string ipv6Address = default, string serialNumber = default)
+        public static NetworkBootstrapInterfaceData NetworkBootstrapInterfaceData(string annotation = default, NetworkFabricProvisioningState? provisioningState = default, NetworkFabricAdministrativeState? administrativeState = default, NetworkFabricConfigurationState? configurationState = default, string physicalIdentifier = default, string connectedTo = default, NetworkDeviceInterfaceType? interfaceType = default, string description = default, string additionalDescription = default, string ipv4Address = default, string ipv6Address = default, string serialNumber = default, string name = default)
         {
-            return new NetworkBootstrapInterfaceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                annotation is null && provisioningState is null && administrativeState is null && configurationState is null && physicalIdentifier is null && connectedTo is null && interfaceType is null && description is null && additionalDescription is null && ipv4Address is null && ipv6Address is null && serialNumber is null ? default : new NetworkBootstrapInterfaceProperties(
-                    annotation,
-                    default,
-                    provisioningState,
-                    administrativeState,
-                    configurationState,
-                    physicalIdentifier,
-                    connectedTo,
-                    interfaceType,
-                    description,
-                    additionalDescription,
-                    ipv4Address,
-                    ipv6Address,
-                    serialNumber),
-                default);
+            return new NetworkBootstrapInterfaceData(annotation is null && provisioningState is null && administrativeState is null && configurationState is null && physicalIdentifier is null && connectedTo is null && interfaceType is null && description is null && additionalDescription is null && ipv4Address is null && ipv6Address is null && serialNumber is null ? default : new NetworkBootstrapInterfaceProperties(
+                annotation,
+                default,
+                provisioningState,
+                administrativeState,
+                configurationState,
+                physicalIdentifier,
+                connectedTo,
+                interfaceType,
+                description,
+                additionalDescription,
+                ipv4Address,
+                ipv6Address,
+                serialNumber), name, default);
         }
 
         /// <param name="annotation"> Switch configuration description. </param>
@@ -5039,10 +4965,10 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         }
 
         /// <summary> The Network To Network Interconnect resource patch definition. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="layer2Configuration"></param>
         /// <param name="optionBLayer3Configuration"></param>
         /// <param name="npbStaticRouteConfiguration"></param>
@@ -5054,23 +4980,17 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static NetworkToNetworkInterconnectPatch NetworkToNetworkInterconnectPatch(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, Layer2Configuration layer2Configuration, OptionBLayer3Configuration optionBLayer3Configuration, NpbStaticRouteConfiguration npbStaticRouteConfiguration, ImportRoutePolicyInformation importRoutePolicy, ExportRoutePolicyInformation exportRoutePolicy, ResourceIdentifier egressAclId, ResourceIdentifier ingressAclId)
         {
-            return new NetworkToNetworkInterconnectPatch(
-                id,
-                name,
-                resourceType,
-                systemData,
-                egressAclId is null && ingressAclId is null ? default : new NetworkToNetworkInterconnectPatchProperties(
-                    default,
-                    default,
-                    default,
-                    default,
-                    default,
-                    default,
-                    egressAclId,
-                    ingressAclId,
-                    default,
-                    default),
-                default);
+            return new NetworkToNetworkInterconnectPatch(egressAclId is null && ingressAclId is null ? default : new NetworkToNetworkInterconnectPatchProperties(
+                default,
+                default,
+                default,
+                default,
+                default,
+                default,
+                egressAclId,
+                ingressAclId,
+                default,
+                default), default);
         }
 
         /// <summary> The Network Fabric Controller resource definition. </summary>
@@ -5126,10 +5046,10 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         }
 
         /// <summary> Defines the External Network resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the External Network. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="annotation"> Switch configuration description. </param>
         /// <param name="importRoutePolicyId"></param>
         /// <param name="exportRoutePolicyId"></param>
@@ -5146,27 +5066,21 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static NetworkFabricExternalNetworkData NetworkFabricExternalNetworkData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string annotation, ResourceIdentifier importRoutePolicyId, ResourceIdentifier exportRoutePolicyId, ImportRoutePolicy importRoutePolicy, ExportRoutePolicy exportRoutePolicy, ResourceIdentifier networkToNetworkInterconnectId, PeeringOption peeringOption, L3OptionBProperties optionBProperties, ExternalNetworkOptionAProperties optionAProperties, NetworkFabricConfigurationState? configurationState, NetworkFabricProvisioningState? provisioningState, NetworkFabricAdministrativeState? administrativeState)
         {
-            return new NetworkFabricExternalNetworkData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                new ExternalNetworkProperties(
-                    annotation,
-                    networkToNetworkInterconnectId,
-                    importRoutePolicy,
-                    exportRoutePolicy,
-                    peeringOption,
-                    optionBProperties,
-                    optionAProperties,
-                    default,
-                    default,
-                    default,
-                    configurationState,
-                    provisioningState,
-                    administrativeState,
-                    default),
-                default);
+            return new NetworkFabricExternalNetworkData(new ExternalNetworkProperties(
+                annotation,
+                networkToNetworkInterconnectId,
+                importRoutePolicy,
+                exportRoutePolicy,
+                peeringOption,
+                optionBProperties,
+                optionAProperties,
+                default,
+                default,
+                default,
+                configurationState,
+                provisioningState,
+                administrativeState,
+                default), name, default);
         }
 
         /// <summary> The L3 Isolation Domain resource definition. </summary>
@@ -5702,6 +5616,31 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
                 default);
         }
 
+        /// <summary> The NetworkDeviceSku resource definition. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the Network Device SKU. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="model"> Model of the network device. </param>
+        /// <param name="manufacturer"> Manufacturer of the network device. </param>
+        /// <param name="supportedVersions"> List of supported version details of network device. </param>
+        /// <param name="supportedRoleTypes"> Available roles for the network device. </param>
+        /// <param name="interfaces"> List of network device interfaces. </param>
+        /// <param name="provisioningState"> Provisioning state of the resource. </param>
+        /// <returns> A new <see cref="ManagedNetworkFabric.NetworkDeviceSkuData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static NetworkDeviceSkuData NetworkDeviceSkuData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string model, string manufacturer, IEnumerable<SupportedVersionProperties> supportedVersions, IEnumerable<NetworkDeviceRoleName> supportedRoleTypes, IEnumerable<NetworkDeviceInterfaceProperties> interfaces, NetworkFabricProvisioningState? provisioningState)
+        {
+            return new NetworkDeviceSkuData(model is null && manufacturer is null && supportedVersions is null && supportedRoleTypes is null && interfaces is null && provisioningState is null ? default : new NetworkDeviceSkuProperties(
+                model,
+                manufacturer,
+                (supportedVersions ?? new ChangeTrackingList<SupportedVersionProperties>()).ToList(),
+                (supportedRoleTypes ?? new ChangeTrackingList<NetworkDeviceRoleName>()).ToList(),
+                (interfaces ?? new ChangeTrackingList<NetworkDeviceInterfaceProperties>()).ToList(),
+                provisioningState,
+                default), name, default);
+        }
+
         /// <summary> The Network Device resource definition. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
@@ -5814,6 +5753,31 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
                     default),
                 identity,
                 default);
+        }
+
+        /// <summary> The Network Fabric SKU resource definition. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the Network Fabric SKU. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="typePropertiesType"> Type of Network Fabric SKU. </param>
+        /// <param name="maxComputeRacks"> Maximum number of compute racks available for this Network Fabric SKU. The value of max count racks is 4 for 4 rack SKU and 8 for 8 rack SKU. </param>
+        /// <param name="maximumServerCount"> Maximum number of servers available for this Network Fabric SKU. </param>
+        /// <param name="supportedVersions"> List of supported Network Fabric SKU versions. </param>
+        /// <param name="details"> URL providing detailed configuration of the fabric SKU. </param>
+        /// <param name="provisioningState"> Provisioning state of the resource. </param>
+        /// <returns> A new <see cref="ManagedNetworkFabric.NetworkFabricSkuData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static NetworkFabricSkuData NetworkFabricSkuData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, NetworkFabricSkuType? typePropertiesType, int? maxComputeRacks, int? maximumServerCount, IEnumerable<string> supportedVersions, string details, NetworkFabricProvisioningState? provisioningState)
+        {
+            return new NetworkFabricSkuData(typePropertiesType is null && maxComputeRacks is null && maximumServerCount is null && supportedVersions is null && details is null && provisioningState is null ? default : new NetworkFabricSkuProperties(
+                typePropertiesType,
+                maxComputeRacks,
+                maximumServerCount,
+                (supportedVersions ?? new ChangeTrackingList<string>()).ToList(),
+                details,
+                provisioningState,
+                default), name, default);
         }
 
         /// <summary> The NetworkMonitor resource definition. </summary>
@@ -6028,10 +5992,10 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         }
 
         /// <summary> Defines the External Network resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the External Network. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="annotation"> Switch configuration description. </param>
         /// <param name="networkToNetworkInterconnectId"> ARM Resource ID of the networkToNetworkInterconnectId of the ExternalNetwork resource. </param>
         /// <param name="importRoutePolicy"> Import Route Policy either IPv4 or IPv6. </param>
@@ -6049,34 +6013,65 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static NetworkFabricExternalNetworkData NetworkFabricExternalNetworkData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string annotation, ResourceIdentifier networkToNetworkInterconnectId, ImportRoutePolicy importRoutePolicy, ExportRoutePolicy exportRoutePolicy, PeeringOption peeringOption, L3OptionBProperties optionBProperties, ExternalNetworkOptionAProperties optionAProperties, ExternalNetworkStaticRouteConfiguration staticRouteConfiguration, string lastOperationDetails, ResourceIdentifier networkFabricId, NetworkFabricConfigurationState? configurationState, NetworkFabricProvisioningState? provisioningState, NetworkFabricAdministrativeState? administrativeState)
         {
-            return new NetworkFabricExternalNetworkData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                new ExternalNetworkProperties(
-                    annotation,
-                    networkToNetworkInterconnectId,
-                    importRoutePolicy,
-                    exportRoutePolicy,
-                    peeringOption,
-                    optionBProperties,
-                    optionAProperties,
-                    staticRouteConfiguration,
-                    lastOperationDetails is null ? default : new LastOperationProperties(lastOperationDetails, default),
-                    networkFabricId,
-                    configurationState,
-                    provisioningState,
-                    administrativeState,
-                    default),
-                default);
+            return new NetworkFabricExternalNetworkData(new ExternalNetworkProperties(
+                annotation,
+                networkToNetworkInterconnectId,
+                importRoutePolicy,
+                exportRoutePolicy,
+                peeringOption,
+                optionBProperties,
+                optionAProperties,
+                staticRouteConfiguration,
+                lastOperationDetails is null ? default : new LastOperationProperties(lastOperationDetails, default),
+                networkFabricId,
+                configurationState,
+                provisioningState,
+                administrativeState,
+                default), name, default);
+        }
+
+        /// <summary> Defines the NetworkBootstrapInterface resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the Network Bootstrap Interface. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="annotation"> Switch configuration description. </param>
+        /// <param name="provisioningState"> Provisioning state of the resource. </param>
+        /// <param name="administrativeState"> Administrative state of the resource. </param>
+        /// <param name="configurationState"> Configuration state of the resource. </param>
+        /// <param name="physicalIdentifier"> Physical identifier of the device. </param>
+        /// <param name="connectedTo"> Connected to information of the device. </param>
+        /// <param name="interfaceType"> Type of the interface. </param>
+        /// <param name="description"> Description of the interface. </param>
+        /// <param name="additionalDescription"> Additional description of the interface. </param>
+        /// <param name="ipv4Address"> IPv4Address of the interface. </param>
+        /// <param name="ipv6Address"> IPv6Address of the interface. </param>
+        /// <param name="serialNumber"> Serial number of the interface. Format of serial Number - Make;Model;HardwareRevisionId;SerialNumber. </param>
+        /// <returns> A new <see cref="ManagedNetworkFabric.NetworkBootstrapInterfaceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static NetworkBootstrapInterfaceData NetworkBootstrapInterfaceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string annotation, NetworkFabricProvisioningState? provisioningState, NetworkFabricAdministrativeState? administrativeState, NetworkFabricConfigurationState? configurationState, string physicalIdentifier, string connectedTo, NetworkDeviceInterfaceType? interfaceType, string description, string additionalDescription, string ipv4Address, string ipv6Address, string serialNumber)
+        {
+            return new NetworkBootstrapInterfaceData(annotation is null && provisioningState is null && administrativeState is null && configurationState is null && physicalIdentifier is null && connectedTo is null && interfaceType is null && description is null && additionalDescription is null && ipv4Address is null && ipv6Address is null && serialNumber is null ? default : new NetworkBootstrapInterfaceProperties(
+                annotation,
+                default,
+                provisioningState,
+                administrativeState,
+                configurationState,
+                physicalIdentifier,
+                connectedTo,
+                interfaceType,
+                description,
+                additionalDescription,
+                ipv4Address,
+                ipv6Address,
+                serialNumber), name, default);
         }
 
         /// <summary> Defines the NetworkInterface resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the Network Interface. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <param name="annotation"> Switch configuration description. </param>
         /// <param name="physicalIdentifier"> Physical Identifier of the network interface. </param>
@@ -6095,35 +6090,28 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static NetworkDeviceInterfaceData NetworkDeviceInterfaceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ManagedServiceIdentity identity, string annotation, string physicalIdentifier, string connectedTo, NetworkDeviceInterfaceType? interfaceType, IPAddress ipv4Address, string ipv6Address, string description, string additionalDescription, string lastOperationDetails, ResourceIdentifier networkFabricId, NetworkFabricProvisioningState? provisioningState, NetworkFabricAdministrativeState? administrativeState, NetworkFabricConfigurationState? configurationState)
         {
-            return new NetworkDeviceInterfaceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                annotation is null && physicalIdentifier is null && connectedTo is null && interfaceType is null && ipv4Address is null && ipv6Address is null && description is null && additionalDescription is null && lastOperationDetails is null && networkFabricId is null && provisioningState is null && administrativeState is null && configurationState is null ? default : new NetworkInterfaceProperties(
-                    annotation,
-                    default,
-                    physicalIdentifier,
-                    connectedTo,
-                    interfaceType,
-                    ipv4Address,
-                    ipv6Address,
-                    description,
-                    additionalDescription,
-                    lastOperationDetails is null ? default : new LastOperationProperties(lastOperationDetails, default),
-                    networkFabricId,
-                    provisioningState,
-                    administrativeState,
-                    configurationState),
-                identity,
-                default);
+            return new NetworkDeviceInterfaceData(annotation is null && physicalIdentifier is null && connectedTo is null && interfaceType is null && ipv4Address is null && ipv6Address is null && description is null && additionalDescription is null && lastOperationDetails is null && networkFabricId is null && provisioningState is null && administrativeState is null && configurationState is null ? default : new NetworkInterfaceProperties(
+                annotation,
+                default,
+                physicalIdentifier,
+                connectedTo,
+                interfaceType,
+                ipv4Address,
+                ipv6Address,
+                description,
+                additionalDescription,
+                lastOperationDetails is null ? default : new LastOperationProperties(lastOperationDetails, default),
+                networkFabricId,
+                provisioningState,
+                administrativeState,
+                configurationState), name, identity, default);
         }
 
         /// <summary> The Network To Network Interconnect resource patch definition. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="layer2Configuration"></param>
         /// <param name="optionBLayer3Configuration"></param>
         /// <param name="npbStaticRouteConfiguration"></param>
@@ -6137,23 +6125,17 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static NetworkToNetworkInterconnectPatch NetworkToNetworkInterconnectPatch(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, Layer2Configuration layer2Configuration, OptionBLayer3Configuration optionBLayer3Configuration, NpbStaticRouteConfiguration npbStaticRouteConfiguration, NniStaticRoutePatchConfiguration staticRouteConfiguration, ImportRoutePolicyInformation importRoutePolicy, ExportRoutePolicyInformation exportRoutePolicy, ResourceIdentifier egressAclId, ResourceIdentifier ingressAclId, NetworkFabricMicroBfdState? microBfdState)
         {
-            return new NetworkToNetworkInterconnectPatch(
-                id,
-                name,
-                resourceType,
-                systemData,
-                staticRouteConfiguration is null && egressAclId is null && ingressAclId is null && microBfdState is null ? default : new NetworkToNetworkInterconnectPatchProperties(
-                    default,
-                    default,
-                    default,
-                    staticRouteConfiguration,
-                    default,
-                    default,
-                    egressAclId,
-                    ingressAclId,
-                    microBfdState,
-                    default),
-                default);
+            return new NetworkToNetworkInterconnectPatch(staticRouteConfiguration is null && egressAclId is null && ingressAclId is null && microBfdState is null ? default : new NetworkToNetworkInterconnectPatchProperties(
+                default,
+                default,
+                default,
+                staticRouteConfiguration,
+                default,
+                default,
+                egressAclId,
+                ingressAclId,
+                microBfdState,
+                default), default);
         }
 
         /// <summary> The Access Control List resource definition. </summary>

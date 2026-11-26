@@ -137,21 +137,12 @@ namespace Azure.ResourceManager.MongoDBAtlas.Models
         }
 
         /// <summary> The MongoDB Atlas Project resource type. A project is a logical grouping of clusters within an organization. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Name of the MongoDB Atlas Project resource. </param>
         /// <returns> A new <see cref="MongoDBAtlas.MongoDBAtlasProjectData"/> instance for mocking. </returns>
-        public static MongoDBAtlasProjectData MongoDBAtlasProjectData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, MongoDBAtlasProjectProperties properties = default)
+        public static MongoDBAtlasProjectData MongoDBAtlasProjectData(MongoDBAtlasProjectProperties properties = default, string name = default)
         {
-            return new MongoDBAtlasProjectData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new MongoDBAtlasProjectData(properties, name, default);
         }
 
         /// <summary> Properties specific to a MongoDB Atlas Project. </summary>
@@ -217,21 +208,12 @@ namespace Azure.ResourceManager.MongoDBAtlas.Models
         }
 
         /// <summary> The MongoDB Atlas Cluster resource type. A cluster is a managed database deployment within a project. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Name of the MongoDB Atlas Cluster resource. </param>
         /// <returns> A new <see cref="MongoDBAtlas.MongoDBAtlasClusterData"/> instance for mocking. </returns>
-        public static MongoDBAtlasClusterData MongoDBAtlasClusterData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, MongoDBAtlasClusterProperties properties = default)
+        public static MongoDBAtlasClusterData MongoDBAtlasClusterData(MongoDBAtlasClusterProperties properties = default, string name = default)
         {
-            return new MongoDBAtlasClusterData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new MongoDBAtlasClusterData(properties, name, default);
         }
 
         /// <summary> Properties specific to a MongoDB Atlas Cluster. </summary>

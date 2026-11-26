@@ -48,13 +48,9 @@ namespace Azure.ResourceManager.Marketplace.Models
             return new SetRulesContent((value ?? new ChangeTrackingList<MarketplaceRule>()).ToList(), nextLink, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="availability"> Indicates private store availability. </param>
         /// <param name="privateStoreId"> Private Store id. </param>
-        /// <param name="etag"> Identifier for purposes of race condition. </param>
+        /// <param name="eTag"> Identifier for purposes of race condition. </param>
         /// <param name="privateStoreName"> Private Store Name. </param>
         /// <param name="tenantId"> Tenant id. </param>
         /// <param name="isGov"> Is government. </param>
@@ -62,26 +58,21 @@ namespace Azure.ResourceManager.Marketplace.Models
         /// <param name="branding"> Gets or sets list of branding characteristics. </param>
         /// <param name="recipients"> Gets or sets list of notified recipients for new requests. </param>
         /// <param name="sendToAllMarketplaceAdmins"> Gets or sets whether to send email to all marketplace admins for new requests. </param>
+        /// <param name="name"> The store ID - must use the tenant ID. </param>
         /// <returns> A new <see cref="Marketplace.PrivateStoreData"/> instance for mocking. </returns>
-        public static PrivateStoreData PrivateStoreData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, PrivateStoreAvailability? availability = default, Guid? privateStoreId = default, ETag? etag = default, string privateStoreName = default, Guid? tenantId = default, bool? isGov = default, IEnumerable<Guid> collectionIds = default, IDictionary<string, string> branding = default, IEnumerable<NotificationRecipient> recipients = default, bool? sendToAllMarketplaceAdmins = default)
+        public static PrivateStoreData PrivateStoreData(PrivateStoreAvailability? availability = default, Guid? privateStoreId = default, ETag? eTag = default, string privateStoreName = default, Guid? tenantId = default, bool? isGov = default, IEnumerable<Guid> collectionIds = default, IDictionary<string, string> branding = default, IEnumerable<NotificationRecipient> recipients = default, bool? sendToAllMarketplaceAdmins = default, Guid name = default)
         {
-            return new PrivateStoreData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                availability is null && privateStoreId is null && etag is null && privateStoreName is null && tenantId is null && isGov is null && collectionIds is null && branding is null && recipients is null && sendToAllMarketplaceAdmins is null ? default : new PrivateStoreProperties(
-                    availability,
-                    privateStoreId,
-                    etag,
-                    privateStoreName,
-                    tenantId,
-                    isGov,
-                    (collectionIds ?? new ChangeTrackingList<Guid>()).ToList(),
-                    branding ?? new ChangeTrackingDictionary<string, string>(),
-                    recipients is null && sendToAllMarketplaceAdmins is null ? default : new NotificationsSettingsProperties((recipients ?? new ChangeTrackingList<NotificationRecipient>()).ToList(), sendToAllMarketplaceAdmins, default),
-                    default),
-                default);
+            return new PrivateStoreData(availability is null && privateStoreId is null && eTag is null && privateStoreName is null && tenantId is null && isGov is null && collectionIds is null && branding is null && recipients is null && sendToAllMarketplaceAdmins is null ? default : new PrivateStoreProperties(
+                availability,
+                privateStoreId,
+                eTag,
+                privateStoreName,
+                tenantId,
+                isGov,
+                (collectionIds ?? new ChangeTrackingList<Guid>()).ToList(),
+                branding ?? new ChangeTrackingDictionary<string, string>(),
+                recipients is null && sendToAllMarketplaceAdmins is null ? default : new NotificationsSettingsProperties((recipients ?? new ChangeTrackingList<NotificationRecipient>()).ToList(), sendToAllMarketplaceAdmins, default),
+                default), name, default);
         }
 
         /// <summary> Describes the json payload for a notified recipient for new requests. </summary>
@@ -449,33 +440,24 @@ namespace Azure.ResourceManager.Marketplace.Models
             return new SubscriptionsContextList((subscriptionsIds ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="offerId"> Gets or sets unique offer id. </param>
         /// <param name="offerDisplayName"> Gets offer display name. </param>
         /// <param name="publisherId"> The offer's publisher id. </param>
         /// <param name="plansDetails"> Gets or sets the plans details. </param>
         /// <param name="isClosed"> Gets a value indicating whether the request is closed. </param>
         /// <param name="messageCode"> Gets or sets the request approval message code. </param>
+        /// <param name="name"> The request approval ID to get create or update. </param>
         /// <returns> A new <see cref="Marketplace.MarketplaceRequestApprovalData"/> instance for mocking. </returns>
-        public static MarketplaceRequestApprovalData MarketplaceRequestApprovalData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string offerId = default, string offerDisplayName = default, string publisherId = default, IEnumerable<PrivateStorePlanDetails> plansDetails = default, bool? isClosed = default, long? messageCode = default)
+        public static MarketplaceRequestApprovalData MarketplaceRequestApprovalData(string offerId = default, string offerDisplayName = default, string publisherId = default, IEnumerable<PrivateStorePlanDetails> plansDetails = default, bool? isClosed = default, long? messageCode = default, string name = default)
         {
-            return new MarketplaceRequestApprovalData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                offerId is null && offerDisplayName is null && publisherId is null && plansDetails is null && isClosed is null && messageCode is null ? default : new RequestApprovalProperties(
-                    offerId,
-                    offerDisplayName,
-                    publisherId,
-                    (plansDetails ?? new ChangeTrackingList<PrivateStorePlanDetails>()).ToList(),
-                    isClosed,
-                    messageCode,
-                    default),
-                default);
+            return new MarketplaceRequestApprovalData(offerId is null && offerDisplayName is null && publisherId is null && plansDetails is null && isClosed is null && messageCode is null ? default : new RequestApprovalProperties(
+                offerId,
+                offerDisplayName,
+                publisherId,
+                (plansDetails ?? new ChangeTrackingList<PrivateStorePlanDetails>()).ToList(),
+                isClosed,
+                messageCode,
+                default), name, default);
         }
 
         /// <summary> Return plan with request details. </summary>
@@ -527,10 +509,6 @@ namespace Azure.ResourceManager.Marketplace.Models
             return new WithdrawPlanContent(planId is null && publisherId is null ? default : new WithdrawDetails(planId, publisherId, default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="offerId"> Gets or sets offer Id. </param>
         /// <param name="displayName"> Gets display name. </param>
         /// <param name="publisherId"> Gets or sets publisher Id. </param>
@@ -541,27 +519,22 @@ namespace Azure.ResourceManager.Marketplace.Models
         /// <param name="plans"> Gets list of plans with requesters details. </param>
         /// <param name="collectionIds"> Gets or sets list of associated collection ids. </param>
         /// <param name="iconUri"> The offer icon url. </param>
+        /// <param name="name"> The admin request approval ID to get create or update. </param>
         /// <returns> A new <see cref="Marketplace.MarketplaceAdminRequestApprovalData"/> instance for mocking. </returns>
-        public static MarketplaceAdminRequestApprovalData MarketplaceAdminRequestApprovalData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string offerId = default, string displayName = default, string publisherId = default, MarketplaceAdminAction? adminAction = default, IEnumerable<string> approvedPlans = default, string comment = default, string administrator = default, IEnumerable<PlanRequesterDetails> plans = default, IEnumerable<Guid> collectionIds = default, Uri iconUri = default)
+        public static MarketplaceAdminRequestApprovalData MarketplaceAdminRequestApprovalData(string offerId = default, string displayName = default, string publisherId = default, MarketplaceAdminAction? adminAction = default, IEnumerable<string> approvedPlans = default, string comment = default, string administrator = default, IEnumerable<PlanRequesterDetails> plans = default, IEnumerable<Guid> collectionIds = default, Uri iconUri = default, string name = default)
         {
-            return new MarketplaceAdminRequestApprovalData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                offerId is null && displayName is null && publisherId is null && adminAction is null && approvedPlans is null && comment is null && administrator is null && plans is null && collectionIds is null && iconUri is null ? default : new AdminRequestApprovalProperties(
-                    offerId,
-                    displayName,
-                    publisherId,
-                    adminAction,
-                    (approvedPlans ?? new ChangeTrackingList<string>()).ToList(),
-                    comment,
-                    administrator,
-                    (plans ?? new ChangeTrackingList<PlanRequesterDetails>()).ToList(),
-                    (collectionIds ?? new ChangeTrackingList<Guid>()).ToList(),
-                    iconUri,
-                    default),
-                default);
+            return new MarketplaceAdminRequestApprovalData(offerId is null && displayName is null && publisherId is null && adminAction is null && approvedPlans is null && comment is null && administrator is null && plans is null && collectionIds is null && iconUri is null ? default : new AdminRequestApprovalProperties(
+                offerId,
+                displayName,
+                publisherId,
+                adminAction,
+                (approvedPlans ?? new ChangeTrackingList<string>()).ToList(),
+                comment,
+                administrator,
+                (plans ?? new ChangeTrackingList<PlanRequesterDetails>()).ToList(),
+                (collectionIds ?? new ChangeTrackingList<Guid>()).ToList(),
+                iconUri,
+                default), name, default);
         }
 
         /// <summary> Plan with requesters details. </summary>
@@ -594,10 +567,6 @@ namespace Azure.ResourceManager.Marketplace.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="collectionId"> Gets collection Id. </param>
         /// <param name="collectionName"> Gets or sets collection name. </param>
         /// <param name="claim"> Gets or sets the association with Commercial's Billing Account. </param>
@@ -608,27 +577,22 @@ namespace Azure.ResourceManager.Marketplace.Models
         /// <param name="isEnabled"> Indicating whether the collection is enabled or disabled. </param>
         /// <param name="numberOfOffers"> Gets the number of offers associated with the collection. </param>
         /// <param name="appliedRules"> Gets list of collection rules. </param>
+        /// <param name="name"> The collection ID. </param>
         /// <returns> A new <see cref="Marketplace.PrivateStoreCollectionInfoData"/> instance for mocking. </returns>
-        public static PrivateStoreCollectionInfoData PrivateStoreCollectionInfoData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, Guid? collectionId = default, string collectionName = default, string claim = default, bool? areAllSubscriptionsSelected = default, bool? areAllItemsApproved = default, DateTimeOffset? approveAllItemsModifiedOn = default, IEnumerable<string> subscriptionsList = default, bool? isEnabled = default, long? numberOfOffers = default, IEnumerable<MarketplaceRule> appliedRules = default)
+        public static PrivateStoreCollectionInfoData PrivateStoreCollectionInfoData(Guid? collectionId = default, string collectionName = default, string claim = default, bool? areAllSubscriptionsSelected = default, bool? areAllItemsApproved = default, DateTimeOffset? approveAllItemsModifiedOn = default, IEnumerable<string> subscriptionsList = default, bool? isEnabled = default, long? numberOfOffers = default, IEnumerable<MarketplaceRule> appliedRules = default, Guid name = default)
         {
-            return new PrivateStoreCollectionInfoData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                collectionId is null && collectionName is null && claim is null && areAllSubscriptionsSelected is null && areAllItemsApproved is null && approveAllItemsModifiedOn is null && subscriptionsList is null && isEnabled is null && numberOfOffers is null && appliedRules is null ? default : new CollectionProperties(
-                    collectionId,
-                    collectionName,
-                    claim,
-                    areAllSubscriptionsSelected,
-                    areAllItemsApproved,
-                    approveAllItemsModifiedOn,
-                    (subscriptionsList ?? new ChangeTrackingList<string>()).ToList(),
-                    isEnabled,
-                    numberOfOffers,
-                    (appliedRules ?? new ChangeTrackingList<MarketplaceRule>()).ToList(),
-                    default),
-                default);
+            return new PrivateStoreCollectionInfoData(collectionId is null && collectionName is null && claim is null && areAllSubscriptionsSelected is null && areAllItemsApproved is null && approveAllItemsModifiedOn is null && subscriptionsList is null && isEnabled is null && numberOfOffers is null && appliedRules is null ? default : new CollectionProperties(
+                collectionId,
+                collectionName,
+                claim,
+                areAllSubscriptionsSelected,
+                areAllItemsApproved,
+                approveAllItemsModifiedOn,
+                (subscriptionsList ?? new ChangeTrackingList<string>()).ToList(),
+                isEnabled,
+                numberOfOffers,
+                (appliedRules ?? new ChangeTrackingList<MarketplaceRule>()).ToList(),
+                default), name, default);
         }
 
         /// <param name="targetCollections"> Target collections ids. </param>
@@ -667,14 +631,10 @@ namespace Azure.ResourceManager.Marketplace.Models
             return new CollectionOffersByContext(context, value is null ? default : new CollectionOffersByContextOffers((value ?? new ChangeTrackingList<PrivateStoreOfferResult>()).ToList(), default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="uniqueOfferId"> Offers unique id. </param>
         /// <param name="offerDisplayName"> It will be displayed prominently in the marketplace. </param>
         /// <param name="publisherDisplayName"> Publisher name that will be displayed prominently in the marketplace. </param>
-        /// <param name="etag"> Identifier for purposes of race condition. </param>
+        /// <param name="eTag"> Identifier for purposes of race condition. </param>
         /// <param name="privateStoreId"> Private store unique id. </param>
         /// <param name="createdOn"> Private store offer creation date. </param>
         /// <param name="modifiedOn"> Private store offer modification date. </param>
@@ -683,29 +643,24 @@ namespace Azure.ResourceManager.Marketplace.Models
         /// <param name="iconFileUris"> Icon File Uris. </param>
         /// <param name="isStopSell"> Indicating whether the offer is stop sell or not. </param>
         /// <param name="plans"> Offer plans. </param>
+        /// <param name="name"> The offer ID to update or delete. </param>
         /// <returns> A new <see cref="Marketplace.PrivateStoreOfferData"/> instance for mocking. </returns>
-        public static PrivateStoreOfferData PrivateStoreOfferData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string uniqueOfferId = default, string offerDisplayName = default, string publisherDisplayName = default, ETag? etag = default, Guid? privateStoreId = default, DateTimeOffset? createdOn = default, DateTimeOffset? modifiedOn = default, IEnumerable<string> specificPlanIdsLimitation = default, bool? isUpdateSuppressedDueToIdempotence = default, IReadOnlyDictionary<string, Uri> iconFileUris = default, bool? isStopSell = default, IEnumerable<PrivateStorePlan> plans = default)
+        public static PrivateStoreOfferData PrivateStoreOfferData(string uniqueOfferId = default, string offerDisplayName = default, string publisherDisplayName = default, ETag? eTag = default, Guid? privateStoreId = default, DateTimeOffset? createdOn = default, DateTimeOffset? modifiedOn = default, IEnumerable<string> specificPlanIdsLimitation = default, bool? isUpdateSuppressedDueToIdempotence = default, IReadOnlyDictionary<string, Uri> iconFileUris = default, bool? isStopSell = default, IEnumerable<PrivateStorePlan> plans = default, string name = default)
         {
-            return new PrivateStoreOfferData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                uniqueOfferId is null && offerDisplayName is null && publisherDisplayName is null && etag is null && privateStoreId is null && createdOn is null && modifiedOn is null && specificPlanIdsLimitation is null && isUpdateSuppressedDueToIdempotence is null && iconFileUris is null && isStopSell is null && plans is null ? default : new PrivateStoreOfferResult(
-                    uniqueOfferId,
-                    offerDisplayName,
-                    publisherDisplayName,
-                    etag,
-                    privateStoreId,
-                    createdOn,
-                    modifiedOn,
-                    (specificPlanIdsLimitation ?? new ChangeTrackingList<string>()).ToList(),
-                    isUpdateSuppressedDueToIdempotence,
-                    iconFileUris ?? new ChangeTrackingDictionary<string, Uri>(),
-                    isStopSell,
-                    (plans ?? new ChangeTrackingList<PrivateStorePlan>()).ToList(),
-                    default),
-                default);
+            return new PrivateStoreOfferData(uniqueOfferId is null && offerDisplayName is null && publisherDisplayName is null && eTag is null && privateStoreId is null && createdOn is null && modifiedOn is null && specificPlanIdsLimitation is null && isUpdateSuppressedDueToIdempotence is null && iconFileUris is null && isStopSell is null && plans is null ? default : new PrivateStoreOfferResult(
+                uniqueOfferId,
+                offerDisplayName,
+                publisherDisplayName,
+                eTag,
+                privateStoreId,
+                createdOn,
+                modifiedOn,
+                (specificPlanIdsLimitation ?? new ChangeTrackingList<string>()).ToList(),
+                isUpdateSuppressedDueToIdempotence,
+                iconFileUris ?? new ChangeTrackingDictionary<string, Uri>(),
+                isStopSell,
+                (plans ?? new ChangeTrackingList<PrivateStorePlan>()).ToList(),
+                default), name, default);
         }
 
         /// <param name="offerId"> The offer ID which contains the plans. </param>
@@ -726,6 +681,108 @@ namespace Azure.ResourceManager.Marketplace.Models
             planIds ??= new ChangeTrackingList<string>();
 
             return new ContextAndPlansDetails(context, (planIds ?? new ChangeTrackingList<string>()).ToList(), default);
+        }
+
+        /// <summary> The PrivateStore data structure. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="availability"> Indicates private store availability. </param>
+        /// <param name="privateStoreId"> Private Store id. </param>
+        /// <param name="etag"> Identifier for purposes of race condition. </param>
+        /// <param name="privateStoreName"> Private Store Name. </param>
+        /// <param name="tenantId"> Tenant id. </param>
+        /// <param name="isGov"> Is government. </param>
+        /// <param name="collectionIds"> Gets list of associated collection ids. </param>
+        /// <param name="branding"> Gets or sets list of branding characteristics. </param>
+        /// <param name="recipients"> Gets or sets list of notified recipients for new requests. </param>
+        /// <param name="sendToAllMarketplaceAdmins"> Gets or sets whether to send email to all marketplace admins for new requests. </param>
+        /// <returns> A new <see cref="Marketplace.PrivateStoreData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static PrivateStoreData PrivateStoreData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, PrivateStoreAvailability? availability, Guid? privateStoreId, ETag? etag, string privateStoreName, Guid? tenantId, bool? isGov, IEnumerable<Guid> collectionIds, IDictionary<string, string> branding, IEnumerable<NotificationRecipient> recipients, bool? sendToAllMarketplaceAdmins)
+        {
+            return new PrivateStoreData(availability is null && privateStoreId is null && etag is null && privateStoreName is null && tenantId is null && isGov is null && collectionIds is null && branding is null && recipients is null && sendToAllMarketplaceAdmins is null ? default : new PrivateStoreProperties(
+                availability,
+                privateStoreId,
+                etag,
+                privateStoreName,
+                tenantId,
+                isGov,
+                (collectionIds ?? new ChangeTrackingList<Guid>()).ToList(),
+                branding ?? new ChangeTrackingDictionary<string, string>(),
+                recipients is null && sendToAllMarketplaceAdmins is null ? default : new NotificationsSettingsProperties((recipients ?? new ChangeTrackingList<NotificationRecipient>()).ToList(), sendToAllMarketplaceAdmins, default),
+                default), default, default);
+        }
+
+        /// <summary> The Collection data structure. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="collectionId"> Gets collection Id. </param>
+        /// <param name="collectionName"> Gets or sets collection name. </param>
+        /// <param name="claim"> Gets or sets the association with Commercial's Billing Account. </param>
+        /// <param name="areAllSubscriptionsSelected"> Indicating whether all subscriptions are selected (=true) or not (=false). </param>
+        /// <param name="areAllItemsApproved"> Indicating whether all items are approved for this collection (=true) or not (=false). </param>
+        /// <param name="approveAllItemsModifiedOn"> Gets the modified date of all items approved. </param>
+        /// <param name="subscriptionsList"> Gets or sets subscription ids list. Empty list indicates all subscriptions are selected, null indicates no update is done, explicit list indicates the explicit selected subscriptions. On insert, null is considered as bad request. </param>
+        /// <param name="isEnabled"> Indicating whether the collection is enabled or disabled. </param>
+        /// <param name="numberOfOffers"> Gets the number of offers associated with the collection. </param>
+        /// <param name="appliedRules"> Gets list of collection rules. </param>
+        /// <returns> A new <see cref="Marketplace.PrivateStoreCollectionInfoData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static PrivateStoreCollectionInfoData PrivateStoreCollectionInfoData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, Guid? collectionId, string collectionName, string claim, bool? areAllSubscriptionsSelected, bool? areAllItemsApproved, DateTimeOffset? approveAllItemsModifiedOn, IEnumerable<string> subscriptionsList, bool? isEnabled, long? numberOfOffers, IEnumerable<MarketplaceRule> appliedRules)
+        {
+            return new PrivateStoreCollectionInfoData(collectionId is null && collectionName is null && claim is null && areAllSubscriptionsSelected is null && areAllItemsApproved is null && approveAllItemsModifiedOn is null && subscriptionsList is null && isEnabled is null && numberOfOffers is null && appliedRules is null ? default : new CollectionProperties(
+                collectionId,
+                collectionName,
+                claim,
+                areAllSubscriptionsSelected,
+                areAllItemsApproved,
+                approveAllItemsModifiedOn,
+                (subscriptionsList ?? new ChangeTrackingList<string>()).ToList(),
+                isEnabled,
+                numberOfOffers,
+                (appliedRules ?? new ChangeTrackingList<MarketplaceRule>()).ToList(),
+                default), default, default);
+        }
+
+        /// <summary> The privateStore offer data structure. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The offer ID to update or delete. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="uniqueOfferId"> Offers unique id. </param>
+        /// <param name="offerDisplayName"> It will be displayed prominently in the marketplace. </param>
+        /// <param name="publisherDisplayName"> Publisher name that will be displayed prominently in the marketplace. </param>
+        /// <param name="etag"> Identifier for purposes of race condition. </param>
+        /// <param name="privateStoreId"> Private store unique id. </param>
+        /// <param name="createdOn"> Private store offer creation date. </param>
+        /// <param name="modifiedOn"> Private store offer modification date. </param>
+        /// <param name="specificPlanIdsLimitation"> Plan ids limitation for this offer. </param>
+        /// <param name="isUpdateSuppressedDueToIdempotence"> Indicating whether the offer was not updated to db (true = not updated). If the allow list is identical to the existed one in db, the offer would not be updated. </param>
+        /// <param name="iconFileUris"> Icon File Uris. </param>
+        /// <param name="isStopSell"> Indicating whether the offer is stop sell or not. </param>
+        /// <param name="plans"> Offer plans. </param>
+        /// <returns> A new <see cref="Marketplace.PrivateStoreOfferData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static PrivateStoreOfferData PrivateStoreOfferData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string uniqueOfferId, string offerDisplayName, string publisherDisplayName, ETag? etag, Guid? privateStoreId, DateTimeOffset? createdOn, DateTimeOffset? modifiedOn, IEnumerable<string> specificPlanIdsLimitation, bool? isUpdateSuppressedDueToIdempotence, IReadOnlyDictionary<string, Uri> iconFileUris, bool? isStopSell, IEnumerable<PrivateStorePlan> plans)
+        {
+            return new PrivateStoreOfferData(uniqueOfferId is null && offerDisplayName is null && publisherDisplayName is null && etag is null && privateStoreId is null && createdOn is null && modifiedOn is null && specificPlanIdsLimitation is null && isUpdateSuppressedDueToIdempotence is null && iconFileUris is null && isStopSell is null && plans is null ? default : new PrivateStoreOfferResult(
+                uniqueOfferId,
+                offerDisplayName,
+                publisherDisplayName,
+                etag,
+                privateStoreId,
+                createdOn,
+                modifiedOn,
+                (specificPlanIdsLimitation ?? new ChangeTrackingList<string>()).ToList(),
+                isUpdateSuppressedDueToIdempotence,
+                iconFileUris ?? new ChangeTrackingDictionary<string, Uri>(),
+                isStopSell,
+                (plans ?? new ChangeTrackingList<PrivateStorePlan>()).ToList(),
+                default), name, default);
         }
 
         /// <summary> The PrivateStoreOfferResult. </summary>
@@ -783,10 +840,10 @@ namespace Azure.ResourceManager.Marketplace.Models
         }
 
         /// <summary> The privateStore offer data structure. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The offer ID to update or delete. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="uniqueOfferId"> Offers unique id. </param>
         /// <param name="offerDisplayName"> It will be displayed prominently in the marketplace. </param>
         /// <param name="publisherDisplayName"> Publisher name that will be displayed prominently in the marketplace. </param>
@@ -802,26 +859,20 @@ namespace Azure.ResourceManager.Marketplace.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static PrivateStoreOfferData PrivateStoreOfferData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string uniqueOfferId, string offerDisplayName, string publisherDisplayName, ETag? eTag, Guid? privateStoreId, DateTimeOffset? createdOn, DateTimeOffset? modifiedOn, IEnumerable<string> specificPlanIdsLimitation, bool? isUpdateSuppressedDueToIdempotence, IDictionary<string, Uri> iconFileUris, IEnumerable<PrivateStorePlan> plans)
         {
-            return new PrivateStoreOfferData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                uniqueOfferId is null && offerDisplayName is null && publisherDisplayName is null && eTag is null && privateStoreId is null && createdOn is null && modifiedOn is null && specificPlanIdsLimitation is null && isUpdateSuppressedDueToIdempotence is null && iconFileUris is null && plans is null ? default : new PrivateStoreOfferResult(
-                    uniqueOfferId,
-                    offerDisplayName,
-                    publisherDisplayName,
-                    eTag,
-                    privateStoreId,
-                    createdOn,
-                    modifiedOn,
-                    (specificPlanIdsLimitation ?? new ChangeTrackingList<string>()).ToList(),
-                    isUpdateSuppressedDueToIdempotence,
-                    new ChangeTrackingDictionary<string, Uri>(iconFileUris ?? new ChangeTrackingDictionary<string, Uri>()),
-                    default,
-                    (plans ?? new ChangeTrackingList<PrivateStorePlan>()).ToList(),
-                    default),
-                default);
+            return new PrivateStoreOfferData(uniqueOfferId is null && offerDisplayName is null && publisherDisplayName is null && eTag is null && privateStoreId is null && createdOn is null && modifiedOn is null && specificPlanIdsLimitation is null && isUpdateSuppressedDueToIdempotence is null && iconFileUris is null && plans is null ? default : new PrivateStoreOfferResult(
+                uniqueOfferId,
+                offerDisplayName,
+                publisherDisplayName,
+                eTag,
+                privateStoreId,
+                createdOn,
+                modifiedOn,
+                (specificPlanIdsLimitation ?? new ChangeTrackingList<string>()).ToList(),
+                isUpdateSuppressedDueToIdempotence,
+                new ChangeTrackingDictionary<string, Uri>(iconFileUris ?? new ChangeTrackingDictionary<string, Uri>()),
+                default,
+                (plans ?? new ChangeTrackingList<PrivateStorePlan>()).ToList(),
+                default), name, default);
         }
     }
 }

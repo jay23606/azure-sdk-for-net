@@ -133,24 +133,14 @@ namespace Azure.ResourceManager.Maps.Models
             return new MapsLocationItem(locationName, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="groupIds"> The group ids for the private endpoint resource. </param>
         /// <param name="privateLinkServiceConnectionState"> A collection of information about the state of the connection between service consumer and provider. </param>
         /// <param name="provisioningState"> The provisioning state of the private endpoint connection resource. </param>
         /// <param name="privateEndpointId"> The resource identifier of the private endpoint. </param>
         /// <returns> A new <see cref="Maps.MapsPrivateEndpointConnectionData"/> instance for mocking. </returns>
-        public static MapsPrivateEndpointConnectionData MapsPrivateEndpointConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<string> groupIds = default, MapsPrivateLinkServiceConnectionState privateLinkServiceConnectionState = default, MapsPrivateEndpointConnectionProvisioningState? provisioningState = default, ResourceIdentifier privateEndpointId = default)
+        public static MapsPrivateEndpointConnectionData MapsPrivateEndpointConnectionData(IEnumerable<string> groupIds = default, MapsPrivateLinkServiceConnectionState privateLinkServiceConnectionState = default, MapsPrivateEndpointConnectionProvisioningState? provisioningState = default, ResourceIdentifier privateEndpointId = default)
         {
-            return new MapsPrivateEndpointConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                groupIds is null && privateEndpointId is null && privateLinkServiceConnectionState is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties((groupIds ?? new ChangeTrackingList<string>()).ToList(), privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), privateLinkServiceConnectionState, provisioningState, default),
-                default);
+            return new MapsPrivateEndpointConnectionData(groupIds is null && privateEndpointId is null && privateLinkServiceConnectionState is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties((groupIds ?? new ChangeTrackingList<string>()).ToList(), privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), privateLinkServiceConnectionState, provisioningState, default), default);
         }
 
         /// <summary> A collection of information about the state of the connection between service consumer and provider. </summary>
@@ -306,23 +296,14 @@ namespace Azure.ResourceManager.Maps.Models
             return new MapsCreatorPatch(tags ?? new ChangeTrackingDictionary<string, string>(), provisioningState is null && storageUnits is null && totalStorageUnitSizeInBytes is null && consumedStorageUnitSizeInBytes is null ? default : new MapsCreatorProperties(provisioningState, storageUnits.GetValueOrDefault(), totalStorageUnitSizeInBytes, consumedStorageUnitSizeInBytes, default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="groupId"> The private link resource group id. </param>
         /// <param name="requiredMembers"> The private link resource required member names. </param>
         /// <param name="requiredZoneNames"> The private link resource private link DNS zone name. </param>
+        /// <param name="name"> The name of the private link resource. </param>
         /// <returns> A new <see cref="Maps.MapsPrivateLinkResourceData"/> instance for mocking. </returns>
-        public static MapsPrivateLinkResourceData MapsPrivateLinkResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string groupId = default, IEnumerable<string> requiredMembers = default, IEnumerable<string> requiredZoneNames = default)
+        public static MapsPrivateLinkResourceData MapsPrivateLinkResourceData(string groupId = default, IEnumerable<string> requiredMembers = default, IEnumerable<string> requiredZoneNames = default, string name = default)
         {
-            return new MapsPrivateLinkResourceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                groupId is null && requiredMembers is null && requiredZoneNames is null ? default : new MapsPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default),
-                default);
+            return new MapsPrivateLinkResourceData(groupId is null && requiredMembers is null && requiredZoneNames is null ? default : new MapsPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default), name, default);
         }
 
         /// <summary> An Azure resource which represents access to a suite of Maps REST APIs. </summary>

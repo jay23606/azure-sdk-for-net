@@ -9,7 +9,6 @@ using System;
 using System.Collections.Generic;
 using Azure.Core;
 using Azure.ResourceManager.ManagedOps;
-using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.ManagedOps.Models
 {
@@ -18,21 +17,12 @@ namespace Azure.ResourceManager.ManagedOps.Models
     {
 
         /// <summary> The Managed Operations resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Name of the resource. </param>
         /// <returns> A new <see cref="ManagedOps.ManagedOpData"/> instance for mocking. </returns>
-        public static ManagedOpData ManagedOpData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ManagedOpsProperties properties = default)
+        public static ManagedOpData ManagedOpData(ManagedOpsProperties properties = default, string name = default)
         {
-            return new ManagedOpData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ManagedOpData(properties, name, default);
         }
 
         /// <param name="sku"> Product plan details of this resource. </param>

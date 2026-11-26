@@ -8,7 +8,6 @@
 using System;
 using System.Collections.Generic;
 using Azure;
-using Azure.Core;
 using Azure.ResourceManager.Marketplace.Models;
 using Azure.ResourceManager.Models;
 
@@ -26,20 +25,21 @@ namespace Azure.ResourceManager.Marketplace
         }
 
         /// <summary> Initializes a new instance of <see cref="PrivateStoreOfferData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The privateStore offer data structure. </param>
+        /// <param name="name"> The offer ID to update or delete. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PrivateStoreOfferData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, PrivateStoreOfferResult properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal PrivateStoreOfferData(PrivateStoreOfferResult properties, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The privateStore offer data structure. </summary>
         internal PrivateStoreOfferResult Properties { get; set; }
+
+        /// <summary> The offer ID to update or delete. </summary>
+        public string Name { get; }
 
         /// <summary> Offers unique id. </summary>
         public string UniqueOfferId

@@ -7,7 +7,6 @@
 
 using System.ClientModel.Primitives;
 using Azure.ResourceManager.ManagedOps.Models;
-using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.ManagedOps
 {
@@ -25,7 +24,6 @@ namespace Azure.ResourceManager.ManagedOps
     [ModelReaderWriterBuildable(typeof(ManagedOpsProperties))]
     [ModelReaderWriterBuildable(typeof(ManagedOpsServiceInformation))]
     [ModelReaderWriterBuildable(typeof(ManagedOpsSku))]
-    [ModelReaderWriterBuildable(typeof(SystemData))]
     public partial class AzureResourceManagerManagedOpsContext : ModelReaderWriterContext
     {
     }

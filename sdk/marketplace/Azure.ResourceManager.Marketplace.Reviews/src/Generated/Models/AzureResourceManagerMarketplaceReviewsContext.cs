@@ -7,7 +7,6 @@
 
 using System.ClientModel.Primitives;
 using Azure.ResourceManager.Marketplace.Reviews.Models;
-using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.Marketplace.Reviews
 {
@@ -15,7 +14,6 @@ namespace Azure.ResourceManager.Marketplace.Reviews
     /// Context class which will be filled in by the System.ClientModel.SourceGeneration.
     /// For more information <see href='https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ModelReaderWriterContext.md' />
     /// </summary>
-    [ModelReaderWriterBuildable(typeof(SystemData))]
     [ModelReaderWriterBuildable(typeof(UserHasReview))]
     [ModelReaderWriterBuildable(typeof(UserHasReviewProperties))]
     public partial class AzureResourceManagerMarketplaceReviewsContext : ModelReaderWriterContext

@@ -7,8 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
-using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.Marketplace.Reviews.Models
 {
@@ -17,21 +15,12 @@ namespace Azure.ResourceManager.Marketplace.Reviews.Models
     {
 
         /// <summary> Response to check user has already submitted a review for the product. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the UserHasReview. </param>
         /// <returns> A new <see cref="Models.UserHasReview"/> instance for mocking. </returns>
-        public static UserHasReview UserHasReview(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, UserHasReviewProperties properties = default)
+        public static UserHasReview UserHasReview(UserHasReviewProperties properties = default, string name = default)
         {
-            return new UserHasReview(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new UserHasReview(properties, name, default);
         }
 
         /// <summary> Response of the check user has review operation. </summary>

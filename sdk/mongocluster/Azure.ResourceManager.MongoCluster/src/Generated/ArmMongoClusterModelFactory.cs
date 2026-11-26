@@ -137,21 +137,11 @@ namespace Azure.ResourceManager.MongoCluster.Models
         }
 
         /// <summary> The private endpoint connection resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The private endpoint connection properties. </param>
         /// <returns> A new <see cref="Models.MongoClusterPrivateEndpointConnection"/> instance for mocking. </returns>
-        public static MongoClusterPrivateEndpointConnection MongoClusterPrivateEndpointConnection(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, MongoClusterPrivateEndpointConnectionProperties properties = default)
+        public static MongoClusterPrivateEndpointConnection MongoClusterPrivateEndpointConnection(MongoClusterPrivateEndpointConnectionProperties properties = default)
         {
-            return new MongoClusterPrivateEndpointConnection(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new MongoClusterPrivateEndpointConnection(properties, default);
         }
 
         /// <summary> Properties of the private endpoint connection. </summary>
@@ -301,21 +291,12 @@ namespace Azure.ResourceManager.MongoCluster.Models
         }
 
         /// <summary> Represents a DocumentDB cluster firewall rule. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the DocumentDB cluster firewall rule. </param>
         /// <returns> A new <see cref="MongoCluster.MongoClusterFirewallRuleData"/> instance for mocking. </returns>
-        public static MongoClusterFirewallRuleData MongoClusterFirewallRuleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, MongoClusterFirewallRuleProperties properties = default)
+        public static MongoClusterFirewallRuleData MongoClusterFirewallRuleData(MongoClusterFirewallRuleProperties properties = default, string name = default)
         {
-            return new MongoClusterFirewallRuleData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new MongoClusterFirewallRuleData(properties, name, default);
         }
 
         /// <summary> The properties of a DocumentDB cluster firewall rule. </summary>
@@ -329,39 +310,21 @@ namespace Azure.ResourceManager.MongoCluster.Models
         }
 
         /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the private endpoint connection associated with the Azure resource. </param>
         /// <returns> A new <see cref="MongoCluster.MongoClusterPrivateEndpointConnectionResourceData"/> instance for mocking. </returns>
-        public static MongoClusterPrivateEndpointConnectionResourceData MongoClusterPrivateEndpointConnectionResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, MongoClusterPrivateEndpointConnectionProperties properties = default)
+        public static MongoClusterPrivateEndpointConnectionResourceData MongoClusterPrivateEndpointConnectionResourceData(MongoClusterPrivateEndpointConnectionProperties properties = default, string name = default)
         {
-            return new MongoClusterPrivateEndpointConnectionResourceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new MongoClusterPrivateEndpointConnectionResourceData(properties, name, default);
         }
 
         /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the private link associated with the Azure resource. </param>
         /// <returns> A new <see cref="Models.MongoClusterPrivateLinkResourceData"/> instance for mocking. </returns>
-        public static MongoClusterPrivateLinkResourceData MongoClusterPrivateLinkResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, MongoClusterPrivateLinkResourceProperties properties = default)
+        public static MongoClusterPrivateLinkResourceData MongoClusterPrivateLinkResourceData(MongoClusterPrivateLinkResourceProperties properties = default, string name = default)
         {
-            return new MongoClusterPrivateLinkResourceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new MongoClusterPrivateLinkResourceData(properties, name, default);
         }
 
         /// <summary> Properties of a private link resource. </summary>
@@ -378,39 +341,21 @@ namespace Azure.ResourceManager.MongoCluster.Models
         }
 
         /// <summary> Represents a DocumentDB cluster replica. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the DocumentDB cluster firewall rule. </param>
         /// <returns> A new <see cref="Models.MongoClusterReplica"/> instance for mocking. </returns>
-        public static MongoClusterReplica MongoClusterReplica(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, MongoClusterProperties properties = default)
+        public static MongoClusterReplica MongoClusterReplica(MongoClusterProperties properties = default, string name = default)
         {
-            return new MongoClusterReplica(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new MongoClusterReplica(properties, name, default);
         }
 
         /// <summary> Represents a DocumentDB cluster user. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the DocumentDB cluster user. </param>
         /// <returns> A new <see cref="MongoCluster.MongoClusterUserData"/> instance for mocking. </returns>
-        public static MongoClusterUserData MongoClusterUserData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, MongoClusterUserProperties properties = default)
+        public static MongoClusterUserData MongoClusterUserData(MongoClusterUserProperties properties = default, string name = default)
         {
-            return new MongoClusterUserData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new MongoClusterUserData(properties, name, default);
         }
 
         /// <summary> Definition of Mongo user resource on a cluster. </summary>
@@ -458,6 +403,84 @@ namespace Azure.ResourceManager.MongoCluster.Models
         public static MongoClusterDatabaseRole MongoClusterDatabaseRole(string db = default, MongoClusterUserRole role = default)
         {
             return new MongoClusterDatabaseRole(db, role, default);
+        }
+
+        /// <summary> The private endpoint connection resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The private endpoint connection properties. </param>
+        /// <returns> A new <see cref="Models.MongoClusterPrivateEndpointConnection"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static MongoClusterPrivateEndpointConnection MongoClusterPrivateEndpointConnection(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, MongoClusterPrivateEndpointConnectionProperties properties)
+        {
+            return new MongoClusterPrivateEndpointConnection(properties, default);
+        }
+
+        /// <summary> Represents a DocumentDB cluster firewall rule. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the DocumentDB cluster firewall rule. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="MongoCluster.MongoClusterFirewallRuleData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static MongoClusterFirewallRuleData MongoClusterFirewallRuleData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, MongoClusterFirewallRuleProperties properties)
+        {
+            return new MongoClusterFirewallRuleData(properties, name, default);
+        }
+
+        /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the private endpoint connection associated with the Azure resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="MongoCluster.MongoClusterPrivateEndpointConnectionResourceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static MongoClusterPrivateEndpointConnectionResourceData MongoClusterPrivateEndpointConnectionResourceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, MongoClusterPrivateEndpointConnectionProperties properties)
+        {
+            return new MongoClusterPrivateEndpointConnectionResourceData(properties, name, default);
+        }
+
+        /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the private link associated with the Azure resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="Models.MongoClusterPrivateLinkResourceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static MongoClusterPrivateLinkResourceData MongoClusterPrivateLinkResourceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, MongoClusterPrivateLinkResourceProperties properties)
+        {
+            return new MongoClusterPrivateLinkResourceData(properties, name, default);
+        }
+
+        /// <summary> Represents a DocumentDB cluster replica. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the DocumentDB cluster firewall rule. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="Models.MongoClusterReplica"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static MongoClusterReplica MongoClusterReplica(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, MongoClusterProperties properties)
+        {
+            return new MongoClusterReplica(properties, name, default);
+        }
+
+        /// <summary> Represents a DocumentDB cluster user. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the DocumentDB cluster user. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="MongoCluster.MongoClusterUserData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static MongoClusterUserData MongoClusterUserData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, MongoClusterUserProperties properties)
+        {
+            return new MongoClusterUserData(properties, name, default);
         }
 
         /// <summary> The properties of a DocumentDB cluster. </summary>

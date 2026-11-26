@@ -366,21 +366,11 @@ namespace Azure.ResourceManager.Monitor.Models
         }
 
         /// <summary> Network security perimeter (NSP) configuration resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Network security configuration properties. </param>
         /// <returns> A new <see cref="Models.MonitorNetworkSecurityPerimeterConfigurationData"/> instance for mocking. </returns>
-        public static MonitorNetworkSecurityPerimeterConfigurationData MonitorNetworkSecurityPerimeterConfigurationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, MonitorNetworkSecurityPerimeterConfigurationProperties properties = default)
+        public static MonitorNetworkSecurityPerimeterConfigurationData MonitorNetworkSecurityPerimeterConfigurationData(MonitorNetworkSecurityPerimeterConfigurationProperties properties = default)
         {
-            return new MonitorNetworkSecurityPerimeterConfigurationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new MonitorNetworkSecurityPerimeterConfigurationData(properties, default);
         }
 
         /// <summary> Network security configuration properties. </summary>
@@ -519,33 +509,23 @@ namespace Azure.ResourceManager.Monitor.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="description"> Description of the association. </param>
         /// <param name="dataCollectionRuleId"> The resource ID of the data collection rule that is to be associated. </param>
         /// <param name="dataCollectionEndpointId"> The resource ID of the data collection endpoint that is to be associated. </param>
         /// <param name="provisioningState"> The resource provisioning state. </param>
         /// <param name="metadata"> Metadata about the resource. </param>
+        /// <param name="name"> The name of the association. The name is case insensitive. </param>
         /// <param name="eTag"> Resource entity tag (ETag). </param>
         /// <returns> A new <see cref="Monitor.DataCollectionRuleAssociationData"/> instance for mocking. </returns>
-        public static DataCollectionRuleAssociationData DataCollectionRuleAssociationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default, ResourceIdentifier dataCollectionRuleId = default, ResourceIdentifier dataCollectionEndpointId = default, DataCollectionRuleAssociationProvisioningState? provisioningState = default, DataCollectionRuleAssociationMetadata metadata = default, ETag? eTag = default)
+        public static DataCollectionRuleAssociationData DataCollectionRuleAssociationData(string description = default, ResourceIdentifier dataCollectionRuleId = default, ResourceIdentifier dataCollectionEndpointId = default, DataCollectionRuleAssociationProvisioningState? provisioningState = default, DataCollectionRuleAssociationMetadata metadata = default, string name = default, ETag? eTag = default)
         {
-            return new DataCollectionRuleAssociationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                description is null && dataCollectionRuleId is null && dataCollectionEndpointId is null && provisioningState is null && metadata is null ? default : new DataCollectionRuleAssociationProxyOnlyResourceProperties(
-                    description,
-                    dataCollectionRuleId,
-                    dataCollectionEndpointId,
-                    provisioningState,
-                    metadata,
-                    default),
-                eTag,
-                default);
+            return new DataCollectionRuleAssociationData(description is null && dataCollectionRuleId is null && dataCollectionEndpointId is null && provisioningState is null && metadata is null ? default : new DataCollectionRuleAssociationProxyOnlyResourceProperties(
+                description,
+                dataCollectionRuleId,
+                dataCollectionEndpointId,
+                provisioningState,
+                metadata,
+                default), name, eTag, default);
         }
 
         /// <summary> Metadata about the resource. </summary>
@@ -1639,24 +1619,15 @@ namespace Azure.ResourceManager.Monitor.Models
             return new MonitorPrivateLinkScopePatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="kind"> The kind of scoped Azure monitor resource. </param>
         /// <param name="linkedResourceId"> The resource id of the scoped Azure monitor resource. </param>
         /// <param name="subscriptionLocation"> The location of a scoped subscription. Only needs to be specified for metric dataplane subscriptions. </param>
         /// <param name="scopedResourceProvisioningState"> State of the Azure monitor resource. </param>
+        /// <param name="name"> The name of the scoped resource object. </param>
         /// <returns> A new <see cref="Monitor.MonitorPrivateLinkScopedResourceData"/> instance for mocking. </returns>
-        public static MonitorPrivateLinkScopedResourceData MonitorPrivateLinkScopedResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, MonitorScopedResourceKind? kind = default, ResourceIdentifier linkedResourceId = default, AzureLocation? subscriptionLocation = default, MonitorScopedResourceProvisioningState? scopedResourceProvisioningState = default)
+        public static MonitorPrivateLinkScopedResourceData MonitorPrivateLinkScopedResourceData(MonitorScopedResourceKind? kind = default, ResourceIdentifier linkedResourceId = default, AzureLocation? subscriptionLocation = default, MonitorScopedResourceProvisioningState? scopedResourceProvisioningState = default, string name = default)
         {
-            return new MonitorPrivateLinkScopedResourceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                kind is null && linkedResourceId is null && subscriptionLocation is null && scopedResourceProvisioningState is null ? default : new ScopedResourceProperties(kind, linkedResourceId, subscriptionLocation, scopedResourceProvisioningState, default),
-                default);
+            return new MonitorPrivateLinkScopedResourceData(kind is null && linkedResourceId is null && subscriptionLocation is null && scopedResourceProvisioningState is null ? default : new ScopedResourceProperties(kind, linkedResourceId, subscriptionLocation, scopedResourceProvisioningState, default), name, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -2100,20 +2071,18 @@ namespace Azure.ResourceManager.Monitor.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"> The ID of the metric namespace. </param>
+        /// <param name="type"> The type of the namespace. </param>
+        /// <param name="name"> The escaped name of the namespace. </param>
         /// <param name="classification"> Kind of namespace. </param>
         /// <param name="metricNamespaceNameValue"> The metric namespace name. </param>
         /// <returns> A new <see cref="Models.MonitorMetricNamespace"/> instance for mocking. </returns>
-        public static MonitorMetricNamespace MonitorMetricNamespace(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, MonitorNamespaceClassification? classification = default, string metricNamespaceNameValue = default)
+        public static MonitorMetricNamespace MonitorMetricNamespace(string id = default, string @type = default, string name = default, MonitorNamespaceClassification? classification = default, string metricNamespaceNameValue = default)
         {
             return new MonitorMetricNamespace(
                 id,
+                @type,
                 name,
-                resourceType,
-                systemData,
                 classification,
                 metricNamespaceNameValue is null ? default : new MetricNamespaceName(metricNamespaceNameValue, default),
                 default);
@@ -2254,39 +2223,28 @@ namespace Azure.ResourceManager.Monitor.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="storageAccountId"> The resource ID of the storage account to which you would like to send Diagnostic Logs. </param>
         /// <param name="serviceBusRuleId"> The service bus rule ID of the service bus namespace in which you would like to have Event Hubs created for streaming Diagnostic Logs. The rule ID is of the format: '{service bus resource ID}/authorizationrules/{key name}'. </param>
         /// <param name="eventHubAuthorizationRuleId"> The resource Id for the event hub namespace authorization rule. </param>
         /// <param name="metrics"> the list of metric settings. </param>
         /// <param name="logs"> the list of logs settings. </param>
         /// <param name="workspaceId"> The workspace ID (resource ID of a Log Analytics workspace) for a Log Analytics workspace to which you would like to send Diagnostic Logs. Example: /subscriptions/4b9e8510-67ab-4e9a-95a9-e2f1e570ea9c/resourceGroups/insights-integration/providers/Microsoft.OperationalInsights/workspaces/viruela2. </param>
+        /// <param name="name"></param>
         /// <param name="location"> Resource location. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <returns> A new <see cref="Monitor.ServiceDiagnosticSettingData"/> instance for mocking. </returns>
-        public static ServiceDiagnosticSettingData ServiceDiagnosticSettingData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ResourceIdentifier storageAccountId = default, ResourceIdentifier serviceBusRuleId = default, ResourceIdentifier eventHubAuthorizationRuleId = default, IEnumerable<MetricSettings> metrics = default, IEnumerable<LogSettings> logs = default, ResourceIdentifier workspaceId = default, AzureLocation location = default, IDictionary<string, string> tags = default)
+        public static ServiceDiagnosticSettingData ServiceDiagnosticSettingData(ResourceIdentifier storageAccountId = default, ResourceIdentifier serviceBusRuleId = default, ResourceIdentifier eventHubAuthorizationRuleId = default, IEnumerable<MetricSettings> metrics = default, IEnumerable<LogSettings> logs = default, ResourceIdentifier workspaceId = default, string name = default, AzureLocation location = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new ServiceDiagnosticSettingData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                storageAccountId is null && serviceBusRuleId is null && eventHubAuthorizationRuleId is null && metrics is null && logs is null && workspaceId is null ? default : new DiagnosticSettingsProperties(
-                    storageAccountId,
-                    serviceBusRuleId,
-                    eventHubAuthorizationRuleId,
-                    (metrics ?? new ChangeTrackingList<MetricSettings>()).ToList(),
-                    (logs ?? new ChangeTrackingList<LogSettings>()).ToList(),
-                    workspaceId,
-                    default),
-                location,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new ServiceDiagnosticSettingData(storageAccountId is null && serviceBusRuleId is null && eventHubAuthorizationRuleId is null && metrics is null && logs is null && workspaceId is null ? default : new DiagnosticSettingsProperties(
+                storageAccountId,
+                serviceBusRuleId,
+                eventHubAuthorizationRuleId,
+                (metrics ?? new ChangeTrackingList<MetricSettings>()).ToList(),
+                (logs ?? new ChangeTrackingList<LogSettings>()).ToList(),
+                workspaceId,
+                default), name, location, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> Part of MultiTenantDiagnosticSettings. Specifies the settings for a particular metric. </summary>
@@ -2833,21 +2791,14 @@ namespace Azure.ResourceManager.Monitor.Models
         }
 
         /// <summary> An alert status. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> The status name. </param>
+        /// <param name="id"> The alert rule arm id. </param>
+        /// <param name="type"> The extended resource type name. </param>
         /// <param name="properties"> The alert status properties of the metric alert status. </param>
         /// <returns> A new <see cref="Models.MetricAlertStatus"/> instance for mocking. </returns>
-        public static MetricAlertStatus MetricAlertStatus(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, MetricAlertStatusProperties properties = default)
+        public static MetricAlertStatus MetricAlertStatus(string name = default, string id = default, string @type = default, MetricAlertStatusProperties properties = default)
         {
-            return new MetricAlertStatus(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new MetricAlertStatus(name, id, @type, properties, default);
         }
 
         /// <summary> An alert status properties. </summary>
@@ -3058,24 +3009,17 @@ namespace Azure.ResourceManager.Monitor.Models
                 default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"> The metric baseline Id. </param>
+        /// <param name="type"> The resource type of the metric baseline resource. </param>
+        /// <param name="name"> The name of the metric for which the baselines were retrieved. </param>
         /// <param name="timespan"> The timespan for which the data was retrieved. Its value consists of two datetimes concatenated, separated by '/'.  This may be adjusted in the future and returned back from what was originally requested. </param>
         /// <param name="interval"> The interval (window size) for which the metric data was returned in.  This may be adjusted in the future and returned back from what was originally requested.  This is not present if a metadata request was made. </param>
         /// <param name="namespace"> The namespace of the metrics been queried. </param>
         /// <param name="baselines"> The baseline for each time series that was queried. </param>
         /// <returns> A new <see cref="Models.MonitorSingleMetricBaseline"/> instance for mocking. </returns>
-        public static MonitorSingleMetricBaseline MonitorSingleMetricBaseline(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string timespan = default, TimeSpan interval = default, string @namespace = default, IEnumerable<MonitorTimeSeriesBaseline> baselines = default)
+        public static MonitorSingleMetricBaseline MonitorSingleMetricBaseline(string id = default, string @type = default, string name = default, string timespan = default, TimeSpan interval = default, string @namespace = default, IEnumerable<MonitorTimeSeriesBaseline> baselines = default)
         {
-            return new MonitorSingleMetricBaseline(
-                id,
-                name,
-                resourceType,
-                systemData,
-                new MetricBaselinesProperties(timespan, interval, @namespace, (baselines ?? new ChangeTrackingList<MonitorTimeSeriesBaseline>()).ToList(), default),
-                default);
+            return new MonitorSingleMetricBaseline(id, @type, name, new MetricBaselinesProperties(timespan, interval, @namespace, (baselines ?? new ChangeTrackingList<MonitorTimeSeriesBaseline>()).ToList(), default), default);
         }
 
         /// <summary> The baseline values for a single time series. </summary>
@@ -3496,6 +3440,17 @@ namespace Azure.ResourceManager.Monitor.Models
             return new TenantActionGroupPatch(tags ?? new ChangeTrackingDictionary<string, string>(), isEnabled is null ? default : new ActionGroupPatchProperties(isEnabled, default), default);
         }
 
+        /// <param name="resourceId"> Azure Resource Manager identifier of the resource whose onboarding status is being represented. </param>
+        /// <param name="onboardingStatus"> The onboarding status for the resource. Note that, a higher level scope, e.g., resource group or subscription, is considered onboarded if at least one resource under it is onboarded. </param>
+        /// <param name="dataStatus"> The status of VM Insights data from the resource. When reported as `present` the data array will contain information about the data containers to which data for the specified resource is being routed. </param>
+        /// <param name="data"> Containers that currently store VM Insights data for the specified resource. </param>
+        /// <param name="name"></param>
+        /// <returns> A new <see cref="Monitor.VmInsightsOnboardingStatusData"/> instance for mocking. </returns>
+        public static VmInsightsOnboardingStatusData VmInsightsOnboardingStatusData(ResourceIdentifier resourceId, OnboardingStatus? onboardingStatus, DataStatus? dataStatus, IEnumerable<DataContainer> data = default, string name = default)
+        {
+            return new VmInsightsOnboardingStatusData(resourceId is null && onboardingStatus is null && dataStatus is null && data is null ? default : new VMInsightsOnboardingStatusProperties(resourceId, onboardingStatus.GetValueOrDefault(), dataStatus.GetValueOrDefault(), (data ?? new ChangeTrackingList<DataContainer>()).ToList(), default), name, default);
+        }
+
         /// <summary> Information about a container with data for a given resource. </summary>
         /// <param name="workspace"> Log Analytics workspace information. </param>
         /// <returns> A new <see cref="Models.DataContainer"/> instance for mocking. </returns>
@@ -3513,10 +3468,6 @@ namespace Azure.ResourceManager.Monitor.Models
             return new DataContainerWorkspace(id, location, customerId is null ? default : new WorkspaceInfoProperties(customerId, default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="storageAccountId"> The resource ID of the storage account to which you would like to send Diagnostic Logs. </param>
         /// <param name="serviceBusRuleId"> The service bus rule Id of the diagnostic setting. This is here to maintain backwards compatibility. </param>
         /// <param name="eventHubAuthorizationRuleId"> The resource Id for the event hub authorization rule. </param>
@@ -3526,26 +3477,21 @@ namespace Azure.ResourceManager.Monitor.Models
         /// <param name="workspaceId"> The full ARM resource ID of the Log Analytics workspace to which you would like to send Diagnostic Logs. Example: /subscriptions/4b9e8510-67ab-4e9a-95a9-e2f1e570ea9c/resourceGroups/insights-integration/providers/Microsoft.OperationalInsights/workspaces/viruela2. </param>
         /// <param name="marketplacePartnerId"> The full ARM resource ID of the Marketplace resource to which you would like to send Diagnostic Logs. </param>
         /// <param name="logAnalyticsDestinationType"> A string indicating whether the export to Log Analytics should use the default destination type, i.e. AzureDiagnostics, or use a destination type constructed as follows: &lt;normalized service identity&gt;_&lt;normalized category name&gt;. Possible values are: Dedicated and null (null is default.). </param>
+        /// <param name="name"> The name of the diagnostic setting. </param>
         /// <returns> A new <see cref="Monitor.DiagnosticSettingData"/> instance for mocking. </returns>
-        public static DiagnosticSettingData DiagnosticSettingData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ResourceIdentifier storageAccountId = default, ResourceIdentifier serviceBusRuleId = default, ResourceIdentifier eventHubAuthorizationRuleId = default, string eventHubName = default, IEnumerable<MetricSettings> metrics = default, IEnumerable<LogSettings> logs = default, ResourceIdentifier workspaceId = default, ResourceIdentifier marketplacePartnerId = default, string logAnalyticsDestinationType = default)
+        public static DiagnosticSettingData DiagnosticSettingData(ResourceIdentifier storageAccountId = default, ResourceIdentifier serviceBusRuleId = default, ResourceIdentifier eventHubAuthorizationRuleId = default, string eventHubName = default, IEnumerable<MetricSettings> metrics = default, IEnumerable<LogSettings> logs = default, ResourceIdentifier workspaceId = default, ResourceIdentifier marketplacePartnerId = default, string logAnalyticsDestinationType = default, string name = default)
         {
-            return new DiagnosticSettingData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                storageAccountId is null && serviceBusRuleId is null && eventHubAuthorizationRuleId is null && eventHubName is null && metrics is null && logs is null && workspaceId is null && marketplacePartnerId is null && logAnalyticsDestinationType is null ? default : new DiagnosticSettings(
-                    storageAccountId,
-                    serviceBusRuleId,
-                    eventHubAuthorizationRuleId,
-                    eventHubName,
-                    (metrics ?? new ChangeTrackingList<MetricSettings>()).ToList(),
-                    (logs ?? new ChangeTrackingList<LogSettings>()).ToList(),
-                    workspaceId,
-                    marketplacePartnerId,
-                    logAnalyticsDestinationType,
-                    default),
-                default);
+            return new DiagnosticSettingData(storageAccountId is null && serviceBusRuleId is null && eventHubAuthorizationRuleId is null && eventHubName is null && metrics is null && logs is null && workspaceId is null && marketplacePartnerId is null && logAnalyticsDestinationType is null ? default : new DiagnosticSettings(
+                storageAccountId,
+                serviceBusRuleId,
+                eventHubAuthorizationRuleId,
+                eventHubName,
+                (metrics ?? new ChangeTrackingList<MetricSettings>()).ToList(),
+                (logs ?? new ChangeTrackingList<LogSettings>()).ToList(),
+                workspaceId,
+                marketplacePartnerId,
+                logAnalyticsDestinationType,
+                default), name, default);
         }
 
         /// <summary> The autoscale setting resource. </summary>
@@ -3584,6 +3530,37 @@ namespace Azure.ResourceManager.Monitor.Models
                     default),
                 default,
                 default);
+        }
+
+        /// <summary> The diagnostic setting resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the diagnostic setting. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="storageAccountId"> The resource ID of the storage account to which you would like to send Diagnostic Logs. </param>
+        /// <param name="serviceBusRuleId"> The service bus rule Id of the diagnostic setting. This is here to maintain backwards compatibility. </param>
+        /// <param name="eventHubAuthorizationRuleId"> The resource Id for the event hub authorization rule. </param>
+        /// <param name="eventHubName"> The name of the event hub. If none is specified, the default event hub will be selected. </param>
+        /// <param name="metrics"> The list of metric settings. </param>
+        /// <param name="logs"> The list of logs settings. </param>
+        /// <param name="workspaceId"> The full ARM resource ID of the Log Analytics workspace to which you would like to send Diagnostic Logs. Example: /subscriptions/4b9e8510-67ab-4e9a-95a9-e2f1e570ea9c/resourceGroups/insights-integration/providers/Microsoft.OperationalInsights/workspaces/viruela2. </param>
+        /// <param name="marketplacePartnerId"> The full ARM resource ID of the Marketplace resource to which you would like to send Diagnostic Logs. </param>
+        /// <param name="logAnalyticsDestinationType"> A string indicating whether the export to Log Analytics should use the default destination type, i.e. AzureDiagnostics, or use a destination type constructed as follows: &lt;normalized service identity&gt;_&lt;normalized category name&gt;. Possible values are: Dedicated and null (null is default.). </param>
+        /// <returns> A new <see cref="Monitor.DiagnosticSettingData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DiagnosticSettingData DiagnosticSettingData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ResourceIdentifier storageAccountId, ResourceIdentifier serviceBusRuleId, ResourceIdentifier eventHubAuthorizationRuleId, string eventHubName, IEnumerable<MetricSettings> metrics, IEnumerable<LogSettings> logs, ResourceIdentifier workspaceId, ResourceIdentifier marketplacePartnerId, string logAnalyticsDestinationType)
+        {
+            return new DiagnosticSettingData(storageAccountId is null && serviceBusRuleId is null && eventHubAuthorizationRuleId is null && eventHubName is null && metrics is null && logs is null && workspaceId is null && marketplacePartnerId is null && logAnalyticsDestinationType is null ? default : new DiagnosticSettings(
+                storageAccountId,
+                serviceBusRuleId,
+                eventHubAuthorizationRuleId,
+                eventHubName,
+                (metrics ?? new ChangeTrackingList<MetricSettings>()).ToList(),
+                (logs ?? new ChangeTrackingList<LogSettings>()).ToList(),
+                workspaceId,
+                marketplacePartnerId,
+                logAnalyticsDestinationType,
+                default), name, default);
         }
 
         /// <summary> An action group resource. </summary>
@@ -3669,6 +3646,22 @@ namespace Azure.ResourceManager.Monitor.Models
                 (eventHubReceivers ?? new ChangeTrackingList<MonitorEventHubReceiver>()).ToList(),
                 default,
                 default);
+        }
+
+        /// <summary> The baseline results of a single metric. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the metric for which the baselines were retrieved. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="timespan"> The timespan for which the data was retrieved. Its value consists of two datetimes concatenated, separated by '/'.  This may be adjusted in the future and returned back from what was originally requested. </param>
+        /// <param name="interval"> The interval (window size) for which the metric data was returned in.  This may be adjusted in the future and returned back from what was originally requested.  This is not present if a metadata request was made. </param>
+        /// <param name="namespace"> The namespace of the metrics been queried. </param>
+        /// <param name="baselines"> The baseline for each time series that was queried. </param>
+        /// <returns> A new <see cref="Models.MonitorSingleMetricBaseline"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static MonitorSingleMetricBaseline MonitorSingleMetricBaseline(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string timespan, TimeSpan interval, string @namespace, IEnumerable<MonitorTimeSeriesBaseline> baselines)
+        {
+            return new MonitorSingleMetricBaseline(default, default, name, new MetricBaselinesProperties(timespan, interval, @namespace, (baselines ?? new ChangeTrackingList<MonitorTimeSeriesBaseline>()).ToList(), default), default);
         }
 
         /// <summary> The metric alert resource. </summary>
@@ -3761,6 +3754,19 @@ namespace Azure.ResourceManager.Monitor.Models
                 default,
                 default,
                 default), default);
+        }
+
+        /// <summary> An alert status. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The status name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The alert status properties of the metric alert status. </param>
+        /// <returns> A new <see cref="Models.MetricAlertStatus"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static MetricAlertStatus MetricAlertStatus(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, MetricAlertStatusProperties properties)
+        {
+            return new MetricAlertStatus(name, default, default, properties, default);
         }
 
         /// <summary> The scheduled query rule resource. </summary>
@@ -3875,6 +3881,26 @@ namespace Azure.ResourceManager.Monitor.Models
                 default), default);
         }
 
+        /// <summary> Metric namespace class specifies the metadata for a metric namespace. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The escaped name of the namespace. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="classification"> Kind of namespace. </param>
+        /// <param name="metricNamespaceNameValue"> The metric namespace name. </param>
+        /// <returns> A new <see cref="Models.MonitorMetricNamespace"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static MonitorMetricNamespace MonitorMetricNamespace(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, MonitorNamespaceClassification? classification, string metricNamespaceNameValue)
+        {
+            return new MonitorMetricNamespace(
+                default,
+                default,
+                name,
+                classification,
+                metricNamespaceNameValue is null ? default : new MetricNamespaceName(metricNamespaceNameValue, default),
+                default);
+        }
+
         /// <summary> An Azure Monitor PrivateLinkScope definition. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
@@ -3922,23 +3948,17 @@ namespace Azure.ResourceManager.Monitor.Models
         }
 
         /// <summary> A private link scoped resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the scoped resource object. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="linkedResourceId"> The resource id of the scoped Azure monitor resource. </param>
         /// <param name="provisioningState"></param>
         /// <returns> A new <see cref="Monitor.MonitorPrivateLinkScopedResourceData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static MonitorPrivateLinkScopedResourceData MonitorPrivateLinkScopedResourceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ResourceIdentifier linkedResourceId, string provisioningState)
         {
-            return new MonitorPrivateLinkScopedResourceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                linkedResourceId is null ? default : new ScopedResourceProperties(default, linkedResourceId, default, default, default),
-                default);
+            return new MonitorPrivateLinkScopedResourceData(linkedResourceId is null ? default : new ScopedResourceProperties(default, linkedResourceId, default, default, default), name, default);
         }
 
         /// <summary> An Activity Log Alert rule resource. </summary>
@@ -4046,10 +4066,10 @@ namespace Azure.ResourceManager.Monitor.Models
         }
 
         /// <summary> Definition of generic ARM proxy resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the association. The name is case insensitive. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="etag"> Resource entity tag (ETag). </param>
         /// <param name="description"> Description of the association. </param>
         /// <param name="dataCollectionRuleId"> The resource ID of the data collection rule that is to be associated. </param>
@@ -4060,20 +4080,13 @@ namespace Azure.ResourceManager.Monitor.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static DataCollectionRuleAssociationData DataCollectionRuleAssociationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ETag? etag, string description, ResourceIdentifier dataCollectionRuleId, ResourceIdentifier dataCollectionEndpointId, DataCollectionRuleAssociationProvisioningState? provisioningState, DataCollectionRuleAssociationMetadata metadata)
         {
-            return new DataCollectionRuleAssociationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                description is null && dataCollectionRuleId is null && dataCollectionEndpointId is null && provisioningState is null && metadata is null ? default : new DataCollectionRuleAssociationProxyOnlyResourceProperties(
-                    description,
-                    dataCollectionRuleId,
-                    dataCollectionEndpointId,
-                    provisioningState,
-                    metadata,
-                    default),
-                etag,
-                default);
+            return new DataCollectionRuleAssociationData(description is null && dataCollectionRuleId is null && dataCollectionEndpointId is null && provisioningState is null && metadata is null ? default : new DataCollectionRuleAssociationProxyOnlyResourceProperties(
+                description,
+                dataCollectionRuleId,
+                dataCollectionEndpointId,
+                provisioningState,
+                metadata,
+                default), name, etag, default);
         }
 
         /// <summary> Metadata about the resource. </summary>

@@ -69,21 +69,11 @@ namespace Azure.ResourceManager.Monitor.Workspaces.Models
         }
 
         /// <summary> The private endpoint connection resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The private endpoint connection properties. </param>
         /// <returns> A new <see cref="Models.MonitorWorkspacePrivateEndpointConnection"/> instance for mocking. </returns>
-        public static MonitorWorkspacePrivateEndpointConnection MonitorWorkspacePrivateEndpointConnection(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, MonitorWorkspacePrivateEndpointConnectionProperties properties = default)
+        public static MonitorWorkspacePrivateEndpointConnection MonitorWorkspacePrivateEndpointConnection(MonitorWorkspacePrivateEndpointConnectionProperties properties = default)
         {
-            return new MonitorWorkspacePrivateEndpointConnection(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new MonitorWorkspacePrivateEndpointConnection(properties, default);
         }
 
         /// <param name="groupIds"> The group ids for the private endpoint resource. </param>
@@ -129,21 +119,12 @@ namespace Azure.ResourceManager.Monitor.Workspaces.Models
         }
 
         /// <summary> The Issue resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the IssueResource. </param>
         /// <returns> A new <see cref="Workspaces.MonitorIssueData"/> instance for mocking. </returns>
-        public static MonitorIssueData MonitorIssueData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, MonitorIssueProperties properties = default)
+        public static MonitorIssueData MonitorIssueData(MonitorIssueProperties properties = default, string name = default)
         {
-            return new MonitorIssueData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new MonitorIssueData(properties, name, default);
         }
 
         /// <summary> The issue properties. </summary>
@@ -387,21 +368,12 @@ namespace Azure.ResourceManager.Monitor.Workspaces.Models
         }
 
         /// <summary> Metrics container resource for an Azure Monitor Workspace. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the MetricsContainer. </param>
         /// <returns> A new <see cref="Workspaces.MonitorMetricsContainerData"/> instance for mocking. </returns>
-        public static MonitorMetricsContainerData MonitorMetricsContainerData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, MonitorMetricsContainerProperties properties = default)
+        public static MonitorMetricsContainerData MonitorMetricsContainerData(MonitorMetricsContainerProperties properties = default, string name = default)
         {
-            return new MonitorMetricsContainerData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new MonitorMetricsContainerData(properties, name, default);
         }
 
         /// <summary> Properties of a metrics container. </summary>
@@ -424,39 +396,21 @@ namespace Azure.ResourceManager.Monitor.Workspaces.Models
             return new MetricsLimits(enableAutoScale, maxActiveTimeSeries, maxEventsPerMinute, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="metricNamespaceProvisioningState"> The provisioning state of the metric namespace. </param>
+        /// <param name="name"> Tilde encoding is used for the metric namespace in the URL path. It is similar to percent encoding but uses `~` instead of `%`. For example, `/` is encoded as `~2F`. Metric configurations provide the original namespace in `properties.namespace`. </param>
         /// <returns> A new <see cref="Workspaces.MetricNamespaceData"/> instance for mocking. </returns>
-        public static MetricNamespaceData MetricNamespaceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, MonitorWorkspaceProvisioningState? metricNamespaceProvisioningState = default)
+        public static MetricNamespaceData MetricNamespaceData(MonitorWorkspaceProvisioningState? metricNamespaceProvisioningState = default, string name = default)
         {
-            return new MetricNamespaceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                metricNamespaceProvisioningState is null ? default : new MetricNamespaceProperties(metricNamespaceProvisioningState, default),
-                default);
+            return new MetricNamespaceData(metricNamespaceProvisioningState is null ? default : new MetricNamespaceProperties(metricNamespaceProvisioningState, default), name, default);
         }
 
         /// <summary> A metric configuration in an Azure Monitor Workspace metric namespace. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Tilde encoding is used for the metric name in the URL path. It is similar to percent encoding but uses `~` instead of `%`. For example, `/` is encoded as `~2F`. The original metric name is provided in `properties.metricName`. </param>
         /// <returns> A new <see cref="Workspaces.MetricConfigurationData"/> instance for mocking. </returns>
-        public static MetricConfigurationData MetricConfigurationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, MetricConfigurationProperties properties = default)
+        public static MetricConfigurationData MetricConfigurationData(MetricConfigurationProperties properties = default, string name = default)
         {
-            return new MetricConfigurationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new MetricConfigurationData(properties, name, default);
         }
 
         /// <summary> Properties of a metric configuration. </summary>
@@ -508,21 +462,12 @@ namespace Azure.ResourceManager.Monitor.Workspaces.Models
         }
 
         /// <summary> The trace container for an Azure Monitor Workspace. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the TraceContainerResource. </param>
         /// <returns> A new <see cref="Workspaces.TraceContainerData"/> instance for mocking. </returns>
-        public static TraceContainerData TraceContainerData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, TraceContainerProperties properties = default)
+        public static TraceContainerData TraceContainerData(TraceContainerProperties properties = default, string name = default)
         {
-            return new TraceContainerData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new TraceContainerData(properties, name, default);
         }
 
         /// <summary> Properties of a trace container. </summary>
@@ -536,21 +481,12 @@ namespace Azure.ResourceManager.Monitor.Workspaces.Models
             return new TraceContainerProperties(provisioningState, traceDurationWindowInSeconds, traceRetentionInDays, traceMetricsState, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="traceAssociationAzureMonitorWorkspaceResourceId"> The resource ID of the Azure Monitor Workspace that receives traces from the target scope. </param>
+        /// <param name="name"> The name of the TraceAssociationResource. </param>
         /// <returns> A new <see cref="Workspaces.TraceAssociationData"/> instance for mocking. </returns>
-        public static TraceAssociationData TraceAssociationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ResourceIdentifier traceAssociationAzureMonitorWorkspaceResourceId = default)
+        public static TraceAssociationData TraceAssociationData(ResourceIdentifier traceAssociationAzureMonitorWorkspaceResourceId = default, string name = default)
         {
-            return new TraceAssociationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                traceAssociationAzureMonitorWorkspaceResourceId is null ? default : new TraceAssociationProperties(traceAssociationAzureMonitorWorkspaceResourceId, default),
-                default);
+            return new TraceAssociationData(traceAssociationAzureMonitorWorkspaceResourceId is null ? default : new TraceAssociationProperties(traceAssociationAzureMonitorWorkspaceResourceId, default), name, default);
         }
 
         /// <summary> Properties of an Azure Monitor Workspace. </summary>
@@ -574,6 +510,45 @@ namespace Azure.ResourceManager.Monitor.Workspaces.Models
                 publicNetworkAccess,
                 default,
                 default);
+        }
+
+        /// <summary> The private endpoint connection resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The private endpoint connection properties. </param>
+        /// <returns> A new <see cref="Models.MonitorWorkspacePrivateEndpointConnection"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static MonitorWorkspacePrivateEndpointConnection MonitorWorkspacePrivateEndpointConnection(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, MonitorWorkspacePrivateEndpointConnectionProperties properties)
+        {
+            return new MonitorWorkspacePrivateEndpointConnection(properties, default);
+        }
+
+        /// <summary> The Issue resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the IssueResource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="Workspaces.MonitorIssueData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static MonitorIssueData MonitorIssueData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, MonitorIssueProperties properties)
+        {
+            return new MonitorIssueData(properties, name, default);
+        }
+
+        /// <summary> Metrics container resource for an Azure Monitor Workspace. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the MetricsContainer. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="Workspaces.MonitorMetricsContainerData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static MonitorMetricsContainerData MonitorMetricsContainerData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, MonitorMetricsContainerProperties properties)
+        {
+            return new MonitorMetricsContainerData(properties, name, default);
         }
 
         /// <summary> Properties of a metrics container. </summary>
