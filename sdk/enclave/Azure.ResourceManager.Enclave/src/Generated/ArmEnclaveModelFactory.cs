@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using Azure.Core;
 using Azure.ResourceManager.Enclave;
@@ -956,21 +957,12 @@ namespace Azure.ResourceManager.Enclave.Models
         }
 
         /// <summary> Approval Model Resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the approvals resource. </param>
         /// <returns> A new <see cref="Enclave.VirtualEnclaveApprovalData"/> instance for mocking. </returns>
-        public static VirtualEnclaveApprovalData VirtualEnclaveApprovalData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, VirtualEnclaveApprovalProperties properties = default)
+        public static VirtualEnclaveApprovalData VirtualEnclaveApprovalData(VirtualEnclaveApprovalProperties properties = default, string name = default)
         {
-            return new VirtualEnclaveApprovalData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new VirtualEnclaveApprovalData(properties, name, default);
         }
 
         /// <summary> Approval Base model. </summary>
@@ -1084,6 +1076,19 @@ namespace Azure.ResourceManager.Enclave.Models
         public static ApprovalActionContent ApprovalActionContent(ApprovalActionRequestApprovalStatus approvalStatus = default)
         {
             return new ApprovalActionContent(approvalStatus, default);
+        }
+
+        /// <summary> Approval Model Resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the approvals resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="Enclave.VirtualEnclaveApprovalData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static VirtualEnclaveApprovalData VirtualEnclaveApprovalData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, VirtualEnclaveApprovalProperties properties)
+        {
+            return new VirtualEnclaveApprovalData(properties, name, default);
         }
     }
 }

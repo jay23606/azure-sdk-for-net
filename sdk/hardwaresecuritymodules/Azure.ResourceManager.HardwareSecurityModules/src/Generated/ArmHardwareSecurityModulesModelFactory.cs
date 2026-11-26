@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using Azure;
 using Azure.Core;
@@ -82,23 +83,14 @@ namespace Azure.ResourceManager.HardwareSecurityModules.Models
             return new CloudHsmProperties(fqdn, state, stateMessage, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <summary> The private endpoint connection resource. </summary>
         /// <param name="properties"> Resource properties. </param>
-        /// <param name="etag"> Modified whenever there is a change in the state of private endpoint connection. </param>
+        /// <param name="name"> Name of the private endpoint connection associated with the Cloud HSM Cluster. </param>
+        /// <param name="eTag"> Modified whenever there is a change in the state of private endpoint connection. </param>
         /// <returns> A new <see cref="HardwareSecurityModules.CloudHsmClusterPrivateEndpointConnectionData"/> instance for mocking. </returns>
-        public static CloudHsmClusterPrivateEndpointConnectionData CloudHsmClusterPrivateEndpointConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, CloudHsmClusterPrivateEndpointConnectionProperties properties = default, ETag? etag = default)
+        public static CloudHsmClusterPrivateEndpointConnectionData CloudHsmClusterPrivateEndpointConnectionData(CloudHsmClusterPrivateEndpointConnectionProperties properties = default, string name = default, ETag? eTag = default)
         {
-            return new CloudHsmClusterPrivateEndpointConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                etag,
-                default);
+            return new CloudHsmClusterPrivateEndpointConnectionData(properties, name, eTag, default);
         }
 
         /// <param name="privateEndpointId"> The resource identifier of the private endpoint. </param>
@@ -415,23 +407,13 @@ namespace Azure.ResourceManager.HardwareSecurityModules.Models
         }
 
         /// <summary> The private endpoint connection resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Resource properties. </param>
+        /// <param name="name"> Name of the private endpoint connection associated with the Payment HSM Cluster. </param>
         /// <param name="eTag"> Modified whenever there is a change in the state of private endpoint connection. </param>
         /// <returns> A new <see cref="HardwareSecurityModules.PaymentHsmClusterPrivateEndpointConnectionData"/> instance for mocking. </returns>
-        public static PaymentHsmClusterPrivateEndpointConnectionData PaymentHsmClusterPrivateEndpointConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, CloudHsmClusterPrivateEndpointConnectionProperties properties = default, ETag? eTag = default)
+        public static PaymentHsmClusterPrivateEndpointConnectionData PaymentHsmClusterPrivateEndpointConnectionData(CloudHsmClusterPrivateEndpointConnectionProperties properties = default, string name = default, ETag? eTag = default)
         {
-            return new PaymentHsmClusterPrivateEndpointConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                eTag,
-                default);
+            return new PaymentHsmClusterPrivateEndpointConnectionData(properties, name, eTag, default);
         }
 
         /// <summary> Payment Hsm Cluster SKU information. </summary>
@@ -455,21 +437,11 @@ namespace Azure.ResourceManager.HardwareSecurityModules.Models
         }
 
         /// <summary> A private link resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Resource properties. </param>
         /// <returns> A new <see cref="Models.CloudHsmClusterPrivateLinkData"/> instance for mocking. </returns>
-        public static CloudHsmClusterPrivateLinkData CloudHsmClusterPrivateLinkData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, CloudHsmClusterPrivateLinkResourceProperties properties = default)
+        public static CloudHsmClusterPrivateLinkData CloudHsmClusterPrivateLinkData(CloudHsmClusterPrivateLinkResourceProperties properties = default)
         {
-            return new CloudHsmClusterPrivateLinkData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new CloudHsmClusterPrivateLinkData(properties, default);
         }
 
         /// <summary> Properties of a private link resource. </summary>
@@ -483,6 +455,33 @@ namespace Azure.ResourceManager.HardwareSecurityModules.Models
             requiredZoneNames ??= new ChangeTrackingList<string>();
 
             return new CloudHsmClusterPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default);
+        }
+
+        /// <summary> The private endpoint connection resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the private endpoint connection associated with the Cloud HSM Cluster. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Resource properties. </param>
+        /// <param name="etag"> Modified whenever there is a change in the state of private endpoint connection. </param>
+        /// <returns> A new <see cref="HardwareSecurityModules.CloudHsmClusterPrivateEndpointConnectionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CloudHsmClusterPrivateEndpointConnectionData CloudHsmClusterPrivateEndpointConnectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, CloudHsmClusterPrivateEndpointConnectionProperties properties, ETag? etag)
+        {
+            return new CloudHsmClusterPrivateEndpointConnectionData(properties, name, etag, default);
+        }
+
+        /// <summary> A private link resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Resource properties. </param>
+        /// <returns> A new <see cref="Models.CloudHsmClusterPrivateLinkData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CloudHsmClusterPrivateLinkData CloudHsmClusterPrivateLinkData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, CloudHsmClusterPrivateLinkResourceProperties properties)
+        {
+            return new CloudHsmClusterPrivateLinkData(properties, default);
         }
     }
 }

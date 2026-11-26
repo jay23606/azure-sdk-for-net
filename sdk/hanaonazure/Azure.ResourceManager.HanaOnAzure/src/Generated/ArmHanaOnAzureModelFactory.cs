@@ -66,24 +66,15 @@ namespace Azure.ResourceManager.HanaOnAzure.Models
             return new SapMonitorPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="providerType"> The type of provider instance. </param>
         /// <param name="providerProperties"> A JSON string containing the properties of the provider instance. </param>
         /// <param name="metadata"> A JSON string containing metadata of the provider instance. </param>
         /// <param name="provisioningState"> State of provisioning of the provider instance. </param>
+        /// <param name="name"> Name of the provider instance. </param>
         /// <returns> A new <see cref="HanaOnAzure.ProviderInstanceData"/> instance for mocking. </returns>
-        public static ProviderInstanceData ProviderInstanceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string providerType = default, string providerProperties = default, string metadata = default, HanaProvisioningState? provisioningState = default)
+        public static ProviderInstanceData ProviderInstanceData(string providerType = default, string providerProperties = default, string metadata = default, HanaProvisioningState? provisioningState = default, string name = default)
         {
-            return new ProviderInstanceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                providerType is null && providerProperties is null && metadata is null && provisioningState is null ? default : new ProviderInstanceProperties(providerType, providerProperties, metadata, provisioningState, default),
-                default);
+            return new ProviderInstanceData(providerType is null && providerProperties is null && metadata is null && provisioningState is null ? default : new ProviderInstanceProperties(providerType, providerProperties, metadata, provisioningState, default), name, default);
         }
     }
 }

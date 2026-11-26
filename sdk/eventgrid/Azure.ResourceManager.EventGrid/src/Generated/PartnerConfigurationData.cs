@@ -5,6 +5,10 @@
 
 #nullable disable
 
+using System;
+using System.Collections.Generic;
+using Azure.Core;
+using Azure.ResourceManager.EventGrid.Models;
 using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.EventGrid
@@ -12,5 +16,21 @@ namespace Azure.ResourceManager.EventGrid
     /// <summary> Partner configuration information. </summary>
     public partial class PartnerConfigurationData : TrackedResourceData
     {
+        /// <summary> Initializes a new instance of <see cref="PartnerConfigurationData"/>. </summary>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="properties"> Properties of the partner configuration. </param>
+        /// <param name="name"></param>
+        /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
+        internal PartnerConfigurationData(IDictionary<string, string> tags, AzureLocation location, PartnerConfigurationProperties properties, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(tags, location)
+        {
+            Properties = properties;
+            Name = name;
+            _additionalBinaryDataProperties = additionalBinaryDataProperties;
+        }
+
+        /// <summary> Gets the Name. </summary>
+        [WirePath("name")]
+        public string Name { get; }
     }
 }

@@ -105,23 +105,14 @@ namespace Azure.ResourceManager.ExtendedLocations.Models
                 default), tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="clusterExtensionId"> Cluster Extension ID. </param>
         /// <param name="extensionType"> Cluster Extension Type. </param>
         /// <param name="typesMetadata"> Metadata of the Resource Type. </param>
+        /// <param name="systemData"> Metadata pertaining to creation and last modification of the resource. </param>
         /// <returns> A new <see cref="Models.CustomLocationEnabledResourceType"/> instance for mocking. </returns>
-        public static CustomLocationEnabledResourceType CustomLocationEnabledResourceType(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ResourceIdentifier clusterExtensionId = default, string extensionType = default, IEnumerable<CustomLocationEnabledResourceTypeMetadata> typesMetadata = default)
+        public static CustomLocationEnabledResourceType CustomLocationEnabledResourceType(ResourceIdentifier clusterExtensionId = default, string extensionType = default, IEnumerable<CustomLocationEnabledResourceTypeMetadata> typesMetadata = default, SystemData systemData = default)
         {
-            return new CustomLocationEnabledResourceType(
-                id,
-                name,
-                resourceType,
-                systemData,
-                clusterExtensionId is null && extensionType is null && typesMetadata is null ? default : new EnabledResourceTypeProperties(clusterExtensionId, extensionType, (typesMetadata ?? new ChangeTrackingList<CustomLocationEnabledResourceTypeMetadata>()).ToList(), default),
-                default);
+            return new CustomLocationEnabledResourceType(clusterExtensionId is null && extensionType is null && typesMetadata is null ? default : new EnabledResourceTypeProperties(clusterExtensionId, extensionType, (typesMetadata ?? new ChangeTrackingList<CustomLocationEnabledResourceTypeMetadata>()).ToList(), default), systemData, default);
         }
 
         /// <summary> Metadata of the Resource Type. </summary>
@@ -253,6 +244,21 @@ namespace Azure.ResourceManager.ExtendedLocations.Models
                     default),
                 identity,
                 default);
+        }
+
+        /// <summary> EnabledResourceType definition. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"> Metadata pertaining to creation and last modification of the resource. </param>
+        /// <param name="clusterExtensionId"> Cluster Extension ID. </param>
+        /// <param name="extensionType"> Cluster Extension Type. </param>
+        /// <param name="typesMetadata"> Metadata of the Resource Type. </param>
+        /// <returns> A new <see cref="Models.CustomLocationEnabledResourceType"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CustomLocationEnabledResourceType CustomLocationEnabledResourceType(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ResourceIdentifier clusterExtensionId, string extensionType, IEnumerable<CustomLocationEnabledResourceTypeMetadata> typesMetadata)
+        {
+            return new CustomLocationEnabledResourceType(clusterExtensionId is null && extensionType is null && typesMetadata is null ? default : new EnabledResourceTypeProperties(clusterExtensionId, extensionType, (typesMetadata ?? new ChangeTrackingList<CustomLocationEnabledResourceTypeMetadata>()).ToList(), default), systemData, default);
         }
     }
 }

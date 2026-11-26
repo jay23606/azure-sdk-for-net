@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.EventGrid.Models;
 using Azure.ResourceManager.Models;
 
@@ -25,21 +24,23 @@ namespace Azure.ResourceManager.EventGrid
         }
 
         /// <summary> Initializes a new instance of <see cref="CaCertificateData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The properties of CA certificate. </param>
+        /// <param name="name"> Name of the CA certificate. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CaCertificateData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, CaCertificateProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal CaCertificateData(CaCertificateProperties properties, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The properties of CA certificate. </summary>
         [WirePath("properties")]
         internal CaCertificateProperties Properties { get; set; }
+
+        /// <summary> Name of the CA certificate. </summary>
+        [WirePath("name")]
+        public string Name { get; }
 
         /// <summary> Description for the CA Certificate resource. </summary>
         [WirePath("properties.description")]

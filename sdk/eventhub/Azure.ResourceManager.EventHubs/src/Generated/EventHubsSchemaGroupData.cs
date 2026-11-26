@@ -26,16 +26,14 @@ namespace Azure.ResourceManager.EventHubs
         }
 
         /// <summary> Initializes a new instance of <see cref="EventHubsSchemaGroupData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"></param>
+        /// <param name="name"> The Schema Group name . </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal EventHubsSchemaGroupData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SchemaGroupProperties properties, AzureLocation? location, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal EventHubsSchemaGroupData(SchemaGroupProperties properties, string name, AzureLocation? location, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             Location = location;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -43,6 +41,10 @@ namespace Azure.ResourceManager.EventHubs
         /// <summary> Gets or sets the Properties. </summary>
         [WirePath("properties")]
         internal SchemaGroupProperties Properties { get; set; }
+
+        /// <summary> The Schema Group name . </summary>
+        [WirePath("name")]
+        public string Name { get; }
 
         /// <summary> The geo-location where the resource lives. </summary>
         [WirePath("location")]

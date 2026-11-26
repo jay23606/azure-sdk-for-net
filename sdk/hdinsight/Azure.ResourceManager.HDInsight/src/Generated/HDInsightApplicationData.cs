@@ -8,7 +8,6 @@
 using System;
 using System.Collections.Generic;
 using Azure;
-using Azure.Core;
 using Azure.ResourceManager.HDInsight.Models;
 using Azure.ResourceManager.Models;
 
@@ -27,17 +26,15 @@ namespace Azure.ResourceManager.HDInsight
         }
 
         /// <summary> Initializes a new instance of <see cref="HDInsightApplicationData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The properties of the application. </param>
+        /// <param name="name"> The constant value for the application name. </param>
         /// <param name="eTag"> The ETag for the application. </param>
         /// <param name="tags"> The tags for the application. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal HDInsightApplicationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, HDInsightApplicationProperties properties, ETag? eTag, IDictionary<string, string> tags, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal HDInsightApplicationData(HDInsightApplicationProperties properties, string name, ETag? eTag, IDictionary<string, string> tags, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             ETag = eTag;
             Tags = tags;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -45,6 +42,9 @@ namespace Azure.ResourceManager.HDInsight
 
         /// <summary> The properties of the application. </summary>
         public HDInsightApplicationProperties Properties { get; set; }
+
+        /// <summary> The constant value for the application name. </summary>
+        public string Name { get; }
 
         /// <summary> The ETag for the application. </summary>
         public ETag? ETag { get; set; }

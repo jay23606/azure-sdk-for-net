@@ -28,20 +28,18 @@ namespace Azure.ResourceManager.HDInsight
         }
 
         /// <summary> Initializes a new instance of <see cref="HDInsightClusterData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The properties of the cluster. </param>
+        /// <param name="name"> The name of the cluster. </param>
         /// <param name="eTag"> The ETag for the resource. </param>
         /// <param name="zones"> The availability zones. </param>
         /// <param name="identity"> The identity of the cluster, if configured. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal HDInsightClusterData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, HDInsightClusterProperties properties, ETag? eTag, IList<string> zones, ManagedServiceIdentity identity, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, tags, location)
+        internal HDInsightClusterData(IDictionary<string, string> tags, AzureLocation location, HDInsightClusterProperties properties, string name, ETag? eTag, IList<string> zones, ManagedServiceIdentity identity, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(tags, location)
         {
             Properties = properties;
+            Name = name;
             ETag = eTag;
             Zones = zones;
             Identity = identity;
@@ -50,6 +48,9 @@ namespace Azure.ResourceManager.HDInsight
 
         /// <summary> The properties of the cluster. </summary>
         public HDInsightClusterProperties Properties { get; set; }
+
+        /// <summary> The name of the cluster. </summary>
+        public string Name { get; }
 
         /// <summary> The ETag for the resource. </summary>
         public ETag? ETag { get; set; }

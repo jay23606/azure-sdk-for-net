@@ -24,20 +24,21 @@ namespace Azure.ResourceManager.ExtendedLocations.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="CustomLocationEnabledResourceType"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The set of properties for EnabledResourceType specific to a Custom Location. </param>
+        /// <param name="systemData"> Metadata pertaining to creation and last modification of the resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CustomLocationEnabledResourceType(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, EnabledResourceTypeProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal CustomLocationEnabledResourceType(EnabledResourceTypeProperties properties, SystemData systemData, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            SystemData = systemData;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The set of properties for EnabledResourceType specific to a Custom Location. </summary>
         internal EnabledResourceTypeProperties Properties { get; set; }
+
+        /// <summary> Metadata pertaining to creation and last modification of the resource. </summary>
+        public SystemData SystemData { get; }
 
         /// <summary> Cluster Extension ID. </summary>
         public ResourceIdentifier ClusterExtensionId

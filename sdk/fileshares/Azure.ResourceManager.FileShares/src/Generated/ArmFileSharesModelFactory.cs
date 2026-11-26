@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using Azure.Core;
 using Azure.ResourceManager.FileShares;
@@ -96,21 +97,11 @@ namespace Azure.ResourceManager.FileShares.Models
         }
 
         /// <summary> The private endpoint connection resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Resource properties. </param>
         /// <returns> A new <see cref="FileShares.FileSharePrivateEndpointConnectionData"/> instance for mocking. </returns>
-        public static FileSharePrivateEndpointConnectionData FileSharePrivateEndpointConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, FileSharePrivateEndpointConnectionProperties properties = default)
+        public static FileSharePrivateEndpointConnectionData FileSharePrivateEndpointConnectionData(FileSharePrivateEndpointConnectionProperties properties = default)
         {
-            return new FileSharePrivateEndpointConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new FileSharePrivateEndpointConnectionData(properties, default);
         }
 
         /// <param name="groupIds"> The group ids for the private endpoint resource. </param>
@@ -185,21 +176,12 @@ namespace Azure.ResourceManager.FileShares.Models
         }
 
         /// <summary> FileShareSnapshot resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the FileShareSnapshot. </param>
         /// <returns> A new <see cref="FileShares.FileShareSnapshotData"/> instance for mocking. </returns>
-        public static FileShareSnapshotData FileShareSnapshotData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, FileShareSnapshotProperties properties = default)
+        public static FileShareSnapshotData FileShareSnapshotData(FileShareSnapshotProperties properties = default, string name = default)
         {
-            return new FileShareSnapshotData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new FileShareSnapshotData(properties, name, default);
         }
 
         /// <summary> FileShareSnapshot properties. </summary>
@@ -321,21 +303,12 @@ namespace Azure.ResourceManager.FileShares.Models
         }
 
         /// <summary> A private link resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Resource properties. </param>
+        /// <param name="name"> The name of the private link resource. </param>
         /// <returns> A new <see cref="FileShares.FileSharePrivateLinkResourceData"/> instance for mocking. </returns>
-        public static FileSharePrivateLinkResourceData FileSharePrivateLinkResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, FileSharePrivateLinkResourceProperties properties = default)
+        public static FileSharePrivateLinkResourceData FileSharePrivateLinkResourceData(FileSharePrivateLinkResourceProperties properties = default, string name = default)
         {
-            return new FileSharePrivateLinkResourceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new FileSharePrivateLinkResourceData(properties, name, default);
         }
 
         /// <summary> Properties of a private link resource. </summary>
@@ -349,6 +322,45 @@ namespace Azure.ResourceManager.FileShares.Models
             requiredZoneNames ??= new ChangeTrackingList<string>();
 
             return new FileSharePrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default);
+        }
+
+        /// <summary> The private endpoint connection resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Resource properties. </param>
+        /// <returns> A new <see cref="FileShares.FileSharePrivateEndpointConnectionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static FileSharePrivateEndpointConnectionData FileSharePrivateEndpointConnectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, FileSharePrivateEndpointConnectionProperties properties)
+        {
+            return new FileSharePrivateEndpointConnectionData(properties, default);
+        }
+
+        /// <summary> FileShareSnapshot resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the FileShareSnapshot. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="FileShares.FileShareSnapshotData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static FileShareSnapshotData FileShareSnapshotData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, FileShareSnapshotProperties properties)
+        {
+            return new FileShareSnapshotData(properties, name, default);
+        }
+
+        /// <summary> A private link resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the private link resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Resource properties. </param>
+        /// <returns> A new <see cref="FileShares.FileSharePrivateLinkResourceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static FileSharePrivateLinkResourceData FileSharePrivateLinkResourceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, FileSharePrivateLinkResourceProperties properties)
+        {
+            return new FileSharePrivateLinkResourceData(properties, name, default);
         }
     }
 }

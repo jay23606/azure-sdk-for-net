@@ -8,7 +8,6 @@
 using System;
 using System.Collections.Generic;
 using Azure;
-using Azure.Core;
 using Azure.ResourceManager.HardwareSecurityModules.Models;
 using Azure.ResourceManager.Models;
 
@@ -26,22 +25,23 @@ namespace Azure.ResourceManager.HardwareSecurityModules
         }
 
         /// <summary> Initializes a new instance of <see cref="PaymentHsmClusterPrivateEndpointConnectionData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Resource properties. </param>
+        /// <param name="name"> Name of the private endpoint connection associated with the Payment HSM Cluster. </param>
         /// <param name="eTag"> Modified whenever there is a change in the state of private endpoint connection. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PaymentHsmClusterPrivateEndpointConnectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, CloudHsmClusterPrivateEndpointConnectionProperties properties, ETag? eTag, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal PaymentHsmClusterPrivateEndpointConnectionData(CloudHsmClusterPrivateEndpointConnectionProperties properties, string name, ETag? eTag, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             ETag = eTag;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Resource properties. </summary>
         public CloudHsmClusterPrivateEndpointConnectionProperties Properties { get; set; }
+
+        /// <summary> Name of the private endpoint connection associated with the Payment HSM Cluster. </summary>
+        public string Name { get; }
 
         /// <summary> Modified whenever there is a change in the state of private endpoint connection. </summary>
         public ETag? ETag { get; set; }

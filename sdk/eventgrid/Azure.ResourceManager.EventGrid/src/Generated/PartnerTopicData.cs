@@ -26,18 +26,16 @@ namespace Azure.ResourceManager.EventGrid
         }
 
         /// <summary> Initializes a new instance of <see cref="PartnerTopicData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> Properties of the Partner Topic. </param>
+        /// <param name="name"> Name of the partner topic. </param>
         /// <param name="identity"> Identity information for the Partner Topic resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PartnerTopicData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, PartnerTopicProperties properties, ManagedServiceIdentity identity, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, tags, location)
+        internal PartnerTopicData(IDictionary<string, string> tags, AzureLocation location, PartnerTopicProperties properties, string name, ManagedServiceIdentity identity, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(tags, location)
         {
             Properties = properties;
+            Name = name;
             Identity = identity;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -45,6 +43,10 @@ namespace Azure.ResourceManager.EventGrid
         /// <summary> Properties of the Partner Topic. </summary>
         [WirePath("properties")]
         internal PartnerTopicProperties Properties { get; set; }
+
+        /// <summary> Name of the partner topic. </summary>
+        [WirePath("name")]
+        public string Name { get; }
 
         /// <summary> Identity information for the Partner Topic resource. </summary>
         [WirePath("identity")]

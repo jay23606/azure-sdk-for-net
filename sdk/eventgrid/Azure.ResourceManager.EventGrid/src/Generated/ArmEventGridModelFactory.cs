@@ -20,37 +20,24 @@ namespace Azure.ResourceManager.EventGrid.Models
     public static partial class ArmEventGridModelFactory
     {
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="description"> Description for the CA Certificate resource. </param>
         /// <param name="encodedCertificate"> Base64 encoded PEM (Privacy Enhanced Mail) format certificate data. </param>
         /// <param name="issueTimeInUtc"> Certificate issue time in UTC. This is a read-only field. </param>
         /// <param name="expiryTimeInUtc"> Certificate expiry time in UTC. This is a read-only field. </param>
         /// <param name="provisioningState"> Provisioning state of the CA Certificate resource. </param>
+        /// <param name="name"> Name of the CA certificate. </param>
         /// <returns> A new <see cref="EventGrid.CaCertificateData"/> instance for mocking. </returns>
-        public static CaCertificateData CaCertificateData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default, string encodedCertificate = default, DateTimeOffset? issueTimeInUtc = default, DateTimeOffset? expiryTimeInUtc = default, CaCertificateProvisioningState? provisioningState = default)
+        public static CaCertificateData CaCertificateData(string description = default, string encodedCertificate = default, DateTimeOffset? issueTimeInUtc = default, DateTimeOffset? expiryTimeInUtc = default, CaCertificateProvisioningState? provisioningState = default, string name = default)
         {
-            return new CaCertificateData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                description is null && encodedCertificate is null && issueTimeInUtc is null && expiryTimeInUtc is null && provisioningState is null ? default : new CaCertificateProperties(
-                    description,
-                    encodedCertificate,
-                    issueTimeInUtc,
-                    expiryTimeInUtc,
-                    provisioningState,
-                    default),
-                default);
+            return new CaCertificateData(description is null && encodedCertificate is null && issueTimeInUtc is null && expiryTimeInUtc is null && provisioningState is null ? default : new CaCertificateProperties(
+                description,
+                encodedCertificate,
+                issueTimeInUtc,
+                expiryTimeInUtc,
+                provisioningState,
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="privateEndpointConnections"> List of private endpoint connections. </param>
@@ -70,18 +57,15 @@ namespace Azure.ResourceManager.EventGrid.Models
         /// </param>
         /// <param name="inboundIPRules"> This can be used to restrict traffic from specific IPs instead of all IPs. Note: These are considered only if PublicNetworkAccess is enabled. </param>
         /// <param name="minimumTlsVersionAllowed"> Minimum TLS version of the publisher allowed to publish to this namespace. Only TLS version 1.2 is supported. </param>
+        /// <param name="name"> Name of the namespace. </param>
         /// <param name="sku"> Represents available Sku pricing tiers. </param>
         /// <param name="identity"> Identity information for the Namespace resource. </param>
         /// <returns> A new <see cref="EventGrid.EventGridNamespaceData"/> instance for mocking. </returns>
-        public static EventGridNamespaceData EventGridNamespaceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, IEnumerable<EventGridPrivateEndpointConnectionData> privateEndpointConnections = default, NamespaceProvisioningState? provisioningState = default, TopicsConfiguration topicsConfiguration = default, TopicSpacesConfiguration topicSpacesConfiguration = default, bool? isZoneRedundant = default, EventGridPublicNetworkAccess? publicNetworkAccess = default, IEnumerable<EventGridInboundIPRule> inboundIPRules = default, TlsVersion? minimumTlsVersionAllowed = default, NamespaceSku sku = default, ManagedServiceIdentity identity = default)
+        public static EventGridNamespaceData EventGridNamespaceData(IDictionary<string, string> tags = default, AzureLocation location = default, IEnumerable<EventGridPrivateEndpointConnectionData> privateEndpointConnections = default, NamespaceProvisioningState? provisioningState = default, TopicsConfiguration topicsConfiguration = default, TopicSpacesConfiguration topicSpacesConfiguration = default, bool? isZoneRedundant = default, EventGridPublicNetworkAccess? publicNetworkAccess = default, IEnumerable<EventGridInboundIPRule> inboundIPRules = default, TlsVersion? minimumTlsVersionAllowed = default, string name = default, NamespaceSku sku = default, ManagedServiceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new EventGridNamespaceData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 privateEndpointConnections is null && provisioningState is null && topicsConfiguration is null && topicSpacesConfiguration is null && isZoneRedundant is null && publicNetworkAccess is null && inboundIPRules is null && minimumTlsVersionAllowed is null ? default : new NamespaceProperties(
@@ -94,29 +78,21 @@ namespace Azure.ResourceManager.EventGrid.Models
                     (inboundIPRules ?? new ChangeTrackingList<EventGridInboundIPRule>()).ToList(),
                     minimumTlsVersionAllowed,
                     default),
+                name,
                 sku,
                 identity,
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="groupIds"> GroupIds from the private link service resource. </param>
         /// <param name="connectionState"> Details about the state of the connection. </param>
         /// <param name="provisioningState"> Provisioning state of the Private Endpoint Connection. </param>
         /// <param name="privateEndpointId"> The ARM identifier for Private Endpoint. </param>
+        /// <param name="name"> The name of the private endpoint connection connection. </param>
         /// <returns> A new <see cref="EventGrid.EventGridPrivateEndpointConnectionData"/> instance for mocking. </returns>
-        public static EventGridPrivateEndpointConnectionData EventGridPrivateEndpointConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<string> groupIds = default, EventGridPrivateEndpointConnectionState connectionState = default, EventGridResourceProvisioningState? provisioningState = default, ResourceIdentifier privateEndpointId = default)
+        public static EventGridPrivateEndpointConnectionData EventGridPrivateEndpointConnectionData(IEnumerable<string> groupIds = default, EventGridPrivateEndpointConnectionState connectionState = default, EventGridResourceProvisioningState? provisioningState = default, ResourceIdentifier privateEndpointId = default, string name = default)
         {
-            return new EventGridPrivateEndpointConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                privateEndpointId is null && groupIds is null && connectionState is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), (groupIds ?? new ChangeTrackingList<string>()).ToList(), connectionState, provisioningState, default),
-                default);
+            return new EventGridPrivateEndpointConnectionData(privateEndpointId is null && groupIds is null && connectionState is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), (groupIds ?? new ChangeTrackingList<string>()).ToList(), connectionState, provisioningState, default), name, default);
         }
 
         /// <summary> ConnectionState information. </summary>
@@ -433,10 +409,6 @@ namespace Azure.ResourceManager.EventGrid.Models
             return new CustomDomainOwnershipValidationResult((customDomainsForTopicsConfiguration ?? new ChangeTrackingList<CustomDomainConfiguration>()).ToList(), (customDomainsForTopicSpacesConfiguration ?? new ChangeTrackingList<CustomDomainConfiguration>()).ToList(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="channelType"> The type of the event channel which represents the direction flow of events. </param>
         /// <param name="partnerTopicInfo"> This property should be populated when channelType is PartnerTopic and represents information about the partner topic resource corresponding to the channel. </param>
         /// <param name="partnerDestinationInfo"> This property should be populated when channelType is PartnerDestination and represents information about the partner destination resource corresponding to the channel. </param>
@@ -447,24 +419,19 @@ namespace Azure.ResourceManager.EventGrid.Models
         /// Expiration time of the channel. If this timer expires while the corresponding partner topic is never activated,
         /// the channel and corresponding partner topic are deleted.
         /// </param>
+        /// <param name="name"> Name of the channel. </param>
         /// <returns> A new <see cref="EventGrid.PartnerNamespaceChannelData"/> instance for mocking. </returns>
-        public static PartnerNamespaceChannelData PartnerNamespaceChannelData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, PartnerNamespaceChannelType? channelType = default, PartnerTopicInfo partnerTopicInfo = default, PartnerDestinationInfo partnerDestinationInfo = default, string messageForActivation = default, PartnerNamespaceChannelProvisioningState? provisioningState = default, PartnerTopicReadinessState? readinessState = default, DateTimeOffset? expireOnIfNotActivated = default)
+        public static PartnerNamespaceChannelData PartnerNamespaceChannelData(PartnerNamespaceChannelType? channelType = default, PartnerTopicInfo partnerTopicInfo = default, PartnerDestinationInfo partnerDestinationInfo = default, string messageForActivation = default, PartnerNamespaceChannelProvisioningState? provisioningState = default, PartnerTopicReadinessState? readinessState = default, DateTimeOffset? expireOnIfNotActivated = default, string name = default)
         {
-            return new PartnerNamespaceChannelData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                channelType is null && partnerTopicInfo is null && partnerDestinationInfo is null && messageForActivation is null && provisioningState is null && readinessState is null && expireOnIfNotActivated is null ? default : new ChannelProperties(
-                    channelType,
-                    partnerTopicInfo,
-                    partnerDestinationInfo,
-                    messageForActivation,
-                    provisioningState,
-                    readinessState,
-                    expireOnIfNotActivated,
-                    default),
-                default);
+            return new PartnerNamespaceChannelData(channelType is null && partnerTopicInfo is null && partnerDestinationInfo is null && messageForActivation is null && provisioningState is null && readinessState is null && expireOnIfNotActivated is null ? default : new ChannelProperties(
+                channelType,
+                partnerTopicInfo,
+                partnerDestinationInfo,
+                messageForActivation,
+                provisioningState,
+                readinessState,
+                expireOnIfNotActivated,
+                default), name, default);
         }
 
         /// <summary> Properties of the corresponding partner topic of a Channel. </summary>
@@ -654,10 +621,6 @@ namespace Azure.ResourceManager.EventGrid.Models
             return new EventSubscriptionFullUri(endpoint, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="privateEndpointConnections"> List of private endpoint connections. </param>
@@ -678,30 +641,23 @@ namespace Azure.ResourceManager.EventGrid.Models
         /// This determines if events published to this partner namespace should use the source attribute in the event payload
         /// or use the channel name in the header when matching to the partner topic. If none is specified, source attribute routing will be used to match the partner topic.
         /// </param>
+        /// <param name="name"> Name of the partner namespace. </param>
         /// <returns> A new <see cref="EventGrid.PartnerNamespaceData"/> instance for mocking. </returns>
-        public static PartnerNamespaceData PartnerNamespaceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, IEnumerable<EventGridPrivateEndpointConnectionData> privateEndpointConnections = default, PartnerNamespaceProvisioningState? provisioningState = default, ResourceIdentifier partnerRegistrationFullyQualifiedId = default, TlsVersion? minimumTlsVersionAllowed = default, Uri endpoint = default, EventGridPublicNetworkAccess? publicNetworkAccess = default, IEnumerable<EventGridInboundIPRule> inboundIPRules = default, bool? isLocalAuthDisabled = default, PartnerTopicRoutingMode? partnerTopicRoutingMode = default)
+        public static PartnerNamespaceData PartnerNamespaceData(IDictionary<string, string> tags = default, AzureLocation location = default, IEnumerable<EventGridPrivateEndpointConnectionData> privateEndpointConnections = default, PartnerNamespaceProvisioningState? provisioningState = default, ResourceIdentifier partnerRegistrationFullyQualifiedId = default, TlsVersion? minimumTlsVersionAllowed = default, Uri endpoint = default, EventGridPublicNetworkAccess? publicNetworkAccess = default, IEnumerable<EventGridInboundIPRule> inboundIPRules = default, bool? isLocalAuthDisabled = default, PartnerTopicRoutingMode? partnerTopicRoutingMode = default, string name = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new PartnerNamespaceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                privateEndpointConnections is null && provisioningState is null && partnerRegistrationFullyQualifiedId is null && minimumTlsVersionAllowed is null && endpoint is null && publicNetworkAccess is null && inboundIPRules is null && isLocalAuthDisabled is null && partnerTopicRoutingMode is null ? default : new PartnerNamespaceProperties(
-                    (privateEndpointConnections ?? new ChangeTrackingList<EventGridPrivateEndpointConnectionData>()).ToList(),
-                    provisioningState,
-                    partnerRegistrationFullyQualifiedId,
-                    minimumTlsVersionAllowed,
-                    endpoint,
-                    publicNetworkAccess,
-                    (inboundIPRules ?? new ChangeTrackingList<EventGridInboundIPRule>()).ToList(),
-                    isLocalAuthDisabled,
-                    partnerTopicRoutingMode,
-                    default),
-                default);
+            return new PartnerNamespaceData(tags ?? new ChangeTrackingDictionary<string, string>(), location, privateEndpointConnections is null && provisioningState is null && partnerRegistrationFullyQualifiedId is null && minimumTlsVersionAllowed is null && endpoint is null && publicNetworkAccess is null && inboundIPRules is null && isLocalAuthDisabled is null && partnerTopicRoutingMode is null ? default : new PartnerNamespaceProperties(
+                (privateEndpointConnections ?? new ChangeTrackingList<EventGridPrivateEndpointConnectionData>()).ToList(),
+                provisioningState,
+                partnerRegistrationFullyQualifiedId,
+                minimumTlsVersionAllowed,
+                endpoint,
+                publicNetworkAccess,
+                (inboundIPRules ?? new ChangeTrackingList<EventGridInboundIPRule>()).ToList(),
+                isLocalAuthDisabled,
+                partnerTopicRoutingMode,
+                default), name, default);
         }
 
         /// <param name="tags"> Tags of the Partner Namespace. </param>
@@ -737,32 +693,19 @@ namespace Azure.ResourceManager.EventGrid.Models
             return new PartnerNamespaceRegenerateKeyContent(keyName, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="description"> Description for the Client Group resource. </param>
         /// <param name="query">
         /// The grouping query for the clients.
         /// Example : attributes.keyName IN ['a', 'b', 'c'].
         /// </param>
         /// <param name="provisioningState"> Provisioning state of the ClientGroup resource. </param>
+        /// <param name="name"> Name of the client group. </param>
         /// <returns> A new <see cref="EventGrid.EventGridNamespaceClientGroupData"/> instance for mocking. </returns>
-        public static EventGridNamespaceClientGroupData EventGridNamespaceClientGroupData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default, string query = default, ClientGroupProvisioningState? provisioningState = default)
+        public static EventGridNamespaceClientGroupData EventGridNamespaceClientGroupData(string description = default, string query = default, ClientGroupProvisioningState? provisioningState = default, string name = default)
         {
-            return new EventGridNamespaceClientGroupData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                description is null && query is null && provisioningState is null ? default : new ClientGroupProperties(description, query, provisioningState, default),
-                default);
+            return new EventGridNamespaceClientGroupData(description is null && query is null && provisioningState is null ? default : new ClientGroupProperties(description, query, provisioningState, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="description"> Description for the Client resource. </param>
         /// <param name="authenticationName"> The name presented by the client for authentication. The default value is the name of the resource. </param>
         /// <param name="clientCertificateAuthentication"> The client certificate authentication information. </param>
@@ -773,23 +716,18 @@ namespace Azure.ResourceManager.EventGrid.Models
         /// "attributes": { "room": "345", "floor": 12, "deviceTypes": ["Fan", "Light"] }
         /// </param>
         /// <param name="provisioningState"> Provisioning state of the Client resource. </param>
+        /// <param name="name"> Name of the client. </param>
         /// <returns> A new <see cref="EventGrid.EventGridNamespaceClientData"/> instance for mocking. </returns>
-        public static EventGridNamespaceClientData EventGridNamespaceClientData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default, string authenticationName = default, ClientCertificateAuthentication clientCertificateAuthentication = default, EventGridNamespaceClientState? state = default, IDictionary<string, BinaryData> attributes = default, EventGridNamespaceClientProvisioningState? provisioningState = default)
+        public static EventGridNamespaceClientData EventGridNamespaceClientData(string description = default, string authenticationName = default, ClientCertificateAuthentication clientCertificateAuthentication = default, EventGridNamespaceClientState? state = default, IDictionary<string, BinaryData> attributes = default, EventGridNamespaceClientProvisioningState? provisioningState = default, string name = default)
         {
-            return new EventGridNamespaceClientData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                description is null && authenticationName is null && clientCertificateAuthentication is null && state is null && attributes is null && provisioningState is null ? default : new ClientProperties(
-                    description,
-                    authenticationName,
-                    clientCertificateAuthentication,
-                    state,
-                    attributes ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                    provisioningState,
-                    default),
-                default);
+            return new EventGridNamespaceClientData(description is null && authenticationName is null && clientCertificateAuthentication is null && state is null && attributes is null && provisioningState is null ? default : new ClientProperties(
+                description,
+                authenticationName,
+                clientCertificateAuthentication,
+                state,
+                attributes ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                provisioningState,
+                default), name, default);
         }
 
         /// <summary> The certificate authentication properties for the client. </summary>
@@ -803,10 +741,6 @@ namespace Azure.ResourceManager.EventGrid.Models
             return new ClientCertificateAuthentication(validationScheme, (allowedThumbprints ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="privateEndpointConnections"> List of private endpoint connections. </param>
@@ -845,18 +779,15 @@ namespace Azure.ResourceManager.EventGrid.Models
         /// resources by the user.
         /// </param>
         /// <param name="dataResidencyBoundary"> Data Residency Boundary of the resource. </param>
+        /// <param name="name"> Name of the domain. </param>
         /// <param name="skuName"> The Sku name of the resource. The possible values are: Basic or Premium. </param>
         /// <param name="identity"> Identity information for the Event Grid Domain resource. </param>
         /// <returns> A new <see cref="EventGrid.EventGridDomainData"/> instance for mocking. </returns>
-        public static EventGridDomainData EventGridDomainData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, IEnumerable<EventGridPrivateEndpointConnectionData> privateEndpointConnections = default, EventGridDomainProvisioningState? provisioningState = default, TlsVersion? minimumTlsVersionAllowed = default, Uri endpoint = default, EventGridInputSchema? inputSchema = default, PartnerTopicEventTypeInfo eventTypeInfo = default, EventGridInputSchemaMapping inputSchemaMapping = default, string metricResourceId = default, EventGridPublicNetworkAccess? publicNetworkAccess = default, IEnumerable<EventGridInboundIPRule> inboundIPRules = default, bool? isLocalAuthDisabled = default, bool? autoCreateTopicWithFirstSubscription = default, bool? autoDeleteTopicWithLastSubscription = default, DataResidencyBoundary? dataResidencyBoundary = default, EventGridSku? skuName = default, ManagedServiceIdentity identity = default)
+        public static EventGridDomainData EventGridDomainData(IDictionary<string, string> tags = default, AzureLocation location = default, IEnumerable<EventGridPrivateEndpointConnectionData> privateEndpointConnections = default, EventGridDomainProvisioningState? provisioningState = default, TlsVersion? minimumTlsVersionAllowed = default, Uri endpoint = default, EventGridInputSchema? inputSchema = default, PartnerTopicEventTypeInfo eventTypeInfo = default, EventGridInputSchemaMapping inputSchemaMapping = default, string metricResourceId = default, EventGridPublicNetworkAccess? publicNetworkAccess = default, IEnumerable<EventGridInboundIPRule> inboundIPRules = default, bool? isLocalAuthDisabled = default, bool? autoCreateTopicWithFirstSubscription = default, bool? autoDeleteTopicWithLastSubscription = default, DataResidencyBoundary? dataResidencyBoundary = default, string name = default, EventGridSku? skuName = default, ManagedServiceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new EventGridDomainData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 privateEndpointConnections is null && provisioningState is null && minimumTlsVersionAllowed is null && endpoint is null && inputSchema is null && eventTypeInfo is null && inputSchemaMapping is null && metricResourceId is null && publicNetworkAccess is null && inboundIPRules is null && isLocalAuthDisabled is null && autoCreateTopicWithFirstSubscription is null && autoDeleteTopicWithLastSubscription is null && dataResidencyBoundary is null ? default : new DomainProperties(
@@ -875,6 +806,7 @@ namespace Azure.ResourceManager.EventGrid.Models
                     autoDeleteTopicWithLastSubscription,
                     dataResidencyBoundary,
                     default),
+                name,
                 skuName is null ? default : new ResourceSku(skuName, default),
                 identity,
                 default);
@@ -977,27 +909,14 @@ namespace Azure.ResourceManager.EventGrid.Models
             return new EventGridDomainRegenerateKeyContent(keyName, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> Provisioning state of the domain topic. </param>
+        /// <param name="name"> Name of the topic. </param>
         /// <returns> A new <see cref="EventGrid.DomainTopicData"/> instance for mocking. </returns>
-        public static DomainTopicData DomainTopicData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DomainTopicProvisioningState? provisioningState = default)
+        public static DomainTopicData DomainTopicData(DomainTopicProvisioningState? provisioningState = default, string name = default)
         {
-            return new DomainTopicData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null ? default : new DomainTopicProperties(provisioningState, default),
-                default);
+            return new DomainTopicData(provisioningState is null ? default : new DomainTopicProperties(provisioningState, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="topic"> Name of the topic of the event subscription. </param>
         /// <param name="provisioningState"> Provisioning state of the event subscription. </param>
         /// <param name="destination">
@@ -1021,28 +940,23 @@ namespace Azure.ResourceManager.EventGrid.Models
         /// The dead letter destination of the event subscription. Any event that cannot be delivered to its' destination is sent to the dead letter destination.
         /// Uses the managed identity setup on the parent resource (namely, topic or domain) to acquire the authentication tokens being used during delivery / dead-lettering.
         /// </param>
+        /// <param name="name"> Name of the event subscription to be found. </param>
         /// <returns> A new <see cref="EventGrid.EventGridSubscriptionData"/> instance for mocking. </returns>
-        public static EventGridSubscriptionData EventGridSubscriptionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string topic = default, EventSubscriptionProvisioningState? provisioningState = default, EventSubscriptionDestination destination = default, DeliveryWithResourceIdentity deliveryWithResourceIdentity = default, EventSubscriptionFilter filter = default, IEnumerable<string> labels = default, DateTimeOffset? expireOn = default, EventDeliverySchema? eventDeliverySchema = default, EventSubscriptionRetryPolicy retryPolicy = default, DeadLetterDestination deadLetterDestination = default, DeadLetterWithResourceIdentity deadLetterWithResourceIdentity = default)
+        public static EventGridSubscriptionData EventGridSubscriptionData(string topic = default, EventSubscriptionProvisioningState? provisioningState = default, EventSubscriptionDestination destination = default, DeliveryWithResourceIdentity deliveryWithResourceIdentity = default, EventSubscriptionFilter filter = default, IEnumerable<string> labels = default, DateTimeOffset? expireOn = default, EventDeliverySchema? eventDeliverySchema = default, EventSubscriptionRetryPolicy retryPolicy = default, DeadLetterDestination deadLetterDestination = default, DeadLetterWithResourceIdentity deadLetterWithResourceIdentity = default, string name = default)
         {
-            return new EventGridSubscriptionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                topic is null && provisioningState is null && destination is null && deliveryWithResourceIdentity is null && filter is null && labels is null && expireOn is null && eventDeliverySchema is null && retryPolicy is null && deadLetterDestination is null && deadLetterWithResourceIdentity is null ? default : new EventSubscriptionProperties(
-                    topic,
-                    provisioningState,
-                    destination,
-                    deliveryWithResourceIdentity,
-                    filter,
-                    (labels ?? new ChangeTrackingList<string>()).ToList(),
-                    expireOn,
-                    eventDeliverySchema,
-                    retryPolicy,
-                    deadLetterDestination,
-                    deadLetterWithResourceIdentity,
-                    default),
-                default);
+            return new EventGridSubscriptionData(topic is null && provisioningState is null && destination is null && deliveryWithResourceIdentity is null && filter is null && labels is null && expireOn is null && eventDeliverySchema is null && retryPolicy is null && deadLetterDestination is null && deadLetterWithResourceIdentity is null ? default : new EventSubscriptionProperties(
+                topic,
+                provisioningState,
+                destination,
+                deliveryWithResourceIdentity,
+                filter,
+                (labels ?? new ChangeTrackingList<string>()).ToList(),
+                expireOn,
+                eventDeliverySchema,
+                retryPolicy,
+                deadLetterDestination,
+                deadLetterWithResourceIdentity,
+                default), name, default);
         }
 
         /// <param name="endpoint"> The URL that represents the endpoint of the destination of an event subscription. </param>
@@ -1485,10 +1399,6 @@ namespace Azure.ResourceManager.EventGrid.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> Provisioning state of the namespace topic. </param>
         /// <param name="publisherType"> Publisher type of the namespace topic. </param>
         /// <param name="inputSchema"> This determines the format that is expected for incoming events published to the topic. </param>
@@ -1496,16 +1406,11 @@ namespace Azure.ResourceManager.EventGrid.Models
         /// Event retention for the namespace topic expressed in days. The property default value is 1 day.
         /// Min event retention duration value is 1 day and max event retention duration value is 1 day.
         /// </param>
+        /// <param name="name"> Name of the namespace topic. </param>
         /// <returns> A new <see cref="EventGrid.NamespaceTopicData"/> instance for mocking. </returns>
-        public static NamespaceTopicData NamespaceTopicData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, NamespaceTopicProvisioningState? provisioningState = default, PublisherType? publisherType = default, EventInputSchema? inputSchema = default, int? eventRetentionInDays = default)
+        public static NamespaceTopicData NamespaceTopicData(NamespaceTopicProvisioningState? provisioningState = default, PublisherType? publisherType = default, EventInputSchema? inputSchema = default, int? eventRetentionInDays = default, string name = default)
         {
-            return new NamespaceTopicData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && publisherType is null && inputSchema is null && eventRetentionInDays is null ? default : new NamespaceTopicProperties(provisioningState, publisherType, inputSchema, eventRetentionInDays, default),
-                default);
+            return new NamespaceTopicData(provisioningState is null && publisherType is null && inputSchema is null && eventRetentionInDays is null ? default : new NamespaceTopicProperties(provisioningState, publisherType, inputSchema, eventRetentionInDays, default), name, default);
         }
 
         /// <param name="eventRetentionInDays">
@@ -1535,28 +1440,17 @@ namespace Azure.ResourceManager.EventGrid.Models
             return new TopicRegenerateKeyContent(keyName, default);
         }
 
-        /// <param name="id"></param>
-        /// <param name="name"></param>
-        /// <param name="resourceType"></param>
-        /// <param name="systemData"></param>
-        /// <param name="tags"></param>
-        /// <param name="location"></param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="partnerAuthorization"> The details of authorized partners. </param>
         /// <param name="provisioningState"> Provisioning state of the partner configuration. </param>
+        /// <param name="name"></param>
         /// <returns> A new <see cref="EventGrid.PartnerConfigurationData"/> instance for mocking. </returns>
-        public static PartnerConfigurationData PartnerConfigurationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, PartnerAuthorization partnerAuthorization = default, PartnerConfigurationProvisioningState? provisioningState = default)
+        public static PartnerConfigurationData PartnerConfigurationData(IDictionary<string, string> tags = default, AzureLocation location = default, PartnerAuthorization partnerAuthorization = default, PartnerConfigurationProvisioningState? provisioningState = default, string name = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new PartnerConfigurationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                partnerAuthorization is null && provisioningState is null ? default : new PartnerConfigurationProperties(partnerAuthorization, provisioningState, default),
-                default);
+            return new PartnerConfigurationData(tags ?? new ChangeTrackingDictionary<string, string>(), location, partnerAuthorization is null && provisioningState is null ? default : new PartnerConfigurationProperties(partnerAuthorization, provisioningState, default), name, default);
         }
 
         /// <summary> The partner authorization details. </summary>
@@ -1597,10 +1491,6 @@ namespace Azure.ResourceManager.EventGrid.Models
             return new PartnerConfigurationPatch(tags ?? new ChangeTrackingDictionary<string, string>(), defaultMaximumExpirationTimeInDays is null ? default : new PartnerConfigurationUpdateParameterProperties(defaultMaximumExpirationTimeInDays, default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="partnerRegistrationImmutableId"> The immutable Id of the corresponding partner registration. </param>
@@ -1613,28 +1503,21 @@ namespace Azure.ResourceManager.EventGrid.Models
         /// <param name="activationState"> Activation state of the partner destination. </param>
         /// <param name="endpointBaseUri"> Endpoint Base URL of the partner destination. </param>
         /// <param name="messageForActivation"> Context or helpful message that can be used during the approval process. </param>
+        /// <param name="name"> Name of the partner destination. </param>
         /// <returns> A new <see cref="EventGrid.PartnerDestinationData"/> instance for mocking. </returns>
-        public static PartnerDestinationData PartnerDestinationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, Guid? partnerRegistrationImmutableId = default, string endpointServiceContext = default, DateTimeOffset? expirationTimeIfNotActivatedUtc = default, PartnerDestinationProvisioningState? provisioningState = default, PartnerDestinationActivationState? activationState = default, Uri endpointBaseUri = default, string messageForActivation = default)
+        public static PartnerDestinationData PartnerDestinationData(IDictionary<string, string> tags = default, AzureLocation location = default, Guid? partnerRegistrationImmutableId = default, string endpointServiceContext = default, DateTimeOffset? expirationTimeIfNotActivatedUtc = default, PartnerDestinationProvisioningState? provisioningState = default, PartnerDestinationActivationState? activationState = default, Uri endpointBaseUri = default, string messageForActivation = default, string name = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new PartnerDestinationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                partnerRegistrationImmutableId is null && endpointServiceContext is null && expirationTimeIfNotActivatedUtc is null && provisioningState is null && activationState is null && endpointBaseUri is null && messageForActivation is null ? default : new PartnerDestinationProperties(
-                    partnerRegistrationImmutableId,
-                    endpointServiceContext,
-                    expirationTimeIfNotActivatedUtc,
-                    provisioningState,
-                    activationState,
-                    endpointBaseUri,
-                    messageForActivation,
-                    default),
-                default);
+            return new PartnerDestinationData(tags ?? new ChangeTrackingDictionary<string, string>(), location, partnerRegistrationImmutableId is null && endpointServiceContext is null && expirationTimeIfNotActivatedUtc is null && provisioningState is null && activationState is null && endpointBaseUri is null && messageForActivation is null ? default : new PartnerDestinationProperties(
+                partnerRegistrationImmutableId,
+                endpointServiceContext,
+                expirationTimeIfNotActivatedUtc,
+                provisioningState,
+                activationState,
+                endpointBaseUri,
+                messageForActivation,
+                default), name, default);
         }
 
         /// <summary> Properties of the Partner Destination that can be updated. </summary>
@@ -1647,10 +1530,6 @@ namespace Azure.ResourceManager.EventGrid.Models
             return new PartnerDestinationPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="provisioningState"> Provisioning state of the partner registration. </param>
@@ -1658,20 +1537,13 @@ namespace Azure.ResourceManager.EventGrid.Models
         /// The immutableId of the corresponding partner registration.
         /// Note: This property is marked for deprecation and is not supported in any future GA API version
         /// </param>
+        /// <param name="name"> Name of the partner registration. </param>
         /// <returns> A new <see cref="EventGrid.PartnerRegistrationData"/> instance for mocking. </returns>
-        public static PartnerRegistrationData PartnerRegistrationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, PartnerRegistrationProvisioningState? provisioningState = default, Guid? partnerRegistrationImmutableId = default)
+        public static PartnerRegistrationData PartnerRegistrationData(IDictionary<string, string> tags = default, AzureLocation location = default, PartnerRegistrationProvisioningState? provisioningState = default, Guid? partnerRegistrationImmutableId = default, string name = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new PartnerRegistrationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                provisioningState is null && partnerRegistrationImmutableId is null ? default : new PartnerRegistrationProperties(provisioningState, partnerRegistrationImmutableId, default),
-                default);
+            return new PartnerRegistrationData(tags ?? new ChangeTrackingDictionary<string, string>(), location, provisioningState is null && partnerRegistrationImmutableId is null ? default : new PartnerRegistrationProperties(provisioningState, partnerRegistrationImmutableId, default), name, default);
         }
 
         /// <summary> Properties of the Partner Registration update. </summary>
@@ -1684,10 +1556,6 @@ namespace Azure.ResourceManager.EventGrid.Models
             return new PartnerRegistrationPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="partnerRegistrationImmutableId"> The immutableId of the corresponding partner registration. </param>
@@ -1704,17 +1572,14 @@ namespace Azure.ResourceManager.EventGrid.Models
         /// This will be helpful to remove any ambiguity of the origin of creation of the partner topic for the customer.
         /// </param>
         /// <param name="messageForActivation"> Context or helpful message that can be used during the approval process by the subscriber. </param>
+        /// <param name="name"> Name of the partner topic. </param>
         /// <param name="identity"> Identity information for the Partner Topic resource. </param>
         /// <returns> A new <see cref="EventGrid.PartnerTopicData"/> instance for mocking. </returns>
-        public static PartnerTopicData PartnerTopicData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, Guid? partnerRegistrationImmutableId = default, string source = default, PartnerTopicEventTypeInfo eventTypeInfo = default, DateTimeOffset? expireOnIfNotActivated = default, PartnerTopicProvisioningState? provisioningState = default, PartnerTopicActivationState? activationState = default, string partnerTopicFriendlyDescription = default, string messageForActivation = default, ManagedServiceIdentity identity = default)
+        public static PartnerTopicData PartnerTopicData(IDictionary<string, string> tags = default, AzureLocation location = default, Guid? partnerRegistrationImmutableId = default, string source = default, PartnerTopicEventTypeInfo eventTypeInfo = default, DateTimeOffset? expireOnIfNotActivated = default, PartnerTopicProvisioningState? provisioningState = default, PartnerTopicActivationState? activationState = default, string partnerTopicFriendlyDescription = default, string messageForActivation = default, string name = default, ManagedServiceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new PartnerTopicData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 partnerRegistrationImmutableId is null && source is null && eventTypeInfo is null && expireOnIfNotActivated is null && provisioningState is null && activationState is null && partnerTopicFriendlyDescription is null && messageForActivation is null ? default : new PartnerTopicProperties(
@@ -1727,6 +1592,7 @@ namespace Azure.ResourceManager.EventGrid.Models
                     partnerTopicFriendlyDescription,
                     messageForActivation,
                     default),
+                name,
                 identity,
                 default);
         }
@@ -1742,31 +1608,22 @@ namespace Azure.ResourceManager.EventGrid.Models
             return new PartnerTopicPatch(tags ?? new ChangeTrackingDictionary<string, string>(), identity, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> Provisioning state to reflect configuration state and indicate status of nsp profile configuration retrieval. </param>
         /// <param name="provisioningIssues"> Provisioning issues to reflect status when attempting to retrieve nsp profile configuration. </param>
         /// <param name="networkSecurityPerimeter"> Perimeter info for nsp association. </param>
         /// <param name="resourceAssociation"> Nsp association name and access mode of association. </param>
         /// <param name="profile"> Nsp profile configuration, access rules and diagnostic settings. </param>
+        /// <param name="name"></param>
         /// <returns> A new <see cref="EventGrid.NetworkSecurityPerimeterConfigurationData"/> instance for mocking. </returns>
-        public static NetworkSecurityPerimeterConfigurationData NetworkSecurityPerimeterConfigurationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, NetworkSecurityPerimeterConfigProvisioningState? provisioningState = default, IEnumerable<NetworkSecurityPerimeterConfigurationIssues> provisioningIssues = default, NetworkSecurityPerimeterInfo networkSecurityPerimeter = default, ResourceAssociation resourceAssociation = default, NetworkSecurityPerimeterConfigurationProfile profile = default)
+        public static NetworkSecurityPerimeterConfigurationData NetworkSecurityPerimeterConfigurationData(NetworkSecurityPerimeterConfigProvisioningState? provisioningState = default, IEnumerable<NetworkSecurityPerimeterConfigurationIssues> provisioningIssues = default, NetworkSecurityPerimeterInfo networkSecurityPerimeter = default, ResourceAssociation resourceAssociation = default, NetworkSecurityPerimeterConfigurationProfile profile = default, string name = default)
         {
-            return new NetworkSecurityPerimeterConfigurationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && provisioningIssues is null && networkSecurityPerimeter is null && resourceAssociation is null && profile is null ? default : new NetworkSecurityPerimeterConfigurationProperties(
-                    provisioningState,
-                    (provisioningIssues ?? new ChangeTrackingList<NetworkSecurityPerimeterConfigurationIssues>()).ToList(),
-                    networkSecurityPerimeter,
-                    resourceAssociation,
-                    profile,
-                    default),
-                default);
+            return new NetworkSecurityPerimeterConfigurationData(provisioningState is null && provisioningIssues is null && networkSecurityPerimeter is null && resourceAssociation is null && profile is null ? default : new NetworkSecurityPerimeterConfigurationProperties(
+                provisioningState,
+                (provisioningIssues ?? new ChangeTrackingList<NetworkSecurityPerimeterConfigurationIssues>()).ToList(),
+                networkSecurityPerimeter,
+                resourceAssociation,
+                profile,
+                default), name, default);
         }
 
         /// <param name="name"> Provisioning issue name. </param>
@@ -1859,10 +1716,6 @@ namespace Azure.ResourceManager.EventGrid.Models
             return new NetworkSecurityPerimeterSubscription(id, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="description"> Description for the Permission Binding resource. </param>
         /// <param name="topicSpaceName">
         /// The name of the Topic Space resource that the permission is bound to.
@@ -1874,28 +1727,19 @@ namespace Azure.ResourceManager.EventGrid.Models
         /// The client group needs to be a resource under the same namespace the permission binding is a part of.
         /// </param>
         /// <param name="provisioningState"> Provisioning state of the PermissionBinding resource. </param>
+        /// <param name="name"> Name of the permission binding. </param>
         /// <returns> A new <see cref="EventGrid.EventGridNamespacePermissionBindingData"/> instance for mocking. </returns>
-        public static EventGridNamespacePermissionBindingData EventGridNamespacePermissionBindingData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default, string topicSpaceName = default, PermissionType? permission = default, string clientGroupName = default, PermissionBindingProvisioningState? provisioningState = default)
+        public static EventGridNamespacePermissionBindingData EventGridNamespacePermissionBindingData(string description = default, string topicSpaceName = default, PermissionType? permission = default, string clientGroupName = default, PermissionBindingProvisioningState? provisioningState = default, string name = default)
         {
-            return new EventGridNamespacePermissionBindingData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                description is null && topicSpaceName is null && permission is null && clientGroupName is null && provisioningState is null ? default : new PermissionBindingProperties(
-                    description,
-                    topicSpaceName,
-                    permission,
-                    clientGroupName,
-                    provisioningState,
-                    default),
-                default);
+            return new EventGridNamespacePermissionBindingData(description is null && topicSpaceName is null && permission is null && clientGroupName is null && provisioningState is null ? default : new PermissionBindingProperties(
+                description,
+                topicSpaceName,
+                permission,
+                clientGroupName,
+                provisioningState,
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="provisioningState"> Provisioning state of the system topic. </param>
@@ -1909,17 +1753,14 @@ namespace Azure.ResourceManager.EventGrid.Models
         /// This is an immutable property set at the time of resource creation and cannot be modified later.
         /// Enabling this property ensures that messages are processed and stored in a Azure Confidential Compute environment.
         /// </param>
+        /// <param name="name"> Name of the system topic. </param>
         /// <param name="identity"> Identity information for the resource. </param>
         /// <returns> A new <see cref="EventGrid.SystemTopicData"/> instance for mocking. </returns>
-        public static SystemTopicData SystemTopicData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, EventGridResourceProvisioningState? provisioningState = default, ResourceIdentifier source = default, string topicType = default, Guid? metricResourceId = default, IEnumerable<EventGridCustomerManagedKeyEncryption> customerManagedKeyEncryption = default, EventGridConfidentialComputeMode? platformCapabilitiesConfidentialComputeMode = default, ManagedServiceIdentity identity = default)
+        public static SystemTopicData SystemTopicData(IDictionary<string, string> tags = default, AzureLocation location = default, EventGridResourceProvisioningState? provisioningState = default, ResourceIdentifier source = default, string topicType = default, Guid? metricResourceId = default, IEnumerable<EventGridCustomerManagedKeyEncryption> customerManagedKeyEncryption = default, EventGridConfidentialComputeMode? platformCapabilitiesConfidentialComputeMode = default, string name = default, ManagedServiceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new SystemTopicData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 provisioningState is null && source is null && topicType is null && metricResourceId is null && customerManagedKeyEncryption is null && platformCapabilitiesConfidentialComputeMode is null ? default : new SystemTopicProperties(
@@ -1930,6 +1771,7 @@ namespace Azure.ResourceManager.EventGrid.Models
                     customerManagedKeyEncryption is null ? default : new KeyEncryption((customerManagedKeyEncryption ?? new ChangeTrackingList<EventGridCustomerManagedKeyEncryption>()).ToList(), default),
                     platformCapabilitiesConfidentialComputeMode is null ? default : new PlatformCapabilities(platformCapabilitiesConfidentialComputeMode is null ? default : new ConfidentialCompute(platformCapabilitiesConfidentialComputeMode.GetValueOrDefault(), default), default),
                     default),
+                name,
                 identity,
                 default);
         }
@@ -1983,10 +1825,6 @@ namespace Azure.ResourceManager.EventGrid.Models
             return new SystemTopicPatch(tags ?? new ChangeTrackingDictionary<string, string>(), identity, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="privateEndpointConnections"> List of private endpoint connections. </param>
@@ -2014,20 +1852,17 @@ namespace Azure.ResourceManager.EventGrid.Models
         /// This is an immutable property set at the time of resource creation and cannot be modified later.
         /// Enabling this property ensures that messages are processed and stored in a Azure Confidential Compute environment.
         /// </param>
+        /// <param name="name"> Name of the topic. </param>
         /// <param name="skuName"> The Sku name of the resource. The possible values are: Basic or Premium. </param>
         /// <param name="identity"> Identity information for the resource. </param>
         /// <param name="kind"> Kind of the resource. </param>
         /// <param name="extendedLocation"> Extended location of the resource. </param>
         /// <returns> A new <see cref="EventGrid.EventGridTopicData"/> instance for mocking. </returns>
-        public static EventGridTopicData EventGridTopicData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, IEnumerable<EventGridPrivateEndpointConnectionData> privateEndpointConnections = default, EventGridTopicProvisioningState? provisioningState = default, Uri endpoint = default, PartnerTopicEventTypeInfo eventTypeInfo = default, TlsVersion? minimumTlsVersionAllowed = default, EventGridInputSchema? inputSchema = default, EventGridInputSchemaMapping inputSchemaMapping = default, string metricResourceId = default, EventGridPublicNetworkAccess? publicNetworkAccess = default, IEnumerable<EventGridInboundIPRule> inboundIPRules = default, bool? isLocalAuthDisabled = default, DataResidencyBoundary? dataResidencyBoundary = default, IEnumerable<EventGridCustomerManagedKeyEncryption> customerManagedKeyEncryption = default, EventGridConfidentialComputeMode? platformCapabilitiesConfidentialComputeMode = default, EventGridSku? skuName = default, ManagedServiceIdentity identity = default, ResourceKind? kind = default, ExtendedLocation extendedLocation = default)
+        public static EventGridTopicData EventGridTopicData(IDictionary<string, string> tags = default, AzureLocation location = default, IEnumerable<EventGridPrivateEndpointConnectionData> privateEndpointConnections = default, EventGridTopicProvisioningState? provisioningState = default, Uri endpoint = default, PartnerTopicEventTypeInfo eventTypeInfo = default, TlsVersion? minimumTlsVersionAllowed = default, EventGridInputSchema? inputSchema = default, EventGridInputSchemaMapping inputSchemaMapping = default, string metricResourceId = default, EventGridPublicNetworkAccess? publicNetworkAccess = default, IEnumerable<EventGridInboundIPRule> inboundIPRules = default, bool? isLocalAuthDisabled = default, DataResidencyBoundary? dataResidencyBoundary = default, IEnumerable<EventGridCustomerManagedKeyEncryption> customerManagedKeyEncryption = default, EventGridConfidentialComputeMode? platformCapabilitiesConfidentialComputeMode = default, string name = default, EventGridSku? skuName = default, ManagedServiceIdentity identity = default, ResourceKind? kind = default, ExtendedLocation extendedLocation = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new EventGridTopicData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 privateEndpointConnections is null && provisioningState is null && endpoint is null && eventTypeInfo is null && minimumTlsVersionAllowed is null && inputSchema is null && inputSchemaMapping is null && metricResourceId is null && publicNetworkAccess is null && inboundIPRules is null && isLocalAuthDisabled is null && dataResidencyBoundary is null && customerManagedKeyEncryption is null && platformCapabilitiesConfidentialComputeMode is null ? default : new TopicProperties(
@@ -2046,6 +1881,7 @@ namespace Azure.ResourceManager.EventGrid.Models
                     customerManagedKeyEncryption is null ? default : new KeyEncryption((customerManagedKeyEncryption ?? new ChangeTrackingList<EventGridCustomerManagedKeyEncryption>()).ToList(), default),
                     platformCapabilitiesConfidentialComputeMode is null ? default : new PlatformCapabilities(platformCapabilitiesConfidentialComputeMode is null ? default : new ConfidentialCompute(platformCapabilitiesConfidentialComputeMode.GetValueOrDefault(), default), default),
                     default),
+                name,
                 skuName is null ? default : new ResourceSku(skuName, default),
                 identity,
                 kind,
@@ -2100,28 +1936,15 @@ namespace Azure.ResourceManager.EventGrid.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="description"> Description of the extension topic. </param>
         /// <param name="systemTopic"> System topic resource id which is mapped to the source. </param>
+        /// <param name="name"></param>
         /// <returns> A new <see cref="EventGrid.ExtensionTopicData"/> instance for mocking. </returns>
-        public static ExtensionTopicData ExtensionTopicData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default, string systemTopic = default)
+        public static ExtensionTopicData ExtensionTopicData(string description = default, string systemTopic = default, string name = default)
         {
-            return new ExtensionTopicData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                description is null && systemTopic is null ? default : new ExtensionTopicProperties(description, systemTopic, default),
-                default);
+            return new ExtensionTopicData(description is null && systemTopic is null ? default : new ExtensionTopicProperties(description, systemTopic, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="description"> Description for the Topic Space resource. </param>
         /// <param name="topicTemplates">
         /// The topic filters in the topic space.
@@ -2131,45 +1954,31 @@ namespace Azure.ResourceManager.EventGrid.Models
         /// "devices/${principal.name}/${principal.attributes.keyName}" ].
         /// </param>
         /// <param name="provisioningState"> Provisioning state of the TopicSpace resource. </param>
+        /// <param name="name"> Name of the Topic space. </param>
         /// <returns> A new <see cref="EventGrid.TopicSpaceData"/> instance for mocking. </returns>
-        public static TopicSpaceData TopicSpaceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default, IEnumerable<string> topicTemplates = default, TopicSpaceProvisioningState? provisioningState = default)
+        public static TopicSpaceData TopicSpaceData(string description = default, IEnumerable<string> topicTemplates = default, TopicSpaceProvisioningState? provisioningState = default, string name = default)
         {
-            return new TopicSpaceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                description is null && topicTemplates is null && provisioningState is null ? default : new TopicSpaceProperties(description, (topicTemplates ?? new ChangeTrackingList<string>()).ToList(), provisioningState, default),
-                default);
+            return new TopicSpaceData(description is null && topicTemplates is null && provisioningState is null ? default : new TopicSpaceProperties(description, (topicTemplates ?? new ChangeTrackingList<string>()).ToList(), provisioningState, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="partnerRegistrationImmutableId"> ImmutableId of the corresponding partner registration. </param>
         /// <param name="organizationName"> Official name of the Partner. </param>
         /// <param name="partnerDisplayName"> Display name of the verified partner. </param>
         /// <param name="partnerTopicDetails"> Details of the partner topic scenario. </param>
         /// <param name="partnerDestinationDetails"> Details of the partner destination scenario. </param>
         /// <param name="provisioningState"> Provisioning state of the verified partner. </param>
+        /// <param name="name"> Name of the verified partner. </param>
         /// <returns> A new <see cref="EventGrid.VerifiedPartnerData"/> instance for mocking. </returns>
-        public static VerifiedPartnerData VerifiedPartnerData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, Guid? partnerRegistrationImmutableId = default, string organizationName = default, string partnerDisplayName = default, PartnerDetails partnerTopicDetails = default, PartnerDetails partnerDestinationDetails = default, VerifiedPartnerProvisioningState? provisioningState = default)
+        public static VerifiedPartnerData VerifiedPartnerData(Guid? partnerRegistrationImmutableId = default, string organizationName = default, string partnerDisplayName = default, PartnerDetails partnerTopicDetails = default, PartnerDetails partnerDestinationDetails = default, VerifiedPartnerProvisioningState? provisioningState = default, string name = default)
         {
-            return new VerifiedPartnerData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                partnerRegistrationImmutableId is null && organizationName is null && partnerDisplayName is null && partnerTopicDetails is null && partnerDestinationDetails is null && provisioningState is null ? default : new VerifiedPartnerProperties(
-                    partnerRegistrationImmutableId,
-                    organizationName,
-                    partnerDisplayName,
-                    partnerTopicDetails,
-                    partnerDestinationDetails,
-                    provisioningState,
-                    default),
-                default);
+            return new VerifiedPartnerData(partnerRegistrationImmutableId is null && organizationName is null && partnerDisplayName is null && partnerTopicDetails is null && partnerDestinationDetails is null && provisioningState is null ? default : new VerifiedPartnerProperties(
+                partnerRegistrationImmutableId,
+                organizationName,
+                partnerDisplayName,
+                partnerTopicDetails,
+                partnerDestinationDetails,
+                provisioningState,
+                default), name, default);
         }
 
         /// <summary> Information about the partner. </summary>
@@ -2182,33 +1991,24 @@ namespace Azure.ResourceManager.EventGrid.Models
             return new PartnerDetails(description, longDescription, setupUri, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> Provisioning state of the event subscription. </param>
         /// <param name="deliveryConfiguration"> Information about the delivery configuration of the event subscription. </param>
         /// <param name="eventDeliverySchema"> The event delivery schema for the event subscription. </param>
         /// <param name="filtersConfiguration"> Information about the filter for the event subscription. </param>
         /// <param name="expireOn"> Expiration time of the event subscription. </param>
         /// <param name="tags"> Tags relating to Event Subscription resource. </param>
+        /// <param name="name"> Name of the event subscription to be found. </param>
         /// <returns> A new <see cref="EventGrid.NamespaceTopicEventSubscriptionData"/> instance for mocking. </returns>
-        public static NamespaceTopicEventSubscriptionData NamespaceTopicEventSubscriptionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SubscriptionProvisioningState? provisioningState = default, DeliveryConfiguration deliveryConfiguration = default, DeliverySchema? eventDeliverySchema = default, FiltersConfiguration filtersConfiguration = default, DateTimeOffset? expireOn = default, IDictionary<string, string> tags = default)
+        public static NamespaceTopicEventSubscriptionData NamespaceTopicEventSubscriptionData(SubscriptionProvisioningState? provisioningState = default, DeliveryConfiguration deliveryConfiguration = default, DeliverySchema? eventDeliverySchema = default, FiltersConfiguration filtersConfiguration = default, DateTimeOffset? expireOn = default, IDictionary<string, string> tags = default, string name = default)
         {
-            return new NamespaceTopicEventSubscriptionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && deliveryConfiguration is null && eventDeliverySchema is null && filtersConfiguration is null && expireOn is null && tags is null ? default : new SubscriptionProperties(
-                    provisioningState,
-                    deliveryConfiguration,
-                    eventDeliverySchema,
-                    filtersConfiguration,
-                    expireOn,
-                    tags ?? new ChangeTrackingDictionary<string, string>(),
-                    default),
-                default);
+            return new NamespaceTopicEventSubscriptionData(provisioningState is null && deliveryConfiguration is null && eventDeliverySchema is null && filtersConfiguration is null && expireOn is null && tags is null ? default : new SubscriptionProperties(
+                provisioningState,
+                deliveryConfiguration,
+                eventDeliverySchema,
+                filtersConfiguration,
+                expireOn,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                default), name, default);
         }
 
         /// <summary> Properties of the delivery configuration information of the event subscription. </summary>
@@ -2510,10 +2310,6 @@ namespace Azure.ResourceManager.EventGrid.Models
             return new SubscriptionFullUri(endpointUri, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provider"> Namespace of the provider of the topic type. </param>
         /// <param name="displayName"> Display Name for the topic type. </param>
         /// <param name="description"> Description of the topic type. </param>
@@ -2524,27 +2320,22 @@ namespace Azure.ResourceManager.EventGrid.Models
         /// <param name="supportedScopesForSource"> Supported source scopes. </param>
         /// <param name="areRegionalAndGlobalSourcesSupported"> Flag to indicate that a topic type can support both regional or global system topics. </param>
         /// <param name="additionalEnforcedPermissions"> Permissions which are enforced for creating and updating system topics of this this topic type. </param>
+        /// <param name="name"> Name of the topic type. </param>
         /// <returns> A new <see cref="EventGrid.TopicTypeData"/> instance for mocking. </returns>
-        public static TopicTypeData TopicTypeData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string provider = default, string displayName = default, string description = default, EventGridResourceRegionType? resourceRegionType = default, TopicTypeProvisioningState? provisioningState = default, IEnumerable<string> supportedLocations = default, string sourceResourceFormat = default, IEnumerable<TopicTypeSourceScope> supportedScopesForSource = default, bool? areRegionalAndGlobalSourcesSupported = default, IEnumerable<TopicTypeAdditionalEnforcedPermission> additionalEnforcedPermissions = default)
+        public static TopicTypeData TopicTypeData(string provider = default, string displayName = default, string description = default, EventGridResourceRegionType? resourceRegionType = default, TopicTypeProvisioningState? provisioningState = default, IEnumerable<string> supportedLocations = default, string sourceResourceFormat = default, IEnumerable<TopicTypeSourceScope> supportedScopesForSource = default, bool? areRegionalAndGlobalSourcesSupported = default, IEnumerable<TopicTypeAdditionalEnforcedPermission> additionalEnforcedPermissions = default, string name = default)
         {
-            return new TopicTypeData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provider is null && displayName is null && description is null && resourceRegionType is null && provisioningState is null && supportedLocations is null && sourceResourceFormat is null && supportedScopesForSource is null && areRegionalAndGlobalSourcesSupported is null && additionalEnforcedPermissions is null ? default : new TopicTypeProperties(
-                    provider,
-                    displayName,
-                    description,
-                    resourceRegionType,
-                    provisioningState,
-                    (supportedLocations ?? new ChangeTrackingList<string>()).ToList(),
-                    sourceResourceFormat,
-                    (supportedScopesForSource ?? new ChangeTrackingList<TopicTypeSourceScope>()).ToList(),
-                    areRegionalAndGlobalSourcesSupported,
-                    (additionalEnforcedPermissions ?? new ChangeTrackingList<TopicTypeAdditionalEnforcedPermission>()).ToList(),
-                    default),
-                default);
+            return new TopicTypeData(provider is null && displayName is null && description is null && resourceRegionType is null && provisioningState is null && supportedLocations is null && sourceResourceFormat is null && supportedScopesForSource is null && areRegionalAndGlobalSourcesSupported is null && additionalEnforcedPermissions is null ? default : new TopicTypeProperties(
+                provider,
+                displayName,
+                description,
+                resourceRegionType,
+                provisioningState,
+                (supportedLocations ?? new ChangeTrackingList<string>()).ToList(),
+                sourceResourceFormat,
+                (supportedScopesForSource ?? new ChangeTrackingList<TopicTypeSourceScope>()).ToList(),
+                areRegionalAndGlobalSourcesSupported,
+                (additionalEnforcedPermissions ?? new ChangeTrackingList<TopicTypeAdditionalEnforcedPermission>()).ToList(),
+                default), name, default);
         }
 
         /// <summary> The TopicTypeAdditionalEnforcedPermission. </summary>
@@ -2556,11 +2347,34 @@ namespace Azure.ResourceManager.EventGrid.Models
             return new TopicTypeAdditionalEnforcedPermission(permissionName, isDataAction, default);
         }
 
+        /// <summary> The CA Certificate resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the CA certificate. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="description"> Description for the CA Certificate resource. </param>
+        /// <param name="encodedCertificate"> Base64 encoded PEM (Privacy Enhanced Mail) format certificate data. </param>
+        /// <param name="issueTimeInUtc"> Certificate issue time in UTC. This is a read-only field. </param>
+        /// <param name="expiryTimeInUtc"> Certificate expiry time in UTC. This is a read-only field. </param>
+        /// <param name="provisioningState"> Provisioning state of the CA Certificate resource. </param>
+        /// <returns> A new <see cref="EventGrid.CaCertificateData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CaCertificateData CaCertificateData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string description, string encodedCertificate, DateTimeOffset? issueTimeInUtc, DateTimeOffset? expiryTimeInUtc, CaCertificateProvisioningState? provisioningState)
+        {
+            return new CaCertificateData(description is null && encodedCertificate is null && issueTimeInUtc is null && expiryTimeInUtc is null && provisioningState is null ? default : new CaCertificateProperties(
+                description,
+                encodedCertificate,
+                issueTimeInUtc,
+                expiryTimeInUtc,
+                provisioningState,
+                default), name, default);
+        }
+
         /// <summary> Channel info. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the channel. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="channelType"> The type of the event channel which represents the direction flow of events. </param>
         /// <param name="partnerTopicInfo"> This property should be populated when channelType is PartnerTopic and represents information about the partner topic resource corresponding to the channel. </param>
         /// <param name="messageForActivation"> Context or helpful message that can be used during the approval process by the subscriber. </param>
@@ -2574,28 +2388,69 @@ namespace Azure.ResourceManager.EventGrid.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static PartnerNamespaceChannelData PartnerNamespaceChannelData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, PartnerNamespaceChannelType? channelType, PartnerTopicInfo partnerTopicInfo, string messageForActivation, PartnerNamespaceChannelProvisioningState? provisioningState, PartnerTopicReadinessState? readinessState, DateTimeOffset? expireOnIfNotActivated)
         {
-            return new PartnerNamespaceChannelData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                channelType is null && partnerTopicInfo is null && messageForActivation is null && provisioningState is null && readinessState is null && expireOnIfNotActivated is null ? default : new ChannelProperties(
-                    channelType,
-                    partnerTopicInfo,
-                    default,
-                    messageForActivation,
-                    provisioningState,
-                    readinessState,
-                    expireOnIfNotActivated,
-                    default),
-                default);
+            return new PartnerNamespaceChannelData(channelType is null && partnerTopicInfo is null && messageForActivation is null && provisioningState is null && readinessState is null && expireOnIfNotActivated is null ? default : new ChannelProperties(
+                channelType,
+                partnerTopicInfo,
+                default,
+                messageForActivation,
+                provisioningState,
+                readinessState,
+                expireOnIfNotActivated,
+                default), name, default);
+        }
+
+        /// <summary> The Client group resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the client group. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="description"> Description for the Client Group resource. </param>
+        /// <param name="query">
+        /// The grouping query for the clients.
+        /// Example : attributes.keyName IN ['a', 'b', 'c'].
+        /// </param>
+        /// <param name="provisioningState"> Provisioning state of the ClientGroup resource. </param>
+        /// <returns> A new <see cref="EventGrid.EventGridNamespaceClientGroupData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static EventGridNamespaceClientGroupData EventGridNamespaceClientGroupData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string description, string query, ClientGroupProvisioningState? provisioningState)
+        {
+            return new EventGridNamespaceClientGroupData(description is null && query is null && provisioningState is null ? default : new ClientGroupProperties(description, query, provisioningState, default), name, default);
+        }
+
+        /// <summary> The Client resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the client. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="description"> Description for the Client resource. </param>
+        /// <param name="authenticationName"> The name presented by the client for authentication. The default value is the name of the resource. </param>
+        /// <param name="clientCertificateAuthentication"> The client certificate authentication information. </param>
+        /// <param name="state"> Indicates if the client is enabled or not. Default value is Enabled. </param>
+        /// <param name="attributes">
+        /// Attributes for the client. Supported values are int, bool, string, string[].
+        /// Example:
+        /// "attributes": { "room": "345", "floor": 12, "deviceTypes": ["Fan", "Light"] }
+        /// </param>
+        /// <param name="provisioningState"> Provisioning state of the Client resource. </param>
+        /// <returns> A new <see cref="EventGrid.EventGridNamespaceClientData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static EventGridNamespaceClientData EventGridNamespaceClientData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string description, string authenticationName, ClientCertificateAuthentication clientCertificateAuthentication, EventGridNamespaceClientState? state, IDictionary<string, BinaryData> attributes, EventGridNamespaceClientProvisioningState? provisioningState)
+        {
+            return new EventGridNamespaceClientData(description is null && authenticationName is null && clientCertificateAuthentication is null && state is null && attributes is null && provisioningState is null ? default : new ClientProperties(
+                description,
+                authenticationName,
+                clientCertificateAuthentication,
+                state,
+                attributes ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                provisioningState,
+                default), name, default);
         }
 
         /// <summary> EventGrid Domain. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the domain. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="identity"> Identity information for the Event Grid Domain resource. </param>
@@ -2640,10 +2495,6 @@ namespace Azure.ResourceManager.EventGrid.Models
         public static EventGridDomainData EventGridDomainData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ManagedServiceIdentity identity, IEnumerable<EventGridPrivateEndpointConnectionData> privateEndpointConnections, EventGridDomainProvisioningState? provisioningState, TlsVersion? minimumTlsVersionAllowed, Uri endpoint, EventGridInputSchema? inputSchema, PartnerTopicEventTypeInfo eventTypeInfo, EventGridInputSchemaMapping inputSchemaMapping, string metricResourceId, EventGridPublicNetworkAccess? publicNetworkAccess, IEnumerable<EventGridInboundIPRule> inboundIPRules, bool? isLocalAuthDisabled, bool? autoCreateTopicWithFirstSubscription, bool? autoDeleteTopicWithLastSubscription, DataResidencyBoundary? dataResidencyBoundary)
         {
             return new EventGridDomainData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 privateEndpointConnections is null && provisioningState is null && minimumTlsVersionAllowed is null && endpoint is null && inputSchema is null && eventTypeInfo is null && inputSchemaMapping is null && metricResourceId is null && publicNetworkAccess is null && inboundIPRules is null && isLocalAuthDisabled is null && autoCreateTopicWithFirstSubscription is null && autoDeleteTopicWithLastSubscription is null && dataResidencyBoundary is null ? default : new DomainProperties(
@@ -2662,16 +2513,17 @@ namespace Azure.ResourceManager.EventGrid.Models
                     autoDeleteTopicWithLastSubscription,
                     dataResidencyBoundary,
                     default),
+                name,
                 default,
                 identity,
                 default);
         }
 
         /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the private endpoint connection connection. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="privateEndpointId"> The ARM identifier for Private Endpoint. </param>
         /// <param name="groupIds"> GroupIds from the private link service resource. </param>
         /// <param name="connectionState"> Details about the state of the connection. </param>
@@ -2680,20 +2532,27 @@ namespace Azure.ResourceManager.EventGrid.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static EventGridPrivateEndpointConnectionData EventGridPrivateEndpointConnectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ResourceIdentifier privateEndpointId, IEnumerable<string> groupIds, EventGridPrivateEndpointConnectionState connectionState, EventGridResourceProvisioningState? provisioningState)
         {
-            return new EventGridPrivateEndpointConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                privateEndpointId is null && groupIds is null && connectionState is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), (groupIds ?? new ChangeTrackingList<string>()).ToList(), connectionState, provisioningState, default),
-                default);
+            return new EventGridPrivateEndpointConnectionData(privateEndpointId is null && groupIds is null && connectionState is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), (groupIds ?? new ChangeTrackingList<string>()).ToList(), connectionState, provisioningState, default), name, default);
+        }
+
+        /// <summary> Domain Topic. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the topic. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="provisioningState"> Provisioning state of the domain topic. </param>
+        /// <returns> A new <see cref="EventGrid.DomainTopicData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DomainTopicData DomainTopicData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DomainTopicProvisioningState? provisioningState)
+        {
+            return new DomainTopicData(provisioningState is null ? default : new DomainTopicProperties(provisioningState, default), name, default);
         }
 
         /// <summary> Event Subscription. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the event subscription to be found. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="provisioningState"> Provisioning state of the event subscription. </param>
         /// <param name="deliveryConfiguration"> Information about the delivery configuration of the event subscription. </param>
         /// <param name="eventDeliverySchema"> The event delivery schema for the event subscription. </param>
@@ -2703,27 +2562,68 @@ namespace Azure.ResourceManager.EventGrid.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static NamespaceTopicEventSubscriptionData NamespaceTopicEventSubscriptionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SubscriptionProvisioningState? provisioningState, DeliveryConfiguration deliveryConfiguration, DeliverySchema? eventDeliverySchema, FiltersConfiguration filtersConfiguration, DateTimeOffset? expireOn)
         {
-            return new NamespaceTopicEventSubscriptionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && deliveryConfiguration is null && eventDeliverySchema is null && filtersConfiguration is null ? default : new SubscriptionProperties(
-                    provisioningState,
-                    deliveryConfiguration,
-                    eventDeliverySchema,
-                    filtersConfiguration,
-                    default,
-                    default,
-                    default),
-                default);
+            return new NamespaceTopicEventSubscriptionData(provisioningState is null && deliveryConfiguration is null && eventDeliverySchema is null && filtersConfiguration is null ? default : new SubscriptionProperties(
+                provisioningState,
+                deliveryConfiguration,
+                eventDeliverySchema,
+                filtersConfiguration,
+                default,
+                default,
+                default), name, default);
+        }
+
+        /// <summary> Event Subscription. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the event subscription to be found. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="topic"> Name of the topic of the event subscription. </param>
+        /// <param name="provisioningState"> Provisioning state of the event subscription. </param>
+        /// <param name="destination">
+        /// Information about the destination where events have to be delivered for the event subscription.
+        /// Uses Azure Event Grid's identity to acquire the authentication tokens being used during delivery / dead-lettering.
+        /// </param>
+        /// <param name="deliveryWithResourceIdentity">
+        /// Information about the destination where events have to be delivered for the event subscription.
+        /// Uses the managed identity setup on the parent resource (namely, topic or domain) to acquire the authentication tokens being used during delivery / dead-lettering.
+        /// </param>
+        /// <param name="filter"> Information about the filter for the event subscription. </param>
+        /// <param name="labels"> List of user defined labels. </param>
+        /// <param name="expireOn"></param>
+        /// <param name="eventDeliverySchema"> The event delivery schema for the event subscription. </param>
+        /// <param name="retryPolicy"> The retry policy for events. This can be used to configure maximum number of delivery attempts and time to live for events. </param>
+        /// <param name="deadLetterDestination">
+        /// The dead letter destination of the event subscription. Any event that cannot be delivered to its' destination is sent to the dead letter destination.
+        /// Uses Azure Event Grid's identity to acquire the authentication tokens being used during delivery / dead-lettering.
+        /// </param>
+        /// <param name="deadLetterWithResourceIdentity">
+        /// The dead letter destination of the event subscription. Any event that cannot be delivered to its' destination is sent to the dead letter destination.
+        /// Uses the managed identity setup on the parent resource (namely, topic or domain) to acquire the authentication tokens being used during delivery / dead-lettering.
+        /// </param>
+        /// <returns> A new <see cref="EventGrid.EventGridSubscriptionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static EventGridSubscriptionData EventGridSubscriptionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string topic, EventSubscriptionProvisioningState? provisioningState, EventSubscriptionDestination destination, DeliveryWithResourceIdentity deliveryWithResourceIdentity, EventSubscriptionFilter filter, IEnumerable<string> labels, DateTimeOffset? expireOn, EventDeliverySchema? eventDeliverySchema, EventSubscriptionRetryPolicy retryPolicy, DeadLetterDestination deadLetterDestination, DeadLetterWithResourceIdentity deadLetterWithResourceIdentity)
+        {
+            return new EventGridSubscriptionData(topic is null && provisioningState is null && destination is null && deliveryWithResourceIdentity is null && filter is null && labels is null && eventDeliverySchema is null && retryPolicy is null && deadLetterDestination is null && deadLetterWithResourceIdentity is null ? default : new EventSubscriptionProperties(
+                topic,
+                provisioningState,
+                destination,
+                deliveryWithResourceIdentity,
+                filter,
+                (labels ?? new ChangeTrackingList<string>()).ToList(),
+                default,
+                eventDeliverySchema,
+                retryPolicy,
+                deadLetterDestination,
+                deadLetterWithResourceIdentity,
+                default), name, default);
         }
 
         /// <summary> Namespace resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the namespace. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="sku"> Represents available Sku pricing tiers. </param>
@@ -2750,10 +2650,6 @@ namespace Azure.ResourceManager.EventGrid.Models
         public static EventGridNamespaceData EventGridNamespaceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, NamespaceSku sku, ManagedServiceIdentity identity, IEnumerable<EventGridPrivateEndpointConnectionData> privateEndpointConnections, NamespaceProvisioningState? provisioningState, TopicsConfiguration topicsConfiguration, TopicSpacesConfiguration topicSpacesConfiguration, bool? isZoneRedundant, EventGridPublicNetworkAccess? publicNetworkAccess, IEnumerable<EventGridInboundIPRule> inboundIPRules, TlsVersion? minimumTlsVersionAllowed)
         {
             return new EventGridNamespaceData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 privateEndpointConnections is null && provisioningState is null && topicsConfiguration is null && topicSpacesConfiguration is null && isZoneRedundant is null && publicNetworkAccess is null && inboundIPRules is null && minimumTlsVersionAllowed is null ? default : new NamespaceProperties(
@@ -2766,6 +2662,7 @@ namespace Azure.ResourceManager.EventGrid.Models
                     (inboundIPRules ?? new ChangeTrackingList<EventGridInboundIPRule>()).ToList(),
                     minimumTlsVersionAllowed,
                     default),
+                name,
                 sku,
                 identity,
                 default);
@@ -2807,11 +2704,30 @@ namespace Azure.ResourceManager.EventGrid.Models
                 default);
         }
 
+        /// <summary> Namespace topic details. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the namespace topic. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="provisioningState"> Provisioning state of the namespace topic. </param>
+        /// <param name="publisherType"> Publisher type of the namespace topic. </param>
+        /// <param name="inputSchema"> This determines the format that is expected for incoming events published to the topic. </param>
+        /// <param name="eventRetentionInDays">
+        /// Event retention for the namespace topic expressed in days. The property default value is 1 day.
+        /// Min event retention duration value is 1 day and max event retention duration value is 1 day.
+        /// </param>
+        /// <returns> A new <see cref="EventGrid.NamespaceTopicData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static NamespaceTopicData NamespaceTopicData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, NamespaceTopicProvisioningState? provisioningState, PublisherType? publisherType, EventInputSchema? inputSchema, int? eventRetentionInDays)
+        {
+            return new NamespaceTopicData(provisioningState is null && publisherType is null && inputSchema is null && eventRetentionInDays is null ? default : new NamespaceTopicProperties(provisioningState, publisherType, inputSchema, eventRetentionInDays, default), name, default);
+        }
+
         /// <summary> EventGrid Topic. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the topic. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="identity"> Identity information for the resource. </param>
@@ -2838,10 +2754,6 @@ namespace Azure.ResourceManager.EventGrid.Models
         public static EventGridTopicData EventGridTopicData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ManagedServiceIdentity identity, IEnumerable<EventGridPrivateEndpointConnectionData> privateEndpointConnections, EventGridTopicProvisioningState? provisioningState, Uri endpoint, PartnerTopicEventTypeInfo eventTypeInfo, TlsVersion? minimumTlsVersionAllowed, EventGridInputSchema? inputSchema, EventGridInputSchemaMapping inputSchemaMapping, string metricResourceId, EventGridPublicNetworkAccess? publicNetworkAccess, IEnumerable<EventGridInboundIPRule> inboundIPRules, bool? isLocalAuthDisabled, DataResidencyBoundary? dataResidencyBoundary)
         {
             return new EventGridTopicData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 privateEndpointConnections is null && provisioningState is null && endpoint is null && eventTypeInfo is null && minimumTlsVersionAllowed is null && inputSchema is null && inputSchemaMapping is null && metricResourceId is null && publicNetworkAccess is null && inboundIPRules is null && isLocalAuthDisabled is null && dataResidencyBoundary is null ? default : new TopicProperties(
@@ -2860,6 +2772,7 @@ namespace Azure.ResourceManager.EventGrid.Models
                     default,
                     default,
                     default),
+                name,
                 default,
                 identity,
                 default,
@@ -2867,11 +2780,88 @@ namespace Azure.ResourceManager.EventGrid.Models
                 default);
         }
 
+        /// <summary> Partner configuration information. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="partnerAuthorization"> The details of authorized partners. </param>
+        /// <param name="provisioningState"> Provisioning state of the partner configuration. </param>
+        /// <returns> A new <see cref="EventGrid.PartnerConfigurationData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static PartnerConfigurationData PartnerConfigurationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, PartnerAuthorization partnerAuthorization, PartnerConfigurationProvisioningState? provisioningState)
+        {
+            return new PartnerConfigurationData(tags ?? new ChangeTrackingDictionary<string, string>(), location, partnerAuthorization is null && provisioningState is null ? default : new PartnerConfigurationProperties(partnerAuthorization, provisioningState, default), name, default);
+        }
+
+        /// <summary> EventGrid Partner Namespace. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the partner namespace. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="privateEndpointConnections"> List of private endpoint connections. </param>
+        /// <param name="provisioningState"> Provisioning state of the partner namespace. </param>
+        /// <param name="partnerRegistrationFullyQualifiedId">
+        /// The fully qualified ARM Id of the partner registration that should be associated with this partner namespace. This takes the following format:
+        /// /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventGrid/partnerRegistrations/{partnerRegistrationName}.
+        /// </param>
+        /// <param name="minimumTlsVersionAllowed"> Minimum TLS version of the publisher allowed to publish to this partner namespace. </param>
+        /// <param name="endpoint"> Endpoint for the partner namespace. </param>
+        /// <param name="publicNetworkAccess">
+        /// This determines if traffic is allowed over public network. By default it is enabled.
+        /// You can further restrict to specific IPs by configuring &lt;seealso cref="P:Microsoft.Azure.Events.ResourceProvider.Common.Contracts.PartnerNamespaceProperties.InboundIpRules" /&gt;
+        /// </param>
+        /// <param name="inboundIPRules"> This can be used to restrict traffic from specific IPs instead of all IPs. Note: These are considered only if PublicNetworkAccess is enabled. </param>
+        /// <param name="isLocalAuthDisabled"> This boolean is used to enable or disable local auth. Default value is false. When the property is set to true, only Microsoft Entra ID token will be used to authenticate if user is allowed to publish to the partner namespace. </param>
+        /// <param name="partnerTopicRoutingMode">
+        /// This determines if events published to this partner namespace should use the source attribute in the event payload
+        /// or use the channel name in the header when matching to the partner topic. If none is specified, source attribute routing will be used to match the partner topic.
+        /// </param>
+        /// <returns> A new <see cref="EventGrid.PartnerNamespaceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static PartnerNamespaceData PartnerNamespaceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, IEnumerable<EventGridPrivateEndpointConnectionData> privateEndpointConnections, PartnerNamespaceProvisioningState? provisioningState, ResourceIdentifier partnerRegistrationFullyQualifiedId, TlsVersion? minimumTlsVersionAllowed, Uri endpoint, EventGridPublicNetworkAccess? publicNetworkAccess, IEnumerable<EventGridInboundIPRule> inboundIPRules, bool? isLocalAuthDisabled, PartnerTopicRoutingMode? partnerTopicRoutingMode)
+        {
+            return new PartnerNamespaceData(tags ?? new ChangeTrackingDictionary<string, string>(), location, privateEndpointConnections is null && provisioningState is null && partnerRegistrationFullyQualifiedId is null && minimumTlsVersionAllowed is null && endpoint is null && publicNetworkAccess is null && inboundIPRules is null && isLocalAuthDisabled is null && partnerTopicRoutingMode is null ? default : new PartnerNamespaceProperties(
+                (privateEndpointConnections ?? new ChangeTrackingList<EventGridPrivateEndpointConnectionData>()).ToList(),
+                provisioningState,
+                partnerRegistrationFullyQualifiedId,
+                minimumTlsVersionAllowed,
+                endpoint,
+                publicNetworkAccess,
+                (inboundIPRules ?? new ChangeTrackingList<EventGridInboundIPRule>()).ToList(),
+                isLocalAuthDisabled,
+                partnerTopicRoutingMode,
+                default), name, default);
+        }
+
+        /// <summary> Information about a partner registration. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the partner registration. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="provisioningState"> Provisioning state of the partner registration. </param>
+        /// <param name="partnerRegistrationImmutableId">
+        /// The immutableId of the corresponding partner registration.
+        /// Note: This property is marked for deprecation and is not supported in any future GA API version
+        /// </param>
+        /// <returns> A new <see cref="EventGrid.PartnerRegistrationData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static PartnerRegistrationData PartnerRegistrationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, PartnerRegistrationProvisioningState? provisioningState, Guid? partnerRegistrationImmutableId)
+        {
+            return new PartnerRegistrationData(tags ?? new ChangeTrackingDictionary<string, string>(), location, provisioningState is null && partnerRegistrationImmutableId is null ? default : new PartnerRegistrationProperties(provisioningState, partnerRegistrationImmutableId, default), name, default);
+        }
+
         /// <summary> Event Grid Partner Topic. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the partner topic. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="identity"> Identity information for the Partner Topic resource. </param>
@@ -2894,10 +2884,6 @@ namespace Azure.ResourceManager.EventGrid.Models
         public static PartnerTopicData PartnerTopicData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ManagedServiceIdentity identity, Guid? partnerRegistrationImmutableId, string source, PartnerTopicEventTypeInfo eventTypeInfo, DateTimeOffset? expireOnIfNotActivated, PartnerTopicProvisioningState? provisioningState, PartnerTopicActivationState? activationState, string partnerTopicFriendlyDescription, string messageForActivation)
         {
             return new PartnerTopicData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 partnerRegistrationImmutableId is null && source is null && eventTypeInfo is null && expireOnIfNotActivated is null && provisioningState is null && activationState is null && partnerTopicFriendlyDescription is null && messageForActivation is null ? default : new PartnerTopicProperties(
@@ -2910,15 +2896,45 @@ namespace Azure.ResourceManager.EventGrid.Models
                     partnerTopicFriendlyDescription,
                     messageForActivation,
                     default),
+                name,
                 identity,
                 default);
         }
 
+        /// <summary> The Permission binding resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the permission binding. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="description"> Description for the Permission Binding resource. </param>
+        /// <param name="topicSpaceName">
+        /// The name of the Topic Space resource that the permission is bound to.
+        /// The Topic space needs to be a resource under the same namespace the permission binding is a part of.
+        /// </param>
+        /// <param name="permission"> The allowed permission. </param>
+        /// <param name="clientGroupName">
+        /// The name of the client group resource that the permission is bound to.
+        /// The client group needs to be a resource under the same namespace the permission binding is a part of.
+        /// </param>
+        /// <param name="provisioningState"> Provisioning state of the PermissionBinding resource. </param>
+        /// <returns> A new <see cref="EventGrid.EventGridNamespacePermissionBindingData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static EventGridNamespacePermissionBindingData EventGridNamespacePermissionBindingData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string description, string topicSpaceName, PermissionType? permission, string clientGroupName, PermissionBindingProvisioningState? provisioningState)
+        {
+            return new EventGridNamespacePermissionBindingData(description is null && topicSpaceName is null && permission is null && clientGroupName is null && provisioningState is null ? default : new PermissionBindingProperties(
+                description,
+                topicSpaceName,
+                permission,
+                clientGroupName,
+                provisioningState,
+                default), name, default);
+        }
+
         /// <summary> EventGrid System Topic. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the system topic. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="identity"> Identity information for the resource. </param>
@@ -2931,10 +2947,6 @@ namespace Azure.ResourceManager.EventGrid.Models
         public static SystemTopicData SystemTopicData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ManagedServiceIdentity identity, EventGridResourceProvisioningState? provisioningState, ResourceIdentifier source, string topicType, Guid? metricResourceId)
         {
             return new SystemTopicData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 provisioningState is null && source is null && topicType is null && metricResourceId is null ? default : new SystemTopicProperties(
@@ -2945,15 +2957,84 @@ namespace Azure.ResourceManager.EventGrid.Models
                     default,
                     default,
                     default),
+                name,
                 identity,
                 default);
         }
 
+        /// <summary> Event grid Extension Topic. This is used for getting Event Grid related metrics for Azure resources. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="description"> Description of the extension topic. </param>
+        /// <param name="systemTopic"> System topic resource id which is mapped to the source. </param>
+        /// <returns> A new <see cref="EventGrid.ExtensionTopicData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ExtensionTopicData ExtensionTopicData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string description, string systemTopic)
+        {
+            return new ExtensionTopicData(description is null && systemTopic is null ? default : new ExtensionTopicProperties(description, systemTopic, default), name, default);
+        }
+
+        /// <summary> The Topic space resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the Topic space. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="description"> Description for the Topic Space resource. </param>
+        /// <param name="topicTemplates">
+        /// The topic filters in the topic space.
+        /// Example: "topicTemplates": [
+        /// "devices/foo/bar",
+        /// "devices/topic1/+",
+        /// "devices/${principal.name}/${principal.attributes.keyName}" ].
+        /// </param>
+        /// <param name="provisioningState"> Provisioning state of the TopicSpace resource. </param>
+        /// <returns> A new <see cref="EventGrid.TopicSpaceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static TopicSpaceData TopicSpaceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string description, IEnumerable<string> topicTemplates, TopicSpaceProvisioningState? provisioningState)
+        {
+            return new TopicSpaceData(description is null && topicTemplates is null && provisioningState is null ? default : new TopicSpaceProperties(description, (topicTemplates ?? new ChangeTrackingList<string>()).ToList(), provisioningState, default), name, default);
+        }
+
+        /// <summary> Properties of a topic type info. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the topic type. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="provider"> Namespace of the provider of the topic type. </param>
+        /// <param name="displayName"> Display Name for the topic type. </param>
+        /// <param name="description"> Description of the topic type. </param>
+        /// <param name="resourceRegionType"> Region type of the resource. </param>
+        /// <param name="provisioningState"> Provisioning state of the topic type. </param>
+        /// <param name="supportedLocations"> List of locations supported by this topic type. </param>
+        /// <param name="sourceResourceFormat"> Source resource format. </param>
+        /// <param name="supportedScopesForSource"> Supported source scopes. </param>
+        /// <param name="areRegionalAndGlobalSourcesSupported"> Flag to indicate that a topic type can support both regional or global system topics. </param>
+        /// <param name="additionalEnforcedPermissions"> Permissions which are enforced for creating and updating system topics of this this topic type. </param>
+        /// <returns> A new <see cref="EventGrid.TopicTypeData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static TopicTypeData TopicTypeData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string provider, string displayName, string description, EventGridResourceRegionType? resourceRegionType, TopicTypeProvisioningState? provisioningState, IEnumerable<string> supportedLocations, string sourceResourceFormat, IEnumerable<TopicTypeSourceScope> supportedScopesForSource, bool? areRegionalAndGlobalSourcesSupported, IEnumerable<TopicTypeAdditionalEnforcedPermission> additionalEnforcedPermissions)
+        {
+            return new TopicTypeData(provider is null && displayName is null && description is null && resourceRegionType is null && provisioningState is null && supportedLocations is null && sourceResourceFormat is null && supportedScopesForSource is null && areRegionalAndGlobalSourcesSupported is null && additionalEnforcedPermissions is null ? default : new TopicTypeProperties(
+                provider,
+                displayName,
+                description,
+                resourceRegionType,
+                provisioningState,
+                (supportedLocations ?? new ChangeTrackingList<string>()).ToList(),
+                sourceResourceFormat,
+                (supportedScopesForSource ?? new ChangeTrackingList<TopicTypeSourceScope>()).ToList(),
+                areRegionalAndGlobalSourcesSupported,
+                (additionalEnforcedPermissions ?? new ChangeTrackingList<TopicTypeAdditionalEnforcedPermission>()).ToList(),
+                default), name, default);
+        }
+
         /// <summary> Verified partner information. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the verified partner. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="partnerRegistrationImmutableId"> ImmutableId of the corresponding partner registration. </param>
         /// <param name="organizationName"> Official name of the Partner. </param>
         /// <param name="partnerDisplayName"> Display name of the verified partner. </param>
@@ -2963,20 +3044,14 @@ namespace Azure.ResourceManager.EventGrid.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static VerifiedPartnerData VerifiedPartnerData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, Guid? partnerRegistrationImmutableId, string organizationName, string partnerDisplayName, PartnerDetails partnerTopicDetails, VerifiedPartnerProvisioningState? provisioningState)
         {
-            return new VerifiedPartnerData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                partnerRegistrationImmutableId is null && organizationName is null && partnerDisplayName is null && partnerTopicDetails is null && provisioningState is null ? default : new VerifiedPartnerProperties(
-                    partnerRegistrationImmutableId,
-                    organizationName,
-                    partnerDisplayName,
-                    partnerTopicDetails,
-                    default,
-                    provisioningState,
-                    default),
-                default);
+            return new VerifiedPartnerData(partnerRegistrationImmutableId is null && organizationName is null && partnerDisplayName is null && partnerTopicDetails is null && provisioningState is null ? default : new VerifiedPartnerProperties(
+                partnerRegistrationImmutableId,
+                organizationName,
+                partnerDisplayName,
+                partnerTopicDetails,
+                default,
+                provisioningState,
+                default), name, default);
         }
     }
 }

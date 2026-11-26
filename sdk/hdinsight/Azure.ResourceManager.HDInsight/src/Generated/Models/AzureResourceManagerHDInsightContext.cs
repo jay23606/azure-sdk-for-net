@@ -99,7 +99,6 @@ namespace Azure.ResourceManager.HDInsight
     [ModelReaderWriterBuildable(typeof(RuntimeScriptActionDetail))]
     [ModelReaderWriterBuildable(typeof(ScriptAction))]
     [ModelReaderWriterBuildable(typeof(ScriptActionExecutionSummary))]
-    [ModelReaderWriterBuildable(typeof(SystemData))]
     [ModelReaderWriterBuildable(typeof(UserAssignedIdentity))]
     public partial class AzureResourceManagerHDInsightContext : ModelReaderWriterContext
     {
