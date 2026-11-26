@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.AppConfiguration;
 using Azure.ResourceManager.Models;
 
@@ -20,25 +19,29 @@ namespace Azure.ResourceManager.AppConfiguration.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="NetworkSecurityPerimeterConfiguration"/>. </summary>
-        internal NetworkSecurityPerimeterConfiguration()
+        /// <param name="name"> The name of the NetworkSecurityPerimeterConfiguration. </param>
+        internal NetworkSecurityPerimeterConfiguration(string name)
         {
+            Name = name;
         }
 
         /// <summary> Initializes a new instance of <see cref="NetworkSecurityPerimeterConfiguration"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Network security configuration properties. </param>
+        /// <param name="name"> The name of the NetworkSecurityPerimeterConfiguration. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal NetworkSecurityPerimeterConfiguration(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, NetworkSecurityPerimeterConfigurationProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal NetworkSecurityPerimeterConfiguration(NetworkSecurityPerimeterConfigurationProperties properties, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Network security configuration properties. </summary>
         [WirePath("properties")]
         public NetworkSecurityPerimeterConfigurationProperties Properties { get; }
+
+        /// <summary> The name of the NetworkSecurityPerimeterConfiguration. </summary>
+        [WirePath("name")]
+        public string Name { get; }
     }
 }

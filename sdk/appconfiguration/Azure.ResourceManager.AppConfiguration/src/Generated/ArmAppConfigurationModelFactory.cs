@@ -85,23 +85,16 @@ namespace Azure.ResourceManager.AppConfiguration.Models
             return new AppConfigurationKeyVaultProperties(keyIdentifier, identityClientId, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="id"> The resource ID. </param>
         /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="type"> The type of the resource. </param>
         /// <param name="provisioningState"> The provisioning status of the private endpoint connection. </param>
         /// <param name="connectionState"> A collection of information about the state of the connection between service consumer and provider. </param>
         /// <param name="privateEndpointId"> The resource Id for private endpoint. </param>
         /// <returns> A new <see cref="Models.AppConfigurationPrivateEndpointConnectionReference"/> instance for mocking. </returns>
-        public static AppConfigurationPrivateEndpointConnectionReference AppConfigurationPrivateEndpointConnectionReference(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AppConfigurationProvisioningState? provisioningState = default, AppConfigurationPrivateLinkServiceConnectionState connectionState = default, ResourceIdentifier privateEndpointId = default)
+        public static AppConfigurationPrivateEndpointConnectionReference AppConfigurationPrivateEndpointConnectionReference(ResourceIdentifier id = default, string name = default, string @type = default, AppConfigurationProvisioningState? provisioningState = default, AppConfigurationPrivateLinkServiceConnectionState connectionState = default, ResourceIdentifier privateEndpointId = default)
         {
-            return new AppConfigurationPrivateEndpointConnectionReference(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && privateEndpointId is null && connectionState is null ? default : new PrivateEndpointConnectionProperties(provisioningState, privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), connectionState, default),
-                default);
+            return new AppConfigurationPrivateEndpointConnectionReference(id, name, @type, provisioningState is null && privateEndpointId is null && connectionState is null ? default : new PrivateEndpointConnectionProperties(provisioningState, privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), connectionState, default), default);
         }
 
         /// <summary> The state of a private link service connection. </summary>
@@ -195,70 +188,43 @@ namespace Azure.ResourceManager.AppConfiguration.Models
             return new AppConfigurationRegenerateKeyContent(id, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="configurationStoreId"> The resource id of the original configuration store. </param>
         /// <param name="location"> The location of the original configuration store. </param>
         /// <param name="deletedOn"> The deleted date. </param>
         /// <param name="scheduledPurgeOn"> The scheduled purged date. </param>
         /// <param name="tags"> Tags of the original configuration store. </param>
         /// <param name="isPurgeProtectionEnabled"> Purge protection status of the original configuration store. </param>
+        /// <param name="name"> The name of the configuration store. </param>
         /// <returns> A new <see cref="AppConfiguration.DeletedAppConfigurationStoreData"/> instance for mocking. </returns>
-        public static DeletedAppConfigurationStoreData DeletedAppConfigurationStoreData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ResourceIdentifier configurationStoreId = default, AzureLocation? location = default, DateTimeOffset? deletedOn = default, DateTimeOffset? scheduledPurgeOn = default, IReadOnlyDictionary<string, string> tags = default, bool? isPurgeProtectionEnabled = default)
+        public static DeletedAppConfigurationStoreData DeletedAppConfigurationStoreData(ResourceIdentifier configurationStoreId = default, AzureLocation? location = default, DateTimeOffset? deletedOn = default, DateTimeOffset? scheduledPurgeOn = default, IReadOnlyDictionary<string, string> tags = default, bool? isPurgeProtectionEnabled = default, string name = default)
         {
-            return new DeletedAppConfigurationStoreData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                configurationStoreId is null && location is null && deletedOn is null && scheduledPurgeOn is null && tags is null && isPurgeProtectionEnabled is null ? default : new DeletedConfigurationStoreProperties(
-                    configurationStoreId,
-                    location,
-                    deletedOn,
-                    scheduledPurgeOn,
-                    tags ?? new ChangeTrackingDictionary<string, string>(),
-                    isPurgeProtectionEnabled,
-                    default),
-                default);
+            return new DeletedAppConfigurationStoreData(configurationStoreId is null && location is null && deletedOn is null && scheduledPurgeOn is null && tags is null && isPurgeProtectionEnabled is null ? default : new DeletedConfigurationStoreProperties(
+                configurationStoreId,
+                location,
+                deletedOn,
+                scheduledPurgeOn,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                isPurgeProtectionEnabled,
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> The provisioning status of the private endpoint connection. </param>
         /// <param name="connectionState"> A collection of information about the state of the connection between service consumer and provider. </param>
         /// <param name="privateEndpointId"> The resource Id for private endpoint. </param>
+        /// <param name="name"> Private endpoint connection name. </param>
         /// <returns> A new <see cref="AppConfiguration.AppConfigurationPrivateEndpointConnectionData"/> instance for mocking. </returns>
-        public static AppConfigurationPrivateEndpointConnectionData AppConfigurationPrivateEndpointConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AppConfigurationProvisioningState? provisioningState = default, AppConfigurationPrivateLinkServiceConnectionState connectionState = default, ResourceIdentifier privateEndpointId = default)
+        public static AppConfigurationPrivateEndpointConnectionData AppConfigurationPrivateEndpointConnectionData(AppConfigurationProvisioningState? provisioningState = default, AppConfigurationPrivateLinkServiceConnectionState connectionState = default, ResourceIdentifier privateEndpointId = default, string name = default)
         {
-            return new AppConfigurationPrivateEndpointConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && privateEndpointId is null && connectionState is null ? default : new PrivateEndpointConnectionProperties(provisioningState, privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), connectionState, default),
-                default);
+            return new AppConfigurationPrivateEndpointConnectionData(provisioningState is null && privateEndpointId is null && connectionState is null ? default : new PrivateEndpointConnectionProperties(provisioningState, privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), connectionState, default), name, default);
         }
 
         /// <summary> Network security perimeter (NSP) configuration resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Network security configuration properties. </param>
+        /// <param name="name"> The name of the NetworkSecurityPerimeterConfiguration. </param>
         /// <returns> A new <see cref="Models.NetworkSecurityPerimeterConfiguration"/> instance for mocking. </returns>
-        public static NetworkSecurityPerimeterConfiguration NetworkSecurityPerimeterConfiguration(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, NetworkSecurityPerimeterConfigurationProperties properties = default)
+        public static NetworkSecurityPerimeterConfiguration NetworkSecurityPerimeterConfiguration(NetworkSecurityPerimeterConfigurationProperties properties = default, string name = default)
         {
-            return new NetworkSecurityPerimeterConfiguration(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new NetworkSecurityPerimeterConfiguration(properties, name, default);
         }
 
         /// <summary> Network security configuration properties. </summary>
@@ -397,29 +363,16 @@ namespace Azure.ResourceManager.AppConfiguration.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="groupId"> The private link resource group id. </param>
         /// <param name="requiredMembers"> The private link resource required member names. </param>
         /// <param name="requiredZoneNames"> The list of required DNS zone names of the private link resource. </param>
+        /// <param name="name"> The name of the private link resource group. </param>
         /// <returns> A new <see cref="AppConfiguration.AppConfigurationPrivateLinkResourceData"/> instance for mocking. </returns>
-        public static AppConfigurationPrivateLinkResourceData AppConfigurationPrivateLinkResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string groupId = default, IEnumerable<string> requiredMembers = default, IEnumerable<string> requiredZoneNames = default)
+        public static AppConfigurationPrivateLinkResourceData AppConfigurationPrivateLinkResourceData(string groupId = default, IEnumerable<string> requiredMembers = default, IEnumerable<string> requiredZoneNames = default, string name = default)
         {
-            return new AppConfigurationPrivateLinkResourceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                groupId is null && requiredMembers is null && requiredZoneNames is null ? default : new AppConfigurationPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default),
-                default);
+            return new AppConfigurationPrivateLinkResourceData(groupId is null && requiredMembers is null && requiredZoneNames is null ? default : new AppConfigurationPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="key">
         /// The primary identifier of a key-value.
         /// The key is used in unison with the label to uniquely identify a key-value.
@@ -440,51 +393,33 @@ namespace Azure.ResourceManager.AppConfiguration.Models
         /// A locked key-value may not be modified until it is unlocked.
         /// </param>
         /// <param name="tags"> A dictionary of tags that can help identify what a key-value may be applicable for. </param>
+        /// <param name="name"> Identifier of key and label combination. Key and label are joined by $ character. Label is optional. </param>
         /// <returns> A new <see cref="AppConfiguration.AppConfigurationKeyValueData"/> instance for mocking. </returns>
-        public static AppConfigurationKeyValueData AppConfigurationKeyValueData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string key = default, string label = default, string value = default, string contentType = default, ETag? eTag = default, DateTimeOffset? lastModifiedOn = default, bool? isLocked = default, IDictionary<string, string> tags = default)
+        public static AppConfigurationKeyValueData AppConfigurationKeyValueData(string key = default, string label = default, string value = default, string contentType = default, ETag? eTag = default, DateTimeOffset? lastModifiedOn = default, bool? isLocked = default, IDictionary<string, string> tags = default, string name = default)
         {
-            return new AppConfigurationKeyValueData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                key is null && label is null && value is null && contentType is null && eTag is null && lastModifiedOn is null && isLocked is null && tags is null ? default : new KeyValueProperties(
-                    key,
-                    label,
-                    value,
-                    contentType,
-                    eTag,
-                    lastModifiedOn,
-                    isLocked,
-                    tags ?? new ChangeTrackingDictionary<string, string>(),
-                    default),
-                default);
+            return new AppConfigurationKeyValueData(key is null && label is null && value is null && contentType is null && eTag is null && lastModifiedOn is null && isLocked is null && tags is null ? default : new KeyValueProperties(
+                key,
+                label,
+                value,
+                contentType,
+                eTag,
+                lastModifiedOn,
+                isLocked,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="endpoint"> The URI of the replica where the replica API will be available. </param>
         /// <param name="provisioningState"> The provisioning state of the replica. </param>
+        /// <param name="name"> The name of the replica. </param>
         /// <param name="location"> The location of the replica. </param>
         /// <returns> A new <see cref="AppConfiguration.AppConfigurationReplicaData"/> instance for mocking. </returns>
-        public static AppConfigurationReplicaData AppConfigurationReplicaData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string endpoint = default, AppConfigurationReplicaProvisioningState? provisioningState = default, AzureLocation? location = default)
+        public static AppConfigurationReplicaData AppConfigurationReplicaData(string endpoint = default, AppConfigurationReplicaProvisioningState? provisioningState = default, string name = default, AzureLocation? location = default)
         {
-            return new AppConfigurationReplicaData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                endpoint is null && provisioningState is null ? default : new ReplicaProperties(endpoint, provisioningState, default),
-                location,
-                default);
+            return new AppConfigurationReplicaData(endpoint is null && provisioningState is null ? default : new ReplicaProperties(endpoint, provisioningState, default), name, location, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> The name of the snapshot. </param>
         /// <param name="provisioningState"> The provisioning state of the snapshot. </param>
         /// <param name="status"> The current status of the snapshot. </param>
         /// <param name="filters"> A list of filters used to filter the key-values included in the snapshot. </param>
@@ -497,27 +432,21 @@ namespace Azure.ResourceManager.AppConfiguration.Models
         /// <param name="tags"> The tags of the snapshot. NOTE: These are data plane tags, not ARM tags. </param>
         /// <param name="eTag"> A value representing the current state of the snapshot. </param>
         /// <returns> A new <see cref="AppConfiguration.AppConfigurationSnapshotData"/> instance for mocking. </returns>
-        public static AppConfigurationSnapshotData AppConfigurationSnapshotData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AppConfigurationProvisioningState? provisioningState = default, AppConfigurationSnapshotStatus? status = default, IEnumerable<SnapshotKeyValueFilter> filters = default, SnapshotCompositionType? compositionType = default, DateTimeOffset? createdOn = default, DateTimeOffset? expireOn = default, long? retentionPeriod = default, long? size = default, long? itemsCount = default, IDictionary<string, string> tags = default, ETag? eTag = default)
+        public static AppConfigurationSnapshotData AppConfigurationSnapshotData(string name = default, AppConfigurationProvisioningState? provisioningState = default, AppConfigurationSnapshotStatus? status = default, IEnumerable<SnapshotKeyValueFilter> filters = default, SnapshotCompositionType? compositionType = default, DateTimeOffset? createdOn = default, DateTimeOffset? expireOn = default, long? retentionPeriod = default, long? size = default, long? itemsCount = default, IDictionary<string, string> tags = default, ETag? eTag = default)
         {
-            return new AppConfigurationSnapshotData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && status is null && filters is null && compositionType is null && createdOn is null && expireOn is null && retentionPeriod is null && size is null && itemsCount is null && tags is null && eTag is null ? default : new SnapshotProperties(
-                    provisioningState,
-                    status,
-                    (filters ?? new ChangeTrackingList<SnapshotKeyValueFilter>()).ToList(),
-                    compositionType,
-                    createdOn,
-                    expireOn,
-                    retentionPeriod,
-                    size,
-                    itemsCount,
-                    tags ?? new ChangeTrackingDictionary<string, string>(),
-                    eTag,
-                    default),
-                default);
+            return new AppConfigurationSnapshotData(name, provisioningState is null && status is null && filters is null && compositionType is null && createdOn is null && expireOn is null && retentionPeriod is null && size is null && itemsCount is null && tags is null && eTag is null ? default : new SnapshotProperties(
+                provisioningState,
+                status,
+                (filters ?? new ChangeTrackingList<SnapshotKeyValueFilter>()).ToList(),
+                compositionType,
+                createdOn,
+                expireOn,
+                retentionPeriod,
+                size,
+                itemsCount,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                eTag,
+                default), default);
         }
 
         /// <summary> Enables filtering of key-values. </summary>
@@ -602,10 +531,10 @@ namespace Azure.ResourceManager.AppConfiguration.Models
         }
 
         /// <summary> A reference to a related private endpoint connection. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="id"> The resource ID. </param>
         /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="provisioningState"> The provisioning status of the private endpoint connection. </param>
         /// <param name="privateEndpointId"> The resource Id for private endpoint. </param>
         /// <param name="connectionState"> A collection of information about the state of the connection between service consumer and provider. </param>
@@ -613,20 +542,14 @@ namespace Azure.ResourceManager.AppConfiguration.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static AppConfigurationPrivateEndpointConnectionReference AppConfigurationPrivateEndpointConnectionReference(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AppConfigurationProvisioningState? provisioningState, ResourceIdentifier privateEndpointId, AppConfigurationPrivateLinkServiceConnectionState connectionState)
         {
-            return new AppConfigurationPrivateEndpointConnectionReference(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && privateEndpointId is null && connectionState is null ? default : new PrivateEndpointConnectionProperties(provisioningState, privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), connectionState, default),
-                default);
+            return new AppConfigurationPrivateEndpointConnectionReference(id, name, default, provisioningState is null && privateEndpointId is null && connectionState is null ? default : new PrivateEndpointConnectionProperties(provisioningState, privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), connectionState, default), default);
         }
 
         /// <summary> A private endpoint connection. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Private endpoint connection name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="provisioningState"> The provisioning status of the private endpoint connection. </param>
         /// <param name="privateEndpointId"> The resource Id for private endpoint. </param>
         /// <param name="connectionState"> A collection of information about the state of the connection between service consumer and provider. </param>
@@ -634,20 +557,95 @@ namespace Azure.ResourceManager.AppConfiguration.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static AppConfigurationPrivateEndpointConnectionData AppConfigurationPrivateEndpointConnectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AppConfigurationProvisioningState? provisioningState, ResourceIdentifier privateEndpointId, AppConfigurationPrivateLinkServiceConnectionState connectionState)
         {
-            return new AppConfigurationPrivateEndpointConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && privateEndpointId is null && connectionState is null ? default : new PrivateEndpointConnectionProperties(provisioningState, privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), connectionState, default),
-                default);
+            return new AppConfigurationPrivateEndpointConnectionData(provisioningState is null && privateEndpointId is null && connectionState is null ? default : new PrivateEndpointConnectionProperties(provisioningState, privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), connectionState, default), name, default);
+        }
+
+        /// <summary> A resource that supports private link capabilities. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the private link resource group. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="groupId"> The private link resource group id. </param>
+        /// <param name="requiredMembers"> The private link resource required member names. </param>
+        /// <param name="requiredZoneNames"> The list of required DNS zone names of the private link resource. </param>
+        /// <returns> A new <see cref="AppConfiguration.AppConfigurationPrivateLinkResourceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AppConfigurationPrivateLinkResourceData AppConfigurationPrivateLinkResourceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string groupId, IEnumerable<string> requiredMembers, IEnumerable<string> requiredZoneNames)
+        {
+            return new AppConfigurationPrivateLinkResourceData(groupId is null && requiredMembers is null && requiredZoneNames is null ? default : new AppConfigurationPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default), name, default);
+        }
+
+        /// <summary> The key-value resource along with all resource properties. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Identifier of key and label combination. Key and label are joined by $ character. Label is optional. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="key">
+        /// The primary identifier of a key-value.
+        /// The key is used in unison with the label to uniquely identify a key-value.
+        /// </param>
+        /// <param name="label">
+        /// A value used to group key-values.
+        /// The label is used in unison with the key to uniquely identify a key-value.
+        /// </param>
+        /// <param name="value"> The value of the key-value. </param>
+        /// <param name="contentType">
+        /// The content type of the key-value's value.
+        /// Providing a proper content-type can enable transformations of values when they are retrieved by applications.
+        /// </param>
+        /// <param name="eTag"> An ETag indicating the state of a key-value within a configuration store. </param>
+        /// <param name="lastModifiedOn"> The last time a modifying operation was performed on the given key-value. </param>
+        /// <param name="isLocked">
+        /// A value indicating whether the key-value is locked.
+        /// A locked key-value may not be modified until it is unlocked.
+        /// </param>
+        /// <param name="tags"> A dictionary of tags that can help identify what a key-value may be applicable for. </param>
+        /// <returns> A new <see cref="AppConfiguration.AppConfigurationKeyValueData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AppConfigurationKeyValueData AppConfigurationKeyValueData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string key, string label, string value, string contentType, ETag? eTag, DateTimeOffset? lastModifiedOn, bool? isLocked, IDictionary<string, string> tags)
+        {
+            return new AppConfigurationKeyValueData(key is null && label is null && value is null && contentType is null && eTag is null && lastModifiedOn is null && isLocked is null && tags is null ? default : new KeyValueProperties(
+                key,
+                label,
+                value,
+                contentType,
+                eTag,
+                lastModifiedOn,
+                isLocked,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                default), name, default);
+        }
+
+        /// <summary> Deleted configuration store information with extended details. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the configuration store. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="configurationStoreId"> The resource id of the original configuration store. </param>
+        /// <param name="location"> The location of the original configuration store. </param>
+        /// <param name="deletedOn"> The deleted date. </param>
+        /// <param name="scheduledPurgeOn"> The scheduled purged date. </param>
+        /// <param name="tags"> Tags of the original configuration store. </param>
+        /// <param name="isPurgeProtectionEnabled"> Purge protection status of the original configuration store. </param>
+        /// <returns> A new <see cref="AppConfiguration.DeletedAppConfigurationStoreData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DeletedAppConfigurationStoreData DeletedAppConfigurationStoreData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ResourceIdentifier configurationStoreId, AzureLocation? location, DateTimeOffset? deletedOn, DateTimeOffset? scheduledPurgeOn, IReadOnlyDictionary<string, string> tags, bool? isPurgeProtectionEnabled)
+        {
+            return new DeletedAppConfigurationStoreData(configurationStoreId is null && location is null && deletedOn is null && scheduledPurgeOn is null && tags is null && isPurgeProtectionEnabled is null ? default : new DeletedConfigurationStoreProperties(
+                configurationStoreId,
+                location,
+                deletedOn,
+                scheduledPurgeOn,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                isPurgeProtectionEnabled,
+                default), name, default);
         }
 
         /// <summary> The replica resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the replica. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="location"> The location of the replica. </param>
         /// <param name="endpoint"> The URI of the replica where the replica API will be available. </param>
         /// <param name="provisioningState"> The provisioning state of the replica. </param>
@@ -655,21 +653,14 @@ namespace Azure.ResourceManager.AppConfiguration.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static AppConfigurationReplicaData AppConfigurationReplicaData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AzureLocation? location, string endpoint, AppConfigurationReplicaProvisioningState? provisioningState)
         {
-            return new AppConfigurationReplicaData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                endpoint is null && provisioningState is null ? default : new ReplicaProperties(endpoint, provisioningState, default),
-                location,
-                default);
+            return new AppConfigurationReplicaData(endpoint is null && provisioningState is null ? default : new ReplicaProperties(endpoint, provisioningState, default), name, location, default);
         }
 
         /// <summary> The snapshot resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the snapshot. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="snapshotType"></param>
         /// <param name="provisioningState"> The provisioning state of the snapshot. </param>
         /// <param name="status"> The current status of the snapshot. </param>
@@ -686,25 +677,19 @@ namespace Azure.ResourceManager.AppConfiguration.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static AppConfigurationSnapshotData AppConfigurationSnapshotData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string snapshotType, AppConfigurationProvisioningState? provisioningState, AppConfigurationSnapshotStatus? status, IEnumerable<SnapshotKeyValueFilter> filters, SnapshotCompositionType? compositionType, DateTimeOffset? createdOn, DateTimeOffset? expireOn, long? retentionPeriod, long? size, long? itemsCount, IDictionary<string, string> tags, ETag? eTag)
         {
-            return new AppConfigurationSnapshotData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && status is null && filters is null && compositionType is null && createdOn is null && retentionPeriod is null && size is null && itemsCount is null && tags is null && eTag is null ? default : new SnapshotProperties(
-                    provisioningState,
-                    status,
-                    (filters ?? new ChangeTrackingList<SnapshotKeyValueFilter>()).ToList(),
-                    compositionType,
-                    createdOn,
-                    default,
-                    retentionPeriod,
-                    size,
-                    itemsCount,
-                    tags ?? new ChangeTrackingDictionary<string, string>(),
-                    eTag,
-                    default),
-                default);
+            return new AppConfigurationSnapshotData(name, provisioningState is null && status is null && filters is null && compositionType is null && createdOn is null && retentionPeriod is null && size is null && itemsCount is null && tags is null && eTag is null ? default : new SnapshotProperties(
+                provisioningState,
+                status,
+                (filters ?? new ChangeTrackingList<SnapshotKeyValueFilter>()).ToList(),
+                compositionType,
+                createdOn,
+                default,
+                retentionPeriod,
+                size,
+                itemsCount,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                eTag,
+                default), default);
         }
 
         /// <summary> The configuration store along with all resource properties. The Configuration Store will have all information to begin utilizing it. </summary>

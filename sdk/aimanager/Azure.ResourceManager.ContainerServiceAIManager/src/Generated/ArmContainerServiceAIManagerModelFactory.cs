@@ -89,23 +89,13 @@ namespace Azure.ResourceManager.ContainerServiceAIManager.Models
         }
 
         /// <summary> The AI Manager namespace resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the AI Manager namespace resource. </param>
         /// <param name="eTag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
         /// <returns> A new <see cref="ContainerServiceAIManager.AIManagerNamespaceData"/> instance for mocking. </returns>
-        public static AIManagerNamespaceData AIManagerNamespaceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AIManagerNamespaceProperties properties = default, ETag? eTag = default)
+        public static AIManagerNamespaceData AIManagerNamespaceData(AIManagerNamespaceProperties properties = default, string name = default, ETag? eTag = default)
         {
-            return new AIManagerNamespaceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                eTag,
-                default);
+            return new AIManagerNamespaceData(properties, name, eTag, default);
         }
 
         /// <summary> AI Manager namespace properties. </summary>
@@ -133,21 +123,12 @@ namespace Azure.ResourceManager.ContainerServiceAIManager.Models
         }
 
         /// <summary> An AI model exposed by Microsoft.ContainerService. Read-only, globally-shared catalog entry that is platform-maintained and auto-provisioned by the resource provider. Can be referenced by `ModelDeployment` resources. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the AI model resource. A stable, format-defined identifier derived from `modelId` as the lowercase hex of the first 8 bytes (16 characters) of `SHA-256(modelId)` (e.g. upstream `microsoft/Phi-4-mini-instruct` produces `9806f0c862fdd920`). Callers should treat the name as opaque and use the `modelId` property as the human-readable reference. The encoding is a permanent contract of this resource provider and does not depend on any upstream naming policy. </param>
         /// <returns> A new <see cref="ContainerServiceAIManager.AIModelData"/> instance for mocking. </returns>
-        public static AIModelData AIModelData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AIModelProperties properties = default)
+        public static AIModelData AIModelData(AIModelProperties properties = default, string name = default)
         {
-            return new AIModelData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new AIModelData(properties, name, default);
         }
 
         /// <summary> AI model properties. </summary>
@@ -231,23 +212,13 @@ namespace Azure.ResourceManager.ContainerServiceAIManager.Models
         }
 
         /// <summary> A model source registered with an AI Manager. Describes an external model registry (e.g. Hugging Face) and the credentials the platform uses to pull artifacts from it. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the model source resource. </param>
         /// <param name="eTag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
         /// <returns> A new <see cref="ContainerServiceAIManager.ModelSourceData"/> instance for mocking. </returns>
-        public static ModelSourceData ModelSourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ModelSourceProperties properties = default, ETag? eTag = default)
+        public static ModelSourceData ModelSourceData(ModelSourceProperties properties = default, string name = default, ETag? eTag = default)
         {
-            return new ModelSourceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                eTag,
-                default);
+            return new ModelSourceData(properties, name, eTag, default);
         }
 
         /// <param name="provisioningState"> The status of the last operation. </param>
@@ -282,23 +253,13 @@ namespace Azure.ResourceManager.ContainerServiceAIManager.Models
         /// from the body is reset to its default value (or cleared, if it has no
         /// default). Callers must always send the full desired state on every PUT.
         /// </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the model deployment resource. </param>
         /// <param name="eTag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
         /// <returns> A new <see cref="ContainerServiceAIManager.ModelDeploymentData"/> instance for mocking. </returns>
-        public static ModelDeploymentData ModelDeploymentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ModelDeploymentProperties properties = default, ETag? eTag = default)
+        public static ModelDeploymentData ModelDeploymentData(ModelDeploymentProperties properties = default, string name = default, ETag? eTag = default)
         {
-            return new ModelDeploymentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                eTag,
-                default);
+            return new ModelDeploymentData(properties, name, eTag, default);
         }
 
         /// <param name="provisioningState"> The status of the last reconciliation. </param>
@@ -371,23 +332,13 @@ namespace Azure.ResourceManager.ContainerServiceAIManager.Models
         /// A custom AI model registered by the user and scoped to a specific
         /// AIManager.
         /// </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the custom AI model resource. </param>
         /// <param name="eTag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
         /// <returns> A new <see cref="ContainerServiceAIManager.CustomAIModelData"/> instance for mocking. </returns>
-        public static CustomAIModelData CustomAIModelData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, CustomAIModelProperties properties = default, ETag? eTag = default)
+        public static CustomAIModelData CustomAIModelData(CustomAIModelProperties properties = default, string name = default, ETag? eTag = default)
         {
-            return new CustomAIModelData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                eTag,
-                default);
+            return new CustomAIModelData(properties, name, eTag, default);
         }
 
         /// <summary> Custom AI model properties. </summary>

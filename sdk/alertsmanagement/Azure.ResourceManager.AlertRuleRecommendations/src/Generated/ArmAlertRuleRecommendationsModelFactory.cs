@@ -8,9 +8,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Azure.Core;
 using Azure.ResourceManager.AlertRuleRecommendations;
-using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.AlertRuleRecommendations.Models
 {
@@ -18,24 +16,14 @@ namespace Azure.ResourceManager.AlertRuleRecommendations.Models
     public static partial class ArmAlertRuleRecommendationsModelFactory
     {
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="alertRuleType"> The recommendation alert rule type. </param>
         /// <param name="category"> The recommendation alert rule category. </param>
         /// <param name="displayInformation"> A dictionary that provides the display information for an alert rule recommendation. </param>
         /// <param name="ruleArmTemplate"> A complete ARM template to deploy the alert rules. </param>
         /// <returns> A new <see cref="Models.AlertRuleRecommendation"/> instance for mocking. </returns>
-        public static AlertRuleRecommendation AlertRuleRecommendation(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string alertRuleType = default, string category = default, IDictionary<string, string> displayInformation = default, AlertRuleRecommendationArmTemplate ruleArmTemplate = default)
+        public static AlertRuleRecommendation AlertRuleRecommendation(string alertRuleType = default, string category = default, IDictionary<string, string> displayInformation = default, AlertRuleRecommendationArmTemplate ruleArmTemplate = default)
         {
-            return new AlertRuleRecommendation(
-                id,
-                name,
-                resourceType,
-                systemData,
-                alertRuleType is null && category is null && displayInformation is null && ruleArmTemplate is null ? default : new AlertRuleRecommendationProperties(alertRuleType, category, displayInformation ?? new ChangeTrackingDictionary<string, string>(), ruleArmTemplate, default),
-                default);
+            return new AlertRuleRecommendation(alertRuleType is null && category is null && displayInformation is null && ruleArmTemplate is null ? default : new AlertRuleRecommendationProperties(alertRuleType, category, displayInformation ?? new ChangeTrackingDictionary<string, string>(), ruleArmTemplate, default), default);
         }
 
         /// <summary> A complete ARM template to deploy the alert rules. </summary>

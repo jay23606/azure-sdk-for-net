@@ -8,9 +8,7 @@
 using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
-using System.Text;
 using System.Text.Json;
-using Azure.Core;
 using Azure.ResourceManager.AlertRuleRecommendations;
 using Azure.ResourceManager.Models;
 
@@ -77,12 +75,12 @@ namespace Azure.ResourceManager.AlertRuleRecommendations.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
+            base.JsonModelWriteCore(writer, options);
             string format = options.Format == "W" ? ((IPersistableModel<AlertRuleRecommendation>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
                 throw new FormatException($"The model {nameof(AlertRuleRecommendation)} does not support writing '{format}' format.");
             }
-            base.JsonModelWriteCore(writer, options);
             writer.WritePropertyName("properties"u8);
             writer.WriteObjectValue(Properties, options);
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
@@ -127,46 +125,10 @@ namespace Azure.ResourceManager.AlertRuleRecommendations.Models
             {
                 return null;
             }
-            ResourceIdentifier id = default;
-            string name = default;
-            ResourceType resourceType = default;
-            SystemData systemData = default;
             AlertRuleRecommendationProperties properties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
-                if (prop.NameEquals("id"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    id = new ResourceIdentifier(prop.Value.GetString());
-                    continue;
-                }
-                if (prop.NameEquals("name"u8))
-                {
-                    name = prop.Value.GetString();
-                    continue;
-                }
-                if (prop.NameEquals("type"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    resourceType = new ResourceType(prop.Value.GetString());
-                    continue;
-                }
-                if (prop.NameEquals("systemData"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    systemData = ModelReaderWriter.Read<SystemData>(new BinaryData(Encoding.UTF8.GetBytes(prop.Value.GetRawText())), ModelSerializationExtensions.WireOptions, AzureResourceManagerAlertRuleRecommendationsContext.Default);
-                    continue;
-                }
                 if (prop.NameEquals("properties"u8))
                 {
                     properties = AlertRuleRecommendationProperties.DeserializeAlertRuleRecommendationProperties(prop.Value, options);
@@ -177,13 +139,7 @@ namespace Azure.ResourceManager.AlertRuleRecommendations.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AlertRuleRecommendation(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                additionalBinaryDataProperties);
+            return new AlertRuleRecommendation(properties, additionalBinaryDataProperties);
         }
     }
 }

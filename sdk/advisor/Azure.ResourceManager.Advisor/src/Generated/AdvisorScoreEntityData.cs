@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.Advisor.Models;
 using Azure.ResourceManager.Models;
 
@@ -25,20 +24,21 @@ namespace Azure.ResourceManager.Advisor
         }
 
         /// <summary> Initializes a new instance of <see cref="AdvisorScoreEntityData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The Advisor score data. </param>
+        /// <param name="name"> The scope of Advisor score entity. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AdvisorScoreEntityData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AdvisorScoreEntityProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal AdvisorScoreEntityData(AdvisorScoreEntityProperties properties, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The Advisor score data. </summary>
         internal AdvisorScoreEntityProperties Properties { get; }
+
+        /// <summary> The scope of Advisor score entity. </summary>
+        public string Name { get; }
 
         /// <summary> The details of latest available score. </summary>
         public AdvisorScoreEntityContent LastRefreshedScore

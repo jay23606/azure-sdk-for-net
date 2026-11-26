@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.AppComplianceAutomation.Models;
 using Azure.ResourceManager.Models;
 
@@ -25,17 +24,18 @@ namespace Azure.ResourceManager.AppComplianceAutomation
         }
 
         /// <summary> Initializes a new instance of <see cref="AppComplianceReportSnapshotData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> Snapshot Name. </param>
         /// <param name="properties"> Snapshot's property. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AppComplianceReportSnapshotData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AppComplianceReportSnapshotProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal AppComplianceReportSnapshotData(string name, AppComplianceReportSnapshotProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
+            Name = name;
             Properties = properties;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
+
+        /// <summary> Snapshot Name. </summary>
+        public string Name { get; }
 
         /// <summary> Snapshot's property. </summary>
         public AppComplianceReportSnapshotProperties Properties { get; set; }

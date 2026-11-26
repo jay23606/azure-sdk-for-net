@@ -39,21 +39,19 @@ namespace Azure.ResourceManager.ApiManagement
         }
 
         /// <summary> Initializes a new instance of <see cref="ApiManagementServiceData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> Properties of the API Management service. </param>
+        /// <param name="name"> The name of the API Management service. </param>
         /// <param name="sku"> SKU properties of the API Management service. </param>
         /// <param name="identity"> Managed service identity of the Api Management service. </param>
         /// <param name="eTag"> ETag of the resource. </param>
         /// <param name="zones"> The availability zones. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ApiManagementServiceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ApiManagementServiceProperties properties, ApiManagementServiceSkuProperties sku, ManagedServiceIdentity identity, ETag? eTag, IList<string> zones, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, tags, location)
+        internal ApiManagementServiceData(IDictionary<string, string> tags, AzureLocation location, ApiManagementServiceProperties properties, string name, ApiManagementServiceSkuProperties sku, ManagedServiceIdentity identity, ETag? eTag, IList<string> zones, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(tags, location)
         {
             Properties = properties;
+            Name = name;
             Sku = sku;
             Identity = identity;
             ETag = eTag;
@@ -64,6 +62,10 @@ namespace Azure.ResourceManager.ApiManagement
         /// <summary> Properties of the API Management service. </summary>
         [WirePath("properties")]
         internal ApiManagementServiceProperties Properties { get; set; }
+
+        /// <summary> The name of the API Management service. </summary>
+        [WirePath("name")]
+        public string Name { get; }
 
         /// <summary> SKU properties of the API Management service. </summary>
         [WirePath("sku")]

@@ -25,21 +25,23 @@ namespace Azure.ResourceManager.AppConfiguration
         }
 
         /// <summary> Initializes a new instance of <see cref="DeletedAppConfigurationStoreData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Properties of the deleted configuration store. </param>
+        /// <param name="name"> The name of the configuration store. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DeletedAppConfigurationStoreData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DeletedConfigurationStoreProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal DeletedAppConfigurationStoreData(DeletedConfigurationStoreProperties properties, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Properties of the deleted configuration store. </summary>
         [WirePath("properties")]
         internal DeletedConfigurationStoreProperties Properties { get; }
+
+        /// <summary> The name of the configuration store. </summary>
+        [WirePath("name")]
+        public string Name { get; }
 
         /// <summary> The resource id of the original configuration store. </summary>
         [WirePath("properties.configurationStoreId")]

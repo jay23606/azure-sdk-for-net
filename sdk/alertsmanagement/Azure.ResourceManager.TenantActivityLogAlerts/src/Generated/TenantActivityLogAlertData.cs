@@ -31,17 +31,15 @@ namespace Azure.ResourceManager.TenantActivityLogAlerts
         }
 
         /// <summary> Initializes a new instance of <see cref="TenantActivityLogAlertData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The Activity Log Alert rule properties of the resource. </param>
+        /// <param name="name"> The name of the Tenant Activity Log Alert rule. </param>
         /// <param name="location"> The location of the resource. Since Azure Activity Log Alerts is a global service, the location of the rules should always be 'global'. </param>
         /// <param name="tags"> The tags of the resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal TenantActivityLogAlertData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AlertRuleProperties properties, AzureLocation? location, IDictionary<string, string> tags, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal TenantActivityLogAlertData(AlertRuleProperties properties, string name, AzureLocation? location, IDictionary<string, string> tags, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             Location = location;
             Tags = tags;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -49,6 +47,9 @@ namespace Azure.ResourceManager.TenantActivityLogAlerts
 
         /// <summary> The Activity Log Alert rule properties of the resource. </summary>
         internal AlertRuleProperties Properties { get; set; }
+
+        /// <summary> The name of the Tenant Activity Log Alert rule. </summary>
+        public string Name { get; }
 
         /// <summary> The location of the resource. Since Azure Activity Log Alerts is a global service, the location of the rules should always be 'global'. </summary>
         public AzureLocation? Location { get; set; }

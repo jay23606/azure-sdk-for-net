@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using Azure.Core;
 using Azure.ResourceManager.AppComplianceAutomation;
@@ -18,21 +19,12 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Models
     public static partial class ArmAppComplianceAutomationModelFactory
     {
         /// <summary> A class represent an AppComplianceAutomation report resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> Report Name. </param>
         /// <param name="properties"> Report property. </param>
         /// <returns> A new <see cref="AppComplianceAutomation.AppComplianceReportData"/> instance for mocking. </returns>
-        public static AppComplianceReportData AppComplianceReportData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AppComplianceReportProperties properties = default)
+        public static AppComplianceReportData AppComplianceReportData(string name = default, AppComplianceReportProperties properties = default)
         {
-            return new AppComplianceReportData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new AppComplianceReportData(name, properties, default);
         }
 
         /// <param name="triggerOn"> Report collection trigger time. </param>
@@ -285,21 +277,12 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Models
         }
 
         /// <summary> A class represent an AppComplianceAutomation webhook resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> Webhook Name. </param>
         /// <param name="properties"> Webhook property. </param>
         /// <returns> A new <see cref="AppComplianceAutomation.AppComplianceReportWebhookData"/> instance for mocking. </returns>
-        public static AppComplianceReportWebhookData AppComplianceReportWebhookData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AppComplianceReportWebhookProperties properties = default)
+        public static AppComplianceReportWebhookData AppComplianceReportWebhookData(string name = default, AppComplianceReportWebhookProperties properties = default)
         {
-            return new AppComplianceReportWebhookData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new AppComplianceReportWebhookData(name, properties, default);
         }
 
         /// <summary> Webhook properties. </summary>
@@ -347,21 +330,12 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Models
         }
 
         /// <summary> A class represent a AppComplianceAutomation snapshot resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> Snapshot Name. </param>
         /// <param name="properties"> Snapshot's property. </param>
         /// <returns> A new <see cref="AppComplianceAutomation.AppComplianceReportSnapshotData"/> instance for mocking. </returns>
-        public static AppComplianceReportSnapshotData AppComplianceReportSnapshotData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AppComplianceReportSnapshotProperties properties = default)
+        public static AppComplianceReportSnapshotData AppComplianceReportSnapshotData(string name = default, AppComplianceReportSnapshotProperties properties = default)
         {
-            return new AppComplianceReportSnapshotData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new AppComplianceReportSnapshotData(name, properties, default);
         }
 
         /// <summary> Snapshot's properties. </summary>
@@ -598,21 +572,12 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Models
         }
 
         /// <summary> A class represent an AppComplianceAutomation scoping configuration resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> The scoping configuration of the specific report. </param>
         /// <param name="properties"> ScopingConfiguration property. </param>
         /// <returns> A new <see cref="AppComplianceAutomation.AppComplianceReportScopingConfigurationData"/> instance for mocking. </returns>
-        public static AppComplianceReportScopingConfigurationData AppComplianceReportScopingConfigurationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AppComplianceReportScopingConfigurationProperties properties = default)
+        public static AppComplianceReportScopingConfigurationData AppComplianceReportScopingConfigurationData(string name = default, AppComplianceReportScopingConfigurationProperties properties = default)
         {
-            return new AppComplianceReportScopingConfigurationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new AppComplianceReportScopingConfigurationData(name, properties, default);
         }
 
         /// <summary> ScopingConfiguration's properties. </summary>
@@ -638,21 +603,12 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Models
         }
 
         /// <summary> A class represent an AppComplianceAutomation evidence resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> The evidence name. </param>
         /// <param name="properties"> Evidence property. </param>
         /// <returns> A new <see cref="AppComplianceAutomation.AppComplianceReportEvidenceData"/> instance for mocking. </returns>
-        public static AppComplianceReportEvidenceData AppComplianceReportEvidenceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AppComplianceReportEvidenceProperties properties = default)
+        public static AppComplianceReportEvidenceData AppComplianceReportEvidenceData(string name = default, AppComplianceReportEvidenceProperties properties = default)
         {
-            return new AppComplianceReportEvidenceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new AppComplianceReportEvidenceData(name, properties, default);
         }
 
         /// <summary> Evidence's properties. </summary>
@@ -826,6 +782,71 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Models
             storageAccountList ??= new ChangeTrackingList<ReportStorageInfo>();
 
             return new ReportListInUseStorageAccountsResult((storageAccountList ?? new ChangeTrackingList<ReportStorageInfo>()).ToList(), default);
+        }
+
+        /// <summary> A class represent an AppComplianceAutomation report resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Report Name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Report property. </param>
+        /// <returns> A new <see cref="AppComplianceAutomation.AppComplianceReportData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AppComplianceReportData AppComplianceReportData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AppComplianceReportProperties properties)
+        {
+            return new AppComplianceReportData(name, properties, default);
+        }
+
+        /// <summary> A class represent an AppComplianceAutomation webhook resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Webhook Name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Webhook property. </param>
+        /// <returns> A new <see cref="AppComplianceAutomation.AppComplianceReportWebhookData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AppComplianceReportWebhookData AppComplianceReportWebhookData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AppComplianceReportWebhookProperties properties)
+        {
+            return new AppComplianceReportWebhookData(name, properties, default);
+        }
+
+        /// <summary> A class represent a AppComplianceAutomation snapshot resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Snapshot Name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Snapshot's property. </param>
+        /// <returns> A new <see cref="AppComplianceAutomation.AppComplianceReportSnapshotData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AppComplianceReportSnapshotData AppComplianceReportSnapshotData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AppComplianceReportSnapshotProperties properties)
+        {
+            return new AppComplianceReportSnapshotData(name, properties, default);
+        }
+
+        /// <summary> A class represent an AppComplianceAutomation scoping configuration resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The scoping configuration of the specific report. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> ScopingConfiguration property. </param>
+        /// <returns> A new <see cref="AppComplianceAutomation.AppComplianceReportScopingConfigurationData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AppComplianceReportScopingConfigurationData AppComplianceReportScopingConfigurationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AppComplianceReportScopingConfigurationProperties properties)
+        {
+            return new AppComplianceReportScopingConfigurationData(name, properties, default);
+        }
+
+        /// <summary> A class represent an AppComplianceAutomation evidence resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The evidence name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Evidence property. </param>
+        /// <returns> A new <see cref="AppComplianceAutomation.AppComplianceReportEvidenceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AppComplianceReportEvidenceData AppComplianceReportEvidenceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AppComplianceReportEvidenceProperties properties)
+        {
+            return new AppComplianceReportEvidenceData(name, properties, default);
         }
     }
 }

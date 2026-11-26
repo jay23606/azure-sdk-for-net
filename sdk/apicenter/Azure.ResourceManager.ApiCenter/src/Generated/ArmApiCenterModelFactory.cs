@@ -83,21 +83,12 @@ namespace Azure.ResourceManager.ApiCenter.Models
         }
 
         /// <summary> Soft-deleted service entity. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the deleted service. </param>
         /// <returns> A new <see cref="ApiCenter.ApiCenterDeletedServiceData"/> instance for mocking. </returns>
-        public static ApiCenterDeletedServiceData ApiCenterDeletedServiceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ApiCenterDeletedServiceProperties properties = default)
+        public static ApiCenterDeletedServiceData ApiCenterDeletedServiceData(ApiCenterDeletedServiceProperties properties = default, string name = default)
         {
-            return new ApiCenterDeletedServiceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ApiCenterDeletedServiceData(properties, name, default);
         }
 
         /// <summary> Deleted service properties. </summary>
@@ -110,21 +101,12 @@ namespace Azure.ResourceManager.ApiCenter.Models
         }
 
         /// <summary> Metadata schema entity. Used to define metadata for the entities in API catalog. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the metadata schema. </param>
         /// <returns> A new <see cref="ApiCenter.ApiCenterMetadataSchemaData"/> instance for mocking. </returns>
-        public static ApiCenterMetadataSchemaData ApiCenterMetadataSchemaData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ApiCenterMetadataSchemaProperties properties = default)
+        public static ApiCenterMetadataSchemaData ApiCenterMetadataSchemaData(ApiCenterMetadataSchemaProperties properties = default, string name = default)
         {
-            return new ApiCenterMetadataSchemaData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ApiCenterMetadataSchemaData(properties, name, default);
         }
 
         /// <summary> Metadata schema properties. </summary>
@@ -149,21 +131,12 @@ namespace Azure.ResourceManager.ApiCenter.Models
         }
 
         /// <summary> Workspace entity. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the workspace. </param>
         /// <returns> A new <see cref="ApiCenter.ApiCenterWorkspaceData"/> instance for mocking. </returns>
-        public static ApiCenterWorkspaceData ApiCenterWorkspaceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ApiCenterWorkspaceProperties properties = default)
+        public static ApiCenterWorkspaceData ApiCenterWorkspaceData(ApiCenterWorkspaceProperties properties = default, string name = default)
         {
-            return new ApiCenterWorkspaceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ApiCenterWorkspaceData(properties, name, default);
         }
 
         /// <summary> Workspace properties. </summary>
@@ -176,21 +149,12 @@ namespace Azure.ResourceManager.ApiCenter.Models
         }
 
         /// <summary> API entity. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the API. </param>
         /// <returns> A new <see cref="ApiCenter.ApiCenterApiData"/> instance for mocking. </returns>
-        public static ApiCenterApiData ApiCenterApiData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ApiCenterApiProperties properties = default)
+        public static ApiCenterApiData ApiCenterApiData(ApiCenterApiProperties properties = default, string name = default)
         {
-            return new ApiCenterApiData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ApiCenterApiData(properties, name, default);
         }
 
         /// <param name="title"> API title. </param>
@@ -260,21 +224,12 @@ namespace Azure.ResourceManager.ApiCenter.Models
         }
 
         /// <summary> API version entity. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the API version. </param>
         /// <returns> A new <see cref="ApiCenter.ApiCenterApiVersionData"/> instance for mocking. </returns>
-        public static ApiCenterApiVersionData ApiCenterApiVersionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ApiCenterApiVersionProperties properties = default)
+        public static ApiCenterApiVersionData ApiCenterApiVersionData(ApiCenterApiVersionProperties properties = default, string name = default)
         {
-            return new ApiCenterApiVersionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ApiCenterApiVersionData(properties, name, default);
         }
 
         /// <summary> API version properties entity. </summary>
@@ -287,21 +242,12 @@ namespace Azure.ResourceManager.ApiCenter.Models
         }
 
         /// <summary> API definition entity. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the API definition. </param>
         /// <returns> A new <see cref="ApiCenter.ApiCenterApiDefinitionData"/> instance for mocking. </returns>
-        public static ApiCenterApiDefinitionData ApiCenterApiDefinitionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ApiCenterApiDefinitionProperties properties = default)
+        public static ApiCenterApiDefinitionData ApiCenterApiDefinitionData(ApiCenterApiDefinitionProperties properties = default, string name = default)
         {
-            return new ApiCenterApiDefinitionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ApiCenterApiDefinitionData(properties, name, default);
         }
 
         /// <summary> API definition properties entity. </summary>
@@ -352,21 +298,12 @@ namespace Azure.ResourceManager.ApiCenter.Models
         }
 
         /// <summary> API source entity. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the API. </param>
         /// <returns> A new <see cref="ApiCenter.ApiSourceData"/> instance for mocking. </returns>
-        public static ApiSourceData ApiSourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ApiSourceProperties properties = default)
+        public static ApiSourceData ApiSourceData(ApiSourceProperties properties = default, string name = default)
         {
-            return new ApiSourceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ApiSourceData(properties, name, default);
         }
 
         /// <summary> API source properties. </summary>
@@ -407,21 +344,12 @@ namespace Azure.ResourceManager.ApiCenter.Models
         }
 
         /// <summary> API deployment entity. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the API deployment. </param>
         /// <returns> A new <see cref="ApiCenter.ApiCenterDeploymentData"/> instance for mocking. </returns>
-        public static ApiCenterDeploymentData ApiCenterDeploymentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ApiCenterDeploymentProperties properties = default)
+        public static ApiCenterDeploymentData ApiCenterDeploymentData(ApiCenterDeploymentProperties properties = default, string name = default)
         {
-            return new ApiCenterDeploymentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ApiCenterDeploymentData(properties, name, default);
         }
 
         /// <param name="title"> API deployment title. </param>
@@ -446,21 +374,12 @@ namespace Azure.ResourceManager.ApiCenter.Models
         }
 
         /// <summary> Environment entity. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the environment. </param>
         /// <returns> A new <see cref="ApiCenter.ApiCenterEnvironmentData"/> instance for mocking. </returns>
-        public static ApiCenterEnvironmentData ApiCenterEnvironmentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ApiCenterEnvironmentProperties properties = default)
+        public static ApiCenterEnvironmentData ApiCenterEnvironmentData(ApiCenterEnvironmentProperties properties = default, string name = default)
         {
-            return new ApiCenterEnvironmentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ApiCenterEnvironmentData(properties, name, default);
         }
 
         /// <summary> Environment properties entity. </summary>
@@ -528,6 +447,97 @@ namespace Azure.ResourceManager.ApiCenter.Models
                 apiCenterServiceProvisioningState is null ? default : new ApiCenterServiceProperties(apiCenterServiceProvisioningState, default, default),
                 identity,
                 default);
+        }
+
+        /// <summary> Metadata schema entity. Used to define metadata for the entities in API catalog. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the metadata schema. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="ApiCenter.ApiCenterMetadataSchemaData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ApiCenterMetadataSchemaData ApiCenterMetadataSchemaData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ApiCenterMetadataSchemaProperties properties)
+        {
+            return new ApiCenterMetadataSchemaData(properties, name, default);
+        }
+
+        /// <summary> Workspace entity. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the workspace. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="ApiCenter.ApiCenterWorkspaceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ApiCenterWorkspaceData ApiCenterWorkspaceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ApiCenterWorkspaceProperties properties)
+        {
+            return new ApiCenterWorkspaceData(properties, name, default);
+        }
+
+        /// <summary> API entity. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the API. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="ApiCenter.ApiCenterApiData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ApiCenterApiData ApiCenterApiData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ApiCenterApiProperties properties)
+        {
+            return new ApiCenterApiData(properties, name, default);
+        }
+
+        /// <summary> API deployment entity. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the API deployment. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="ApiCenter.ApiCenterDeploymentData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ApiCenterDeploymentData ApiCenterDeploymentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ApiCenterDeploymentProperties properties)
+        {
+            return new ApiCenterDeploymentData(properties, name, default);
+        }
+
+        /// <summary> API version entity. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the API version. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="ApiCenter.ApiCenterApiVersionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ApiCenterApiVersionData ApiCenterApiVersionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ApiCenterApiVersionProperties properties)
+        {
+            return new ApiCenterApiVersionData(properties, name, default);
+        }
+
+        /// <summary> API definition entity. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the API definition. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="ApiCenter.ApiCenterApiDefinitionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ApiCenterApiDefinitionData ApiCenterApiDefinitionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ApiCenterApiDefinitionProperties properties)
+        {
+            return new ApiCenterApiDefinitionData(properties, name, default);
+        }
+
+        /// <summary> Environment entity. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the environment. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="ApiCenter.ApiCenterEnvironmentData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ApiCenterEnvironmentData ApiCenterEnvironmentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ApiCenterEnvironmentProperties properties)
+        {
+            return new ApiCenterEnvironmentData(properties, name, default);
         }
     }
 }

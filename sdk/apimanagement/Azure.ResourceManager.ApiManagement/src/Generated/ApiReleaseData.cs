@@ -25,21 +25,23 @@ namespace Azure.ResourceManager.ApiManagement
         }
 
         /// <summary> Initializes a new instance of <see cref="ApiReleaseData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> ApiRelease entity contract properties. </param>
+        /// <param name="name"> Release identifier within an API. Must be unique in the current API Management service instance. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ApiReleaseData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ApiReleaseContractProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal ApiReleaseData(ApiReleaseContractProperties properties, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> ApiRelease entity contract properties. </summary>
         [WirePath("properties")]
         internal ApiReleaseContractProperties Properties { get; set; }
+
+        /// <summary> Release identifier within an API. Must be unique in the current API Management service instance. </summary>
+        [WirePath("name")]
+        public string Name { get; }
 
         /// <summary> Identifier of the API the release belongs to. </summary>
         [WirePath("properties.apiId")]

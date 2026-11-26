@@ -25,20 +25,21 @@ namespace Azure.ResourceManager.Advisor
         }
 
         /// <summary> Initializes a new instance of <see cref="AdvisorTriageData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Triage resource properties. </param>
+        /// <param name="name"> Existing recommendation triage resource associated with a triage recommendation. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000). </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AdvisorTriageData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AdvisorTriageProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal AdvisorTriageData(AdvisorTriageProperties properties, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Triage resource properties. </summary>
         internal AdvisorTriageProperties Properties { get; }
+
+        /// <summary> Existing recommendation triage resource associated with a triage recommendation. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000). </summary>
+        public string Name { get; }
 
         /// <summary> Unique identifier for the review resource this triageResource belongs to. </summary>
         public string ReviewId

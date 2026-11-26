@@ -25,16 +25,14 @@ namespace Azure.ResourceManager.AppConfiguration
         }
 
         /// <summary> Initializes a new instance of <see cref="AppConfigurationReplicaData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> All replica properties. </param>
+        /// <param name="name"> The name of the replica. </param>
         /// <param name="location"> The location of the replica. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AppConfigurationReplicaData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ReplicaProperties properties, AzureLocation? location, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal AppConfigurationReplicaData(ReplicaProperties properties, string name, AzureLocation? location, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             Location = location;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -42,6 +40,10 @@ namespace Azure.ResourceManager.AppConfiguration
         /// <summary> All replica properties. </summary>
         [WirePath("properties")]
         internal ReplicaProperties Properties { get; set; }
+
+        /// <summary> The name of the replica. </summary>
+        [WirePath("name")]
+        public string Name { get; }
 
         /// <summary> The location of the replica. </summary>
         [WirePath("location")]

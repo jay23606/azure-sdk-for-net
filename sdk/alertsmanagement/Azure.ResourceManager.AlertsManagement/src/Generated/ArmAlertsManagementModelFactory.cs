@@ -20,21 +20,12 @@ namespace Azure.ResourceManager.AlertsManagement.Models
     {
 
         /// <summary> An alert created in alert management service. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Alert property bag. </param>
+        /// <param name="name"> Unique ID of an alert instance. </param>
         /// <returns> A new <see cref="AlertsManagement.ServiceAlertData"/> instance for mocking. </returns>
-        public static ServiceAlertData ServiceAlertData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ServiceAlertProperties properties = default)
+        public static ServiceAlertData ServiceAlertData(ServiceAlertProperties properties = default, string name = default)
         {
-            return new ServiceAlertData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ServiceAlertData(properties, name, default);
         }
 
         /// <summary> Alert property bag. </summary>
@@ -96,21 +87,11 @@ namespace Azure.ResourceManager.AlertsManagement.Models
         }
 
         /// <summary> Alert Modification details. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Alert modification history properties. </param>
         /// <returns> A new <see cref="Models.ServiceAlertModification"/> instance for mocking. </returns>
-        public static ServiceAlertModification ServiceAlertModification(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ServiceAlertModificationProperties properties = default)
+        public static ServiceAlertModification ServiceAlertModification(ServiceAlertModificationProperties properties = default)
         {
-            return new ServiceAlertModification(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ServiceAlertModification(properties, default);
         }
 
         /// <summary> Alert modification history properties. </summary>
@@ -218,21 +199,11 @@ namespace Azure.ResourceManager.AlertsManagement.Models
         }
 
         /// <summary> The alert's enrichments. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Properties of the alert enrichment item. </param>
         /// <returns> A new <see cref="Models.AlertEnrichmentData"/> instance for mocking. </returns>
-        public static AlertEnrichmentData AlertEnrichmentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AlertEnrichmentProperties properties = default)
+        public static AlertEnrichmentData AlertEnrichmentData(AlertEnrichmentProperties properties = default)
         {
-            return new AlertEnrichmentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new AlertEnrichmentData(properties, default);
         }
 
         /// <summary> Properties of the alert enrichment item. </summary>
@@ -395,21 +366,11 @@ namespace Azure.ResourceManager.AlertsManagement.Models
         }
 
         /// <summary> Summary of alerts based on the input filters and 'groupby' parameters. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Group the result set. </param>
         /// <returns> A new <see cref="Models.ServiceAlertSummary"/> instance for mocking. </returns>
-        public static ServiceAlertSummary ServiceAlertSummary(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ServiceAlertSummaryGroup properties = default)
+        public static ServiceAlertSummary ServiceAlertSummary(ServiceAlertSummaryGroup properties = default)
         {
-            return new ServiceAlertSummary(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ServiceAlertSummary(properties, default);
         }
 
         /// <summary> Group the result set. </summary>
@@ -438,6 +399,19 @@ namespace Azure.ResourceManager.AlertsManagement.Models
             return new ServiceAlertSummaryGroupItemInfo(name, count, groupedBy, (values ?? new ChangeTrackingList<ServiceAlertSummaryGroupItemInfo>()).ToList(), default);
         }
 
+        /// <summary> An alert created in alert management service. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Unique ID of an alert instance. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Alert property bag. </param>
+        /// <returns> A new <see cref="AlertsManagement.ServiceAlertData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ServiceAlertData ServiceAlertData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ServiceAlertProperties properties)
+        {
+            return new ServiceAlertData(properties, name, default);
+        }
+
         /// <summary> Alert property bag. </summary>
         /// <param name="essentials"> This object contains consistent fields across different monitor services. </param>
         /// <param name="context"> Information specific to the monitor service that gives more contextual details about the alert. </param>
@@ -447,6 +421,32 @@ namespace Azure.ResourceManager.AlertsManagement.Models
         public static ServiceAlertProperties ServiceAlertProperties(ServiceAlertEssentials essentials, BinaryData context, BinaryData egressConfig)
         {
             return new ServiceAlertProperties(essentials, context, egressConfig, default, default);
+        }
+
+        /// <summary> Alert Modification details. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Alert modification history properties. </param>
+        /// <returns> A new <see cref="Models.ServiceAlertModification"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ServiceAlertModification ServiceAlertModification(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ServiceAlertModificationProperties properties)
+        {
+            return new ServiceAlertModification(properties, default);
+        }
+
+        /// <summary> Summary of alerts based on the input filters and 'groupby' parameters. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Group the result set. </param>
+        /// <returns> A new <see cref="Models.ServiceAlertSummary"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ServiceAlertSummary ServiceAlertSummary(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ServiceAlertSummaryGroup properties)
+        {
+            return new ServiceAlertSummary(properties, default);
         }
     }
 }

@@ -6,7 +6,6 @@
 #nullable disable
 
 using System.ClientModel.Primitives;
-using Azure.ResourceManager.Models;
 using Azure.ResourceManager.TenantActivityLogAlerts.Models;
 
 namespace Azure.ResourceManager.TenantActivityLogAlerts
@@ -15,7 +14,6 @@ namespace Azure.ResourceManager.TenantActivityLogAlerts
     /// Context class which will be filled in by the System.ClientModel.SourceGeneration.
     /// For more information <see href='https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ModelReaderWriterContext.md' />
     /// </summary>
-    [ModelReaderWriterBuildable(typeof(SystemData))]
     [ModelReaderWriterBuildable(typeof(TenantActivityLogAlertActionGroup))]
     [ModelReaderWriterBuildable(typeof(TenantActivityLogAlertAnyOfOrLeafCondition))]
     [ModelReaderWriterBuildable(typeof(TenantActivityLogAlertData))]

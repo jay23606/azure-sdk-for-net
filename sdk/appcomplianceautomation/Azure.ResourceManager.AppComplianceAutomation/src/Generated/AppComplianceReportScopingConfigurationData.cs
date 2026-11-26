@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.AppComplianceAutomation.Models;
 using Azure.ResourceManager.Models;
 
@@ -30,17 +29,18 @@ namespace Azure.ResourceManager.AppComplianceAutomation
         }
 
         /// <summary> Initializes a new instance of <see cref="AppComplianceReportScopingConfigurationData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> The scoping configuration of the specific report. </param>
         /// <param name="properties"> ScopingConfiguration property. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AppComplianceReportScopingConfigurationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AppComplianceReportScopingConfigurationProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal AppComplianceReportScopingConfigurationData(string name, AppComplianceReportScopingConfigurationProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
+            Name = name;
             Properties = properties;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
+
+        /// <summary> The scoping configuration of the specific report. </summary>
+        public string Name { get; }
 
         /// <summary> ScopingConfiguration property. </summary>
         public AppComplianceReportScopingConfigurationProperties Properties { get; set; }

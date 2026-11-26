@@ -7,7 +7,6 @@
 
 using System.ClientModel.Primitives;
 using Azure.ResourceManager.AlertRuleRecommendations.Models;
-using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.AlertRuleRecommendations
 {
@@ -17,7 +16,6 @@ namespace Azure.ResourceManager.AlertRuleRecommendations
     /// </summary>
     [ModelReaderWriterBuildable(typeof(AlertRuleRecommendation))]
     [ModelReaderWriterBuildable(typeof(AlertRuleRecommendationArmTemplate))]
-    [ModelReaderWriterBuildable(typeof(SystemData))]
     public partial class AzureResourceManagerAlertRuleRecommendationsContext : ModelReaderWriterContext
     {
     }
