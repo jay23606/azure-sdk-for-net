@@ -385,21 +385,12 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         }
 
         /// <summary> The component sub resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The component properties. </param>
+        /// <param name="name"> The name of the component. </param>
         /// <returns> A new <see cref="HybridNetwork.ComponentData"/> instance for mocking. </returns>
-        public static ComponentData ComponentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ComponentProperties properties = default)
+        public static ComponentData ComponentData(ComponentProperties properties = default, string name = default)
         {
-            return new ComponentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ComponentData(properties, name, default);
         }
 
         /// <summary> The component properties of the network function. </summary>
@@ -1304,32 +1295,18 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         }
 
         /// <summary> The proxy artifact overview. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <returns> A new <see cref="Models.ProxyArtifactListOverview"/> instance for mocking. </returns>
-        public static ProxyArtifactListOverview ProxyArtifactListOverview(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default)
+        public static ProxyArtifactListOverview ProxyArtifactListOverview()
         {
-            return new ProxyArtifactListOverview(id, name, resourceType, systemData, default);
+            return new ProxyArtifactListOverview(default);
         }
 
         /// <summary> The proxy artifact overview. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Proxy Artifact overview properties. </param>
         /// <returns> A new <see cref="Models.ProxyArtifactVersionsListOverview"/> instance for mocking. </returns>
-        public static ProxyArtifactVersionsListOverview ProxyArtifactVersionsListOverview(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ProxyArtifactOverviewPropertiesValue properties = default)
+        public static ProxyArtifactVersionsListOverview ProxyArtifactVersionsListOverview(ProxyArtifactOverviewPropertiesValue properties = default)
         {
-            return new ProxyArtifactVersionsListOverview(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ProxyArtifactVersionsListOverview(properties, default);
         }
 
         /// <summary> The ProxyArtifactOverviewPropertiesValue. </summary>

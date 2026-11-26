@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.IotOperations.Models;
 using Azure.ResourceManager.Models;
 
@@ -25,22 +24,23 @@ namespace Azure.ResourceManager.IotOperations
         }
 
         /// <summary> Initializes a new instance of <see cref="IotOperationsAkriConnectorTemplateData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Name of AkriConnectorTemplate resource. </param>
         /// <param name="extendedLocation"> Edge location of the resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal IotOperationsAkriConnectorTemplateData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IotOperationsAkriConnectorTemplateProperties properties, IotOperationsExtendedLocation extendedLocation, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal IotOperationsAkriConnectorTemplateData(IotOperationsAkriConnectorTemplateProperties properties, string name, IotOperationsExtendedLocation extendedLocation, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             ExtendedLocation = extendedLocation;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The resource-specific properties for this resource. </summary>
         public IotOperationsAkriConnectorTemplateProperties Properties { get; set; }
+
+        /// <summary> Name of AkriConnectorTemplate resource. </summary>
+        public string Name { get; }
 
         /// <summary> Edge location of the resource. </summary>
         public IotOperationsExtendedLocation ExtendedLocation { get; set; }

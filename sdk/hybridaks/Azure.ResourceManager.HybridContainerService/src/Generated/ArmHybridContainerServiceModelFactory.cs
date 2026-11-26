@@ -20,23 +20,13 @@ namespace Azure.ResourceManager.HybridContainerService.Models
     {
 
         /// <summary> The provisioned cluster resource definition. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the ProvisionedCluster. </param>
         /// <param name="extendedLocation"> Extended location pointing to the underlying infrastructure. </param>
         /// <returns> A new <see cref="HybridContainerService.ProvisionedClusterData"/> instance for mocking. </returns>
-        public static ProvisionedClusterData ProvisionedClusterData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ProvisionedClusterProperties properties = default, HybridContainerServiceExtendedLocation extendedLocation = default)
+        public static ProvisionedClusterData ProvisionedClusterData(ProvisionedClusterProperties properties = default, string name = default, HybridContainerServiceExtendedLocation extendedLocation = default)
         {
-            return new ProvisionedClusterData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                extendedLocation,
-                default);
+            return new ProvisionedClusterData(properties, name, extendedLocation, default);
         }
 
         /// <param name="sshPublicKeys"> The list of SSH public keys used to authenticate with VMs. A maximum of 1 key may be specified. </param>
@@ -284,22 +274,13 @@ namespace Azure.ResourceManager.HybridContainerService.Models
             return new HybridContainerServiceCredential(name, value, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
         /// <param name="controlPlaneProfile"> The list of available kubernetes version upgrades for the control plane. </param>
+        /// <param name="name"> The name of the ProvisionedClusterUpgradeProfile. </param>
         /// <returns> A new <see cref="HybridContainerService.ProvisionedClusterUpgradeProfileData"/> instance for mocking. </returns>
-        public static ProvisionedClusterUpgradeProfileData ProvisionedClusterUpgradeProfileData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, HybridContainerServiceResourceProvisioningState? provisioningState = default, ProvisionedClusterPoolUpgradeProfile controlPlaneProfile = default)
+        public static ProvisionedClusterUpgradeProfileData ProvisionedClusterUpgradeProfileData(HybridContainerServiceResourceProvisioningState? provisioningState = default, ProvisionedClusterPoolUpgradeProfile controlPlaneProfile = default, string name = default)
         {
-            return new ProvisionedClusterUpgradeProfileData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && controlPlaneProfile is null ? default : new ProvisionedClusterUpgradeProfileProperties(provisioningState, controlPlaneProfile, default),
-                default);
+            return new ProvisionedClusterUpgradeProfileData(provisioningState is null && controlPlaneProfile is null ? default : new ProvisionedClusterUpgradeProfileProperties(provisioningState, controlPlaneProfile, default), name, default);
         }
 
         /// <summary> The list of available kubernetes versions for upgrade. </summary>
@@ -323,29 +304,16 @@ namespace Azure.ResourceManager.HybridContainerService.Models
             return new ProvisionedClusterPoolUpgradeProfileProperties(kubernetesVersion, isPreview, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="resourceUid"> Unique id of the parent provisioned cluster resource. </param>
         /// <param name="publicKey"> Onboarding public key for provisioning the Managed identity for the connected cluster. </param>
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
+        /// <param name="name"> The name of the HybridIdentityMetadata. </param>
         /// <returns> A new <see cref="HybridContainerService.HybridIdentityMetadataData"/> instance for mocking. </returns>
-        public static HybridIdentityMetadataData HybridIdentityMetadataData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string resourceUid = default, string publicKey = default, HybridContainerServiceResourceProvisioningState? provisioningState = default)
+        public static HybridIdentityMetadataData HybridIdentityMetadataData(string resourceUid = default, string publicKey = default, HybridContainerServiceResourceProvisioningState? provisioningState = default, string name = default)
         {
-            return new HybridIdentityMetadataData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                resourceUid is null && publicKey is null && provisioningState is null ? default : new HybridIdentityMetadataProperties(resourceUid, publicKey, provisioningState, default),
-                default);
+            return new HybridIdentityMetadataData(resourceUid is null && publicKey is null && provisioningState is null ? default : new HybridIdentityMetadataProperties(resourceUid, publicKey, provisioningState, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="osType"> The particular KubernetesVersion Image OS Type (Linux, Windows). </param>
         /// <param name="osSku"> Specifies the OS SKU used by the agent pool. The default is CBLMariner if OSType is Linux. The default is Windows2019 when OSType is Windows. </param>
         /// <param name="nodeLabels"> The node labels to be persisted across all nodes in agent pool. </param>
@@ -360,33 +328,27 @@ namespace Azure.ResourceManager.HybridContainerService.Models
         /// <param name="gpuCountPerNode"> The number of gpus attached to a node. </param>
         /// <param name="provisioningState"> The status of the latest long running operation for the agent pool. </param>
         /// <param name="status"> The observed status of the agent pool. </param>
+        /// <param name="name"> Parameter for the name of the agent pool in the provisioned cluster. </param>
         /// <param name="extendedLocation"> Extended location pointing to the underlying infrastructure. </param>
         /// <returns> A new <see cref="HybridContainerService.HybridContainerServiceAgentPoolData"/> instance for mocking. </returns>
-        public static HybridContainerServiceAgentPoolData HybridContainerServiceAgentPoolData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, HybridContainerServiceOSType? osType = default, HybridContainerServiceOSSku? osSku = default, IDictionary<string, string> nodeLabels = default, IEnumerable<string> nodeTaints = default, int? maxCount = default, int? minCount = default, bool? enableAutoScaling = default, int? maxPods = default, int? count = default, string vmSize = default, string kubernetesVersion = default, int? gpuCountPerNode = default, HybridContainerServiceResourceProvisioningState? provisioningState = default, AgentPoolProvisioningStatus status = default, HybridContainerServiceExtendedLocation extendedLocation = default)
+        public static HybridContainerServiceAgentPoolData HybridContainerServiceAgentPoolData(HybridContainerServiceOSType? osType = default, HybridContainerServiceOSSku? osSku = default, IDictionary<string, string> nodeLabels = default, IEnumerable<string> nodeTaints = default, int? maxCount = default, int? minCount = default, bool? enableAutoScaling = default, int? maxPods = default, int? count = default, string vmSize = default, string kubernetesVersion = default, int? gpuCountPerNode = default, HybridContainerServiceResourceProvisioningState? provisioningState = default, AgentPoolProvisioningStatus status = default, string name = default, HybridContainerServiceExtendedLocation extendedLocation = default)
         {
-            return new HybridContainerServiceAgentPoolData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                osType is null && osSku is null && nodeLabels is null && nodeTaints is null && maxCount is null && minCount is null && enableAutoScaling is null && maxPods is null && count is null && vmSize is null && kubernetesVersion is null && gpuCountPerNode is null && provisioningState is null && status is null ? default : new AgentPoolProperties(
-                    osType,
-                    osSku,
-                    nodeLabels ?? new ChangeTrackingDictionary<string, string>(),
-                    (nodeTaints ?? new ChangeTrackingList<string>()).ToList(),
-                    maxCount,
-                    minCount,
-                    enableAutoScaling,
-                    maxPods,
-                    count,
-                    vmSize,
-                    kubernetesVersion,
-                    gpuCountPerNode,
-                    provisioningState,
-                    status,
-                    default),
-                extendedLocation,
-                default);
+            return new HybridContainerServiceAgentPoolData(osType is null && osSku is null && nodeLabels is null && nodeTaints is null && maxCount is null && minCount is null && enableAutoScaling is null && maxPods is null && count is null && vmSize is null && kubernetesVersion is null && gpuCountPerNode is null && provisioningState is null && status is null ? default : new AgentPoolProperties(
+                osType,
+                osSku,
+                nodeLabels ?? new ChangeTrackingDictionary<string, string>(),
+                (nodeTaints ?? new ChangeTrackingList<string>()).ToList(),
+                maxCount,
+                minCount,
+                enableAutoScaling,
+                maxPods,
+                count,
+                vmSize,
+                kubernetesVersion,
+                gpuCountPerNode,
+                provisioningState,
+                status,
+                default), name, extendedLocation, default);
         }
 
         /// <summary> The observed status of the agent pool. </summary>
@@ -413,23 +375,13 @@ namespace Azure.ResourceManager.HybridContainerService.Models
         }
 
         /// <summary> The supported kubernetes versions. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the KubernetesVersionProfile. </param>
         /// <param name="extendedLocation"> Extended location pointing to the underlying infrastructure. </param>
         /// <returns> A new <see cref="HybridContainerService.KubernetesVersionProfileData"/> instance for mocking. </returns>
-        public static KubernetesVersionProfileData KubernetesVersionProfileData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, KubernetesVersionProfileProperties properties = default, HybridContainerServiceExtendedLocation extendedLocation = default)
+        public static KubernetesVersionProfileData KubernetesVersionProfileData(KubernetesVersionProfileProperties properties = default, string name = default, HybridContainerServiceExtendedLocation extendedLocation = default)
         {
-            return new KubernetesVersionProfileData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                extendedLocation,
-                default);
+            return new KubernetesVersionProfileData(properties, name, extendedLocation, default);
         }
 
         /// <summary> Base64-encoded Kubernetes configuration file. </summary>
@@ -478,24 +430,14 @@ namespace Azure.ResourceManager.HybridContainerService.Models
             return new KubernetesVersionReadiness(osType, osSku, ready, errorMessage, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
         /// <param name="values"> List of supported VM SKUs. </param>
+        /// <param name="name"> The name of the VmSkuProfile. </param>
         /// <param name="extendedLocation"> Extended location pointing to the underlying infrastructure. </param>
         /// <returns> A new <see cref="HybridContainerService.HybridContainerServiceVmSkuData"/> instance for mocking. </returns>
-        public static HybridContainerServiceVmSkuData HybridContainerServiceVmSkuData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, HybridContainerServiceResourceProvisioningState? provisioningState = default, IEnumerable<HybridContainerServiceVmSkuProperties> values = default, HybridContainerServiceExtendedLocation extendedLocation = default)
+        public static HybridContainerServiceVmSkuData HybridContainerServiceVmSkuData(HybridContainerServiceResourceProvisioningState? provisioningState = default, IEnumerable<HybridContainerServiceVmSkuProperties> values = default, string name = default, HybridContainerServiceExtendedLocation extendedLocation = default)
         {
-            return new HybridContainerServiceVmSkuData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && values is null ? default : new VmSkuProfileProperties(provisioningState, (values ?? new ChangeTrackingList<HybridContainerServiceVmSkuProperties>()).ToList(), default),
-                extendedLocation,
-                default);
+            return new HybridContainerServiceVmSkuData(provisioningState is null && values is null ? default : new VmSkuProfileProperties(provisioningState, (values ?? new ChangeTrackingList<HybridContainerServiceVmSkuProperties>()).ToList(), default), name, extendedLocation, default);
         }
 
         /// <summary> The properties of a supported VM SKU. </summary>
@@ -528,27 +470,21 @@ namespace Azure.ResourceManager.HybridContainerService.Models
         }
 
         /// <summary> The Virtual Network resource definition. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Parameter for the name of the virtual network. </param>
         /// <param name="extendedLocation"> Extended location pointing to the underlying infrastructure. </param>
         /// <returns> A new <see cref="HybridContainerService.HybridContainerServiceVirtualNetworkData"/> instance for mocking. </returns>
-        public static HybridContainerServiceVirtualNetworkData HybridContainerServiceVirtualNetworkData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, HybridContainerServiceVirtualNetworkProperties properties = default, HybridContainerServiceExtendedLocation extendedLocation = default)
+        public static HybridContainerServiceVirtualNetworkData HybridContainerServiceVirtualNetworkData(IDictionary<string, string> tags = default, AzureLocation location = default, HybridContainerServiceVirtualNetworkProperties properties = default, string name = default, HybridContainerServiceExtendedLocation extendedLocation = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new HybridContainerServiceVirtualNetworkData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 properties,
+                name,
                 extendedLocation,
                 default);
         }
@@ -666,6 +602,20 @@ namespace Azure.ResourceManager.HybridContainerService.Models
                 default);
         }
 
+        /// <summary> The provisioned cluster resource definition. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the ProvisionedCluster. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="extendedLocation"> Extended location pointing to the underlying infrastructure. </param>
+        /// <returns> A new <see cref="HybridContainerService.ProvisionedClusterData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ProvisionedClusterData ProvisionedClusterData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ProvisionedClusterProperties properties, HybridContainerServiceExtendedLocation extendedLocation)
+        {
+            return new ProvisionedClusterData(properties, name, extendedLocation, default);
+        }
+
         /// <summary> Properties of the provisioned cluster. </summary>
         /// <param name="sshPublicKeys"> The list of SSH public keys used to authenticate with VMs. A maximum of 1 key may be specified. </param>
         /// <param name="controlPlane"> The profile for control plane of the provisioned cluster. </param>
@@ -756,11 +706,40 @@ namespace Azure.ResourceManager.HybridContainerService.Models
             return new ProvisionedClusterStatus((controlPlaneStatus ?? new ChangeTrackingList<ProvisionedClusterAddonStatusProfile>()).ToList(), currentState, default, errorMessage, default);
         }
 
+        /// <summary> The list of available kubernetes version upgrades for the provisioned cluster. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the ProvisionedClusterUpgradeProfile. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="provisioningState"> Provisioning state of the resource. </param>
+        /// <param name="controlPlaneProfile"> The list of available kubernetes version upgrades for the control plane. </param>
+        /// <returns> A new <see cref="HybridContainerService.ProvisionedClusterUpgradeProfileData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ProvisionedClusterUpgradeProfileData ProvisionedClusterUpgradeProfileData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, HybridContainerServiceResourceProvisioningState? provisioningState, ProvisionedClusterPoolUpgradeProfile controlPlaneProfile)
+        {
+            return new ProvisionedClusterUpgradeProfileData(provisioningState is null && controlPlaneProfile is null ? default : new ProvisionedClusterUpgradeProfileProperties(provisioningState, controlPlaneProfile, default), name, default);
+        }
+
+        /// <summary> Defines the hybridIdentityMetadata. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the HybridIdentityMetadata. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="resourceUid"> Unique id of the parent provisioned cluster resource. </param>
+        /// <param name="publicKey"> Onboarding public key for provisioning the Managed identity for the connected cluster. </param>
+        /// <param name="provisioningState"> Provisioning state of the resource. </param>
+        /// <returns> A new <see cref="HybridContainerService.HybridIdentityMetadataData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static HybridIdentityMetadataData HybridIdentityMetadataData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string resourceUid, string publicKey, HybridContainerServiceResourceProvisioningState? provisioningState)
+        {
+            return new HybridIdentityMetadataData(resourceUid is null && publicKey is null && provisioningState is null ? default : new HybridIdentityMetadataProperties(resourceUid, publicKey, provisioningState, default), name, default);
+        }
+
         /// <summary> The agentPool resource definition. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Parameter for the name of the agent pool in the provisioned cluster. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"></param>
         /// <param name="extendedLocation"> Extended location pointing to the underlying infrastructure. </param>
         /// <param name="osType"> The particular KubernetesVersion Image OS Type (Linux, Windows). </param>
@@ -780,57 +759,43 @@ namespace Azure.ResourceManager.HybridContainerService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static HybridContainerServiceAgentPoolData HybridContainerServiceAgentPoolData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, HybridContainerServiceExtendedLocation extendedLocation, HybridContainerServiceOSType? osType, HybridContainerServiceOSSku? osSku, IDictionary<string, string> nodeLabels, IEnumerable<string> nodeTaints, int? maxCount, int? minCount, bool? enableAutoScaling, int? maxPods, int? count, string vmSize, string kubernetesVersion, HybridContainerServiceResourceProvisioningState? provisioningState, AgentPoolProvisioningStatus status)
         {
-            return new HybridContainerServiceAgentPoolData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                osType is null && osSku is null && nodeLabels is null && nodeTaints is null && maxCount is null && minCount is null && enableAutoScaling is null && maxPods is null && count is null && vmSize is null && kubernetesVersion is null && provisioningState is null && status is null ? default : new AgentPoolProperties(
-                    osType,
-                    osSku,
-                    nodeLabels ?? new ChangeTrackingDictionary<string, string>(),
-                    (nodeTaints ?? new ChangeTrackingList<string>()).ToList(),
-                    maxCount,
-                    minCount,
-                    enableAutoScaling,
-                    maxPods,
-                    count,
-                    vmSize,
-                    kubernetesVersion,
-                    default,
-                    provisioningState,
-                    status,
-                    default),
-                extendedLocation,
-                default);
+            return new HybridContainerServiceAgentPoolData(osType is null && osSku is null && nodeLabels is null && nodeTaints is null && maxCount is null && minCount is null && enableAutoScaling is null && maxPods is null && count is null && vmSize is null && kubernetesVersion is null && provisioningState is null && status is null ? default : new AgentPoolProperties(
+                osType,
+                osSku,
+                nodeLabels ?? new ChangeTrackingDictionary<string, string>(),
+                (nodeTaints ?? new ChangeTrackingList<string>()).ToList(),
+                maxCount,
+                minCount,
+                enableAutoScaling,
+                maxPods,
+                count,
+                vmSize,
+                kubernetesVersion,
+                default,
+                provisioningState,
+                status,
+                default), name, extendedLocation, default);
         }
 
         /// <summary> The supported kubernetes versions. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the KubernetesVersionProfile. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="extendedLocation"> Extended location pointing to the underlying infrastructure. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <returns> A new <see cref="HybridContainerService.KubernetesVersionProfileData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static KubernetesVersionProfileData KubernetesVersionProfileData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, HybridContainerServiceExtendedLocation extendedLocation, KubernetesVersionProfileProperties properties)
         {
-            return new KubernetesVersionProfileData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                extendedLocation,
-                default);
+            return new KubernetesVersionProfileData(properties, name, extendedLocation, default);
         }
 
         /// <summary> The list of supported VM SKUs. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the VmSkuProfile. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="extendedLocation"> Extended location pointing to the underlying infrastructure. </param>
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
         /// <param name="values"> List of supported VM SKUs. </param>
@@ -838,12 +803,27 @@ namespace Azure.ResourceManager.HybridContainerService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static HybridContainerServiceVmSkuData HybridContainerServiceVmSkuData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, HybridContainerServiceExtendedLocation extendedLocation, HybridContainerServiceResourceProvisioningState? provisioningState, IEnumerable<HybridContainerServiceVmSkuProperties> values)
         {
-            return new HybridContainerServiceVmSkuData(
-                id,
+            return new HybridContainerServiceVmSkuData(provisioningState is null && values is null ? default : new VmSkuProfileProperties(provisioningState, (values ?? new ChangeTrackingList<HybridContainerServiceVmSkuProperties>()).ToList(), default), name, extendedLocation, default);
+        }
+
+        /// <summary> The Virtual Network resource definition. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Parameter for the name of the virtual network. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="extendedLocation"> Extended location pointing to the underlying infrastructure. </param>
+        /// <returns> A new <see cref="HybridContainerService.HybridContainerServiceVirtualNetworkData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static HybridContainerServiceVirtualNetworkData HybridContainerServiceVirtualNetworkData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, HybridContainerServiceVirtualNetworkProperties properties, HybridContainerServiceExtendedLocation extendedLocation)
+        {
+            return new HybridContainerServiceVirtualNetworkData(
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                properties,
                 name,
-                resourceType,
-                systemData,
-                provisioningState is null && values is null ? default : new VmSkuProfileProperties(provisioningState, (values ?? new ChangeTrackingList<HybridContainerServiceVmSkuProperties>()).ToList(), default),
                 extendedLocation,
                 default);
         }

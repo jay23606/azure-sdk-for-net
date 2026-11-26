@@ -32,21 +32,12 @@ namespace Azure.ResourceManager.IotHub.Models
         }
 
         /// <summary> The private endpoint connection of an IotHub. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The properties of a private endpoint connection. </param>
+        /// <param name="name"> The name of the private endpoint connection. </param>
         /// <returns> A new <see cref="IotHub.IotHubPrivateEndpointConnectionData"/> instance for mocking. </returns>
-        public static IotHubPrivateEndpointConnectionData IotHubPrivateEndpointConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IotHubPrivateEndpointConnectionProperties properties = default)
+        public static IotHubPrivateEndpointConnectionData IotHubPrivateEndpointConnectionData(IotHubPrivateEndpointConnectionProperties properties = default, string name = default)
         {
-            return new IotHubPrivateEndpointConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new IotHubPrivateEndpointConnectionData(properties, name, default);
         }
 
         /// <param name="privateEndpointId"> The resource identifier. </param>
@@ -68,29 +59,23 @@ namespace Azure.ResourceManager.IotHub.Models
         }
 
         /// <summary> The description of the IoT hub. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> IotHub properties. </param>
+        /// <param name="name"> The name of the IoT hub. </param>
         /// <param name="eTag"> The Etag field is <i>not</i> required. If it is provided in the response body, it must also be provided as a header per the normal ETag convention. </param>
         /// <param name="sku"> IotHub SKU info. </param>
         /// <param name="identity"> The managed identities for the IotHub. </param>
         /// <returns> A new <see cref="IotHub.IotHubDescriptionData"/> instance for mocking. </returns>
-        public static IotHubDescriptionData IotHubDescriptionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, IotHubProperties properties = default, ETag? eTag = default, IotHubSkuInfo sku = default, ManagedServiceIdentity identity = default)
+        public static IotHubDescriptionData IotHubDescriptionData(IDictionary<string, string> tags = default, AzureLocation location = default, IotHubProperties properties = default, string name = default, ETag? eTag = default, IotHubSkuInfo sku = default, ManagedServiceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new IotHubDescriptionData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 properties,
+                name,
                 eTag,
                 sku,
                 identity,
@@ -845,25 +830,16 @@ namespace Azure.ResourceManager.IotHub.Models
             return new IotHubRegistryStatistics(totalDeviceCount, enabledDeviceCount, disabledDeviceCount, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <summary> The properties of the EventHubConsumerGroupInfo object. </summary>
         /// <param name="properties"> The tags. </param>
-        /// <param name="etag"> The etag. </param>
+        /// <param name="name"> The name of the consumer group to retrieve. </param>
+        /// <param name="eTag"> The etag. </param>
         /// <returns> A new <see cref="IotHub.EventHubConsumerGroupInfoData"/> instance for mocking. </returns>
-        public static EventHubConsumerGroupInfoData EventHubConsumerGroupInfoData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IReadOnlyDictionary<string, BinaryData> properties = default, ETag? etag = default)
+        public static EventHubConsumerGroupInfoData EventHubConsumerGroupInfoData(IReadOnlyDictionary<string, BinaryData> properties = default, string name = default, ETag? eTag = default)
         {
             properties ??= new ChangeTrackingDictionary<string, BinaryData>();
 
-            return new EventHubConsumerGroupInfoData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                etag,
-                default);
+            return new EventHubConsumerGroupInfoData(properties ?? new ChangeTrackingDictionary<string, BinaryData>(), name, eTag, default);
         }
 
         /// <param name="name"> EventHub consumer group name. </param>
@@ -891,23 +867,14 @@ namespace Azure.ResourceManager.IotHub.Models
             return new IotHubNameAvailabilityResponse(isNameAvailable, reason, message, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <summary> The X509 Certificate. </summary>
         /// <param name="properties"> The description of an X509 CA Certificate. </param>
-        /// <param name="etag"> The entity tag. </param>
+        /// <param name="name"> The name of the certificate. </param>
+        /// <param name="eTag"> The entity tag. </param>
         /// <returns> A new <see cref="IotHub.IotHubCertificateDescriptionData"/> instance for mocking. </returns>
-        public static IotHubCertificateDescriptionData IotHubCertificateDescriptionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IotHubCertificateProperties properties = default, ETag? etag = default)
+        public static IotHubCertificateDescriptionData IotHubCertificateDescriptionData(IotHubCertificateProperties properties = default, string name = default, ETag? eTag = default)
         {
-            return new IotHubCertificateDescriptionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                etag,
-                default);
+            return new IotHubCertificateDescriptionData(properties, name, eTag, default);
         }
 
         /// <summary> The description of an X509 CA Certificate. </summary>
@@ -1047,11 +1014,78 @@ namespace Azure.ResourceManager.IotHub.Models
                 default);
         }
 
+        /// <summary> The private endpoint connection of an IotHub. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the private endpoint connection. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The properties of a private endpoint connection. </param>
+        /// <returns> A new <see cref="IotHub.IotHubPrivateEndpointConnectionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static IotHubPrivateEndpointConnectionData IotHubPrivateEndpointConnectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IotHubPrivateEndpointConnectionProperties properties)
+        {
+            return new IotHubPrivateEndpointConnectionData(properties, name, default);
+        }
+
         /// <summary> The description of the IoT hub. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the IoT hub. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="properties"> IotHub properties. </param>
+        /// <param name="eTag"> The Etag field is <i>not</i> required. If it is provided in the response body, it must also be provided as a header per the normal ETag convention. </param>
+        /// <param name="sku"> IotHub SKU info. </param>
+        /// <param name="identity"> The managed identities for the IotHub. </param>
+        /// <returns> A new <see cref="IotHub.IotHubDescriptionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static IotHubDescriptionData IotHubDescriptionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, IotHubProperties properties, ETag? eTag, IotHubSkuInfo sku, ManagedServiceIdentity identity)
+        {
+            return new IotHubDescriptionData(
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                properties,
+                name,
+                eTag,
+                sku,
+                identity,
+                default);
+        }
+
+        /// <summary> The properties of the EventHubConsumerGroupInfo object. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the consumer group to retrieve. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The tags. </param>
+        /// <param name="etag"> The etag. </param>
+        /// <returns> A new <see cref="IotHub.EventHubConsumerGroupInfoData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static EventHubConsumerGroupInfoData EventHubConsumerGroupInfoData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IReadOnlyDictionary<string, BinaryData> properties, ETag? etag)
+        {
+            return new EventHubConsumerGroupInfoData(properties ?? new ChangeTrackingDictionary<string, BinaryData>(), name, etag, default);
+        }
+
+        /// <summary> The X509 Certificate. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the certificate. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The description of an X509 CA Certificate. </param>
+        /// <param name="etag"> The entity tag. </param>
+        /// <returns> A new <see cref="IotHub.IotHubCertificateDescriptionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static IotHubCertificateDescriptionData IotHubCertificateDescriptionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IotHubCertificateProperties properties, ETag? etag)
+        {
+            return new IotHubCertificateDescriptionData(properties, name, etag, default);
+        }
+
+        /// <summary> The description of the IoT hub. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the IoT hub. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="etag"> The Etag field is <i>not</i> required. If it is provided in the response body, it must also be provided as a header per the normal ETag convention. </param>
@@ -1063,13 +1097,10 @@ namespace Azure.ResourceManager.IotHub.Models
         public static IotHubDescriptionData IotHubDescriptionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ETag? etag, IotHubProperties properties, IotHubSkuInfo sku, ManagedServiceIdentity identity)
         {
             return new IotHubDescriptionData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 properties,
+                name,
                 etag,
                 sku,
                 identity,

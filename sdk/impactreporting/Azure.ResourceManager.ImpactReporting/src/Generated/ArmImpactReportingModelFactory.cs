@@ -10,7 +10,6 @@ using System.Collections.Generic;
 using System.Linq;
 using Azure.Core;
 using Azure.ResourceManager.ImpactReporting;
-using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.ImpactReporting.Models
 {
@@ -19,21 +18,12 @@ namespace Azure.ResourceManager.ImpactReporting.Models
     {
 
         /// <summary> Workload Impact properties. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> workloadImpact resource . </param>
         /// <returns> A new <see cref="ImpactReporting.WorkloadImpactData"/> instance for mocking. </returns>
-        public static WorkloadImpactData WorkloadImpactData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, WorkloadImpactProperties properties = default)
+        public static WorkloadImpactData WorkloadImpactData(WorkloadImpactProperties properties = default, string name = default)
         {
-            return new WorkloadImpactData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new WorkloadImpactData(properties, name, default);
         }
 
         /// <summary> Workload impact properties. </summary>
@@ -147,21 +137,12 @@ namespace Azure.ResourceManager.ImpactReporting.Models
         }
 
         /// <summary> ImpactCategory resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Name of the impact category. </param>
         /// <returns> A new <see cref="ImpactReporting.ImpactCategoryData"/> instance for mocking. </returns>
-        public static ImpactCategoryData ImpactCategoryData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ImpactCategoryProperties properties = default)
+        public static ImpactCategoryData ImpactCategoryData(ImpactCategoryProperties properties = default, string name = default)
         {
-            return new ImpactCategoryData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ImpactCategoryData(properties, name, default);
         }
 
         /// <summary> Impact category properties. </summary>
@@ -196,21 +177,12 @@ namespace Azure.ResourceManager.ImpactReporting.Models
         }
 
         /// <summary> Insight resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Name of the insight. </param>
         /// <returns> A new <see cref="ImpactReporting.ImpactInsightData"/> instance for mocking. </returns>
-        public static ImpactInsightData ImpactInsightData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ImpactInsightProperties properties = default)
+        public static ImpactInsightData ImpactInsightData(ImpactInsightProperties properties = default, string name = default)
         {
-            return new ImpactInsightData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ImpactInsightData(properties, name, default);
         }
 
         /// <summary> Impact category properties. </summary>
@@ -264,21 +236,12 @@ namespace Azure.ResourceManager.ImpactReporting.Models
         }
 
         /// <summary> A connector is a resource that can be used to proactively report impacts against workloads in Azure to Microsoft. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the connector. </param>
         /// <returns> A new <see cref="ImpactReporting.ImpactConnectorData"/> instance for mocking. </returns>
-        public static ImpactConnectorData ImpactConnectorData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ImpactConnectorProperties properties = default)
+        public static ImpactConnectorData ImpactConnectorData(ImpactConnectorProperties properties = default, string name = default)
         {
-            return new ImpactConnectorData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ImpactConnectorData(properties, name, default);
         }
 
         /// <summary> Details of the Connector. </summary>

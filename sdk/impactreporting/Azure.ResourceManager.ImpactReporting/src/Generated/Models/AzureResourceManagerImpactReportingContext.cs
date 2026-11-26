@@ -7,7 +7,6 @@
 
 using System.ClientModel.Primitives;
 using Azure.ResourceManager.ImpactReporting.Models;
-using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.ImpactReporting
 {
@@ -34,7 +33,6 @@ namespace Azure.ResourceManager.ImpactReporting
     [ModelReaderWriterBuildable(typeof(ImpactMetricExpectedValueRange))]
     [ModelReaderWriterBuildable(typeof(ImpactPerformance))]
     [ModelReaderWriterBuildable(typeof(RequiredImpactProperties))]
-    [ModelReaderWriterBuildable(typeof(SystemData))]
     [ModelReaderWriterBuildable(typeof(WorkloadImpactData))]
     [ModelReaderWriterBuildable(typeof(WorkloadImpactProperties))]
     [ModelReaderWriterBuildable(typeof(WorkloadImpactResource))]

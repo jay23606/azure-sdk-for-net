@@ -1384,23 +1384,13 @@ namespace Azure.ResourceManager.IotOperations.Models
         }
 
         /// <summary> Instance dataflowEndpoint resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Name of Instance dataflowEndpoint resource. </param>
         /// <param name="extendedLocation"> Edge location of the resource. </param>
         /// <returns> A new <see cref="IotOperations.IotOperationsDataflowGraphData"/> instance for mocking. </returns>
-        public static IotOperationsDataflowGraphData IotOperationsDataflowGraphData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IotOperationsDataflowGraphProperties properties = default, IotOperationsExtendedLocation extendedLocation = default)
+        public static IotOperationsDataflowGraphData IotOperationsDataflowGraphData(IotOperationsDataflowGraphProperties properties = default, string name = default, IotOperationsExtendedLocation extendedLocation = default)
         {
-            return new IotOperationsDataflowGraphData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                extendedLocation,
-                default);
+            return new IotOperationsDataflowGraphData(properties, name, extendedLocation, default);
         }
 
         /// <param name="mode"> The mode of the dataflow graph. </param>
@@ -1576,23 +1566,13 @@ namespace Azure.ResourceManager.IotOperations.Models
         }
 
         /// <summary> RegistryEndpoint resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Name of RegistryEndpoint resource. </param>
         /// <param name="extendedLocation"> Edge location of the resource. </param>
         /// <returns> A new <see cref="IotOperations.IotOperationsRegistryEndpointData"/> instance for mocking. </returns>
-        public static IotOperationsRegistryEndpointData IotOperationsRegistryEndpointData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IotOperationsRegistryEndpointProperties properties = default, IotOperationsExtendedLocation extendedLocation = default)
+        public static IotOperationsRegistryEndpointData IotOperationsRegistryEndpointData(IotOperationsRegistryEndpointProperties properties = default, string name = default, IotOperationsExtendedLocation extendedLocation = default)
         {
-            return new IotOperationsRegistryEndpointData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                extendedLocation,
-                default);
+            return new IotOperationsRegistryEndpointData(properties, name, extendedLocation, default);
         }
 
         /// <summary> RegistryEndpoint properties. </summary>
@@ -1702,23 +1682,13 @@ namespace Azure.ResourceManager.IotOperations.Models
         }
 
         /// <summary> AkriConnectorTemplate resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Name of AkriConnectorTemplate resource. </param>
         /// <param name="extendedLocation"> Edge location of the resource. </param>
         /// <returns> A new <see cref="IotOperations.IotOperationsAkriConnectorTemplateData"/> instance for mocking. </returns>
-        public static IotOperationsAkriConnectorTemplateData IotOperationsAkriConnectorTemplateData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IotOperationsAkriConnectorTemplateProperties properties = default, IotOperationsExtendedLocation extendedLocation = default)
+        public static IotOperationsAkriConnectorTemplateData IotOperationsAkriConnectorTemplateData(IotOperationsAkriConnectorTemplateProperties properties = default, string name = default, IotOperationsExtendedLocation extendedLocation = default)
         {
-            return new IotOperationsAkriConnectorTemplateData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                extendedLocation,
-                default);
+            return new IotOperationsAkriConnectorTemplateData(properties, name, extendedLocation, default);
         }
 
         /// <param name="provisioningState"> The status of the last operation. </param>
@@ -2076,23 +2046,13 @@ namespace Azure.ResourceManager.IotOperations.Models
         }
 
         /// <summary> AkriConnector resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Name of AkriConnector resource. </param>
         /// <param name="extendedLocation"> Edge location of the resource. </param>
         /// <returns> A new <see cref="IotOperations.IotOperationsAkriConnectorData"/> instance for mocking. </returns>
-        public static IotOperationsAkriConnectorData IotOperationsAkriConnectorData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IotOperationsAkriConnectorProperties properties = default, IotOperationsExtendedLocation extendedLocation = default)
+        public static IotOperationsAkriConnectorData IotOperationsAkriConnectorData(IotOperationsAkriConnectorProperties properties = default, string name = default, IotOperationsExtendedLocation extendedLocation = default)
         {
-            return new IotOperationsAkriConnectorData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                extendedLocation,
-                default);
+            return new IotOperationsAkriConnectorData(properties, name, extendedLocation, default);
         }
 
         /// <param name="provisioningState"> The status of the last operation. </param>
@@ -2117,23 +2077,13 @@ namespace Azure.ResourceManager.IotOperations.Models
         }
 
         /// <summary> AkriService resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Name of AkriService resource. </param>
         /// <param name="extendedLocation"> Edge location of the resource. </param>
         /// <returns> A new <see cref="IotOperations.AkriServiceData"/> instance for mocking. </returns>
-        public static AkriServiceData AkriServiceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AkriServiceProperties properties = default, IotOperationsExtendedLocation extendedLocation = default)
+        public static AkriServiceData AkriServiceData(AkriServiceProperties properties = default, string name = default, IotOperationsExtendedLocation extendedLocation = default)
         {
-            return new AkriServiceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                extendedLocation,
-                default);
+            return new AkriServiceData(properties, name, extendedLocation, default);
         }
 
         /// <param name="provisioningState"> The status of the last operation. </param>
@@ -2273,6 +2223,76 @@ namespace Azure.ResourceManager.IotOperations.Models
                 default,
                 default,
                 default);
+        }
+
+        /// <summary> Instance dataflowEndpoint resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of Instance dataflowEndpoint resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="extendedLocation"> Edge location of the resource. </param>
+        /// <returns> A new <see cref="IotOperations.IotOperationsDataflowGraphData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static IotOperationsDataflowGraphData IotOperationsDataflowGraphData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IotOperationsDataflowGraphProperties properties, IotOperationsExtendedLocation extendedLocation)
+        {
+            return new IotOperationsDataflowGraphData(properties, name, extendedLocation, default);
+        }
+
+        /// <summary> RegistryEndpoint resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of RegistryEndpoint resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="extendedLocation"> Edge location of the resource. </param>
+        /// <returns> A new <see cref="IotOperations.IotOperationsRegistryEndpointData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static IotOperationsRegistryEndpointData IotOperationsRegistryEndpointData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IotOperationsRegistryEndpointProperties properties, IotOperationsExtendedLocation extendedLocation)
+        {
+            return new IotOperationsRegistryEndpointData(properties, name, extendedLocation, default);
+        }
+
+        /// <summary> AkriConnectorTemplate resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of AkriConnectorTemplate resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="extendedLocation"> Edge location of the resource. </param>
+        /// <returns> A new <see cref="IotOperations.IotOperationsAkriConnectorTemplateData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static IotOperationsAkriConnectorTemplateData IotOperationsAkriConnectorTemplateData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IotOperationsAkriConnectorTemplateProperties properties, IotOperationsExtendedLocation extendedLocation)
+        {
+            return new IotOperationsAkriConnectorTemplateData(properties, name, extendedLocation, default);
+        }
+
+        /// <summary> AkriConnector resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of AkriConnector resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="extendedLocation"> Edge location of the resource. </param>
+        /// <returns> A new <see cref="IotOperations.IotOperationsAkriConnectorData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static IotOperationsAkriConnectorData IotOperationsAkriConnectorData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IotOperationsAkriConnectorProperties properties, IotOperationsExtendedLocation extendedLocation)
+        {
+            return new IotOperationsAkriConnectorData(properties, name, extendedLocation, default);
+        }
+
+        /// <summary> AkriService resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of AkriService resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="extendedLocation"> Edge location of the resource. </param>
+        /// <returns> A new <see cref="IotOperations.AkriServiceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AkriServiceData AkriServiceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AkriServiceProperties properties, IotOperationsExtendedLocation extendedLocation)
+        {
+            return new AkriServiceData(properties, name, extendedLocation, default);
         }
 
         /// <summary> Broker Resource properties. </summary>

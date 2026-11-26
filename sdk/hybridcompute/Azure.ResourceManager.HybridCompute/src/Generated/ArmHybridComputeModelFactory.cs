@@ -1103,21 +1103,12 @@ namespace Azure.ResourceManager.HybridCompute.Models
         }
 
         /// <summary> A private link resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Resource properties. </param>
+        /// <param name="name"> The name of the private link resource. </param>
         /// <returns> A new <see cref="HybridCompute.HybridComputePrivateLinkResourceData"/> instance for mocking. </returns>
-        public static HybridComputePrivateLinkResourceData HybridComputePrivateLinkResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, HybridComputePrivateLinkResourceProperties properties = default)
+        public static HybridComputePrivateLinkResourceData HybridComputePrivateLinkResourceData(HybridComputePrivateLinkResourceProperties properties = default, string name = default)
         {
-            return new HybridComputePrivateLinkResourceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new HybridComputePrivateLinkResourceData(properties, name, default);
         }
 
         /// <summary> Properties of a private link resource. </summary>
@@ -1134,21 +1125,12 @@ namespace Azure.ResourceManager.HybridCompute.Models
         }
 
         /// <summary> A private endpoint connection. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Resource properties. </param>
+        /// <param name="name"> The name of the private endpoint connection. </param>
         /// <returns> A new <see cref="HybridCompute.HybridComputePrivateEndpointConnectionData"/> instance for mocking. </returns>
-        public static HybridComputePrivateEndpointConnectionData HybridComputePrivateEndpointConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, HybridComputePrivateEndpointConnectionProperties properties = default)
+        public static HybridComputePrivateEndpointConnectionData HybridComputePrivateEndpointConnectionData(HybridComputePrivateEndpointConnectionProperties properties = default, string name = default)
         {
-            return new HybridComputePrivateEndpointConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new HybridComputePrivateEndpointConnectionData(properties, name, default);
         }
 
         /// <summary> State of the private endpoint connection. </summary>
@@ -1161,31 +1143,22 @@ namespace Azure.ResourceManager.HybridCompute.Models
             return new HybridComputePrivateLinkServiceConnectionStateProperty(status, description, actionsRequired, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> Current state of this NetworkSecurityPerimeter: whether or not is has been provisioned within the resource group it is defined. Users cannot change this value but are able to read from it. Values will include Provisioning ,Succeeded, Canceled and Failed. </param>
         /// <param name="provisioningIssues"> Provisioning issues. </param>
         /// <param name="networkSecurityPerimeter"> The Network Security Perimeter associated with this configuration. </param>
         /// <param name="resourceAssociation"> The Resource Association. </param>
         /// <param name="profile"> Network Security Perimeter profile. </param>
+        /// <param name="name"> The name, in the format {perimeterGuid}.{associationName}, of the Network Security Perimeter resource. </param>
         /// <returns> A new <see cref="HybridCompute.NetworkSecurityPerimeterConfigurationData"/> instance for mocking. </returns>
-        public static NetworkSecurityPerimeterConfigurationData NetworkSecurityPerimeterConfigurationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string provisioningState = default, IEnumerable<HybridComputeProvisioningIssue> provisioningIssues = default, NetworkSecurityPerimeter networkSecurityPerimeter = default, HybridComputeResourceAssociation resourceAssociation = default, NetworkSecurityPerimeterProfile profile = default)
+        public static NetworkSecurityPerimeterConfigurationData NetworkSecurityPerimeterConfigurationData(string provisioningState = default, IEnumerable<HybridComputeProvisioningIssue> provisioningIssues = default, NetworkSecurityPerimeter networkSecurityPerimeter = default, HybridComputeResourceAssociation resourceAssociation = default, NetworkSecurityPerimeterProfile profile = default, string name = default)
         {
-            return new NetworkSecurityPerimeterConfigurationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && provisioningIssues is null && networkSecurityPerimeter is null && resourceAssociation is null && profile is null ? default : new NetworkSecurityPerimeterConfigurationProperties(
-                    provisioningState,
-                    (provisioningIssues ?? new ChangeTrackingList<HybridComputeProvisioningIssue>()).ToList(),
-                    networkSecurityPerimeter,
-                    resourceAssociation,
-                    profile,
-                    default),
-                default);
+            return new NetworkSecurityPerimeterConfigurationData(provisioningState is null && provisioningIssues is null && networkSecurityPerimeter is null && resourceAssociation is null && profile is null ? default : new NetworkSecurityPerimeterConfigurationProperties(
+                provisioningState,
+                (provisioningIssues ?? new ChangeTrackingList<HybridComputeProvisioningIssue>()).ToList(),
+                networkSecurityPerimeter,
+                resourceAssociation,
+                profile,
+                default), name, default);
         }
 
         /// <param name="name"> Name of the provisioning issue. </param>
@@ -1339,21 +1312,11 @@ namespace Azure.ResourceManager.HybridCompute.Models
         }
 
         /// <summary> The Data Model for a Private Endpoint Connection associated with a Private Link Scope. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The Private Endpoint Connection properties. </param>
         /// <returns> A new <see cref="Models.PrivateEndpointConnectionDataModel"/> instance for mocking. </returns>
-        public static PrivateEndpointConnectionDataModel PrivateEndpointConnectionDataModel(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, HybridComputePrivateEndpointConnectionProperties properties = default)
+        public static PrivateEndpointConnectionDataModel PrivateEndpointConnectionDataModel(HybridComputePrivateEndpointConnectionProperties properties = default)
         {
-            return new PrivateEndpointConnectionDataModel(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new PrivateEndpointConnectionDataModel(properties, default);
         }
 
         /// <summary> Enable private link validation for an Azure Arc Extension. </summary>
@@ -1375,29 +1338,16 @@ namespace Azure.ResourceManager.HybridCompute.Models
             return new HybridComputePrivateLinkScopePatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="version"> The version of the Extension being received. </param>
         /// <param name="extensionType"> The type of the Extension being received. </param>
         /// <param name="publisher"> The publisher of the Extension being received. </param>
+        /// <param name="name"> The version of the Extension being received. </param>
         /// <returns> A new <see cref="HybridCompute.HybridComputeExtensionValueData"/> instance for mocking. </returns>
-        public static HybridComputeExtensionValueData HybridComputeExtensionValueData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string version = default, string extensionType = default, string publisher = default)
+        public static HybridComputeExtensionValueData HybridComputeExtensionValueData(string version = default, string extensionType = default, string publisher = default, string name = default)
         {
-            return new HybridComputeExtensionValueData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                version is null && extensionType is null && publisher is null ? default : new ExtensionValueProperties(version, extensionType, publisher, default),
-                default);
+            return new HybridComputeExtensionValueData(version is null && extensionType is null && publisher is null ? default : new ExtensionValueProperties(version, extensionType, publisher, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="version"> The version of the Extension being received. </param>
         /// <param name="extensionType"> The type of the Extension being received. </param>
         /// <param name="publisher"> The publisher of the Extension being received. </param>
@@ -1405,42 +1355,28 @@ namespace Azure.ResourceManager.HybridCompute.Models
         /// <param name="extensionSignatureUri"> Location of the signature files for the extension. </param>
         /// <param name="operatingSystem"> The operating system (Windows, Linux, etc.) this extension supports. </param>
         /// <param name="architecture"> Architectures (x64, arms64, etc.) that this extension supports. </param>
+        /// <param name="name"> The version of the Extension being received. </param>
         /// <returns> A new <see cref="HybridCompute.HybridComputeExtensionValueV2Data"/> instance for mocking. </returns>
-        public static HybridComputeExtensionValueV2Data HybridComputeExtensionValueV2Data(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string version = default, string extensionType = default, string publisher = default, IEnumerable<Uri> extensionUris = default, Uri extensionSignatureUri = default, string operatingSystem = default, IEnumerable<string> architecture = default)
+        public static HybridComputeExtensionValueV2Data HybridComputeExtensionValueV2Data(string version = default, string extensionType = default, string publisher = default, IEnumerable<Uri> extensionUris = default, Uri extensionSignatureUri = default, string operatingSystem = default, IEnumerable<string> architecture = default, string name = default)
         {
-            return new HybridComputeExtensionValueV2Data(
-                id,
-                name,
-                resourceType,
-                systemData,
-                version is null && extensionType is null && publisher is null && extensionUris is null && extensionSignatureUri is null && operatingSystem is null && architecture is null ? default : new ExtensionValueV2Properties(
-                    version,
-                    extensionType,
-                    publisher,
-                    default,
-                    (extensionUris ?? new ChangeTrackingList<Uri>()).ToList(),
-                    extensionSignatureUri,
-                    operatingSystem,
-                    (architecture ?? new ChangeTrackingList<string>()).ToList()),
-                default);
+            return new HybridComputeExtensionValueV2Data(version is null && extensionType is null && publisher is null && extensionUris is null && extensionSignatureUri is null && operatingSystem is null && architecture is null ? default : new ExtensionValueV2Properties(
+                version,
+                extensionType,
+                publisher,
+                default,
+                (extensionUris ?? new ChangeTrackingList<Uri>()).ToList(),
+                extensionSignatureUri,
+                operatingSystem,
+                (architecture ?? new ChangeTrackingList<string>()).ToList()), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tenantId"> Azure resource tenant Id. </param>
         /// <param name="gatewayResourceId"> Associated Gateway Resource Id. </param>
+        /// <param name="name"> The name of the settings resource. </param>
         /// <returns> A new <see cref="HybridCompute.ArcSettingsData"/> instance for mocking. </returns>
-        public static ArcSettingsData ArcSettingsData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string tenantId = default, ResourceIdentifier gatewayResourceId = default)
+        public static ArcSettingsData ArcSettingsData(string tenantId = default, ResourceIdentifier gatewayResourceId = default, string name = default)
         {
-            return new ArcSettingsData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tenantId is null && gatewayResourceId is null ? default : new SettingsProperties(tenantId, gatewayResourceId is null ? default : new SettingsGatewayProperties(gatewayResourceId, default), default),
-                default);
+            return new ArcSettingsData(tenantId is null && gatewayResourceId is null ? default : new SettingsProperties(tenantId, gatewayResourceId is null ? default : new SettingsGatewayProperties(gatewayResourceId, default), default), name, default);
         }
 
         /// <summary> Describes an Extension Type. </summary>
@@ -1477,6 +1413,124 @@ namespace Azure.ResourceManager.HybridCompute.Models
                 (privateEndpointConnections ?? new ChangeTrackingList<PrivateEndpointConnectionDataModel>()).ToList(),
                 default,
                 default);
+        }
+
+        /// <summary> A private link resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the private link resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Resource properties. </param>
+        /// <returns> A new <see cref="HybridCompute.HybridComputePrivateLinkResourceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static HybridComputePrivateLinkResourceData HybridComputePrivateLinkResourceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, HybridComputePrivateLinkResourceProperties properties)
+        {
+            return new HybridComputePrivateLinkResourceData(properties, name, default);
+        }
+
+        /// <summary> A private endpoint connection. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the private endpoint connection. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Resource properties. </param>
+        /// <returns> A new <see cref="HybridCompute.HybridComputePrivateEndpointConnectionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static HybridComputePrivateEndpointConnectionData HybridComputePrivateEndpointConnectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, HybridComputePrivateEndpointConnectionProperties properties)
+        {
+            return new HybridComputePrivateEndpointConnectionData(properties, name, default);
+        }
+
+        /// <summary> Properties that define a Network Security Perimeter resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name, in the format {perimeterGuid}.{associationName}, of the Network Security Perimeter resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="provisioningState"> Current state of this NetworkSecurityPerimeter: whether or not is has been provisioned within the resource group it is defined. Users cannot change this value but are able to read from it. Values will include Provisioning ,Succeeded, Canceled and Failed. </param>
+        /// <param name="provisioningIssues"> Provisioning issues. </param>
+        /// <param name="networkSecurityPerimeter"> The Network Security Perimeter associated with this configuration. </param>
+        /// <param name="resourceAssociation"> The Resource Association. </param>
+        /// <param name="profile"> Network Security Perimeter profile. </param>
+        /// <returns> A new <see cref="HybridCompute.NetworkSecurityPerimeterConfigurationData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static NetworkSecurityPerimeterConfigurationData NetworkSecurityPerimeterConfigurationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string provisioningState, IEnumerable<HybridComputeProvisioningIssue> provisioningIssues, NetworkSecurityPerimeter networkSecurityPerimeter, HybridComputeResourceAssociation resourceAssociation, NetworkSecurityPerimeterProfile profile)
+        {
+            return new NetworkSecurityPerimeterConfigurationData(provisioningState is null && provisioningIssues is null && networkSecurityPerimeter is null && resourceAssociation is null && profile is null ? default : new NetworkSecurityPerimeterConfigurationProperties(
+                provisioningState,
+                (provisioningIssues ?? new ChangeTrackingList<HybridComputeProvisioningIssue>()).ToList(),
+                networkSecurityPerimeter,
+                resourceAssociation,
+                profile,
+                default), name, default);
+        }
+
+        /// <summary> The Data Model for a Private Endpoint Connection associated with a Private Link Scope. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The Private Endpoint Connection properties. </param>
+        /// <returns> A new <see cref="Models.PrivateEndpointConnectionDataModel"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static PrivateEndpointConnectionDataModel PrivateEndpointConnectionDataModel(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, HybridComputePrivateEndpointConnectionProperties properties)
+        {
+            return new PrivateEndpointConnectionDataModel(properties, default);
+        }
+
+        /// <summary> Describes a Extension Metadata. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The version of the Extension being received. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="version"> The version of the Extension being received. </param>
+        /// <param name="extensionType"> The type of the Extension being received. </param>
+        /// <param name="publisher"> The publisher of the Extension being received. </param>
+        /// <returns> A new <see cref="HybridCompute.HybridComputeExtensionValueData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static HybridComputeExtensionValueData HybridComputeExtensionValueData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string version, string extensionType, string publisher)
+        {
+            return new HybridComputeExtensionValueData(version is null && extensionType is null && publisher is null ? default : new ExtensionValueProperties(version, extensionType, publisher, default), name, default);
+        }
+
+        /// <summary> Describes an Extension Metadata. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The version of the Extension being received. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="version"> The version of the Extension being received. </param>
+        /// <param name="extensionType"> The type of the Extension being received. </param>
+        /// <param name="publisher"> The publisher of the Extension being received. </param>
+        /// <param name="extensionUris"> A list of locations where the extension packages can be found. </param>
+        /// <param name="extensionSignatureUri"> Location of the signature files for the extension. </param>
+        /// <param name="operatingSystem"> The operating system (Windows, Linux, etc.) this extension supports. </param>
+        /// <param name="architecture"> Architectures (x64, arms64, etc.) that this extension supports. </param>
+        /// <returns> A new <see cref="HybridCompute.HybridComputeExtensionValueV2Data"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static HybridComputeExtensionValueV2Data HybridComputeExtensionValueV2Data(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string version, string extensionType, string publisher, IEnumerable<Uri> extensionUris, Uri extensionSignatureUri, string operatingSystem, IEnumerable<string> architecture)
+        {
+            return new HybridComputeExtensionValueV2Data(version is null && extensionType is null && publisher is null && extensionUris is null && extensionSignatureUri is null && operatingSystem is null && architecture is null ? default : new ExtensionValueV2Properties(
+                version,
+                extensionType,
+                publisher,
+                default,
+                (extensionUris ?? new ChangeTrackingList<Uri>()).ToList(),
+                extensionSignatureUri,
+                operatingSystem,
+                (architecture ?? new ChangeTrackingList<string>()).ToList()), name, default);
+        }
+
+        /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the settings resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="tenantId"> Azure resource tenant Id. </param>
+        /// <param name="gatewayResourceId"> Associated Gateway Resource Id. </param>
+        /// <returns> A new <see cref="HybridCompute.ArcSettingsData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ArcSettingsData ArcSettingsData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string tenantId, ResourceIdentifier gatewayResourceId)
+        {
+            return new ArcSettingsData(tenantId is null && gatewayResourceId is null ? default : new SettingsProperties(tenantId, gatewayResourceId is null ? default : new SettingsGatewayProperties(gatewayResourceId, default), default), name, default);
         }
 
         /// <summary> License Profile Instance View in Machine Properties. </summary>

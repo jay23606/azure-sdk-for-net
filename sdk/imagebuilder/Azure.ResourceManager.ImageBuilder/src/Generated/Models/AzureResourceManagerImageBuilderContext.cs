@@ -57,7 +57,6 @@ namespace Azure.ResourceManager.ImageBuilder
     [ModelReaderWriterBuildable(typeof(ImageTemplateWorkloadOptimization))]
     [ModelReaderWriterBuildable(typeof(PlatformImagePurchasePlan))]
     [ModelReaderWriterBuildable(typeof(SourceImageTriggerProperties))]
-    [ModelReaderWriterBuildable(typeof(SystemData))]
     [ModelReaderWriterBuildable(typeof(TriggerProperties))]
     [ModelReaderWriterBuildable(typeof(UserAssignedIdentity))]
     public partial class AzureResourceManagerImageBuilderContext : ModelReaderWriterContext

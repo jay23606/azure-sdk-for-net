@@ -20,21 +20,12 @@ namespace Azure.ResourceManager.HybridConnectivity.Models
     {
 
         /// <summary> The endpoint for the target resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The endpoint properties. </param>
+        /// <param name="name"> The endpoint name. </param>
         /// <returns> A new <see cref="HybridConnectivity.HybridConnectivityEndpointData"/> instance for mocking. </returns>
-        public static HybridConnectivityEndpointData HybridConnectivityEndpointData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, HybridConnectivityEndpointProperties properties = default)
+        public static HybridConnectivityEndpointData HybridConnectivityEndpointData(HybridConnectivityEndpointProperties properties = default, string name = default)
         {
-            return new HybridConnectivityEndpointData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new HybridConnectivityEndpointData(properties, name, default);
         }
 
         /// <summary> Endpoint details. </summary>
@@ -123,24 +114,15 @@ namespace Azure.ResourceManager.HybridConnectivity.Models
             return new ManagedProxyAsset(proxy, expiresOn, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="serviceName"> Name of the service. </param>
         /// <param name="resourceId"> The resource Id of the connectivity endpoint (optional). </param>
         /// <param name="port"> The port on which service is enabled. </param>
         /// <param name="provisioningState"> The resource provisioning state. </param>
+        /// <param name="name"> The service name. </param>
         /// <returns> A new <see cref="HybridConnectivity.HybridConnectivityServiceConfigurationData"/> instance for mocking. </returns>
-        public static HybridConnectivityServiceConfigurationData HybridConnectivityServiceConfigurationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, HybridConnectivityServiceName? serviceName = default, ResourceIdentifier resourceId = default, long? port = default, HybridConnectivityProvisioningState? provisioningState = default)
+        public static HybridConnectivityServiceConfigurationData HybridConnectivityServiceConfigurationData(HybridConnectivityServiceName? serviceName = default, ResourceIdentifier resourceId = default, long? port = default, HybridConnectivityProvisioningState? provisioningState = default, string name = default)
         {
-            return new HybridConnectivityServiceConfigurationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                serviceName is null && resourceId is null && port is null && provisioningState is null ? default : new ServiceConfigurationProperties(serviceName.GetValueOrDefault(), resourceId, port, provisioningState, default),
-                default);
+            return new HybridConnectivityServiceConfigurationData(serviceName is null && resourceId is null && port is null && provisioningState is null ? default : new ServiceConfigurationProperties(serviceName.GetValueOrDefault(), resourceId, port, provisioningState, default), name, default);
         }
 
         /// <param name="port"> The port on which service is enabled. </param>
@@ -247,27 +229,21 @@ namespace Azure.ResourceManager.HybridConnectivity.Models
         }
 
         /// <summary> Public Cloud Connector. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Represent public cloud connectors resource. </param>
         /// <param name="kind"> The kind of the public cloud connector. </param>
         /// <returns> A new <see cref="HybridConnectivity.PublicCloudConnectorData"/> instance for mocking. </returns>
-        public static PublicCloudConnectorData PublicCloudConnectorData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, PublicCloudConnectorProperties properties = default, PublicCloudHostType? kind = default)
+        public static PublicCloudConnectorData PublicCloudConnectorData(IDictionary<string, string> tags = default, AzureLocation location = default, PublicCloudConnectorProperties properties = default, string name = default, PublicCloudHostType? kind = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new PublicCloudConnectorData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 properties,
+                name,
                 kind,
                 default);
         }
@@ -365,21 +341,12 @@ namespace Azure.ResourceManager.HybridConnectivity.Models
         }
 
         /// <summary> Solution Configuration. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Represent Solution Configuration Resource. </param>
         /// <returns> A new <see cref="HybridConnectivity.PublicCloudConnectorSolutionConfigurationData"/> instance for mocking. </returns>
-        public static PublicCloudConnectorSolutionConfigurationData PublicCloudConnectorSolutionConfigurationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, PublicCloudConnectorSolutionConfigurationProperties properties = default)
+        public static PublicCloudConnectorSolutionConfigurationData PublicCloudConnectorSolutionConfigurationData(PublicCloudConnectorSolutionConfigurationProperties properties = default, string name = default)
         {
-            return new PublicCloudConnectorSolutionConfigurationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new PublicCloudConnectorSolutionConfigurationData(properties, name, default);
         }
 
         /// <summary> Solution configuration resource. </summary>
@@ -430,21 +397,12 @@ namespace Azure.ResourceManager.HybridConnectivity.Models
         }
 
         /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Inventory resource. </param>
         /// <returns> A new <see cref="HybridConnectivity.PublicCloudInventoryData"/> instance for mocking. </returns>
-        public static PublicCloudInventoryData PublicCloudInventoryData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, PublicCloudInventoryProperties properties = default)
+        public static PublicCloudInventoryData PublicCloudInventoryData(PublicCloudInventoryProperties properties = default, string name = default)
         {
-            return new PublicCloudInventoryData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new PublicCloudInventoryData(properties, name, default);
         }
 
         /// <summary> Definition of inventory. </summary>
@@ -468,21 +426,12 @@ namespace Azure.ResourceManager.HybridConnectivity.Models
         }
 
         /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Solution Type resource. </param>
         /// <returns> A new <see cref="HybridConnectivity.PublicCloudConnectorSolutionTypeData"/> instance for mocking. </returns>
-        public static PublicCloudConnectorSolutionTypeData PublicCloudConnectorSolutionTypeData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, PublicCloudConnectorSolutionTypeProperties properties = default)
+        public static PublicCloudConnectorSolutionTypeData PublicCloudConnectorSolutionTypeData(PublicCloudConnectorSolutionTypeProperties properties = default, string name = default)
         {
-            return new PublicCloudConnectorSolutionTypeData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new PublicCloudConnectorSolutionTypeData(properties, name, default);
         }
 
         /// <summary> Definition of Solution type resource. </summary>
@@ -532,6 +481,96 @@ namespace Azure.ResourceManager.HybridConnectivity.Models
                 default);
         }
 
+        /// <summary> The endpoint for the target resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The endpoint name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The endpoint properties. </param>
+        /// <returns> A new <see cref="HybridConnectivity.HybridConnectivityEndpointData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static HybridConnectivityEndpointData HybridConnectivityEndpointData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, HybridConnectivityEndpointProperties properties)
+        {
+            return new HybridConnectivityEndpointData(properties, name, default);
+        }
+
+        /// <summary> The service configuration details associated with the target resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The service name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="serviceName"> Name of the service. </param>
+        /// <param name="resourceId"> The resource Id of the connectivity endpoint (optional). </param>
+        /// <param name="port"> The port on which service is enabled. </param>
+        /// <param name="provisioningState"> The resource provisioning state. </param>
+        /// <returns> A new <see cref="HybridConnectivity.HybridConnectivityServiceConfigurationData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static HybridConnectivityServiceConfigurationData HybridConnectivityServiceConfigurationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, HybridConnectivityServiceName? serviceName, ResourceIdentifier resourceId, long? port, HybridConnectivityProvisioningState? provisioningState)
+        {
+            return new HybridConnectivityServiceConfigurationData(serviceName is null && resourceId is null && port is null && provisioningState is null ? default : new ServiceConfigurationProperties(serviceName.GetValueOrDefault(), resourceId, port, provisioningState, default), name, default);
+        }
+
+        /// <summary> Public Cloud Connector. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Represent public cloud connectors resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="kind"> The kind of the public cloud connector. </param>
+        /// <returns> A new <see cref="HybridConnectivity.PublicCloudConnectorData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static PublicCloudConnectorData PublicCloudConnectorData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, PublicCloudConnectorProperties properties, PublicCloudHostType? kind)
+        {
+            return new PublicCloudConnectorData(
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                properties,
+                name,
+                kind,
+                default);
+        }
+
+        /// <summary> Solution Configuration. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Represent Solution Configuration Resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="HybridConnectivity.PublicCloudConnectorSolutionConfigurationData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static PublicCloudConnectorSolutionConfigurationData PublicCloudConnectorSolutionConfigurationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, PublicCloudConnectorSolutionConfigurationProperties properties)
+        {
+            return new PublicCloudConnectorSolutionConfigurationData(properties, name, default);
+        }
+
+        /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Inventory resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="HybridConnectivity.PublicCloudInventoryData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static PublicCloudInventoryData PublicCloudInventoryData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, PublicCloudInventoryProperties properties)
+        {
+            return new PublicCloudInventoryData(properties, name, default);
+        }
+
+        /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Solution Type resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="HybridConnectivity.PublicCloudConnectorSolutionTypeData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static PublicCloudConnectorSolutionTypeData PublicCloudConnectorSolutionTypeData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, PublicCloudConnectorSolutionTypeProperties properties)
+        {
+            return new PublicCloudConnectorSolutionTypeData(properties, name, default);
+        }
+
         /// <summary> The properties of Solution Type. </summary>
         /// <param name="solutionType"> The type of the solution. </param>
         /// <param name="solutionAdditionalProperties"></param>
@@ -543,10 +582,10 @@ namespace Azure.ResourceManager.HybridConnectivity.Models
         }
 
         /// <summary> Public Cloud Connector. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Represent public cloud connectors resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
@@ -555,13 +594,10 @@ namespace Azure.ResourceManager.HybridConnectivity.Models
         public static PublicCloudConnectorData PublicCloudConnectorData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, PublicCloudConnectorProperties properties)
         {
             return new PublicCloudConnectorData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 properties,
+                name,
                 default,
                 default);
         }

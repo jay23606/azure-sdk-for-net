@@ -166,25 +166,15 @@ namespace Azure.ResourceManager.HorizonDB.Models
         }
 
         /// <summary> Represents the HorizonDB pool. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <param name="tags"> Resource tags. </param>
+        /// <param name="name"> The name of the HorizonDB pool. </param>
         /// <returns> A new <see cref="HorizonDB.HorizonDBPoolData"/> instance for mocking. </returns>
-        public static HorizonDBPoolData HorizonDBPoolData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, HorizonDBPoolProperties properties = default, IDictionary<string, string> tags = default)
+        public static HorizonDBPoolData HorizonDBPoolData(HorizonDBPoolProperties properties = default, IDictionary<string, string> tags = default, string name = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new HorizonDBPoolData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new HorizonDBPoolData(properties, tags ?? new ChangeTrackingDictionary<string, string>(), name, default);
         }
 
         /// <summary> Properties of a HorizonDB pool. </summary>
@@ -208,21 +198,12 @@ namespace Azure.ResourceManager.HorizonDB.Models
         }
 
         /// <summary> Represents the HorizonDB replica. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the HorizonDB replica. </param>
         /// <returns> A new <see cref="HorizonDB.HorizonDBReplicaData"/> instance for mocking. </returns>
-        public static HorizonDBReplicaData HorizonDBReplicaData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, HorizonDBReplicaProperties properties = default)
+        public static HorizonDBReplicaData HorizonDBReplicaData(HorizonDBReplicaProperties properties = default, string name = default)
         {
-            return new HorizonDBReplicaData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new HorizonDBReplicaData(properties, name, default);
         }
 
         /// <summary> Properties of a HorizonDB replica. </summary>
@@ -251,21 +232,12 @@ namespace Azure.ResourceManager.HorizonDB.Models
         }
 
         /// <summary> Represents the HorizonDB firewall rule. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the HorizonDB firewall rule. </param>
         /// <returns> A new <see cref="HorizonDB.HorizonDBFirewallRuleData"/> instance for mocking. </returns>
-        public static HorizonDBFirewallRuleData HorizonDBFirewallRuleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, HorizonDBFirewallRuleProperties properties = default)
+        public static HorizonDBFirewallRuleData HorizonDBFirewallRuleData(HorizonDBFirewallRuleProperties properties = default, string name = default)
         {
-            return new HorizonDBFirewallRuleData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new HorizonDBFirewallRuleData(properties, name, default);
         }
 
         /// <summary> Properties of a HorizonDB firewall rule. </summary>
@@ -280,21 +252,11 @@ namespace Azure.ResourceManager.HorizonDB.Models
         }
 
         /// <summary> A private endpoint connection resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The private endpoint connection properties. </param>
         /// <returns> A new <see cref="HorizonDB.HorizonDBPrivateEndpointConnectionData"/> instance for mocking. </returns>
-        public static HorizonDBPrivateEndpointConnectionData HorizonDBPrivateEndpointConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, HorizonDBPrivateEndpointConnectionProperties properties = default)
+        public static HorizonDBPrivateEndpointConnectionData HorizonDBPrivateEndpointConnectionData(HorizonDBPrivateEndpointConnectionProperties properties = default)
         {
-            return new HorizonDBPrivateEndpointConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new HorizonDBPrivateEndpointConnectionData(properties, default);
         }
 
         /// <param name="groupIds"> The group ids for the private endpoint resource. </param>
@@ -320,21 +282,12 @@ namespace Azure.ResourceManager.HorizonDB.Models
         }
 
         /// <summary> Represents the HorizonDB private link resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the private link resource. </param>
         /// <returns> A new <see cref="HorizonDB.HorizonDBPrivateLinkResourceData"/> instance for mocking. </returns>
-        public static HorizonDBPrivateLinkResourceData HorizonDBPrivateLinkResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, HorizonDBPrivateLinkResourceProperties properties = default)
+        public static HorizonDBPrivateLinkResourceData HorizonDBPrivateLinkResourceData(HorizonDBPrivateLinkResourceProperties properties = default, string name = default)
         {
-            return new HorizonDBPrivateLinkResourceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new HorizonDBPrivateLinkResourceData(properties, name, default);
         }
 
         /// <summary> Properties of a private link resource. </summary>
@@ -456,21 +409,12 @@ namespace Azure.ResourceManager.HorizonDB.Models
         }
 
         /// <summary> Represents an Entra ID administrator configured on a HorizonDB cluster. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The Entra ID object identifier of the principal (an RFC 4122 GUID). </param>
         /// <returns> A new <see cref="HorizonDB.HorizonDBAdministratorData"/> instance for mocking. </returns>
-        public static HorizonDBAdministratorData HorizonDBAdministratorData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, HorizonDBAdministratorProperties properties = default)
+        public static HorizonDBAdministratorData HorizonDBAdministratorData(HorizonDBAdministratorProperties properties = default, string name = default)
         {
-            return new HorizonDBAdministratorData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new HorizonDBAdministratorData(properties, name, default);
         }
 
         /// <summary> Properties of a HorizonDB administrator. </summary>

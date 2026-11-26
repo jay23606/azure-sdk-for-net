@@ -19,21 +19,12 @@ namespace Azure.ResourceManager.ImageBuilder.Models
     {
 
         /// <summary> Represents a trigger that can invoke an image template build. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The properties of a trigger. </param>
+        /// <param name="name"> The name of the trigger. </param>
         /// <returns> A new <see cref="ImageBuilder.ImageTemplateTriggerData"/> instance for mocking. </returns>
-        public static ImageTemplateTriggerData ImageTemplateTriggerData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, TriggerProperties properties = default)
+        public static ImageTemplateTriggerData ImageTemplateTriggerData(TriggerProperties properties = default, string name = default)
         {
-            return new ImageTemplateTriggerData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ImageTemplateTriggerData(properties, name, default);
         }
 
         /// <summary>
@@ -68,10 +59,6 @@ namespace Azure.ResourceManager.ImageBuilder.Models
             return new SourceImageTriggerProperties("SourceImage", status, provisioningState, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="source"> Specifies the properties used to describe the source image. </param>
@@ -90,17 +77,14 @@ namespace Azure.ResourceManager.ImageBuilder.Models
         /// <param name="exactStagingResourceGroup"> The staging resource group id in the same subscription as the image template that will be used to build the image. This read-only field differs from 'stagingResourceGroup' only if the value specified in the 'stagingResourceGroup' field is empty. </param>
         /// <param name="managedResourceTags"> Tags that will be applied to the resource group and/or resources created by the service. </param>
         /// <param name="autoRunState"> Enabling this field will trigger an automatic build on image template creation or update. </param>
+        /// <param name="name"> The name of the image Template. </param>
         /// <param name="identity"> The identity of the image template, if configured. </param>
         /// <returns> A new <see cref="ImageBuilder.ImageTemplateData"/> instance for mocking. </returns>
-        public static ImageTemplateData ImageTemplateData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ImageTemplateSource source = default, IEnumerable<ImageTemplateCustomizer> customize = default, ImageTemplateOptimizeConfig optimize = default, ImageTemplateValidationConfig validate = default, IEnumerable<ImageTemplateDistributor> distribute = default, ImageTemplateErrorHandling errorHandling = default, ImageBuilderProvisioningState? provisioningState = default, ImageBuilderProvisioningError provisioningError = default, ImageTemplateLastRunStatus lastRunStatus = default, int? buildTimeoutInMinutes = default, ImageTemplateVmProfile vmProfile = default, IEnumerable<ImageBuilderDataDisk> additionalDataDisks = default, string stagingResourceGroup = default, string exactStagingResourceGroup = default, IDictionary<string, string> managedResourceTags = default, ImageTemplateAutoRunState? autoRunState = default, ImageTemplateIdentity identity = default)
+        public static ImageTemplateData ImageTemplateData(IDictionary<string, string> tags = default, AzureLocation location = default, ImageTemplateSource source = default, IEnumerable<ImageTemplateCustomizer> customize = default, ImageTemplateOptimizeConfig optimize = default, ImageTemplateValidationConfig validate = default, IEnumerable<ImageTemplateDistributor> distribute = default, ImageTemplateErrorHandling errorHandling = default, ImageBuilderProvisioningState? provisioningState = default, ImageBuilderProvisioningError provisioningError = default, ImageTemplateLastRunStatus lastRunStatus = default, int? buildTimeoutInMinutes = default, ImageTemplateVmProfile vmProfile = default, IEnumerable<ImageBuilderDataDisk> additionalDataDisks = default, string stagingResourceGroup = default, string exactStagingResourceGroup = default, IDictionary<string, string> managedResourceTags = default, ImageTemplateAutoRunState? autoRunState = default, string name = default, ImageTemplateIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new ImageTemplateData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 source is null && customize is null && optimize is null && validate is null && distribute is null && errorHandling is null && provisioningState is null && provisioningError is null && lastRunStatus is null && buildTimeoutInMinutes is null && vmProfile is null && additionalDataDisks is null && stagingResourceGroup is null && exactStagingResourceGroup is null && autoRunState is null && managedResourceTags is null ? default : new ImageTemplateProperties(
@@ -121,6 +105,7 @@ namespace Azure.ResourceManager.ImageBuilder.Models
                     autoRunState is null ? default : new ImageTemplateAutoRun(autoRunState, default),
                     managedResourceTags ?? new ChangeTrackingDictionary<string, string>(),
                     default),
+                name,
                 identity,
                 default);
         }
@@ -601,23 +586,14 @@ namespace Azure.ResourceManager.ImageBuilder.Models
             return new ImageTemplatePatch(identity, tags ?? new ChangeTrackingDictionary<string, string>(), distribute is null && vmProfile is null ? default : new ImageTemplatePatchProperties((distribute ?? new ChangeTrackingList<ImageTemplateDistributor>()).ToList(), vmProfile, default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="artifactId"> The resource id of the artifact. </param>
         /// <param name="artifactUri"> The location URI of the artifact. </param>
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
+        /// <param name="name"> The name of the run output. </param>
         /// <returns> A new <see cref="ImageBuilder.ImageTemplateRunOutputData"/> instance for mocking. </returns>
-        public static ImageTemplateRunOutputData ImageTemplateRunOutputData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string artifactId = default, string artifactUri = default, ImageBuilderProvisioningState? provisioningState = default)
+        public static ImageTemplateRunOutputData ImageTemplateRunOutputData(string artifactId = default, string artifactUri = default, ImageBuilderProvisioningState? provisioningState = default, string name = default)
         {
-            return new ImageTemplateRunOutputData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                artifactId is null && artifactUri is null && provisioningState is null ? default : new RunOutputProperties(artifactId, artifactUri, provisioningState, default),
-                default);
+            return new ImageTemplateRunOutputData(artifactId is null && artifactUri is null && provisioningState is null ? default : new RunOutputProperties(artifactId, artifactUri, provisioningState, default), name, default);
         }
     }
 }
