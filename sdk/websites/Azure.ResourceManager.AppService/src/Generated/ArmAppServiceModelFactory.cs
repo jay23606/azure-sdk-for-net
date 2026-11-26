@@ -144,6 +144,50 @@ namespace Azure.ResourceManager.AppService.Models
             return new AppServiceNameValuePair(name, value, default);
         }
 
+        /// <param name="provisioningState"> Gets the ProvisioningState. </param>
+        /// <param name="provisioningDetails"> Gets the ProvisioningDetails. </param>
+        /// <param name="dnsSuffix"> The default custom domain suffix to use for all sites deployed on the ASE. </param>
+        /// <param name="certificateUri"> The URL referencing the Azure Key Vault certificate secret that should be used as the default SSL/TLS certificate for sites with the custom domain suffix. </param>
+        /// <param name="keyVaultReferenceIdentity"> The user-assigned identity to use for resolving the key vault certificate reference. If not specified, the system-assigned ASE identity will be used if available. </param>
+        /// <param name="name"></param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="AppService.CustomDnsSuffixConfigurationData"/> instance for mocking. </returns>
+        public static CustomDnsSuffixConfigurationData CustomDnsSuffixConfigurationData(CustomDnsSuffixProvisioningState? provisioningState, string provisioningDetails, string dnsSuffix, Uri certificateUri = default, string keyVaultReferenceIdentity = default, string name = default, string kind = default)
+        {
+            return new CustomDnsSuffixConfigurationData(provisioningState is null && provisioningDetails is null && dnsSuffix is null && certificateUri is null && keyVaultReferenceIdentity is null ? default : new CustomDnsSuffixConfigurationProperties(
+                provisioningState,
+                provisioningDetails,
+                dnsSuffix,
+                certificateUri,
+                keyVaultReferenceIdentity,
+                default), name, kind, default);
+        }
+
+        /// <param name="windowsOutboundIPAddresses"> Gets the WindowsOutboundIPAddresses. </param>
+        /// <param name="linuxOutboundIPAddresses"> Gets the LinuxOutboundIPAddresses. </param>
+        /// <param name="externalInboundIPAddresses"> Gets the ExternalInboundIPAddresses. </param>
+        /// <param name="internalInboundIPAddresses"> Gets the InternalInboundIPAddresses. </param>
+        /// <param name="allowNewPrivateEndpointConnections"> Property to enable and disable new private endpoint connection creation on ASE. </param>
+        /// <param name="isFtpEnabled"> Property to enable and disable FTP on ASEV3. </param>
+        /// <param name="isRemoteDebugEnabled"> Property to enable and disable Remote Debug on ASEV3. </param>
+        /// <param name="inboundIPAddressOverride"> Customer provided Inbound IP Address. Only able to be set on Ase create. </param>
+        /// <param name="name"></param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="AppService.AseV3NetworkingConfigurationData"/> instance for mocking. </returns>
+        public static AseV3NetworkingConfigurationData AseV3NetworkingConfigurationData(IEnumerable<IPAddress> windowsOutboundIPAddresses, IEnumerable<IPAddress> linuxOutboundIPAddresses, IEnumerable<IPAddress> externalInboundIPAddresses, IEnumerable<IPAddress> internalInboundIPAddresses = default, bool? allowNewPrivateEndpointConnections = default, bool? isFtpEnabled = default, bool? isRemoteDebugEnabled = default, string inboundIPAddressOverride = default, string name = default, string kind = default)
+        {
+            return new AseV3NetworkingConfigurationData(windowsOutboundIPAddresses is null && linuxOutboundIPAddresses is null && externalInboundIPAddresses is null && internalInboundIPAddresses is null && allowNewPrivateEndpointConnections is null && isFtpEnabled is null && isRemoteDebugEnabled is null && inboundIPAddressOverride is null ? default : new AseV3NetworkingConfigurationProperties(
+                (windowsOutboundIPAddresses ?? new ChangeTrackingList<IPAddress>()).ToList(),
+                (linuxOutboundIPAddresses ?? new ChangeTrackingList<IPAddress>()).ToList(),
+                (externalInboundIPAddresses ?? new ChangeTrackingList<IPAddress>()).ToList(),
+                (internalInboundIPAddresses ?? new ChangeTrackingList<IPAddress>()).ToList(),
+                allowNewPrivateEndpointConnections,
+                isFtpEnabled,
+                isRemoteDebugEnabled,
+                inboundIPAddressOverride,
+                default), name, kind, default);
+        }
+
         /// <summary> Describes the result of resource validation. </summary>
         /// <param name="status"> Result of validation. </param>
         /// <param name="error"> Error details for the case when validation fails. </param>
@@ -313,6 +357,15 @@ namespace Azure.ResourceManager.AppService.Models
                 default);
         }
 
+        /// <param name="value"> String representation of the identity. </param>
+        /// <param name="name"> Name of domain ownership identifier. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="AppService.AppServiceIdentifierData"/> instance for mocking. </returns>
+        public static AppServiceIdentifierData AppServiceIdentifierData(string value, string name, string kind)
+        {
+            return new AppServiceIdentifierData(value is null ? default : new IdentifierProperties(value, default), name, kind, default);
+        }
+
         /// <summary> Identifies an object. </summary>
         /// <param name="name"> Name of the object. </param>
         /// <returns> A new <see cref="Models.AppServiceDomainNameIdentifier"/> instance for mocking. </returns>
@@ -471,26 +524,15 @@ namespace Azure.ResourceManager.AppService.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="message"> Text describing the validation outcome. </param>
         /// <param name="isFailed"> A flag describing whether or not validation failed. </param>
         /// <param name="failedTests"> A list of tests that failed in the validation. </param>
         /// <param name="warnings"> A list of warnings generated during validation. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="Models.VirtualNetworkValidationFailureDetails"/> instance for mocking. </returns>
-        public static VirtualNetworkValidationFailureDetails VirtualNetworkValidationFailureDetails(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string message = default, bool? isFailed = default, IEnumerable<VirtualNetworkValidationTestFailure> failedTests = default, IEnumerable<VirtualNetworkValidationTestFailure> warnings = default, string kind = default)
+        public static VirtualNetworkValidationFailureDetails VirtualNetworkValidationFailureDetails(string message = default, bool? isFailed = default, IEnumerable<VirtualNetworkValidationTestFailure> failedTests = default, IEnumerable<VirtualNetworkValidationTestFailure> warnings = default, string kind = default)
         {
-            return new VirtualNetworkValidationFailureDetails(
-                id,
-                name,
-                resourceType,
-                systemData,
-                message is null && isFailed is null && failedTests is null && warnings is null ? default : new VnetValidationFailureDetailsProperties(message, isFailed, (failedTests ?? new ChangeTrackingList<VirtualNetworkValidationTestFailure>()).ToList(), (warnings ?? new ChangeTrackingList<VirtualNetworkValidationTestFailure>()).ToList(), default),
-                kind,
-                default);
+            return new VirtualNetworkValidationFailureDetails(message is null && isFailed is null && failedTests is null && warnings is null ? default : new VnetValidationFailureDetailsProperties(message, isFailed, (failedTests ?? new ChangeTrackingList<VirtualNetworkValidationTestFailure>()).ToList(), (warnings ?? new ChangeTrackingList<VirtualNetworkValidationTestFailure>()).ToList(), default), kind, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -634,35 +676,24 @@ namespace Azure.ResourceManager.AppService.Models
             return new LogSpecification(name, displayName, blobDuration, logFilterPattern, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="workerSizeId"> Worker size ID for referencing this worker pool. </param>
         /// <param name="computeMode"> Shared or dedicated app hosting. </param>
         /// <param name="workerSize"> VM size of the worker pool instances. </param>
         /// <param name="workerCount"> Number of instances in the worker pool. </param>
         /// <param name="instanceNames"> Names of all instances in the worker pool (read only). </param>
+        /// <param name="name"></param>
         /// <param name="sku"> Description of a SKU for a scalable resource. </param>
         /// <param name="kind"> Kind of resource. If the resource is an app, you can refer to https://github.com/Azure/app-service-linux-docs/blob/master/Things_You_Should_Know/kind_property.md#app-service-resource-kind-reference for details supported values for kind. </param>
         /// <returns> A new <see cref="AppService.AppServiceWorkerPoolData"/> instance for mocking. </returns>
-        public static AppServiceWorkerPoolData AppServiceWorkerPoolData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, int? workerSizeId = default, ComputeModeOption? computeMode = default, string workerSize = default, int? workerCount = default, IEnumerable<string> instanceNames = default, AppServiceSkuDescription sku = default, string kind = default)
+        public static AppServiceWorkerPoolData AppServiceWorkerPoolData(int? workerSizeId = default, ComputeModeOption? computeMode = default, string workerSize = default, int? workerCount = default, IEnumerable<string> instanceNames = default, string name = default, AppServiceSkuDescription sku = default, string kind = default)
         {
-            return new AppServiceWorkerPoolData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                workerSizeId is null && computeMode is null && workerSize is null && workerCount is null && instanceNames is null ? default : new WorkerPool(
-                    workerSizeId,
-                    computeMode,
-                    workerSize,
-                    workerCount,
-                    (instanceNames ?? new ChangeTrackingList<string>()).ToList(),
-                    default),
-                sku,
-                kind,
-                default);
+            return new AppServiceWorkerPoolData(workerSizeId is null && computeMode is null && workerSize is null && workerCount is null && instanceNames is null ? default : new WorkerPool(
+                workerSizeId,
+                computeMode,
+                workerSize,
+                workerCount,
+                (instanceNames ?? new ChangeTrackingList<string>()).ToList(),
+                default), name, sku, kind, default);
         }
 
         /// <summary> Description of a SKU for a scalable resource. </summary>
@@ -693,25 +724,14 @@ namespace Azure.ResourceManager.AppService.Models
         }
 
         /// <summary> Metadata for the metrics. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> ResourceMetricDefinition resource specific properties. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="Models.ResourceMetricDefinition"/> instance for mocking. </returns>
-        public static ResourceMetricDefinition ResourceMetricDefinition(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IReadOnlyDictionary<string, string> properties = default, string kind = default)
+        public static ResourceMetricDefinition ResourceMetricDefinition(IReadOnlyDictionary<string, string> properties = default, string kind = default)
         {
             properties ??= new ChangeTrackingDictionary<string, string>();
 
-            return new ResourceMetricDefinition(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties ?? new ChangeTrackingDictionary<string, string>(),
-                kind,
-                default);
+            return new ResourceMetricDefinition(properties ?? new ChangeTrackingDictionary<string, string>(), kind, default);
         }
 
         /// <summary> Metrics availability and retention. </summary>
@@ -733,10 +753,6 @@ namespace Azure.ResourceManager.AppService.Models
             return new AppServicePoolSkuInfo(resourceType, sku, capacity, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="displayName"> Friendly name shown in the UI. </param>
         /// <param name="resourceName"> Name of the quota resource. </param>
         /// <param name="unit"> Units of measurement for the quota resource. </param>
@@ -747,23 +763,78 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="siteMode"> Site mode used for this usage. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="Models.AppServiceUsage"/> instance for mocking. </returns>
-        public static AppServiceUsage AppServiceUsage(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string displayName = default, string resourceName = default, string unit = default, long? currentValue = default, long? limit = default, DateTimeOffset? nextResetOn = default, ComputeModeOption? computeMode = default, string siteMode = default, string kind = default)
+        public static AppServiceUsage AppServiceUsage(string displayName = default, string resourceName = default, string unit = default, long? currentValue = default, long? limit = default, DateTimeOffset? nextResetOn = default, ComputeModeOption? computeMode = default, string siteMode = default, string kind = default)
         {
-            return new AppServiceUsage(
-                id,
-                name,
-                resourceType,
-                systemData,
-                displayName is null && resourceName is null && unit is null && currentValue is null && limit is null && nextResetOn is null && computeMode is null && siteMode is null ? default : new UsageProperties(
-                    displayName,
-                    resourceName,
-                    unit,
-                    currentValue,
-                    limit,
-                    nextResetOn,
-                    computeMode,
-                    siteMode,
+            return new AppServiceUsage(displayName is null && resourceName is null && unit is null && currentValue is null && limit is null && nextResetOn is null && computeMode is null && siteMode is null ? default : new UsageProperties(
+                displayName,
+                resourceName,
+                unit,
+                currentValue,
+                limit,
+                nextResetOn,
+                computeMode,
+                siteMode,
+                default), kind, default);
+        }
+
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="provisioningState"> Provisioning state of the App Service Environment. </param>
+        /// <param name="status"> Current status of the App Service Environment. </param>
+        /// <param name="virtualNetwork"> Description of the Virtual Network. </param>
+        /// <param name="internalLoadBalancingMode"> Specifies which endpoints to serve internally in the Virtual Network for the App Service Environment. </param>
+        /// <param name="multiSize"> Front-end VM size, e.g. "Medium", "Large". </param>
+        /// <param name="multiRoleCount"> Number of front-end instances. </param>
+        /// <param name="ipSslAddressCount"> Number of IP SSL addresses reserved for the App Service Environment. </param>
+        /// <param name="dnsSuffix"> DNS suffix of the App Service Environment. </param>
+        /// <param name="maximumNumberOfMachines"> Maximum number of VMs in the App Service Environment. </param>
+        /// <param name="frontEndScaleFactor"> Scale factor for front-ends. </param>
+        /// <param name="isSuspended">
+        /// &lt;code&gt;true&lt;/code&gt; if the App Service Environment is suspended; otherwise, &lt;code&gt;false&lt;/code&gt;. The environment can be suspended, e.g. when the management endpoint is no longer available
+        /// (most likely because NSG blocked the incoming traffic).
+        /// </param>
+        /// <param name="clusterSettings"> Custom settings for changing the behavior of the App Service Environment. </param>
+        /// <param name="userWhitelistedIPRanges"> User added ip ranges to whitelist on ASE db. </param>
+        /// <param name="hasLinuxWorkers"> Flag that displays whether an ASE has linux workers or not. </param>
+        /// <param name="upgradePreference"> Upgrade Preference. </param>
+        /// <param name="dedicatedHostCount"> Dedicated Host Count. </param>
+        /// <param name="isZoneRedundant"> Whether or not this App Service Environment is zone-redundant. </param>
+        /// <param name="customDnsSuffixConfiguration"> Full view of the custom domain suffix configuration for ASEv3. </param>
+        /// <param name="networkingConfiguration"> Full view of networking configuration for an ASE. </param>
+        /// <param name="upgradeAvailability"> Whether an upgrade is available for this App Service Environment. </param>
+        /// <param name="name"> Name of the App Service Environment. </param>
+        /// <param name="kind"> Kind of resource. If the resource is an app, you can refer to https://github.com/Azure/app-service-linux-docs/blob/master/Things_You_Should_Know/kind_property.md#app-service-resource-kind-reference for details supported values for kind. </param>
+        /// <returns> A new <see cref="AppService.AppServiceEnvironmentData"/> instance for mocking. </returns>
+        public static AppServiceEnvironmentData AppServiceEnvironmentData(IDictionary<string, string> tags, AzureLocation location, ProvisioningState? provisioningState = default, HostingEnvironmentStatus? status = default, AppServiceVirtualNetworkProfile virtualNetwork = default, LoadBalancingMode? internalLoadBalancingMode = default, string multiSize = default, int? multiRoleCount = default, int? ipSslAddressCount = default, string dnsSuffix = default, int? maximumNumberOfMachines = default, int? frontEndScaleFactor = default, bool? isSuspended = default, IEnumerable<AppServiceNameValuePair> clusterSettings = default, IEnumerable<string> userWhitelistedIPRanges = default, bool? hasLinuxWorkers = default, AppServiceEnvironmentUpgradePreference? upgradePreference = default, int? dedicatedHostCount = default, bool? isZoneRedundant = default, CustomDnsSuffixConfigurationData customDnsSuffixConfiguration = default, AseV3NetworkingConfigurationData networkingConfiguration = default, AppServiceEnvironmentUpgradeAvailability? upgradeAvailability = default, string name = default, string kind = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new AppServiceEnvironmentData(
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                provisioningState is null && status is null && virtualNetwork is null && internalLoadBalancingMode is null && multiSize is null && multiRoleCount is null && ipSslAddressCount is null && dnsSuffix is null && maximumNumberOfMachines is null && frontEndScaleFactor is null && isSuspended is null && clusterSettings is null && userWhitelistedIPRanges is null && hasLinuxWorkers is null && upgradePreference is null && dedicatedHostCount is null && isZoneRedundant is null && customDnsSuffixConfiguration is null && networkingConfiguration is null && upgradeAvailability is null ? default : new AppServiceEnvironmentProperties(
+                    provisioningState,
+                    status,
+                    virtualNetwork,
+                    internalLoadBalancingMode,
+                    multiSize,
+                    multiRoleCount,
+                    ipSslAddressCount,
+                    dnsSuffix,
+                    maximumNumberOfMachines,
+                    frontEndScaleFactor,
+                    isSuspended,
+                    (clusterSettings ?? new ChangeTrackingList<AppServiceNameValuePair>()).ToList(),
+                    (userWhitelistedIPRanges ?? new ChangeTrackingList<string>()).ToList(),
+                    hasLinuxWorkers,
+                    upgradePreference,
+                    dedicatedHostCount,
+                    isZoneRedundant,
+                    customDnsSuffixConfiguration,
+                    networkingConfiguration,
+                    upgradeAvailability,
                     default),
+                name,
                 kind,
                 default);
         }
@@ -868,10 +939,6 @@ namespace Azure.ResourceManager.AppService.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="state"> Current state of the app. </param>
@@ -951,19 +1018,16 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="managedEnvironmentId"> Azure Resource Manager ID of the customer's selected Managed Environment on which to host this app. This must be of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.App/managedEnvironments/{managedEnvironmentName}. </param>
         /// <param name="sku"> Current SKU of application based on associated App Service Plan. Some valid SKU values are Free, Shared, Basic, Dynamic, FlexConsumption, Standard, Premium, PremiumV2, PremiumV3, Isolated, IsolatedV2. </param>
         /// <param name="platformReleaseChannel"> The platform release channel for the site. Latest receives updates earliest, followed by Standard, then Extended. </param>
+        /// <param name="name"> Name of the app. </param>
         /// <param name="identity"> Managed service identity. </param>
         /// <param name="extendedLocation"> Extended Location. </param>
         /// <param name="kind"> Kind of resource. If the resource is an app, you can refer to https://github.com/Azure/app-service-linux-docs/blob/master/Things_You_Should_Know/kind_property.md#app-service-resource-kind-reference for details supported values for kind. </param>
         /// <returns> A new <see cref="AppService.WebSiteData"/> instance for mocking. </returns>
-        public static WebSiteData WebSiteData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string state = default, IEnumerable<string> hostNames = default, string repositorySiteName = default, AppServiceUsageState? usageState = default, bool? isEnabled = default, bool? isSiteScopedCertificatesEnabled = default, IEnumerable<string> enabledHostNames = default, WebSiteAvailabilityState? availabilityState = default, IEnumerable<HostNameSslState> hostNameSslStates = default, ResourceIdentifier appServicePlanId = default, bool? isReserved = default, bool? isXenon = default, bool? isHyperV = default, DateTimeOffset? lastModifiedTimeUtc = default, SiteDnsConfig dnsConfiguration = default, OutboundVnetRouting outboundVnetRouting = default, SiteConfigProperties siteConfig = default, FunctionAppConfig functionAppConfig = default, AppDaprConfig daprConfig = default, AiIntegration aiIntegration = default, string workloadProfileName = default, FunctionAppResourceConfig resourceConfig = default, IEnumerable<string> trafficManagerHostNames = default, bool? isScmSiteAlsoStopped = default, string targetSwapSlot = default, HostingEnvironmentProfile hostingEnvironmentProfile = default, bool? isClientAffinityEnabled = default, bool? isClientAffinityPartitioningEnabled = default, bool? isClientAffinityProxyEnabled = default, bool? isClientCertEnabled = default, ClientCertMode? clientCertMode = default, string clientCertExclusionPaths = default, AppServiceIPMode? ipMode = default, bool? isEndToEndEncryptionEnabled = default, bool? isSshEnabled = default, bool? isHostNameDisabled = default, string customDomainVerificationId = default, string outboundIPAddresses = default, string possibleOutboundIPAddresses = default, int? containerSize = default, int? dailyMemoryTimeQuota = default, DateTimeOffset? suspendOn = default, int? maxNumberOfWorkers = default, CloningInfo cloningInfo = default, string resourceGroup = default, bool? isDefaultContainer = default, string defaultHostName = default, SlotSwapStatus slotSwapStatus = default, bool? isHttpsOnly = default, RedundancyMode? redundancyMode = default, Guid? inProgressOperationId = default, string publicNetworkAccess = default, bool? isStorageAccountRequired = default, string keyVaultReferenceIdentity = default, AutoGeneratedDomainNameLabelScope? autoGeneratedDomainNameLabelScope = default, ResourceIdentifier virtualNetworkSubnetId = default, string managedEnvironmentId = default, string sku = default, PlatformReleaseChannel? platformReleaseChannel = default, ManagedServiceIdentity identity = default, ExtendedLocation extendedLocation = default, string kind = default)
+        public static WebSiteData WebSiteData(IDictionary<string, string> tags = default, AzureLocation location = default, string state = default, IEnumerable<string> hostNames = default, string repositorySiteName = default, AppServiceUsageState? usageState = default, bool? isEnabled = default, bool? isSiteScopedCertificatesEnabled = default, IEnumerable<string> enabledHostNames = default, WebSiteAvailabilityState? availabilityState = default, IEnumerable<HostNameSslState> hostNameSslStates = default, ResourceIdentifier appServicePlanId = default, bool? isReserved = default, bool? isXenon = default, bool? isHyperV = default, DateTimeOffset? lastModifiedTimeUtc = default, SiteDnsConfig dnsConfiguration = default, OutboundVnetRouting outboundVnetRouting = default, SiteConfigProperties siteConfig = default, FunctionAppConfig functionAppConfig = default, AppDaprConfig daprConfig = default, AiIntegration aiIntegration = default, string workloadProfileName = default, FunctionAppResourceConfig resourceConfig = default, IEnumerable<string> trafficManagerHostNames = default, bool? isScmSiteAlsoStopped = default, string targetSwapSlot = default, HostingEnvironmentProfile hostingEnvironmentProfile = default, bool? isClientAffinityEnabled = default, bool? isClientAffinityPartitioningEnabled = default, bool? isClientAffinityProxyEnabled = default, bool? isClientCertEnabled = default, ClientCertMode? clientCertMode = default, string clientCertExclusionPaths = default, AppServiceIPMode? ipMode = default, bool? isEndToEndEncryptionEnabled = default, bool? isSshEnabled = default, bool? isHostNameDisabled = default, string customDomainVerificationId = default, string outboundIPAddresses = default, string possibleOutboundIPAddresses = default, int? containerSize = default, int? dailyMemoryTimeQuota = default, DateTimeOffset? suspendOn = default, int? maxNumberOfWorkers = default, CloningInfo cloningInfo = default, string resourceGroup = default, bool? isDefaultContainer = default, string defaultHostName = default, SlotSwapStatus slotSwapStatus = default, bool? isHttpsOnly = default, RedundancyMode? redundancyMode = default, Guid? inProgressOperationId = default, string publicNetworkAccess = default, bool? isStorageAccountRequired = default, string keyVaultReferenceIdentity = default, AutoGeneratedDomainNameLabelScope? autoGeneratedDomainNameLabelScope = default, ResourceIdentifier virtualNetworkSubnetId = default, string managedEnvironmentId = default, string sku = default, PlatformReleaseChannel? platformReleaseChannel = default, string name = default, ManagedServiceIdentity identity = default, ExtendedLocation extendedLocation = default, string kind = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new WebSiteData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 state is null && hostNames is null && repositorySiteName is null && usageState is null && isEnabled is null && isSiteScopedCertificatesEnabled is null && enabledHostNames is null && availabilityState is null && hostNameSslStates is null && appServicePlanId is null && isReserved is null && isXenon is null && isHyperV is null && lastModifiedTimeUtc is null && dnsConfiguration is null && outboundVnetRouting is null && siteConfig is null && functionAppConfig is null && daprConfig is null && aiIntegration is null && workloadProfileName is null && resourceConfig is null && trafficManagerHostNames is null && isScmSiteAlsoStopped is null && targetSwapSlot is null && hostingEnvironmentProfile is null && isClientAffinityEnabled is null && isClientAffinityPartitioningEnabled is null && isClientAffinityProxyEnabled is null && isClientCertEnabled is null && clientCertMode is null && clientCertExclusionPaths is null && ipMode is null && isEndToEndEncryptionEnabled is null && isSshEnabled is null && isHostNameDisabled is null && customDomainVerificationId is null && outboundIPAddresses is null && possibleOutboundIPAddresses is null && containerSize is null && dailyMemoryTimeQuota is null && suspendOn is null && maxNumberOfWorkers is null && cloningInfo is null && resourceGroup is null && isDefaultContainer is null && defaultHostName is null && slotSwapStatus is null && isHttpsOnly is null && redundancyMode is null && inProgressOperationId is null && publicNetworkAccess is null && isStorageAccountRequired is null && keyVaultReferenceIdentity is null && autoGeneratedDomainNameLabelScope is null && virtualNetworkSubnetId is null && managedEnvironmentId is null && sku is null && platformReleaseChannel is null ? default : new SiteProperties(
@@ -1027,6 +1091,7 @@ namespace Azure.ResourceManager.AppService.Models
                     sku,
                     platformReleaseChannel,
                     default),
+                name,
                 identity,
                 extendedLocation,
                 kind,
@@ -1316,10 +1381,6 @@ namespace Azure.ResourceManager.AppService.Models
             return new AppServiceCorsSettings((allowedOrigins ?? new ChangeTrackingList<string>()).ToList(), isCredentialsSupported, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="isPushEnabled"> Gets or sets a flag indicating whether the Push endpoint is enabled. </param>
         /// <param name="tagWhitelistJson"> Gets or sets a JSON string containing a list of tags that are whitelisted for use by the push registration endpoint. </param>
         /// <param name="tagsRequiringAuth">
@@ -1331,16 +1392,9 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="dynamicTagsJson"> Gets or sets a JSON string containing a list of dynamic tags that will be evaluated from user claims in the push registration endpoint. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="Models.WebAppPushSettings"/> instance for mocking. </returns>
-        public static WebAppPushSettings WebAppPushSettings(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, bool? isPushEnabled = default, string tagWhitelistJson = default, string tagsRequiringAuth = default, string dynamicTagsJson = default, string kind = default)
+        public static WebAppPushSettings WebAppPushSettings(bool? isPushEnabled = default, string tagWhitelistJson = default, string tagsRequiringAuth = default, string dynamicTagsJson = default, string kind = default)
         {
-            return new WebAppPushSettings(
-                id,
-                name,
-                resourceType,
-                systemData,
-                isPushEnabled is null && tagWhitelistJson is null && tagsRequiringAuth is null && dynamicTagsJson is null ? default : new PushSettingsProperties(isPushEnabled.GetValueOrDefault(), tagWhitelistJson, tagsRequiringAuth, dynamicTagsJson, default),
-                kind,
-                default);
+            return new WebAppPushSettings(isPushEnabled is null && tagWhitelistJson is null && tagsRequiringAuth is null && dynamicTagsJson is null ? default : new PushSettingsProperties(isPushEnabled.GetValueOrDefault(), tagWhitelistJson, tagsRequiringAuth, dynamicTagsJson, default), kind, default);
         }
 
         /// <summary> IP security restriction on an app. </summary>
@@ -1762,10 +1816,6 @@ namespace Azure.ResourceManager.AppService.Models
             return new AppServicePrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="workerTierName"> Target worker tier assigned to the App Service plan. </param>
@@ -1811,20 +1861,17 @@ namespace Azure.ResourceManager.AppService.Models
         /// If &lt;code&gt;false&lt;/code&gt;, RDP access is disabled.
         /// </param>
         /// <param name="virtualNetworkSubnetId"> Azure Resource Manager ID of the Virtual network and subnet to be joined by Regional VNET Integration. This must be of the form /subscriptions/{subscriptionName}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/virtualNetworks/{vnetName}/subnets/{subnetName}. </param>
+        /// <param name="name"> Name of the App Service plan. </param>
         /// <param name="sku"> Description of a SKU for a scalable resource. </param>
         /// <param name="extendedLocation"> Extended Location. </param>
         /// <param name="kind"> Kind of resource. If the resource is an app, you can refer to https://github.com/Azure/app-service-linux-docs/blob/master/Things_You_Should_Know/kind_property.md#app-service-resource-kind-reference for details supported values for kind. </param>
         /// <param name="identity"> Managed service identity. </param>
         /// <returns> A new <see cref="AppService.AppServicePlanData"/> instance for mocking. </returns>
-        public static AppServicePlanData AppServicePlanData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string workerTierName = default, AppServicePlanStatus? status = default, string subscription = default, HostingEnvironmentProfile hostingEnvironmentProfile = default, int? maximumNumberOfWorkers = default, int? numberOfWorkers = default, string geoRegion = default, bool? isPerSiteScaling = default, bool? isElasticScaleEnabled = default, int? maximumElasticWorkerCount = default, int? numberOfSites = default, bool? isSpot = default, DateTimeOffset? spotExpireOn = default, DateTimeOffset? freeOfferExpireOn = default, string resourceGroup = default, bool? isReserved = default, bool? isXenon = default, bool? isHyperV = default, int? targetWorkerCount = default, int? targetWorkerSizeId = default, ProvisioningState? provisioningState = default, KubeEnvironmentProfile kubeEnvironmentProfile = default, bool? isZoneRedundant = default, bool? isAsyncScalingEnabled = default, DefaultIdentity planDefaultIdentity = default, bool? isCustomMode = default, IEnumerable<RegistryAdapter> registryAdapters = default, IEnumerable<InstallScript> installScripts = default, IEnumerable<StorageMount> storageMounts = default, bool? rdpEnabled = default, string virtualNetworkSubnetId = default, AppServiceSkuDescription sku = default, ExtendedLocation extendedLocation = default, string kind = default, ManagedServiceIdentity identity = default)
+        public static AppServicePlanData AppServicePlanData(IDictionary<string, string> tags = default, AzureLocation location = default, string workerTierName = default, AppServicePlanStatus? status = default, string subscription = default, HostingEnvironmentProfile hostingEnvironmentProfile = default, int? maximumNumberOfWorkers = default, int? numberOfWorkers = default, string geoRegion = default, bool? isPerSiteScaling = default, bool? isElasticScaleEnabled = default, int? maximumElasticWorkerCount = default, int? numberOfSites = default, bool? isSpot = default, DateTimeOffset? spotExpireOn = default, DateTimeOffset? freeOfferExpireOn = default, string resourceGroup = default, bool? isReserved = default, bool? isXenon = default, bool? isHyperV = default, int? targetWorkerCount = default, int? targetWorkerSizeId = default, ProvisioningState? provisioningState = default, KubeEnvironmentProfile kubeEnvironmentProfile = default, bool? isZoneRedundant = default, bool? isAsyncScalingEnabled = default, DefaultIdentity planDefaultIdentity = default, bool? isCustomMode = default, IEnumerable<RegistryAdapter> registryAdapters = default, IEnumerable<InstallScript> installScripts = default, IEnumerable<StorageMount> storageMounts = default, bool? rdpEnabled = default, string virtualNetworkSubnetId = default, string name = default, AppServiceSkuDescription sku = default, ExtendedLocation extendedLocation = default, string kind = default, ManagedServiceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new AppServicePlanData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 workerTierName is null && status is null && subscription is null && hostingEnvironmentProfile is null && maximumNumberOfWorkers is null && numberOfWorkers is null && geoRegion is null && isPerSiteScaling is null && isElasticScaleEnabled is null && maximumElasticWorkerCount is null && numberOfSites is null && isSpot is null && spotExpireOn is null && freeOfferExpireOn is null && resourceGroup is null && isReserved is null && isXenon is null && isHyperV is null && targetWorkerCount is null && targetWorkerSizeId is null && provisioningState is null && kubeEnvironmentProfile is null && isZoneRedundant is null && isAsyncScalingEnabled is null && planDefaultIdentity is null && isCustomMode is null && registryAdapters is null && installScripts is null && virtualNetworkSubnetId is null && storageMounts is null && rdpEnabled is null ? default : new AppServicePlanProperties(
@@ -1860,6 +1907,7 @@ namespace Azure.ResourceManager.AppService.Models
                     (storageMounts ?? new ChangeTrackingList<StorageMount>()).ToList(),
                     rdpEnabled,
                     default),
+                name,
                 sku,
                 extendedLocation,
                 kind,
@@ -1968,10 +2016,6 @@ namespace Azure.ResourceManager.AppService.Models
             return new LocalizableString(value, localizedValue, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="recommendationName"> Unique name of the rule. </param>
         /// <param name="displayName"> UI friendly name of the rule. </param>
         /// <param name="message"> Localized name of the rule (Good for UI). </param>
@@ -1988,32 +2032,26 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="extensionName"> Extension name of the portal if exists. Applicable to dynamic rule only. </param>
         /// <param name="bladeName"> Deep link to a blade on the portal. Applicable to dynamic rule only. </param>
         /// <param name="forwardLink"> Forward link to an external document associated with the rule. Applicable to dynamic rule only. </param>
+        /// <param name="name"> Name of the recommendation. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="AppService.RecommendationRuleData"/> instance for mocking. </returns>
-        public static RecommendationRuleData RecommendationRuleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string recommendationName = default, string displayName = default, string message = default, Guid? recommendationId = default, string description = default, string actionName = default, NotificationLevel? level = default, RecommendationChannel? channels = default, IEnumerable<string> categoryTags = default, bool? isDynamic = default, string extensionName = default, string bladeName = default, string forwardLink = default, string kind = default)
+        public static RecommendationRuleData RecommendationRuleData(string recommendationName = default, string displayName = default, string message = default, Guid? recommendationId = default, string description = default, string actionName = default, NotificationLevel? level = default, RecommendationChannel? channels = default, IEnumerable<string> categoryTags = default, bool? isDynamic = default, string extensionName = default, string bladeName = default, string forwardLink = default, string name = default, string kind = default)
         {
-            return new RecommendationRuleData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                recommendationName is null && displayName is null && message is null && recommendationId is null && description is null && actionName is null && level is null && channels is null && categoryTags is null && isDynamic is null && extensionName is null && bladeName is null && forwardLink is null ? default : new RecommendationRuleProperties(
-                    recommendationName,
-                    displayName,
-                    message,
-                    recommendationId,
-                    description,
-                    actionName,
-                    level,
-                    channels,
-                    (categoryTags ?? new ChangeTrackingList<string>()).ToList(),
-                    isDynamic,
-                    extensionName,
-                    bladeName,
-                    forwardLink,
-                    default),
-                kind,
-                default);
+            return new RecommendationRuleData(recommendationName is null && displayName is null && message is null && recommendationId is null && description is null && actionName is null && level is null && channels is null && categoryTags is null && isDynamic is null && extensionName is null && bladeName is null && forwardLink is null ? default : new RecommendationRuleProperties(
+                recommendationName,
+                displayName,
+                message,
+                recommendationId,
+                description,
+                actionName,
+                level,
+                channels,
+                (categoryTags ?? new ChangeTrackingList<string>()).ToList(),
+                isDynamic,
+                extensionName,
+                bladeName,
+                forwardLink,
+                default), name, kind, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -2081,26 +2119,16 @@ namespace Azure.ResourceManager.AppService.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="serviceIPAddress"> Main public virtual IP. </param>
         /// <param name="internalIPAddress"> Virtual Network internal IP address of the App Service Environment if it is in internal load-balancing mode. </param>
         /// <param name="outboundIPAddresses"> IP addresses appearing on outbound connections. </param>
         /// <param name="virtualIPMappings"> Additional virtual IPs. </param>
+        /// <param name="name"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="AppService.AppServiceEnvironmentAddressData"/> instance for mocking. </returns>
-        public static AppServiceEnvironmentAddressData AppServiceEnvironmentAddressData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IPAddress serviceIPAddress = default, IPAddress internalIPAddress = default, IEnumerable<IPAddress> outboundIPAddresses = default, IEnumerable<VirtualIPMapping> virtualIPMappings = default, string kind = default)
+        public static AppServiceEnvironmentAddressData AppServiceEnvironmentAddressData(IPAddress serviceIPAddress = default, IPAddress internalIPAddress = default, IEnumerable<IPAddress> outboundIPAddresses = default, IEnumerable<VirtualIPMapping> virtualIPMappings = default, string name = default, string kind = default)
         {
-            return new AppServiceEnvironmentAddressData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                serviceIPAddress is null && internalIPAddress is null && outboundIPAddresses is null && virtualIPMappings is null ? default : new AddressResponseProperties(serviceIPAddress, internalIPAddress, (outboundIPAddresses ?? new ChangeTrackingList<IPAddress>()).ToList(), (virtualIPMappings ?? new ChangeTrackingList<VirtualIPMapping>()).ToList(), default),
-                kind,
-                default);
+            return new AppServiceEnvironmentAddressData(serviceIPAddress is null && internalIPAddress is null && outboundIPAddresses is null && virtualIPMappings is null ? default : new AddressResponseProperties(serviceIPAddress, internalIPAddress, (outboundIPAddresses ?? new ChangeTrackingList<IPAddress>()).ToList(), (virtualIPMappings ?? new ChangeTrackingList<VirtualIPMapping>()).ToList(), default), name, kind, default);
         }
 
         /// <summary> Virtual IP mapping. </summary>
@@ -2121,26 +2149,16 @@ namespace Azure.ResourceManager.AppService.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> Gets the ProvisioningState. </param>
         /// <param name="privateLinkServiceConnectionState"> The state of a private link connection. </param>
         /// <param name="ipAddresses"> Private IPAddresses mapped to the remote private endpoint. </param>
         /// <param name="privateEndpointId"> Gets the Id. </param>
+        /// <param name="name"> Name of the private endpoint connection. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="AppService.RemotePrivateEndpointConnectionARMResourceData"/> instance for mocking. </returns>
-        public static RemotePrivateEndpointConnectionARMResourceData RemotePrivateEndpointConnectionARMResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string provisioningState = default, PrivateLinkConnectionState privateLinkServiceConnectionState = default, IEnumerable<IPAddress> ipAddresses = default, ResourceIdentifier privateEndpointId = default, string kind = default)
+        public static RemotePrivateEndpointConnectionARMResourceData RemotePrivateEndpointConnectionARMResourceData(string provisioningState = default, PrivateLinkConnectionState privateLinkServiceConnectionState = default, IEnumerable<IPAddress> ipAddresses = default, ResourceIdentifier privateEndpointId = default, string name = default, string kind = default)
         {
-            return new RemotePrivateEndpointConnectionARMResourceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && privateEndpointId is null && privateLinkServiceConnectionState is null && ipAddresses is null ? default : new RemotePrivateEndpointConnectionARMResourceProperties(provisioningState, privateEndpointId is null ? default : new ArmIdWrapper(privateEndpointId, default), privateLinkServiceConnectionState, (ipAddresses ?? new ChangeTrackingList<IPAddress>()).ToList(), default),
-                kind,
-                default);
+            return new RemotePrivateEndpointConnectionARMResourceData(provisioningState is null && privateEndpointId is null && privateLinkServiceConnectionState is null && ipAddresses is null ? default : new RemotePrivateEndpointConnectionARMResourceProperties(provisioningState, privateEndpointId is null ? default : new ArmIdWrapper(privateEndpointId, default), privateLinkServiceConnectionState, (ipAddresses ?? new ChangeTrackingList<IPAddress>()).ToList(), default), name, kind, default);
         }
 
         /// <summary> The state of a private link connection. </summary>
@@ -2281,10 +2299,6 @@ namespace Azure.ResourceManager.AppService.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="isHostnameAlreadyVerified"> &lt;code&gt;true&lt;/code&gt; if hostname is already verified; otherwise, &lt;code&gt;false&lt;/code&gt;. </param>
         /// <param name="customDomainVerificationTest"> DNS verification test result. </param>
         /// <param name="customDomainVerificationFailureInfo"> Raw failure information if DNS verification fails. </param>
@@ -2298,28 +2312,21 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="alternateTxtRecords"> Alternate TXT records controller can see for this hostname. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="Models.CustomHostnameAnalysisResult"/> instance for mocking. </returns>
-        public static CustomHostnameAnalysisResult CustomHostnameAnalysisResult(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, bool? isHostnameAlreadyVerified = default, DnsVerificationTestResult? customDomainVerificationTest = default, ErrorEntity customDomainVerificationFailureInfo = default, bool? hasConflictOnScaleUnit = default, bool? hasConflictAcrossSubscription = default, string conflictingAppResourceId = default, IEnumerable<string> cNameRecords = default, IEnumerable<string> txtRecords = default, IEnumerable<string> aRecords = default, IEnumerable<string> alternateCNameRecords = default, IEnumerable<string> alternateTxtRecords = default, string kind = default)
+        public static CustomHostnameAnalysisResult CustomHostnameAnalysisResult(bool? isHostnameAlreadyVerified = default, DnsVerificationTestResult? customDomainVerificationTest = default, ErrorEntity customDomainVerificationFailureInfo = default, bool? hasConflictOnScaleUnit = default, bool? hasConflictAcrossSubscription = default, string conflictingAppResourceId = default, IEnumerable<string> cNameRecords = default, IEnumerable<string> txtRecords = default, IEnumerable<string> aRecords = default, IEnumerable<string> alternateCNameRecords = default, IEnumerable<string> alternateTxtRecords = default, string kind = default)
         {
-            return new CustomHostnameAnalysisResult(
-                id,
-                name,
-                resourceType,
-                systemData,
-                isHostnameAlreadyVerified is null && customDomainVerificationTest is null && customDomainVerificationFailureInfo is null && hasConflictOnScaleUnit is null && hasConflictAcrossSubscription is null && conflictingAppResourceId is null && cNameRecords is null && txtRecords is null && aRecords is null && alternateCNameRecords is null && alternateTxtRecords is null ? default : new CustomHostnameAnalysisResultProperties(
-                    isHostnameAlreadyVerified,
-                    customDomainVerificationTest,
-                    customDomainVerificationFailureInfo,
-                    hasConflictOnScaleUnit,
-                    hasConflictAcrossSubscription,
-                    conflictingAppResourceId,
-                    (cNameRecords ?? new ChangeTrackingList<string>()).ToList(),
-                    (txtRecords ?? new ChangeTrackingList<string>()).ToList(),
-                    (aRecords ?? new ChangeTrackingList<string>()).ToList(),
-                    (alternateCNameRecords ?? new ChangeTrackingList<string>()).ToList(),
-                    (alternateTxtRecords ?? new ChangeTrackingList<string>()).ToList(),
-                    default),
-                kind,
-                default);
+            return new CustomHostnameAnalysisResult(isHostnameAlreadyVerified is null && customDomainVerificationTest is null && customDomainVerificationFailureInfo is null && hasConflictOnScaleUnit is null && hasConflictAcrossSubscription is null && conflictingAppResourceId is null && cNameRecords is null && txtRecords is null && aRecords is null && alternateCNameRecords is null && alternateTxtRecords is null ? default : new CustomHostnameAnalysisResultProperties(
+                isHostnameAlreadyVerified,
+                customDomainVerificationTest,
+                customDomainVerificationFailureInfo,
+                hasConflictOnScaleUnit,
+                hasConflictAcrossSubscription,
+                conflictingAppResourceId,
+                (cNameRecords ?? new ChangeTrackingList<string>()).ToList(),
+                (txtRecords ?? new ChangeTrackingList<string>()).ToList(),
+                (aRecords ?? new ChangeTrackingList<string>()).ToList(),
+                (alternateCNameRecords ?? new ChangeTrackingList<string>()).ToList(),
+                (alternateTxtRecords ?? new ChangeTrackingList<string>()).ToList(),
+                default), kind, default);
         }
 
         /// <summary> Deployment slot parameters. </summary>
@@ -2331,10 +2338,6 @@ namespace Azure.ResourceManager.AppService.Models
             return new CsmSlotEntity(targetSlot, preserveVnet, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="backupName"> Name of the backup. </param>
         /// <param name="isEnabled"> True if the backup schedule is enabled (must be included in that case), false if the backup schedule should be disabled. </param>
         /// <param name="storageAccountUri"> SAS URL to the container. </param>
@@ -2342,22 +2345,15 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="databases"> Databases included in the backup. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="Models.WebAppBackupInfo"/> instance for mocking. </returns>
-        public static WebAppBackupInfo WebAppBackupInfo(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string backupName = default, bool? isEnabled = default, Uri storageAccountUri = default, WebAppBackupSchedule backupSchedule = default, IEnumerable<AppServiceDatabaseBackupSetting> databases = default, string kind = default)
+        public static WebAppBackupInfo WebAppBackupInfo(string backupName = default, bool? isEnabled = default, Uri storageAccountUri = default, WebAppBackupSchedule backupSchedule = default, IEnumerable<AppServiceDatabaseBackupSetting> databases = default, string kind = default)
         {
-            return new WebAppBackupInfo(
-                id,
-                name,
-                resourceType,
-                systemData,
-                backupName is null && isEnabled is null && storageAccountUri is null && backupSchedule is null && databases is null ? default : new BackupRequestProperties(
-                    backupName,
-                    isEnabled,
-                    storageAccountUri,
-                    backupSchedule,
-                    (databases ?? new ChangeTrackingList<AppServiceDatabaseBackupSetting>()).ToList(),
-                    default),
-                kind,
-                default);
+            return new WebAppBackupInfo(backupName is null && isEnabled is null && storageAccountUri is null && backupSchedule is null && databases is null ? default : new BackupRequestProperties(
+                backupName,
+                isEnabled,
+                storageAccountUri,
+                backupSchedule,
+                (databases ?? new ChangeTrackingList<AppServiceDatabaseBackupSetting>()).ToList(),
+                default), kind, default);
         }
 
         /// <summary> Description of a backup schedule. Describes how often should be the backup performed and what should be the retention policy. </summary>
@@ -2394,10 +2390,6 @@ namespace Azure.ResourceManager.AppService.Models
             return new AppServiceDatabaseBackupSetting(databaseType, name, connectionStringName, connectionString, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="backupId"> Id of the backup. </param>
         /// <param name="storageAccountUri"> SAS URL for the storage account container which contains this backup. </param>
         /// <param name="blobName"> Name of the blob which contains data for this backup. </param>
@@ -2412,61 +2404,40 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="finishedOn"> Timestamp when this backup finished. </param>
         /// <param name="correlationId"> Unique correlation identifier. Please use this along with the timestamp while communicating with Azure support. </param>
         /// <param name="websiteSizeInBytes"> Size of the original web app which has been backed up. </param>
+        /// <param name="name"> ID of the backup. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="AppService.WebAppBackupData"/> instance for mocking. </returns>
-        public static WebAppBackupData WebAppBackupData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, int? backupId = default, Uri storageAccountUri = default, string blobName = default, string backupName = default, WebAppBackupStatus? status = default, long? sizeInBytes = default, DateTimeOffset? createdOn = default, string log = default, IEnumerable<AppServiceDatabaseBackupSetting> databases = default, bool? isScheduled = default, DateTimeOffset? lastRestoreOn = default, DateTimeOffset? finishedOn = default, string correlationId = default, long? websiteSizeInBytes = default, string kind = default)
+        public static WebAppBackupData WebAppBackupData(int? backupId = default, Uri storageAccountUri = default, string blobName = default, string backupName = default, WebAppBackupStatus? status = default, long? sizeInBytes = default, DateTimeOffset? createdOn = default, string log = default, IEnumerable<AppServiceDatabaseBackupSetting> databases = default, bool? isScheduled = default, DateTimeOffset? lastRestoreOn = default, DateTimeOffset? finishedOn = default, string correlationId = default, long? websiteSizeInBytes = default, string name = default, string kind = default)
         {
-            return new WebAppBackupData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                backupId is null && storageAccountUri is null && blobName is null && backupName is null && status is null && sizeInBytes is null && createdOn is null && log is null && databases is null && isScheduled is null && lastRestoreOn is null && finishedOn is null && correlationId is null && websiteSizeInBytes is null ? default : new BackupItemProperties(
-                    backupId,
-                    storageAccountUri,
-                    blobName,
-                    backupName,
-                    status,
-                    sizeInBytes,
-                    createdOn,
-                    log,
-                    (databases ?? new ChangeTrackingList<AppServiceDatabaseBackupSetting>()).ToList(),
-                    isScheduled,
-                    lastRestoreOn,
-                    finishedOn,
-                    correlationId,
-                    websiteSizeInBytes,
-                    default),
-                kind,
-                default);
+            return new WebAppBackupData(backupId is null && storageAccountUri is null && blobName is null && backupName is null && status is null && sizeInBytes is null && createdOn is null && log is null && databases is null && isScheduled is null && lastRestoreOn is null && finishedOn is null && correlationId is null && websiteSizeInBytes is null ? default : new BackupItemProperties(
+                backupId,
+                storageAccountUri,
+                blobName,
+                backupName,
+                status,
+                sizeInBytes,
+                createdOn,
+                log,
+                (databases ?? new ChangeTrackingList<AppServiceDatabaseBackupSetting>()).ToList(),
+                isScheduled,
+                lastRestoreOn,
+                finishedOn,
+                correlationId,
+                websiteSizeInBytes,
+                default), name, kind, default);
         }
 
         /// <summary> String dictionary resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Settings. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="Models.AppServiceConfigurationDictionary"/> instance for mocking. </returns>
-        public static AppServiceConfigurationDictionary AppServiceConfigurationDictionary(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> properties = default, string kind = default)
+        public static AppServiceConfigurationDictionary AppServiceConfigurationDictionary(IDictionary<string, string> properties = default, string kind = default)
         {
             properties ??= new ChangeTrackingDictionary<string, string>();
 
-            return new AppServiceConfigurationDictionary(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties ?? new ChangeTrackingDictionary<string, string>(),
-                kind,
-                default);
+            return new AppServiceConfigurationDictionary(properties ?? new ChangeTrackingDictionary<string, string>(), kind, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="isEnabled"> &lt;code&gt;true&lt;/code&gt; if the Authentication / Authorization feature is enabled for the current app; otherwise, &lt;code&gt;false&lt;/code&gt;. </param>
         /// <param name="runtimeVersion">
         /// The RuntimeVersion of the Authentication / Authorization feature in use for the current app.
@@ -2623,99 +2594,70 @@ namespace Azure.ResourceManager.AppService.Models
         /// </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="Models.SiteAuthSettings"/> instance for mocking. </returns>
-        public static SiteAuthSettings SiteAuthSettings(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, bool? isEnabled = default, string runtimeVersion = default, UnauthenticatedClientAction? unauthenticatedClientAction = default, bool? isTokenStoreEnabled = default, IEnumerable<string> allowedExternalRedirectUrls = default, BuiltInAuthenticationProvider? defaultProvider = default, double? tokenRefreshExtensionHours = default, string clientId = default, string clientSecret = default, string clientSecretSettingName = default, string clientSecretCertificateThumbprintString = default, string issuer = default, bool? validateIssuer = default, IEnumerable<string> allowedAudiences = default, IEnumerable<string> additionalLoginParams = default, string aadClaimsAuthorization = default, string googleClientId = default, string googleClientSecret = default, string googleClientSecretSettingName = default, IEnumerable<string> googleOAuthScopes = default, string facebookAppId = default, string facebookAppSecret = default, string facebookAppSecretSettingName = default, IEnumerable<string> facebookOAuthScopes = default, string gitHubClientId = default, string gitHubClientSecret = default, string gitHubClientSecretSettingName = default, IEnumerable<string> gitHubOAuthScopes = default, string twitterConsumerKey = default, string twitterConsumerSecret = default, string twitterConsumerSecretSettingName = default, string microsoftAccountClientId = default, string microsoftAccountClientSecret = default, string microsoftAccountClientSecretSettingName = default, IEnumerable<string> microsoftAccountOAuthScopes = default, string isAuthFromFile = default, string authFilePath = default, string configVersion = default, string kind = default)
+        public static SiteAuthSettings SiteAuthSettings(bool? isEnabled = default, string runtimeVersion = default, UnauthenticatedClientAction? unauthenticatedClientAction = default, bool? isTokenStoreEnabled = default, IEnumerable<string> allowedExternalRedirectUrls = default, BuiltInAuthenticationProvider? defaultProvider = default, double? tokenRefreshExtensionHours = default, string clientId = default, string clientSecret = default, string clientSecretSettingName = default, string clientSecretCertificateThumbprintString = default, string issuer = default, bool? validateIssuer = default, IEnumerable<string> allowedAudiences = default, IEnumerable<string> additionalLoginParams = default, string aadClaimsAuthorization = default, string googleClientId = default, string googleClientSecret = default, string googleClientSecretSettingName = default, IEnumerable<string> googleOAuthScopes = default, string facebookAppId = default, string facebookAppSecret = default, string facebookAppSecretSettingName = default, IEnumerable<string> facebookOAuthScopes = default, string gitHubClientId = default, string gitHubClientSecret = default, string gitHubClientSecretSettingName = default, IEnumerable<string> gitHubOAuthScopes = default, string twitterConsumerKey = default, string twitterConsumerSecret = default, string twitterConsumerSecretSettingName = default, string microsoftAccountClientId = default, string microsoftAccountClientSecret = default, string microsoftAccountClientSecretSettingName = default, IEnumerable<string> microsoftAccountOAuthScopes = default, string isAuthFromFile = default, string authFilePath = default, string configVersion = default, string kind = default)
         {
-            return new SiteAuthSettings(
-                id,
-                name,
-                resourceType,
-                systemData,
-                isEnabled is null && runtimeVersion is null && unauthenticatedClientAction is null && isTokenStoreEnabled is null && allowedExternalRedirectUrls is null && defaultProvider is null && tokenRefreshExtensionHours is null && clientId is null && clientSecret is null && clientSecretSettingName is null && clientSecretCertificateThumbprintString is null && issuer is null && validateIssuer is null && allowedAudiences is null && additionalLoginParams is null && aadClaimsAuthorization is null && googleClientId is null && googleClientSecret is null && googleClientSecretSettingName is null && googleOAuthScopes is null && facebookAppId is null && facebookAppSecret is null && facebookAppSecretSettingName is null && facebookOAuthScopes is null && gitHubClientId is null && gitHubClientSecret is null && gitHubClientSecretSettingName is null && gitHubOAuthScopes is null && twitterConsumerKey is null && twitterConsumerSecret is null && twitterConsumerSecretSettingName is null && microsoftAccountClientId is null && microsoftAccountClientSecret is null && microsoftAccountClientSecretSettingName is null && microsoftAccountOAuthScopes is null && isAuthFromFile is null && authFilePath is null && configVersion is null ? default : new SiteAuthSettingsProperties(
-                    isEnabled,
-                    runtimeVersion,
-                    unauthenticatedClientAction,
-                    isTokenStoreEnabled,
-                    (allowedExternalRedirectUrls ?? new ChangeTrackingList<string>()).ToList(),
-                    defaultProvider,
-                    tokenRefreshExtensionHours,
-                    clientId,
-                    clientSecret,
-                    clientSecretSettingName,
-                    clientSecretCertificateThumbprintString,
-                    issuer,
-                    validateIssuer,
-                    (allowedAudiences ?? new ChangeTrackingList<string>()).ToList(),
-                    (additionalLoginParams ?? new ChangeTrackingList<string>()).ToList(),
-                    aadClaimsAuthorization,
-                    googleClientId,
-                    googleClientSecret,
-                    googleClientSecretSettingName,
-                    (googleOAuthScopes ?? new ChangeTrackingList<string>()).ToList(),
-                    facebookAppId,
-                    facebookAppSecret,
-                    facebookAppSecretSettingName,
-                    (facebookOAuthScopes ?? new ChangeTrackingList<string>()).ToList(),
-                    gitHubClientId,
-                    gitHubClientSecret,
-                    gitHubClientSecretSettingName,
-                    (gitHubOAuthScopes ?? new ChangeTrackingList<string>()).ToList(),
-                    twitterConsumerKey,
-                    twitterConsumerSecret,
-                    twitterConsumerSecretSettingName,
-                    microsoftAccountClientId,
-                    microsoftAccountClientSecret,
-                    microsoftAccountClientSecretSettingName,
-                    (microsoftAccountOAuthScopes ?? new ChangeTrackingList<string>()).ToList(),
-                    isAuthFromFile,
-                    authFilePath,
-                    configVersion,
-                    default),
-                kind,
-                default);
+            return new SiteAuthSettings(isEnabled is null && runtimeVersion is null && unauthenticatedClientAction is null && isTokenStoreEnabled is null && allowedExternalRedirectUrls is null && defaultProvider is null && tokenRefreshExtensionHours is null && clientId is null && clientSecret is null && clientSecretSettingName is null && clientSecretCertificateThumbprintString is null && issuer is null && validateIssuer is null && allowedAudiences is null && additionalLoginParams is null && aadClaimsAuthorization is null && googleClientId is null && googleClientSecret is null && googleClientSecretSettingName is null && googleOAuthScopes is null && facebookAppId is null && facebookAppSecret is null && facebookAppSecretSettingName is null && facebookOAuthScopes is null && gitHubClientId is null && gitHubClientSecret is null && gitHubClientSecretSettingName is null && gitHubOAuthScopes is null && twitterConsumerKey is null && twitterConsumerSecret is null && twitterConsumerSecretSettingName is null && microsoftAccountClientId is null && microsoftAccountClientSecret is null && microsoftAccountClientSecretSettingName is null && microsoftAccountOAuthScopes is null && isAuthFromFile is null && authFilePath is null && configVersion is null ? default : new SiteAuthSettingsProperties(
+                isEnabled,
+                runtimeVersion,
+                unauthenticatedClientAction,
+                isTokenStoreEnabled,
+                (allowedExternalRedirectUrls ?? new ChangeTrackingList<string>()).ToList(),
+                defaultProvider,
+                tokenRefreshExtensionHours,
+                clientId,
+                clientSecret,
+                clientSecretSettingName,
+                clientSecretCertificateThumbprintString,
+                issuer,
+                validateIssuer,
+                (allowedAudiences ?? new ChangeTrackingList<string>()).ToList(),
+                (additionalLoginParams ?? new ChangeTrackingList<string>()).ToList(),
+                aadClaimsAuthorization,
+                googleClientId,
+                googleClientSecret,
+                googleClientSecretSettingName,
+                (googleOAuthScopes ?? new ChangeTrackingList<string>()).ToList(),
+                facebookAppId,
+                facebookAppSecret,
+                facebookAppSecretSettingName,
+                (facebookOAuthScopes ?? new ChangeTrackingList<string>()).ToList(),
+                gitHubClientId,
+                gitHubClientSecret,
+                gitHubClientSecretSettingName,
+                (gitHubOAuthScopes ?? new ChangeTrackingList<string>()).ToList(),
+                twitterConsumerKey,
+                twitterConsumerSecret,
+                twitterConsumerSecretSettingName,
+                microsoftAccountClientId,
+                microsoftAccountClientSecret,
+                microsoftAccountClientSecretSettingName,
+                (microsoftAccountOAuthScopes ?? new ChangeTrackingList<string>()).ToList(),
+                isAuthFromFile,
+                authFilePath,
+                configVersion,
+                default), kind, default);
         }
 
         /// <summary> AzureStorageInfo dictionary resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Azure storage accounts. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="Models.AzureStoragePropertyDictionary"/> instance for mocking. </returns>
-        public static AzureStoragePropertyDictionary AzureStoragePropertyDictionary(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, AppServiceStorageAccessInfo> properties = default, string kind = default)
+        public static AzureStoragePropertyDictionary AzureStoragePropertyDictionary(IDictionary<string, AppServiceStorageAccessInfo> properties = default, string kind = default)
         {
             properties ??= new ChangeTrackingDictionary<string, AppServiceStorageAccessInfo>();
 
-            return new AzureStoragePropertyDictionary(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties ?? new ChangeTrackingDictionary<string, AppServiceStorageAccessInfo>(),
-                kind,
-                default);
+            return new AzureStoragePropertyDictionary(properties ?? new ChangeTrackingDictionary<string, AppServiceStorageAccessInfo>(), kind, default);
         }
 
         /// <summary> String dictionary resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Connection strings. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="Models.ConnectionStringDictionary"/> instance for mocking. </returns>
-        public static ConnectionStringDictionary ConnectionStringDictionary(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, ConnStringValueTypePair> properties = default, string kind = default)
+        public static ConnectionStringDictionary ConnectionStringDictionary(IDictionary<string, ConnStringValueTypePair> properties = default, string kind = default)
         {
             properties ??= new ChangeTrackingDictionary<string, ConnStringValueTypePair>();
 
-            return new ConnectionStringDictionary(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties ?? new ChangeTrackingDictionary<string, ConnStringValueTypePair>(),
-                kind,
-                default);
+            return new ConnectionStringDictionary(properties ?? new ChangeTrackingDictionary<string, ConnStringValueTypePair>(), kind, default);
         }
 
         /// <summary> Database connection string value to type pair. </summary>
@@ -2727,39 +2669,25 @@ namespace Azure.ResourceManager.AppService.Models
             return new ConnStringValueTypePair(value, connectionStringType, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="publishingUserName"> Username used for publishing. </param>
         /// <param name="publishingPassword"> Password used for publishing. </param>
         /// <param name="publishingPasswordHash"> Password hash used for publishing. </param>
         /// <param name="publishingPasswordHashSalt"> Password hash salt used for publishing. </param>
         /// <param name="scmUri"> Url of SCM site. </param>
+        /// <param name="name"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="AppService.PublishingUserData"/> instance for mocking. </returns>
-        public static PublishingUserData PublishingUserData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string publishingUserName = default, string publishingPassword = default, string publishingPasswordHash = default, string publishingPasswordHashSalt = default, Uri scmUri = default, string kind = default)
+        public static PublishingUserData PublishingUserData(string publishingUserName = default, string publishingPassword = default, string publishingPasswordHash = default, string publishingPasswordHashSalt = default, Uri scmUri = default, string name = default, string kind = default)
         {
-            return new PublishingUserData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                publishingUserName is null && publishingPassword is null && publishingPasswordHash is null && publishingPasswordHashSalt is null && scmUri is null ? default : new UserProperties(
-                    publishingUserName,
-                    publishingPassword,
-                    publishingPasswordHash,
-                    publishingPasswordHashSalt,
-                    scmUri,
-                    default),
-                kind,
-                default);
+            return new PublishingUserData(publishingUserName is null && publishingPassword is null && publishingPasswordHash is null && publishingPasswordHashSalt is null && scmUri is null ? default : new UserProperties(
+                publishingUserName,
+                publishingPassword,
+                publishingPasswordHash,
+                publishingPasswordHashSalt,
+                scmUri,
+                default), name, kind, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="storageAccountUri"> SAS URL to the container. </param>
         /// <param name="blobName"> Name of a blob which contains the backup. </param>
         /// <param name="canOverwrite"> &lt;code&gt;true&lt;/code&gt; if the restore operation can overwrite target app; otherwise, &lt;code&gt;false&lt;/code&gt;. &lt;code&gt;true&lt;/code&gt; is needed if trying to restore over an existing app. </param>
@@ -2773,28 +2701,21 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="hostingEnvironment"> App Service Environment name, if needed (only when restoring an app to an App Service Environment). </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="Models.RestoreRequestInfo"/> instance for mocking. </returns>
-        public static RestoreRequestInfo RestoreRequestInfo(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, Uri storageAccountUri = default, string blobName = default, bool? canOverwrite = default, string siteName = default, IEnumerable<AppServiceDatabaseBackupSetting> databases = default, bool? ignoreConflictingHostNames = default, bool? ignoreDatabases = default, string appServicePlan = default, BackupRestoreOperationType? operationType = default, bool? adjustConnectionStrings = default, string hostingEnvironment = default, string kind = default)
+        public static RestoreRequestInfo RestoreRequestInfo(Uri storageAccountUri = default, string blobName = default, bool? canOverwrite = default, string siteName = default, IEnumerable<AppServiceDatabaseBackupSetting> databases = default, bool? ignoreConflictingHostNames = default, bool? ignoreDatabases = default, string appServicePlan = default, BackupRestoreOperationType? operationType = default, bool? adjustConnectionStrings = default, string hostingEnvironment = default, string kind = default)
         {
-            return new RestoreRequestInfo(
-                id,
-                name,
-                resourceType,
-                systemData,
-                storageAccountUri is null && blobName is null && canOverwrite is null && siteName is null && databases is null && ignoreConflictingHostNames is null && ignoreDatabases is null && appServicePlan is null && operationType is null && adjustConnectionStrings is null && hostingEnvironment is null ? default : new RestoreRequestProperties(
-                    storageAccountUri,
-                    blobName,
-                    canOverwrite.GetValueOrDefault(),
-                    siteName,
-                    (databases ?? new ChangeTrackingList<AppServiceDatabaseBackupSetting>()).ToList(),
-                    ignoreConflictingHostNames,
-                    ignoreDatabases,
-                    appServicePlan,
-                    operationType,
-                    adjustConnectionStrings,
-                    hostingEnvironment,
-                    default),
-                kind,
-                default);
+            return new RestoreRequestInfo(storageAccountUri is null && blobName is null && canOverwrite is null && siteName is null && databases is null && ignoreConflictingHostNames is null && ignoreDatabases is null && appServicePlan is null && operationType is null && adjustConnectionStrings is null && hostingEnvironment is null ? default : new RestoreRequestProperties(
+                storageAccountUri,
+                blobName,
+                canOverwrite.GetValueOrDefault(),
+                siteName,
+                (databases ?? new ChangeTrackingList<AppServiceDatabaseBackupSetting>()).ToList(),
+                ignoreConflictingHostNames,
+                ignoreDatabases,
+                appServicePlan,
+                operationType,
+                adjustConnectionStrings,
+                hostingEnvironment,
+                default), kind, default);
         }
 
         /// <summary> Functions host level keys. </summary>
@@ -2827,10 +2748,6 @@ namespace Azure.ResourceManager.AppService.Models
             return new WebAppKeyInfoProperties(name, value, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="serviceBusNamespace"> The name of the Service Bus namespace. </param>
         /// <param name="relayName"> The name of the Service Bus relay. </param>
         /// <param name="relayArmId"> The ARM URI to the Service Bus relay. </param>
@@ -2842,58 +2759,42 @@ namespace Azure.ResourceManager.AppService.Models
         /// normally, use the POST /listKeys API instead.
         /// </param>
         /// <param name="serviceBusSuffix"> The suffix for the service bus endpoint. By default this is .servicebus.windows.net. </param>
+        /// <param name="name"> Name of the Service Bus relay. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="AppService.HybridConnectionData"/> instance for mocking. </returns>
-        public static HybridConnectionData HybridConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string serviceBusNamespace = default, string relayName = default, ResourceIdentifier relayArmId = default, string hostname = default, int? port = default, string sendKeyName = default, string sendKeyValue = default, string serviceBusSuffix = default, string kind = default)
+        public static HybridConnectionData HybridConnectionData(string serviceBusNamespace = default, string relayName = default, ResourceIdentifier relayArmId = default, string hostname = default, int? port = default, string sendKeyName = default, string sendKeyValue = default, string serviceBusSuffix = default, string name = default, string kind = default)
         {
-            return new HybridConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                serviceBusNamespace is null && relayName is null && relayArmId is null && hostname is null && port is null && sendKeyName is null && sendKeyValue is null && serviceBusSuffix is null ? default : new HybridConnectionProperties(
-                    serviceBusNamespace,
-                    relayName,
-                    relayArmId,
-                    hostname,
-                    port,
-                    sendKeyName,
-                    sendKeyValue,
-                    serviceBusSuffix,
-                    default),
-                kind,
-                default);
+            return new HybridConnectionData(serviceBusNamespace is null && relayName is null && relayArmId is null && hostname is null && port is null && sendKeyName is null && sendKeyValue is null && serviceBusSuffix is null ? default : new HybridConnectionProperties(
+                serviceBusNamespace,
+                relayName,
+                relayArmId,
+                hostname,
+                port,
+                sendKeyName,
+                sendKeyValue,
+                serviceBusSuffix,
+                default), name, kind, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="entityName"> Gets or sets the EntityName. </param>
         /// <param name="entityConnectionString"> Gets or sets the EntityConnectionString. </param>
         /// <param name="resourceConnectionString"> Gets or sets the ResourceConnectionString. </param>
         /// <param name="hostname"> Gets or sets the Hostname. </param>
         /// <param name="port"> Gets or sets the Port. </param>
         /// <param name="biztalkUri"> Gets or sets the BiztalkUri. </param>
+        /// <param name="name"> Name of the hybrid connection. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="AppService.RelayServiceConnectionEntityData"/> instance for mocking. </returns>
-        public static RelayServiceConnectionEntityData RelayServiceConnectionEntityData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string entityName = default, string entityConnectionString = default, string resourceConnectionString = default, string hostname = default, int? port = default, Uri biztalkUri = default, string kind = default)
+        public static RelayServiceConnectionEntityData RelayServiceConnectionEntityData(string entityName = default, string entityConnectionString = default, string resourceConnectionString = default, string hostname = default, int? port = default, Uri biztalkUri = default, string name = default, string kind = default)
         {
-            return new RelayServiceConnectionEntityData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                entityName is null && entityConnectionString is null && resourceConnectionString is null && hostname is null && port is null && biztalkUri is null ? default : new RelayServiceConnectionEntityProperties(
-                    entityName,
-                    entityConnectionString,
-                    resourceConnectionString,
-                    hostname,
-                    port,
-                    biztalkUri,
-                    default),
-                kind,
-                default);
+            return new RelayServiceConnectionEntityData(entityName is null && entityConnectionString is null && resourceConnectionString is null && hostname is null && port is null && biztalkUri is null ? default : new RelayServiceConnectionEntityProperties(
+                entityName,
+                entityConnectionString,
+                resourceConnectionString,
+                hostname,
+                port,
+                biztalkUri,
+                default), name, kind, default);
         }
 
         /// <summary> Represents whether or not an app is cloneable. </summary>
@@ -2982,24 +2883,42 @@ namespace Azure.ResourceManager.AppService.Models
             return new PerfMonSample(time, instanceName, value, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="localLogErrors"> Local log_errors setting. </param>
         /// <param name="masterLogErrors"> Master log_errors setting. </param>
         /// <param name="localLogErrorsMaxLength"> Local log_errors_max_len setting. </param>
         /// <param name="masterLogErrorsMaxLength"> Master log_errors_max_len setting. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="Models.SitePhpErrorLogFlag"/> instance for mocking. </returns>
-        public static SitePhpErrorLogFlag SitePhpErrorLogFlag(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string localLogErrors = default, string masterLogErrors = default, string localLogErrorsMaxLength = default, string masterLogErrorsMaxLength = default, string kind = default)
+        public static SitePhpErrorLogFlag SitePhpErrorLogFlag(string localLogErrors = default, string masterLogErrors = default, string localLogErrorsMaxLength = default, string masterLogErrorsMaxLength = default, string kind = default)
         {
-            return new SitePhpErrorLogFlag(
-                id,
+            return new SitePhpErrorLogFlag(localLogErrors is null && masterLogErrors is null && localLogErrorsMaxLength is null && masterLogErrorsMaxLength is null ? default : new SitePhpErrorLogFlagProperties(localLogErrors, masterLogErrors, localLogErrorsMaxLength, masterLogErrorsMaxLength, default), kind, default);
+        }
+
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="sku"> Premier add on SKU. </param>
+        /// <param name="product"> Premier add on Product. </param>
+        /// <param name="vendor"> Premier add on Vendor. </param>
+        /// <param name="marketplacePublisher"> Premier add on Marketplace publisher. </param>
+        /// <param name="marketplaceOffer"> Premier add on Marketplace offer. </param>
+        /// <param name="name"> Add-on name. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="AppService.PremierAddOnData"/> instance for mocking. </returns>
+        public static PremierAddOnData PremierAddOnData(IDictionary<string, string> tags, AzureLocation location, string sku = default, string product = default, string vendor = default, string marketplacePublisher = default, string marketplaceOffer = default, string name = default, string kind = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new PremierAddOnData(
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                sku is null && product is null && vendor is null && marketplacePublisher is null && marketplaceOffer is null ? default : new PremierAddOnProperties(
+                    sku,
+                    product,
+                    vendor,
+                    marketplacePublisher,
+                    marketplaceOffer,
+                    default),
                 name,
-                resourceType,
-                systemData,
-                localLogErrors is null && masterLogErrors is null && localLogErrorsMaxLength is null && masterLogErrorsMaxLength is null ? default : new SitePhpErrorLogFlagProperties(localLogErrors, masterLogErrors, localLogErrorsMaxLength, masterLogErrorsMaxLength, default),
                 kind,
                 default);
         }
@@ -3129,23 +3048,12 @@ namespace Azure.ResourceManager.AppService.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="time"> The time the snapshot was taken. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="Models.AppSnapshot"/> instance for mocking. </returns>
-        public static AppSnapshot AppSnapshot(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string time = default, string kind = default)
+        public static AppSnapshot AppSnapshot(string time = default, string kind = default)
         {
-            return new AppSnapshot(
-                id,
-                name,
-                resourceType,
-                systemData,
-                time is null ? default : new SnapshotProperties(time, default),
-                kind,
-                default);
+            return new AppSnapshot(time is null ? default : new SnapshotProperties(time, default), kind, default);
         }
 
         /// <summary> The workflow filter. </summary>
@@ -3162,25 +3070,14 @@ namespace Azure.ResourceManager.AppService.Models
         }
 
         /// <summary> Workflow properties definition. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Additional workflow properties. </param>
+        /// <param name="name"> Workflow name. </param>
         /// <param name="kind"> The resource kind. </param>
         /// <param name="location"> The resource location. </param>
         /// <returns> A new <see cref="AppService.WorkflowEnvelopeData"/> instance for mocking. </returns>
-        public static WorkflowEnvelopeData WorkflowEnvelopeData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, WorkflowEnvelopeProperties properties = default, string kind = default, AzureLocation? location = default)
+        public static WorkflowEnvelopeData WorkflowEnvelopeData(WorkflowEnvelopeProperties properties = default, string name = default, string kind = default, AzureLocation? location = default)
         {
-            return new WorkflowEnvelopeData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                kind,
-                location,
-                default);
+            return new WorkflowEnvelopeData(properties, name, kind, location, default);
         }
 
         /// <summary> Additional workflow properties. </summary>
@@ -3204,10 +3101,6 @@ namespace Azure.ResourceManager.AppService.Models
             return new WorkflowHealth(state, error, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="numberOfWorkers"> Number of workers. </param>
         /// <param name="defaultDocuments"> Default documents. </param>
         /// <param name="netFrameworkVersion"> .NET Framework version. </param>
@@ -3297,92 +3190,86 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="experimentsRampUpRules"> List of ramp-up rules. </param>
         /// <param name="apiDefinitionUriStringValue"> The URL of the API definition. </param>
         /// <param name="apiManagementConfigId"> APIM-Api Identifier. </param>
+        /// <param name="name"></param>
         /// <param name="kind"> Kind of resource. If the resource is an app, you can refer to https://github.com/Azure/app-service-linux-docs/blob/master/Things_You_Should_Know/kind_property.md#app-service-resource-kind-reference for details supported values for kind. </param>
         /// <returns> A new <see cref="AppService.SiteConfigData"/> instance for mocking. </returns>
-        public static SiteConfigData SiteConfigData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, int? numberOfWorkers = default, IEnumerable<string> defaultDocuments = default, string netFrameworkVersion = default, string phpVersion = default, string pythonVersion = default, string nodeVersion = default, string powerShellVersion = default, string linuxFxVersion = default, string windowsFxVersion = default, bool? isRequestTracingEnabled = default, DateTimeOffset? requestTracingExpirationOn = default, bool? isRemoteDebuggingEnabled = default, string remoteDebuggingVersion = default, bool? isHttpLoggingEnabled = default, bool? useManagedIdentityCreds = default, string acrUserManagedIdentityId = default, int? logsDirectorySizeLimit = default, bool? isDetailedErrorLoggingEnabled = default, string publishingUsername = default, IEnumerable<AppServiceNameValuePair> appSettings = default, IEnumerable<AppServiceNameValuePair> metadata = default, IEnumerable<ConnStringInfo> connectionStrings = default, SiteMachineKey machineKey = default, IEnumerable<HttpRequestHandlerMapping> handlerMappings = default, string documentRoot = default, ScmType? scmType = default, bool? use32BitWorkerProcess = default, bool? isWebSocketsEnabled = default, bool? isAlwaysOn = default, string javaVersion = default, string javaContainer = default, string javaContainerVersion = default, string appCommandLine = default, ManagedPipelineMode? managedPipelineMode = default, IEnumerable<VirtualApplication> virtualApplications = default, SiteLoadBalancing? loadBalancing = default, SiteLimits limits = default, bool? isAutoHealEnabled = default, AutoHealRules autoHealRules = default, string tracingOptions = default, string vnetName = default, bool? isVnetRouteAllEnabled = default, int? vnetPrivatePortsCount = default, AppServiceCorsSettings cors = default, WebAppPushSettings push = default, string autoSwapSlotName = default, bool? isLocalMySqlEnabled = default, int? managedServiceIdentityId = default, int? xManagedServiceIdentityId = default, string keyVaultReferenceIdentity = default, IEnumerable<AppServiceIPSecurityRestriction> ipSecurityRestrictions = default, SiteDefaultAction? ipSecurityRestrictionsDefaultAction = default, IEnumerable<AppServiceIPSecurityRestriction> scmIPSecurityRestrictions = default, SiteDefaultAction? scmIPSecurityRestrictionsDefaultAction = default, bool? allowIPSecurityRestrictionsForScmToUseMain = default, bool? isHttp20Enabled = default, int? http20ProxyFlag = default, AppServiceSupportedTlsVersion? minTlsVersion = default, AppServiceTlsCipherSuite? minTlsCipherSuite = default, AppServiceSupportedTlsVersion? scmMinTlsVersion = default, AppServiceFtpsState? ftpsState = default, int? preWarmedInstanceCount = default, int? functionAppScaleLimit = default, int? elasticWebAppScaleLimit = default, string healthCheckPath = default, bool? isFunctionsRuntimeScaleMonitoringEnabled = default, string websiteTimeZone = default, int? minimumElasticInstanceCount = default, IDictionary<string, AppServiceStorageAccessInfo> azureStorageAccounts = default, string publicNetworkAccess = default, IEnumerable<RampUpRule> experimentsRampUpRules = default, string apiDefinitionUriStringValue = default, string apiManagementConfigId = default, string kind = default)
+        public static SiteConfigData SiteConfigData(int? numberOfWorkers = default, IEnumerable<string> defaultDocuments = default, string netFrameworkVersion = default, string phpVersion = default, string pythonVersion = default, string nodeVersion = default, string powerShellVersion = default, string linuxFxVersion = default, string windowsFxVersion = default, bool? isRequestTracingEnabled = default, DateTimeOffset? requestTracingExpirationOn = default, bool? isRemoteDebuggingEnabled = default, string remoteDebuggingVersion = default, bool? isHttpLoggingEnabled = default, bool? useManagedIdentityCreds = default, string acrUserManagedIdentityId = default, int? logsDirectorySizeLimit = default, bool? isDetailedErrorLoggingEnabled = default, string publishingUsername = default, IEnumerable<AppServiceNameValuePair> appSettings = default, IEnumerable<AppServiceNameValuePair> metadata = default, IEnumerable<ConnStringInfo> connectionStrings = default, SiteMachineKey machineKey = default, IEnumerable<HttpRequestHandlerMapping> handlerMappings = default, string documentRoot = default, ScmType? scmType = default, bool? use32BitWorkerProcess = default, bool? isWebSocketsEnabled = default, bool? isAlwaysOn = default, string javaVersion = default, string javaContainer = default, string javaContainerVersion = default, string appCommandLine = default, ManagedPipelineMode? managedPipelineMode = default, IEnumerable<VirtualApplication> virtualApplications = default, SiteLoadBalancing? loadBalancing = default, SiteLimits limits = default, bool? isAutoHealEnabled = default, AutoHealRules autoHealRules = default, string tracingOptions = default, string vnetName = default, bool? isVnetRouteAllEnabled = default, int? vnetPrivatePortsCount = default, AppServiceCorsSettings cors = default, WebAppPushSettings push = default, string autoSwapSlotName = default, bool? isLocalMySqlEnabled = default, int? managedServiceIdentityId = default, int? xManagedServiceIdentityId = default, string keyVaultReferenceIdentity = default, IEnumerable<AppServiceIPSecurityRestriction> ipSecurityRestrictions = default, SiteDefaultAction? ipSecurityRestrictionsDefaultAction = default, IEnumerable<AppServiceIPSecurityRestriction> scmIPSecurityRestrictions = default, SiteDefaultAction? scmIPSecurityRestrictionsDefaultAction = default, bool? allowIPSecurityRestrictionsForScmToUseMain = default, bool? isHttp20Enabled = default, int? http20ProxyFlag = default, AppServiceSupportedTlsVersion? minTlsVersion = default, AppServiceTlsCipherSuite? minTlsCipherSuite = default, AppServiceSupportedTlsVersion? scmMinTlsVersion = default, AppServiceFtpsState? ftpsState = default, int? preWarmedInstanceCount = default, int? functionAppScaleLimit = default, int? elasticWebAppScaleLimit = default, string healthCheckPath = default, bool? isFunctionsRuntimeScaleMonitoringEnabled = default, string websiteTimeZone = default, int? minimumElasticInstanceCount = default, IDictionary<string, AppServiceStorageAccessInfo> azureStorageAccounts = default, string publicNetworkAccess = default, IEnumerable<RampUpRule> experimentsRampUpRules = default, string apiDefinitionUriStringValue = default, string apiManagementConfigId = default, string name = default, string kind = default)
         {
-            return new SiteConfigData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                numberOfWorkers is null && defaultDocuments is null && netFrameworkVersion is null && phpVersion is null && pythonVersion is null && nodeVersion is null && powerShellVersion is null && linuxFxVersion is null && windowsFxVersion is null && isRequestTracingEnabled is null && requestTracingExpirationOn is null && isRemoteDebuggingEnabled is null && remoteDebuggingVersion is null && isHttpLoggingEnabled is null && useManagedIdentityCreds is null && acrUserManagedIdentityId is null && logsDirectorySizeLimit is null && isDetailedErrorLoggingEnabled is null && publishingUsername is null && appSettings is null && metadata is null && connectionStrings is null && machineKey is null && handlerMappings is null && documentRoot is null && scmType is null && use32BitWorkerProcess is null && isWebSocketsEnabled is null && isAlwaysOn is null && javaVersion is null && javaContainer is null && javaContainerVersion is null && appCommandLine is null && managedPipelineMode is null && virtualApplications is null && loadBalancing is null && experimentsRampUpRules is null && limits is null && isAutoHealEnabled is null && autoHealRules is null && tracingOptions is null && vnetName is null && isVnetRouteAllEnabled is null && vnetPrivatePortsCount is null && cors is null && push is null && apiDefinitionUriStringValue is null && apiManagementConfigId is null && autoSwapSlotName is null && isLocalMySqlEnabled is null && managedServiceIdentityId is null && xManagedServiceIdentityId is null && keyVaultReferenceIdentity is null && ipSecurityRestrictions is null && ipSecurityRestrictionsDefaultAction is null && scmIPSecurityRestrictions is null && scmIPSecurityRestrictionsDefaultAction is null && allowIPSecurityRestrictionsForScmToUseMain is null && isHttp20Enabled is null && http20ProxyFlag is null && minTlsVersion is null && minTlsCipherSuite is null && scmMinTlsVersion is null && ftpsState is null && preWarmedInstanceCount is null && functionAppScaleLimit is null && elasticWebAppScaleLimit is null && healthCheckPath is null && isFunctionsRuntimeScaleMonitoringEnabled is null && websiteTimeZone is null && minimumElasticInstanceCount is null && azureStorageAccounts is null && publicNetworkAccess is null ? default : new SiteConfigProperties(
-                    numberOfWorkers,
-                    (defaultDocuments ?? new ChangeTrackingList<string>()).ToList(),
-                    netFrameworkVersion,
-                    phpVersion,
-                    pythonVersion,
-                    nodeVersion,
-                    powerShellVersion,
-                    linuxFxVersion,
-                    windowsFxVersion,
-                    isRequestTracingEnabled,
-                    requestTracingExpirationOn,
-                    isRemoteDebuggingEnabled,
-                    remoteDebuggingVersion,
-                    isHttpLoggingEnabled,
-                    useManagedIdentityCreds,
-                    acrUserManagedIdentityId,
-                    logsDirectorySizeLimit,
-                    isDetailedErrorLoggingEnabled,
-                    publishingUsername,
-                    (appSettings ?? new ChangeTrackingList<AppServiceNameValuePair>()).ToList(),
-                    (metadata ?? new ChangeTrackingList<AppServiceNameValuePair>()).ToList(),
-                    (connectionStrings ?? new ChangeTrackingList<ConnStringInfo>()).ToList(),
-                    machineKey,
-                    (handlerMappings ?? new ChangeTrackingList<HttpRequestHandlerMapping>()).ToList(),
-                    documentRoot,
-                    scmType,
-                    use32BitWorkerProcess,
-                    isWebSocketsEnabled,
-                    isAlwaysOn,
-                    javaVersion,
-                    javaContainer,
-                    javaContainerVersion,
-                    appCommandLine,
-                    managedPipelineMode,
-                    (virtualApplications ?? new ChangeTrackingList<VirtualApplication>()).ToList(),
-                    loadBalancing,
-                    experimentsRampUpRules is null ? default : new RoutingRuleExperiments((experimentsRampUpRules ?? new ChangeTrackingList<RampUpRule>()).ToList(), default),
-                    limits,
-                    isAutoHealEnabled,
-                    autoHealRules,
-                    tracingOptions,
-                    vnetName,
-                    isVnetRouteAllEnabled,
-                    vnetPrivatePortsCount,
-                    cors,
-                    push,
-                    apiDefinitionUriStringValue is null ? default : new AppServiceApiDefinitionInfo(apiDefinitionUriStringValue, default),
-                    apiManagementConfigId is null ? default : new ApiManagementConfig(apiManagementConfigId, default),
-                    autoSwapSlotName,
-                    isLocalMySqlEnabled,
-                    managedServiceIdentityId,
-                    xManagedServiceIdentityId,
-                    keyVaultReferenceIdentity,
-                    (ipSecurityRestrictions ?? new ChangeTrackingList<AppServiceIPSecurityRestriction>()).ToList(),
-                    ipSecurityRestrictionsDefaultAction,
-                    (scmIPSecurityRestrictions ?? new ChangeTrackingList<AppServiceIPSecurityRestriction>()).ToList(),
-                    scmIPSecurityRestrictionsDefaultAction,
-                    allowIPSecurityRestrictionsForScmToUseMain,
-                    isHttp20Enabled,
-                    http20ProxyFlag,
-                    minTlsVersion,
-                    minTlsCipherSuite,
-                    scmMinTlsVersion,
-                    ftpsState,
-                    preWarmedInstanceCount,
-                    functionAppScaleLimit,
-                    elasticWebAppScaleLimit,
-                    healthCheckPath,
-                    isFunctionsRuntimeScaleMonitoringEnabled,
-                    websiteTimeZone,
-                    minimumElasticInstanceCount,
-                    azureStorageAccounts ?? new ChangeTrackingDictionary<string, AppServiceStorageAccessInfo>(),
-                    publicNetworkAccess,
-                    default),
-                kind,
-                default);
+            return new SiteConfigData(numberOfWorkers is null && defaultDocuments is null && netFrameworkVersion is null && phpVersion is null && pythonVersion is null && nodeVersion is null && powerShellVersion is null && linuxFxVersion is null && windowsFxVersion is null && isRequestTracingEnabled is null && requestTracingExpirationOn is null && isRemoteDebuggingEnabled is null && remoteDebuggingVersion is null && isHttpLoggingEnabled is null && useManagedIdentityCreds is null && acrUserManagedIdentityId is null && logsDirectorySizeLimit is null && isDetailedErrorLoggingEnabled is null && publishingUsername is null && appSettings is null && metadata is null && connectionStrings is null && machineKey is null && handlerMappings is null && documentRoot is null && scmType is null && use32BitWorkerProcess is null && isWebSocketsEnabled is null && isAlwaysOn is null && javaVersion is null && javaContainer is null && javaContainerVersion is null && appCommandLine is null && managedPipelineMode is null && virtualApplications is null && loadBalancing is null && experimentsRampUpRules is null && limits is null && isAutoHealEnabled is null && autoHealRules is null && tracingOptions is null && vnetName is null && isVnetRouteAllEnabled is null && vnetPrivatePortsCount is null && cors is null && push is null && apiDefinitionUriStringValue is null && apiManagementConfigId is null && autoSwapSlotName is null && isLocalMySqlEnabled is null && managedServiceIdentityId is null && xManagedServiceIdentityId is null && keyVaultReferenceIdentity is null && ipSecurityRestrictions is null && ipSecurityRestrictionsDefaultAction is null && scmIPSecurityRestrictions is null && scmIPSecurityRestrictionsDefaultAction is null && allowIPSecurityRestrictionsForScmToUseMain is null && isHttp20Enabled is null && http20ProxyFlag is null && minTlsVersion is null && minTlsCipherSuite is null && scmMinTlsVersion is null && ftpsState is null && preWarmedInstanceCount is null && functionAppScaleLimit is null && elasticWebAppScaleLimit is null && healthCheckPath is null && isFunctionsRuntimeScaleMonitoringEnabled is null && websiteTimeZone is null && minimumElasticInstanceCount is null && azureStorageAccounts is null && publicNetworkAccess is null ? default : new SiteConfigProperties(
+                numberOfWorkers,
+                (defaultDocuments ?? new ChangeTrackingList<string>()).ToList(),
+                netFrameworkVersion,
+                phpVersion,
+                pythonVersion,
+                nodeVersion,
+                powerShellVersion,
+                linuxFxVersion,
+                windowsFxVersion,
+                isRequestTracingEnabled,
+                requestTracingExpirationOn,
+                isRemoteDebuggingEnabled,
+                remoteDebuggingVersion,
+                isHttpLoggingEnabled,
+                useManagedIdentityCreds,
+                acrUserManagedIdentityId,
+                logsDirectorySizeLimit,
+                isDetailedErrorLoggingEnabled,
+                publishingUsername,
+                (appSettings ?? new ChangeTrackingList<AppServiceNameValuePair>()).ToList(),
+                (metadata ?? new ChangeTrackingList<AppServiceNameValuePair>()).ToList(),
+                (connectionStrings ?? new ChangeTrackingList<ConnStringInfo>()).ToList(),
+                machineKey,
+                (handlerMappings ?? new ChangeTrackingList<HttpRequestHandlerMapping>()).ToList(),
+                documentRoot,
+                scmType,
+                use32BitWorkerProcess,
+                isWebSocketsEnabled,
+                isAlwaysOn,
+                javaVersion,
+                javaContainer,
+                javaContainerVersion,
+                appCommandLine,
+                managedPipelineMode,
+                (virtualApplications ?? new ChangeTrackingList<VirtualApplication>()).ToList(),
+                loadBalancing,
+                experimentsRampUpRules is null ? default : new RoutingRuleExperiments((experimentsRampUpRules ?? new ChangeTrackingList<RampUpRule>()).ToList(), default),
+                limits,
+                isAutoHealEnabled,
+                autoHealRules,
+                tracingOptions,
+                vnetName,
+                isVnetRouteAllEnabled,
+                vnetPrivatePortsCount,
+                cors,
+                push,
+                apiDefinitionUriStringValue is null ? default : new AppServiceApiDefinitionInfo(apiDefinitionUriStringValue, default),
+                apiManagementConfigId is null ? default : new ApiManagementConfig(apiManagementConfigId, default),
+                autoSwapSlotName,
+                isLocalMySqlEnabled,
+                managedServiceIdentityId,
+                xManagedServiceIdentityId,
+                keyVaultReferenceIdentity,
+                (ipSecurityRestrictions ?? new ChangeTrackingList<AppServiceIPSecurityRestriction>()).ToList(),
+                ipSecurityRestrictionsDefaultAction,
+                (scmIPSecurityRestrictions ?? new ChangeTrackingList<AppServiceIPSecurityRestriction>()).ToList(),
+                scmIPSecurityRestrictionsDefaultAction,
+                allowIPSecurityRestrictionsForScmToUseMain,
+                isHttp20Enabled,
+                http20ProxyFlag,
+                minTlsVersion,
+                minTlsCipherSuite,
+                scmMinTlsVersion,
+                ftpsState,
+                preWarmedInstanceCount,
+                functionAppScaleLimit,
+                elasticWebAppScaleLimit,
+                healthCheckPath,
+                isFunctionsRuntimeScaleMonitoringEnabled,
+                websiteTimeZone,
+                minimumElasticInstanceCount,
+                azureStorageAccounts ?? new ChangeTrackingDictionary<string, AppServiceStorageAccessInfo>(),
+                publicNetworkAccess,
+                default), name, kind, default);
         }
 
         /// <summary> Server Farm RDP connection details. </summary>
@@ -3489,50 +3376,25 @@ namespace Azure.ResourceManager.AppService.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="sendKeyName"> The name of the send key. </param>
         /// <param name="sendKeyValue"> The value of the send key. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="Models.HybridConnectionKey"/> instance for mocking. </returns>
-        public static HybridConnectionKey HybridConnectionKey(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string sendKeyName = default, string sendKeyValue = default, string kind = default)
+        public static HybridConnectionKey HybridConnectionKey(string sendKeyName = default, string sendKeyValue = default, string kind = default)
         {
-            return new HybridConnectionKey(
-                id,
-                name,
-                resourceType,
-                systemData,
-                sendKeyName is null && sendKeyValue is null ? default : new HybridConnectionKeyProperties(sendKeyName, sendKeyValue, default),
-                kind,
-                default);
+            return new HybridConnectionKey(sendKeyName is null && sendKeyValue is null ? default : new HybridConnectionKeyProperties(sendKeyName, sendKeyValue, default), kind, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="current"> The current number of Hybrid Connections. </param>
         /// <param name="maximum"> The maximum number of Hybrid Connections allowed. </param>
+        /// <param name="name"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="AppService.HybridConnectionLimitData"/> instance for mocking. </returns>
-        public static HybridConnectionLimitData HybridConnectionLimitData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, int? current = default, int? maximum = default, string kind = default)
+        public static HybridConnectionLimitData HybridConnectionLimitData(int? current = default, int? maximum = default, string name = default, string kind = default)
         {
-            return new HybridConnectionLimitData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                current is null && maximum is null ? default : new HybridConnectionLimitProperties(current, maximum, default),
-                kind,
-                default);
+            return new HybridConnectionLimitData(current is null && maximum is null ? default : new HybridConnectionLimitProperties(current, maximum, default), name, kind, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="vnetResourceId"> The Virtual Network's resource ID. </param>
         /// <param name="certThumbprintString"> The client certificate thumbprint. </param>
         /// <param name="certBlob"> A certificate file (.cer) blob containing the public key of the private key used to authenticate a \nPoint-To-Site VPN connection. </param>
@@ -3540,26 +3402,20 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="isResyncRequired"> &lt;code&gt;true&lt;/code&gt; if a resync is required; otherwise, &lt;code&gt;false&lt;/code&gt;. </param>
         /// <param name="dnsServers"> DNS servers to be used by this Virtual Network. This should be a comma-separated list of IP addresses. </param>
         /// <param name="isSwift"> Flag that is used to denote if this is VNET injection. </param>
+        /// <param name="name"> Name of the Virtual Network. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="AppService.AppServiceVirtualNetworkData"/> instance for mocking. </returns>
-        public static AppServiceVirtualNetworkData AppServiceVirtualNetworkData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ResourceIdentifier vnetResourceId = default, string certThumbprintString = default, string certBlob = default, IEnumerable<AppServiceVirtualNetworkRoute> routes = default, bool? isResyncRequired = default, string dnsServers = default, bool? isSwift = default, string kind = default)
+        public static AppServiceVirtualNetworkData AppServiceVirtualNetworkData(ResourceIdentifier vnetResourceId = default, string certThumbprintString = default, string certBlob = default, IEnumerable<AppServiceVirtualNetworkRoute> routes = default, bool? isResyncRequired = default, string dnsServers = default, bool? isSwift = default, string name = default, string kind = default)
         {
-            return new AppServiceVirtualNetworkData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                vnetResourceId is null && certThumbprintString is null && certBlob is null && routes is null && isResyncRequired is null && dnsServers is null && isSwift is null ? default : new AppServiceVirtualNetworkProperties(
-                    vnetResourceId,
-                    certThumbprintString,
-                    certBlob,
-                    (routes ?? new ChangeTrackingList<AppServiceVirtualNetworkRoute>()).ToList(),
-                    isResyncRequired,
-                    dnsServers,
-                    isSwift,
-                    default),
-                kind,
-                default);
+            return new AppServiceVirtualNetworkData(vnetResourceId is null && certThumbprintString is null && certBlob is null && routes is null && isResyncRequired is null && dnsServers is null && isSwift is null ? default : new AppServiceVirtualNetworkProperties(
+                vnetResourceId,
+                certThumbprintString,
+                certBlob,
+                (routes ?? new ChangeTrackingList<AppServiceVirtualNetworkRoute>()).ToList(),
+                isResyncRequired,
+                dnsServers,
+                isSwift,
+                default), name, kind, default);
         }
 
         /// <summary> Virtual Network information contract. </summary>
@@ -3586,10 +3442,6 @@ namespace Azure.ResourceManager.AppService.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="startAddress"> The starting address for this route. This may also include a CIDR notation, in which case the end address must not be specified. </param>
         /// <param name="endAddress"> The ending address for this route. If the start address is specified in CIDR notation, this must be omitted. </param>
         /// <param name="routeType">
@@ -3599,24 +3451,24 @@ namespace Azure.ResourceManager.AppService.Models
         /// STATIC - Static route set on the app only
         /// These values will be used for syncing an app's routes with those from a Virtual Network.
         /// </param>
+        /// <param name="name"> Name of the Virtual Network route. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="Models.AppServiceVirtualNetworkRoute"/> instance for mocking. </returns>
-        public static AppServiceVirtualNetworkRoute AppServiceVirtualNetworkRoute(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string startAddress = default, string endAddress = default, AppServiceVirtualNetworkRouteType? routeType = default, string kind = default)
+        public static AppServiceVirtualNetworkRoute AppServiceVirtualNetworkRoute(string startAddress = default, string endAddress = default, AppServiceVirtualNetworkRouteType? routeType = default, string name = default, string kind = default)
         {
-            return new AppServiceVirtualNetworkRoute(
-                id,
-                name,
-                resourceType,
-                systemData,
-                startAddress is null && endAddress is null && routeType is null ? default : new VnetRouteProperties(startAddress, endAddress, routeType, default),
-                kind,
-                default);
+            return new AppServiceVirtualNetworkRoute(startAddress is null && endAddress is null && routeType is null ? default : new VnetRouteProperties(startAddress, endAddress, routeType, default), name, kind, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="vnetName"> The Virtual Network name. </param>
+        /// <param name="vpnPackageUri"> The URI where the VPN package can be downloaded. </param>
+        /// <param name="name"> Name of the gateway. Only the 'primary' gateway is supported. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="AppService.AppServiceVirtualNetworkGatewayData"/> instance for mocking. </returns>
+        public static AppServiceVirtualNetworkGatewayData AppServiceVirtualNetworkGatewayData(string vnetName = default, Uri vpnPackageUri = default, string name = default, string kind = default)
+        {
+            return new AppServiceVirtualNetworkGatewayData(vnetName is null && vpnPackageUri is null ? default : new VnetGatewayProperties(vnetName, vpnPackageUri, default), name, kind, default);
+        }
+
         /// <param name="deletedSiteId"> Numeric id for the deleted site. </param>
         /// <param name="deletedTimestamp"> Time in UTC when the app was deleted. </param>
         /// <param name="subscription"> Subscription containing the deleted site. </param>
@@ -3625,27 +3477,40 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="slot"> Slot of the deleted site. </param>
         /// <param name="kindPropertiesKind"> Kind of site that was deleted. </param>
         /// <param name="geoRegionName"> Geo Region of the deleted site. </param>
+        /// <param name="name"> The numeric ID of the deleted app, e.g. 12345. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="AppService.DeletedSiteData"/> instance for mocking. </returns>
-        public static DeletedSiteData DeletedSiteData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, int? deletedSiteId = default, string deletedTimestamp = default, string subscription = default, string resourceGroup = default, string deletedSiteName = default, string slot = default, string kindPropertiesKind = default, string geoRegionName = default, string kind = default)
+        public static DeletedSiteData DeletedSiteData(int? deletedSiteId = default, string deletedTimestamp = default, string subscription = default, string resourceGroup = default, string deletedSiteName = default, string slot = default, string kindPropertiesKind = default, string geoRegionName = default, string name = default, string kind = default)
         {
-            return new DeletedSiteData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                deletedSiteId is null && deletedTimestamp is null && subscription is null && resourceGroup is null && deletedSiteName is null && slot is null && kindPropertiesKind is null && geoRegionName is null ? default : new DeletedSiteProperties(
-                    deletedSiteId,
-                    deletedTimestamp,
-                    subscription,
-                    resourceGroup,
-                    deletedSiteName,
-                    slot,
-                    kindPropertiesKind,
-                    geoRegionName,
-                    default),
-                kind,
-                default);
+            return new DeletedSiteData(deletedSiteId is null && deletedTimestamp is null && subscription is null && resourceGroup is null && deletedSiteName is null && slot is null && kindPropertiesKind is null && geoRegionName is null ? default : new DeletedSiteProperties(
+                deletedSiteId,
+                deletedTimestamp,
+                subscription,
+                resourceGroup,
+                deletedSiteName,
+                slot,
+                kindPropertiesKind,
+                geoRegionName,
+                default), name, kind, default);
+        }
+
+        /// <param name="metadata"> metadata for the detector. </param>
+        /// <param name="dataset"> Data Set. </param>
+        /// <param name="status"> Indicates status of the most severe insight. </param>
+        /// <param name="dataProvidersMetadata"> Additional configuration for different data providers to be used by the UI. </param>
+        /// <param name="suggestedUtterances"> Suggested utterances where the detector can be applicable. </param>
+        /// <param name="name"> Detector Resource Name. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="AppService.AppServiceDetectorData"/> instance for mocking. </returns>
+        public static AppServiceDetectorData AppServiceDetectorData(DetectorInfo metadata, IEnumerable<DiagnosticDataset> dataset, AppServiceStatusInfo status, IEnumerable<DataProviderMetadata> dataProvidersMetadata = default, QueryUtterancesResults suggestedUtterances = default, string name = default, string kind = default)
+        {
+            return new AppServiceDetectorData(metadata is null && dataset is null && status is null && dataProvidersMetadata is null && suggestedUtterances is null ? default : new DetectorResponseProperties(
+                metadata,
+                (dataset ?? new ChangeTrackingList<DiagnosticDataset>()).ToList(),
+                status,
+                (dataProvidersMetadata ?? new ChangeTrackingList<DataProviderMetadata>()).ToList(),
+                suggestedUtterances,
+                default), name, kind, default);
         }
 
         /// <summary> Definition of Detector. </summary>
@@ -3789,10 +3654,24 @@ namespace Azure.ResourceManager.AppService.Models
             return new SampleUtterance(text, (links ?? new ChangeTrackingList<string>()).ToList(), qid, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="description"> Description of the diagnostic category. </param>
+        /// <param name="name"> Diagnostic Category. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="AppService.DiagnosticCategoryData"/> instance for mocking. </returns>
+        public static DiagnosticCategoryData DiagnosticCategoryData(string description, string name, string kind)
+        {
+            return new DiagnosticCategoryData(description is null ? default : new DiagnosticCategoryProperties(description, default), name, kind, default);
+        }
+
+        /// <param name="description"> Description of the Analysis. </param>
+        /// <param name="name"> Analysis Name. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="AppService.WebSiteAnalysisDefinitionData"/> instance for mocking. </returns>
+        public static WebSiteAnalysisDefinitionData WebSiteAnalysisDefinitionData(string description, string name, string kind)
+        {
+            return new WebSiteAnalysisDefinitionData(description is null ? default : new AnalysisDefinitionProperties(description, default), name, kind, default);
+        }
+
         /// <param name="startOn"> Start time of the period. </param>
         /// <param name="endOn"> End time of the period. </param>
         /// <param name="abnormalTimePeriods"> List of time periods. </param>
@@ -3800,22 +3679,15 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="nonCorrelatedDetectors"> Data by each detector for detectors that did not corelate. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="Models.DiagnosticAnalysis"/> instance for mocking. </returns>
-        public static DiagnosticAnalysis DiagnosticAnalysis(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, IEnumerable<AbnormalTimePeriod> abnormalTimePeriods = default, IEnumerable<AnalysisDetectorEvidences> payload = default, IEnumerable<DetectorDefinition> nonCorrelatedDetectors = default, string kind = default)
+        public static DiagnosticAnalysis DiagnosticAnalysis(DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, IEnumerable<AbnormalTimePeriod> abnormalTimePeriods = default, IEnumerable<AnalysisDetectorEvidences> payload = default, IEnumerable<DetectorDefinition> nonCorrelatedDetectors = default, string kind = default)
         {
-            return new DiagnosticAnalysis(
-                id,
-                name,
-                resourceType,
-                systemData,
-                startOn is null && endOn is null && abnormalTimePeriods is null && payload is null && nonCorrelatedDetectors is null ? default : new DiagnosticAnalysisProperties(
-                    startOn,
-                    endOn,
-                    (abnormalTimePeriods ?? new ChangeTrackingList<AbnormalTimePeriod>()).ToList(),
-                    (payload ?? new ChangeTrackingList<AnalysisDetectorEvidences>()).ToList(),
-                    (nonCorrelatedDetectors ?? new ChangeTrackingList<DetectorDefinition>()).ToList(),
-                    default),
-                kind,
-                default);
+            return new DiagnosticAnalysis(startOn is null && endOn is null && abnormalTimePeriods is null && payload is null && nonCorrelatedDetectors is null ? default : new DiagnosticAnalysisProperties(
+                startOn,
+                endOn,
+                (abnormalTimePeriods ?? new ChangeTrackingList<AbnormalTimePeriod>()).ToList(),
+                (payload ?? new ChangeTrackingList<AnalysisDetectorEvidences>()).ToList(),
+                (nonCorrelatedDetectors ?? new ChangeTrackingList<DetectorDefinition>()).ToList(),
+                default), kind, default);
         }
 
         /// <summary> Class representing Abnormal Time Period identified in diagnosis. </summary>
@@ -3974,32 +3846,18 @@ namespace Azure.ResourceManager.AppService.Models
             return new DetectorDataSource((instructions ?? new ChangeTrackingList<string>()).ToList(), (dataSourceUri ?? new ChangeTrackingList<AppServiceNameValuePair>()).ToList(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="displayName"> Display name of the detector. </param>
         /// <param name="description"> Description of the detector. </param>
         /// <param name="rank"> Detector Rank. </param>
         /// <param name="isEnabled"> Flag representing whether detector is enabled or not. </param>
+        /// <param name="name"> Detector Name. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="AppService.DetectorDefinitionResourceData"/> instance for mocking. </returns>
-        public static DetectorDefinitionResourceData DetectorDefinitionResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string displayName = default, string description = default, double? rank = default, bool? isEnabled = default, string kind = default)
+        public static DetectorDefinitionResourceData DetectorDefinitionResourceData(string displayName = default, string description = default, double? rank = default, bool? isEnabled = default, string name = default, string kind = default)
         {
-            return new DetectorDefinitionResourceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                displayName is null && description is null && rank is null && isEnabled is null ? default : new DetectorDefinition(displayName, description, rank, isEnabled, default),
-                kind,
-                default);
+            return new DetectorDefinitionResourceData(displayName is null && description is null && rank is null && isEnabled is null ? default : new DetectorDefinition(displayName, description, rank, isEnabled, default), name, kind, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="startOn"> Start time of the period. </param>
         /// <param name="endOn"> End time of the period. </param>
         /// <param name="issueDetected"> Flag representing Issue was detected. </param>
@@ -4010,31 +3868,20 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="dataSource"> Source of the Data. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="Models.DiagnosticDetectorResponse"/> instance for mocking. </returns>
-        public static DiagnosticDetectorResponse DiagnosticDetectorResponse(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, bool? issueDetected = default, DetectorDefinition detectorDefinition = default, IEnumerable<DiagnosticMetricSet> metrics = default, IEnumerable<DetectorAbnormalTimePeriod> abnormalTimePeriods = default, IEnumerable<IList<AppServiceNameValuePair>> data = default, DetectorDataSource dataSource = default, string kind = default)
+        public static DiagnosticDetectorResponse DiagnosticDetectorResponse(DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, bool? issueDetected = default, DetectorDefinition detectorDefinition = default, IEnumerable<DiagnosticMetricSet> metrics = default, IEnumerable<DetectorAbnormalTimePeriod> abnormalTimePeriods = default, IEnumerable<IList<AppServiceNameValuePair>> data = default, DetectorDataSource dataSource = default, string kind = default)
         {
-            return new DiagnosticDetectorResponse(
-                id,
-                name,
-                resourceType,
-                systemData,
-                startOn is null && endOn is null && issueDetected is null && detectorDefinition is null && metrics is null && abnormalTimePeriods is null && data is null && dataSource is null ? default : new DiagnosticDetectorResponseProperties(
-                    startOn,
-                    endOn,
-                    issueDetected,
-                    detectorDefinition,
-                    (metrics ?? new ChangeTrackingList<DiagnosticMetricSet>()).ToList(),
-                    (abnormalTimePeriods ?? new ChangeTrackingList<DetectorAbnormalTimePeriod>()).ToList(),
-                    (data ?? new ChangeTrackingList<IList<AppServiceNameValuePair>>()).ToList(),
-                    dataSource is null ? default : new DetectorMetadata(dataSource, default),
-                    default),
-                kind,
-                default);
+            return new DiagnosticDetectorResponse(startOn is null && endOn is null && issueDetected is null && detectorDefinition is null && metrics is null && abnormalTimePeriods is null && data is null && dataSource is null ? default : new DiagnosticDetectorResponseProperties(
+                startOn,
+                endOn,
+                issueDetected,
+                detectorDefinition,
+                (metrics ?? new ChangeTrackingList<DiagnosticMetricSet>()).ToList(),
+                (abnormalTimePeriods ?? new ChangeTrackingList<DetectorAbnormalTimePeriod>()).ToList(),
+                (data ?? new ChangeTrackingList<IList<AppServiceNameValuePair>>()).ToList(),
+                dataSource is null ? default : new DetectorMetadata(dataSource, default),
+                default), kind, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="provisioningState"> Provisioning state of the Kubernetes Environment. </param>
@@ -4055,18 +3902,15 @@ namespace Azure.ResourceManager.AppService.Models
         /// </param>
         /// <param name="containerAppsConfiguration"> Cluster configuration for Container Apps Environments to configure Dapr Instrumentation Key and VNET Configuration. </param>
         /// <param name="aksResourceId"> Gets or sets the AksResourceId. </param>
+        /// <param name="name"> Name of the Kubernetes Environment. </param>
         /// <param name="extendedLocation"> Extended Location. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="AppService.KubeEnvironmentData"/> instance for mocking. </returns>
-        public static KubeEnvironmentData KubeEnvironmentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, KubeEnvironmentProvisioningState? provisioningState = default, string deploymentErrors = default, bool? isInternalLoadBalancerEnabled = default, string defaultDomain = default, string staticIP = default, string environmentType = default, ArcConfiguration arcConfiguration = default, AppLogsConfiguration appLogsConfiguration = default, ContainerAppsConfiguration containerAppsConfiguration = default, ResourceIdentifier aksResourceId = default, ExtendedLocation extendedLocation = default, string kind = default)
+        public static KubeEnvironmentData KubeEnvironmentData(IDictionary<string, string> tags = default, AzureLocation location = default, KubeEnvironmentProvisioningState? provisioningState = default, string deploymentErrors = default, bool? isInternalLoadBalancerEnabled = default, string defaultDomain = default, string staticIP = default, string environmentType = default, ArcConfiguration arcConfiguration = default, AppLogsConfiguration appLogsConfiguration = default, ContainerAppsConfiguration containerAppsConfiguration = default, ResourceIdentifier aksResourceId = default, string name = default, ExtendedLocation extendedLocation = default, string kind = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new KubeEnvironmentData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 provisioningState is null && deploymentErrors is null && isInternalLoadBalancerEnabled is null && defaultDomain is null && staticIP is null && environmentType is null && arcConfiguration is null && appLogsConfiguration is null && containerAppsConfiguration is null && aksResourceId is null ? default : new KubeEnvironmentProperties(
@@ -4081,6 +3925,7 @@ namespace Azure.ResourceManager.AppService.Models
                     containerAppsConfiguration,
                     aksResourceId,
                     default),
+                name,
                 extendedLocation,
                 kind,
                 default);
@@ -4190,24 +4035,14 @@ namespace Azure.ResourceManager.AppService.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="category"> The category that the resource matches in the RHC Policy File. </param>
         /// <param name="isSignalAvailable"> Is there a health signal for the resource. </param>
+        /// <param name="name"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="AppService.ResourceHealthMetadataData"/> instance for mocking. </returns>
-        public static ResourceHealthMetadataData ResourceHealthMetadataData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string category = default, bool? isSignalAvailable = default, string kind = default)
+        public static ResourceHealthMetadataData ResourceHealthMetadataData(string category = default, bool? isSignalAvailable = default, string name = default, string kind = default)
         {
-            return new ResourceHealthMetadataData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                category is null && isSignalAvailable is null ? default : new ResourceHealthMetadataProperties(category, isSignalAvailable, default),
-                kind,
-                default);
+            return new ResourceHealthMetadataData(category is null && isSignalAvailable is null ? default : new ResourceHealthMetadataProperties(category, isSignalAvailable, default), name, kind, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -4272,23 +4107,12 @@ namespace Azure.ResourceManager.AppService.Models
         }
 
         /// <summary> Detailed view of a Network Security Perimeter Configured for the site. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Name of the Network Security Perimeter Profile Access Rule. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="Models.AppServiceNetworkSecurityPerimeterConfiguration"/> instance for mocking. </returns>
-        public static AppServiceNetworkSecurityPerimeterConfiguration AppServiceNetworkSecurityPerimeterConfiguration(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AppServiceNetworkSecurityPerimeterConfigurationProperties properties = default, string kind = default)
+        public static AppServiceNetworkSecurityPerimeterConfiguration AppServiceNetworkSecurityPerimeterConfiguration(AppServiceNetworkSecurityPerimeterConfigurationProperties properties = default, string kind = default)
         {
-            return new AppServiceNetworkSecurityPerimeterConfiguration(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                kind,
-                default);
+            return new AppServiceNetworkSecurityPerimeterConfiguration(properties, kind, default);
         }
 
         /// <summary> Network Security Perimeter Configuration Properties. </summary>
@@ -4461,10 +4285,6 @@ namespace Azure.ResourceManager.AppService.Models
             return new WebAppErrorProperties(code, message, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="provisioningState"> Gets the provisioning state. </param>
@@ -4483,35 +4303,26 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="kind"> The workflow kind. </param>
         /// <param name="identity"> Managed service identity. </param>
         /// <returns> A new <see cref="Models.WorkflowData"/> instance for mocking. </returns>
-        public static WorkflowData WorkflowData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, WorkflowProvisioningState? provisioningState = default, DateTimeOffset? createdOn = default, DateTimeOffset? changedOn = default, WorkflowState? state = default, string version = default, string accessEndpoint = default, FlowEndpointsConfiguration endpointsConfiguration = default, FlowAccessControlConfiguration accessControl = default, WorkflowSku sku = default, WorkflowResourceReference integrationAccount = default, WorkflowResourceReference integrationServiceEnvironment = default, BinaryData definition = default, IDictionary<string, WorkflowContent> parameters = default, AppServiceKind? kind = default, ManagedServiceIdentity identity = default)
+        public static WorkflowData WorkflowData(IDictionary<string, string> tags = default, AzureLocation location = default, WorkflowProvisioningState? provisioningState = default, DateTimeOffset? createdOn = default, DateTimeOffset? changedOn = default, WorkflowState? state = default, string version = default, string accessEndpoint = default, FlowEndpointsConfiguration endpointsConfiguration = default, FlowAccessControlConfiguration accessControl = default, WorkflowSku sku = default, WorkflowResourceReference integrationAccount = default, WorkflowResourceReference integrationServiceEnvironment = default, BinaryData definition = default, IDictionary<string, WorkflowContent> parameters = default, AppServiceKind? kind = default, ManagedServiceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new WorkflowData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                provisioningState is null && createdOn is null && changedOn is null && state is null && version is null && accessEndpoint is null && endpointsConfiguration is null && accessControl is null && sku is null && integrationAccount is null && integrationServiceEnvironment is null && definition is null && parameters is null && kind is null ? default : new WorkflowProperties(
-                    provisioningState,
-                    createdOn,
-                    changedOn,
-                    state,
-                    version,
-                    accessEndpoint,
-                    endpointsConfiguration,
-                    accessControl,
-                    sku,
-                    integrationAccount,
-                    integrationServiceEnvironment,
-                    definition,
-                    parameters ?? new ChangeTrackingDictionary<string, WorkflowContent>(),
-                    kind,
-                    default),
-                identity,
-                default);
+            return new WorkflowData(tags ?? new ChangeTrackingDictionary<string, string>(), location, provisioningState is null && createdOn is null && changedOn is null && state is null && version is null && accessEndpoint is null && endpointsConfiguration is null && accessControl is null && sku is null && integrationAccount is null && integrationServiceEnvironment is null && definition is null && parameters is null && kind is null ? default : new WorkflowProperties(
+                provisioningState,
+                createdOn,
+                changedOn,
+                state,
+                version,
+                accessEndpoint,
+                endpointsConfiguration,
+                accessControl,
+                sku,
+                integrationAccount,
+                integrationServiceEnvironment,
+                definition,
+                parameters ?? new ChangeTrackingDictionary<string, WorkflowContent>(),
+                kind,
+                default), identity, default);
         }
 
         /// <summary> The endpoints configuration. </summary>
@@ -4622,10 +4433,18 @@ namespace Azure.ResourceManager.AppService.Models
             return new WorkflowContent(webAppParameterType, value, metadata, description, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="token"> OAuth access token. </param>
+        /// <param name="tokenSecret"> OAuth access token secret. </param>
+        /// <param name="refreshToken"> OAuth refresh token. </param>
+        /// <param name="expireOn"> OAuth token expiration. </param>
+        /// <param name="name"> Type of source control. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="AppService.AppServiceSourceControlData"/> instance for mocking. </returns>
+        public static AppServiceSourceControlData AppServiceSourceControlData(string token = default, string tokenSecret = default, string refreshToken = default, DateTimeOffset? expireOn = default, string name = default, string kind = default)
+        {
+            return new AppServiceSourceControlData(token is null && tokenSecret is null && refreshToken is null && expireOn is null ? default : new SourceControlProperties(token, tokenSecret, refreshToken, expireOn, default), name, kind, default);
+        }
+
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="defaultHostname"> The default autogenerated hostname for the static site. </param>
@@ -4646,19 +4465,16 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="enterpriseGradeCdnStatus"> State indicating the status of the enterprise grade CDN serving traffic to the static web app. </param>
         /// <param name="publicNetworkAccess"> State indicating whether public traffic are allowed or not for a static web app. Allowed Values: 'Enabled', 'Disabled' or an empty string. </param>
         /// <param name="databaseConnections"> Database connections for the static site. </param>
+        /// <param name="name"> Name of the static site. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <param name="sku"> Description of a SKU for a scalable resource. </param>
         /// <param name="identity"> Managed service identity. </param>
         /// <returns> A new <see cref="AppService.StaticSiteData"/> instance for mocking. </returns>
-        public static StaticSiteData StaticSiteData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string defaultHostname = default, Uri repositoryUri = default, string branch = default, IEnumerable<string> customDomains = default, string repositoryToken = default, StaticSiteBuildProperties buildProperties = default, IEnumerable<ResponseMessageEnvelopeRemotePrivateEndpointConnection> privateEndpointConnections = default, StagingEnvironmentPolicy? stagingEnvironmentPolicy = default, bool? allowConfigFileUpdates = default, StaticSiteTemplate templateProperties = default, string contentDistributionEndpoint = default, string keyVaultReferenceIdentity = default, IEnumerable<StaticSiteUserProvidedFunctionAppData> userProvidedFunctionApps = default, IEnumerable<StaticSiteLinkedBackendInfo> linkedBackends = default, string provider = default, EnterpriseGradeCdnStatus? enterpriseGradeCdnStatus = default, string publicNetworkAccess = default, IEnumerable<StaticSiteDatabaseConnectionOverview> databaseConnections = default, string kind = default, AppServiceSkuDescription sku = default, ManagedServiceIdentity identity = default)
+        public static StaticSiteData StaticSiteData(IDictionary<string, string> tags = default, AzureLocation location = default, string defaultHostname = default, Uri repositoryUri = default, string branch = default, IEnumerable<string> customDomains = default, string repositoryToken = default, StaticSiteBuildProperties buildProperties = default, IEnumerable<ResponseMessageEnvelopeRemotePrivateEndpointConnection> privateEndpointConnections = default, StagingEnvironmentPolicy? stagingEnvironmentPolicy = default, bool? allowConfigFileUpdates = default, StaticSiteTemplate templateProperties = default, string contentDistributionEndpoint = default, string keyVaultReferenceIdentity = default, IEnumerable<StaticSiteUserProvidedFunctionAppData> userProvidedFunctionApps = default, IEnumerable<StaticSiteLinkedBackendInfo> linkedBackends = default, string provider = default, EnterpriseGradeCdnStatus? enterpriseGradeCdnStatus = default, string publicNetworkAccess = default, IEnumerable<StaticSiteDatabaseConnectionOverview> databaseConnections = default, string name = default, string kind = default, AppServiceSkuDescription sku = default, ManagedServiceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new StaticSiteData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 defaultHostname is null && repositoryUri is null && branch is null && customDomains is null && repositoryToken is null && buildProperties is null && privateEndpointConnections is null && stagingEnvironmentPolicy is null && allowConfigFileUpdates is null && templateProperties is null && contentDistributionEndpoint is null && keyVaultReferenceIdentity is null && userProvidedFunctionApps is null && linkedBackends is null && provider is null && enterpriseGradeCdnStatus is null && publicNetworkAccess is null && databaseConnections is null ? default : new StaticSiteProperties(
@@ -4681,6 +4497,7 @@ namespace Azure.ResourceManager.AppService.Models
                     publicNetworkAccess,
                     (databaseConnections ?? new ChangeTrackingList<StaticSiteDatabaseConnectionOverview>()).ToList(),
                     default),
+                name,
                 kind,
                 sku,
                 identity,
@@ -4856,25 +4673,15 @@ namespace Azure.ResourceManager.AppService.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="functionAppResourceId"> The resource id of the function app registered with the static site. </param>
         /// <param name="functionAppRegion"> The region of the function app registered with the static site. </param>
         /// <param name="createdOn"> The date and time on which the function app was registered with the static site. </param>
+        /// <param name="name"> Name of the function app registered with the static site build. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="AppService.StaticSiteUserProvidedFunctionAppData"/> instance for mocking. </returns>
-        public static StaticSiteUserProvidedFunctionAppData StaticSiteUserProvidedFunctionAppData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ResourceIdentifier functionAppResourceId = default, string functionAppRegion = default, DateTimeOffset? createdOn = default, string kind = default)
+        public static StaticSiteUserProvidedFunctionAppData StaticSiteUserProvidedFunctionAppData(ResourceIdentifier functionAppResourceId = default, string functionAppRegion = default, DateTimeOffset? createdOn = default, string name = default, string kind = default)
         {
-            return new StaticSiteUserProvidedFunctionAppData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                functionAppResourceId is null && functionAppRegion is null && createdOn is null ? default : new StaticSiteUserProvidedFunctionAppProperties(functionAppResourceId, functionAppRegion, createdOn, default),
-                kind,
-                default);
+            return new StaticSiteUserProvidedFunctionAppData(functionAppResourceId is null && functionAppRegion is null && createdOn is null ? default : new StaticSiteUserProvidedFunctionAppProperties(functionAppResourceId, functionAppRegion, createdOn, default), name, kind, default);
         }
 
         /// <summary> Static Site Linked Backend ARM resource. </summary>
@@ -4973,26 +4780,15 @@ namespace Azure.ResourceManager.AppService.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provider"> The identity provider for the static site user. </param>
         /// <param name="userId"> The user id for the static site user. </param>
         /// <param name="displayName"> The display name for the static site user. </param>
         /// <param name="roles"> The roles for the static site user, in free-form string format. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="Models.StaticSiteUser"/> instance for mocking. </returns>
-        public static StaticSiteUser StaticSiteUser(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string provider = default, string userId = default, string displayName = default, string roles = default, string kind = default)
+        public static StaticSiteUser StaticSiteUser(string provider = default, string userId = default, string displayName = default, string roles = default, string kind = default)
         {
-            return new StaticSiteUser(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provider is null && userId is null && displayName is null && roles is null ? default : new StaticSiteUserARMResourceProperties(provider, userId, displayName, roles, default),
-                kind,
-                default);
+            return new StaticSiteUser(provider is null && userId is null && displayName is null && roles is null ? default : new StaticSiteUserARMResourceProperties(provider, userId, displayName, roles, default), kind, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -5024,24 +4820,13 @@ namespace Azure.ResourceManager.AppService.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="expiresOn"> The expiration time of the invitation. </param>
         /// <param name="invitationUri"> The url for the invitation link. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="Models.StaticSiteUserInvitationResult"/> instance for mocking. </returns>
-        public static StaticSiteUserInvitationResult StaticSiteUserInvitationResult(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DateTimeOffset? expiresOn = default, Uri invitationUri = default, string kind = default)
+        public static StaticSiteUserInvitationResult StaticSiteUserInvitationResult(DateTimeOffset? expiresOn = default, Uri invitationUri = default, string kind = default)
         {
-            return new StaticSiteUserInvitationResult(
-                id,
-                name,
-                resourceType,
-                systemData,
-                expiresOn is null && invitationUri is null ? default : new StaticSiteUserInvitationResponseResourceProperties(expiresOn, invitationUri, default),
-                kind,
-                default);
+            return new StaticSiteUserInvitationResult(expiresOn is null && invitationUri is null ? default : new StaticSiteUserInvitationResponseResourceProperties(expiresOn, invitationUri, default), kind, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -5065,25 +4850,14 @@ namespace Azure.ResourceManager.AppService.Models
         }
 
         /// <summary> String list resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> List of string resources. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="Models.StaticSiteStringList"/> instance for mocking. </returns>
-        public static StaticSiteStringList StaticSiteStringList(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<string> properties = default, string kind = default)
+        public static StaticSiteStringList StaticSiteStringList(IEnumerable<string> properties = default, string kind = default)
         {
             properties ??= new ChangeTrackingList<string>();
 
-            return new StaticSiteStringList(
-                id,
-                name,
-                resourceType,
-                systemData,
-                (properties ?? new ChangeTrackingList<string>()).ToList(),
-                kind,
-                default);
+            return new StaticSiteStringList((properties ?? new ChangeTrackingList<string>()).ToList(), kind, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -5106,33 +4880,23 @@ namespace Azure.ResourceManager.AppService.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="resourceId"> The resource id of the database. </param>
         /// <param name="connectionIdentity"> If present, the identity is used in conjunction with connection string to connect to the database. Use of the system-assigned managed identity is indicated with the string 'SystemAssigned', while use of a user-assigned managed identity is indicated with the resource id of the managed identity resource. </param>
         /// <param name="connectionString"> The connection string to use to connect to the database. </param>
         /// <param name="region"> The region of the database resource. </param>
         /// <param name="configurationFiles"> A list of configuration files associated with this database connection. </param>
+        /// <param name="name"> Name of the database connection. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="AppService.StaticSiteDatabaseConnectionData"/> instance for mocking. </returns>
-        public static StaticSiteDatabaseConnectionData StaticSiteDatabaseConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ResourceIdentifier resourceId = default, string connectionIdentity = default, string connectionString = default, string region = default, IEnumerable<StaticSiteDatabaseConnectionConfigurationFileOverview> configurationFiles = default, string kind = default)
+        public static StaticSiteDatabaseConnectionData StaticSiteDatabaseConnectionData(ResourceIdentifier resourceId = default, string connectionIdentity = default, string connectionString = default, string region = default, IEnumerable<StaticSiteDatabaseConnectionConfigurationFileOverview> configurationFiles = default, string name = default, string kind = default)
         {
-            return new StaticSiteDatabaseConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                resourceId is null && connectionIdentity is null && connectionString is null && region is null && configurationFiles is null ? default : new DatabaseConnectionProperties(
-                    resourceId,
-                    connectionIdentity,
-                    connectionString,
-                    region,
-                    (configurationFiles ?? new ChangeTrackingList<StaticSiteDatabaseConnectionConfigurationFileOverview>()).ToList(),
-                    default),
-                kind,
-                default);
+            return new StaticSiteDatabaseConnectionData(resourceId is null && connectionIdentity is null && connectionString is null && region is null && configurationFiles is null ? default : new DatabaseConnectionProperties(
+                resourceId,
+                connectionIdentity,
+                connectionString,
+                region,
+                (configurationFiles ?? new ChangeTrackingList<StaticSiteDatabaseConnectionConfigurationFileOverview>()).ToList(),
+                default), name, kind, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -5164,10 +4928,6 @@ namespace Azure.ResourceManager.AppService.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="buildId"> An identifier for the static site build. </param>
         /// <param name="sourceBranch"> The source branch. </param>
         /// <param name="pullRequestTitle"> The title of a pull request that a static site build is related to. </param>
@@ -5178,29 +4938,23 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="userProvidedFunctionApps"> User provided function apps registered with the static site build. </param>
         /// <param name="linkedBackends"> Backends linked to the static side build. </param>
         /// <param name="databaseConnections"> Database connections for the static site build. </param>
+        /// <param name="name"> The stage site identifier. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="AppService.StaticSiteBuildData"/> instance for mocking. </returns>
-        public static StaticSiteBuildData StaticSiteBuildData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string buildId = default, string sourceBranch = default, string pullRequestTitle = default, string hostname = default, DateTimeOffset? createdOn = default, DateTimeOffset? lastUpdatedOn = default, StaticSiteBuildStatus? status = default, IEnumerable<StaticSiteUserProvidedFunctionAppData> userProvidedFunctionApps = default, IEnumerable<StaticSiteLinkedBackendInfo> linkedBackends = default, IEnumerable<StaticSiteDatabaseConnectionOverview> databaseConnections = default, string kind = default)
+        public static StaticSiteBuildData StaticSiteBuildData(string buildId = default, string sourceBranch = default, string pullRequestTitle = default, string hostname = default, DateTimeOffset? createdOn = default, DateTimeOffset? lastUpdatedOn = default, StaticSiteBuildStatus? status = default, IEnumerable<StaticSiteUserProvidedFunctionAppData> userProvidedFunctionApps = default, IEnumerable<StaticSiteLinkedBackendInfo> linkedBackends = default, IEnumerable<StaticSiteDatabaseConnectionOverview> databaseConnections = default, string name = default, string kind = default)
         {
-            return new StaticSiteBuildData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                buildId is null && sourceBranch is null && pullRequestTitle is null && hostname is null && createdOn is null && lastUpdatedOn is null && status is null && userProvidedFunctionApps is null && linkedBackends is null && databaseConnections is null ? default : new StaticSiteBuildARMResourceProperties(
-                    buildId,
-                    sourceBranch,
-                    pullRequestTitle,
-                    hostname,
-                    createdOn,
-                    lastUpdatedOn,
-                    status,
-                    (userProvidedFunctionApps ?? new ChangeTrackingList<StaticSiteUserProvidedFunctionAppData>()).ToList(),
-                    (linkedBackends ?? new ChangeTrackingList<StaticSiteLinkedBackendInfo>()).ToList(),
-                    (databaseConnections ?? new ChangeTrackingList<StaticSiteDatabaseConnectionOverview>()).ToList(),
-                    default),
-                kind,
-                default);
+            return new StaticSiteBuildData(buildId is null && sourceBranch is null && pullRequestTitle is null && hostname is null && createdOn is null && lastUpdatedOn is null && status is null && userProvidedFunctionApps is null && linkedBackends is null && databaseConnections is null ? default : new StaticSiteBuildARMResourceProperties(
+                buildId,
+                sourceBranch,
+                pullRequestTitle,
+                hostname,
+                createdOn,
+                lastUpdatedOn,
+                status,
+                (userProvidedFunctionApps ?? new ChangeTrackingList<StaticSiteUserProvidedFunctionAppData>()).ToList(),
+                (linkedBackends ?? new ChangeTrackingList<StaticSiteLinkedBackendInfo>()).ToList(),
+                (databaseConnections ?? new ChangeTrackingList<StaticSiteDatabaseConnectionOverview>()).ToList(),
+                default), name, kind, default);
         }
 
         /// <param name="resourceId"> The resource id of the database. </param>
@@ -5213,62 +4967,42 @@ namespace Azure.ResourceManager.AppService.Models
             return new StaticSiteDatabaseConnectionPatchContent(resourceId is null && connectionIdentity is null && connectionString is null && region is null ? default : new DatabaseConnectionPatchRequestProperties(resourceId, connectionIdentity, connectionString, region, default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="password"> The password for basic auth. </param>
         /// <param name="secretUri"> Url to the secret in Key Vault. </param>
         /// <param name="applicableEnvironmentsMode"> State indicating if basic auth is enabled and for what environments it is active. </param>
         /// <param name="environments"> The list of enabled environments for Basic Auth if ApplicableEnvironmentsMode is set to SpecifiedEnvironments. </param>
         /// <param name="secretState"> State indicating if basic auth has a secret and what type it is. </param>
+        /// <param name="name"> name of the basic auth entry. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="AppService.StaticSiteBasicAuthPropertyData"/> instance for mocking. </returns>
-        public static StaticSiteBasicAuthPropertyData StaticSiteBasicAuthPropertyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string password = default, Uri secretUri = default, string applicableEnvironmentsMode = default, IEnumerable<string> environments = default, string secretState = default, string kind = default)
+        public static StaticSiteBasicAuthPropertyData StaticSiteBasicAuthPropertyData(string password = default, Uri secretUri = default, string applicableEnvironmentsMode = default, IEnumerable<string> environments = default, string secretState = default, StaticSiteBasicAuthName name = default, string kind = default)
         {
-            return new StaticSiteBasicAuthPropertyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                password is null && secretUri is null && applicableEnvironmentsMode is null && environments is null && secretState is null ? default : new StaticSiteBasicAuthPropertyProperties(
-                    password,
-                    secretUri,
-                    applicableEnvironmentsMode,
-                    (environments ?? new ChangeTrackingList<string>()).ToList(),
-                    secretState,
-                    default),
-                kind,
-                default);
+            return new StaticSiteBasicAuthPropertyData(password is null && secretUri is null && applicableEnvironmentsMode is null && environments is null && secretState is null ? default : new StaticSiteBasicAuthPropertyProperties(
+                password,
+                secretUri,
+                applicableEnvironmentsMode,
+                (environments ?? new ChangeTrackingList<string>()).ToList(),
+                secretState,
+                default), name, kind, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="domainName"> The domain name for the static site custom domain. </param>
         /// <param name="createdOn"> The date and time on which the custom domain was created for the static site. </param>
         /// <param name="status"> The status of the custom domain. </param>
         /// <param name="validationToken"> The TXT record validation token. </param>
         /// <param name="errorMessage"> Gets the ErrorMessage. </param>
+        /// <param name="name"> The custom domain name. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="AppService.StaticSiteCustomDomainOverviewData"/> instance for mocking. </returns>
-        public static StaticSiteCustomDomainOverviewData StaticSiteCustomDomainOverviewData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string domainName = default, DateTimeOffset? createdOn = default, CustomDomainStatus? status = default, string validationToken = default, string errorMessage = default, string kind = default)
+        public static StaticSiteCustomDomainOverviewData StaticSiteCustomDomainOverviewData(string domainName = default, DateTimeOffset? createdOn = default, CustomDomainStatus? status = default, string validationToken = default, string errorMessage = default, string name = default, string kind = default)
         {
-            return new StaticSiteCustomDomainOverviewData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                domainName is null && createdOn is null && status is null && validationToken is null && errorMessage is null ? default : new StaticSiteCustomDomainOverviewARMResourceProperties(
-                    domainName,
-                    createdOn,
-                    status,
-                    validationToken,
-                    errorMessage,
-                    default),
-                kind,
-                default);
+            return new StaticSiteCustomDomainOverviewData(domainName is null && createdOn is null && status is null && validationToken is null && errorMessage is null ? default : new StaticSiteCustomDomainOverviewARMResourceProperties(
+                domainName,
+                createdOn,
+                status,
+                validationToken,
+                errorMessage,
+                default), name, kind, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -5290,26 +5024,16 @@ namespace Azure.ResourceManager.AppService.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="backendResourceId"> The resource id of the backend linked to the static site. </param>
         /// <param name="region"> The region of the backend linked to the static site. </param>
         /// <param name="createdOn"> The date and time on which the backend was linked to the static site. </param>
         /// <param name="provisioningState"> The provisioning state of the linking process. </param>
+        /// <param name="name"> Name of the linked backend that should be retrieved. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="AppService.StaticSiteLinkedBackendData"/> instance for mocking. </returns>
-        public static StaticSiteLinkedBackendData StaticSiteLinkedBackendData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ResourceIdentifier backendResourceId = default, string region = default, DateTimeOffset? createdOn = default, string provisioningState = default, string kind = default)
+        public static StaticSiteLinkedBackendData StaticSiteLinkedBackendData(ResourceIdentifier backendResourceId = default, string region = default, DateTimeOffset? createdOn = default, string provisioningState = default, string name = default, string kind = default)
         {
-            return new StaticSiteLinkedBackendData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                backendResourceId is null && region is null && createdOn is null && provisioningState is null ? default : new StaticSiteLinkedBackendARMResourceProperties(backendResourceId, region, createdOn, provisioningState, default),
-                kind,
-                default);
+            return new StaticSiteLinkedBackendData(backendResourceId is null && region is null && createdOn is null && provisioningState is null ? default : new StaticSiteLinkedBackendARMResourceProperties(backendResourceId, region, createdOn, provisioningState, default), name, kind, default);
         }
 
         /// <summary> Status object for a static sites asynchronous operation. </summary>
@@ -5340,27 +5064,16 @@ namespace Azure.ResourceManager.AppService.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="aiGatewayId"> The description of the resource. </param>
+        /// <param name="name"> The name of the AI gateway. </param>
         /// <returns> A new <see cref="AppService.AiGatewayData"/> instance for mocking. </returns>
-        public static AiGatewayData AiGatewayData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string aiGatewayId = default)
+        public static AiGatewayData AiGatewayData(IDictionary<string, string> tags = default, AzureLocation location = default, string aiGatewayId = default, string name = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new AiGatewayData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                aiGatewayId is null ? default : new AiGatewayProperties(aiGatewayId, default),
-                default);
+            return new AiGatewayData(tags ?? new ChangeTrackingDictionary<string, string>(), location, aiGatewayId is null ? default : new AiGatewayProperties(aiGatewayId, default), name, default);
         }
 
         /// <summary> The type used for updating tags in AiGateway resources. </summary>
@@ -5373,33 +5086,32 @@ namespace Azure.ResourceManager.AppService.Models
             return new AiGatewayPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="allow"> &lt;code&gt;true&lt;/code&gt; to allow access to a publishing method; otherwise, &lt;code&gt;false&lt;/code&gt;. </param>
+        /// <param name="name"></param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="AppService.CsmPublishingCredentialsPoliciesEntityData"/> instance for mocking. </returns>
+        public static CsmPublishingCredentialsPoliciesEntityData CsmPublishingCredentialsPoliciesEntityData(bool? allow = default, string name = default, string kind = default)
+        {
+            return new CsmPublishingCredentialsPoliciesEntityData(allow is null ? default : new CsmPublishingCredentialsPoliciesEntityProperties(allow.GetValueOrDefault(), default), name, kind, default);
+        }
+
         /// <param name="platform"> The configuration settings of the platform of App Service Authentication/Authorization. </param>
         /// <param name="globalValidation"> The configuration settings that determines the validation flow of users using App Service Authentication/Authorization. </param>
         /// <param name="identityProviders"> The configuration settings of each of the identity providers used to configure App Service Authentication/Authorization. </param>
         /// <param name="login"> The configuration settings of the login flow of users using App Service Authentication/Authorization. </param>
         /// <param name="httpSettings"> The configuration settings of the HTTP requests for authentication and authorization requests made against App Service Authentication/Authorization. </param>
+        /// <param name="name"></param>
         /// <param name="kind"> Kind of resource. If the resource is an app, you can refer to https://github.com/Azure/app-service-linux-docs/blob/master/Things_You_Should_Know/kind_property.md#app-service-resource-kind-reference for details supported values for kind. </param>
         /// <returns> A new <see cref="AppService.SiteAuthSettingsV2Data"/> instance for mocking. </returns>
-        public static SiteAuthSettingsV2Data SiteAuthSettingsV2Data(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AuthPlatform platform = default, GlobalValidation globalValidation = default, AppServiceIdentityProviders identityProviders = default, WebAppLoginInfo login = default, AppServiceHttpSettings httpSettings = default, string kind = default)
+        public static SiteAuthSettingsV2Data SiteAuthSettingsV2Data(AuthPlatform platform = default, GlobalValidation globalValidation = default, AppServiceIdentityProviders identityProviders = default, WebAppLoginInfo login = default, AppServiceHttpSettings httpSettings = default, string name = default, string kind = default)
         {
-            return new SiteAuthSettingsV2Data(
-                id,
-                name,
-                resourceType,
-                systemData,
-                platform is null && globalValidation is null && identityProviders is null && login is null && httpSettings is null ? default : new SiteAuthSettingsV2Properties(
-                    platform,
-                    globalValidation,
-                    identityProviders,
-                    login,
-                    httpSettings,
-                    default),
-                kind,
-                default);
+            return new SiteAuthSettingsV2Data(platform is null && globalValidation is null && identityProviders is null && login is null && httpSettings is null ? default : new SiteAuthSettingsV2Properties(
+                platform,
+                globalValidation,
+                identityProviders,
+                login,
+                httpSettings,
+                default), name, kind, default);
         }
 
         /// <summary> The configuration settings of the platform of App Service Authentication/Authorization. </summary>
@@ -5832,10 +5544,6 @@ namespace Azure.ResourceManager.AppService.Models
             return new AppServiceForwardProxy(convention, customHostHeaderName, customProtoHeaderName, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="reference"> Gets or sets the Reference. </param>
         /// <param name="status"> Gets or sets the Status. </param>
         /// <param name="vaultName"> Gets or sets the VaultName. </param>
@@ -5845,50 +5553,34 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="details"> Gets or sets the Details. </param>
         /// <param name="source"> Gets or sets the Source. </param>
         /// <param name="activeVersion"> Gets or sets the ActiveVersion. </param>
+        /// <param name="name"> App Setting key name. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="AppService.ApiKeyVaultReferenceData"/> instance for mocking. </returns>
-        public static ApiKeyVaultReferenceData ApiKeyVaultReferenceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string reference = default, ResolveStatus? status = default, string vaultName = default, string secretName = default, string secretVersion = default, ManagedServiceIdentity identity = default, string details = default, ConfigReferenceSource? source = default, string activeVersion = default, string kind = default)
+        public static ApiKeyVaultReferenceData ApiKeyVaultReferenceData(string reference = default, ResolveStatus? status = default, string vaultName = default, string secretName = default, string secretVersion = default, ManagedServiceIdentity identity = default, string details = default, ConfigReferenceSource? source = default, string activeVersion = default, string name = default, string kind = default)
         {
-            return new ApiKeyVaultReferenceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                reference is null && status is null && vaultName is null && secretName is null && secretVersion is null && identity is null && details is null && source is null && activeVersion is null ? default : new ApiKeyVaultReferenceProperties(
-                    reference,
-                    status,
-                    vaultName,
-                    secretName,
-                    secretVersion,
-                    identity,
-                    details,
-                    source,
-                    activeVersion,
-                    default),
-                kind,
-                default);
+            return new ApiKeyVaultReferenceData(reference is null && status is null && vaultName is null && secretName is null && secretVersion is null && identity is null && details is null && source is null && activeVersion is null ? default : new ApiKeyVaultReferenceProperties(
+                reference,
+                status,
+                vaultName,
+                secretName,
+                secretVersion,
+                identity,
+                details,
+                source,
+                activeVersion,
+                default), name, kind, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="applicationLogs"> Application logs configuration. </param>
         /// <param name="httpLogs"> HTTP logs configuration. </param>
         /// <param name="isFailedRequestsTracingEnabled"> True if configuration is enabled, false if it is disabled and null if configuration is not set. </param>
         /// <param name="isDetailedErrorMessagesEnabled"> True if configuration is enabled, false if it is disabled and null if configuration is not set. </param>
+        /// <param name="name"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="AppService.SiteLogsConfigData"/> instance for mocking. </returns>
-        public static SiteLogsConfigData SiteLogsConfigData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ApplicationLogsConfig applicationLogs = default, AppServiceHttpLogsConfig httpLogs = default, bool? isFailedRequestsTracingEnabled = default, bool? isDetailedErrorMessagesEnabled = default, string kind = default)
+        public static SiteLogsConfigData SiteLogsConfigData(ApplicationLogsConfig applicationLogs = default, AppServiceHttpLogsConfig httpLogs = default, bool? isFailedRequestsTracingEnabled = default, bool? isDetailedErrorMessagesEnabled = default, string name = default, string kind = default)
         {
-            return new SiteLogsConfigData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                applicationLogs is null && httpLogs is null && isFailedRequestsTracingEnabled is null && isDetailedErrorMessagesEnabled is null ? default : new SiteLogsConfigProperties(applicationLogs, httpLogs, isFailedRequestsTracingEnabled is null ? default : new WebAppEnabledConfig(isFailedRequestsTracingEnabled, default), isDetailedErrorMessagesEnabled is null ? default : new WebAppEnabledConfig(isDetailedErrorMessagesEnabled, default), default),
-                kind,
-                default);
+            return new SiteLogsConfigData(applicationLogs is null && httpLogs is null && isFailedRequestsTracingEnabled is null && isDetailedErrorMessagesEnabled is null ? default : new SiteLogsConfigProperties(applicationLogs, httpLogs, isFailedRequestsTracingEnabled is null ? default : new WebAppEnabledConfig(isFailedRequestsTracingEnabled, default), isDetailedErrorMessagesEnabled is null ? default : new WebAppEnabledConfig(isDetailedErrorMessagesEnabled, default), default), name, kind, default);
         }
 
         /// <param name="fileSystemLevel"> Log level. </param>
@@ -5964,25 +5656,15 @@ namespace Azure.ResourceManager.AppService.Models
             return new AppServiceBlobStorageHttpLogsConfig(sasUri, retentionInDays, isEnabled, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="connectionStringNames"> List of connection string names. </param>
         /// <param name="appSettingNames"> List of application settings names. </param>
         /// <param name="azureStorageConfigNames"> List of external Azure storage account identifiers. </param>
+        /// <param name="name"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="AppService.SlotConfigNamesResourceData"/> instance for mocking. </returns>
-        public static SlotConfigNamesResourceData SlotConfigNamesResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<string> connectionStringNames = default, IEnumerable<string> appSettingNames = default, IEnumerable<string> azureStorageConfigNames = default, string kind = default)
+        public static SlotConfigNamesResourceData SlotConfigNamesResourceData(IEnumerable<string> connectionStringNames = default, IEnumerable<string> appSettingNames = default, IEnumerable<string> azureStorageConfigNames = default, string name = default, string kind = default)
         {
-            return new SlotConfigNamesResourceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                connectionStringNames is null && appSettingNames is null && azureStorageConfigNames is null ? default : new SlotConfigNamesProperties((connectionStringNames ?? new ChangeTrackingList<string>()).ToList(), (appSettingNames ?? new ChangeTrackingList<string>()).ToList(), (azureStorageConfigNames ?? new ChangeTrackingList<string>()).ToList(), default),
-                kind,
-                default);
+            return new SlotConfigNamesResourceData(connectionStringNames is null && appSettingNames is null && azureStorageConfigNames is null ? default : new SlotConfigNamesProperties((connectionStringNames ?? new ChangeTrackingList<string>()).ToList(), (appSettingNames ?? new ChangeTrackingList<string>()).ToList(), (azureStorageConfigNames ?? new ChangeTrackingList<string>()).ToList(), default), name, kind, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -6005,10 +5687,35 @@ namespace Azure.ResourceManager.AppService.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="status"> Job status. </param>
+        /// <param name="detailedStatus"> Detailed status. </param>
+        /// <param name="logUri"> Log URL. </param>
+        /// <param name="runCommand"> Run command. </param>
+        /// <param name="uri"> Job URL. </param>
+        /// <param name="extraInfoUri"> Extra Info URL. </param>
+        /// <param name="webJobType"> Job type. </param>
+        /// <param name="error"> Error information. </param>
+        /// <param name="isUsingSdk"> Using SDK?. </param>
+        /// <param name="settings"> Job settings. </param>
+        /// <param name="name"> Name of Web Job. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="AppService.ContinuousWebJobData"/> instance for mocking. </returns>
+        public static ContinuousWebJobData ContinuousWebJobData(ContinuousWebJobStatus? status, string detailedStatus, Uri logUri, string runCommand = default, Uri uri = default, Uri extraInfoUri = default, WebJobType? webJobType = default, string error = default, bool? isUsingSdk = default, IDictionary<string, BinaryData> settings = default, string name = default, string kind = default)
+        {
+            return new ContinuousWebJobData(status is null && detailedStatus is null && logUri is null && runCommand is null && uri is null && extraInfoUri is null && webJobType is null && error is null && isUsingSdk is null && settings is null ? default : new ContinuousWebJobProperties(
+                status,
+                detailedStatus,
+                logUri,
+                runCommand,
+                uri,
+                extraInfoUri,
+                webJobType,
+                error,
+                isUsingSdk,
+                settings ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                default), name, kind, default);
+        }
+
         /// <param name="deploymentId"> Deployment operation id. </param>
         /// <param name="status"> Deployment build status. </param>
         /// <param name="numberOfInstancesInProgress"> Number of site instances currently being provisioned. </param>
@@ -6016,32 +5723,22 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="numberOfInstancesFailed"> Number of site instances failed to provision. </param>
         /// <param name="failedInstancesLogs"> List of URLs pointing to logs for instances which failed to provision. </param>
         /// <param name="errors"> List of errors. </param>
+        /// <param name="name"> GUID of the deployment operation. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="AppService.CsmDeploymentStatusData"/> instance for mocking. </returns>
-        public static CsmDeploymentStatusData CsmDeploymentStatusData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string deploymentId = default, DeploymentBuildStatus? status = default, int? numberOfInstancesInProgress = default, int? numberOfInstancesSuccessful = default, int? numberOfInstancesFailed = default, IEnumerable<string> failedInstancesLogs = default, IEnumerable<ErrorEntity> errors = default, string kind = default)
+        public static CsmDeploymentStatusData CsmDeploymentStatusData(string deploymentId = default, DeploymentBuildStatus? status = default, int? numberOfInstancesInProgress = default, int? numberOfInstancesSuccessful = default, int? numberOfInstancesFailed = default, IEnumerable<string> failedInstancesLogs = default, IEnumerable<ErrorEntity> errors = default, string name = default, string kind = default)
         {
-            return new CsmDeploymentStatusData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                deploymentId is null && status is null && numberOfInstancesInProgress is null && numberOfInstancesSuccessful is null && numberOfInstancesFailed is null && failedInstancesLogs is null && errors is null ? default : new CsmDeploymentStatusProperties(
-                    deploymentId,
-                    status,
-                    numberOfInstancesInProgress,
-                    numberOfInstancesSuccessful,
-                    numberOfInstancesFailed,
-                    (failedInstancesLogs ?? new ChangeTrackingList<string>()).ToList(),
-                    (errors ?? new ChangeTrackingList<ErrorEntity>()).ToList(),
-                    default),
-                kind,
-                default);
+            return new CsmDeploymentStatusData(deploymentId is null && status is null && numberOfInstancesInProgress is null && numberOfInstancesSuccessful is null && numberOfInstancesFailed is null && failedInstancesLogs is null && errors is null ? default : new CsmDeploymentStatusProperties(
+                deploymentId,
+                status,
+                numberOfInstancesInProgress,
+                numberOfInstancesSuccessful,
+                numberOfInstancesFailed,
+                (failedInstancesLogs ?? new ChangeTrackingList<string>()).ToList(),
+                (errors ?? new ChangeTrackingList<ErrorEntity>()).ToList(),
+                default), name, kind, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="status"> Deployment status. </param>
         /// <param name="message"> Details about deployment status. </param>
         /// <param name="author"> Who authored the deployment. </param>
@@ -6051,57 +5748,41 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="endOn"> End time. </param>
         /// <param name="isActive"> True if deployment is currently active, false if completed and null if not started. </param>
         /// <param name="details"> Details on deployment. </param>
+        /// <param name="name"> Deployment ID. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="AppService.WebAppDeploymentData"/> instance for mocking. </returns>
-        public static WebAppDeploymentData WebAppDeploymentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, int? status = default, string message = default, string author = default, string deployer = default, string authorEmail = default, DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, bool? isActive = default, string details = default, string kind = default)
+        public static WebAppDeploymentData WebAppDeploymentData(int? status = default, string message = default, string author = default, string deployer = default, string authorEmail = default, DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, bool? isActive = default, string details = default, string name = default, string kind = default)
         {
-            return new WebAppDeploymentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                status is null && message is null && author is null && deployer is null && authorEmail is null && startOn is null && endOn is null && isActive is null && details is null ? default : new DeploymentProperties(
-                    status,
-                    message,
-                    author,
-                    deployer,
-                    authorEmail,
-                    startOn,
-                    endOn,
-                    isActive,
-                    details,
-                    default),
-                kind,
-                default);
+            return new WebAppDeploymentData(status is null && message is null && author is null && deployer is null && authorEmail is null && startOn is null && endOn is null && isActive is null && details is null ? default : new DeploymentProperties(
+                status,
+                message,
+                author,
+                deployer,
+                authorEmail,
+                startOn,
+                endOn,
+                isActive,
+                details,
+                default), name, kind, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="deployer"> Username of deployer. </param>
         /// <param name="provisioningState"> Provisioning state. </param>
         /// <param name="startOn"> Start time of deploy operation. </param>
         /// <param name="endOn"> End time of deploy operation. </param>
         /// <param name="isComplete"> Whether the deployment operation has completed. </param>
+        /// <param name="name"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="AppService.MSDeployStatusData"/> instance for mocking. </returns>
-        public static MSDeployStatusData MSDeployStatusData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string deployer = default, MSDeployProvisioningState? provisioningState = default, DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, bool? isComplete = default, string kind = default)
+        public static MSDeployStatusData MSDeployStatusData(string deployer = default, MSDeployProvisioningState? provisioningState = default, DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, bool? isComplete = default, string name = default, string kind = default)
         {
-            return new MSDeployStatusData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                deployer is null && provisioningState is null && startOn is null && endOn is null && isComplete is null ? default : new MSDeployStatusProperties(
-                    deployer,
-                    provisioningState,
-                    startOn,
-                    endOn,
-                    isComplete,
-                    default),
-                kind,
-                default);
+            return new MSDeployStatusData(deployer is null && provisioningState is null && startOn is null && endOn is null && isComplete is null ? default : new MSDeployStatusProperties(
+                deployer,
+                provisioningState,
+                startOn,
+                endOn,
+                isComplete,
+                default), name, kind, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -6179,23 +5860,12 @@ namespace Azure.ResourceManager.AppService.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="entries"> List of log entry messages. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="Models.WebAppMSDeployLog"/> instance for mocking. </returns>
-        public static WebAppMSDeployLog WebAppMSDeployLog(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<WebAppMSDeployLogEntry> entries = default, string kind = default)
+        public static WebAppMSDeployLog WebAppMSDeployLog(IEnumerable<WebAppMSDeployLogEntry> entries = default, string kind = default)
         {
-            return new WebAppMSDeployLog(
-                id,
-                name,
-                resourceType,
-                systemData,
-                entries is null ? default : new MSDeployLogProperties((entries ?? new ChangeTrackingList<WebAppMSDeployLogEntry>()).ToList(), default),
-                kind,
-                default);
+            return new WebAppMSDeployLog(entries is null ? default : new MSDeployLogProperties((entries ?? new ChangeTrackingList<WebAppMSDeployLogEntry>()).ToList(), default), kind, default);
         }
 
         /// <summary> MSDeploy log entry. </summary>
@@ -6208,10 +5878,6 @@ namespace Azure.ResourceManager.AppService.Models
             return new WebAppMSDeployLogEntry(time, entryType, message, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="functionAppId"> Function App ID. </param>
         /// <param name="scriptRootPathHref"> Script root path URI. </param>
         /// <param name="scriptHref"> Script URI. </param>
@@ -6225,38 +5891,28 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="invokeUrlTemplate"> The invocation URL. </param>
         /// <param name="language"> The function language. </param>
         /// <param name="isDisabled"> Gets or sets a value indicating whether the function is disabled. </param>
+        /// <param name="name"> Function name. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="AppService.FunctionEnvelopeData"/> instance for mocking. </returns>
-        public static FunctionEnvelopeData FunctionEnvelopeData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string functionAppId = default, string scriptRootPathHref = default, string scriptHref = default, string configHref = default, string testDataHref = default, string secretsFileHref = default, string href = default, BinaryData config = default, IDictionary<string, string> files = default, string testData = default, string invokeUrlTemplate = default, string language = default, bool? isDisabled = default, string kind = default)
+        public static FunctionEnvelopeData FunctionEnvelopeData(string functionAppId = default, string scriptRootPathHref = default, string scriptHref = default, string configHref = default, string testDataHref = default, string secretsFileHref = default, string href = default, BinaryData config = default, IDictionary<string, string> files = default, string testData = default, string invokeUrlTemplate = default, string language = default, bool? isDisabled = default, string name = default, string kind = default)
         {
-            return new FunctionEnvelopeData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                functionAppId is null && scriptRootPathHref is null && scriptHref is null && configHref is null && testDataHref is null && secretsFileHref is null && href is null && config is null && files is null && testData is null && invokeUrlTemplate is null && language is null && isDisabled is null ? default : new FunctionEnvelopeProperties(
-                    functionAppId,
-                    scriptRootPathHref,
-                    scriptHref,
-                    configHref,
-                    testDataHref,
-                    secretsFileHref,
-                    href,
-                    config,
-                    files ?? new ChangeTrackingDictionary<string, string>(),
-                    testData,
-                    invokeUrlTemplate,
-                    language,
-                    isDisabled,
-                    default),
-                kind,
-                default);
+            return new FunctionEnvelopeData(functionAppId is null && scriptRootPathHref is null && scriptHref is null && configHref is null && testDataHref is null && secretsFileHref is null && href is null && config is null && files is null && testData is null && invokeUrlTemplate is null && language is null && isDisabled is null ? default : new FunctionEnvelopeProperties(
+                functionAppId,
+                scriptRootPathHref,
+                scriptHref,
+                configHref,
+                testDataHref,
+                secretsFileHref,
+                href,
+                config,
+                files ?? new ChangeTrackingDictionary<string, string>(),
+                testData,
+                invokeUrlTemplate,
+                language,
+                isDisabled,
+                default), name, kind, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="siteName"> App Service app name. </param>
         /// <param name="domainId"> Fully qualified ARM domain resource URI. </param>
         /// <param name="azureResourceName"> Azure resource name. </param>
@@ -6266,34 +5922,24 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="sslState"> SSL type. </param>
         /// <param name="thumbprintString"> SSL certificate thumbprint. </param>
         /// <param name="virtualIP"> Virtual IP address assigned to the hostname if IP based SSL is enabled. </param>
+        /// <param name="name"> Hostname in the hostname binding. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="AppService.HostNameBindingData"/> instance for mocking. </returns>
-        public static HostNameBindingData HostNameBindingData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string siteName = default, string domainId = default, string azureResourceName = default, AppServiceResourceType? azureResourceType = default, CustomHostNameDnsRecordType? customHostNameDnsRecordType = default, AppServiceHostNameType? hostNameType = default, HostNameBindingSslState? sslState = default, string thumbprintString = default, string virtualIP = default, string kind = default)
+        public static HostNameBindingData HostNameBindingData(string siteName = default, string domainId = default, string azureResourceName = default, AppServiceResourceType? azureResourceType = default, CustomHostNameDnsRecordType? customHostNameDnsRecordType = default, AppServiceHostNameType? hostNameType = default, HostNameBindingSslState? sslState = default, string thumbprintString = default, string virtualIP = default, string name = default, string kind = default)
         {
-            return new HostNameBindingData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                siteName is null && domainId is null && azureResourceName is null && azureResourceType is null && customHostNameDnsRecordType is null && hostNameType is null && sslState is null && thumbprintString is null && virtualIP is null ? default : new HostNameBindingProperties(
-                    siteName,
-                    domainId,
-                    azureResourceName,
-                    azureResourceType,
-                    customHostNameDnsRecordType,
-                    hostNameType,
-                    sslState,
-                    thumbprintString,
-                    virtualIP,
-                    default),
-                kind,
-                default);
+            return new HostNameBindingData(siteName is null && domainId is null && azureResourceName is null && azureResourceType is null && customHostNameDnsRecordType is null && hostNameType is null && sslState is null && thumbprintString is null && virtualIP is null ? default : new HostNameBindingProperties(
+                siteName,
+                domainId,
+                azureResourceName,
+                azureResourceType,
+                customHostNameDnsRecordType,
+                hostNameType,
+                sslState,
+                thumbprintString,
+                virtualIP,
+                default), name, kind, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="state"> Gets or sets the State. </param>
         /// <param name="statusUri"> Link to the GetStatusApi in Kudu. </param>
         /// <param name="detectorUri"> Link to the Diagnose and Solve Portal. </param>
@@ -6301,26 +5947,20 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="healthCheckUrlString"> Link to the console to web app instance. </param>
         /// <param name="containers"> Dictionary of &lt;ContainerInfo&gt;. </param>
         /// <param name="physicalZone"> The physical zone that the instance is in. </param>
+        /// <param name="name"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="AppService.WebSiteInstanceStatusData"/> instance for mocking. </returns>
-        public static WebSiteInstanceStatusData WebSiteInstanceStatusData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SiteRuntimeState? state = default, Uri statusUri = default, Uri detectorUri = default, Uri consoleUri = default, string healthCheckUrlString = default, IDictionary<string, ContainerInfo> containers = default, string physicalZone = default, string kind = default)
+        public static WebSiteInstanceStatusData WebSiteInstanceStatusData(SiteRuntimeState? state = default, Uri statusUri = default, Uri detectorUri = default, Uri consoleUri = default, string healthCheckUrlString = default, IDictionary<string, ContainerInfo> containers = default, string physicalZone = default, string name = default, string kind = default)
         {
-            return new WebSiteInstanceStatusData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                state is null && statusUri is null && detectorUri is null && consoleUri is null && healthCheckUrlString is null && containers is null && physicalZone is null ? default : new WebSiteInstanceStatusProperties(
-                    state,
-                    statusUri,
-                    detectorUri,
-                    consoleUri,
-                    healthCheckUrlString,
-                    containers ?? new ChangeTrackingDictionary<string, ContainerInfo>(),
-                    physicalZone,
-                    default),
-                kind,
-                default);
+            return new WebSiteInstanceStatusData(state is null && statusUri is null && detectorUri is null && consoleUri is null && healthCheckUrlString is null && containers is null && physicalZone is null ? default : new WebSiteInstanceStatusProperties(
+                state,
+                statusUri,
+                detectorUri,
+                consoleUri,
+                healthCheckUrlString,
+                containers ?? new ChangeTrackingDictionary<string, ContainerInfo>(),
+                physicalZone,
+                default), name, kind, default);
         }
 
         /// <summary> The ContainerInfo. </summary>
@@ -6415,10 +6055,6 @@ namespace Azure.ResourceManager.AppService.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="identifier"> ARM Identifier for deployment. </param>
         /// <param name="deploymentName"> Deployment name. </param>
         /// <param name="href"> HRef URI. </param>
@@ -6455,55 +6091,49 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="isScmSite"> Is this the SCM site?. </param>
         /// <param name="isWebjob"> Is this a Web Job?. </param>
         /// <param name="description"> Description of process. </param>
+        /// <param name="name"> PID. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="AppService.ProcessInfoData"/> instance for mocking. </returns>
-        public static ProcessInfoData ProcessInfoData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, int? identifier = default, string deploymentName = default, string href = default, string minidump = default, bool? isProfileRunning = default, bool? isIisProfileRunning = default, double? iisProfileTimeoutInSeconds = default, string parent = default, IEnumerable<string> children = default, IEnumerable<WebAppProcessThreadProperties> processThreads = default, IEnumerable<string> openFileHandles = default, IEnumerable<ProcessModuleInfoData> modules = default, string fileName = default, string commandLine = default, string userName = default, int? handleCount = default, int? moduleCount = default, int? threadCount = default, DateTimeOffset? startOn = default, string totalCpuTime = default, string userCpuTime = default, string privilegedCpuTime = default, long? workingSet = default, long? peakWorkingSet = default, long? privateMemory = default, long? virtualMemory = default, long? peakVirtualMemory = default, long? pagedSystemMemory = default, long? nonPagedSystemMemory = default, long? pagedMemory = default, long? peakPagedMemory = default, DateTimeOffset? timeStamp = default, IDictionary<string, string> environmentVariables = default, bool? isScmSite = default, bool? isWebjob = default, string description = default, string kind = default)
+        public static ProcessInfoData ProcessInfoData(int? identifier = default, string deploymentName = default, string href = default, string minidump = default, bool? isProfileRunning = default, bool? isIisProfileRunning = default, double? iisProfileTimeoutInSeconds = default, string parent = default, IEnumerable<string> children = default, IEnumerable<WebAppProcessThreadProperties> processThreads = default, IEnumerable<string> openFileHandles = default, IEnumerable<ProcessModuleInfoData> modules = default, string fileName = default, string commandLine = default, string userName = default, int? handleCount = default, int? moduleCount = default, int? threadCount = default, DateTimeOffset? startOn = default, string totalCpuTime = default, string userCpuTime = default, string privilegedCpuTime = default, long? workingSet = default, long? peakWorkingSet = default, long? privateMemory = default, long? virtualMemory = default, long? peakVirtualMemory = default, long? pagedSystemMemory = default, long? nonPagedSystemMemory = default, long? pagedMemory = default, long? peakPagedMemory = default, DateTimeOffset? timeStamp = default, IDictionary<string, string> environmentVariables = default, bool? isScmSite = default, bool? isWebjob = default, string description = default, string name = default, string kind = default)
         {
-            return new ProcessInfoData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                identifier is null && deploymentName is null && href is null && minidump is null && isProfileRunning is null && isIisProfileRunning is null && iisProfileTimeoutInSeconds is null && parent is null && children is null && processThreads is null && openFileHandles is null && modules is null && fileName is null && commandLine is null && userName is null && handleCount is null && moduleCount is null && threadCount is null && startOn is null && totalCpuTime is null && userCpuTime is null && privilegedCpuTime is null && workingSet is null && peakWorkingSet is null && privateMemory is null && virtualMemory is null && peakVirtualMemory is null && pagedSystemMemory is null && nonPagedSystemMemory is null && pagedMemory is null && peakPagedMemory is null && timeStamp is null && environmentVariables is null && isScmSite is null && isWebjob is null && description is null ? default : new ProcessInfoProperties(
-                    identifier,
-                    deploymentName,
-                    href,
-                    minidump,
-                    isProfileRunning,
-                    isIisProfileRunning,
-                    iisProfileTimeoutInSeconds,
-                    parent,
-                    (children ?? new ChangeTrackingList<string>()).ToList(),
-                    (processThreads ?? new ChangeTrackingList<WebAppProcessThreadProperties>()).ToList(),
-                    (openFileHandles ?? new ChangeTrackingList<string>()).ToList(),
-                    (modules ?? new ChangeTrackingList<ProcessModuleInfoData>()).ToList(),
-                    fileName,
-                    commandLine,
-                    userName,
-                    handleCount,
-                    moduleCount,
-                    threadCount,
-                    startOn,
-                    totalCpuTime,
-                    userCpuTime,
-                    privilegedCpuTime,
-                    workingSet,
-                    peakWorkingSet,
-                    privateMemory,
-                    virtualMemory,
-                    peakVirtualMemory,
-                    pagedSystemMemory,
-                    nonPagedSystemMemory,
-                    pagedMemory,
-                    peakPagedMemory,
-                    timeStamp,
-                    environmentVariables ?? new ChangeTrackingDictionary<string, string>(),
-                    isScmSite,
-                    isWebjob,
-                    description,
-                    default),
-                kind,
-                default);
+            return new ProcessInfoData(identifier is null && deploymentName is null && href is null && minidump is null && isProfileRunning is null && isIisProfileRunning is null && iisProfileTimeoutInSeconds is null && parent is null && children is null && processThreads is null && openFileHandles is null && modules is null && fileName is null && commandLine is null && userName is null && handleCount is null && moduleCount is null && threadCount is null && startOn is null && totalCpuTime is null && userCpuTime is null && privilegedCpuTime is null && workingSet is null && peakWorkingSet is null && privateMemory is null && virtualMemory is null && peakVirtualMemory is null && pagedSystemMemory is null && nonPagedSystemMemory is null && pagedMemory is null && peakPagedMemory is null && timeStamp is null && environmentVariables is null && isScmSite is null && isWebjob is null && description is null ? default : new ProcessInfoProperties(
+                identifier,
+                deploymentName,
+                href,
+                minidump,
+                isProfileRunning,
+                isIisProfileRunning,
+                iisProfileTimeoutInSeconds,
+                parent,
+                (children ?? new ChangeTrackingList<string>()).ToList(),
+                (processThreads ?? new ChangeTrackingList<WebAppProcessThreadProperties>()).ToList(),
+                (openFileHandles ?? new ChangeTrackingList<string>()).ToList(),
+                (modules ?? new ChangeTrackingList<ProcessModuleInfoData>()).ToList(),
+                fileName,
+                commandLine,
+                userName,
+                handleCount,
+                moduleCount,
+                threadCount,
+                startOn,
+                totalCpuTime,
+                userCpuTime,
+                privilegedCpuTime,
+                workingSet,
+                peakWorkingSet,
+                privateMemory,
+                virtualMemory,
+                peakVirtualMemory,
+                pagedSystemMemory,
+                nonPagedSystemMemory,
+                pagedMemory,
+                peakPagedMemory,
+                timeStamp,
+                environmentVariables ?? new ChangeTrackingDictionary<string, string>(),
+                isScmSite,
+                isWebjob,
+                description,
+                default), name, kind, default);
         }
 
         /// <summary> Process Thread properties. </summary>
@@ -6516,10 +6146,6 @@ namespace Azure.ResourceManager.AppService.Models
             return new WebAppProcessThreadProperties(id, href, state, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="baseAddress"> Base address. Used as module identifier in ARM resource URI. </param>
         /// <param name="fileName"> File name. </param>
         /// <param name="href"> HRef URI. </param>
@@ -6531,30 +6157,24 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="productVersion"> Product version. </param>
         /// <param name="isDebug"> Is debug?. </param>
         /// <param name="language"> Module language (locale). </param>
+        /// <param name="name"> Module base address. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="AppService.ProcessModuleInfoData"/> instance for mocking. </returns>
-        public static ProcessModuleInfoData ProcessModuleInfoData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string baseAddress = default, string fileName = default, string href = default, string filePath = default, int? moduleMemorySize = default, string fileVersion = default, string fileDescription = default, string product = default, string productVersion = default, bool? isDebug = default, string language = default, string kind = default)
+        public static ProcessModuleInfoData ProcessModuleInfoData(string baseAddress = default, string fileName = default, string href = default, string filePath = default, int? moduleMemorySize = default, string fileVersion = default, string fileDescription = default, string product = default, string productVersion = default, bool? isDebug = default, string language = default, string name = default, string kind = default)
         {
-            return new ProcessModuleInfoData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                baseAddress is null && fileName is null && href is null && filePath is null && moduleMemorySize is null && fileVersion is null && fileDescription is null && product is null && productVersion is null && isDebug is null && language is null ? default : new ProcessModuleInfoProperties(
-                    baseAddress,
-                    fileName,
-                    href,
-                    filePath,
-                    moduleMemorySize,
-                    fileVersion,
-                    fileDescription,
-                    product,
-                    productVersion,
-                    isDebug,
-                    language,
-                    default),
-                kind,
-                default);
+            return new ProcessModuleInfoData(baseAddress is null && fileName is null && href is null && filePath is null && moduleMemorySize is null && fileVersion is null && fileDescription is null && product is null && productVersion is null && isDebug is null && language is null ? default : new ProcessModuleInfoProperties(
+                baseAddress,
+                fileName,
+                href,
+                filePath,
+                moduleMemorySize,
+                fileVersion,
+                fileDescription,
+                product,
+                productVersion,
+                isDebug,
+                language,
+                default), name, kind, default);
         }
 
         /// <summary> Process Thread Information. </summary>
@@ -6577,67 +6197,37 @@ namespace Azure.ResourceManager.AppService.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="migrationOperationStatus"> Status of the migration task. </param>
         /// <param name="operationId"> Operation ID for the migration task. </param>
         /// <param name="isLocalMySqlEnabled"> True if the web app has in app MySql enabled. </param>
+        /// <param name="name"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="AppService.MigrateMySqlStatusData"/> instance for mocking. </returns>
-        public static MigrateMySqlStatusData MigrateMySqlStatusData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AppServiceOperationStatus? migrationOperationStatus = default, string operationId = default, bool? isLocalMySqlEnabled = default, string kind = default)
+        public static MigrateMySqlStatusData MigrateMySqlStatusData(AppServiceOperationStatus? migrationOperationStatus = default, string operationId = default, bool? isLocalMySqlEnabled = default, string name = default, string kind = default)
         {
-            return new MigrateMySqlStatusData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                migrationOperationStatus is null && operationId is null && isLocalMySqlEnabled is null ? default : new MigrateMySqlStatusProperties(migrationOperationStatus, operationId, isLocalMySqlEnabled, default),
-                kind,
-                default);
+            return new MigrateMySqlStatusData(migrationOperationStatus is null && operationId is null && isLocalMySqlEnabled is null ? default : new MigrateMySqlStatusProperties(migrationOperationStatus, operationId, isLocalMySqlEnabled, default), name, kind, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="subnetResourceId"> The Virtual Network subnet's resource ID. This is the subnet that this Web App will join. This subnet must have a delegation to Microsoft.Web/serverFarms defined first. </param>
         /// <param name="isSwiftSupported"> A flag that specifies if the scale unit this Web App is on supports Swift integration. </param>
+        /// <param name="name"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="AppService.SwiftVirtualNetworkData"/> instance for mocking. </returns>
-        public static SwiftVirtualNetworkData SwiftVirtualNetworkData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ResourceIdentifier subnetResourceId = default, bool? isSwiftSupported = default, string kind = default)
+        public static SwiftVirtualNetworkData SwiftVirtualNetworkData(ResourceIdentifier subnetResourceId = default, bool? isSwiftSupported = default, string name = default, string kind = default)
         {
-            return new SwiftVirtualNetworkData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                subnetResourceId is null && isSwiftSupported is null ? default : new SwiftVirtualNetworkProperties(subnetResourceId, isSwiftSupported, default),
-                kind,
-                default);
+            return new SwiftVirtualNetworkData(subnetResourceId is null && isSwiftSupported is null ? default : new SwiftVirtualNetworkProperties(subnetResourceId, isSwiftSupported, default), name, kind, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="virtualNetworkName"> The Virtual Network name. </param>
         /// <param name="virtualNetworkConnection"> The Virtual Network summary view. </param>
         /// <param name="hybridConnections"> The Hybrid Connections summary view. </param>
         /// <param name="hybridConnectionsV2"> The Hybrid Connection V2 (Service Bus) view. </param>
+        /// <param name="name"> The name of the NetworkFeatures. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="AppService.NetworkFeatureData"/> instance for mocking. </returns>
-        public static NetworkFeatureData NetworkFeatureData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string virtualNetworkName = default, AppServiceVirtualNetworkProperties virtualNetworkConnection = default, IEnumerable<RelayServiceConnectionEntityData> hybridConnections = default, IEnumerable<HybridConnectionData> hybridConnectionsV2 = default, string kind = default)
+        public static NetworkFeatureData NetworkFeatureData(string virtualNetworkName = default, AppServiceVirtualNetworkProperties virtualNetworkConnection = default, IEnumerable<RelayServiceConnectionEntityData> hybridConnections = default, IEnumerable<HybridConnectionData> hybridConnectionsV2 = default, string name = default, string kind = default)
         {
-            return new NetworkFeatureData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                virtualNetworkName is null && virtualNetworkConnection is null && hybridConnections is null && hybridConnectionsV2 is null ? default : new NetworkFeatureProperties(virtualNetworkName, virtualNetworkConnection, (hybridConnections ?? new ChangeTrackingList<RelayServiceConnectionEntityData>()).ToList(), (hybridConnectionsV2 ?? new ChangeTrackingList<HybridConnectionData>()).ToList(), default),
-                kind,
-                default);
+            return new NetworkFeatureData(virtualNetworkName is null && virtualNetworkConnection is null && hybridConnections is null && hybridConnectionsV2 is null ? default : new NetworkFeatureProperties(virtualNetworkName, virtualNetworkConnection, (hybridConnections ?? new ChangeTrackingList<RelayServiceConnectionEntityData>()).ToList(), (hybridConnectionsV2 ?? new ChangeTrackingList<HybridConnectionData>()).ToList(), default), name, kind, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -6669,24 +6259,14 @@ namespace Azure.ResourceManager.AppService.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="isEnabled"> Whether private access is enabled or not. </param>
         /// <param name="virtualNetworks"> The Virtual Networks (and subnets) allowed to access the site privately. </param>
+        /// <param name="name"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="AppService.PrivateAccessData"/> instance for mocking. </returns>
-        public static PrivateAccessData PrivateAccessData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, bool? isEnabled = default, IEnumerable<PrivateAccessVirtualNetwork> virtualNetworks = default, string kind = default)
+        public static PrivateAccessData PrivateAccessData(bool? isEnabled = default, IEnumerable<PrivateAccessVirtualNetwork> virtualNetworks = default, string name = default, string kind = default)
         {
-            return new PrivateAccessData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                isEnabled is null && virtualNetworks is null ? default : new PrivateAccessProperties(isEnabled, (virtualNetworks ?? new ChangeTrackingList<PrivateAccessVirtualNetwork>()).ToList(), default),
-                kind,
-                default);
+            return new PrivateAccessData(isEnabled is null && virtualNetworks is null ? default : new PrivateAccessProperties(isEnabled, (virtualNetworks ?? new ChangeTrackingList<PrivateAccessVirtualNetwork>()).ToList(), default), name, kind, default);
         }
 
         /// <summary> Description of a Virtual Network that is useable for private site access. </summary>
@@ -6711,25 +6291,50 @@ namespace Azure.ResourceManager.AppService.Models
             return new PrivateAccessSubnet(name, key, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="blob"> Public Certificate byte array. </param>
         /// <param name="publicCertificateLocation"> Public Certificate Location. </param>
         /// <param name="thumbprintString"> Certificate Thumbprint. </param>
+        /// <param name="name"> Public certificate name. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="AppService.PublicCertificateData"/> instance for mocking. </returns>
-        public static PublicCertificateData PublicCertificateData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, BinaryData blob = default, PublicCertificateLocation? publicCertificateLocation = default, string thumbprintString = default, string kind = default)
+        public static PublicCertificateData PublicCertificateData(BinaryData blob = default, PublicCertificateLocation? publicCertificateLocation = default, string thumbprintString = default, string name = default, string kind = default)
         {
-            return new PublicCertificateData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                blob is null && publicCertificateLocation is null && thumbprintString is null ? default : new PublicCertificateProperties(blob, publicCertificateLocation, thumbprintString, default),
-                kind,
-                default);
+            return new PublicCertificateData(blob is null && publicCertificateLocation is null && thumbprintString is null ? default : new PublicCertificateProperties(blob, publicCertificateLocation, thumbprintString, default), name, kind, default);
+        }
+
+        /// <param name="image"> Image Name. </param>
+        /// <param name="targetPort"> Target Port. </param>
+        /// <param name="isMain"> &lt;code&gt;true&lt;/code&gt; if the container is the main site container; &lt;code&gt;false&lt;/code&gt; otherwise. </param>
+        /// <param name="startUpCommand"> StartUp Command. </param>
+        /// <param name="authType"> Auth Type. </param>
+        /// <param name="userName"> User Name. </param>
+        /// <param name="passwordSecret"> Password Secret. </param>
+        /// <param name="userManagedIdentityClientId"> UserManagedIdentity ClientId. </param>
+        /// <param name="createdOn"> Created Time. </param>
+        /// <param name="lastModifiedOn"> Last Modified Time. </param>
+        /// <param name="volumeMounts"> List of volume mounts. </param>
+        /// <param name="inheritAppSettingsAndConnectionStrings"> &lt;code&gt;true&lt;/code&gt; if all AppSettings and ConnectionStrings have to be passed to the container as environment variables; &lt;code&gt;false&lt;/code&gt; otherwise. </param>
+        /// <param name="environmentVariables"> List of environment variables. </param>
+        /// <param name="name"> Site Container Name. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="AppService.SiteContainerData"/> instance for mocking. </returns>
+        public static SiteContainerData SiteContainerData(string image, string targetPort, bool? isMain, string startUpCommand = default, SiteContainerAuthType? authType = default, string userName = default, string passwordSecret = default, string userManagedIdentityClientId = default, DateTimeOffset? createdOn = default, DateTimeOffset? lastModifiedOn = default, IEnumerable<SiteContainerVolumeMount> volumeMounts = default, bool? inheritAppSettingsAndConnectionStrings = default, IEnumerable<WebAppEnvironmentVariable> environmentVariables = default, string name = default, string kind = default)
+        {
+            return new SiteContainerData(image is null && targetPort is null && isMain is null && startUpCommand is null && authType is null && userName is null && passwordSecret is null && userManagedIdentityClientId is null && createdOn is null && lastModifiedOn is null && volumeMounts is null && inheritAppSettingsAndConnectionStrings is null && environmentVariables is null ? default : new SiteContainerProperties(
+                image,
+                targetPort,
+                isMain.GetValueOrDefault(),
+                startUpCommand,
+                authType,
+                userName,
+                passwordSecret,
+                userManagedIdentityClientId,
+                createdOn,
+                lastModifiedOn,
+                (volumeMounts ?? new ChangeTrackingList<SiteContainerVolumeMount>()).ToList(),
+                inheritAppSettingsAndConnectionStrings,
+                (environmentVariables ?? new ChangeTrackingList<WebAppEnvironmentVariable>()).ToList(),
+                default), name, kind, default);
         }
 
         /// <summary> The SiteContainerVolumeMount. </summary>
@@ -6752,10 +6357,6 @@ namespace Azure.ResourceManager.AppService.Models
             return new WebAppEnvironmentVariable(name, value, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="extensionId"> Site extension ID. </param>
         /// <param name="title"> Gets or sets the Title. </param>
         /// <param name="extensionType"> Site extension type. </param>
@@ -6776,45 +6377,35 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="installedOn"> Installed timestamp. </param>
         /// <param name="provisioningState"> Provisioning state. </param>
         /// <param name="comment"> Site Extension comment. </param>
+        /// <param name="name"> Site extension name. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="AppService.SiteExtensionInfoData"/> instance for mocking. </returns>
-        public static SiteExtensionInfoData SiteExtensionInfoData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string extensionId = default, string title = default, SiteExtensionType? extensionType = default, string summary = default, string description = default, string version = default, Uri extensionUri = default, Uri projectUri = default, Uri iconUri = default, Uri licenseUri = default, Uri feedUri = default, IEnumerable<string> authors = default, string installerCommandLineParams = default, DateTimeOffset? publishedOn = default, int? downloadCount = default, bool? localIsLatestVersion = default, string localPath = default, DateTimeOffset? installedOn = default, string provisioningState = default, string comment = default, string kind = default)
+        public static SiteExtensionInfoData SiteExtensionInfoData(string extensionId = default, string title = default, SiteExtensionType? extensionType = default, string summary = default, string description = default, string version = default, Uri extensionUri = default, Uri projectUri = default, Uri iconUri = default, Uri licenseUri = default, Uri feedUri = default, IEnumerable<string> authors = default, string installerCommandLineParams = default, DateTimeOffset? publishedOn = default, int? downloadCount = default, bool? localIsLatestVersion = default, string localPath = default, DateTimeOffset? installedOn = default, string provisioningState = default, string comment = default, string name = default, string kind = default)
         {
-            return new SiteExtensionInfoData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                extensionId is null && title is null && extensionType is null && summary is null && description is null && version is null && extensionUri is null && projectUri is null && iconUri is null && licenseUri is null && feedUri is null && authors is null && installerCommandLineParams is null && publishedOn is null && downloadCount is null && localIsLatestVersion is null && localPath is null && installedOn is null && provisioningState is null && comment is null ? default : new SiteExtensionInfoProperties(
-                    extensionId,
-                    title,
-                    extensionType,
-                    summary,
-                    description,
-                    version,
-                    extensionUri,
-                    projectUri,
-                    iconUri,
-                    licenseUri,
-                    feedUri,
-                    (authors ?? new ChangeTrackingList<string>()).ToList(),
-                    installerCommandLineParams,
-                    publishedOn,
-                    downloadCount,
-                    localIsLatestVersion,
-                    localPath,
-                    installedOn,
-                    provisioningState,
-                    comment,
-                    default),
-                kind,
-                default);
+            return new SiteExtensionInfoData(extensionId is null && title is null && extensionType is null && summary is null && description is null && version is null && extensionUri is null && projectUri is null && iconUri is null && licenseUri is null && feedUri is null && authors is null && installerCommandLineParams is null && publishedOn is null && downloadCount is null && localIsLatestVersion is null && localPath is null && installedOn is null && provisioningState is null && comment is null ? default : new SiteExtensionInfoProperties(
+                extensionId,
+                title,
+                extensionType,
+                summary,
+                description,
+                version,
+                extensionUri,
+                projectUri,
+                iconUri,
+                licenseUri,
+                feedUri,
+                (authors ?? new ChangeTrackingList<string>()).ToList(),
+                installerCommandLineParams,
+                publishedOn,
+                downloadCount,
+                localIsLatestVersion,
+                localPath,
+                installedOn,
+                provisioningState,
+                comment,
+                default), name, kind, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="repoUri"> Repository or source control URL. </param>
         /// <param name="branch"> Name of branch to use for deployment. </param>
         /// <param name="isManualIntegration"> &lt;code&gt;true&lt;/code&gt; to limit to manual integration; &lt;code&gt;false&lt;/code&gt; to enable continuous integration (which configures webhooks into online repos like GitHub). </param>
@@ -6822,26 +6413,20 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="isDeploymentRollbackEnabled"> &lt;code&gt;true&lt;/code&gt; to enable deployment rollback; otherwise, &lt;code&gt;false&lt;/code&gt;. </param>
         /// <param name="isMercurial"> &lt;code&gt;true&lt;/code&gt; for a Mercurial repository; &lt;code&gt;false&lt;/code&gt; for a Git repository. </param>
         /// <param name="gitHubActionConfiguration"> If GitHub Action is selected, than the associated configuration. </param>
+        /// <param name="name"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="AppService.SiteSourceControlData"/> instance for mocking. </returns>
-        public static SiteSourceControlData SiteSourceControlData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, Uri repoUri = default, string branch = default, bool? isManualIntegration = default, bool? isGitHubAction = default, bool? isDeploymentRollbackEnabled = default, bool? isMercurial = default, GitHubActionConfiguration gitHubActionConfiguration = default, string kind = default)
+        public static SiteSourceControlData SiteSourceControlData(Uri repoUri = default, string branch = default, bool? isManualIntegration = default, bool? isGitHubAction = default, bool? isDeploymentRollbackEnabled = default, bool? isMercurial = default, GitHubActionConfiguration gitHubActionConfiguration = default, string name = default, string kind = default)
         {
-            return new SiteSourceControlData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                repoUri is null && branch is null && isManualIntegration is null && isGitHubAction is null && isDeploymentRollbackEnabled is null && isMercurial is null && gitHubActionConfiguration is null ? default : new SiteSourceControlProperties(
-                    repoUri,
-                    branch,
-                    isManualIntegration,
-                    isGitHubAction,
-                    isDeploymentRollbackEnabled,
-                    isMercurial,
-                    gitHubActionConfiguration,
-                    default),
-                kind,
-                default);
+            return new SiteSourceControlData(repoUri is null && branch is null && isManualIntegration is null && isGitHubAction is null && isDeploymentRollbackEnabled is null && isMercurial is null && gitHubActionConfiguration is null ? default : new SiteSourceControlProperties(
+                repoUri,
+                branch,
+                isManualIntegration,
+                isGitHubAction,
+                isDeploymentRollbackEnabled,
+                isMercurial,
+                gitHubActionConfiguration,
+                default), name, kind, default);
         }
 
         /// <summary> The GitHub action configuration. </summary>
@@ -6875,10 +6460,6 @@ namespace Azure.ResourceManager.AppService.Models
             return new GitHubActionContainerConfiguration(serverUri, imageName, username, password, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="latestRun"> Latest job run information. </param>
         /// <param name="historyUri"> History URL. </param>
         /// <param name="schedulerLogsUri"> Scheduler Logs URL. </param>
@@ -6891,31 +6472,25 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="publicNetworkAccess"> Property to allow or block all public traffic. Allowed Values: 'Enabled', 'Disabled' or an empty string. </param>
         /// <param name="isStorageAccountRequired"> Checks if Customer provided storage account is required. </param>
         /// <param name="settings"> Job settings. </param>
+        /// <param name="name"> Name of Web Job. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="AppService.TriggeredWebJobData"/> instance for mocking. </returns>
-        public static TriggeredWebJobData TriggeredWebJobData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, TriggeredJobRun latestRun = default, Uri historyUri = default, Uri schedulerLogsUri = default, string runCommand = default, Uri uri = default, Uri extraInfoUri = default, WebJobType? webJobType = default, string error = default, bool? isUsingSdk = default, string publicNetworkAccess = default, bool? isStorageAccountRequired = default, IDictionary<string, BinaryData> settings = default, string kind = default)
+        public static TriggeredWebJobData TriggeredWebJobData(TriggeredJobRun latestRun = default, Uri historyUri = default, Uri schedulerLogsUri = default, string runCommand = default, Uri uri = default, Uri extraInfoUri = default, WebJobType? webJobType = default, string error = default, bool? isUsingSdk = default, string publicNetworkAccess = default, bool? isStorageAccountRequired = default, IDictionary<string, BinaryData> settings = default, string name = default, string kind = default)
         {
-            return new TriggeredWebJobData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                latestRun is null && historyUri is null && schedulerLogsUri is null && runCommand is null && uri is null && extraInfoUri is null && webJobType is null && error is null && isUsingSdk is null && publicNetworkAccess is null && isStorageAccountRequired is null && settings is null ? default : new TriggeredWebJobProperties(
-                    latestRun,
-                    historyUri,
-                    schedulerLogsUri,
-                    runCommand,
-                    uri,
-                    extraInfoUri,
-                    webJobType,
-                    error,
-                    isUsingSdk,
-                    publicNetworkAccess,
-                    isStorageAccountRequired,
-                    settings ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                    default),
-                kind,
-                default);
+            return new TriggeredWebJobData(latestRun is null && historyUri is null && schedulerLogsUri is null && runCommand is null && uri is null && extraInfoUri is null && webJobType is null && error is null && isUsingSdk is null && publicNetworkAccess is null && isStorageAccountRequired is null && settings is null ? default : new TriggeredWebJobProperties(
+                latestRun,
+                historyUri,
+                schedulerLogsUri,
+                runCommand,
+                uri,
+                extraInfoUri,
+                webJobType,
+                error,
+                isUsingSdk,
+                publicNetworkAccess,
+                isStorageAccountRequired,
+                settings ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                default), name, kind, default);
         }
 
         /// <summary> Triggered Web Job Run Information. </summary>
@@ -6948,29 +6523,15 @@ namespace Azure.ResourceManager.AppService.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="runs"> List of triggered web job runs. </param>
+        /// <param name="name"> History ID. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="AppService.TriggeredJobHistoryData"/> instance for mocking. </returns>
-        public static TriggeredJobHistoryData TriggeredJobHistoryData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<TriggeredJobRun> runs = default, string kind = default)
+        public static TriggeredJobHistoryData TriggeredJobHistoryData(IEnumerable<TriggeredJobRun> runs = default, string name = default, string kind = default)
         {
-            return new TriggeredJobHistoryData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                runs is null ? default : new TriggeredJobHistoryProperties((runs ?? new ChangeTrackingList<TriggeredJobRun>()).ToList(), default),
-                kind,
-                default);
+            return new TriggeredJobHistoryData(runs is null ? default : new TriggeredJobHistoryProperties((runs ?? new ChangeTrackingList<TriggeredJobRun>()).ToList(), default), name, kind, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="runCommand"> Run command. </param>
         /// <param name="uri"> Job URL. </param>
         /// <param name="extraInfoUri"> Extra Info URL. </param>
@@ -6978,32 +6539,22 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="error"> Error information. </param>
         /// <param name="isUsingSdk"> Using SDK?. </param>
         /// <param name="settings"> Job settings. </param>
+        /// <param name="name"> Name of the web job. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="AppService.WebJobData"/> instance for mocking. </returns>
-        public static WebJobData WebJobData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string runCommand = default, Uri uri = default, Uri extraInfoUri = default, WebJobType? webJobType = default, string error = default, bool? isUsingSdk = default, IDictionary<string, BinaryData> settings = default, string kind = default)
+        public static WebJobData WebJobData(string runCommand = default, Uri uri = default, Uri extraInfoUri = default, WebJobType? webJobType = default, string error = default, bool? isUsingSdk = default, IDictionary<string, BinaryData> settings = default, string name = default, string kind = default)
         {
-            return new WebJobData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                runCommand is null && uri is null && extraInfoUri is null && webJobType is null && error is null && isUsingSdk is null && settings is null ? default : new WebJobProperties(
-                    runCommand,
-                    uri,
-                    extraInfoUri,
-                    webJobType,
-                    error,
-                    isUsingSdk,
-                    settings ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                    default),
-                kind,
-                default);
+            return new WebJobData(runCommand is null && uri is null && extraInfoUri is null && webJobType is null && error is null && isUsingSdk is null && settings is null ? default : new WebJobProperties(
+                runCommand,
+                uri,
+                extraInfoUri,
+                webJobType,
+                error,
+                isUsingSdk,
+                settings ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                default), name, kind, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="waitEndOn"> Gets the wait end time. </param>
         /// <param name="startOn"> Gets the start time. </param>
         /// <param name="endOn"> Gets the end time. </param>
@@ -7016,29 +6567,24 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="outputs"> Gets the outputs. </param>
         /// <param name="response"> Gets the response of the flow run. </param>
         /// <param name="correlationClientTrackingId"> The client tracking id. </param>
+        /// <param name="name"> The workflow run name. </param>
         /// <returns> A new <see cref="AppService.WorkflowRunData"/> instance for mocking. </returns>
-        public static WorkflowRunData WorkflowRunData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DateTimeOffset? waitEndOn = default, DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, WorkflowStatus? status = default, string code = default, BinaryData error = default, string correlationId = default, WorkflowResourceReference workflow = default, WorkflowRunTrigger trigger = default, IReadOnlyDictionary<string, WorkflowOutputContent> outputs = default, WorkflowRunTrigger response = default, string correlationClientTrackingId = default)
+        public static WorkflowRunData WorkflowRunData(DateTimeOffset? waitEndOn = default, DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, WorkflowStatus? status = default, string code = default, BinaryData error = default, string correlationId = default, WorkflowResourceReference workflow = default, WorkflowRunTrigger trigger = default, IReadOnlyDictionary<string, WorkflowOutputContent> outputs = default, WorkflowRunTrigger response = default, string correlationClientTrackingId = default, string name = default)
         {
-            return new WorkflowRunData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                waitEndOn is null && startOn is null && endOn is null && status is null && code is null && error is null && correlationId is null && correlationClientTrackingId is null && workflow is null && trigger is null && outputs is null && response is null ? default : new WorkflowRunProperties(
-                    waitEndOn,
-                    startOn,
-                    endOn,
-                    status,
-                    code,
-                    error,
-                    correlationId,
-                    correlationClientTrackingId is null ? default : new Correlation(correlationClientTrackingId, default),
-                    workflow,
-                    trigger,
-                    outputs ?? new ChangeTrackingDictionary<string, WorkflowOutputContent>(),
-                    response,
-                    default),
-                default);
+            return new WorkflowRunData(waitEndOn is null && startOn is null && endOn is null && status is null && code is null && error is null && correlationId is null && correlationClientTrackingId is null && workflow is null && trigger is null && outputs is null && response is null ? default : new WorkflowRunProperties(
+                waitEndOn,
+                startOn,
+                endOn,
+                status,
+                code,
+                error,
+                correlationId,
+                correlationClientTrackingId is null ? default : new Correlation(correlationClientTrackingId, default),
+                workflow,
+                trigger,
+                outputs ?? new ChangeTrackingDictionary<string, WorkflowOutputContent>(),
+                response,
+                default), name, default);
         }
 
         /// <param name="name"> Gets the name. </param>
@@ -7121,10 +6667,6 @@ namespace Azure.ResourceManager.AppService.Models
                 error);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="startOn"> Gets the start time. </param>
         /// <param name="endOn"> Gets the end time. </param>
         /// <param name="status"> Gets the status. </param>
@@ -7136,28 +6678,23 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="outputsLink"> Gets the link to outputs. </param>
         /// <param name="trackedProperties"> Gets the tracked properties. </param>
         /// <param name="retryHistory"> Gets the retry histories. </param>
+        /// <param name="name"> The workflow action name. </param>
         /// <returns> A new <see cref="AppService.WorkflowRunActionData"/> instance for mocking. </returns>
-        public static WorkflowRunActionData WorkflowRunActionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, WorkflowStatus? status = default, string code = default, BinaryData error = default, string trackingId = default, WebAppRunActionCorrelation correlation = default, WebAppContentLink inputsLink = default, WebAppContentLink outputsLink = default, BinaryData trackedProperties = default, IEnumerable<WebAppRetryHistory> retryHistory = default)
+        public static WorkflowRunActionData WorkflowRunActionData(DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, WorkflowStatus? status = default, string code = default, BinaryData error = default, string trackingId = default, WebAppRunActionCorrelation correlation = default, WebAppContentLink inputsLink = default, WebAppContentLink outputsLink = default, BinaryData trackedProperties = default, IEnumerable<WebAppRetryHistory> retryHistory = default, string name = default)
         {
-            return new WorkflowRunActionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                startOn is null && endOn is null && status is null && code is null && error is null && trackingId is null && correlation is null && inputsLink is null && outputsLink is null && trackedProperties is null && retryHistory is null ? default : new WorkflowRunActionProperties(
-                    startOn,
-                    endOn,
-                    status,
-                    code,
-                    error,
-                    trackingId,
-                    correlation,
-                    inputsLink,
-                    outputsLink,
-                    trackedProperties,
-                    (retryHistory ?? new ChangeTrackingList<WebAppRetryHistory>()).ToList(),
-                    default),
-                default);
+            return new WorkflowRunActionData(startOn is null && endOn is null && status is null && code is null && error is null && trackingId is null && correlation is null && inputsLink is null && outputsLink is null && trackedProperties is null && retryHistory is null ? default : new WorkflowRunActionProperties(
+                startOn,
+                endOn,
+                status,
+                code,
+                error,
+                trackingId,
+                correlation,
+                inputsLink,
+                outputsLink,
+                trackedProperties,
+                (retryHistory ?? new ChangeTrackingList<WebAppRetryHistory>()).ToList(),
+                default), name, default);
         }
 
         /// <summary> The workflow run action correlation properties. </summary>
@@ -7255,10 +6792,6 @@ namespace Azure.ResourceManager.AppService.Models
             return new WebAppErrorInfo(code, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="startOn"> The start time of the workflow scope repetition. </param>
@@ -7276,36 +6809,29 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="retryHistory"> Gets the retry histories. </param>
         /// <param name="iterationCount"> Gets or sets the IterationCount. </param>
         /// <param name="repetitionIndexes"> The repetition indexes. </param>
+        /// <param name="name"> The workflow repetition. </param>
         /// <returns> A new <see cref="AppService.WorkflowRunActionRepetitionDefinitionData"/> instance for mocking. </returns>
-        public static WorkflowRunActionRepetitionDefinitionData WorkflowRunActionRepetitionDefinitionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, WebAppRunActionCorrelation correlation = default, WorkflowStatus? status = default, string code = default, BinaryData error = default, string trackingId = default, BinaryData inputs = default, WebAppContentLink inputsLink = default, BinaryData outputs = default, WebAppContentLink outputsLink = default, BinaryData trackedProperties = default, IEnumerable<WebAppRetryHistory> retryHistory = default, int? iterationCount = default, IEnumerable<WorkflowRunActionRepetitionIndex> repetitionIndexes = default)
+        public static WorkflowRunActionRepetitionDefinitionData WorkflowRunActionRepetitionDefinitionData(IDictionary<string, string> tags = default, AzureLocation location = default, DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, WebAppRunActionCorrelation correlation = default, WorkflowStatus? status = default, string code = default, BinaryData error = default, string trackingId = default, BinaryData inputs = default, WebAppContentLink inputsLink = default, BinaryData outputs = default, WebAppContentLink outputsLink = default, BinaryData trackedProperties = default, IEnumerable<WebAppRetryHistory> retryHistory = default, int? iterationCount = default, IEnumerable<WorkflowRunActionRepetitionIndex> repetitionIndexes = default, string name = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new WorkflowRunActionRepetitionDefinitionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                startOn is null && endOn is null && correlation is null && status is null && code is null && error is null && trackingId is null && inputs is null && inputsLink is null && outputs is null && outputsLink is null && trackedProperties is null && retryHistory is null && iterationCount is null && repetitionIndexes is null ? default : new WorkflowRunActionRepetitionProperties(
-                    startOn,
-                    endOn,
-                    correlation,
-                    status,
-                    code,
-                    error,
-                    default,
-                    trackingId,
-                    inputs,
-                    inputsLink,
-                    outputs,
-                    outputsLink,
-                    trackedProperties,
-                    (retryHistory ?? new ChangeTrackingList<WebAppRetryHistory>()).ToList(),
-                    iterationCount,
-                    (repetitionIndexes ?? new ChangeTrackingList<WorkflowRunActionRepetitionIndex>()).ToList()),
-                default);
+            return new WorkflowRunActionRepetitionDefinitionData(tags ?? new ChangeTrackingDictionary<string, string>(), location, startOn is null && endOn is null && correlation is null && status is null && code is null && error is null && trackingId is null && inputs is null && inputsLink is null && outputs is null && outputsLink is null && trackedProperties is null && retryHistory is null && iterationCount is null && repetitionIndexes is null ? default : new WorkflowRunActionRepetitionProperties(
+                startOn,
+                endOn,
+                correlation,
+                status,
+                code,
+                error,
+                default,
+                trackingId,
+                inputs,
+                inputsLink,
+                outputs,
+                outputsLink,
+                trackedProperties,
+                (retryHistory ?? new ChangeTrackingList<WebAppRetryHistory>()).ToList(),
+                iterationCount,
+                (repetitionIndexes ?? new ChangeTrackingList<WorkflowRunActionRepetitionIndex>()).ToList()), name, default);
         }
 
         /// <summary> The workflow run action repetition index. </summary>
@@ -7318,27 +6844,16 @@ namespace Azure.ResourceManager.AppService.Models
         }
 
         /// <summary> The request history. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The request history properties. </param>
+        /// <param name="name"> The request history name. </param>
         /// <returns> A new <see cref="AppService.WebAppRequestHistoryData"/> instance for mocking. </returns>
-        public static WebAppRequestHistoryData WebAppRequestHistoryData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, WebAppRequestHistoryProperties properties = default)
+        public static WebAppRequestHistoryData WebAppRequestHistoryData(IDictionary<string, string> tags = default, AzureLocation location = default, WebAppRequestHistoryProperties properties = default, string name = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new WebAppRequestHistoryData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                properties,
-                default);
+            return new WebAppRequestHistoryData(tags ?? new ChangeTrackingDictionary<string, string>(), location, properties, name, default);
         }
 
         /// <summary> The request history. </summary>
@@ -7372,10 +6887,6 @@ namespace Azure.ResourceManager.AppService.Models
             return new WebAppResponse(headers, statusCode, bodyLink, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> Gets the provisioning state. </param>
         /// <param name="createdOn"> Gets the created time. </param>
         /// <param name="changedOn"> Gets the changed time. </param>
@@ -7385,26 +6896,21 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="nextExecutionOn"> Gets the next execution time. </param>
         /// <param name="recurrence"> Gets the workflow trigger recurrence. </param>
         /// <param name="workflow"> Gets the reference to workflow. </param>
+        /// <param name="name"> The workflow trigger name. </param>
         /// <returns> A new <see cref="AppService.WorkflowTriggerData"/> instance for mocking. </returns>
-        public static WorkflowTriggerData WorkflowTriggerData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, WorkflowTriggerProvisioningState? provisioningState = default, DateTimeOffset? createdOn = default, DateTimeOffset? changedOn = default, WorkflowState? state = default, WorkflowStatus? status = default, DateTimeOffset? lastExecutionOn = default, DateTimeOffset? nextExecutionOn = default, WorkflowTriggerRecurrence recurrence = default, WorkflowResourceReference workflow = default)
+        public static WorkflowTriggerData WorkflowTriggerData(WorkflowTriggerProvisioningState? provisioningState = default, DateTimeOffset? createdOn = default, DateTimeOffset? changedOn = default, WorkflowState? state = default, WorkflowStatus? status = default, DateTimeOffset? lastExecutionOn = default, DateTimeOffset? nextExecutionOn = default, WorkflowTriggerRecurrence recurrence = default, WorkflowResourceReference workflow = default, string name = default)
         {
-            return new WorkflowTriggerData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && createdOn is null && changedOn is null && state is null && status is null && lastExecutionOn is null && nextExecutionOn is null && recurrence is null && workflow is null ? default : new WorkflowTriggerProperties(
-                    provisioningState,
-                    createdOn,
-                    changedOn,
-                    state,
-                    status,
-                    lastExecutionOn,
-                    nextExecutionOn,
-                    recurrence,
-                    workflow,
-                    default),
-                default);
+            return new WorkflowTriggerData(provisioningState is null && createdOn is null && changedOn is null && state is null && status is null && lastExecutionOn is null && nextExecutionOn is null && recurrence is null && workflow is null ? default : new WorkflowTriggerProperties(
+                provisioningState,
+                createdOn,
+                changedOn,
+                state,
+                status,
+                lastExecutionOn,
+                nextExecutionOn,
+                recurrence,
+                workflow,
+                default), name, default);
         }
 
         /// <summary> The workflow trigger recurrence. </summary>
@@ -7509,10 +7015,6 @@ namespace Azure.ResourceManager.AppService.Models
             return new WebAppJsonSchema(title, content, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="startOn"> Gets the start time. </param>
         /// <param name="endOn"> Gets the end time. </param>
         /// <param name="scheduledOn"> The scheduled time. </param>
@@ -7525,35 +7027,26 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="isFired"> The value indicating whether trigger was fired. </param>
         /// <param name="run"> Gets the reference to workflow run. </param>
         /// <param name="correlationClientTrackingId"> The client tracking id. </param>
+        /// <param name="name"> The workflow trigger history name. Corresponds to the run name for triggers that resulted in a run. </param>
         /// <returns> A new <see cref="AppService.WorkflowTriggerHistoryData"/> instance for mocking. </returns>
-        public static WorkflowTriggerHistoryData WorkflowTriggerHistoryData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, DateTimeOffset? scheduledOn = default, WorkflowStatus? status = default, string code = default, BinaryData error = default, string trackingId = default, WebAppContentLink inputsLink = default, WebAppContentLink outputsLink = default, bool? isFired = default, WorkflowResourceReference run = default, string correlationClientTrackingId = default)
+        public static WorkflowTriggerHistoryData WorkflowTriggerHistoryData(DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, DateTimeOffset? scheduledOn = default, WorkflowStatus? status = default, string code = default, BinaryData error = default, string trackingId = default, WebAppContentLink inputsLink = default, WebAppContentLink outputsLink = default, bool? isFired = default, WorkflowResourceReference run = default, string correlationClientTrackingId = default, string name = default)
         {
-            return new WorkflowTriggerHistoryData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                startOn is null && endOn is null && scheduledOn is null && status is null && code is null && error is null && trackingId is null && correlationClientTrackingId is null && inputsLink is null && outputsLink is null && isFired is null && run is null ? default : new WorkflowTriggerHistoryProperties(
-                    startOn,
-                    endOn,
-                    scheduledOn,
-                    status,
-                    code,
-                    error,
-                    trackingId,
-                    correlationClientTrackingId is null ? default : new Correlation(correlationClientTrackingId, default),
-                    inputsLink,
-                    outputsLink,
-                    isFired,
-                    run,
-                    default),
-                default);
+            return new WorkflowTriggerHistoryData(startOn is null && endOn is null && scheduledOn is null && status is null && code is null && error is null && trackingId is null && correlationClientTrackingId is null && inputsLink is null && outputsLink is null && isFired is null && run is null ? default : new WorkflowTriggerHistoryProperties(
+                startOn,
+                endOn,
+                scheduledOn,
+                status,
+                code,
+                error,
+                trackingId,
+                correlationClientTrackingId is null ? default : new Correlation(correlationClientTrackingId, default),
+                inputsLink,
+                outputsLink,
+                isFired,
+                run,
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="provisioningState"> The provisioning state. </param>
@@ -7568,33 +7061,26 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="integrationAccount"> The integration account. </param>
         /// <param name="definition"> The definition. </param>
         /// <param name="parameters"> The parameters. </param>
+        /// <param name="name"> The workflow versionId. </param>
         /// <returns> A new <see cref="AppService.WorkflowVersionData"/> instance for mocking. </returns>
-        public static WorkflowVersionData WorkflowVersionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, WorkflowProvisioningState? provisioningState = default, DateTimeOffset? createdOn = default, DateTimeOffset? changedOn = default, WorkflowState? state = default, string version = default, string accessEndpoint = default, FlowEndpointsConfiguration endpointsConfiguration = default, FlowAccessControlConfiguration accessControl = default, WorkflowSku sku = default, WorkflowResourceReference integrationAccount = default, BinaryData definition = default, IDictionary<string, WorkflowContent> parameters = default)
+        public static WorkflowVersionData WorkflowVersionData(IDictionary<string, string> tags = default, AzureLocation location = default, WorkflowProvisioningState? provisioningState = default, DateTimeOffset? createdOn = default, DateTimeOffset? changedOn = default, WorkflowState? state = default, string version = default, string accessEndpoint = default, FlowEndpointsConfiguration endpointsConfiguration = default, FlowAccessControlConfiguration accessControl = default, WorkflowSku sku = default, WorkflowResourceReference integrationAccount = default, BinaryData definition = default, IDictionary<string, WorkflowContent> parameters = default, string name = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new WorkflowVersionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                provisioningState is null && createdOn is null && changedOn is null && state is null && version is null && accessEndpoint is null && endpointsConfiguration is null && accessControl is null && sku is null && integrationAccount is null && definition is null && parameters is null ? default : new WorkflowVersionProperties(
-                    provisioningState,
-                    createdOn,
-                    changedOn,
-                    state,
-                    version,
-                    accessEndpoint,
-                    endpointsConfiguration,
-                    accessControl,
-                    sku,
-                    integrationAccount,
-                    definition,
-                    parameters ?? new ChangeTrackingDictionary<string, WorkflowContent>(),
-                    default),
-                default);
+            return new WorkflowVersionData(tags ?? new ChangeTrackingDictionary<string, string>(), location, provisioningState is null && createdOn is null && changedOn is null && state is null && version is null && accessEndpoint is null && endpointsConfiguration is null && accessControl is null && sku is null && integrationAccount is null && definition is null && parameters is null ? default : new WorkflowVersionProperties(
+                provisioningState,
+                createdOn,
+                changedOn,
+                state,
+                version,
+                accessEndpoint,
+                endpointsConfiguration,
+                accessControl,
+                sku,
+                integrationAccount,
+                definition,
+                parameters ?? new ChangeTrackingDictionary<string, WorkflowContent>(),
+                default), name, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -7982,31 +7468,20 @@ namespace Azure.ResourceManager.AppService.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="path"> The path for the workflow file to be generated. </param>
         /// <param name="contents"> The contents for the workflow file to be generated. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="Models.StaticSitesWorkflowPreview"/> instance for mocking. </returns>
-        public static StaticSitesWorkflowPreview StaticSitesWorkflowPreview(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string path = default, string contents = default, string kind = default)
+        public static StaticSitesWorkflowPreview StaticSitesWorkflowPreview(string path = default, string contents = default, string kind = default)
         {
-            return new StaticSitesWorkflowPreview(
-                id,
-                name,
-                resourceType,
-                systemData,
-                path is null && contents is null ? default : new StaticSitesWorkflowPreviewProperties(path, contents, default),
-                kind,
-                default);
+            return new StaticSitesWorkflowPreview(path is null && contents is null ? default : new StaticSitesWorkflowPreviewProperties(path, contents, default), kind, default);
         }
 
         /// <summary> A web app, a mobile app backend, or an API app. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the app. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="identity"> Managed service identity. </param>
@@ -8091,10 +7566,6 @@ namespace Azure.ResourceManager.AppService.Models
         public static WebSiteData WebSiteData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ManagedServiceIdentity identity, ExtendedLocation extendedLocation, string state, IEnumerable<string> hostNames, string repositorySiteName, AppServiceUsageState? usageState, bool? isEnabled, IEnumerable<string> enabledHostNames, WebSiteAvailabilityState? availabilityState, IEnumerable<HostNameSslState> hostNameSslStates, ResourceIdentifier appServicePlanId, bool? isReserved, bool? isXenon, bool? isHyperV, DateTimeOffset? lastModifiedTimeUtc, SiteDnsConfig dnsConfiguration, bool? isVnetRouteAllEnabled, bool? isVnetImagePullEnabled, bool? isVnetContentShareEnabled, bool? isVnetBackupRestoreEnabled, SiteConfigProperties siteConfig, FunctionAppConfig functionAppConfig, AppDaprConfig daprConfig, string workloadProfileName, FunctionAppResourceConfig resourceConfig, IEnumerable<string> trafficManagerHostNames, bool? isScmSiteAlsoStopped, string targetSwapSlot, HostingEnvironmentProfile hostingEnvironmentProfile, bool? isClientAffinityEnabled, bool? isClientCertEnabled, ClientCertMode? clientCertMode, string clientCertExclusionPaths, AppServiceIPMode? ipMode, bool? isEndToEndEncryptionEnabled, bool? isHostNameDisabled, string customDomainVerificationId, string outboundIPAddresses, string possibleOutboundIPAddresses, int? containerSize, int? dailyMemoryTimeQuota, DateTimeOffset? suspendOn, int? maxNumberOfWorkers, CloningInfo cloningInfo, string resourceGroup, bool? isDefaultContainer, string defaultHostName, SlotSwapStatus slotSwapStatus, bool? isHttpsOnly, RedundancyMode? redundancyMode, Guid? inProgressOperationId, string publicNetworkAccess, bool? isStorageAccountRequired, string keyVaultReferenceIdentity, AutoGeneratedDomainNameLabelScope? autoGeneratedDomainNameLabelScope, ResourceIdentifier virtualNetworkSubnetId, string managedEnvironmentId, string sku, string kind)
         {
             return new WebSiteData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 state is null && hostNames is null && repositorySiteName is null && usageState is null && isEnabled is null && enabledHostNames is null && availabilityState is null && hostNameSslStates is null && appServicePlanId is null && isReserved is null && isXenon is null && isHyperV is null && lastModifiedTimeUtc is null && dnsConfiguration is null && siteConfig is null && functionAppConfig is null && daprConfig is null && workloadProfileName is null && resourceConfig is null && trafficManagerHostNames is null && isScmSiteAlsoStopped is null && targetSwapSlot is null && hostingEnvironmentProfile is null && isClientAffinityEnabled is null && isClientCertEnabled is null && clientCertMode is null && clientCertExclusionPaths is null && ipMode is null && isEndToEndEncryptionEnabled is null && isHostNameDisabled is null && customDomainVerificationId is null && outboundIPAddresses is null && possibleOutboundIPAddresses is null && containerSize is null && dailyMemoryTimeQuota is null && suspendOn is null && maxNumberOfWorkers is null && cloningInfo is null && resourceGroup is null && isDefaultContainer is null && defaultHostName is null && slotSwapStatus is null && isHttpsOnly is null && redundancyMode is null && inProgressOperationId is null && publicNetworkAccess is null && isStorageAccountRequired is null && keyVaultReferenceIdentity is null && autoGeneratedDomainNameLabelScope is null && virtualNetworkSubnetId is null && managedEnvironmentId is null && sku is null ? default : new SiteProperties(
@@ -8158,6 +7629,7 @@ namespace Azure.ResourceManager.AppService.Models
                     sku,
                     default,
                     default),
+                name,
                 identity,
                 extendedLocation,
                 kind,
@@ -8165,10 +7637,10 @@ namespace Azure.ResourceManager.AppService.Models
         }
 
         /// <summary> A web app, a mobile app backend, or an API app. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the app. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="identity"> Managed service identity. </param>
@@ -8249,10 +7721,6 @@ namespace Azure.ResourceManager.AppService.Models
         public static WebSiteData WebSiteData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ManagedServiceIdentity identity, ExtendedLocation extendedLocation, string state, IEnumerable<string> hostNames, string repositorySiteName, AppServiceUsageState? usageState, bool? isEnabled, IEnumerable<string> enabledHostNames, WebSiteAvailabilityState? availabilityState, IEnumerable<HostNameSslState> hostNameSslStates, ResourceIdentifier appServicePlanId, bool? isReserved, bool? isXenon, bool? isHyperV, DateTimeOffset? lastModifiedTimeUtc, SiteDnsConfig dnsConfiguration, bool? isVnetRouteAllEnabled, bool? isVnetImagePullEnabled, bool? isVnetContentShareEnabled, bool? isVnetBackupRestoreEnabled, SiteConfigProperties siteConfig, FunctionAppConfig functionAppConfig, AppDaprConfig daprConfig, string workloadProfileName, FunctionAppResourceConfig resourceConfig, IEnumerable<string> trafficManagerHostNames, bool? isScmSiteAlsoStopped, string targetSwapSlot, HostingEnvironmentProfile hostingEnvironmentProfile, bool? isClientAffinityEnabled, bool? isClientCertEnabled, ClientCertMode? clientCertMode, string clientCertExclusionPaths, bool? isHostNameDisabled, string customDomainVerificationId, string outboundIPAddresses, string possibleOutboundIPAddresses, int? containerSize, int? dailyMemoryTimeQuota, DateTimeOffset? suspendOn, int? maxNumberOfWorkers, CloningInfo cloningInfo, string resourceGroup, bool? isDefaultContainer, string defaultHostName, SlotSwapStatus slotSwapStatus, bool? isHttpsOnly, RedundancyMode? redundancyMode, Guid? inProgressOperationId, string publicNetworkAccess, bool? isStorageAccountRequired, string keyVaultReferenceIdentity, ResourceIdentifier virtualNetworkSubnetId, string managedEnvironmentId, string kind)
         {
             return new WebSiteData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 state is null && hostNames is null && repositorySiteName is null && usageState is null && isEnabled is null && enabledHostNames is null && availabilityState is null && hostNameSslStates is null && appServicePlanId is null && isReserved is null && isXenon is null && isHyperV is null && lastModifiedTimeUtc is null && dnsConfiguration is null && siteConfig is null && functionAppConfig is null && daprConfig is null && workloadProfileName is null && resourceConfig is null && trafficManagerHostNames is null && isScmSiteAlsoStopped is null && targetSwapSlot is null && hostingEnvironmentProfile is null && isClientAffinityEnabled is null && isClientCertEnabled is null && clientCertMode is null && clientCertExclusionPaths is null && isHostNameDisabled is null && customDomainVerificationId is null && outboundIPAddresses is null && possibleOutboundIPAddresses is null && containerSize is null && dailyMemoryTimeQuota is null && suspendOn is null && maxNumberOfWorkers is null && cloningInfo is null && resourceGroup is null && isDefaultContainer is null && defaultHostName is null && slotSwapStatus is null && isHttpsOnly is null && redundancyMode is null && inProgressOperationId is null && publicNetworkAccess is null && isStorageAccountRequired is null && keyVaultReferenceIdentity is null && virtualNetworkSubnetId is null && managedEnvironmentId is null ? default : new SiteProperties(
@@ -8316,6 +7784,7 @@ namespace Azure.ResourceManager.AppService.Models
                     default,
                     default,
                     default),
+                name,
                 identity,
                 extendedLocation,
                 kind,
@@ -8323,10 +7792,10 @@ namespace Azure.ResourceManager.AppService.Models
         }
 
         /// <summary> Web app configuration ARM resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="numberOfWorkers"> Number of workers. </param>
         /// <param name="defaultDocuments"> Default documents. </param>
         /// <param name="netFrameworkVersion"> .NET Framework version. </param>
@@ -8421,95 +7890,88 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static SiteConfigData SiteConfigData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, int? numberOfWorkers, IEnumerable<string> defaultDocuments, string netFrameworkVersion, string phpVersion, string pythonVersion, string nodeVersion, string powerShellVersion, string linuxFxVersion, string windowsFxVersion, bool? isRequestTracingEnabled, DateTimeOffset? requestTracingExpirationOn, bool? isRemoteDebuggingEnabled, string remoteDebuggingVersion, bool? isHttpLoggingEnabled, bool? useManagedIdentityCreds, string acrUserManagedIdentityId, int? logsDirectorySizeLimit, bool? isDetailedErrorLoggingEnabled, string publishingUsername, IEnumerable<AppServiceNameValuePair> appSettings, IEnumerable<AppServiceNameValuePair> metadata, IEnumerable<ConnStringInfo> connectionStrings, SiteMachineKey machineKey, IEnumerable<HttpRequestHandlerMapping> handlerMappings, string documentRoot, ScmType? scmType, bool? use32BitWorkerProcess, bool? isWebSocketsEnabled, bool? isAlwaysOn, string javaVersion, string javaContainer, string javaContainerVersion, string appCommandLine, ManagedPipelineMode? managedPipelineMode, IEnumerable<VirtualApplication> virtualApplications, SiteLoadBalancing? loadBalancing, IEnumerable<RampUpRule> experimentsRampUpRules, SiteLimits limits, bool? isAutoHealEnabled, AutoHealRules autoHealRules, string tracingOptions, string vnetName, bool? isVnetRouteAllEnabled, int? vnetPrivatePortsCount, AppServiceCorsSettings cors, WebAppPushSettings push, Uri apiDefinitionUri, string apiManagementConfigId, string autoSwapSlotName, bool? isLocalMySqlEnabled, int? managedServiceIdentityId, int? xManagedServiceIdentityId, string keyVaultReferenceIdentity, IEnumerable<AppServiceIPSecurityRestriction> ipSecurityRestrictions, SiteDefaultAction? ipSecurityRestrictionsDefaultAction, IEnumerable<AppServiceIPSecurityRestriction> scmIPSecurityRestrictions, SiteDefaultAction? scmIPSecurityRestrictionsDefaultAction, bool? allowIPSecurityRestrictionsForScmToUseMain, bool? isHttp20Enabled, int? http20ProxyFlag, AppServiceSupportedTlsVersion? minTlsVersion, AppServiceTlsCipherSuite? minTlsCipherSuite, AppServiceSupportedTlsVersion? scmMinTlsVersion, AppServiceFtpsState? ftpsState, int? preWarmedInstanceCount, int? functionAppScaleLimit, int? elasticWebAppScaleLimit, string healthCheckPath, bool? isFunctionsRuntimeScaleMonitoringEnabled, string websiteTimeZone, int? minimumElasticInstanceCount, IDictionary<string, AppServiceStorageAccessInfo> azureStorageAccounts, string publicNetworkAccess, string kind)
         {
-            return new SiteConfigData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                numberOfWorkers is null && defaultDocuments is null && netFrameworkVersion is null && phpVersion is null && pythonVersion is null && nodeVersion is null && powerShellVersion is null && linuxFxVersion is null && windowsFxVersion is null && isRequestTracingEnabled is null && requestTracingExpirationOn is null && isRemoteDebuggingEnabled is null && remoteDebuggingVersion is null && isHttpLoggingEnabled is null && useManagedIdentityCreds is null && acrUserManagedIdentityId is null && logsDirectorySizeLimit is null && isDetailedErrorLoggingEnabled is null && publishingUsername is null && appSettings is null && metadata is null && connectionStrings is null && machineKey is null && handlerMappings is null && documentRoot is null && scmType is null && use32BitWorkerProcess is null && isWebSocketsEnabled is null && isAlwaysOn is null && javaVersion is null && javaContainer is null && javaContainerVersion is null && appCommandLine is null && managedPipelineMode is null && virtualApplications is null && loadBalancing is null && experimentsRampUpRules is null && limits is null && isAutoHealEnabled is null && autoHealRules is null && tracingOptions is null && vnetName is null && isVnetRouteAllEnabled is null && vnetPrivatePortsCount is null && cors is null && push is null && apiManagementConfigId is null && autoSwapSlotName is null && isLocalMySqlEnabled is null && managedServiceIdentityId is null && xManagedServiceIdentityId is null && keyVaultReferenceIdentity is null && ipSecurityRestrictions is null && ipSecurityRestrictionsDefaultAction is null && scmIPSecurityRestrictions is null && scmIPSecurityRestrictionsDefaultAction is null && allowIPSecurityRestrictionsForScmToUseMain is null && isHttp20Enabled is null && http20ProxyFlag is null && minTlsVersion is null && minTlsCipherSuite is null && scmMinTlsVersion is null && ftpsState is null && preWarmedInstanceCount is null && functionAppScaleLimit is null && elasticWebAppScaleLimit is null && healthCheckPath is null && isFunctionsRuntimeScaleMonitoringEnabled is null && websiteTimeZone is null && minimumElasticInstanceCount is null && azureStorageAccounts is null && publicNetworkAccess is null ? default : new SiteConfigProperties(
-                    numberOfWorkers,
-                    (defaultDocuments ?? new ChangeTrackingList<string>()).ToList(),
-                    netFrameworkVersion,
-                    phpVersion,
-                    pythonVersion,
-                    nodeVersion,
-                    powerShellVersion,
-                    linuxFxVersion,
-                    windowsFxVersion,
-                    isRequestTracingEnabled,
-                    requestTracingExpirationOn,
-                    isRemoteDebuggingEnabled,
-                    remoteDebuggingVersion,
-                    isHttpLoggingEnabled,
-                    useManagedIdentityCreds,
-                    acrUserManagedIdentityId,
-                    logsDirectorySizeLimit,
-                    isDetailedErrorLoggingEnabled,
-                    publishingUsername,
-                    (appSettings ?? new ChangeTrackingList<AppServiceNameValuePair>()).ToList(),
-                    (metadata ?? new ChangeTrackingList<AppServiceNameValuePair>()).ToList(),
-                    (connectionStrings ?? new ChangeTrackingList<ConnStringInfo>()).ToList(),
-                    machineKey,
-                    (handlerMappings ?? new ChangeTrackingList<HttpRequestHandlerMapping>()).ToList(),
-                    documentRoot,
-                    scmType,
-                    use32BitWorkerProcess,
-                    isWebSocketsEnabled,
-                    isAlwaysOn,
-                    javaVersion,
-                    javaContainer,
-                    javaContainerVersion,
-                    appCommandLine,
-                    managedPipelineMode,
-                    (virtualApplications ?? new ChangeTrackingList<VirtualApplication>()).ToList(),
-                    loadBalancing,
-                    experimentsRampUpRules is null ? default : new RoutingRuleExperiments((experimentsRampUpRules ?? new ChangeTrackingList<RampUpRule>()).ToList(), default),
-                    limits,
-                    isAutoHealEnabled,
-                    autoHealRules,
-                    tracingOptions,
-                    vnetName,
-                    isVnetRouteAllEnabled,
-                    vnetPrivatePortsCount,
-                    cors,
-                    push,
-                    default,
-                    apiManagementConfigId is null ? default : new ApiManagementConfig(apiManagementConfigId, default),
-                    autoSwapSlotName,
-                    isLocalMySqlEnabled,
-                    managedServiceIdentityId,
-                    xManagedServiceIdentityId,
-                    keyVaultReferenceIdentity,
-                    (ipSecurityRestrictions ?? new ChangeTrackingList<AppServiceIPSecurityRestriction>()).ToList(),
-                    ipSecurityRestrictionsDefaultAction,
-                    (scmIPSecurityRestrictions ?? new ChangeTrackingList<AppServiceIPSecurityRestriction>()).ToList(),
-                    scmIPSecurityRestrictionsDefaultAction,
-                    allowIPSecurityRestrictionsForScmToUseMain,
-                    isHttp20Enabled,
-                    http20ProxyFlag,
-                    minTlsVersion,
-                    minTlsCipherSuite,
-                    scmMinTlsVersion,
-                    ftpsState,
-                    preWarmedInstanceCount,
-                    functionAppScaleLimit,
-                    elasticWebAppScaleLimit,
-                    healthCheckPath,
-                    isFunctionsRuntimeScaleMonitoringEnabled,
-                    websiteTimeZone,
-                    minimumElasticInstanceCount,
-                    azureStorageAccounts ?? new ChangeTrackingDictionary<string, AppServiceStorageAccessInfo>(),
-                    publicNetworkAccess,
-                    default),
-                kind,
-                default);
+            return new SiteConfigData(numberOfWorkers is null && defaultDocuments is null && netFrameworkVersion is null && phpVersion is null && pythonVersion is null && nodeVersion is null && powerShellVersion is null && linuxFxVersion is null && windowsFxVersion is null && isRequestTracingEnabled is null && requestTracingExpirationOn is null && isRemoteDebuggingEnabled is null && remoteDebuggingVersion is null && isHttpLoggingEnabled is null && useManagedIdentityCreds is null && acrUserManagedIdentityId is null && logsDirectorySizeLimit is null && isDetailedErrorLoggingEnabled is null && publishingUsername is null && appSettings is null && metadata is null && connectionStrings is null && machineKey is null && handlerMappings is null && documentRoot is null && scmType is null && use32BitWorkerProcess is null && isWebSocketsEnabled is null && isAlwaysOn is null && javaVersion is null && javaContainer is null && javaContainerVersion is null && appCommandLine is null && managedPipelineMode is null && virtualApplications is null && loadBalancing is null && experimentsRampUpRules is null && limits is null && isAutoHealEnabled is null && autoHealRules is null && tracingOptions is null && vnetName is null && isVnetRouteAllEnabled is null && vnetPrivatePortsCount is null && cors is null && push is null && apiManagementConfigId is null && autoSwapSlotName is null && isLocalMySqlEnabled is null && managedServiceIdentityId is null && xManagedServiceIdentityId is null && keyVaultReferenceIdentity is null && ipSecurityRestrictions is null && ipSecurityRestrictionsDefaultAction is null && scmIPSecurityRestrictions is null && scmIPSecurityRestrictionsDefaultAction is null && allowIPSecurityRestrictionsForScmToUseMain is null && isHttp20Enabled is null && http20ProxyFlag is null && minTlsVersion is null && minTlsCipherSuite is null && scmMinTlsVersion is null && ftpsState is null && preWarmedInstanceCount is null && functionAppScaleLimit is null && elasticWebAppScaleLimit is null && healthCheckPath is null && isFunctionsRuntimeScaleMonitoringEnabled is null && websiteTimeZone is null && minimumElasticInstanceCount is null && azureStorageAccounts is null && publicNetworkAccess is null ? default : new SiteConfigProperties(
+                numberOfWorkers,
+                (defaultDocuments ?? new ChangeTrackingList<string>()).ToList(),
+                netFrameworkVersion,
+                phpVersion,
+                pythonVersion,
+                nodeVersion,
+                powerShellVersion,
+                linuxFxVersion,
+                windowsFxVersion,
+                isRequestTracingEnabled,
+                requestTracingExpirationOn,
+                isRemoteDebuggingEnabled,
+                remoteDebuggingVersion,
+                isHttpLoggingEnabled,
+                useManagedIdentityCreds,
+                acrUserManagedIdentityId,
+                logsDirectorySizeLimit,
+                isDetailedErrorLoggingEnabled,
+                publishingUsername,
+                (appSettings ?? new ChangeTrackingList<AppServiceNameValuePair>()).ToList(),
+                (metadata ?? new ChangeTrackingList<AppServiceNameValuePair>()).ToList(),
+                (connectionStrings ?? new ChangeTrackingList<ConnStringInfo>()).ToList(),
+                machineKey,
+                (handlerMappings ?? new ChangeTrackingList<HttpRequestHandlerMapping>()).ToList(),
+                documentRoot,
+                scmType,
+                use32BitWorkerProcess,
+                isWebSocketsEnabled,
+                isAlwaysOn,
+                javaVersion,
+                javaContainer,
+                javaContainerVersion,
+                appCommandLine,
+                managedPipelineMode,
+                (virtualApplications ?? new ChangeTrackingList<VirtualApplication>()).ToList(),
+                loadBalancing,
+                experimentsRampUpRules is null ? default : new RoutingRuleExperiments((experimentsRampUpRules ?? new ChangeTrackingList<RampUpRule>()).ToList(), default),
+                limits,
+                isAutoHealEnabled,
+                autoHealRules,
+                tracingOptions,
+                vnetName,
+                isVnetRouteAllEnabled,
+                vnetPrivatePortsCount,
+                cors,
+                push,
+                default,
+                apiManagementConfigId is null ? default : new ApiManagementConfig(apiManagementConfigId, default),
+                autoSwapSlotName,
+                isLocalMySqlEnabled,
+                managedServiceIdentityId,
+                xManagedServiceIdentityId,
+                keyVaultReferenceIdentity,
+                (ipSecurityRestrictions ?? new ChangeTrackingList<AppServiceIPSecurityRestriction>()).ToList(),
+                ipSecurityRestrictionsDefaultAction,
+                (scmIPSecurityRestrictions ?? new ChangeTrackingList<AppServiceIPSecurityRestriction>()).ToList(),
+                scmIPSecurityRestrictionsDefaultAction,
+                allowIPSecurityRestrictionsForScmToUseMain,
+                isHttp20Enabled,
+                http20ProxyFlag,
+                minTlsVersion,
+                minTlsCipherSuite,
+                scmMinTlsVersion,
+                ftpsState,
+                preWarmedInstanceCount,
+                functionAppScaleLimit,
+                elasticWebAppScaleLimit,
+                healthCheckPath,
+                isFunctionsRuntimeScaleMonitoringEnabled,
+                websiteTimeZone,
+                minimumElasticInstanceCount,
+                azureStorageAccounts ?? new ChangeTrackingDictionary<string, AppServiceStorageAccessInfo>(),
+                publicNetworkAccess,
+                default), name, kind, default);
         }
 
         /// <summary> Web app configuration ARM resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="numberOfWorkers"> Number of workers. </param>
         /// <param name="defaultDocuments"> Default documents. </param>
         /// <param name="netFrameworkVersion"> .NET Framework version. </param>
@@ -8603,88 +8065,81 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static SiteConfigData SiteConfigData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, int? numberOfWorkers, IEnumerable<string> defaultDocuments, string netFrameworkVersion, string phpVersion, string pythonVersion, string nodeVersion, string powerShellVersion, string linuxFxVersion, string windowsFxVersion, bool? isRequestTracingEnabled, DateTimeOffset? requestTracingExpirationOn, bool? isRemoteDebuggingEnabled, string remoteDebuggingVersion, bool? isHttpLoggingEnabled, bool? useManagedIdentityCreds, string acrUserManagedIdentityId, int? logsDirectorySizeLimit, bool? isDetailedErrorLoggingEnabled, string publishingUsername, IEnumerable<AppServiceNameValuePair> appSettings, IEnumerable<AppServiceNameValuePair> metadata, IEnumerable<ConnStringInfo> connectionStrings, SiteMachineKey machineKey, IEnumerable<HttpRequestHandlerMapping> handlerMappings, string documentRoot, ScmType? scmType, bool? use32BitWorkerProcess, bool? isWebSocketsEnabled, bool? isAlwaysOn, string javaVersion, string javaContainer, string javaContainerVersion, string appCommandLine, ManagedPipelineMode? managedPipelineMode, IEnumerable<VirtualApplication> virtualApplications, SiteLoadBalancing? loadBalancing, IEnumerable<RampUpRule> experimentsRampUpRules, SiteLimits limits, bool? isAutoHealEnabled, AutoHealRules autoHealRules, string tracingOptions, string vnetName, bool? isVnetRouteAllEnabled, int? vnetPrivatePortsCount, AppServiceCorsSettings cors, WebAppPushSettings push, Uri apiDefinitionUri, string apiManagementConfigId, string autoSwapSlotName, bool? isLocalMySqlEnabled, int? managedServiceIdentityId, int? xManagedServiceIdentityId, string keyVaultReferenceIdentity, IEnumerable<AppServiceIPSecurityRestriction> ipSecurityRestrictions, SiteDefaultAction? ipSecurityRestrictionsDefaultAction, IEnumerable<AppServiceIPSecurityRestriction> scmIPSecurityRestrictions, SiteDefaultAction? scmIPSecurityRestrictionsDefaultAction, bool? allowIPSecurityRestrictionsForScmToUseMain, bool? isHttp20Enabled, AppServiceSupportedTlsVersion? minTlsVersion, AppServiceTlsCipherSuite? minTlsCipherSuite, AppServiceSupportedTlsVersion? scmMinTlsVersion, AppServiceFtpsState? ftpsState, int? preWarmedInstanceCount, int? functionAppScaleLimit, int? elasticWebAppScaleLimit, string healthCheckPath, bool? isFunctionsRuntimeScaleMonitoringEnabled, string websiteTimeZone, int? minimumElasticInstanceCount, IDictionary<string, AppServiceStorageAccessInfo> azureStorageAccounts, string publicNetworkAccess, string kind)
         {
-            return new SiteConfigData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                numberOfWorkers is null && defaultDocuments is null && netFrameworkVersion is null && phpVersion is null && pythonVersion is null && nodeVersion is null && powerShellVersion is null && linuxFxVersion is null && windowsFxVersion is null && isRequestTracingEnabled is null && requestTracingExpirationOn is null && isRemoteDebuggingEnabled is null && remoteDebuggingVersion is null && isHttpLoggingEnabled is null && useManagedIdentityCreds is null && acrUserManagedIdentityId is null && logsDirectorySizeLimit is null && isDetailedErrorLoggingEnabled is null && publishingUsername is null && appSettings is null && metadata is null && connectionStrings is null && machineKey is null && handlerMappings is null && documentRoot is null && scmType is null && use32BitWorkerProcess is null && isWebSocketsEnabled is null && isAlwaysOn is null && javaVersion is null && javaContainer is null && javaContainerVersion is null && appCommandLine is null && managedPipelineMode is null && virtualApplications is null && loadBalancing is null && experimentsRampUpRules is null && limits is null && isAutoHealEnabled is null && autoHealRules is null && tracingOptions is null && vnetName is null && isVnetRouteAllEnabled is null && vnetPrivatePortsCount is null && cors is null && push is null && apiManagementConfigId is null && autoSwapSlotName is null && isLocalMySqlEnabled is null && managedServiceIdentityId is null && xManagedServiceIdentityId is null && keyVaultReferenceIdentity is null && ipSecurityRestrictions is null && ipSecurityRestrictionsDefaultAction is null && scmIPSecurityRestrictions is null && scmIPSecurityRestrictionsDefaultAction is null && allowIPSecurityRestrictionsForScmToUseMain is null && isHttp20Enabled is null && minTlsVersion is null && minTlsCipherSuite is null && scmMinTlsVersion is null && ftpsState is null && preWarmedInstanceCount is null && functionAppScaleLimit is null && elasticWebAppScaleLimit is null && healthCheckPath is null && isFunctionsRuntimeScaleMonitoringEnabled is null && websiteTimeZone is null && minimumElasticInstanceCount is null && azureStorageAccounts is null && publicNetworkAccess is null ? default : new SiteConfigProperties(
-                    numberOfWorkers,
-                    (defaultDocuments ?? new ChangeTrackingList<string>()).ToList(),
-                    netFrameworkVersion,
-                    phpVersion,
-                    pythonVersion,
-                    nodeVersion,
-                    powerShellVersion,
-                    linuxFxVersion,
-                    windowsFxVersion,
-                    isRequestTracingEnabled,
-                    requestTracingExpirationOn,
-                    isRemoteDebuggingEnabled,
-                    remoteDebuggingVersion,
-                    isHttpLoggingEnabled,
-                    useManagedIdentityCreds,
-                    acrUserManagedIdentityId,
-                    logsDirectorySizeLimit,
-                    isDetailedErrorLoggingEnabled,
-                    publishingUsername,
-                    (appSettings ?? new ChangeTrackingList<AppServiceNameValuePair>()).ToList(),
-                    (metadata ?? new ChangeTrackingList<AppServiceNameValuePair>()).ToList(),
-                    (connectionStrings ?? new ChangeTrackingList<ConnStringInfo>()).ToList(),
-                    machineKey,
-                    (handlerMappings ?? new ChangeTrackingList<HttpRequestHandlerMapping>()).ToList(),
-                    documentRoot,
-                    scmType,
-                    use32BitWorkerProcess,
-                    isWebSocketsEnabled,
-                    isAlwaysOn,
-                    javaVersion,
-                    javaContainer,
-                    javaContainerVersion,
-                    appCommandLine,
-                    managedPipelineMode,
-                    (virtualApplications ?? new ChangeTrackingList<VirtualApplication>()).ToList(),
-                    loadBalancing,
-                    experimentsRampUpRules is null ? default : new RoutingRuleExperiments((experimentsRampUpRules ?? new ChangeTrackingList<RampUpRule>()).ToList(), default),
-                    limits,
-                    isAutoHealEnabled,
-                    autoHealRules,
-                    tracingOptions,
-                    vnetName,
-                    isVnetRouteAllEnabled,
-                    vnetPrivatePortsCount,
-                    cors,
-                    push,
-                    default,
-                    apiManagementConfigId is null ? default : new ApiManagementConfig(apiManagementConfigId, default),
-                    autoSwapSlotName,
-                    isLocalMySqlEnabled,
-                    managedServiceIdentityId,
-                    xManagedServiceIdentityId,
-                    keyVaultReferenceIdentity,
-                    (ipSecurityRestrictions ?? new ChangeTrackingList<AppServiceIPSecurityRestriction>()).ToList(),
-                    ipSecurityRestrictionsDefaultAction,
-                    (scmIPSecurityRestrictions ?? new ChangeTrackingList<AppServiceIPSecurityRestriction>()).ToList(),
-                    scmIPSecurityRestrictionsDefaultAction,
-                    allowIPSecurityRestrictionsForScmToUseMain,
-                    isHttp20Enabled,
-                    default,
-                    minTlsVersion,
-                    minTlsCipherSuite,
-                    scmMinTlsVersion,
-                    ftpsState,
-                    preWarmedInstanceCount,
-                    functionAppScaleLimit,
-                    elasticWebAppScaleLimit,
-                    healthCheckPath,
-                    isFunctionsRuntimeScaleMonitoringEnabled,
-                    websiteTimeZone,
-                    minimumElasticInstanceCount,
-                    azureStorageAccounts ?? new ChangeTrackingDictionary<string, AppServiceStorageAccessInfo>(),
-                    publicNetworkAccess,
-                    default),
-                kind,
-                default);
+            return new SiteConfigData(numberOfWorkers is null && defaultDocuments is null && netFrameworkVersion is null && phpVersion is null && pythonVersion is null && nodeVersion is null && powerShellVersion is null && linuxFxVersion is null && windowsFxVersion is null && isRequestTracingEnabled is null && requestTracingExpirationOn is null && isRemoteDebuggingEnabled is null && remoteDebuggingVersion is null && isHttpLoggingEnabled is null && useManagedIdentityCreds is null && acrUserManagedIdentityId is null && logsDirectorySizeLimit is null && isDetailedErrorLoggingEnabled is null && publishingUsername is null && appSettings is null && metadata is null && connectionStrings is null && machineKey is null && handlerMappings is null && documentRoot is null && scmType is null && use32BitWorkerProcess is null && isWebSocketsEnabled is null && isAlwaysOn is null && javaVersion is null && javaContainer is null && javaContainerVersion is null && appCommandLine is null && managedPipelineMode is null && virtualApplications is null && loadBalancing is null && experimentsRampUpRules is null && limits is null && isAutoHealEnabled is null && autoHealRules is null && tracingOptions is null && vnetName is null && isVnetRouteAllEnabled is null && vnetPrivatePortsCount is null && cors is null && push is null && apiManagementConfigId is null && autoSwapSlotName is null && isLocalMySqlEnabled is null && managedServiceIdentityId is null && xManagedServiceIdentityId is null && keyVaultReferenceIdentity is null && ipSecurityRestrictions is null && ipSecurityRestrictionsDefaultAction is null && scmIPSecurityRestrictions is null && scmIPSecurityRestrictionsDefaultAction is null && allowIPSecurityRestrictionsForScmToUseMain is null && isHttp20Enabled is null && minTlsVersion is null && minTlsCipherSuite is null && scmMinTlsVersion is null && ftpsState is null && preWarmedInstanceCount is null && functionAppScaleLimit is null && elasticWebAppScaleLimit is null && healthCheckPath is null && isFunctionsRuntimeScaleMonitoringEnabled is null && websiteTimeZone is null && minimumElasticInstanceCount is null && azureStorageAccounts is null && publicNetworkAccess is null ? default : new SiteConfigProperties(
+                numberOfWorkers,
+                (defaultDocuments ?? new ChangeTrackingList<string>()).ToList(),
+                netFrameworkVersion,
+                phpVersion,
+                pythonVersion,
+                nodeVersion,
+                powerShellVersion,
+                linuxFxVersion,
+                windowsFxVersion,
+                isRequestTracingEnabled,
+                requestTracingExpirationOn,
+                isRemoteDebuggingEnabled,
+                remoteDebuggingVersion,
+                isHttpLoggingEnabled,
+                useManagedIdentityCreds,
+                acrUserManagedIdentityId,
+                logsDirectorySizeLimit,
+                isDetailedErrorLoggingEnabled,
+                publishingUsername,
+                (appSettings ?? new ChangeTrackingList<AppServiceNameValuePair>()).ToList(),
+                (metadata ?? new ChangeTrackingList<AppServiceNameValuePair>()).ToList(),
+                (connectionStrings ?? new ChangeTrackingList<ConnStringInfo>()).ToList(),
+                machineKey,
+                (handlerMappings ?? new ChangeTrackingList<HttpRequestHandlerMapping>()).ToList(),
+                documentRoot,
+                scmType,
+                use32BitWorkerProcess,
+                isWebSocketsEnabled,
+                isAlwaysOn,
+                javaVersion,
+                javaContainer,
+                javaContainerVersion,
+                appCommandLine,
+                managedPipelineMode,
+                (virtualApplications ?? new ChangeTrackingList<VirtualApplication>()).ToList(),
+                loadBalancing,
+                experimentsRampUpRules is null ? default : new RoutingRuleExperiments((experimentsRampUpRules ?? new ChangeTrackingList<RampUpRule>()).ToList(), default),
+                limits,
+                isAutoHealEnabled,
+                autoHealRules,
+                tracingOptions,
+                vnetName,
+                isVnetRouteAllEnabled,
+                vnetPrivatePortsCount,
+                cors,
+                push,
+                default,
+                apiManagementConfigId is null ? default : new ApiManagementConfig(apiManagementConfigId, default),
+                autoSwapSlotName,
+                isLocalMySqlEnabled,
+                managedServiceIdentityId,
+                xManagedServiceIdentityId,
+                keyVaultReferenceIdentity,
+                (ipSecurityRestrictions ?? new ChangeTrackingList<AppServiceIPSecurityRestriction>()).ToList(),
+                ipSecurityRestrictionsDefaultAction,
+                (scmIPSecurityRestrictions ?? new ChangeTrackingList<AppServiceIPSecurityRestriction>()).ToList(),
+                scmIPSecurityRestrictionsDefaultAction,
+                allowIPSecurityRestrictionsForScmToUseMain,
+                isHttp20Enabled,
+                default,
+                minTlsVersion,
+                minTlsCipherSuite,
+                scmMinTlsVersion,
+                ftpsState,
+                preWarmedInstanceCount,
+                functionAppScaleLimit,
+                elasticWebAppScaleLimit,
+                healthCheckPath,
+                isFunctionsRuntimeScaleMonitoringEnabled,
+                websiteTimeZone,
+                minimumElasticInstanceCount,
+                azureStorageAccounts ?? new ChangeTrackingDictionary<string, AppServiceStorageAccessInfo>(),
+                publicNetworkAccess,
+                default), name, kind, default);
         }
 
         /// <summary> Configuration of an App Service app. </summary>
@@ -9029,10 +8484,10 @@ namespace Azure.ResourceManager.AppService.Models
         }
 
         /// <summary> Container of a site. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Site Container Name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="image"> Image Name. </param>
         /// <param name="targetPort"> Target Port. </param>
         /// <param name="isMain"> &lt;code&gt;true&lt;/code&gt; if the container is the main site container; &lt;code&gt;false&lt;/code&gt; otherwise. </param>
@@ -9050,35 +8505,28 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static SiteContainerData SiteContainerData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string image, string targetPort, bool? isMain, string startUpCommand, SiteContainerAuthType? authType, string userName, string passwordSecret, string userManagedIdentityClientId, DateTimeOffset? createdOn, DateTimeOffset? lastModifiedOn, IEnumerable<SiteContainerVolumeMount> volumeMounts, IEnumerable<WebAppEnvironmentVariable> environmentVariables, string kind)
         {
-            return new SiteContainerData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                image is null && targetPort is null && isMain is null && startUpCommand is null && authType is null && userName is null && passwordSecret is null && userManagedIdentityClientId is null && createdOn is null && lastModifiedOn is null && volumeMounts is null && environmentVariables is null ? default : new SiteContainerProperties(
-                    image,
-                    targetPort,
-                    isMain.GetValueOrDefault(),
-                    startUpCommand,
-                    authType,
-                    userName,
-                    passwordSecret,
-                    userManagedIdentityClientId,
-                    createdOn,
-                    lastModifiedOn,
-                    (volumeMounts ?? new ChangeTrackingList<SiteContainerVolumeMount>()).ToList(),
-                    default,
-                    (environmentVariables ?? new ChangeTrackingList<WebAppEnvironmentVariable>()).ToList(),
-                    default),
-                kind,
-                default);
+            return new SiteContainerData(image is null && targetPort is null && isMain is null && startUpCommand is null && authType is null && userName is null && passwordSecret is null && userManagedIdentityClientId is null && createdOn is null && lastModifiedOn is null && volumeMounts is null && environmentVariables is null ? default : new SiteContainerProperties(
+                image,
+                targetPort,
+                isMain.GetValueOrDefault(),
+                startUpCommand,
+                authType,
+                userName,
+                passwordSecret,
+                userManagedIdentityClientId,
+                createdOn,
+                lastModifiedOn,
+                (volumeMounts ?? new ChangeTrackingList<SiteContainerVolumeMount>()).ToList(),
+                default,
+                (environmentVariables ?? new ChangeTrackingList<WebAppEnvironmentVariable>()).ToList(),
+                default), name, kind, default);
         }
 
         /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="state"></param>
         /// <param name="statusUri"> Link to the GetStatusApi in Kudu. </param>
         /// <param name="detectorUri"> Link to the Diagnose and Solve Portal. </param>
@@ -9090,29 +8538,22 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static WebSiteInstanceStatusData WebSiteInstanceStatusData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SiteRuntimeState? state, Uri statusUri, Uri detectorUri, Uri consoleUri, string healthCheckUrlString, IDictionary<string, ContainerInfo> containers, string kind)
         {
-            return new WebSiteInstanceStatusData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                state is null && statusUri is null && detectorUri is null && consoleUri is null && healthCheckUrlString is null && containers is null ? default : new WebSiteInstanceStatusProperties(
-                    state,
-                    statusUri,
-                    detectorUri,
-                    consoleUri,
-                    healthCheckUrlString,
-                    containers ?? new ChangeTrackingDictionary<string, ContainerInfo>(),
-                    default,
-                    default),
-                kind,
-                default);
+            return new WebSiteInstanceStatusData(state is null && statusUri is null && detectorUri is null && consoleUri is null && healthCheckUrlString is null && containers is null ? default : new WebSiteInstanceStatusProperties(
+                state,
+                statusUri,
+                detectorUri,
+                consoleUri,
+                healthCheckUrlString,
+                containers ?? new ChangeTrackingDictionary<string, ContainerInfo>(),
+                default,
+                default), name, kind, default);
         }
 
         /// <summary> SSL certificate for an app. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the certificate. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="password"> Certificate password. </param>
@@ -9142,10 +8583,6 @@ namespace Azure.ResourceManager.AppService.Models
         public static AppCertificateData AppCertificateData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, string password, string friendlyName, string subjectName, IEnumerable<string> hostNames, byte[] pfxBlob, string siteName, string selfLink, string issuer, DateTimeOffset? issueOn, DateTimeOffset? expireOn, string thumbprintString, bool? isValid, byte[] cerBlob, string publicKeyHash, HostingEnvironmentProfile hostingEnvironmentProfile, ResourceIdentifier keyVaultId, string keyVaultSecretName, KeyVaultSecretStatus? keyVaultSecretStatus, ResourceIdentifier serverFarmId, string canonicalName, string domainValidationMethod, string kind)
         {
             return new AppCertificateData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 password is null && friendlyName is null && subjectName is null && hostNames is null && siteName is null && selfLink is null && issuer is null && issueOn is null && thumbprintString is null && isValid is null && publicKeyHash is null && hostingEnvironmentProfile is null && keyVaultId is null && keyVaultSecretName is null && keyVaultSecretStatus is null && serverFarmId is null && canonicalName is null && domainValidationMethod is null ? default : new CertificateProperties(
@@ -9171,15 +8608,44 @@ namespace Azure.ResourceManager.AppService.Models
                     canonicalName,
                     domainValidationMethod,
                     default),
+                name,
                 kind,
                 default);
         }
 
+        /// <summary> Virtual Network information ARM resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the Virtual Network. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="vnetResourceId"> The Virtual Network's resource ID. </param>
+        /// <param name="certThumbprintString"> The client certificate thumbprint. </param>
+        /// <param name="certBlob"> A certificate file (.cer) blob containing the public key of the private key used to authenticate a \nPoint-To-Site VPN connection. </param>
+        /// <param name="routes"> The routes that this Virtual Network connection uses. </param>
+        /// <param name="isResyncRequired"> &lt;code&gt;true&lt;/code&gt; if a resync is required; otherwise, &lt;code&gt;false&lt;/code&gt;. </param>
+        /// <param name="dnsServers"> DNS servers to be used by this Virtual Network. This should be a comma-separated list of IP addresses. </param>
+        /// <param name="isSwift"> Flag that is used to denote if this is VNET injection. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="AppService.AppServiceVirtualNetworkData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AppServiceVirtualNetworkData AppServiceVirtualNetworkData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ResourceIdentifier vnetResourceId, string certThumbprintString, string certBlob, IEnumerable<AppServiceVirtualNetworkRoute> routes, bool? isResyncRequired, string dnsServers, bool? isSwift, string kind)
+        {
+            return new AppServiceVirtualNetworkData(vnetResourceId is null && certThumbprintString is null && certBlob is null && routes is null && isResyncRequired is null && dnsServers is null && isSwift is null ? default : new AppServiceVirtualNetworkProperties(
+                vnetResourceId,
+                certThumbprintString,
+                certBlob,
+                (routes ?? new ChangeTrackingList<AppServiceVirtualNetworkRoute>()).ToList(),
+                isResyncRequired,
+                dnsServers,
+                isSwift,
+                default), name, kind, default);
+        }
+
         /// <summary> Worker pool of an App Service Environment ARM resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="sku"> Description of a SKU for a scalable resource. </param>
         /// <param name="workerSizeId"> Worker size ID for referencing this worker pool. </param>
         /// <param name="computeMode"> Shared or dedicated app hosting. </param>
@@ -9191,28 +8657,241 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static AppServiceWorkerPoolData AppServiceWorkerPoolData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AppServiceSkuDescription sku, int? workerSizeId, ComputeModeOption? computeMode, string workerSize, int? workerCount, IEnumerable<string> instanceNames, string kind)
         {
-            return new AppServiceWorkerPoolData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                workerSizeId is null && computeMode is null && workerSize is null && workerCount is null && instanceNames is null ? default : new WorkerPool(
-                    workerSizeId,
-                    computeMode,
-                    workerSize,
-                    workerCount,
-                    (instanceNames ?? new ChangeTrackingList<string>()).ToList(),
-                    default),
-                sku,
-                kind,
-                default);
+            return new AppServiceWorkerPoolData(workerSizeId is null && computeMode is null && workerSize is null && workerCount is null && instanceNames is null ? default : new WorkerPool(
+                workerSizeId,
+                computeMode,
+                workerSize,
+                workerCount,
+                (instanceNames ?? new ChangeTrackingList<string>()).ToList(),
+                default), name, sku, kind, default);
+        }
+
+        /// <summary> Virtual Network route contract used to pass routing information for a Virtual Network. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the Virtual Network route. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="startAddress"> The starting address for this route. This may also include a CIDR notation, in which case the end address must not be specified. </param>
+        /// <param name="endAddress"> The ending address for this route. If the start address is specified in CIDR notation, this must be omitted. </param>
+        /// <param name="routeType">
+        /// The type of route this is:
+        /// DEFAULT - By default, every app has routes to the local address ranges specified by RFC1918
+        /// INHERITED - Routes inherited from the real Virtual Network routes
+        /// STATIC - Static route set on the app only
+        /// These values will be used for syncing an app's routes with those from a Virtual Network.
+        /// </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="Models.AppServiceVirtualNetworkRoute"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AppServiceVirtualNetworkRoute AppServiceVirtualNetworkRoute(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string startAddress, string endAddress, AppServiceVirtualNetworkRouteType? routeType, string kind)
+        {
+            return new AppServiceVirtualNetworkRoute(startAddress is null && endAddress is null && routeType is null ? default : new VnetRouteProperties(startAddress, endAddress, routeType, default), name, kind, default);
+        }
+
+        /// <summary> A deleted app. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The numeric ID of the deleted app, e.g. 12345. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="deletedSiteId"> Numeric id for the deleted site. </param>
+        /// <param name="deletedTimestamp"> Time in UTC when the app was deleted. </param>
+        /// <param name="subscription"> Subscription containing the deleted site. </param>
+        /// <param name="resourceGroup"> ResourceGroup that contained the deleted site. </param>
+        /// <param name="deletedSiteName"> Name of the deleted site. </param>
+        /// <param name="slot"> Slot of the deleted site. </param>
+        /// <param name="kindPropertiesKind"> Kind of site that was deleted. </param>
+        /// <param name="geoRegionName"> Geo Region of the deleted site. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="AppService.DeletedSiteData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DeletedSiteData DeletedSiteData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, int? deletedSiteId, string deletedTimestamp, string subscription, string resourceGroup, string deletedSiteName, string slot, string kindPropertiesKind, string geoRegionName, string kind)
+        {
+            return new DeletedSiteData(deletedSiteId is null && deletedTimestamp is null && subscription is null && resourceGroup is null && deletedSiteName is null && slot is null && kindPropertiesKind is null && geoRegionName is null ? default : new DeletedSiteProperties(
+                deletedSiteId,
+                deletedTimestamp,
+                subscription,
+                resourceGroup,
+                deletedSiteName,
+                slot,
+                kindPropertiesKind,
+                geoRegionName,
+                default), name, kind, default);
+        }
+
+        /// <summary> ARM resource for a detector definition. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Detector Name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="displayName"> Display name of the detector. </param>
+        /// <param name="description"> Description of the detector. </param>
+        /// <param name="rank"> Detector Rank. </param>
+        /// <param name="isEnabled"> Flag representing whether detector is enabled or not. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="AppService.DetectorDefinitionResourceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DetectorDefinitionResourceData DetectorDefinitionResourceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string displayName, string description, double? rank, bool? isEnabled, string kind)
+        {
+            return new DetectorDefinitionResourceData(displayName is null && description is null && rank is null && isEnabled is null ? default : new DetectorDefinition(displayName, description, rank, isEnabled, default), name, kind, default);
+        }
+
+        /// <summary> Description of site key vault references. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> App Setting key name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="reference"></param>
+        /// <param name="status"></param>
+        /// <param name="vaultName"></param>
+        /// <param name="secretName"></param>
+        /// <param name="secretVersion"></param>
+        /// <param name="identity"> Managed service identity. </param>
+        /// <param name="details"></param>
+        /// <param name="source"></param>
+        /// <param name="activeVersion"></param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="AppService.ApiKeyVaultReferenceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ApiKeyVaultReferenceData ApiKeyVaultReferenceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string reference, ResolveStatus? status, string vaultName, string secretName, string secretVersion, ManagedServiceIdentity identity, string details, ConfigReferenceSource? source, string activeVersion, string kind)
+        {
+            return new ApiKeyVaultReferenceData(reference is null && status is null && vaultName is null && secretName is null && secretVersion is null && identity is null && details is null && source is null && activeVersion is null ? default : new ApiKeyVaultReferenceProperties(
+                reference,
+                status,
+                vaultName,
+                secretName,
+                secretVersion,
+                identity,
+                details,
+                source,
+                activeVersion,
+                default), name, kind, default);
+        }
+
+        /// <summary> Function information. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Function name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="functionAppId"> Function App ID. </param>
+        /// <param name="scriptRootPathHref"> Script root path URI. </param>
+        /// <param name="scriptHref"> Script URI. </param>
+        /// <param name="configHref"> Config URI. </param>
+        /// <param name="testDataHref"> Test data URI. </param>
+        /// <param name="secretsFileHref"> Secrets file URI. </param>
+        /// <param name="href"> Function URI. </param>
+        /// <param name="config"> Config information. </param>
+        /// <param name="files"> File list. </param>
+        /// <param name="testData"> Test data used when testing via the Azure Portal. </param>
+        /// <param name="invokeUrlTemplate"> The invocation URL. </param>
+        /// <param name="language"> The function language. </param>
+        /// <param name="isDisabled"> Gets or sets a value indicating whether the function is disabled. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="AppService.FunctionEnvelopeData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static FunctionEnvelopeData FunctionEnvelopeData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string functionAppId, string scriptRootPathHref, string scriptHref, string configHref, string testDataHref, string secretsFileHref, string href, BinaryData config, IDictionary<string, string> files, string testData, string invokeUrlTemplate, string language, bool? isDisabled, string kind)
+        {
+            return new FunctionEnvelopeData(functionAppId is null && scriptRootPathHref is null && scriptHref is null && configHref is null && testDataHref is null && secretsFileHref is null && href is null && config is null && files is null && testData is null && invokeUrlTemplate is null && language is null && isDisabled is null ? default : new FunctionEnvelopeProperties(
+                functionAppId,
+                scriptRootPathHref,
+                scriptHref,
+                configHref,
+                testDataHref,
+                secretsFileHref,
+                href,
+                config,
+                files ?? new ChangeTrackingDictionary<string, string>(),
+                testData,
+                invokeUrlTemplate,
+                language,
+                isDisabled,
+                default), name, kind, default);
+        }
+
+        /// <summary> A hostname binding object. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Hostname in the hostname binding. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="siteName"> App Service app name. </param>
+        /// <param name="domainId"> Fully qualified ARM domain resource URI. </param>
+        /// <param name="azureResourceName"> Azure resource name. </param>
+        /// <param name="azureResourceType"> Azure resource type. </param>
+        /// <param name="customHostNameDnsRecordType"> Custom DNS record type. </param>
+        /// <param name="hostNameType"> Hostname type. </param>
+        /// <param name="sslState"> SSL type. </param>
+        /// <param name="thumbprintString"> SSL certificate thumbprint. </param>
+        /// <param name="virtualIP"> Virtual IP address assigned to the hostname if IP based SSL is enabled. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="AppService.HostNameBindingData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static HostNameBindingData HostNameBindingData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string siteName, string domainId, string azureResourceName, AppServiceResourceType? azureResourceType, CustomHostNameDnsRecordType? customHostNameDnsRecordType, AppServiceHostNameType? hostNameType, HostNameBindingSslState? sslState, string thumbprintString, string virtualIP, string kind)
+        {
+            return new HostNameBindingData(siteName is null && domainId is null && azureResourceName is null && azureResourceType is null && customHostNameDnsRecordType is null && hostNameType is null && sslState is null && thumbprintString is null && virtualIP is null ? default : new HostNameBindingProperties(
+                siteName,
+                domainId,
+                azureResourceName,
+                azureResourceType,
+                customHostNameDnsRecordType,
+                hostNameType,
+                sslState,
+                thumbprintString,
+                virtualIP,
+                default), name, kind, default);
+        }
+
+        /// <summary> Hybrid Connection contract. This is used to configure a Hybrid Connection. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the Service Bus relay. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="serviceBusNamespace"> The name of the Service Bus namespace. </param>
+        /// <param name="relayName"> The name of the Service Bus relay. </param>
+        /// <param name="relayArmId"> The ARM URI to the Service Bus relay. </param>
+        /// <param name="hostname"> The hostname of the endpoint. </param>
+        /// <param name="port"> The port of the endpoint. </param>
+        /// <param name="sendKeyName"> The name of the Service Bus key which has Send permissions. This is used to authenticate to Service Bus. </param>
+        /// <param name="sendKeyValue">
+        /// The value of the Service Bus key. This is used to authenticate to Service Bus. In ARM this key will not be returned
+        /// normally, use the POST /listKeys API instead.
+        /// </param>
+        /// <param name="serviceBusSuffix"> The suffix for the service bus endpoint. By default this is .servicebus.windows.net. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="AppService.HybridConnectionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static HybridConnectionData HybridConnectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string serviceBusNamespace, string relayName, ResourceIdentifier relayArmId, string hostname, int? port, string sendKeyName, string sendKeyValue, string serviceBusSuffix, string kind)
+        {
+            return new HybridConnectionData(serviceBusNamespace is null && relayName is null && relayArmId is null && hostname is null && port is null && sendKeyName is null && sendKeyValue is null && serviceBusSuffix is null ? default : new HybridConnectionProperties(
+                serviceBusNamespace,
+                relayName,
+                relayArmId,
+                hostname,
+                port,
+                sendKeyName,
+                sendKeyValue,
+                serviceBusSuffix,
+                default), name, kind, default);
+        }
+
+        /// <summary> Hybrid Connection limits contract. This is used to return the plan limits of Hybrid Connections. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="current"> The current number of Hybrid Connections. </param>
+        /// <param name="maximum"> The maximum number of Hybrid Connections allowed. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="AppService.HybridConnectionLimitData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static HybridConnectionLimitData HybridConnectionLimitData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, int? current, int? maximum, string kind)
+        {
+            return new HybridConnectionLimitData(current is null && maximum is null ? default : new HybridConnectionLimitProperties(current, maximum, default), name, kind, default);
         }
 
         /// <summary> A Kubernetes cluster specialized for web workloads by Azure App Service. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the Kubernetes Environment. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="extendedLocation"> Extended Location. </param>
@@ -9240,10 +8919,6 @@ namespace Azure.ResourceManager.AppService.Models
         public static KubeEnvironmentData KubeEnvironmentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ExtendedLocation extendedLocation, KubeEnvironmentProvisioningState? provisioningState, string deploymentErrors, bool? isInternalLoadBalancerEnabled, string defaultDomain, string staticIP, string environmentType, ArcConfiguration arcConfiguration, AppLogsConfiguration appLogsConfiguration, ContainerAppsConfiguration containerAppsConfiguration, ResourceIdentifier aksResourceId, string kind)
         {
             return new KubeEnvironmentData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 provisioningState is null && deploymentErrors is null && isInternalLoadBalancerEnabled is null && defaultDomain is null && staticIP is null && environmentType is null && arcConfiguration is null && appLogsConfiguration is null && containerAppsConfiguration is null && aksResourceId is null ? default : new KubeEnvironmentProperties(
@@ -9258,16 +8933,211 @@ namespace Azure.ResourceManager.AppService.Models
                     containerAppsConfiguration,
                     aksResourceId,
                     default),
+                name,
                 extendedLocation,
                 kind,
                 default);
         }
 
+        /// <summary> MySQL migration status. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="migrationOperationStatus"> Status of the migration task. </param>
+        /// <param name="operationId"> Operation ID for the migration task. </param>
+        /// <param name="isLocalMySqlEnabled"> True if the web app has in app MySql enabled. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="AppService.MigrateMySqlStatusData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static MigrateMySqlStatusData MigrateMySqlStatusData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AppServiceOperationStatus? migrationOperationStatus, string operationId, bool? isLocalMySqlEnabled, string kind)
+        {
+            return new MigrateMySqlStatusData(migrationOperationStatus is null && operationId is null && isLocalMySqlEnabled is null ? default : new MigrateMySqlStatusProperties(migrationOperationStatus, operationId, isLocalMySqlEnabled, default), name, kind, default);
+        }
+
+        /// <summary> MSDeploy ARM response. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="deployer"> Username of deployer. </param>
+        /// <param name="provisioningState"> Provisioning state. </param>
+        /// <param name="startOn"></param>
+        /// <param name="endOn"></param>
+        /// <param name="isComplete"> Whether the deployment operation has completed. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="AppService.MSDeployStatusData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static MSDeployStatusData MSDeployStatusData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string deployer, MSDeployProvisioningState? provisioningState, DateTimeOffset? startOn, DateTimeOffset? endOn, bool? isComplete, string kind)
+        {
+            return new MSDeployStatusData(deployer is null && provisioningState is null && isComplete is null ? default : new MSDeployStatusProperties(
+                deployer,
+                provisioningState,
+                default,
+                default,
+                isComplete,
+                default), name, kind, default);
+        }
+
+        /// <summary> Full view of network features for an app (presently VNET integration and Hybrid Connections). </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the NetworkFeatures. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="virtualNetworkName"> The Virtual Network name. </param>
+        /// <param name="virtualNetworkConnection"> The Virtual Network summary view. </param>
+        /// <param name="hybridConnections"> The Hybrid Connections summary view. </param>
+        /// <param name="hybridConnectionsV2"> The Hybrid Connection V2 (Service Bus) view. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="AppService.NetworkFeatureData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static NetworkFeatureData NetworkFeatureData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string virtualNetworkName, AppServiceVirtualNetworkProperties virtualNetworkConnection, IEnumerable<RelayServiceConnectionEntityData> hybridConnections, IEnumerable<HybridConnectionData> hybridConnectionsV2, string kind)
+        {
+            return new NetworkFeatureData(virtualNetworkName is null && virtualNetworkConnection is null && hybridConnections is null && hybridConnectionsV2 is null ? default : new NetworkFeatureProperties(virtualNetworkName, virtualNetworkConnection, (hybridConnections ?? new ChangeTrackingList<RelayServiceConnectionEntityData>()).ToList(), (hybridConnectionsV2 ?? new ChangeTrackingList<HybridConnectionData>()).ToList(), default), name, kind, default);
+        }
+
+        /// <summary> Description of the parameters of Private Access for a Web Site. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="isEnabled"> Whether private access is enabled or not. </param>
+        /// <param name="virtualNetworks"> The Virtual Networks (and subnets) allowed to access the site privately. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="AppService.PrivateAccessData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static PrivateAccessData PrivateAccessData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, bool? isEnabled, IEnumerable<PrivateAccessVirtualNetwork> virtualNetworks, string kind)
+        {
+            return new PrivateAccessData(isEnabled is null && virtualNetworks is null ? default : new PrivateAccessProperties(isEnabled, (virtualNetworks ?? new ChangeTrackingList<PrivateAccessVirtualNetwork>()).ToList(), default), name, kind, default);
+        }
+
+        /// <summary> Process Information. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> PID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="identifier"> ARM Identifier for deployment. </param>
+        /// <param name="deploymentName"> Deployment name. </param>
+        /// <param name="href"> HRef URI. </param>
+        /// <param name="minidump"> Minidump URI. </param>
+        /// <param name="isProfileRunning"> Is profile running?. </param>
+        /// <param name="isIisProfileRunning"> Is the IIS Profile running?. </param>
+        /// <param name="iisProfileTimeoutInSeconds"> IIS Profile timeout (seconds). </param>
+        /// <param name="parent"> Parent process. </param>
+        /// <param name="children"> Child process list. </param>
+        /// <param name="processThreads"> Thread list. </param>
+        /// <param name="openFileHandles"> List of open files. </param>
+        /// <param name="modules"> List of modules. </param>
+        /// <param name="fileName"> File name of this process. </param>
+        /// <param name="commandLine"> Command line. </param>
+        /// <param name="userName"> User name. </param>
+        /// <param name="handleCount"> Handle count. </param>
+        /// <param name="moduleCount"> Module count. </param>
+        /// <param name="threadCount"> Thread count. </param>
+        /// <param name="startOn"></param>
+        /// <param name="totalCpuTime"> Total CPU time. </param>
+        /// <param name="userCpuTime"> User CPU time. </param>
+        /// <param name="privilegedCpuTime"> Privileged CPU time. </param>
+        /// <param name="workingSet"> Working set. </param>
+        /// <param name="peakWorkingSet"> Peak working set. </param>
+        /// <param name="privateMemory"> Private memory size. </param>
+        /// <param name="virtualMemory"> Virtual memory size. </param>
+        /// <param name="peakVirtualMemory"> Peak virtual memory usage. </param>
+        /// <param name="pagedSystemMemory"> Paged system memory. </param>
+        /// <param name="nonPagedSystemMemory"> Non-paged system memory. </param>
+        /// <param name="pagedMemory"> Paged memory. </param>
+        /// <param name="peakPagedMemory"> Peak paged memory. </param>
+        /// <param name="timeStamp"> Time stamp. </param>
+        /// <param name="environmentVariables"> List of environment variables. </param>
+        /// <param name="isScmSite"> Is this the SCM site?. </param>
+        /// <param name="isWebjob"> Is this a Web Job?. </param>
+        /// <param name="description"> Description of process. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="AppService.ProcessInfoData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ProcessInfoData ProcessInfoData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, int? identifier, string deploymentName, string href, string minidump, bool? isProfileRunning, bool? isIisProfileRunning, double? iisProfileTimeoutInSeconds, string parent, IEnumerable<string> children, IEnumerable<WebAppProcessThreadProperties> processThreads, IEnumerable<string> openFileHandles, IEnumerable<ProcessModuleInfoData> modules, string fileName, string commandLine, string userName, int? handleCount, int? moduleCount, int? threadCount, DateTimeOffset? startOn, string totalCpuTime, string userCpuTime, string privilegedCpuTime, long? workingSet, long? peakWorkingSet, long? privateMemory, long? virtualMemory, long? peakVirtualMemory, long? pagedSystemMemory, long? nonPagedSystemMemory, long? pagedMemory, long? peakPagedMemory, DateTimeOffset? timeStamp, IDictionary<string, string> environmentVariables, bool? isScmSite, bool? isWebjob, string description, string kind)
+        {
+            return new ProcessInfoData(identifier is null && deploymentName is null && href is null && minidump is null && isProfileRunning is null && isIisProfileRunning is null && iisProfileTimeoutInSeconds is null && parent is null && children is null && processThreads is null && openFileHandles is null && modules is null && fileName is null && commandLine is null && userName is null && handleCount is null && moduleCount is null && threadCount is null && totalCpuTime is null && userCpuTime is null && privilegedCpuTime is null && workingSet is null && peakWorkingSet is null && privateMemory is null && virtualMemory is null && peakVirtualMemory is null && pagedSystemMemory is null && nonPagedSystemMemory is null && pagedMemory is null && peakPagedMemory is null && timeStamp is null && environmentVariables is null && isScmSite is null && isWebjob is null && description is null ? default : new ProcessInfoProperties(
+                identifier,
+                deploymentName,
+                href,
+                minidump,
+                isProfileRunning,
+                isIisProfileRunning,
+                iisProfileTimeoutInSeconds,
+                parent,
+                (children ?? new ChangeTrackingList<string>()).ToList(),
+                (processThreads ?? new ChangeTrackingList<WebAppProcessThreadProperties>()).ToList(),
+                (openFileHandles ?? new ChangeTrackingList<string>()).ToList(),
+                (modules ?? new ChangeTrackingList<ProcessModuleInfoData>()).ToList(),
+                fileName,
+                commandLine,
+                userName,
+                handleCount,
+                moduleCount,
+                threadCount,
+                default,
+                totalCpuTime,
+                userCpuTime,
+                privilegedCpuTime,
+                workingSet,
+                peakWorkingSet,
+                privateMemory,
+                virtualMemory,
+                peakVirtualMemory,
+                pagedSystemMemory,
+                nonPagedSystemMemory,
+                pagedMemory,
+                peakPagedMemory,
+                timeStamp,
+                environmentVariables ?? new ChangeTrackingDictionary<string, string>(),
+                isScmSite,
+                isWebjob,
+                description,
+                default), name, kind, default);
+        }
+
+        /// <summary> Process Module Information. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Module base address. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="baseAddress"> Base address. Used as module identifier in ARM resource URI. </param>
+        /// <param name="fileName"> File name. </param>
+        /// <param name="href"> HRef URI. </param>
+        /// <param name="filePath"> File path. </param>
+        /// <param name="moduleMemorySize"> Module memory size. </param>
+        /// <param name="fileVersion"> File version. </param>
+        /// <param name="fileDescription"> File description. </param>
+        /// <param name="product"> Product name. </param>
+        /// <param name="productVersion"> Product version. </param>
+        /// <param name="isDebug"> Is debug?. </param>
+        /// <param name="language"> Module language (locale). </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="AppService.ProcessModuleInfoData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ProcessModuleInfoData ProcessModuleInfoData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string baseAddress, string fileName, string href, string filePath, int? moduleMemorySize, string fileVersion, string fileDescription, string product, string productVersion, bool? isDebug, string language, string kind)
+        {
+            return new ProcessModuleInfoData(baseAddress is null && fileName is null && href is null && filePath is null && moduleMemorySize is null && fileVersion is null && fileDescription is null && product is null && productVersion is null && isDebug is null && language is null ? default : new ProcessModuleInfoProperties(
+                baseAddress,
+                fileName,
+                href,
+                filePath,
+                moduleMemorySize,
+                fileVersion,
+                fileDescription,
+                product,
+                productVersion,
+                isDebug,
+                language,
+                default), name, kind, default);
+        }
+
         /// <summary> Public certificate object. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Public certificate name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="blob"></param>
         /// <param name="publicCertificateLocation"> Public Certificate Location. </param>
         /// <param name="thumbprintString"> Certificate Thumbprint. </param>
@@ -9276,21 +9146,107 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static PublicCertificateData PublicCertificateData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, byte[] blob, PublicCertificateLocation? publicCertificateLocation, string thumbprintString, string kind)
         {
-            return new PublicCertificateData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                publicCertificateLocation is null && thumbprintString is null ? default : new PublicCertificateProperties(default, publicCertificateLocation, thumbprintString, default),
-                kind,
-                default);
+            return new PublicCertificateData(publicCertificateLocation is null && thumbprintString is null ? default : new PublicCertificateProperties(default, publicCertificateLocation, thumbprintString, default), name, kind, default);
+        }
+
+        /// <summary> User credentials used for publishing activity. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="publishingUserName"> Username used for publishing. </param>
+        /// <param name="publishingPassword"> Password used for publishing. </param>
+        /// <param name="publishingPasswordHash"> Password hash used for publishing. </param>
+        /// <param name="publishingPasswordHashSalt"> Password hash salt used for publishing. </param>
+        /// <param name="scmUri"> Url of SCM site. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="AppService.PublishingUserData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static PublishingUserData PublishingUserData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string publishingUserName, string publishingPassword, string publishingPasswordHash, string publishingPasswordHashSalt, Uri scmUri, string kind)
+        {
+            return new PublishingUserData(publishingUserName is null && publishingPassword is null && publishingPasswordHash is null && publishingPasswordHashSalt is null && scmUri is null ? default : new UserProperties(
+                publishingUserName,
+                publishingPassword,
+                publishingPasswordHash,
+                publishingPasswordHashSalt,
+                scmUri,
+                default), name, kind, default);
+        }
+
+        /// <summary> Represents a recommendation rule that the recommendation engine can perform. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the recommendation. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="recommendationName"> Unique name of the rule. </param>
+        /// <param name="displayName"> UI friendly name of the rule. </param>
+        /// <param name="message"> Localized name of the rule (Good for UI). </param>
+        /// <param name="recommendationId">
+        /// Recommendation ID of an associated recommendation object tied to the rule, if exists.
+        /// If such an object doesn't exist, it is set to null.
+        /// </param>
+        /// <param name="description"> Localized detailed description of the rule. </param>
+        /// <param name="actionName"> Name of action that is recommended by this rule in string. </param>
+        /// <param name="level"> Level of impact indicating how critical this rule is. </param>
+        /// <param name="channels"> List of available channels that this rule applies. </param>
+        /// <param name="categoryTags"> The list of category tags that this recommendation rule belongs to. </param>
+        /// <param name="isDynamic"> True if this is associated with a dynamically added rule. </param>
+        /// <param name="extensionName"> Extension name of the portal if exists. Applicable to dynamic rule only. </param>
+        /// <param name="bladeName"> Deep link to a blade on the portal. Applicable to dynamic rule only. </param>
+        /// <param name="forwardLink"> Forward link to an external document associated with the rule. Applicable to dynamic rule only. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="AppService.RecommendationRuleData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RecommendationRuleData RecommendationRuleData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string recommendationName, string displayName, string message, Guid? recommendationId, string description, string actionName, NotificationLevel? level, RecommendationChannel? channels, IEnumerable<string> categoryTags, bool? isDynamic, string extensionName, string bladeName, string forwardLink, string kind)
+        {
+            return new RecommendationRuleData(recommendationName is null && displayName is null && message is null && recommendationId is null && description is null && actionName is null && level is null && channels is null && categoryTags is null && isDynamic is null && extensionName is null && bladeName is null && forwardLink is null ? default : new RecommendationRuleProperties(
+                recommendationName,
+                displayName,
+                message,
+                recommendationId,
+                description,
+                actionName,
+                level,
+                channels,
+                (categoryTags ?? new ChangeTrackingList<string>()).ToList(),
+                isDynamic,
+                extensionName,
+                bladeName,
+                forwardLink,
+                default), name, kind, default);
+        }
+
+        /// <summary> Hybrid Connection for an App Service app. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the hybrid connection. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="entityName"></param>
+        /// <param name="entityConnectionString"></param>
+        /// <param name="resourceConnectionString"></param>
+        /// <param name="hostname"></param>
+        /// <param name="port"></param>
+        /// <param name="biztalkUri"></param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="AppService.RelayServiceConnectionEntityData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RelayServiceConnectionEntityData RelayServiceConnectionEntityData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string entityName, string entityConnectionString, string resourceConnectionString, string hostname, int? port, Uri biztalkUri, string kind)
+        {
+            return new RelayServiceConnectionEntityData(entityName is null && entityConnectionString is null && resourceConnectionString is null && hostname is null && port is null && biztalkUri is null ? default : new RelayServiceConnectionEntityProperties(
+                entityName,
+                entityConnectionString,
+                resourceConnectionString,
+                hostname,
+                port,
+                biztalkUri,
+                default), name, kind, default);
         }
 
         /// <summary> Remote Private Endpoint Connection ARM resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the private endpoint connection. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="provisioningState"></param>
         /// <param name="privateEndpointId"></param>
         /// <param name="privateLinkServiceConnectionState"> The state of a private link connection. </param>
@@ -9300,21 +9256,226 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static RemotePrivateEndpointConnectionARMResourceData RemotePrivateEndpointConnectionARMResourceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string provisioningState, ResourceIdentifier privateEndpointId, PrivateLinkConnectionState privateLinkServiceConnectionState, IEnumerable<IPAddress> ipAddresses, string kind)
         {
-            return new RemotePrivateEndpointConnectionARMResourceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && privateEndpointId is null && privateLinkServiceConnectionState is null && ipAddresses is null ? default : new RemotePrivateEndpointConnectionARMResourceProperties(provisioningState, privateEndpointId is null ? default : new ArmIdWrapper(privateEndpointId, default), privateLinkServiceConnectionState, (ipAddresses ?? new ChangeTrackingList<IPAddress>()).ToList(), default),
-                kind,
-                default);
+            return new RemotePrivateEndpointConnectionARMResourceData(provisioningState is null && privateEndpointId is null && privateLinkServiceConnectionState is null && ipAddresses is null ? default : new RemotePrivateEndpointConnectionARMResourceProperties(provisioningState, privateEndpointId is null ? default : new ArmIdWrapper(privateEndpointId, default), privateLinkServiceConnectionState, (ipAddresses ?? new ChangeTrackingList<IPAddress>()).ToList(), default), name, kind, default);
+        }
+
+        /// <summary> Used for getting ResourceHealthCheck settings. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="category"> The category that the resource matches in the RHC Policy File. </param>
+        /// <param name="isSignalAvailable"> Is there a health signal for the resource. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="AppService.ResourceHealthMetadataData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ResourceHealthMetadataData ResourceHealthMetadataData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string category, bool? isSignalAvailable, string kind)
+        {
+            return new ResourceHealthMetadataData(category is null && isSignalAvailable is null ? default : new ResourceHealthMetadataProperties(category, isSignalAvailable, default), name, kind, default);
+        }
+
+        /// <summary> Site Extension Information. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Site extension name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="extensionId"> Site extension ID. </param>
+        /// <param name="title"></param>
+        /// <param name="extensionType"> Site extension type. </param>
+        /// <param name="summary"> Summary description. </param>
+        /// <param name="description"> Detailed description. </param>
+        /// <param name="version"> Version information. </param>
+        /// <param name="extensionUri"> Extension URL. </param>
+        /// <param name="projectUri"> Project URL. </param>
+        /// <param name="iconUri"> Icon URL. </param>
+        /// <param name="licenseUri"> License URL. </param>
+        /// <param name="feedUri"> Feed URL. </param>
+        /// <param name="authors"> List of authors. </param>
+        /// <param name="installerCommandLineParams"> Installer command line parameters. </param>
+        /// <param name="publishedOn"> Published timestamp. </param>
+        /// <param name="downloadCount"> Count of downloads. </param>
+        /// <param name="localIsLatestVersion"> &lt;code&gt;true&lt;/code&gt; if the local version is the latest version; &lt;code&gt;false&lt;/code&gt; otherwise. </param>
+        /// <param name="localPath"> Local path. </param>
+        /// <param name="installedOn"> Installed timestamp. </param>
+        /// <param name="provisioningState"> Provisioning state. </param>
+        /// <param name="comment"> Site Extension comment. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="AppService.SiteExtensionInfoData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SiteExtensionInfoData SiteExtensionInfoData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string extensionId, string title, SiteExtensionType? extensionType, string summary, string description, string version, Uri extensionUri, Uri projectUri, Uri iconUri, Uri licenseUri, Uri feedUri, IEnumerable<string> authors, string installerCommandLineParams, DateTimeOffset? publishedOn, int? downloadCount, bool? localIsLatestVersion, string localPath, DateTimeOffset? installedOn, string provisioningState, string comment, string kind)
+        {
+            return new SiteExtensionInfoData(extensionId is null && title is null && extensionType is null && summary is null && description is null && version is null && extensionUri is null && projectUri is null && iconUri is null && licenseUri is null && feedUri is null && authors is null && installerCommandLineParams is null && publishedOn is null && downloadCount is null && localIsLatestVersion is null && localPath is null && installedOn is null && provisioningState is null && comment is null ? default : new SiteExtensionInfoProperties(
+                extensionId,
+                title,
+                extensionType,
+                summary,
+                description,
+                version,
+                extensionUri,
+                projectUri,
+                iconUri,
+                licenseUri,
+                feedUri,
+                (authors ?? new ChangeTrackingList<string>()).ToList(),
+                installerCommandLineParams,
+                publishedOn,
+                downloadCount,
+                localIsLatestVersion,
+                localPath,
+                installedOn,
+                provisioningState,
+                comment,
+                default), name, kind, default);
+        }
+
+        /// <summary> Configuration of App Service site logs. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="applicationLogs"> Application logs configuration. </param>
+        /// <param name="httpLogs"> HTTP logs configuration. </param>
+        /// <param name="isFailedRequestsTracingEnabled"> True if configuration is enabled, false if it is disabled and null if configuration is not set. </param>
+        /// <param name="isDetailedErrorMessagesEnabled"> True if configuration is enabled, false if it is disabled and null if configuration is not set. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="AppService.SiteLogsConfigData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SiteLogsConfigData SiteLogsConfigData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ApplicationLogsConfig applicationLogs, AppServiceHttpLogsConfig httpLogs, bool? isFailedRequestsTracingEnabled, bool? isDetailedErrorMessagesEnabled, string kind)
+        {
+            return new SiteLogsConfigData(applicationLogs is null && httpLogs is null && isFailedRequestsTracingEnabled is null && isDetailedErrorMessagesEnabled is null ? default : new SiteLogsConfigProperties(applicationLogs, httpLogs, isFailedRequestsTracingEnabled is null ? default : new WebAppEnabledConfig(isFailedRequestsTracingEnabled, default), isDetailedErrorMessagesEnabled is null ? default : new WebAppEnabledConfig(isDetailedErrorMessagesEnabled, default), default), name, kind, default);
+        }
+
+        /// <summary> Source control configuration for an app. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="repoUri"> Repository or source control URL. </param>
+        /// <param name="branch"> Name of branch to use for deployment. </param>
+        /// <param name="isManualIntegration"> &lt;code&gt;true&lt;/code&gt; to limit to manual integration; &lt;code&gt;false&lt;/code&gt; to enable continuous integration (which configures webhooks into online repos like GitHub). </param>
+        /// <param name="isGitHubAction"> &lt;code&gt;true&lt;/code&gt; if this is deployed via GitHub action. </param>
+        /// <param name="isDeploymentRollbackEnabled"> &lt;code&gt;true&lt;/code&gt; to enable deployment rollback; otherwise, &lt;code&gt;false&lt;/code&gt;. </param>
+        /// <param name="isMercurial"> &lt;code&gt;true&lt;/code&gt; for a Mercurial repository; &lt;code&gt;false&lt;/code&gt; for a Git repository. </param>
+        /// <param name="gitHubActionConfiguration"> If GitHub Action is selected, than the associated configuration. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="AppService.SiteSourceControlData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SiteSourceControlData SiteSourceControlData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, Uri repoUri, string branch, bool? isManualIntegration, bool? isGitHubAction, bool? isDeploymentRollbackEnabled, bool? isMercurial, GitHubActionConfiguration gitHubActionConfiguration, string kind)
+        {
+            return new SiteSourceControlData(repoUri is null && branch is null && isManualIntegration is null && isGitHubAction is null && isDeploymentRollbackEnabled is null && isMercurial is null && gitHubActionConfiguration is null ? default : new SiteSourceControlProperties(
+                repoUri,
+                branch,
+                isManualIntegration,
+                isGitHubAction,
+                isDeploymentRollbackEnabled,
+                isMercurial,
+                gitHubActionConfiguration,
+                default), name, kind, default);
+        }
+
+        /// <summary> Slot Config names azure resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="connectionStringNames"> List of connection string names. </param>
+        /// <param name="appSettingNames"> List of application settings names. </param>
+        /// <param name="azureStorageConfigNames"> List of external Azure storage account identifiers. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="AppService.SlotConfigNamesResourceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SlotConfigNamesResourceData SlotConfigNamesResourceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IEnumerable<string> connectionStringNames, IEnumerable<string> appSettingNames, IEnumerable<string> azureStorageConfigNames, string kind)
+        {
+            return new SlotConfigNamesResourceData(connectionStringNames is null && appSettingNames is null && azureStorageConfigNames is null ? default : new SlotConfigNamesProperties((connectionStringNames ?? new ChangeTrackingList<string>()).ToList(), (appSettingNames ?? new ChangeTrackingList<string>()).ToList(), (azureStorageConfigNames ?? new ChangeTrackingList<string>()).ToList(), default), name, kind, default);
+        }
+
+        /// <summary> Static site basic auth properties ARM resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="password"> The password for basic auth. </param>
+        /// <param name="secretUri"> Url to the secret in Key Vault. </param>
+        /// <param name="applicableEnvironmentsMode"> State indicating if basic auth is enabled and for what environments it is active. </param>
+        /// <param name="environments"> The list of enabled environments for Basic Auth if ApplicableEnvironmentsMode is set to SpecifiedEnvironments. </param>
+        /// <param name="secretState"> State indicating if basic auth has a secret and what type it is. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="AppService.StaticSiteBasicAuthPropertyData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static StaticSiteBasicAuthPropertyData StaticSiteBasicAuthPropertyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string password, Uri secretUri, string applicableEnvironmentsMode, IEnumerable<string> environments, string secretState, string kind)
+        {
+            return new StaticSiteBasicAuthPropertyData(password is null && secretUri is null && applicableEnvironmentsMode is null && environments is null && secretState is null ? default : new StaticSiteBasicAuthPropertyProperties(
+                password,
+                secretUri,
+                applicableEnvironmentsMode,
+                (environments ?? new ChangeTrackingList<string>()).ToList(),
+                secretState,
+                default), default, kind, default);
+        }
+
+        /// <summary> Static Site Build ARM resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The stage site identifier. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="buildId"> An identifier for the static site build. </param>
+        /// <param name="sourceBranch"> The source branch. </param>
+        /// <param name="pullRequestTitle"> The title of a pull request that a static site build is related to. </param>
+        /// <param name="hostname"> The hostname for a static site build. </param>
+        /// <param name="createdOn"> When this build was created. </param>
+        /// <param name="lastUpdatedOn"> When this build was updated. </param>
+        /// <param name="status"> The status of the static site build. </param>
+        /// <param name="userProvidedFunctionApps"> User provided function apps registered with the static site build. </param>
+        /// <param name="linkedBackends"> Backends linked to the static side build. </param>
+        /// <param name="databaseConnections"> Database connections for the static site build. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="AppService.StaticSiteBuildData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static StaticSiteBuildData StaticSiteBuildData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string buildId, string sourceBranch, string pullRequestTitle, string hostname, DateTimeOffset? createdOn, DateTimeOffset? lastUpdatedOn, StaticSiteBuildStatus? status, IEnumerable<StaticSiteUserProvidedFunctionAppData> userProvidedFunctionApps, IEnumerable<StaticSiteLinkedBackendInfo> linkedBackends, IEnumerable<StaticSiteDatabaseConnectionOverview> databaseConnections, string kind)
+        {
+            return new StaticSiteBuildData(buildId is null && sourceBranch is null && pullRequestTitle is null && hostname is null && createdOn is null && lastUpdatedOn is null && status is null && userProvidedFunctionApps is null && linkedBackends is null && databaseConnections is null ? default : new StaticSiteBuildARMResourceProperties(
+                buildId,
+                sourceBranch,
+                pullRequestTitle,
+                hostname,
+                createdOn,
+                lastUpdatedOn,
+                status,
+                (userProvidedFunctionApps ?? new ChangeTrackingList<StaticSiteUserProvidedFunctionAppData>()).ToList(),
+                (linkedBackends ?? new ChangeTrackingList<StaticSiteLinkedBackendInfo>()).ToList(),
+                (databaseConnections ?? new ChangeTrackingList<StaticSiteDatabaseConnectionOverview>()).ToList(),
+                default), name, kind, default);
+        }
+
+        /// <summary> Static Site Custom Domain Overview ARM resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The custom domain name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="domainName"> The domain name for the static site custom domain. </param>
+        /// <param name="createdOn"> The date and time on which the custom domain was created for the static site. </param>
+        /// <param name="status"> The status of the custom domain. </param>
+        /// <param name="validationToken"> The TXT record validation token. </param>
+        /// <param name="errorMessage"></param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="AppService.StaticSiteCustomDomainOverviewData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static StaticSiteCustomDomainOverviewData StaticSiteCustomDomainOverviewData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string domainName, DateTimeOffset? createdOn, CustomDomainStatus? status, string validationToken, string errorMessage, string kind)
+        {
+            return new StaticSiteCustomDomainOverviewData(domainName is null && createdOn is null && status is null && validationToken is null && errorMessage is null ? default : new StaticSiteCustomDomainOverviewARMResourceProperties(
+                domainName,
+                createdOn,
+                status,
+                validationToken,
+                errorMessage,
+                default), name, kind, default);
         }
 
         /// <summary> Concrete tracked resource types can be created by aliasing this type using a specific property type. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the static site. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="sku"> Description of a SKU for a scalable resource. </param>
@@ -9343,10 +9504,6 @@ namespace Azure.ResourceManager.AppService.Models
         public static StaticSiteData StaticSiteData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, AppServiceSkuDescription sku, ManagedServiceIdentity identity, string defaultHostname, Uri repositoryUri, string branch, IEnumerable<string> customDomains, string repositoryToken, StaticSiteBuildProperties buildProperties, IEnumerable<ResponseMessageEnvelopeRemotePrivateEndpointConnection> privateEndpointConnections, StagingEnvironmentPolicy? stagingEnvironmentPolicy, bool? allowConfigFileUpdates, StaticSiteTemplate templateProperties, string contentDistributionEndpoint, string keyVaultReferenceIdentity, IEnumerable<StaticSiteUserProvidedFunctionAppData> userProvidedFunctionApps, IEnumerable<StaticSiteLinkedBackendInfo> linkedBackends, string provider, EnterpriseGradeCdnStatus? enterpriseGradeCdnStatus, string publicNetworkAccess, IEnumerable<StaticSiteDatabaseConnectionOverview> databaseConnections, string kind)
         {
             return new StaticSiteData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 defaultHostname is null && repositoryUri is null && branch is null && customDomains is null && repositoryToken is null && buildProperties is null && privateEndpointConnections is null && stagingEnvironmentPolicy is null && allowConfigFileUpdates is null && templateProperties is null && contentDistributionEndpoint is null && keyVaultReferenceIdentity is null && userProvidedFunctionApps is null && linkedBackends is null && provider is null && enterpriseGradeCdnStatus is null && publicNetworkAccess is null && databaseConnections is null ? default : new StaticSiteProperties(
@@ -9369,17 +9526,244 @@ namespace Azure.ResourceManager.AppService.Models
                     publicNetworkAccess,
                     (databaseConnections ?? new ChangeTrackingList<StaticSiteDatabaseConnectionOverview>()).ToList(),
                     default),
+                name,
                 kind,
                 sku,
                 identity,
                 default);
         }
 
+        /// <summary> Static Site Database Connection resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the database connection. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="resourceId"> The resource id of the database. </param>
+        /// <param name="connectionIdentity"> If present, the identity is used in conjunction with connection string to connect to the database. Use of the system-assigned managed identity is indicated with the string 'SystemAssigned', while use of a user-assigned managed identity is indicated with the resource id of the managed identity resource. </param>
+        /// <param name="connectionString"> The connection string to use to connect to the database. </param>
+        /// <param name="region"> The region of the database resource. </param>
+        /// <param name="configurationFiles"> A list of configuration files associated with this database connection. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="AppService.StaticSiteDatabaseConnectionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static StaticSiteDatabaseConnectionData StaticSiteDatabaseConnectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ResourceIdentifier resourceId, string connectionIdentity, string connectionString, string region, IEnumerable<StaticSiteDatabaseConnectionConfigurationFileOverview> configurationFiles, string kind)
+        {
+            return new StaticSiteDatabaseConnectionData(resourceId is null && connectionIdentity is null && connectionString is null && region is null && configurationFiles is null ? default : new DatabaseConnectionProperties(
+                resourceId,
+                connectionIdentity,
+                connectionString,
+                region,
+                (configurationFiles ?? new ChangeTrackingList<StaticSiteDatabaseConnectionConfigurationFileOverview>()).ToList(),
+                default), name, kind, default);
+        }
+
+        /// <summary> Static Site Linked Backend ARM resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the linked backend that should be retrieved. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="backendResourceId"> The resource id of the backend linked to the static site. </param>
+        /// <param name="region"> The region of the backend linked to the static site. </param>
+        /// <param name="createdOn"> The date and time on which the backend was linked to the static site. </param>
+        /// <param name="provisioningState"> The provisioning state of the linking process. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="AppService.StaticSiteLinkedBackendData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static StaticSiteLinkedBackendData StaticSiteLinkedBackendData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ResourceIdentifier backendResourceId, string region, DateTimeOffset? createdOn, string provisioningState, string kind)
+        {
+            return new StaticSiteLinkedBackendData(backendResourceId is null && region is null && createdOn is null && provisioningState is null ? default : new StaticSiteLinkedBackendARMResourceProperties(backendResourceId, region, createdOn, provisioningState, default), name, kind, default);
+        }
+
+        /// <summary> Static Site User Provided Function App ARM resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the function app registered with the static site build. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="functionAppResourceId"> The resource id of the function app registered with the static site. </param>
+        /// <param name="functionAppRegion"> The region of the function app registered with the static site. </param>
+        /// <param name="createdOn"> The date and time on which the function app was registered with the static site. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="AppService.StaticSiteUserProvidedFunctionAppData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static StaticSiteUserProvidedFunctionAppData StaticSiteUserProvidedFunctionAppData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ResourceIdentifier functionAppResourceId, string functionAppRegion, DateTimeOffset? createdOn, string kind)
+        {
+            return new StaticSiteUserProvidedFunctionAppData(functionAppResourceId is null && functionAppRegion is null && createdOn is null ? default : new StaticSiteUserProvidedFunctionAppProperties(functionAppResourceId, functionAppRegion, createdOn, default), name, kind, default);
+        }
+
+        /// <summary> Swift Virtual Network Contract. This is used to enable the new Swift way of doing virtual network integration. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="subnetResourceId"> The Virtual Network subnet's resource ID. This is the subnet that this Web App will join. This subnet must have a delegation to Microsoft.Web/serverFarms defined first. </param>
+        /// <param name="isSwiftSupported"> A flag that specifies if the scale unit this Web App is on supports Swift integration. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="AppService.SwiftVirtualNetworkData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SwiftVirtualNetworkData SwiftVirtualNetworkData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ResourceIdentifier subnetResourceId, bool? isSwiftSupported, string kind)
+        {
+            return new SwiftVirtualNetworkData(subnetResourceId is null && isSwiftSupported is null ? default : new SwiftVirtualNetworkProperties(subnetResourceId, isSwiftSupported, default), name, kind, default);
+        }
+
+        /// <summary> Triggered Web Job History. List of Triggered Web Job Run Information elements. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> History ID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="runs"> List of triggered web job runs. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="AppService.TriggeredJobHistoryData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static TriggeredJobHistoryData TriggeredJobHistoryData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IEnumerable<TriggeredJobRun> runs, string kind)
+        {
+            return new TriggeredJobHistoryData(runs is null ? default : new TriggeredJobHistoryProperties((runs ?? new ChangeTrackingList<TriggeredJobRun>()).ToList(), default), name, kind, default);
+        }
+
+        /// <summary> Triggered Web Job Information. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of Web Job. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="latestRun"> Latest job run information. </param>
+        /// <param name="historyUri"> History URL. </param>
+        /// <param name="schedulerLogsUri"> Scheduler Logs URL. </param>
+        /// <param name="runCommand"> Run command. </param>
+        /// <param name="uri"> Job URL. </param>
+        /// <param name="extraInfoUri"> Extra Info URL. </param>
+        /// <param name="webJobType"> Job type. </param>
+        /// <param name="error"> Error information. </param>
+        /// <param name="isUsingSdk"> Using SDK?. </param>
+        /// <param name="publicNetworkAccess"> Property to allow or block all public traffic. Allowed Values: 'Enabled', 'Disabled' or an empty string. </param>
+        /// <param name="isStorageAccountRequired"> Checks if Customer provided storage account is required. </param>
+        /// <param name="settings"> Job settings. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="AppService.TriggeredWebJobData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static TriggeredWebJobData TriggeredWebJobData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, TriggeredJobRun latestRun, Uri historyUri, Uri schedulerLogsUri, string runCommand, Uri uri, Uri extraInfoUri, WebJobType? webJobType, string error, bool? isUsingSdk, string publicNetworkAccess, bool? isStorageAccountRequired, IDictionary<string, BinaryData> settings, string kind)
+        {
+            return new TriggeredWebJobData(latestRun is null && historyUri is null && schedulerLogsUri is null && runCommand is null && uri is null && extraInfoUri is null && webJobType is null && error is null && isUsingSdk is null && publicNetworkAccess is null && isStorageAccountRequired is null && settings is null ? default : new TriggeredWebJobProperties(
+                latestRun,
+                historyUri,
+                schedulerLogsUri,
+                runCommand,
+                uri,
+                extraInfoUri,
+                webJobType,
+                error,
+                isUsingSdk,
+                publicNetworkAccess,
+                isStorageAccountRequired,
+                settings ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                default), name, kind, default);
+        }
+
+        /// <summary> Backup description. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> ID of the backup. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="backupId"> Id of the backup. </param>
+        /// <param name="storageAccountUri"> SAS URL for the storage account container which contains this backup. </param>
+        /// <param name="blobName"> Name of the blob which contains data for this backup. </param>
+        /// <param name="backupName"> Name of this backup. </param>
+        /// <param name="status"> Backup status. </param>
+        /// <param name="sizeInBytes"> Size of the backup in bytes. </param>
+        /// <param name="createdOn"> Timestamp of the backup creation. </param>
+        /// <param name="log"> Details regarding this backup. Might contain an error message. </param>
+        /// <param name="databases"> List of databases included in the backup. </param>
+        /// <param name="isScheduled"> True if this backup has been created due to a schedule being triggered. </param>
+        /// <param name="lastRestoreOn"> Timestamp of a last restore operation which used this backup. </param>
+        /// <param name="finishedOn"> Timestamp when this backup finished. </param>
+        /// <param name="correlationId"> Unique correlation identifier. Please use this along with the timestamp while communicating with Azure support. </param>
+        /// <param name="websiteSizeInBytes"> Size of the original web app which has been backed up. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="AppService.WebAppBackupData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static WebAppBackupData WebAppBackupData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, int? backupId, Uri storageAccountUri, string blobName, string backupName, WebAppBackupStatus? status, long? sizeInBytes, DateTimeOffset? createdOn, string log, IEnumerable<AppServiceDatabaseBackupSetting> databases, bool? isScheduled, DateTimeOffset? lastRestoreOn, DateTimeOffset? finishedOn, string correlationId, long? websiteSizeInBytes, string kind)
+        {
+            return new WebAppBackupData(backupId is null && storageAccountUri is null && blobName is null && backupName is null && status is null && sizeInBytes is null && createdOn is null && log is null && databases is null && isScheduled is null && lastRestoreOn is null && finishedOn is null && correlationId is null && websiteSizeInBytes is null ? default : new BackupItemProperties(
+                backupId,
+                storageAccountUri,
+                blobName,
+                backupName,
+                status,
+                sizeInBytes,
+                createdOn,
+                log,
+                (databases ?? new ChangeTrackingList<AppServiceDatabaseBackupSetting>()).ToList(),
+                isScheduled,
+                lastRestoreOn,
+                finishedOn,
+                correlationId,
+                websiteSizeInBytes,
+                default), name, kind, default);
+        }
+
+        /// <summary> User credentials used for publishing activity. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Deployment ID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="status"> Deployment status. </param>
+        /// <param name="message"> Details about deployment status. </param>
+        /// <param name="author"> Who authored the deployment. </param>
+        /// <param name="deployer"> Who performed the deployment. </param>
+        /// <param name="authorEmail"> Author email. </param>
+        /// <param name="startOn"></param>
+        /// <param name="endOn"></param>
+        /// <param name="isActive"> True if deployment is currently active, false if completed and null if not started. </param>
+        /// <param name="details"> Details on deployment. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="AppService.WebAppDeploymentData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static WebAppDeploymentData WebAppDeploymentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, int? status, string message, string author, string deployer, string authorEmail, DateTimeOffset? startOn, DateTimeOffset? endOn, bool? isActive, string details, string kind)
+        {
+            return new WebAppDeploymentData(status is null && message is null && author is null && deployer is null && authorEmail is null && isActive is null && details is null ? default : new DeploymentProperties(
+                status,
+                message,
+                author,
+                deployer,
+                authorEmail,
+                default,
+                default,
+                isActive,
+                details,
+                default), name, kind, default);
+        }
+
+        /// <summary> Web Job Information. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the web job. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="runCommand"> Run command. </param>
+        /// <param name="uri"> Job URL. </param>
+        /// <param name="extraInfoUri"> Extra Info URL. </param>
+        /// <param name="webJobType"> Job type. </param>
+        /// <param name="error"> Error information. </param>
+        /// <param name="isUsingSdk"> Using SDK?. </param>
+        /// <param name="settings"> Job settings. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="AppService.WebJobData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static WebJobData WebJobData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string runCommand, Uri uri, Uri extraInfoUri, WebJobType? webJobType, string error, bool? isUsingSdk, IDictionary<string, BinaryData> settings, string kind)
+        {
+            return new WebJobData(runCommand is null && uri is null && extraInfoUri is null && webJobType is null && error is null && isUsingSdk is null && settings is null ? default : new WebJobProperties(
+                runCommand,
+                uri,
+                extraInfoUri,
+                webJobType,
+                error,
+                isUsingSdk,
+                settings ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                default), name, kind, default);
+        }
+
         /// <summary> A web app, a mobile app backend, or an API app. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the app. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="identity"> Managed service identity. </param>
@@ -9464,10 +9848,6 @@ namespace Azure.ResourceManager.AppService.Models
         public static WebSiteData WebSiteData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ManagedServiceIdentity identity, ExtendedLocation extendedLocation, string state, IEnumerable<string> hostNames, string repositorySiteName, AppServiceUsageState? usageState, bool? isEnabled, IEnumerable<string> enabledHostNames, WebSiteAvailabilityState? availabilityState, IEnumerable<HostNameSslState> hostNameSslStates, ResourceIdentifier appServicePlanId, bool? isReserved, bool? isXenon, bool? isHyperV, DateTimeOffset? lastModifiedTimeUtc, SiteDnsConfig dnsConfiguration, OutboundVnetRouting outboundVnetRouting, SiteConfigProperties siteConfig, FunctionAppConfig functionAppConfig, AppDaprConfig daprConfig, string workloadProfileName, FunctionAppResourceConfig resourceConfig, IEnumerable<string> trafficManagerHostNames, bool? isScmSiteAlsoStopped, string targetSwapSlot, HostingEnvironmentProfile hostingEnvironmentProfile, bool? isClientAffinityEnabled, bool? isClientAffinityPartitioningEnabled, bool? isClientAffinityProxyEnabled, bool? isClientCertEnabled, ClientCertMode? clientCertMode, string clientCertExclusionPaths, AppServiceIPMode? ipMode, bool? isEndToEndEncryptionEnabled, bool? isSshEnabled, bool? isHostNameDisabled, string customDomainVerificationId, string outboundIPAddresses, string possibleOutboundIPAddresses, int? containerSize, int? dailyMemoryTimeQuota, DateTimeOffset? suspendOn, int? maxNumberOfWorkers, CloningInfo cloningInfo, string resourceGroup, bool? isDefaultContainer, string defaultHostName, SlotSwapStatus slotSwapStatus, bool? isHttpsOnly, RedundancyMode? redundancyMode, Guid? inProgressOperationId, string publicNetworkAccess, bool? isStorageAccountRequired, string keyVaultReferenceIdentity, AutoGeneratedDomainNameLabelScope? autoGeneratedDomainNameLabelScope, ResourceIdentifier virtualNetworkSubnetId, string managedEnvironmentId, string sku, string kind)
         {
             return new WebSiteData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 state is null && hostNames is null && repositorySiteName is null && usageState is null && isEnabled is null && enabledHostNames is null && availabilityState is null && hostNameSslStates is null && appServicePlanId is null && isReserved is null && isXenon is null && isHyperV is null && lastModifiedTimeUtc is null && dnsConfiguration is null && outboundVnetRouting is null && siteConfig is null && functionAppConfig is null && daprConfig is null && workloadProfileName is null && resourceConfig is null && trafficManagerHostNames is null && isScmSiteAlsoStopped is null && targetSwapSlot is null && hostingEnvironmentProfile is null && isClientAffinityEnabled is null && isClientAffinityPartitioningEnabled is null && isClientAffinityProxyEnabled is null && isClientCertEnabled is null && clientCertMode is null && clientCertExclusionPaths is null && ipMode is null && isEndToEndEncryptionEnabled is null && isSshEnabled is null && isHostNameDisabled is null && customDomainVerificationId is null && outboundIPAddresses is null && possibleOutboundIPAddresses is null && containerSize is null && dailyMemoryTimeQuota is null && suspendOn is null && maxNumberOfWorkers is null && cloningInfo is null && resourceGroup is null && isDefaultContainer is null && defaultHostName is null && slotSwapStatus is null && isHttpsOnly is null && redundancyMode is null && inProgressOperationId is null && publicNetworkAccess is null && isStorageAccountRequired is null && keyVaultReferenceIdentity is null && autoGeneratedDomainNameLabelScope is null && virtualNetworkSubnetId is null && managedEnvironmentId is null && sku is null ? default : new SiteProperties(
@@ -9531,17 +9911,46 @@ namespace Azure.ResourceManager.AppService.Models
                     sku,
                     default,
                     default),
+                name,
                 identity,
                 extendedLocation,
                 kind,
                 default);
         }
 
+        /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="state"></param>
+        /// <param name="statusUri"> Link to the GetStatusApi in Kudu. </param>
+        /// <param name="detectorUri"> Link to the Diagnose and Solve Portal. </param>
+        /// <param name="consoleUri"> Link to the console to web app instance. </param>
+        /// <param name="healthCheckUrlString"> Link to the console to web app instance. </param>
+        /// <param name="containers"> Dictionary of &lt;ContainerInfo&gt;. </param>
+        /// <param name="physicalZone"> The physical zone that the instance is in. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="AppService.WebSiteInstanceStatusData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static WebSiteInstanceStatusData WebSiteInstanceStatusData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SiteRuntimeState? state, Uri statusUri, Uri detectorUri, Uri consoleUri, string healthCheckUrlString, IDictionary<string, ContainerInfo> containers, string physicalZone, string kind)
+        {
+            return new WebSiteInstanceStatusData(state is null && statusUri is null && detectorUri is null && consoleUri is null && healthCheckUrlString is null && containers is null && physicalZone is null ? default : new WebSiteInstanceStatusProperties(
+                state,
+                statusUri,
+                detectorUri,
+                consoleUri,
+                healthCheckUrlString,
+                containers ?? new ChangeTrackingDictionary<string, ContainerInfo>(),
+                physicalZone,
+                default), name, kind, default);
+        }
+
         /// <summary> Workflow properties definition. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Workflow name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> The resource kind. </param>
         /// <param name="location"> The resource location. </param>
         /// <param name="properties"> Additional workflow properties. </param>
@@ -9549,22 +9958,14 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static WorkflowEnvelopeData WorkflowEnvelopeData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, AzureLocation? location, WorkflowEnvelopeProperties properties)
         {
-            return new WorkflowEnvelopeData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                kind,
-                location,
-                default);
+            return new WorkflowEnvelopeData(properties, name, kind, location, default);
         }
 
         /// <summary> User credentials used for publishing activity. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <param name="publishingUserName"> Username used for publishing. </param>
         /// <param name="publishingPassword"> Password used for publishing. </param>
@@ -9575,27 +9976,20 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static PublishingUserData PublishingUserData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, string publishingUserName, string publishingPassword, string publishingPasswordHash, string publishingPasswordHashSalt, Uri scmUri)
         {
-            return new PublishingUserData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                publishingUserName is null && publishingPassword is null && publishingPasswordHash is null && publishingPasswordHashSalt is null && scmUri is null ? default : new UserProperties(
-                    publishingUserName,
-                    publishingPassword,
-                    publishingPasswordHash,
-                    publishingPasswordHashSalt,
-                    scmUri,
-                    default),
-                kind,
-                default);
+            return new PublishingUserData(publishingUserName is null && publishingPassword is null && publishingPasswordHash is null && publishingPasswordHashSalt is null && scmUri is null ? default : new UserProperties(
+                publishingUserName,
+                publishingPassword,
+                publishingPasswordHash,
+                publishingPasswordHashSalt,
+                scmUri,
+                default), name, kind, default);
         }
 
         /// <summary> The source control OAuth token. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Type of source control. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <param name="token"> OAuth access token. </param>
         /// <param name="tokenSecret"> OAuth access token secret. </param>
@@ -9605,21 +9999,14 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static AppServiceSourceControlData AppServiceSourceControlData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, string token, string tokenSecret, string refreshToken, DateTimeOffset? expireOn)
         {
-            return new AppServiceSourceControlData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                token is null && tokenSecret is null && refreshToken is null ? default : new SourceControlProperties(token, tokenSecret, refreshToken, default, default),
-                kind,
-                default);
+            return new AppServiceSourceControlData(token is null && tokenSecret is null && refreshToken is null ? default : new SourceControlProperties(token, tokenSecret, refreshToken, default, default), name, kind, default);
         }
 
         /// <summary> SSL certificate for an app. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the certificate. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="kind"> Kind of resource. If the resource is an app, you can refer to https://github.com/Azure/app-service-linux-docs/blob/master/Things_You_Should_Know/kind_property.md#app-service-resource-kind-reference for details supported values for kind. </param>
@@ -9649,10 +10036,6 @@ namespace Azure.ResourceManager.AppService.Models
         public static AppCertificateData AppCertificateData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, string kind, string password, string friendlyName, string subjectName, IEnumerable<string> hostNames, byte[] pfxBlob, string siteName, string selfLink, string issuer, DateTimeOffset? issueOn, DateTimeOffset? expireOn, string thumbprintString, bool? isValid, byte[] cerBlob, string publicKeyHash, HostingEnvironmentProfile hostingEnvironmentProfile, ResourceIdentifier keyVaultId, string keyVaultSecretName, KeyVaultSecretStatus? keyVaultSecretStatus, ResourceIdentifier serverFarmId, string canonicalName, string domainValidationMethod)
         {
             return new AppCertificateData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 password is null && friendlyName is null && subjectName is null && hostNames is null && siteName is null && selfLink is null && issuer is null && issueOn is null && thumbprintString is null && isValid is null && publicKeyHash is null && hostingEnvironmentProfile is null && keyVaultId is null && keyVaultSecretName is null && keyVaultSecretStatus is null && serverFarmId is null && canonicalName is null && domainValidationMethod is null ? default : new CertificateProperties(
@@ -9678,15 +10061,16 @@ namespace Azure.ResourceManager.AppService.Models
                     canonicalName,
                     domainValidationMethod,
                     default),
+                name,
                 kind,
                 default);
         }
 
         /// <summary> A deleted app. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The numeric ID of the deleted app, e.g. 12345. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <param name="deletedSiteId"> Numeric id for the deleted site. </param>
         /// <param name="deletedTimestamp"> Time in UTC when the app was deleted. </param>
@@ -9700,30 +10084,37 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static DeletedSiteData DeletedSiteData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, int? deletedSiteId, string deletedTimestamp, string subscription, string resourceGroup, string deletedSiteName, string slot, string kindPropertiesKind, string geoRegionName)
         {
-            return new DeletedSiteData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                deletedSiteId is null && deletedTimestamp is null && subscription is null && resourceGroup is null && deletedSiteName is null && slot is null && kindPropertiesKind is null && geoRegionName is null ? default : new DeletedSiteProperties(
-                    deletedSiteId,
-                    deletedTimestamp,
-                    subscription,
-                    resourceGroup,
-                    deletedSiteName,
-                    slot,
-                    kindPropertiesKind,
-                    geoRegionName,
-                    default),
-                kind,
-                default);
+            return new DeletedSiteData(deletedSiteId is null && deletedTimestamp is null && subscription is null && resourceGroup is null && deletedSiteName is null && slot is null && kindPropertiesKind is null && geoRegionName is null ? default : new DeletedSiteProperties(
+                deletedSiteId,
+                deletedTimestamp,
+                subscription,
+                resourceGroup,
+                deletedSiteName,
+                slot,
+                kindPropertiesKind,
+                geoRegionName,
+                default), name, kind, default);
+        }
+
+        /// <summary> A snapshot of an app. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="time"> The time the snapshot was taken. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="Models.AppSnapshot"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AppSnapshot AppSnapshot(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string time, string kind)
+        {
+            return new AppSnapshot(time is null ? default : new SnapshotProperties(time, default), kind, default);
         }
 
         /// <summary> Full view of the custom domain suffix configuration for ASEv3. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <param name="provisioningState"></param>
         /// <param name="provisioningDetails"></param>
@@ -9734,27 +10125,20 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static CustomDnsSuffixConfigurationData CustomDnsSuffixConfigurationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, CustomDnsSuffixProvisioningState? provisioningState, string provisioningDetails, string dnsSuffix, Uri certificateUri, string keyVaultReferenceIdentity)
         {
-            return new CustomDnsSuffixConfigurationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && provisioningDetails is null && dnsSuffix is null && certificateUri is null && keyVaultReferenceIdentity is null ? default : new CustomDnsSuffixConfigurationProperties(
-                    provisioningState,
-                    provisioningDetails,
-                    dnsSuffix,
-                    certificateUri,
-                    keyVaultReferenceIdentity,
-                    default),
-                kind,
-                default);
+            return new CustomDnsSuffixConfigurationData(provisioningState is null && provisioningDetails is null && dnsSuffix is null && certificateUri is null && keyVaultReferenceIdentity is null ? default : new CustomDnsSuffixConfigurationProperties(
+                provisioningState,
+                provisioningDetails,
+                dnsSuffix,
+                certificateUri,
+                keyVaultReferenceIdentity,
+                default), name, kind, default);
         }
 
         /// <summary> Full view of networking configuration for an ASE. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <param name="windowsOutboundIPAddresses"></param>
         /// <param name="linuxOutboundIPAddresses"></param>
@@ -9768,30 +10152,23 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static AseV3NetworkingConfigurationData AseV3NetworkingConfigurationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, IEnumerable<IPAddress> windowsOutboundIPAddresses, IEnumerable<IPAddress> linuxOutboundIPAddresses, IEnumerable<IPAddress> externalInboundIPAddresses, IEnumerable<IPAddress> internalInboundIPAddresses, bool? allowNewPrivateEndpointConnections, bool? isFtpEnabled, bool? isRemoteDebugEnabled, string inboundIPAddressOverride)
         {
-            return new AseV3NetworkingConfigurationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                windowsOutboundIPAddresses is null && linuxOutboundIPAddresses is null && externalInboundIPAddresses is null && internalInboundIPAddresses is null && allowNewPrivateEndpointConnections is null && isFtpEnabled is null && isRemoteDebugEnabled is null && inboundIPAddressOverride is null ? default : new AseV3NetworkingConfigurationProperties(
-                    (windowsOutboundIPAddresses ?? new ChangeTrackingList<IPAddress>()).ToList(),
-                    (linuxOutboundIPAddresses ?? new ChangeTrackingList<IPAddress>()).ToList(),
-                    (externalInboundIPAddresses ?? new ChangeTrackingList<IPAddress>()).ToList(),
-                    (internalInboundIPAddresses ?? new ChangeTrackingList<IPAddress>()).ToList(),
-                    allowNewPrivateEndpointConnections,
-                    isFtpEnabled,
-                    isRemoteDebugEnabled,
-                    inboundIPAddressOverride,
-                    default),
-                kind,
-                default);
+            return new AseV3NetworkingConfigurationData(windowsOutboundIPAddresses is null && linuxOutboundIPAddresses is null && externalInboundIPAddresses is null && internalInboundIPAddresses is null && allowNewPrivateEndpointConnections is null && isFtpEnabled is null && isRemoteDebugEnabled is null && inboundIPAddressOverride is null ? default : new AseV3NetworkingConfigurationProperties(
+                (windowsOutboundIPAddresses ?? new ChangeTrackingList<IPAddress>()).ToList(),
+                (linuxOutboundIPAddresses ?? new ChangeTrackingList<IPAddress>()).ToList(),
+                (externalInboundIPAddresses ?? new ChangeTrackingList<IPAddress>()).ToList(),
+                (internalInboundIPAddresses ?? new ChangeTrackingList<IPAddress>()).ToList(),
+                allowNewPrivateEndpointConnections,
+                isFtpEnabled,
+                isRemoteDebugEnabled,
+                inboundIPAddressOverride,
+                default), name, kind, default);
         }
 
         /// <summary> App Service Environment ARM resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the App Service Environment. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="kind"> Kind of resource. If the resource is an app, you can refer to https://github.com/Azure/app-service-linux-docs/blob/master/Things_You_Should_Know/kind_property.md#app-service-resource-kind-reference for details supported values for kind. </param>
@@ -9823,10 +10200,6 @@ namespace Azure.ResourceManager.AppService.Models
         public static AppServiceEnvironmentData AppServiceEnvironmentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, string kind, ProvisioningState? provisioningState, HostingEnvironmentStatus? status, AppServiceVirtualNetworkProfile virtualNetwork, LoadBalancingMode? internalLoadBalancingMode, string multiSize, int? multiRoleCount, int? ipSslAddressCount, string dnsSuffix, int? maximumNumberOfMachines, int? frontEndScaleFactor, bool? isSuspended, IEnumerable<AppServiceNameValuePair> clusterSettings, IEnumerable<string> userWhitelistedIPRanges, bool? hasLinuxWorkers, AppServiceEnvironmentUpgradePreference? upgradePreference, int? dedicatedHostCount, bool? isZoneRedundant, CustomDnsSuffixConfigurationData customDnsSuffixConfiguration, AseV3NetworkingConfigurationData networkingConfiguration, AppServiceEnvironmentUpgradeAvailability? upgradeAvailability)
         {
             return new AppServiceEnvironmentData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 provisioningState is null && status is null && virtualNetwork is null && internalLoadBalancingMode is null && multiSize is null && multiRoleCount is null && ipSslAddressCount is null && dnsSuffix is null && maximumNumberOfMachines is null && frontEndScaleFactor is null && isSuspended is null && clusterSettings is null && userWhitelistedIPRanges is null && hasLinuxWorkers is null && upgradePreference is null && dedicatedHostCount is null && isZoneRedundant is null && customDnsSuffixConfiguration is null && networkingConfiguration is null && upgradeAvailability is null ? default : new AppServiceEnvironmentProperties(
@@ -9851,15 +10224,16 @@ namespace Azure.ResourceManager.AppService.Models
                     networkingConfiguration,
                     upgradeAvailability,
                     default),
+                name,
                 kind,
                 default);
         }
 
         /// <summary> A Kubernetes cluster specialized for web workloads by Azure App Service. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the Kubernetes Environment. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="extendedLocation"> Extended Location. </param>
@@ -9887,10 +10261,6 @@ namespace Azure.ResourceManager.AppService.Models
         public static KubeEnvironmentData KubeEnvironmentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ExtendedLocation extendedLocation, string kind, KubeEnvironmentProvisioningState? provisioningState, string deploymentErrors, bool? isInternalLoadBalancerEnabled, string defaultDomain, string staticIP, string environmentType, ArcConfiguration arcConfiguration, AppLogsConfiguration appLogsConfiguration, ContainerAppsConfiguration containerAppsConfiguration, ResourceIdentifier aksResourceId)
         {
             return new KubeEnvironmentData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 provisioningState is null && deploymentErrors is null && isInternalLoadBalancerEnabled is null && defaultDomain is null && staticIP is null && environmentType is null && arcConfiguration is null && appLogsConfiguration is null && containerAppsConfiguration is null && aksResourceId is null ? default : new KubeEnvironmentProperties(
@@ -9905,16 +10275,32 @@ namespace Azure.ResourceManager.AppService.Models
                     containerAppsConfiguration,
                     aksResourceId,
                     default),
+                name,
                 extendedLocation,
                 kind,
                 default);
         }
 
+        /// <summary> Preview for the Static Site Workflow to be generated. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="path"> The path for the workflow file to be generated. </param>
+        /// <param name="contents"> The contents for the workflow file to be generated. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="Models.StaticSitesWorkflowPreview"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static StaticSitesWorkflowPreview StaticSitesWorkflowPreview(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string path, string contents, string kind)
+        {
+            return new StaticSitesWorkflowPreview(path is null && contents is null ? default : new StaticSitesWorkflowPreviewProperties(path, contents, default), kind, default);
+        }
+
         /// <summary> Used for getting ResourceHealthCheck settings. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <param name="category"> The category that the resource matches in the RHC Policy File. </param>
         /// <param name="isSignalAvailable"> Is there a health signal for the resource. </param>
@@ -9922,21 +10308,14 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static ResourceHealthMetadataData ResourceHealthMetadataData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, string category, bool? isSignalAvailable)
         {
-            return new ResourceHealthMetadataData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                category is null && isSignalAvailable is null ? default : new ResourceHealthMetadataProperties(category, isSignalAvailable, default),
-                kind,
-                default);
+            return new ResourceHealthMetadataData(category is null && isSignalAvailable is null ? default : new ResourceHealthMetadataProperties(category, isSignalAvailable, default), name, kind, default);
         }
 
         /// <summary> App Service plan. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the App Service plan. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="sku"> Description of a SKU for a scalable resource. </param>
@@ -9991,10 +10370,6 @@ namespace Azure.ResourceManager.AppService.Models
         public static AppServicePlanData AppServicePlanData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, AppServiceSkuDescription sku, ExtendedLocation extendedLocation, string kind, ManagedServiceIdentity identity, string workerTierName, AppServicePlanStatus? status, string subscription, HostingEnvironmentProfile hostingEnvironmentProfile, int? maximumNumberOfWorkers, int? numberOfWorkers, string geoRegion, bool? isPerSiteScaling, bool? isElasticScaleEnabled, int? maximumElasticWorkerCount, int? numberOfSites, bool? isSpot, DateTimeOffset? spotExpireOn, DateTimeOffset? freeOfferExpireOn, string resourceGroup, bool? isReserved, bool? isXenon, bool? isHyperV, int? targetWorkerCount, int? targetWorkerSizeId, ProvisioningState? provisioningState, KubeEnvironmentProfile kubeEnvironmentProfile, bool? isZoneRedundant, bool? isAsyncScalingEnabled, DefaultIdentity planDefaultIdentity, bool? isCustomMode, IEnumerable<RegistryAdapter> registryAdapters, IEnumerable<InstallScript> installScripts, string virtualNetworkSubnetId, IEnumerable<StorageMount> storageMounts, bool? rdpEnabled)
         {
             return new AppServicePlanData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 workerTierName is null && status is null && subscription is null && hostingEnvironmentProfile is null && maximumNumberOfWorkers is null && numberOfWorkers is null && geoRegion is null && isPerSiteScaling is null && isElasticScaleEnabled is null && maximumElasticWorkerCount is null && numberOfSites is null && isSpot is null && resourceGroup is null && isReserved is null && isXenon is null && isHyperV is null && targetWorkerCount is null && targetWorkerSizeId is null && provisioningState is null && kubeEnvironmentProfile is null && isZoneRedundant is null && isAsyncScalingEnabled is null && planDefaultIdentity is null && isCustomMode is null && registryAdapters is null && installScripts is null && virtualNetworkSubnetId is null && storageMounts is null && rdpEnabled is null ? default : new AppServicePlanProperties(
@@ -10030,6 +10405,7 @@ namespace Azure.ResourceManager.AppService.Models
                     (storageMounts ?? new ChangeTrackingList<StorageMount>()).ToList(),
                     rdpEnabled,
                     default),
+                name,
                 sku,
                 extendedLocation,
                 kind,
@@ -10038,10 +10414,10 @@ namespace Azure.ResourceManager.AppService.Models
         }
 
         /// <summary> A web app, a mobile app backend, or an API app. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the app. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="identity"> Managed service identity. </param>
@@ -10126,10 +10502,6 @@ namespace Azure.ResourceManager.AppService.Models
         public static WebSiteData WebSiteData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ManagedServiceIdentity identity, ExtendedLocation extendedLocation, string kind, string state, IEnumerable<string> hostNames, string repositorySiteName, AppServiceUsageState? usageState, bool? isEnabled, IEnumerable<string> enabledHostNames, WebSiteAvailabilityState? availabilityState, IEnumerable<HostNameSslState> hostNameSslStates, ResourceIdentifier appServicePlanId, bool? isReserved, bool? isXenon, bool? isHyperV, DateTimeOffset? lastModifiedTimeUtc, SiteDnsConfig dnsConfiguration, OutboundVnetRouting outboundVnetRouting, SiteConfigProperties siteConfig, FunctionAppConfig functionAppConfig, AppDaprConfig daprConfig, string workloadProfileName, FunctionAppResourceConfig resourceConfig, IEnumerable<string> trafficManagerHostNames, bool? isScmSiteAlsoStopped, string targetSwapSlot, HostingEnvironmentProfile hostingEnvironmentProfile, bool? isClientAffinityEnabled, bool? isClientAffinityPartitioningEnabled, bool? isClientAffinityProxyEnabled, bool? isClientCertEnabled, ClientCertMode? clientCertMode, string clientCertExclusionPaths, AppServiceIPMode? ipMode, bool? isEndToEndEncryptionEnabled, bool? isSshEnabled, bool? isHostNameDisabled, string customDomainVerificationId, string outboundIPAddresses, string possibleOutboundIPAddresses, int? containerSize, int? dailyMemoryTimeQuota, DateTimeOffset? suspendOn, int? maxNumberOfWorkers, CloningInfo cloningInfo, string resourceGroup, bool? isDefaultContainer, string defaultHostName, SlotSwapStatus slotSwapStatus, bool? isHttpsOnly, RedundancyMode? redundancyMode, Guid? inProgressOperationId, string publicNetworkAccess, bool? isStorageAccountRequired, string keyVaultReferenceIdentity, AutoGeneratedDomainNameLabelScope? autoGeneratedDomainNameLabelScope, ResourceIdentifier virtualNetworkSubnetId, string managedEnvironmentId, string sku)
         {
             return new WebSiteData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 state is null && hostNames is null && repositorySiteName is null && usageState is null && isEnabled is null && enabledHostNames is null && availabilityState is null && hostNameSslStates is null && appServicePlanId is null && isReserved is null && isXenon is null && isHyperV is null && lastModifiedTimeUtc is null && dnsConfiguration is null && outboundVnetRouting is null && siteConfig is null && functionAppConfig is null && daprConfig is null && workloadProfileName is null && resourceConfig is null && trafficManagerHostNames is null && isScmSiteAlsoStopped is null && targetSwapSlot is null && hostingEnvironmentProfile is null && isClientAffinityEnabled is null && isClientAffinityPartitioningEnabled is null && isClientAffinityProxyEnabled is null && isClientCertEnabled is null && clientCertMode is null && clientCertExclusionPaths is null && ipMode is null && isEndToEndEncryptionEnabled is null && isSshEnabled is null && isHostNameDisabled is null && customDomainVerificationId is null && outboundIPAddresses is null && possibleOutboundIPAddresses is null && containerSize is null && dailyMemoryTimeQuota is null && suspendOn is null && maxNumberOfWorkers is null && cloningInfo is null && resourceGroup is null && isDefaultContainer is null && defaultHostName is null && slotSwapStatus is null && isHttpsOnly is null && redundancyMode is null && inProgressOperationId is null && publicNetworkAccess is null && isStorageAccountRequired is null && keyVaultReferenceIdentity is null && autoGeneratedDomainNameLabelScope is null && virtualNetworkSubnetId is null && managedEnvironmentId is null && sku is null ? default : new SiteProperties(
@@ -10193,17 +10565,40 @@ namespace Azure.ResourceManager.AppService.Models
                     sku,
                     default,
                     default),
+                name,
                 identity,
                 extendedLocation,
                 kind,
                 default);
         }
 
+        /// <summary> Push settings for the App. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="isPushEnabled"> Gets or sets a flag indicating whether the Push endpoint is enabled. </param>
+        /// <param name="tagWhitelistJson"> Gets or sets a JSON string containing a list of tags that are whitelisted for use by the push registration endpoint. </param>
+        /// <param name="tagsRequiringAuth">
+        /// Gets or sets a JSON string containing a list of tags that require user authentication to be used in the push registration endpoint.
+        /// Tags can consist of alphanumeric characters and the following:
+        /// '_', '@', '#', '.', ':', '-'. 
+        /// Validation should be performed at the PushRequestHandler.
+        /// </param>
+        /// <param name="dynamicTagsJson"> Gets or sets a JSON string containing a list of dynamic tags that will be evaluated from user claims in the push registration endpoint. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="Models.WebAppPushSettings"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static WebAppPushSettings WebAppPushSettings(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, bool? isPushEnabled, string tagWhitelistJson, string tagsRequiringAuth, string dynamicTagsJson, string kind)
+        {
+            return new WebAppPushSettings(isPushEnabled is null && tagWhitelistJson is null && tagsRequiringAuth is null && dynamicTagsJson is null ? default : new PushSettingsProperties(isPushEnabled.GetValueOrDefault(), tagWhitelistJson, tagsRequiringAuth, dynamicTagsJson, default), kind, default);
+        }
+
         /// <summary> Concrete tracked resource types can be created by aliasing this type using a specific property type. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the static site. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="kind"> Kind of resource. </param>
@@ -10232,10 +10627,6 @@ namespace Azure.ResourceManager.AppService.Models
         public static StaticSiteData StaticSiteData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, string kind, AppServiceSkuDescription sku, ManagedServiceIdentity identity, string defaultHostname, Uri repositoryUri, string branch, IEnumerable<string> customDomains, string repositoryToken, StaticSiteBuildProperties buildProperties, IEnumerable<ResponseMessageEnvelopeRemotePrivateEndpointConnection> privateEndpointConnections, StagingEnvironmentPolicy? stagingEnvironmentPolicy, bool? allowConfigFileUpdates, StaticSiteTemplate templateProperties, string contentDistributionEndpoint, string keyVaultReferenceIdentity, IEnumerable<StaticSiteUserProvidedFunctionAppData> userProvidedFunctionApps, IEnumerable<StaticSiteLinkedBackendInfo> linkedBackends, string provider, EnterpriseGradeCdnStatus? enterpriseGradeCdnStatus, string publicNetworkAccess, IEnumerable<StaticSiteDatabaseConnectionOverview> databaseConnections)
         {
             return new StaticSiteData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 defaultHostname is null && repositoryUri is null && branch is null && customDomains is null && repositoryToken is null && buildProperties is null && privateEndpointConnections is null && stagingEnvironmentPolicy is null && allowConfigFileUpdates is null && templateProperties is null && contentDistributionEndpoint is null && keyVaultReferenceIdentity is null && userProvidedFunctionApps is null && linkedBackends is null && provider is null && enterpriseGradeCdnStatus is null && publicNetworkAccess is null && databaseConnections is null ? default : new StaticSiteProperties(
@@ -10258,6 +10649,7 @@ namespace Azure.ResourceManager.AppService.Models
                     publicNetworkAccess,
                     (databaseConnections ?? new ChangeTrackingList<StaticSiteDatabaseConnectionOverview>()).ToList(),
                     default),
+                name,
                 kind,
                 sku,
                 identity,
@@ -10289,10 +10681,10 @@ namespace Azure.ResourceManager.AppService.Models
         }
 
         /// <summary> Static Site User Provided Function App ARM resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the function app registered with the static site build. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <param name="functionAppResourceId"> The resource id of the function app registered with the static site. </param>
         /// <param name="functionAppRegion"> The region of the function app registered with the static site. </param>
@@ -10301,14 +10693,24 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static StaticSiteUserProvidedFunctionAppData StaticSiteUserProvidedFunctionAppData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, ResourceIdentifier functionAppResourceId, string functionAppRegion, DateTimeOffset? createdOn)
         {
-            return new StaticSiteUserProvidedFunctionAppData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                functionAppResourceId is null && functionAppRegion is null && createdOn is null ? default : new StaticSiteUserProvidedFunctionAppProperties(functionAppResourceId, functionAppRegion, createdOn, default),
-                kind,
-                default);
+            return new StaticSiteUserProvidedFunctionAppData(functionAppResourceId is null && functionAppRegion is null && createdOn is null ? default : new StaticSiteUserProvidedFunctionAppProperties(functionAppResourceId, functionAppRegion, createdOn, default), name, kind, default);
+        }
+
+        /// <summary> A class that describes the reason for a validation failure. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="message"> Text describing the validation outcome. </param>
+        /// <param name="isFailed"> A flag describing whether or not validation failed. </param>
+        /// <param name="failedTests"> A list of tests that failed in the validation. </param>
+        /// <param name="warnings"> A list of warnings generated during validation. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="Models.VirtualNetworkValidationFailureDetails"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static VirtualNetworkValidationFailureDetails VirtualNetworkValidationFailureDetails(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string message, bool? isFailed, IEnumerable<VirtualNetworkValidationTestFailure> failedTests, IEnumerable<VirtualNetworkValidationTestFailure> warnings, string kind)
+        {
+            return new VirtualNetworkValidationFailureDetails(message is null && isFailed is null && failedTests is null && warnings is null ? default : new VnetValidationFailureDetailsProperties(message, isFailed, (failedTests ?? new ChangeTrackingList<VirtualNetworkValidationTestFailure>()).ToList(), (warnings ?? new ChangeTrackingList<VirtualNetworkValidationTestFailure>()).ToList(), default), kind, default);
         }
 
         /// <summary> ARM resource for a certificate. </summary>
@@ -10375,10 +10777,10 @@ namespace Azure.ResourceManager.AppService.Models
         }
 
         /// <summary> Class representing Response from Detector. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Detector Resource Name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <param name="metadata"> metadata for the detector. </param>
         /// <param name="dataset"> Data Set. </param>
@@ -10389,27 +10791,20 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static AppServiceDetectorData AppServiceDetectorData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, DetectorInfo metadata, IEnumerable<DiagnosticDataset> dataset, AppServiceStatusInfo status, IEnumerable<DataProviderMetadata> dataProvidersMetadata, QueryUtterancesResults suggestedUtterances)
         {
-            return new AppServiceDetectorData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                metadata is null && dataset is null && status is null && dataProvidersMetadata is null && suggestedUtterances is null ? default : new DetectorResponseProperties(
-                    metadata,
-                    (dataset ?? new ChangeTrackingList<DiagnosticDataset>()).ToList(),
-                    status,
-                    (dataProvidersMetadata ?? new ChangeTrackingList<DataProviderMetadata>()).ToList(),
-                    suggestedUtterances,
-                    default),
-                kind,
-                default);
+            return new AppServiceDetectorData(metadata is null && dataset is null && status is null && dataProvidersMetadata is null && suggestedUtterances is null ? default : new DetectorResponseProperties(
+                metadata,
+                (dataset ?? new ChangeTrackingList<DiagnosticDataset>()).ToList(),
+                status,
+                (dataProvidersMetadata ?? new ChangeTrackingList<DataProviderMetadata>()).ToList(),
+                suggestedUtterances,
+                default), name, kind, default);
         }
 
         /// <summary> Worker pool of an App Service Environment ARM resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="sku"> Description of a SKU for a scalable resource. </param>
         /// <param name="kind"> Kind of resource. If the resource is an app, you can refer to https://github.com/Azure/app-service-linux-docs/blob/master/Things_You_Should_Know/kind_property.md#app-service-resource-kind-reference for details supported values for kind. </param>
         /// <param name="workerSizeId"> Worker size ID for referencing this worker pool. </param>
@@ -10421,28 +10816,20 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static AppServiceWorkerPoolData AppServiceWorkerPoolData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AppServiceSkuDescription sku, string kind, int? workerSizeId, ComputeModeOption? computeMode, string workerSize, int? workerCount, IEnumerable<string> instanceNames)
         {
-            return new AppServiceWorkerPoolData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                workerSizeId is null && computeMode is null && workerSize is null && workerCount is null && instanceNames is null ? default : new WorkerPool(
-                    workerSizeId,
-                    computeMode,
-                    workerSize,
-                    workerCount,
-                    (instanceNames ?? new ChangeTrackingList<string>()).ToList(),
-                    default),
-                sku,
-                kind,
-                default);
+            return new AppServiceWorkerPoolData(workerSizeId is null && computeMode is null && workerSize is null && workerCount is null && instanceNames is null ? default : new WorkerPool(
+                workerSizeId,
+                computeMode,
+                workerSize,
+                workerCount,
+                (instanceNames ?? new ChangeTrackingList<string>()).ToList(),
+                default), name, sku, kind, default);
         }
 
         /// <summary> Metadata for the metrics. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="unit"></param>
         /// <param name="primaryAggregationType"></param>
         /// <param name="metricAvailabilities"></param>
@@ -10453,21 +10840,44 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static ResourceMetricDefinition ResourceMetricDefinition(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string unit, string primaryAggregationType, IEnumerable<ResourceMetricAvailability> metricAvailabilities, Uri resourceUri, IReadOnlyDictionary<string, string> properties, string kind)
         {
-            return new ResourceMetricDefinition(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties ?? new ChangeTrackingDictionary<string, string>(),
-                kind,
-                default);
+            return new ResourceMetricDefinition(properties ?? new ChangeTrackingDictionary<string, string>(), kind, default);
+        }
+
+        /// <summary> Usage of the quota resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="displayName"> Friendly name shown in the UI. </param>
+        /// <param name="resourceName"> Name of the quota resource. </param>
+        /// <param name="unit"> Units of measurement for the quota resource. </param>
+        /// <param name="currentValue"> The current value of the resource counter. </param>
+        /// <param name="limit"> The resource limit. </param>
+        /// <param name="nextResetOn"> Next reset time for the resource counter. </param>
+        /// <param name="computeMode"> Compute mode used for this usage. </param>
+        /// <param name="siteMode"> Site mode used for this usage. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="Models.AppServiceUsage"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AppServiceUsage AppServiceUsage(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string displayName, string resourceName, string unit, long? currentValue, long? limit, DateTimeOffset? nextResetOn, ComputeModeOption? computeMode, string siteMode, string kind)
+        {
+            return new AppServiceUsage(displayName is null && resourceName is null && unit is null && currentValue is null && limit is null && nextResetOn is null && computeMode is null && siteMode is null ? default : new UsageProperties(
+                displayName,
+                resourceName,
+                unit,
+                currentValue,
+                limit,
+                nextResetOn,
+                computeMode,
+                siteMode,
+                default), kind, default);
         }
 
         /// <summary> Remote Private Endpoint Connection ARM resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the private endpoint connection. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <param name="provisioningState"></param>
         /// <param name="privateEndpointId"></param>
@@ -10477,21 +10887,14 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static RemotePrivateEndpointConnectionARMResourceData RemotePrivateEndpointConnectionARMResourceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, string provisioningState, ResourceIdentifier privateEndpointId, PrivateLinkConnectionState privateLinkServiceConnectionState, IEnumerable<IPAddress> ipAddresses)
         {
-            return new RemotePrivateEndpointConnectionARMResourceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && privateEndpointId is null && privateLinkServiceConnectionState is null && ipAddresses is null ? default : new RemotePrivateEndpointConnectionARMResourceProperties(provisioningState, privateEndpointId is null ? default : new ArmIdWrapper(privateEndpointId, default), privateLinkServiceConnectionState, (ipAddresses ?? new ChangeTrackingList<IPAddress>()).ToList(), default),
-                kind,
-                default);
+            return new RemotePrivateEndpointConnectionARMResourceData(provisioningState is null && privateEndpointId is null && privateLinkServiceConnectionState is null && ipAddresses is null ? default : new RemotePrivateEndpointConnectionARMResourceProperties(provisioningState, privateEndpointId is null ? default : new ArmIdWrapper(privateEndpointId, default), privateLinkServiceConnectionState, (ipAddresses ?? new ChangeTrackingList<IPAddress>()).ToList(), default), name, kind, default);
         }
 
         /// <summary> Represents a recommendation rule that the recommendation engine can perform. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the recommendation. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <param name="recommendationName"> Unique name of the rule. </param>
         /// <param name="displayName"> UI friendly name of the rule. </param>
@@ -10513,28 +10916,21 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static RecommendationRuleData RecommendationRuleData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, string recommendationName, string displayName, string message, Guid? recommendationId, string description, string actionName, NotificationLevel? level, RecommendationChannel? channels, IEnumerable<string> categoryTags, bool? isDynamic, string extensionName, string bladeName, string forwardLink)
         {
-            return new RecommendationRuleData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                recommendationName is null && displayName is null && message is null && recommendationId is null && description is null && actionName is null && level is null && channels is null && categoryTags is null && isDynamic is null && extensionName is null && bladeName is null && forwardLink is null ? default : new RecommendationRuleProperties(
-                    recommendationName,
-                    displayName,
-                    message,
-                    recommendationId,
-                    description,
-                    actionName,
-                    level,
-                    channels,
-                    (categoryTags ?? new ChangeTrackingList<string>()).ToList(),
-                    isDynamic,
-                    extensionName,
-                    bladeName,
-                    forwardLink,
-                    default),
-                kind,
-                default);
+            return new RecommendationRuleData(recommendationName is null && displayName is null && message is null && recommendationId is null && description is null && actionName is null && level is null && channels is null && categoryTags is null && isDynamic is null && extensionName is null && bladeName is null && forwardLink is null ? default : new RecommendationRuleProperties(
+                recommendationName,
+                displayName,
+                message,
+                recommendationId,
+                description,
+                actionName,
+                level,
+                channels,
+                (categoryTags ?? new ChangeTrackingList<string>()).ToList(),
+                isDynamic,
+                extensionName,
+                bladeName,
+                forwardLink,
+                default), name, kind, default);
         }
 
         /// <summary> ARM resource for a app service plan. </summary>
@@ -10613,10 +11009,10 @@ namespace Azure.ResourceManager.AppService.Models
         }
 
         /// <summary> Hybrid Connection contract. This is used to configure a Hybrid Connection. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the Service Bus relay. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <param name="serviceBusNamespace"> The name of the Service Bus namespace. </param>
         /// <param name="relayName"> The name of the Service Bus relay. </param>
@@ -10633,30 +11029,38 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static HybridConnectionData HybridConnectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, string serviceBusNamespace, string relayName, ResourceIdentifier relayArmId, string hostname, int? port, string sendKeyName, string sendKeyValue, string serviceBusSuffix)
         {
-            return new HybridConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                serviceBusNamespace is null && relayName is null && relayArmId is null && hostname is null && port is null && sendKeyName is null && sendKeyValue is null && serviceBusSuffix is null ? default : new HybridConnectionProperties(
-                    serviceBusNamespace,
-                    relayName,
-                    relayArmId,
-                    hostname,
-                    port,
-                    sendKeyName,
-                    sendKeyValue,
-                    serviceBusSuffix,
-                    default),
-                kind,
-                default);
+            return new HybridConnectionData(serviceBusNamespace is null && relayName is null && relayArmId is null && hostname is null && port is null && sendKeyName is null && sendKeyValue is null && serviceBusSuffix is null ? default : new HybridConnectionProperties(
+                serviceBusNamespace,
+                relayName,
+                relayArmId,
+                hostname,
+                port,
+                sendKeyName,
+                sendKeyValue,
+                serviceBusSuffix,
+                default), name, kind, default);
+        }
+
+        /// <summary> Hybrid Connection key contract. This has the send key name and value for a Hybrid Connection. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="sendKeyName"> The name of the send key. </param>
+        /// <param name="sendKeyValue"> The value of the send key. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="Models.HybridConnectionKey"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static HybridConnectionKey HybridConnectionKey(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string sendKeyName, string sendKeyValue, string kind)
+        {
+            return new HybridConnectionKey(sendKeyName is null && sendKeyValue is null ? default : new HybridConnectionKeyProperties(sendKeyName, sendKeyValue, default), kind, default);
         }
 
         /// <summary> Hybrid Connection limits contract. This is used to return the plan limits of Hybrid Connections. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <param name="current"> The current number of Hybrid Connections. </param>
         /// <param name="maximum"> The maximum number of Hybrid Connections allowed. </param>
@@ -10664,21 +11068,14 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static HybridConnectionLimitData HybridConnectionLimitData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, int? current, int? maximum)
         {
-            return new HybridConnectionLimitData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                current is null && maximum is null ? default : new HybridConnectionLimitProperties(current, maximum, default),
-                kind,
-                default);
+            return new HybridConnectionLimitData(current is null && maximum is null ? default : new HybridConnectionLimitProperties(current, maximum, default), name, kind, default);
         }
 
         /// <summary> Virtual Network information ARM resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the Virtual Network. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <param name="vnetResourceId"> The Virtual Network's resource ID. </param>
         /// <param name="certThumbprintString"> The client certificate thumbprint. </param>
@@ -10691,29 +11088,22 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static AppServiceVirtualNetworkData AppServiceVirtualNetworkData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, ResourceIdentifier vnetResourceId, string certThumbprintString, string certBlob, IEnumerable<AppServiceVirtualNetworkRoute> routes, bool? isResyncRequired, string dnsServers, bool? isSwift)
         {
-            return new AppServiceVirtualNetworkData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                vnetResourceId is null && certThumbprintString is null && certBlob is null && routes is null && isResyncRequired is null && dnsServers is null && isSwift is null ? default : new AppServiceVirtualNetworkProperties(
-                    vnetResourceId,
-                    certThumbprintString,
-                    certBlob,
-                    (routes ?? new ChangeTrackingList<AppServiceVirtualNetworkRoute>()).ToList(),
-                    isResyncRequired,
-                    dnsServers,
-                    isSwift,
-                    default),
-                kind,
-                default);
+            return new AppServiceVirtualNetworkData(vnetResourceId is null && certThumbprintString is null && certBlob is null && routes is null && isResyncRequired is null && dnsServers is null && isSwift is null ? default : new AppServiceVirtualNetworkProperties(
+                vnetResourceId,
+                certThumbprintString,
+                certBlob,
+                (routes ?? new ChangeTrackingList<AppServiceVirtualNetworkRoute>()).ToList(),
+                isResyncRequired,
+                dnsServers,
+                isSwift,
+                default), name, kind, default);
         }
 
         /// <summary> Virtual Network route contract used to pass routing information for a Virtual Network. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the Virtual Network route. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <param name="startAddress"> The starting address for this route. This may also include a CIDR notation, in which case the end address must not be specified. </param>
         /// <param name="endAddress"> The ending address for this route. If the start address is specified in CIDR notation, this must be omitted. </param>
@@ -10728,21 +11118,14 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static AppServiceVirtualNetworkRoute AppServiceVirtualNetworkRoute(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, string startAddress, string endAddress, AppServiceVirtualNetworkRouteType? routeType)
         {
-            return new AppServiceVirtualNetworkRoute(
-                id,
-                name,
-                resourceType,
-                systemData,
-                startAddress is null && endAddress is null && routeType is null ? default : new VnetRouteProperties(startAddress, endAddress, routeType, default),
-                kind,
-                default);
+            return new AppServiceVirtualNetworkRoute(startAddress is null && endAddress is null && routeType is null ? default : new VnetRouteProperties(startAddress, endAddress, routeType, default), name, kind, default);
         }
 
         /// <summary> The Virtual Network gateway contract. This is used to give the Virtual Network gateway access to the VPN package. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the gateway. Only the 'primary' gateway is supported. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <param name="vnetName"> The Virtual Network name. </param>
         /// <param name="vpnPackageUri"> The URI where the VPN package can be downloaded. </param>
@@ -10750,14 +11133,7 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static AppServiceVirtualNetworkGatewayData AppServiceVirtualNetworkGatewayData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, string vnetName, Uri vpnPackageUri)
         {
-            return new AppServiceVirtualNetworkGatewayData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                vnetName is null && vpnPackageUri is null ? default : new VnetGatewayProperties(vnetName, vpnPackageUri, default),
-                kind,
-                default);
+            return new AppServiceVirtualNetworkGatewayData(vnetName is null && vpnPackageUri is null ? default : new VnetGatewayProperties(vnetName, vpnPackageUri, default), name, kind, default);
         }
 
         /// <summary> ARM resource for a site. </summary>
@@ -10889,10 +11265,10 @@ namespace Azure.ResourceManager.AppService.Models
         }
 
         /// <summary> Custom domain analysis. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="isHostnameAlreadyVerified"> &lt;code&gt;true&lt;/code&gt; if hostname is already verified; otherwise, &lt;code&gt;false&lt;/code&gt;. </param>
         /// <param name="customDomainVerificationTest"> DNS verification test result. </param>
         /// <param name="customDomainVerificationFailureInfo"></param>
@@ -10909,33 +11285,50 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static CustomHostnameAnalysisResult CustomHostnameAnalysisResult(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, bool? isHostnameAlreadyVerified, DnsVerificationTestResult? customDomainVerificationTest, ResponseError customDomainVerificationFailureInfo, bool? hasConflictOnScaleUnit, bool? hasConflictAcrossSubscription, string conflictingAppResourceId, IEnumerable<string> cNameRecords, IEnumerable<string> txtRecords, IEnumerable<string> aRecords, IEnumerable<string> alternateCNameRecords, IEnumerable<string> alternateTxtRecords, string kind)
         {
-            return new CustomHostnameAnalysisResult(
-                id,
-                name,
-                resourceType,
-                systemData,
-                isHostnameAlreadyVerified is null && customDomainVerificationTest is null && hasConflictOnScaleUnit is null && hasConflictAcrossSubscription is null && conflictingAppResourceId is null && cNameRecords is null && txtRecords is null && aRecords is null && alternateCNameRecords is null && alternateTxtRecords is null ? default : new CustomHostnameAnalysisResultProperties(
-                    isHostnameAlreadyVerified,
-                    customDomainVerificationTest,
-                    default,
-                    hasConflictOnScaleUnit,
-                    hasConflictAcrossSubscription,
-                    conflictingAppResourceId,
-                    (cNameRecords ?? new ChangeTrackingList<string>()).ToList(),
-                    (txtRecords ?? new ChangeTrackingList<string>()).ToList(),
-                    (aRecords ?? new ChangeTrackingList<string>()).ToList(),
-                    (alternateCNameRecords ?? new ChangeTrackingList<string>()).ToList(),
-                    (alternateTxtRecords ?? new ChangeTrackingList<string>()).ToList(),
-                    default),
-                kind,
-                default);
+            return new CustomHostnameAnalysisResult(isHostnameAlreadyVerified is null && customDomainVerificationTest is null && hasConflictOnScaleUnit is null && hasConflictAcrossSubscription is null && conflictingAppResourceId is null && cNameRecords is null && txtRecords is null && aRecords is null && alternateCNameRecords is null && alternateTxtRecords is null ? default : new CustomHostnameAnalysisResultProperties(
+                isHostnameAlreadyVerified,
+                customDomainVerificationTest,
+                default,
+                hasConflictOnScaleUnit,
+                hasConflictAcrossSubscription,
+                conflictingAppResourceId,
+                (cNameRecords ?? new ChangeTrackingList<string>()).ToList(),
+                (txtRecords ?? new ChangeTrackingList<string>()).ToList(),
+                (aRecords ?? new ChangeTrackingList<string>()).ToList(),
+                (alternateCNameRecords ?? new ChangeTrackingList<string>()).ToList(),
+                (alternateTxtRecords ?? new ChangeTrackingList<string>()).ToList(),
+                default), kind, default);
+        }
+
+        /// <summary> Description of a backup which will be performed. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="backupName"> Name of the backup. </param>
+        /// <param name="isEnabled"> True if the backup schedule is enabled (must be included in that case), false if the backup schedule should be disabled. </param>
+        /// <param name="storageAccountUri"> SAS URL to the container. </param>
+        /// <param name="backupSchedule"> Schedule for the backup if it is executed periodically. </param>
+        /// <param name="databases"> Databases included in the backup. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="Models.WebAppBackupInfo"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static WebAppBackupInfo WebAppBackupInfo(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string backupName, bool? isEnabled, Uri storageAccountUri, WebAppBackupSchedule backupSchedule, IEnumerable<AppServiceDatabaseBackupSetting> databases, string kind)
+        {
+            return new WebAppBackupInfo(backupName is null && isEnabled is null && storageAccountUri is null && backupSchedule is null && databases is null ? default : new BackupRequestProperties(
+                backupName,
+                isEnabled,
+                storageAccountUri,
+                backupSchedule,
+                (databases ?? new ChangeTrackingList<AppServiceDatabaseBackupSetting>()).ToList(),
+                default), kind, default);
         }
 
         /// <summary> Backup description. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> ID of the backup. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <param name="backupId"> Id of the backup. </param>
         /// <param name="storageAccountUri"> SAS URL for the storage account container which contains this backup. </param>
@@ -10955,57 +11348,313 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static WebAppBackupData WebAppBackupData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, int? backupId, Uri storageAccountUri, string blobName, string backupName, WebAppBackupStatus? status, long? sizeInBytes, DateTimeOffset? createdOn, string log, IEnumerable<AppServiceDatabaseBackupSetting> databases, bool? isScheduled, DateTimeOffset? lastRestoreOn, DateTimeOffset? finishedOn, string correlationId, long? websiteSizeInBytes)
         {
-            return new WebAppBackupData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                backupId is null && storageAccountUri is null && blobName is null && backupName is null && status is null && sizeInBytes is null && createdOn is null && log is null && databases is null && isScheduled is null && lastRestoreOn is null && finishedOn is null && correlationId is null && websiteSizeInBytes is null ? default : new BackupItemProperties(
-                    backupId,
-                    storageAccountUri,
-                    blobName,
-                    backupName,
-                    status,
-                    sizeInBytes,
-                    createdOn,
-                    log,
-                    (databases ?? new ChangeTrackingList<AppServiceDatabaseBackupSetting>()).ToList(),
-                    isScheduled,
-                    lastRestoreOn,
-                    finishedOn,
-                    correlationId,
-                    websiteSizeInBytes,
-                    default),
-                kind,
-                default);
+            return new WebAppBackupData(backupId is null && storageAccountUri is null && blobName is null && backupName is null && status is null && sizeInBytes is null && createdOn is null && log is null && databases is null && isScheduled is null && lastRestoreOn is null && finishedOn is null && correlationId is null && websiteSizeInBytes is null ? default : new BackupItemProperties(
+                backupId,
+                storageAccountUri,
+                blobName,
+                backupName,
+                status,
+                sizeInBytes,
+                createdOn,
+                log,
+                (databases ?? new ChangeTrackingList<AppServiceDatabaseBackupSetting>()).ToList(),
+                isScheduled,
+                lastRestoreOn,
+                finishedOn,
+                correlationId,
+                websiteSizeInBytes,
+                default), name, kind, default);
+        }
+
+        /// <summary> Description of a restore request. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="storageAccountUri"> SAS URL to the container. </param>
+        /// <param name="blobName"> Name of a blob which contains the backup. </param>
+        /// <param name="canOverwrite"> &lt;code&gt;true&lt;/code&gt; if the restore operation can overwrite target app; otherwise, &lt;code&gt;false&lt;/code&gt;. &lt;code&gt;true&lt;/code&gt; is needed if trying to restore over an existing app. </param>
+        /// <param name="siteName"> Name of an app. </param>
+        /// <param name="databases"> Collection of databases which should be restored. This list has to match the list of databases included in the backup. </param>
+        /// <param name="ignoreConflictingHostNames"> Changes a logic when restoring an app with custom domains. &lt;code&gt;true&lt;/code&gt; to remove custom domains automatically. If &lt;code&gt;false&lt;/code&gt;, custom domains are added to \nthe app's object when it is being restored, but that might fail due to conflicts during the operation. </param>
+        /// <param name="ignoreDatabases"> Ignore the databases and only restore the site content. </param>
+        /// <param name="appServicePlan"> Specify app service plan that will own restored site. </param>
+        /// <param name="operationType"> Operation type. </param>
+        /// <param name="adjustConnectionStrings"> &lt;code&gt;true&lt;/code&gt; if SiteConfig.ConnectionStrings should be set in new app; otherwise, &lt;code&gt;false&lt;/code&gt;. </param>
+        /// <param name="hostingEnvironment"> App Service Environment name, if needed (only when restoring an app to an App Service Environment). </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="Models.RestoreRequestInfo"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RestoreRequestInfo RestoreRequestInfo(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, Uri storageAccountUri, string blobName, bool? canOverwrite, string siteName, IEnumerable<AppServiceDatabaseBackupSetting> databases, bool? ignoreConflictingHostNames, bool? ignoreDatabases, string appServicePlan, BackupRestoreOperationType? operationType, bool? adjustConnectionStrings, string hostingEnvironment, string kind)
+        {
+            return new RestoreRequestInfo(storageAccountUri is null && blobName is null && canOverwrite is null && siteName is null && databases is null && ignoreConflictingHostNames is null && ignoreDatabases is null && appServicePlan is null && operationType is null && adjustConnectionStrings is null && hostingEnvironment is null ? default : new RestoreRequestProperties(
+                storageAccountUri,
+                blobName,
+                canOverwrite.GetValueOrDefault(),
+                siteName,
+                (databases ?? new ChangeTrackingList<AppServiceDatabaseBackupSetting>()).ToList(),
+                ignoreConflictingHostNames,
+                ignoreDatabases,
+                appServicePlan,
+                operationType,
+                adjustConnectionStrings,
+                hostingEnvironment,
+                default), kind, default);
         }
 
         /// <summary> Publishing Credentials Policies parameters. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <param name="allow"> &lt;code&gt;true&lt;/code&gt; to allow access to a publishing method; otherwise, &lt;code&gt;false&lt;/code&gt;. </param>
         /// <returns> A new <see cref="AppService.CsmPublishingCredentialsPoliciesEntityData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static CsmPublishingCredentialsPoliciesEntityData CsmPublishingCredentialsPoliciesEntityData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, bool? allow)
         {
-            return new CsmPublishingCredentialsPoliciesEntityData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                allow is null ? default : new CsmPublishingCredentialsPoliciesEntityProperties(allow.GetValueOrDefault(), default),
-                kind,
-                default);
+            return new CsmPublishingCredentialsPoliciesEntityData(allow is null ? default : new CsmPublishingCredentialsPoliciesEntityProperties(allow.GetValueOrDefault(), default), name, kind, default);
+        }
+
+        /// <summary> String dictionary resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Settings. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="Models.AppServiceConfigurationDictionary"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AppServiceConfigurationDictionary AppServiceConfigurationDictionary(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> properties, string kind)
+        {
+            return new AppServiceConfigurationDictionary(properties ?? new ChangeTrackingDictionary<string, string>(), kind, default);
+        }
+
+        /// <summary> Configuration settings for the Azure App Service Authentication / Authorization feature. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="isEnabled"> &lt;code&gt;true&lt;/code&gt; if the Authentication / Authorization feature is enabled for the current app; otherwise, &lt;code&gt;false&lt;/code&gt;. </param>
+        /// <param name="runtimeVersion">
+        /// The RuntimeVersion of the Authentication / Authorization feature in use for the current app.
+        /// The setting in this value can control the behavior of certain features in the Authentication / Authorization module.
+        /// </param>
+        /// <param name="unauthenticatedClientAction"> The action to take when an unauthenticated client attempts to access the app. </param>
+        /// <param name="isTokenStoreEnabled">
+        /// &lt;code&gt;true&lt;/code&gt; to durably store platform-specific security tokens that are obtained during login flows; otherwise, &lt;code&gt;false&lt;/code&gt;.
+        /// The default is &lt;code&gt;false&lt;/code&gt;.
+        /// </param>
+        /// <param name="allowedExternalRedirectUrls">
+        /// External URLs that can be redirected to as part of logging in or logging out of the app. Note that the query string part of the URL is ignored.
+        /// This is an advanced setting typically only needed by Windows Store application backends.
+        /// Note that URLs within the current domain are always implicitly allowed.
+        /// </param>
+        /// <param name="defaultProvider">
+        /// The default authentication provider to use when multiple providers are configured.
+        /// This setting is only needed if multiple providers are configured and the unauthenticated client
+        /// action is set to "RedirectToLoginPage".
+        /// </param>
+        /// <param name="tokenRefreshExtensionHours">
+        /// The number of hours after session token expiration that a session token can be used to
+        /// call the token refresh API. The default is 72 hours.
+        /// </param>
+        /// <param name="clientId">
+        /// The Client ID of this relying party application, known as the client_id.
+        /// This setting is required for enabling OpenID Connection authentication with Azure Active Directory or
+        /// other 3rd party OpenID Connect providers.
+        /// More information on OpenID Connect: http://openid.net/specs/openid-connect-core-1_0.html
+        /// </param>
+        /// <param name="clientSecret">
+        /// The Client Secret of this relying party application (in Azure Active Directory, this is also referred to as the Key).
+        /// This setting is optional. If no client secret is configured, the OpenID Connect implicit auth flow is used to authenticate end users.
+        /// Otherwise, the OpenID Connect Authorization Code Flow is used to authenticate end users.
+        /// More information on OpenID Connect: http://openid.net/specs/openid-connect-core-1_0.html
+        /// </param>
+        /// <param name="clientSecretSettingName"> The app setting name that contains the client secret of the relying party application. </param>
+        /// <param name="clientSecretCertificateThumbprintString">
+        /// An alternative to the client secret, that is the thumbprint of a certificate used for signing purposes. This property acts as
+        /// a replacement for the Client Secret. It is also optional.
+        /// </param>
+        /// <param name="issuer">
+        /// The OpenID Connect Issuer URI that represents the entity which issues access tokens for this application.
+        /// When using Azure Active Directory, this value is the URI of the directory tenant, e.g. `https://sts.windows.net/{tenant-guid}/`.
+        /// This URI is a case-sensitive identifier for the token issuer.
+        /// More information on OpenID Connect Discovery: http://openid.net/specs/openid-connect-discovery-1_0.html
+        /// </param>
+        /// <param name="validateIssuer"> Gets a value indicating whether the issuer should be a valid HTTPS url and be validated as such. </param>
+        /// <param name="allowedAudiences">
+        /// Allowed audience values to consider when validating JSON Web Tokens issued by
+        /// Azure Active Directory. Note that the &lt;code&gt;ClientID&lt;/code&gt; value is always considered an
+        /// allowed audience, regardless of this setting.
+        /// </param>
+        /// <param name="additionalLoginParams">
+        /// Login parameters to send to the OpenID Connect authorization endpoint when
+        /// a user logs in. Each parameter must be in the form "key=value".
+        /// </param>
+        /// <param name="aadClaimsAuthorization"> Gets a JSON string containing the Azure AD Acl settings. </param>
+        /// <param name="googleClientId">
+        /// The OpenID Connect Client ID for the Google web application.
+        /// This setting is required for enabling Google Sign-In.
+        /// Google Sign-In documentation: https://developers.google.com/identity/sign-in/web/
+        /// </param>
+        /// <param name="googleClientSecret">
+        /// The client secret associated with the Google web application.
+        /// This setting is required for enabling Google Sign-In.
+        /// Google Sign-In documentation: https://developers.google.com/identity/sign-in/web/
+        /// </param>
+        /// <param name="googleClientSecretSettingName">
+        /// The app setting name that contains the client secret associated with
+        /// the Google web application.
+        /// </param>
+        /// <param name="googleOAuthScopes">
+        /// The OAuth 2.0 scopes that will be requested as part of Google Sign-In authentication.
+        /// This setting is optional. If not specified, "openid", "profile", and "email" are used as default scopes.
+        /// Google Sign-In documentation: https://developers.google.com/identity/sign-in/web/
+        /// </param>
+        /// <param name="facebookAppId">
+        /// The App ID of the Facebook app used for login.
+        /// This setting is required for enabling Facebook Login.
+        /// Facebook Login documentation: https://developers.facebook.com/docs/facebook-login
+        /// </param>
+        /// <param name="facebookAppSecret">
+        /// The App Secret of the Facebook app used for Facebook Login.
+        /// This setting is required for enabling Facebook Login.
+        /// Facebook Login documentation: https://developers.facebook.com/docs/facebook-login
+        /// </param>
+        /// <param name="facebookAppSecretSettingName"> The app setting name that contains the app secret used for Facebook Login. </param>
+        /// <param name="facebookOAuthScopes">
+        /// The OAuth 2.0 scopes that will be requested as part of Facebook Login authentication.
+        /// This setting is optional.
+        /// Facebook Login documentation: https://developers.facebook.com/docs/facebook-login
+        /// </param>
+        /// <param name="gitHubClientId">
+        /// The Client Id of the GitHub app used for login.
+        /// This setting is required for enabling Github login
+        /// </param>
+        /// <param name="gitHubClientSecret">
+        /// The Client Secret of the GitHub app used for Github Login.
+        /// This setting is required for enabling Github login.
+        /// </param>
+        /// <param name="gitHubClientSecretSettingName">
+        /// The app setting name that contains the client secret of the Github
+        /// app used for GitHub Login.
+        /// </param>
+        /// <param name="gitHubOAuthScopes">
+        /// The OAuth 2.0 scopes that will be requested as part of GitHub Login authentication.
+        /// This setting is optional
+        /// </param>
+        /// <param name="twitterConsumerKey">
+        /// The OAuth 1.0a consumer key of the Twitter application used for sign-in.
+        /// This setting is required for enabling Twitter Sign-In.
+        /// Twitter Sign-In documentation: https://dev.twitter.com/web/sign-in
+        /// </param>
+        /// <param name="twitterConsumerSecret">
+        /// The OAuth 1.0a consumer secret of the Twitter application used for sign-in.
+        /// This setting is required for enabling Twitter Sign-In.
+        /// Twitter Sign-In documentation: https://dev.twitter.com/web/sign-in
+        /// </param>
+        /// <param name="twitterConsumerSecretSettingName">
+        /// The app setting name that contains the OAuth 1.0a consumer secret of the Twitter
+        /// application used for sign-in.
+        /// </param>
+        /// <param name="microsoftAccountClientId">
+        /// The OAuth 2.0 client ID that was created for the app used for authentication.
+        /// This setting is required for enabling Microsoft Account authentication.
+        /// Microsoft Account OAuth documentation: https://dev.onedrive.com/auth/msa_oauth.htm
+        /// </param>
+        /// <param name="microsoftAccountClientSecret">
+        /// The OAuth 2.0 client secret that was created for the app used for authentication.
+        /// This setting is required for enabling Microsoft Account authentication.
+        /// Microsoft Account OAuth documentation: https://dev.onedrive.com/auth/msa_oauth.htm
+        /// </param>
+        /// <param name="microsoftAccountClientSecretSettingName">
+        /// The app setting name containing the OAuth 2.0 client secret that was created for the
+        /// app used for authentication.
+        /// </param>
+        /// <param name="microsoftAccountOAuthScopes">
+        /// The OAuth 2.0 scopes that will be requested as part of Microsoft Account authentication.
+        /// This setting is optional. If not specified, "wl.basic" is used as the default scope.
+        /// Microsoft Account Scopes and permissions documentation: https://msdn.microsoft.com/en-us/library/dn631845.aspx
+        /// </param>
+        /// <param name="isAuthFromFile">
+        /// "true" if the auth config settings should be read from a file,
+        /// "false" otherwise
+        /// </param>
+        /// <param name="authFilePath">
+        /// The path of the config file containing auth settings.
+        /// If the path is relative, base will the site's root directory.
+        /// </param>
+        /// <param name="configVersion">
+        /// The ConfigVersion of the Authentication / Authorization feature in use for the current app.
+        /// The setting in this value can control the behavior of the control plane for Authentication / Authorization.
+        /// </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="Models.SiteAuthSettings"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SiteAuthSettings SiteAuthSettings(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, bool? isEnabled, string runtimeVersion, UnauthenticatedClientAction? unauthenticatedClientAction, bool? isTokenStoreEnabled, IEnumerable<string> allowedExternalRedirectUrls, BuiltInAuthenticationProvider? defaultProvider, double? tokenRefreshExtensionHours, string clientId, string clientSecret, string clientSecretSettingName, string clientSecretCertificateThumbprintString, string issuer, bool? validateIssuer, IEnumerable<string> allowedAudiences, IEnumerable<string> additionalLoginParams, string aadClaimsAuthorization, string googleClientId, string googleClientSecret, string googleClientSecretSettingName, IEnumerable<string> googleOAuthScopes, string facebookAppId, string facebookAppSecret, string facebookAppSecretSettingName, IEnumerable<string> facebookOAuthScopes, string gitHubClientId, string gitHubClientSecret, string gitHubClientSecretSettingName, IEnumerable<string> gitHubOAuthScopes, string twitterConsumerKey, string twitterConsumerSecret, string twitterConsumerSecretSettingName, string microsoftAccountClientId, string microsoftAccountClientSecret, string microsoftAccountClientSecretSettingName, IEnumerable<string> microsoftAccountOAuthScopes, string isAuthFromFile, string authFilePath, string configVersion, string kind)
+        {
+            return new SiteAuthSettings(isEnabled is null && runtimeVersion is null && unauthenticatedClientAction is null && isTokenStoreEnabled is null && allowedExternalRedirectUrls is null && defaultProvider is null && tokenRefreshExtensionHours is null && clientId is null && clientSecret is null && clientSecretSettingName is null && clientSecretCertificateThumbprintString is null && issuer is null && validateIssuer is null && allowedAudiences is null && additionalLoginParams is null && aadClaimsAuthorization is null && googleClientId is null && googleClientSecret is null && googleClientSecretSettingName is null && googleOAuthScopes is null && facebookAppId is null && facebookAppSecret is null && facebookAppSecretSettingName is null && facebookOAuthScopes is null && gitHubClientId is null && gitHubClientSecret is null && gitHubClientSecretSettingName is null && gitHubOAuthScopes is null && twitterConsumerKey is null && twitterConsumerSecret is null && twitterConsumerSecretSettingName is null && microsoftAccountClientId is null && microsoftAccountClientSecret is null && microsoftAccountClientSecretSettingName is null && microsoftAccountOAuthScopes is null && isAuthFromFile is null && authFilePath is null && configVersion is null ? default : new SiteAuthSettingsProperties(
+                isEnabled,
+                runtimeVersion,
+                unauthenticatedClientAction,
+                isTokenStoreEnabled,
+                (allowedExternalRedirectUrls ?? new ChangeTrackingList<string>()).ToList(),
+                defaultProvider,
+                tokenRefreshExtensionHours,
+                clientId,
+                clientSecret,
+                clientSecretSettingName,
+                clientSecretCertificateThumbprintString,
+                issuer,
+                validateIssuer,
+                (allowedAudiences ?? new ChangeTrackingList<string>()).ToList(),
+                (additionalLoginParams ?? new ChangeTrackingList<string>()).ToList(),
+                aadClaimsAuthorization,
+                googleClientId,
+                googleClientSecret,
+                googleClientSecretSettingName,
+                (googleOAuthScopes ?? new ChangeTrackingList<string>()).ToList(),
+                facebookAppId,
+                facebookAppSecret,
+                facebookAppSecretSettingName,
+                (facebookOAuthScopes ?? new ChangeTrackingList<string>()).ToList(),
+                gitHubClientId,
+                gitHubClientSecret,
+                gitHubClientSecretSettingName,
+                (gitHubOAuthScopes ?? new ChangeTrackingList<string>()).ToList(),
+                twitterConsumerKey,
+                twitterConsumerSecret,
+                twitterConsumerSecretSettingName,
+                microsoftAccountClientId,
+                microsoftAccountClientSecret,
+                microsoftAccountClientSecretSettingName,
+                (microsoftAccountOAuthScopes ?? new ChangeTrackingList<string>()).ToList(),
+                isAuthFromFile,
+                authFilePath,
+                configVersion,
+                default), kind, default);
+        }
+
+        /// <summary> AzureStorageInfo dictionary resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Azure storage accounts. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="Models.AzureStoragePropertyDictionary"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AzureStoragePropertyDictionary AzureStoragePropertyDictionary(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, AppServiceStorageAccessInfo> properties, string kind)
+        {
+            return new AzureStoragePropertyDictionary(properties ?? new ChangeTrackingDictionary<string, AppServiceStorageAccessInfo>(), kind, default);
         }
 
         /// <summary> Description of site key vault references. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> App Setting key name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <param name="reference"></param>
         /// <param name="status"></param>
@@ -11020,31 +11669,38 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static ApiKeyVaultReferenceData ApiKeyVaultReferenceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, string reference, ResolveStatus? status, string vaultName, string secretName, string secretVersion, ManagedServiceIdentity identity, string details, ConfigReferenceSource? source, string activeVersion)
         {
-            return new ApiKeyVaultReferenceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                reference is null && status is null && vaultName is null && secretName is null && secretVersion is null && identity is null && details is null && source is null && activeVersion is null ? default : new ApiKeyVaultReferenceProperties(
-                    reference,
-                    status,
-                    vaultName,
-                    secretName,
-                    secretVersion,
-                    identity,
-                    details,
-                    source,
-                    activeVersion,
-                    default),
-                kind,
-                default);
+            return new ApiKeyVaultReferenceData(reference is null && status is null && vaultName is null && secretName is null && secretVersion is null && identity is null && details is null && source is null && activeVersion is null ? default : new ApiKeyVaultReferenceProperties(
+                reference,
+                status,
+                vaultName,
+                secretName,
+                secretVersion,
+                identity,
+                details,
+                source,
+                activeVersion,
+                default), name, kind, default);
+        }
+
+        /// <summary> String dictionary resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Connection strings. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="Models.ConnectionStringDictionary"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ConnectionStringDictionary ConnectionStringDictionary(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, ConnStringValueTypePair> properties, string kind)
+        {
+            return new ConnectionStringDictionary(properties ?? new ChangeTrackingDictionary<string, ConnStringValueTypePair>(), kind, default);
         }
 
         /// <summary> Configuration of App Service site logs. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <param name="applicationLogs"> Application logs configuration. </param>
         /// <param name="httpLogs"> HTTP logs configuration. </param>
@@ -11054,21 +11710,14 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static SiteLogsConfigData SiteLogsConfigData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, ApplicationLogsConfig applicationLogs, AppServiceHttpLogsConfig httpLogs, bool? isFailedRequestsTracingEnabled, bool? isDetailedErrorMessagesEnabled)
         {
-            return new SiteLogsConfigData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                applicationLogs is null && httpLogs is null && isFailedRequestsTracingEnabled is null && isDetailedErrorMessagesEnabled is null ? default : new SiteLogsConfigProperties(applicationLogs, httpLogs, isFailedRequestsTracingEnabled is null ? default : new WebAppEnabledConfig(isFailedRequestsTracingEnabled, default), isDetailedErrorMessagesEnabled is null ? default : new WebAppEnabledConfig(isDetailedErrorMessagesEnabled, default), default),
-                kind,
-                default);
+            return new SiteLogsConfigData(applicationLogs is null && httpLogs is null && isFailedRequestsTracingEnabled is null && isDetailedErrorMessagesEnabled is null ? default : new SiteLogsConfigProperties(applicationLogs, httpLogs, isFailedRequestsTracingEnabled is null ? default : new WebAppEnabledConfig(isFailedRequestsTracingEnabled, default), isDetailedErrorMessagesEnabled is null ? default : new WebAppEnabledConfig(isDetailedErrorMessagesEnabled, default), default), name, kind, default);
         }
 
         /// <summary> Slot Config names azure resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <param name="connectionStringNames"> List of connection string names. </param>
         /// <param name="appSettingNames"> List of application settings names. </param>
@@ -11077,21 +11726,14 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static SlotConfigNamesResourceData SlotConfigNamesResourceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, IEnumerable<string> connectionStringNames, IEnumerable<string> appSettingNames, IEnumerable<string> azureStorageConfigNames)
         {
-            return new SlotConfigNamesResourceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                connectionStringNames is null && appSettingNames is null && azureStorageConfigNames is null ? default : new SlotConfigNamesProperties((connectionStringNames ?? new ChangeTrackingList<string>()).ToList(), (appSettingNames ?? new ChangeTrackingList<string>()).ToList(), (azureStorageConfigNames ?? new ChangeTrackingList<string>()).ToList(), default),
-                kind,
-                default);
+            return new SlotConfigNamesResourceData(connectionStringNames is null && appSettingNames is null && azureStorageConfigNames is null ? default : new SlotConfigNamesProperties((connectionStringNames ?? new ChangeTrackingList<string>()).ToList(), (appSettingNames ?? new ChangeTrackingList<string>()).ToList(), (azureStorageConfigNames ?? new ChangeTrackingList<string>()).ToList(), default), name, kind, default);
         }
 
         /// <summary> Continuous Web Job Information. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of Web Job. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <param name="status"> Job status. </param>
         /// <param name="detailedStatus"> Detailed status. </param>
@@ -11107,32 +11749,25 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static ContinuousWebJobData ContinuousWebJobData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, ContinuousWebJobStatus? status, string detailedStatus, Uri logUri, string runCommand, Uri uri, Uri extraInfoUri, WebJobType? webJobType, string error, bool? isUsingSdk, IDictionary<string, BinaryData> settings)
         {
-            return new ContinuousWebJobData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                status is null && detailedStatus is null && logUri is null && runCommand is null && uri is null && extraInfoUri is null && webJobType is null && error is null && isUsingSdk is null && settings is null ? default : new ContinuousWebJobProperties(
-                    status,
-                    detailedStatus,
-                    logUri,
-                    runCommand,
-                    uri,
-                    extraInfoUri,
-                    webJobType,
-                    error,
-                    isUsingSdk,
-                    settings ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                    default),
-                kind,
-                default);
+            return new ContinuousWebJobData(status is null && detailedStatus is null && logUri is null && runCommand is null && uri is null && extraInfoUri is null && webJobType is null && error is null && isUsingSdk is null && settings is null ? default : new ContinuousWebJobProperties(
+                status,
+                detailedStatus,
+                logUri,
+                runCommand,
+                uri,
+                extraInfoUri,
+                webJobType,
+                error,
+                isUsingSdk,
+                settings ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                default), name, kind, default);
         }
 
         /// <summary> User credentials used for publishing activity. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Deployment ID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <param name="status"> Deployment status. </param>
         /// <param name="message"> Details about deployment status. </param>
@@ -11147,31 +11782,48 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static WebAppDeploymentData WebAppDeploymentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, int? status, string message, string author, string deployer, string authorEmail, DateTimeOffset? startOn, DateTimeOffset? endOn, bool? isActive, string details)
         {
-            return new WebAppDeploymentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                status is null && message is null && author is null && deployer is null && authorEmail is null && isActive is null && details is null ? default : new DeploymentProperties(
-                    status,
-                    message,
-                    author,
-                    deployer,
-                    authorEmail,
-                    default,
-                    default,
-                    isActive,
-                    details,
-                    default),
-                kind,
-                default);
+            return new WebAppDeploymentData(status is null && message is null && author is null && deployer is null && authorEmail is null && isActive is null && details is null ? default : new DeploymentProperties(
+                status,
+                message,
+                author,
+                deployer,
+                authorEmail,
+                default,
+                default,
+                isActive,
+                details,
+                default), name, kind, default);
+        }
+
+        /// <summary> Class representing a diagnostic analysis done on an application. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="startOn"></param>
+        /// <param name="endOn"></param>
+        /// <param name="abnormalTimePeriods"> List of time periods. </param>
+        /// <param name="payload"> Data by each detector. </param>
+        /// <param name="nonCorrelatedDetectors"> Data by each detector for detectors that did not corelate. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="Models.DiagnosticAnalysis"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DiagnosticAnalysis DiagnosticAnalysis(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DateTimeOffset? startOn, DateTimeOffset? endOn, IEnumerable<AbnormalTimePeriod> abnormalTimePeriods, IEnumerable<AnalysisDetectorEvidences> payload, IEnumerable<DetectorDefinition> nonCorrelatedDetectors, string kind)
+        {
+            return new DiagnosticAnalysis(abnormalTimePeriods is null && payload is null && nonCorrelatedDetectors is null ? default : new DiagnosticAnalysisProperties(
+                default,
+                default,
+                (abnormalTimePeriods ?? new ChangeTrackingList<AbnormalTimePeriod>()).ToList(),
+                (payload ?? new ChangeTrackingList<AnalysisDetectorEvidences>()).ToList(),
+                (nonCorrelatedDetectors ?? new ChangeTrackingList<DetectorDefinition>()).ToList(),
+                default), kind, default);
         }
 
         /// <summary> ARM resource for a detector definition. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Detector Name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <param name="displayName"> Display name of the detector. </param>
         /// <param name="description"> Description of the detector. </param>
@@ -11181,21 +11833,44 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static DetectorDefinitionResourceData DetectorDefinitionResourceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, string displayName, string description, double? rank, bool? isEnabled)
         {
-            return new DetectorDefinitionResourceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                displayName is null && description is null && rank is null && isEnabled is null ? default : new DetectorDefinition(displayName, description, rank, isEnabled, default),
-                kind,
-                default);
+            return new DetectorDefinitionResourceData(displayName is null && description is null && rank is null && isEnabled is null ? default : new DetectorDefinition(displayName, description, rank, isEnabled, default), name, kind, default);
+        }
+
+        /// <summary> Class representing Response from Diagnostic Detectors. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="startOn"></param>
+        /// <param name="endOn"></param>
+        /// <param name="issueDetected"> Flag representing Issue was detected. </param>
+        /// <param name="detectorDefinition"> Detector's definition. </param>
+        /// <param name="metrics"> Metrics provided by the detector. </param>
+        /// <param name="abnormalTimePeriods"> List of Correlated events found by the detector. </param>
+        /// <param name="data"> Additional Data that detector wants to send. </param>
+        /// <param name="dataSource"> Source of the Data. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="Models.DiagnosticDetectorResponse"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DiagnosticDetectorResponse DiagnosticDetectorResponse(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DateTimeOffset? startOn, DateTimeOffset? endOn, bool? issueDetected, DetectorDefinition detectorDefinition, IEnumerable<DiagnosticMetricSet> metrics, IEnumerable<DetectorAbnormalTimePeriod> abnormalTimePeriods, IEnumerable<IList<AppServiceNameValuePair>> data, DetectorDataSource dataSource, string kind)
+        {
+            return new DiagnosticDetectorResponse(issueDetected is null && detectorDefinition is null && metrics is null && abnormalTimePeriods is null && data is null && dataSource is null ? default : new DiagnosticDetectorResponseProperties(
+                default,
+                default,
+                issueDetected,
+                detectorDefinition,
+                (metrics ?? new ChangeTrackingList<DiagnosticMetricSet>()).ToList(),
+                (abnormalTimePeriods ?? new ChangeTrackingList<DetectorAbnormalTimePeriod>()).ToList(),
+                (data ?? new ChangeTrackingList<IList<AppServiceNameValuePair>>()).ToList(),
+                dataSource is null ? default : new DetectorMetadata(dataSource, default),
+                default), kind, default);
         }
 
         /// <summary> MSDeploy ARM response. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <param name="deployer"> Username of deployer. </param>
         /// <param name="provisioningState"> Provisioning state. </param>
@@ -11206,27 +11881,34 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static MSDeployStatusData MSDeployStatusData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, string deployer, MSDeployProvisioningState? provisioningState, DateTimeOffset? startOn, DateTimeOffset? endOn, bool? isComplete)
         {
-            return new MSDeployStatusData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                deployer is null && provisioningState is null && isComplete is null ? default : new MSDeployStatusProperties(
-                    deployer,
-                    provisioningState,
-                    default,
-                    default,
-                    isComplete,
-                    default),
-                kind,
-                default);
+            return new MSDeployStatusData(deployer is null && provisioningState is null && isComplete is null ? default : new MSDeployStatusProperties(
+                deployer,
+                provisioningState,
+                default,
+                default,
+                isComplete,
+                default), name, kind, default);
+        }
+
+        /// <summary> MSDeploy log. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="entries"> List of log entry messages. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="Models.WebAppMSDeployLog"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static WebAppMSDeployLog WebAppMSDeployLog(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IEnumerable<WebAppMSDeployLogEntry> entries, string kind)
+        {
+            return new WebAppMSDeployLog(entries is null ? default : new MSDeployLogProperties((entries ?? new ChangeTrackingList<WebAppMSDeployLogEntry>()).ToList(), default), kind, default);
         }
 
         /// <summary> Function information. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Function name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <param name="functionAppId"> Function App ID. </param>
         /// <param name="scriptRootPathHref"> Script root path URI. </param>
@@ -11245,35 +11927,28 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static FunctionEnvelopeData FunctionEnvelopeData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, string functionAppId, string scriptRootPathHref, string scriptHref, string configHref, string testDataHref, string secretsFileHref, string href, BinaryData config, IDictionary<string, string> files, string testData, string invokeUrlTemplate, string language, bool? isDisabled)
         {
-            return new FunctionEnvelopeData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                functionAppId is null && scriptRootPathHref is null && scriptHref is null && configHref is null && testDataHref is null && secretsFileHref is null && href is null && config is null && files is null && testData is null && invokeUrlTemplate is null && language is null && isDisabled is null ? default : new FunctionEnvelopeProperties(
-                    functionAppId,
-                    scriptRootPathHref,
-                    scriptHref,
-                    configHref,
-                    testDataHref,
-                    secretsFileHref,
-                    href,
-                    config,
-                    files ?? new ChangeTrackingDictionary<string, string>(),
-                    testData,
-                    invokeUrlTemplate,
-                    language,
-                    isDisabled,
-                    default),
-                kind,
-                default);
+            return new FunctionEnvelopeData(functionAppId is null && scriptRootPathHref is null && scriptHref is null && configHref is null && testDataHref is null && secretsFileHref is null && href is null && config is null && files is null && testData is null && invokeUrlTemplate is null && language is null && isDisabled is null ? default : new FunctionEnvelopeProperties(
+                functionAppId,
+                scriptRootPathHref,
+                scriptHref,
+                configHref,
+                testDataHref,
+                secretsFileHref,
+                href,
+                config,
+                files ?? new ChangeTrackingDictionary<string, string>(),
+                testData,
+                invokeUrlTemplate,
+                language,
+                isDisabled,
+                default), name, kind, default);
         }
 
         /// <summary> A hostname binding object. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Hostname in the hostname binding. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <param name="siteName"> App Service app name. </param>
         /// <param name="domainId"> Fully qualified ARM domain resource URI. </param>
@@ -11288,31 +11963,24 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static HostNameBindingData HostNameBindingData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, string siteName, string domainId, string azureResourceName, AppServiceResourceType? azureResourceType, CustomHostNameDnsRecordType? customHostNameDnsRecordType, AppServiceHostNameType? hostNameType, HostNameBindingSslState? sslState, string thumbprintString, string virtualIP)
         {
-            return new HostNameBindingData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                siteName is null && domainId is null && azureResourceName is null && azureResourceType is null && customHostNameDnsRecordType is null && hostNameType is null && sslState is null && thumbprintString is null && virtualIP is null ? default : new HostNameBindingProperties(
-                    siteName,
-                    domainId,
-                    azureResourceName,
-                    azureResourceType,
-                    customHostNameDnsRecordType,
-                    hostNameType,
-                    sslState,
-                    thumbprintString,
-                    virtualIP,
-                    default),
-                kind,
-                default);
+            return new HostNameBindingData(siteName is null && domainId is null && azureResourceName is null && azureResourceType is null && customHostNameDnsRecordType is null && hostNameType is null && sslState is null && thumbprintString is null && virtualIP is null ? default : new HostNameBindingProperties(
+                siteName,
+                domainId,
+                azureResourceName,
+                azureResourceType,
+                customHostNameDnsRecordType,
+                hostNameType,
+                sslState,
+                thumbprintString,
+                virtualIP,
+                default), name, kind, default);
         }
 
         /// <summary> The workflow run. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The workflow run name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="waitEndOn"></param>
         /// <param name="startOn"></param>
         /// <param name="endOn"></param>
@@ -11329,33 +11997,153 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static WorkflowRunData WorkflowRunData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DateTimeOffset? waitEndOn, DateTimeOffset? startOn, DateTimeOffset? endOn, WorkflowStatus? status, string code, BinaryData error, string correlationId, string correlationClientTrackingId, WorkflowResourceReference workflow, WorkflowRunTrigger trigger, IReadOnlyDictionary<string, WorkflowOutputContent> outputs, WorkflowRunTrigger response)
         {
-            return new WorkflowRunData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                status is null && code is null && error is null && correlationId is null && correlationClientTrackingId is null && workflow is null && trigger is null && outputs is null && response is null ? default : new WorkflowRunProperties(
-                    default,
-                    default,
-                    default,
-                    status,
-                    code,
-                    error,
-                    correlationId,
-                    correlationClientTrackingId is null ? default : new Correlation(correlationClientTrackingId, default),
-                    workflow,
-                    trigger,
-                    outputs ?? new ChangeTrackingDictionary<string, WorkflowOutputContent>(),
-                    response,
-                    default),
-                default);
+            return new WorkflowRunData(status is null && code is null && error is null && correlationId is null && correlationClientTrackingId is null && workflow is null && trigger is null && outputs is null && response is null ? default : new WorkflowRunProperties(
+                default,
+                default,
+                default,
+                status,
+                code,
+                error,
+                correlationId,
+                correlationClientTrackingId is null ? default : new Correlation(correlationClientTrackingId, default),
+                workflow,
+                trigger,
+                outputs ?? new ChangeTrackingDictionary<string, WorkflowOutputContent>(),
+                response,
+                default), name, default);
+        }
+
+        /// <summary> The workflow run action. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The workflow action name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="startOn"></param>
+        /// <param name="endOn"></param>
+        /// <param name="status"> Gets the status. </param>
+        /// <param name="code"> Gets the code. </param>
+        /// <param name="error"> Gets the error. </param>
+        /// <param name="trackingId"> Gets the tracking id. </param>
+        /// <param name="correlation"> The correlation properties. </param>
+        /// <param name="inputsLink"> Gets the link to inputs. </param>
+        /// <param name="outputsLink"> Gets the link to outputs. </param>
+        /// <param name="trackedProperties"> Gets the tracked properties. </param>
+        /// <param name="retryHistory"> Gets the retry histories. </param>
+        /// <returns> A new <see cref="AppService.WorkflowRunActionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static WorkflowRunActionData WorkflowRunActionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DateTimeOffset? startOn, DateTimeOffset? endOn, WorkflowStatus? status, string code, BinaryData error, string trackingId, WebAppRunActionCorrelation correlation, WebAppContentLink inputsLink, WebAppContentLink outputsLink, BinaryData trackedProperties, IEnumerable<WebAppRetryHistory> retryHistory)
+        {
+            return new WorkflowRunActionData(status is null && code is null && error is null && trackingId is null && correlation is null && inputsLink is null && outputsLink is null && trackedProperties is null && retryHistory is null ? default : new WorkflowRunActionProperties(
+                default,
+                default,
+                status,
+                code,
+                error,
+                trackingId,
+                correlation,
+                inputsLink,
+                outputsLink,
+                trackedProperties,
+                (retryHistory ?? new ChangeTrackingList<WebAppRetryHistory>()).ToList(),
+                default), name, default);
+        }
+
+        /// <summary> The workflow run action repetition definition. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The workflow repetition. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="startOn"></param>
+        /// <param name="endOn"></param>
+        /// <param name="correlation"> The correlation properties. </param>
+        /// <param name="status"> The status of the workflow scope repetition. </param>
+        /// <param name="code"> The workflow scope repetition code. </param>
+        /// <param name="error"> Anything. </param>
+        /// <param name="trackingId"> Gets the tracking id. </param>
+        /// <param name="inputs"> Gets the inputs. </param>
+        /// <param name="inputsLink"> Gets the link to inputs. </param>
+        /// <param name="outputs"> Gets the outputs. </param>
+        /// <param name="outputsLink"> Gets the link to outputs. </param>
+        /// <param name="trackedProperties"> Gets the tracked properties. </param>
+        /// <param name="retryHistory"> Gets the retry histories. </param>
+        /// <param name="iterationCount"></param>
+        /// <param name="repetitionIndexes"> The repetition indexes. </param>
+        /// <returns> A new <see cref="AppService.WorkflowRunActionRepetitionDefinitionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static WorkflowRunActionRepetitionDefinitionData WorkflowRunActionRepetitionDefinitionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, DateTimeOffset? startOn, DateTimeOffset? endOn, WebAppRunActionCorrelation correlation, WorkflowStatus? status, string code, BinaryData error, string trackingId, BinaryData inputs, WebAppContentLink inputsLink, BinaryData outputs, WebAppContentLink outputsLink, BinaryData trackedProperties, IEnumerable<WebAppRetryHistory> retryHistory, int? iterationCount, IEnumerable<WorkflowRunActionRepetitionIndex> repetitionIndexes)
+        {
+            return new WorkflowRunActionRepetitionDefinitionData(tags ?? new ChangeTrackingDictionary<string, string>(), location, correlation is null && status is null && code is null && error is null && trackingId is null && inputs is null && inputsLink is null && outputs is null && outputsLink is null && trackedProperties is null && retryHistory is null && iterationCount is null && repetitionIndexes is null ? default : new WorkflowRunActionRepetitionProperties(
+                default,
+                default,
+                correlation,
+                status,
+                code,
+                error,
+                default,
+                trackingId,
+                inputs,
+                inputsLink,
+                outputs,
+                outputsLink,
+                trackedProperties,
+                (retryHistory ?? new ChangeTrackingList<WebAppRetryHistory>()).ToList(),
+                iterationCount,
+                (repetitionIndexes ?? new ChangeTrackingList<WorkflowRunActionRepetitionIndex>()).ToList()), name, default);
+        }
+
+        /// <summary> The request history. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The request history name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="properties"> The request history properties. </param>
+        /// <returns> A new <see cref="AppService.WebAppRequestHistoryData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static WebAppRequestHistoryData WebAppRequestHistoryData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, WebAppRequestHistoryProperties properties)
+        {
+            return new WebAppRequestHistoryData(tags ?? new ChangeTrackingDictionary<string, string>(), location, properties, name, default);
+        }
+
+        /// <summary> The workflow trigger. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The workflow trigger name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="provisioningState"> Gets the provisioning state. </param>
+        /// <param name="createdOn"> Gets the created time. </param>
+        /// <param name="changedOn"> Gets the changed time. </param>
+        /// <param name="state"> Gets the state. </param>
+        /// <param name="status"> Gets the status. </param>
+        /// <param name="lastExecutionOn"> Gets the last execution time. </param>
+        /// <param name="nextExecutionOn"> Gets the next execution time. </param>
+        /// <param name="recurrence"> Gets the workflow trigger recurrence. </param>
+        /// <param name="workflow"> Gets the reference to workflow. </param>
+        /// <returns> A new <see cref="AppService.WorkflowTriggerData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static WorkflowTriggerData WorkflowTriggerData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, WorkflowTriggerProvisioningState? provisioningState, DateTimeOffset? createdOn, DateTimeOffset? changedOn, WorkflowState? state, WorkflowStatus? status, DateTimeOffset? lastExecutionOn, DateTimeOffset? nextExecutionOn, WorkflowTriggerRecurrence recurrence, WorkflowResourceReference workflow)
+        {
+            return new WorkflowTriggerData(provisioningState is null && createdOn is null && changedOn is null && state is null && status is null && lastExecutionOn is null && nextExecutionOn is null && recurrence is null && workflow is null ? default : new WorkflowTriggerProperties(
+                provisioningState,
+                createdOn,
+                changedOn,
+                state,
+                status,
+                lastExecutionOn,
+                nextExecutionOn,
+                recurrence,
+                workflow,
+                default), name, default);
         }
 
         /// <summary> The workflow trigger history. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The workflow trigger history name. Corresponds to the run name for triggers that resulted in a run. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="startOn"></param>
         /// <param name="endOn"></param>
         /// <param name="scheduledOn"> The scheduled time. </param>
@@ -11372,33 +12160,27 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static WorkflowTriggerHistoryData WorkflowTriggerHistoryData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DateTimeOffset? startOn, DateTimeOffset? endOn, DateTimeOffset? scheduledOn, WorkflowStatus? status, string code, BinaryData error, string trackingId, string correlationClientTrackingId, WebAppContentLink inputsLink, WebAppContentLink outputsLink, bool? isFired, WorkflowResourceReference run)
         {
-            return new WorkflowTriggerHistoryData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                scheduledOn is null && status is null && code is null && error is null && trackingId is null && correlationClientTrackingId is null && inputsLink is null && outputsLink is null && isFired is null && run is null ? default : new WorkflowTriggerHistoryProperties(
-                    default,
-                    default,
-                    scheduledOn,
-                    status,
-                    code,
-                    error,
-                    trackingId,
-                    correlationClientTrackingId is null ? default : new Correlation(correlationClientTrackingId, default),
-                    inputsLink,
-                    outputsLink,
-                    isFired,
-                    run,
-                    default),
-                default);
+            return new WorkflowTriggerHistoryData(scheduledOn is null && status is null && code is null && error is null && trackingId is null && correlationClientTrackingId is null && inputsLink is null && outputsLink is null && isFired is null && run is null ? default : new WorkflowTriggerHistoryProperties(
+                default,
+                default,
+                scheduledOn,
+                status,
+                code,
+                error,
+                trackingId,
+                correlationClientTrackingId is null ? default : new Correlation(correlationClientTrackingId, default),
+                inputsLink,
+                outputsLink,
+                isFired,
+                run,
+                default), name, default);
         }
 
         /// <summary> The workflow type. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="identity"> Managed service identity. </param>
@@ -11420,38 +12202,68 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static WorkflowData WorkflowData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ManagedServiceIdentity identity, WorkflowProvisioningState? provisioningState, DateTimeOffset? createdOn, DateTimeOffset? changedOn, WorkflowState? state, string version, string accessEndpoint, FlowEndpointsConfiguration endpointsConfiguration, FlowAccessControlConfiguration accessControl, WorkflowSku sku, WorkflowResourceReference integrationAccount, WorkflowResourceReference integrationServiceEnvironment, BinaryData definition, IDictionary<string, WorkflowContent> parameters, AppServiceKind? kind)
         {
-            return new WorkflowData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                provisioningState is null && createdOn is null && changedOn is null && state is null && version is null && accessEndpoint is null && endpointsConfiguration is null && accessControl is null && sku is null && integrationAccount is null && integrationServiceEnvironment is null && definition is null && parameters is null && kind is null ? default : new WorkflowProperties(
-                    provisioningState,
-                    createdOn,
-                    changedOn,
-                    state,
-                    version,
-                    accessEndpoint,
-                    endpointsConfiguration,
-                    accessControl,
-                    sku,
-                    integrationAccount,
-                    integrationServiceEnvironment,
-                    definition,
-                    parameters ?? new ChangeTrackingDictionary<string, WorkflowContent>(),
-                    kind,
-                    default),
-                identity,
-                default);
+            return new WorkflowData(tags ?? new ChangeTrackingDictionary<string, string>(), location, provisioningState is null && createdOn is null && changedOn is null && state is null && version is null && accessEndpoint is null && endpointsConfiguration is null && accessControl is null && sku is null && integrationAccount is null && integrationServiceEnvironment is null && definition is null && parameters is null && kind is null ? default : new WorkflowProperties(
+                provisioningState,
+                createdOn,
+                changedOn,
+                state,
+                version,
+                accessEndpoint,
+                endpointsConfiguration,
+                accessControl,
+                sku,
+                integrationAccount,
+                integrationServiceEnvironment,
+                definition,
+                parameters ?? new ChangeTrackingDictionary<string, WorkflowContent>(),
+                kind,
+                default), identity, default);
+        }
+
+        /// <summary> The workflow version. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The workflow versionId. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="provisioningState"> The provisioning state. </param>
+        /// <param name="createdOn"> Gets the created time. </param>
+        /// <param name="changedOn"> Gets the changed time. </param>
+        /// <param name="state"> The state. </param>
+        /// <param name="version"> Gets the version. </param>
+        /// <param name="accessEndpoint"> Gets the access endpoint. </param>
+        /// <param name="endpointsConfiguration"> The endpoints configuration. </param>
+        /// <param name="accessControl"> The access control configuration. </param>
+        /// <param name="sku"> The sku. </param>
+        /// <param name="integrationAccount"> The integration account. </param>
+        /// <param name="definition"> The definition. </param>
+        /// <param name="parameters"> The parameters. </param>
+        /// <returns> A new <see cref="AppService.WorkflowVersionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static WorkflowVersionData WorkflowVersionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, WorkflowProvisioningState? provisioningState, DateTimeOffset? createdOn, DateTimeOffset? changedOn, WorkflowState? state, string version, string accessEndpoint, FlowEndpointsConfiguration endpointsConfiguration, FlowAccessControlConfiguration accessControl, WorkflowSku sku, WorkflowResourceReference integrationAccount, BinaryData definition, IDictionary<string, WorkflowContent> parameters)
+        {
+            return new WorkflowVersionData(tags ?? new ChangeTrackingDictionary<string, string>(), location, provisioningState is null && createdOn is null && changedOn is null && state is null && version is null && accessEndpoint is null && endpointsConfiguration is null && accessControl is null && sku is null && integrationAccount is null && definition is null && parameters is null ? default : new WorkflowVersionProperties(
+                provisioningState,
+                createdOn,
+                changedOn,
+                state,
+                version,
+                accessEndpoint,
+                endpointsConfiguration,
+                accessControl,
+                sku,
+                integrationAccount,
+                definition,
+                parameters ?? new ChangeTrackingDictionary<string, WorkflowContent>(),
+                default), name, default);
         }
 
         /// <summary> Hybrid Connection for an App Service app. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the hybrid connection. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <param name="entityName"></param>
         /// <param name="entityConnectionString"></param>
@@ -11463,28 +12275,21 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static RelayServiceConnectionEntityData RelayServiceConnectionEntityData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, string entityName, string entityConnectionString, string resourceConnectionString, string hostname, int? port, Uri biztalkUri)
         {
-            return new RelayServiceConnectionEntityData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                entityName is null && entityConnectionString is null && resourceConnectionString is null && hostname is null && port is null && biztalkUri is null ? default : new RelayServiceConnectionEntityProperties(
-                    entityName,
-                    entityConnectionString,
-                    resourceConnectionString,
-                    hostname,
-                    port,
-                    biztalkUri,
-                    default),
-                kind,
-                default);
+            return new RelayServiceConnectionEntityData(entityName is null && entityConnectionString is null && resourceConnectionString is null && hostname is null && port is null && biztalkUri is null ? default : new RelayServiceConnectionEntityProperties(
+                entityName,
+                entityConnectionString,
+                resourceConnectionString,
+                hostname,
+                port,
+                biztalkUri,
+                default), name, kind, default);
         }
 
         /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <param name="state"></param>
         /// <param name="statusUri"> Link to the GetStatusApi in Kudu. </param>
@@ -11497,29 +12302,22 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static WebSiteInstanceStatusData WebSiteInstanceStatusData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, SiteRuntimeState? state, Uri statusUri, Uri detectorUri, Uri consoleUri, string healthCheckUrlString, IDictionary<string, ContainerInfo> containers, string physicalZone)
         {
-            return new WebSiteInstanceStatusData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                state is null && statusUri is null && detectorUri is null && consoleUri is null && healthCheckUrlString is null && containers is null && physicalZone is null ? default : new WebSiteInstanceStatusProperties(
-                    state,
-                    statusUri,
-                    detectorUri,
-                    consoleUri,
-                    healthCheckUrlString,
-                    containers ?? new ChangeTrackingDictionary<string, ContainerInfo>(),
-                    physicalZone,
-                    default),
-                kind,
-                default);
+            return new WebSiteInstanceStatusData(state is null && statusUri is null && detectorUri is null && consoleUri is null && healthCheckUrlString is null && containers is null && physicalZone is null ? default : new WebSiteInstanceStatusProperties(
+                state,
+                statusUri,
+                detectorUri,
+                consoleUri,
+                healthCheckUrlString,
+                containers ?? new ChangeTrackingDictionary<string, ContainerInfo>(),
+                physicalZone,
+                default), name, kind, default);
         }
 
         /// <summary> Process Information. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> PID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <param name="identifier"> ARM Identifier for deployment. </param>
         /// <param name="deploymentName"> Deployment name. </param>
@@ -11561,58 +12359,51 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static ProcessInfoData ProcessInfoData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, int? identifier, string deploymentName, string href, string minidump, bool? isProfileRunning, bool? isIisProfileRunning, double? iisProfileTimeoutInSeconds, string parent, IEnumerable<string> children, IEnumerable<WebAppProcessThreadProperties> processThreads, IEnumerable<string> openFileHandles, IEnumerable<ProcessModuleInfoData> modules, string fileName, string commandLine, string userName, int? handleCount, int? moduleCount, int? threadCount, DateTimeOffset? startOn, string totalCpuTime, string userCpuTime, string privilegedCpuTime, long? workingSet, long? peakWorkingSet, long? privateMemory, long? virtualMemory, long? peakVirtualMemory, long? pagedSystemMemory, long? nonPagedSystemMemory, long? pagedMemory, long? peakPagedMemory, DateTimeOffset? timeStamp, IDictionary<string, string> environmentVariables, bool? isScmSite, bool? isWebjob, string description)
         {
-            return new ProcessInfoData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                identifier is null && deploymentName is null && href is null && minidump is null && isProfileRunning is null && isIisProfileRunning is null && iisProfileTimeoutInSeconds is null && parent is null && children is null && processThreads is null && openFileHandles is null && modules is null && fileName is null && commandLine is null && userName is null && handleCount is null && moduleCount is null && threadCount is null && totalCpuTime is null && userCpuTime is null && privilegedCpuTime is null && workingSet is null && peakWorkingSet is null && privateMemory is null && virtualMemory is null && peakVirtualMemory is null && pagedSystemMemory is null && nonPagedSystemMemory is null && pagedMemory is null && peakPagedMemory is null && timeStamp is null && environmentVariables is null && isScmSite is null && isWebjob is null && description is null ? default : new ProcessInfoProperties(
-                    identifier,
-                    deploymentName,
-                    href,
-                    minidump,
-                    isProfileRunning,
-                    isIisProfileRunning,
-                    iisProfileTimeoutInSeconds,
-                    parent,
-                    (children ?? new ChangeTrackingList<string>()).ToList(),
-                    (processThreads ?? new ChangeTrackingList<WebAppProcessThreadProperties>()).ToList(),
-                    (openFileHandles ?? new ChangeTrackingList<string>()).ToList(),
-                    (modules ?? new ChangeTrackingList<ProcessModuleInfoData>()).ToList(),
-                    fileName,
-                    commandLine,
-                    userName,
-                    handleCount,
-                    moduleCount,
-                    threadCount,
-                    default,
-                    totalCpuTime,
-                    userCpuTime,
-                    privilegedCpuTime,
-                    workingSet,
-                    peakWorkingSet,
-                    privateMemory,
-                    virtualMemory,
-                    peakVirtualMemory,
-                    pagedSystemMemory,
-                    nonPagedSystemMemory,
-                    pagedMemory,
-                    peakPagedMemory,
-                    timeStamp,
-                    environmentVariables ?? new ChangeTrackingDictionary<string, string>(),
-                    isScmSite,
-                    isWebjob,
-                    description,
-                    default),
-                kind,
-                default);
+            return new ProcessInfoData(identifier is null && deploymentName is null && href is null && minidump is null && isProfileRunning is null && isIisProfileRunning is null && iisProfileTimeoutInSeconds is null && parent is null && children is null && processThreads is null && openFileHandles is null && modules is null && fileName is null && commandLine is null && userName is null && handleCount is null && moduleCount is null && threadCount is null && totalCpuTime is null && userCpuTime is null && privilegedCpuTime is null && workingSet is null && peakWorkingSet is null && privateMemory is null && virtualMemory is null && peakVirtualMemory is null && pagedSystemMemory is null && nonPagedSystemMemory is null && pagedMemory is null && peakPagedMemory is null && timeStamp is null && environmentVariables is null && isScmSite is null && isWebjob is null && description is null ? default : new ProcessInfoProperties(
+                identifier,
+                deploymentName,
+                href,
+                minidump,
+                isProfileRunning,
+                isIisProfileRunning,
+                iisProfileTimeoutInSeconds,
+                parent,
+                (children ?? new ChangeTrackingList<string>()).ToList(),
+                (processThreads ?? new ChangeTrackingList<WebAppProcessThreadProperties>()).ToList(),
+                (openFileHandles ?? new ChangeTrackingList<string>()).ToList(),
+                (modules ?? new ChangeTrackingList<ProcessModuleInfoData>()).ToList(),
+                fileName,
+                commandLine,
+                userName,
+                handleCount,
+                moduleCount,
+                threadCount,
+                default,
+                totalCpuTime,
+                userCpuTime,
+                privilegedCpuTime,
+                workingSet,
+                peakWorkingSet,
+                privateMemory,
+                virtualMemory,
+                peakVirtualMemory,
+                pagedSystemMemory,
+                nonPagedSystemMemory,
+                pagedMemory,
+                peakPagedMemory,
+                timeStamp,
+                environmentVariables ?? new ChangeTrackingDictionary<string, string>(),
+                isScmSite,
+                isWebjob,
+                description,
+                default), name, kind, default);
         }
 
         /// <summary> Process Module Information. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Module base address. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <param name="baseAddress"> Base address. Used as module identifier in ARM resource URI. </param>
         /// <param name="fileName"> File name. </param>
@@ -11629,33 +12420,41 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static ProcessModuleInfoData ProcessModuleInfoData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, string baseAddress, string fileName, string href, string filePath, int? moduleMemorySize, string fileVersion, string fileDescription, string product, string productVersion, bool? isDebug, string language)
         {
-            return new ProcessModuleInfoData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                baseAddress is null && fileName is null && href is null && filePath is null && moduleMemorySize is null && fileVersion is null && fileDescription is null && product is null && productVersion is null && isDebug is null && language is null ? default : new ProcessModuleInfoProperties(
-                    baseAddress,
-                    fileName,
-                    href,
-                    filePath,
-                    moduleMemorySize,
-                    fileVersion,
-                    fileDescription,
-                    product,
-                    productVersion,
-                    isDebug,
-                    language,
-                    default),
-                kind,
-                default);
+            return new ProcessModuleInfoData(baseAddress is null && fileName is null && href is null && filePath is null && moduleMemorySize is null && fileVersion is null && fileDescription is null && product is null && productVersion is null && isDebug is null && language is null ? default : new ProcessModuleInfoProperties(
+                baseAddress,
+                fileName,
+                href,
+                filePath,
+                moduleMemorySize,
+                fileVersion,
+                fileDescription,
+                product,
+                productVersion,
+                isDebug,
+                language,
+                default), name, kind, default);
+        }
+
+        /// <summary> Workflow properties definition. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Workflow name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Additional workflow properties. </param>
+        /// <param name="kind"> The resource kind. </param>
+        /// <param name="location"> The resource location. </param>
+        /// <returns> A new <see cref="AppService.WorkflowEnvelopeData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static WorkflowEnvelopeData WorkflowEnvelopeData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, WorkflowEnvelopeProperties properties, string kind, AzureLocation? location)
+        {
+            return new WorkflowEnvelopeData(properties, name, kind, location, default);
         }
 
         /// <summary> MySQL migration status. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <param name="migrationOperationStatus"> Status of the migration task. </param>
         /// <param name="operationId"> Operation ID for the migration task. </param>
@@ -11664,21 +12463,14 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static MigrateMySqlStatusData MigrateMySqlStatusData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, AppServiceOperationStatus? migrationOperationStatus, string operationId, bool? isLocalMySqlEnabled)
         {
-            return new MigrateMySqlStatusData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                migrationOperationStatus is null && operationId is null && isLocalMySqlEnabled is null ? default : new MigrateMySqlStatusProperties(migrationOperationStatus, operationId, isLocalMySqlEnabled, default),
-                kind,
-                default);
+            return new MigrateMySqlStatusData(migrationOperationStatus is null && operationId is null && isLocalMySqlEnabled is null ? default : new MigrateMySqlStatusProperties(migrationOperationStatus, operationId, isLocalMySqlEnabled, default), name, kind, default);
         }
 
         /// <summary> Swift Virtual Network Contract. This is used to enable the new Swift way of doing virtual network integration. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <param name="subnetResourceId"> The Virtual Network subnet's resource ID. This is the subnet that this Web App will join. This subnet must have a delegation to Microsoft.Web/serverFarms defined first. </param>
         /// <param name="isSwiftSupported"> A flag that specifies if the scale unit this Web App is on supports Swift integration. </param>
@@ -11686,21 +12478,14 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static SwiftVirtualNetworkData SwiftVirtualNetworkData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, ResourceIdentifier subnetResourceId, bool? isSwiftSupported)
         {
-            return new SwiftVirtualNetworkData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                subnetResourceId is null && isSwiftSupported is null ? default : new SwiftVirtualNetworkProperties(subnetResourceId, isSwiftSupported, default),
-                kind,
-                default);
+            return new SwiftVirtualNetworkData(subnetResourceId is null && isSwiftSupported is null ? default : new SwiftVirtualNetworkProperties(subnetResourceId, isSwiftSupported, default), name, kind, default);
         }
 
         /// <summary> Full view of network features for an app (presently VNET integration and Hybrid Connections). </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the NetworkFeatures. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <param name="virtualNetworkName"> The Virtual Network name. </param>
         /// <param name="virtualNetworkConnection"> The Virtual Network summary view. </param>
@@ -11710,21 +12495,31 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static NetworkFeatureData NetworkFeatureData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, string virtualNetworkName, AppServiceVirtualNetworkProperties virtualNetworkConnection, IEnumerable<RelayServiceConnectionEntityData> hybridConnections, IEnumerable<HybridConnectionData> hybridConnectionsV2)
         {
-            return new NetworkFeatureData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                virtualNetworkName is null && virtualNetworkConnection is null && hybridConnections is null && hybridConnectionsV2 is null ? default : new NetworkFeatureProperties(virtualNetworkName, virtualNetworkConnection, (hybridConnections ?? new ChangeTrackingList<RelayServiceConnectionEntityData>()).ToList(), (hybridConnectionsV2 ?? new ChangeTrackingList<HybridConnectionData>()).ToList(), default),
-                kind,
-                default);
+            return new NetworkFeatureData(virtualNetworkName is null && virtualNetworkConnection is null && hybridConnections is null && hybridConnectionsV2 is null ? default : new NetworkFeatureProperties(virtualNetworkName, virtualNetworkConnection, (hybridConnections ?? new ChangeTrackingList<RelayServiceConnectionEntityData>()).ToList(), (hybridConnectionsV2 ?? new ChangeTrackingList<HybridConnectionData>()).ToList(), default), name, kind, default);
+        }
+
+        /// <summary> Used for getting PHP error logging flag. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="localLogErrors"> Local log_errors setting. </param>
+        /// <param name="masterLogErrors"> Master log_errors setting. </param>
+        /// <param name="localLogErrorsMaxLength"> Local log_errors_max_len setting. </param>
+        /// <param name="masterLogErrorsMaxLength"> Master log_errors_max_len setting. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="Models.SitePhpErrorLogFlag"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SitePhpErrorLogFlag SitePhpErrorLogFlag(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string localLogErrors, string masterLogErrors, string localLogErrorsMaxLength, string masterLogErrorsMaxLength, string kind)
+        {
+            return new SitePhpErrorLogFlag(localLogErrors is null && masterLogErrors is null && localLogErrorsMaxLength is null && masterLogErrorsMaxLength is null ? default : new SitePhpErrorLogFlagProperties(localLogErrors, masterLogErrors, localLogErrorsMaxLength, masterLogErrorsMaxLength, default), kind, default);
         }
 
         /// <summary> Description of the parameters of Private Access for a Web Site. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <param name="isEnabled"> Whether private access is enabled or not. </param>
         /// <param name="virtualNetworks"> The Virtual Networks (and subnets) allowed to access the site privately. </param>
@@ -11732,21 +12527,14 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static PrivateAccessData PrivateAccessData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, bool? isEnabled, IEnumerable<PrivateAccessVirtualNetwork> virtualNetworks)
         {
-            return new PrivateAccessData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                isEnabled is null && virtualNetworks is null ? default : new PrivateAccessProperties(isEnabled, (virtualNetworks ?? new ChangeTrackingList<PrivateAccessVirtualNetwork>()).ToList(), default),
-                kind,
-                default);
+            return new PrivateAccessData(isEnabled is null && virtualNetworks is null ? default : new PrivateAccessProperties(isEnabled, (virtualNetworks ?? new ChangeTrackingList<PrivateAccessVirtualNetwork>()).ToList(), default), name, kind, default);
         }
 
         /// <summary> Public certificate object. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Public certificate name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <param name="blob"></param>
         /// <param name="publicCertificateLocation"> Public Certificate Location. </param>
@@ -11755,21 +12543,14 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static PublicCertificateData PublicCertificateData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, byte[] blob, PublicCertificateLocation? publicCertificateLocation, string thumbprintString)
         {
-            return new PublicCertificateData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                publicCertificateLocation is null && thumbprintString is null ? default : new PublicCertificateProperties(default, publicCertificateLocation, thumbprintString, default),
-                kind,
-                default);
+            return new PublicCertificateData(publicCertificateLocation is null && thumbprintString is null ? default : new PublicCertificateProperties(default, publicCertificateLocation, thumbprintString, default), name, kind, default);
         }
 
         /// <summary> Container of a site. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Site Container Name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <param name="image"> Image Name. </param>
         /// <param name="targetPort"> Target Port. </param>
@@ -11788,35 +12569,28 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static SiteContainerData SiteContainerData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, string image, string targetPort, bool? isMain, string startUpCommand, SiteContainerAuthType? authType, string userName, string passwordSecret, string userManagedIdentityClientId, DateTimeOffset? createdOn, DateTimeOffset? lastModifiedOn, IEnumerable<SiteContainerVolumeMount> volumeMounts, bool? inheritAppSettingsAndConnectionStrings, IEnumerable<WebAppEnvironmentVariable> environmentVariables)
         {
-            return new SiteContainerData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                image is null && targetPort is null && isMain is null && startUpCommand is null && authType is null && userName is null && passwordSecret is null && userManagedIdentityClientId is null && createdOn is null && lastModifiedOn is null && volumeMounts is null && inheritAppSettingsAndConnectionStrings is null && environmentVariables is null ? default : new SiteContainerProperties(
-                    image,
-                    targetPort,
-                    isMain.GetValueOrDefault(),
-                    startUpCommand,
-                    authType,
-                    userName,
-                    passwordSecret,
-                    userManagedIdentityClientId,
-                    createdOn,
-                    lastModifiedOn,
-                    (volumeMounts ?? new ChangeTrackingList<SiteContainerVolumeMount>()).ToList(),
-                    inheritAppSettingsAndConnectionStrings,
-                    (environmentVariables ?? new ChangeTrackingList<WebAppEnvironmentVariable>()).ToList(),
-                    default),
-                kind,
-                default);
+            return new SiteContainerData(image is null && targetPort is null && isMain is null && startUpCommand is null && authType is null && userName is null && passwordSecret is null && userManagedIdentityClientId is null && createdOn is null && lastModifiedOn is null && volumeMounts is null && inheritAppSettingsAndConnectionStrings is null && environmentVariables is null ? default : new SiteContainerProperties(
+                image,
+                targetPort,
+                isMain.GetValueOrDefault(),
+                startUpCommand,
+                authType,
+                userName,
+                passwordSecret,
+                userManagedIdentityClientId,
+                createdOn,
+                lastModifiedOn,
+                (volumeMounts ?? new ChangeTrackingList<SiteContainerVolumeMount>()).ToList(),
+                inheritAppSettingsAndConnectionStrings,
+                (environmentVariables ?? new ChangeTrackingList<WebAppEnvironmentVariable>()).ToList(),
+                default), name, kind, default);
         }
 
         /// <summary> Site Extension Information. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Site extension name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <param name="extensionId"> Site extension ID. </param>
         /// <param name="title"></param>
@@ -11842,42 +12616,35 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static SiteExtensionInfoData SiteExtensionInfoData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, string extensionId, string title, SiteExtensionType? extensionType, string summary, string description, string version, Uri extensionUri, Uri projectUri, Uri iconUri, Uri licenseUri, Uri feedUri, IEnumerable<string> authors, string installerCommandLineParams, DateTimeOffset? publishedOn, int? downloadCount, bool? localIsLatestVersion, string localPath, DateTimeOffset? installedOn, string provisioningState, string comment)
         {
-            return new SiteExtensionInfoData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                extensionId is null && title is null && extensionType is null && summary is null && description is null && version is null && extensionUri is null && projectUri is null && iconUri is null && licenseUri is null && feedUri is null && authors is null && installerCommandLineParams is null && publishedOn is null && downloadCount is null && localIsLatestVersion is null && localPath is null && installedOn is null && provisioningState is null && comment is null ? default : new SiteExtensionInfoProperties(
-                    extensionId,
-                    title,
-                    extensionType,
-                    summary,
-                    description,
-                    version,
-                    extensionUri,
-                    projectUri,
-                    iconUri,
-                    licenseUri,
-                    feedUri,
-                    (authors ?? new ChangeTrackingList<string>()).ToList(),
-                    installerCommandLineParams,
-                    publishedOn,
-                    downloadCount,
-                    localIsLatestVersion,
-                    localPath,
-                    installedOn,
-                    provisioningState,
-                    comment,
-                    default),
-                kind,
-                default);
+            return new SiteExtensionInfoData(extensionId is null && title is null && extensionType is null && summary is null && description is null && version is null && extensionUri is null && projectUri is null && iconUri is null && licenseUri is null && feedUri is null && authors is null && installerCommandLineParams is null && publishedOn is null && downloadCount is null && localIsLatestVersion is null && localPath is null && installedOn is null && provisioningState is null && comment is null ? default : new SiteExtensionInfoProperties(
+                extensionId,
+                title,
+                extensionType,
+                summary,
+                description,
+                version,
+                extensionUri,
+                projectUri,
+                iconUri,
+                licenseUri,
+                feedUri,
+                (authors ?? new ChangeTrackingList<string>()).ToList(),
+                installerCommandLineParams,
+                publishedOn,
+                downloadCount,
+                localIsLatestVersion,
+                localPath,
+                installedOn,
+                provisioningState,
+                comment,
+                default), name, kind, default);
         }
 
         /// <summary> Source control configuration for an app. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <param name="repoUri"> Repository or source control URL. </param>
         /// <param name="branch"> Name of branch to use for deployment. </param>
@@ -11890,29 +12657,22 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static SiteSourceControlData SiteSourceControlData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, Uri repoUri, string branch, bool? isManualIntegration, bool? isGitHubAction, bool? isDeploymentRollbackEnabled, bool? isMercurial, GitHubActionConfiguration gitHubActionConfiguration)
         {
-            return new SiteSourceControlData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                repoUri is null && branch is null && isManualIntegration is null && isGitHubAction is null && isDeploymentRollbackEnabled is null && isMercurial is null && gitHubActionConfiguration is null ? default : new SiteSourceControlProperties(
-                    repoUri,
-                    branch,
-                    isManualIntegration,
-                    isGitHubAction,
-                    isDeploymentRollbackEnabled,
-                    isMercurial,
-                    gitHubActionConfiguration,
-                    default),
-                kind,
-                default);
+            return new SiteSourceControlData(repoUri is null && branch is null && isManualIntegration is null && isGitHubAction is null && isDeploymentRollbackEnabled is null && isMercurial is null && gitHubActionConfiguration is null ? default : new SiteSourceControlProperties(
+                repoUri,
+                branch,
+                isManualIntegration,
+                isGitHubAction,
+                isDeploymentRollbackEnabled,
+                isMercurial,
+                gitHubActionConfiguration,
+                default), name, kind, default);
         }
 
         /// <summary> Triggered Web Job Information. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of Web Job. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <param name="latestRun"> Latest job run information. </param>
         /// <param name="historyUri"> History URL. </param>
@@ -11930,55 +12690,41 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static TriggeredWebJobData TriggeredWebJobData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, TriggeredJobRun latestRun, Uri historyUri, Uri schedulerLogsUri, string runCommand, Uri uri, Uri extraInfoUri, WebJobType? webJobType, string error, bool? isUsingSdk, string publicNetworkAccess, bool? isStorageAccountRequired, IDictionary<string, BinaryData> settings)
         {
-            return new TriggeredWebJobData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                latestRun is null && historyUri is null && schedulerLogsUri is null && runCommand is null && uri is null && extraInfoUri is null && webJobType is null && error is null && isUsingSdk is null && publicNetworkAccess is null && isStorageAccountRequired is null && settings is null ? default : new TriggeredWebJobProperties(
-                    latestRun,
-                    historyUri,
-                    schedulerLogsUri,
-                    runCommand,
-                    uri,
-                    extraInfoUri,
-                    webJobType,
-                    error,
-                    isUsingSdk,
-                    publicNetworkAccess,
-                    isStorageAccountRequired,
-                    settings ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                    default),
-                kind,
-                default);
+            return new TriggeredWebJobData(latestRun is null && historyUri is null && schedulerLogsUri is null && runCommand is null && uri is null && extraInfoUri is null && webJobType is null && error is null && isUsingSdk is null && publicNetworkAccess is null && isStorageAccountRequired is null && settings is null ? default : new TriggeredWebJobProperties(
+                latestRun,
+                historyUri,
+                schedulerLogsUri,
+                runCommand,
+                uri,
+                extraInfoUri,
+                webJobType,
+                error,
+                isUsingSdk,
+                publicNetworkAccess,
+                isStorageAccountRequired,
+                settings ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                default), name, kind, default);
         }
 
         /// <summary> Triggered Web Job History. List of Triggered Web Job Run Information elements. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> History ID. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <param name="runs"> List of triggered web job runs. </param>
         /// <returns> A new <see cref="AppService.TriggeredJobHistoryData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static TriggeredJobHistoryData TriggeredJobHistoryData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, IEnumerable<TriggeredJobRun> runs)
         {
-            return new TriggeredJobHistoryData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                runs is null ? default : new TriggeredJobHistoryProperties((runs ?? new ChangeTrackingList<TriggeredJobRun>()).ToList(), default),
-                kind,
-                default);
+            return new TriggeredJobHistoryData(runs is null ? default : new TriggeredJobHistoryProperties((runs ?? new ChangeTrackingList<TriggeredJobRun>()).ToList(), default), name, kind, default);
         }
 
         /// <summary> Web Job Information. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the web job. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <param name="runCommand"> Run command. </param>
         /// <param name="uri"> Job URL. </param>
@@ -11991,29 +12737,22 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static WebJobData WebJobData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, string runCommand, Uri uri, Uri extraInfoUri, WebJobType? webJobType, string error, bool? isUsingSdk, IDictionary<string, BinaryData> settings)
         {
-            return new WebJobData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                runCommand is null && uri is null && extraInfoUri is null && webJobType is null && error is null && isUsingSdk is null && settings is null ? default : new WebJobProperties(
-                    runCommand,
-                    uri,
-                    extraInfoUri,
-                    webJobType,
-                    error,
-                    isUsingSdk,
-                    settings ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                    default),
-                kind,
-                default);
+            return new WebJobData(runCommand is null && uri is null && extraInfoUri is null && webJobType is null && error is null && isUsingSdk is null && settings is null ? default : new WebJobProperties(
+                runCommand,
+                uri,
+                extraInfoUri,
+                webJobType,
+                error,
+                isUsingSdk,
+                settings ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                default), name, kind, default);
         }
 
         /// <summary> Static site basic auth properties ARM resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <param name="password"> The password for basic auth. </param>
         /// <param name="secretUri"> Url to the secret in Key Vault. </param>
@@ -12024,27 +12763,20 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static StaticSiteBasicAuthPropertyData StaticSiteBasicAuthPropertyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, string password, Uri secretUri, string applicableEnvironmentsMode, IEnumerable<string> environments, string secretState)
         {
-            return new StaticSiteBasicAuthPropertyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                password is null && secretUri is null && applicableEnvironmentsMode is null && environments is null && secretState is null ? default : new StaticSiteBasicAuthPropertyProperties(
-                    password,
-                    secretUri,
-                    applicableEnvironmentsMode,
-                    (environments ?? new ChangeTrackingList<string>()).ToList(),
-                    secretState,
-                    default),
-                kind,
-                default);
+            return new StaticSiteBasicAuthPropertyData(password is null && secretUri is null && applicableEnvironmentsMode is null && environments is null && secretState is null ? default : new StaticSiteBasicAuthPropertyProperties(
+                password,
+                secretUri,
+                applicableEnvironmentsMode,
+                (environments ?? new ChangeTrackingList<string>()).ToList(),
+                secretState,
+                default), default, kind, default);
         }
 
         /// <summary> Static Site Build ARM resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The stage site identifier. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <param name="buildId"> An identifier for the static site build. </param>
         /// <param name="sourceBranch"> The source branch. </param>
@@ -12060,32 +12792,25 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static StaticSiteBuildData StaticSiteBuildData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, string buildId, string sourceBranch, string pullRequestTitle, string hostname, DateTimeOffset? createdOn, DateTimeOffset? lastUpdatedOn, StaticSiteBuildStatus? status, IEnumerable<StaticSiteUserProvidedFunctionAppData> userProvidedFunctionApps, IEnumerable<StaticSiteLinkedBackendInfo> linkedBackends, IEnumerable<StaticSiteDatabaseConnectionOverview> databaseConnections)
         {
-            return new StaticSiteBuildData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                buildId is null && sourceBranch is null && pullRequestTitle is null && hostname is null && createdOn is null && lastUpdatedOn is null && status is null && userProvidedFunctionApps is null && linkedBackends is null && databaseConnections is null ? default : new StaticSiteBuildARMResourceProperties(
-                    buildId,
-                    sourceBranch,
-                    pullRequestTitle,
-                    hostname,
-                    createdOn,
-                    lastUpdatedOn,
-                    status,
-                    (userProvidedFunctionApps ?? new ChangeTrackingList<StaticSiteUserProvidedFunctionAppData>()).ToList(),
-                    (linkedBackends ?? new ChangeTrackingList<StaticSiteLinkedBackendInfo>()).ToList(),
-                    (databaseConnections ?? new ChangeTrackingList<StaticSiteDatabaseConnectionOverview>()).ToList(),
-                    default),
-                kind,
-                default);
+            return new StaticSiteBuildData(buildId is null && sourceBranch is null && pullRequestTitle is null && hostname is null && createdOn is null && lastUpdatedOn is null && status is null && userProvidedFunctionApps is null && linkedBackends is null && databaseConnections is null ? default : new StaticSiteBuildARMResourceProperties(
+                buildId,
+                sourceBranch,
+                pullRequestTitle,
+                hostname,
+                createdOn,
+                lastUpdatedOn,
+                status,
+                (userProvidedFunctionApps ?? new ChangeTrackingList<StaticSiteUserProvidedFunctionAppData>()).ToList(),
+                (linkedBackends ?? new ChangeTrackingList<StaticSiteLinkedBackendInfo>()).ToList(),
+                (databaseConnections ?? new ChangeTrackingList<StaticSiteDatabaseConnectionOverview>()).ToList(),
+                default), name, kind, default);
         }
 
         /// <summary> Static Site Database Connection resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the database connection. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <param name="resourceId"> The resource id of the database. </param>
         /// <param name="connectionIdentity"> If present, the identity is used in conjunction with connection string to connect to the database. Use of the system-assigned managed identity is indicated with the string 'SystemAssigned', while use of a user-assigned managed identity is indicated with the resource id of the managed identity resource. </param>
@@ -12096,27 +12821,20 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static StaticSiteDatabaseConnectionData StaticSiteDatabaseConnectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, ResourceIdentifier resourceId, string connectionIdentity, string connectionString, string region, IEnumerable<StaticSiteDatabaseConnectionConfigurationFileOverview> configurationFiles)
         {
-            return new StaticSiteDatabaseConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                resourceId is null && connectionIdentity is null && connectionString is null && region is null && configurationFiles is null ? default : new DatabaseConnectionProperties(
-                    resourceId,
-                    connectionIdentity,
-                    connectionString,
-                    region,
-                    (configurationFiles ?? new ChangeTrackingList<StaticSiteDatabaseConnectionConfigurationFileOverview>()).ToList(),
-                    default),
-                kind,
-                default);
+            return new StaticSiteDatabaseConnectionData(resourceId is null && connectionIdentity is null && connectionString is null && region is null && configurationFiles is null ? default : new DatabaseConnectionProperties(
+                resourceId,
+                connectionIdentity,
+                connectionString,
+                region,
+                (configurationFiles ?? new ChangeTrackingList<StaticSiteDatabaseConnectionConfigurationFileOverview>()).ToList(),
+                default), name, kind, default);
         }
 
         /// <summary> Static Site Linked Backend ARM resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the linked backend that should be retrieved. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <param name="backendResourceId"> The resource id of the backend linked to the static site. </param>
         /// <param name="region"> The region of the backend linked to the static site. </param>
@@ -12126,21 +12844,29 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static StaticSiteLinkedBackendData StaticSiteLinkedBackendData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, ResourceIdentifier backendResourceId, string region, DateTimeOffset? createdOn, string provisioningState)
         {
-            return new StaticSiteLinkedBackendData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                backendResourceId is null && region is null && createdOn is null && provisioningState is null ? default : new StaticSiteLinkedBackendARMResourceProperties(backendResourceId, region, createdOn, provisioningState, default),
-                kind,
-                default);
+            return new StaticSiteLinkedBackendData(backendResourceId is null && region is null && createdOn is null && provisioningState is null ? default : new StaticSiteLinkedBackendARMResourceProperties(backendResourceId, region, createdOn, provisioningState, default), name, kind, default);
+        }
+
+        /// <summary> Static sites user roles invitation link resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="expiresOn"> The expiration time of the invitation. </param>
+        /// <param name="invitationUri"> The url for the invitation link. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="Models.StaticSiteUserInvitationResult"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static StaticSiteUserInvitationResult StaticSiteUserInvitationResult(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DateTimeOffset? expiresOn, Uri invitationUri, string kind)
+        {
+            return new StaticSiteUserInvitationResult(expiresOn is null && invitationUri is null ? default : new StaticSiteUserInvitationResponseResourceProperties(expiresOn, invitationUri, default), kind, default);
         }
 
         /// <summary> Static Site Custom Domain Overview ARM resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The custom domain name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Kind of resource. </param>
         /// <param name="domainName"> The domain name for the static site custom domain. </param>
         /// <param name="createdOn"> The date and time on which the custom domain was created for the static site. </param>
@@ -12151,27 +12877,51 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static StaticSiteCustomDomainOverviewData StaticSiteCustomDomainOverviewData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, string domainName, DateTimeOffset? createdOn, CustomDomainStatus? status, string validationToken, string errorMessage)
         {
-            return new StaticSiteCustomDomainOverviewData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                domainName is null && createdOn is null && status is null && validationToken is null && errorMessage is null ? default : new StaticSiteCustomDomainOverviewARMResourceProperties(
-                    domainName,
-                    createdOn,
-                    status,
-                    validationToken,
-                    errorMessage,
-                    default),
-                kind,
-                default);
+            return new StaticSiteCustomDomainOverviewData(domainName is null && createdOn is null && status is null && validationToken is null && errorMessage is null ? default : new StaticSiteCustomDomainOverviewARMResourceProperties(
+                domainName,
+                createdOn,
+                status,
+                validationToken,
+                errorMessage,
+                default), name, kind, default);
+        }
+
+        /// <summary> String list resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> List of string resources. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="Models.StaticSiteStringList"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static StaticSiteStringList StaticSiteStringList(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IEnumerable<string> properties, string kind)
+        {
+            return new StaticSiteStringList((properties ?? new ChangeTrackingList<string>()).ToList(), kind, default);
+        }
+
+        /// <summary> Static Site User ARM resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="provider"> The identity provider for the static site user. </param>
+        /// <param name="userId"> The user id for the static site user. </param>
+        /// <param name="displayName"> The display name for the static site user. </param>
+        /// <param name="roles"> The roles for the static site user, in free-form string format. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="Models.StaticSiteUser"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static StaticSiteUser StaticSiteUser(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string provider, string userId, string displayName, string roles, string kind)
+        {
+            return new StaticSiteUser(provider is null && userId is null && displayName is null && roles is null ? default : new StaticSiteUserARMResourceProperties(provider, userId, displayName, roles, default), kind, default);
         }
 
         /// <summary> App Service plan. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the App Service plan. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="sku"> Description of a SKU for a scalable resource. </param>
@@ -12215,10 +12965,6 @@ namespace Azure.ResourceManager.AppService.Models
         public static AppServicePlanData AppServicePlanData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, AppServiceSkuDescription sku, ExtendedLocation extendedLocation, string workerTierName, AppServicePlanStatus? status, string subscription, HostingEnvironmentProfile hostingEnvironmentProfile, int? maximumNumberOfWorkers, int? numberOfWorkers, string geoRegion, bool? isPerSiteScaling, bool? isElasticScaleEnabled, int? maximumElasticWorkerCount, int? numberOfSites, bool? isSpot, DateTimeOffset? spotExpireOn, DateTimeOffset? freeOfferExpireOn, string resourceGroup, bool? isReserved, bool? isXenon, bool? isHyperV, int? targetWorkerCount, int? targetWorkerSizeId, ProvisioningState? provisioningState, KubeEnvironmentProfile kubeEnvironmentProfile, bool? isZoneRedundant, bool? isAsyncScalingEnabled, string kind)
         {
             return new AppServicePlanData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 workerTierName is null && status is null && subscription is null && hostingEnvironmentProfile is null && maximumNumberOfWorkers is null && numberOfWorkers is null && geoRegion is null && isPerSiteScaling is null && isElasticScaleEnabled is null && maximumElasticWorkerCount is null && numberOfSites is null && isSpot is null && resourceGroup is null && isReserved is null && isXenon is null && isHyperV is null && targetWorkerCount is null && targetWorkerSizeId is null && provisioningState is null && kubeEnvironmentProfile is null && isZoneRedundant is null && isAsyncScalingEnabled is null ? default : new AppServicePlanProperties(
@@ -12254,6 +13000,7 @@ namespace Azure.ResourceManager.AppService.Models
                     default,
                     default,
                     default),
+                name,
                 sku,
                 extendedLocation,
                 kind,
@@ -12507,10 +13254,10 @@ namespace Azure.ResourceManager.AppService.Models
         }
 
         /// <summary> App Service plan. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the App Service plan. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="sku"> Description of a SKU for a scalable resource. </param>
@@ -12550,10 +13297,6 @@ namespace Azure.ResourceManager.AppService.Models
         public static AppServicePlanData AppServicePlanData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, AppServiceSkuDescription sku, ExtendedLocation extendedLocation, string workerTierName, AppServicePlanStatus? status, string subscription, HostingEnvironmentProfile hostingEnvironmentProfile, int? maximumNumberOfWorkers, int? numberOfWorkers, string geoRegion, bool? isPerSiteScaling, bool? isElasticScaleEnabled, int? maximumElasticWorkerCount, int? numberOfSites, bool? isSpot, DateTimeOffset? spotExpireOn, DateTimeOffset? freeOfferExpireOn, string resourceGroup, bool? isReserved, bool? isXenon, bool? isHyperV, int? targetWorkerCount, int? targetWorkerSizeId, ProvisioningState? provisioningState, KubeEnvironmentProfile kubeEnvironmentProfile, bool? isZoneRedundant, string kind)
         {
             return new AppServicePlanData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 workerTierName is null && status is null && subscription is null && hostingEnvironmentProfile is null && maximumNumberOfWorkers is null && numberOfWorkers is null && geoRegion is null && isPerSiteScaling is null && isElasticScaleEnabled is null && maximumElasticWorkerCount is null && numberOfSites is null && isSpot is null && resourceGroup is null && isReserved is null && isXenon is null && isHyperV is null && targetWorkerCount is null && targetWorkerSizeId is null && provisioningState is null && kubeEnvironmentProfile is null && isZoneRedundant is null ? default : new AppServicePlanProperties(
@@ -12589,6 +13332,7 @@ namespace Azure.ResourceManager.AppService.Models
                     default,
                     default,
                     default),
+                name,
                 sku,
                 extendedLocation,
                 kind,

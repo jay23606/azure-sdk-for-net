@@ -127,23 +127,13 @@ namespace Azure.ResourceManager.StorageSync.Models
             return new StorageSyncServicePatch(tags ?? new ChangeTrackingDictionary<string, string>(), identity, incomingTrafficPolicy is null && useIdentity is null ? default : new StorageSyncServiceUpdateProperties(incomingTrafficPolicy, useIdentity, default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="groupId"> The private link resource group id. </param>
         /// <param name="requiredMembers"> The private link resource required member names. </param>
         /// <param name="requiredZoneNames"> The private link resource private link DNS zone name. </param>
         /// <returns> A new <see cref="Models.StorageSyncPrivateLinkResource"/> instance for mocking. </returns>
-        public static StorageSyncPrivateLinkResource StorageSyncPrivateLinkResource(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string groupId = default, IEnumerable<string> requiredMembers = default, IEnumerable<string> requiredZoneNames = default)
+        public static StorageSyncPrivateLinkResource StorageSyncPrivateLinkResource(string groupId = default, IEnumerable<string> requiredMembers = default, IEnumerable<string> requiredZoneNames = default)
         {
-            return new StorageSyncPrivateLinkResource(
-                id,
-                name,
-                resourceType,
-                systemData,
-                groupId is null && requiredMembers is null && requiredZoneNames is null ? default : new StorageSyncPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default),
-                default);
+            return new StorageSyncPrivateLinkResource(groupId is null && requiredMembers is null && requiredZoneNames is null ? default : new StorageSyncPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default), default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -165,27 +155,13 @@ namespace Azure.ResourceManager.StorageSync.Models
         }
 
         /// <summary> The parameters used when creating a sync group. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The parameters used to create the sync group. </param>
         /// <returns> A new <see cref="Models.StorageSyncGroupCreateOrUpdateContent"/> instance for mocking. </returns>
-        public static StorageSyncGroupCreateOrUpdateContent StorageSyncGroupCreateOrUpdateContent(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, BinaryData properties = default)
+        public static StorageSyncGroupCreateOrUpdateContent StorageSyncGroupCreateOrUpdateContent(BinaryData properties = default)
         {
-            return new StorageSyncGroupCreateOrUpdateContent(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new StorageSyncGroupCreateOrUpdateContent(properties, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="storageAccountResourceId"> Storage Account Resource Id. </param>
         /// <param name="azureFileShareName"> Azure file share name. </param>
         /// <param name="storageAccountTenantId"> Storage Account Tenant Id. </param>
@@ -197,28 +173,23 @@ namespace Azure.ResourceManager.StorageSync.Models
         /// <param name="lastOperationName"> Resource Last Operation Name. </param>
         /// <param name="changeEnumerationStatus"> Cloud endpoint change enumeration status. </param>
         /// <param name="changeEnumerationIntervalDays"> The interval for enumerating changes on the cloud endpoint. </param>
+        /// <param name="name"> Name of Cloud Endpoint object. </param>
         /// <returns> A new <see cref="StorageSync.CloudEndpointData"/> instance for mocking. </returns>
-        public static CloudEndpointData CloudEndpointData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ResourceIdentifier storageAccountResourceId = default, string azureFileShareName = default, Guid? storageAccountTenantId = default, string partnershipId = default, string friendlyName = default, string isBackupEnabled = default, string provisioningState = default, string lastWorkflowId = default, string lastOperationName = default, CloudEndpointChangeEnumerationStatus changeEnumerationStatus = default, int? changeEnumerationIntervalDays = default)
+        public static CloudEndpointData CloudEndpointData(ResourceIdentifier storageAccountResourceId = default, string azureFileShareName = default, Guid? storageAccountTenantId = default, string partnershipId = default, string friendlyName = default, string isBackupEnabled = default, string provisioningState = default, string lastWorkflowId = default, string lastOperationName = default, CloudEndpointChangeEnumerationStatus changeEnumerationStatus = default, int? changeEnumerationIntervalDays = default, string name = default)
         {
-            return new CloudEndpointData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                storageAccountResourceId is null && azureFileShareName is null && storageAccountTenantId is null && partnershipId is null && friendlyName is null && isBackupEnabled is null && provisioningState is null && lastWorkflowId is null && lastOperationName is null && changeEnumerationStatus is null && changeEnumerationIntervalDays is null ? default : new CloudEndpointProperties(
-                    storageAccountResourceId,
-                    azureFileShareName,
-                    storageAccountTenantId,
-                    partnershipId,
-                    friendlyName,
-                    isBackupEnabled,
-                    provisioningState,
-                    lastWorkflowId,
-                    lastOperationName,
-                    changeEnumerationStatus,
-                    changeEnumerationIntervalDays,
-                    default),
-                default);
+            return new CloudEndpointData(storageAccountResourceId is null && azureFileShareName is null && storageAccountTenantId is null && partnershipId is null && friendlyName is null && isBackupEnabled is null && provisioningState is null && lastWorkflowId is null && lastOperationName is null && changeEnumerationStatus is null && changeEnumerationIntervalDays is null ? default : new CloudEndpointProperties(
+                storageAccountResourceId,
+                azureFileShareName,
+                storageAccountTenantId,
+                partnershipId,
+                friendlyName,
+                isBackupEnabled,
+                provisioningState,
+                lastWorkflowId,
+                lastOperationName,
+                changeEnumerationStatus,
+                changeEnumerationIntervalDays,
+                default), name, default);
         }
 
         /// <summary> Cloud endpoint change enumeration status object. </summary>
@@ -285,31 +256,21 @@ namespace Azure.ResourceManager.StorageSync.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="storageAccountResourceId"> Storage Account Resource Id. </param>
         /// <param name="azureFileShareName"> Azure file share name. </param>
         /// <param name="storageAccountTenantId"> Storage Account Tenant Id. </param>
         /// <param name="friendlyName"> Friendly Name. </param>
         /// <param name="changeEnumerationIntervalDays"> The interval for enumerating changes on the cloud endpoint. </param>
         /// <returns> A new <see cref="Models.CloudEndpointCreateOrUpdateContent"/> instance for mocking. </returns>
-        public static CloudEndpointCreateOrUpdateContent CloudEndpointCreateOrUpdateContent(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ResourceIdentifier storageAccountResourceId = default, string azureFileShareName = default, Guid? storageAccountTenantId = default, string friendlyName = default, int? changeEnumerationIntervalDays = default)
+        public static CloudEndpointCreateOrUpdateContent CloudEndpointCreateOrUpdateContent(ResourceIdentifier storageAccountResourceId = default, string azureFileShareName = default, Guid? storageAccountTenantId = default, string friendlyName = default, int? changeEnumerationIntervalDays = default)
         {
-            return new CloudEndpointCreateOrUpdateContent(
-                id,
-                name,
-                resourceType,
-                systemData,
-                storageAccountResourceId is null && azureFileShareName is null && storageAccountTenantId is null && friendlyName is null && changeEnumerationIntervalDays is null ? default : new CloudEndpointCreateParametersProperties(
-                    storageAccountResourceId,
-                    azureFileShareName,
-                    storageAccountTenantId,
-                    friendlyName,
-                    changeEnumerationIntervalDays,
-                    default),
-                default);
+            return new CloudEndpointCreateOrUpdateContent(storageAccountResourceId is null && azureFileShareName is null && storageAccountTenantId is null && friendlyName is null && changeEnumerationIntervalDays is null ? default : new CloudEndpointCreateParametersProperties(
+                storageAccountResourceId,
+                azureFileShareName,
+                storageAccountTenantId,
+                friendlyName,
+                changeEnumerationIntervalDays,
+                default), default);
         }
 
         /// <param name="changeEnumerationIntervalDays"> The interval for enumerating changes on the cloud endpoint. </param>
@@ -418,10 +379,6 @@ namespace Azure.ResourceManager.StorageSync.Models
             return new CloudEndpointAfsShareMetadataCertificatePublicKeys(firstKey, secondKey, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="serverLocalPath"> Server Local path. </param>
         /// <param name="cloudTiering"> Cloud Tiering. </param>
         /// <param name="volumeFreeSpacePercent"> Level of free space to be maintained by Cloud Tiering if it is enabled. </param>
@@ -443,38 +400,33 @@ namespace Azure.ResourceManager.StorageSync.Models
         /// <param name="initialUploadPolicy"> Policy for how the initial upload sync session is performed. </param>
         /// <param name="serverName"> Server name. </param>
         /// <param name="serverEndpointProvisioningStatus"> Server Endpoint provisioning status. </param>
+        /// <param name="name"> Name of Server Endpoint object. </param>
         /// <returns> A new <see cref="StorageSync.StorageSyncServerEndpointData"/> instance for mocking. </returns>
-        public static StorageSyncServerEndpointData StorageSyncServerEndpointData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string serverLocalPath = default, StorageSyncFeatureStatus? cloudTiering = default, int? volumeFreeSpacePercent = default, int? tierFilesOlderThanDays = default, string friendlyName = default, ResourceIdentifier serverResourceId = default, string provisioningState = default, string lastWorkflowId = default, string lastOperationName = default, ServerEndpointSyncStatus syncStatus = default, StorageSyncFeatureStatus? offlineDataTransfer = default, ResourceIdentifier offlineDataTransferStorageAccountResourceId = default, Guid? offlineDataTransferStorageAccountTenantId = default, string offlineDataTransferShareName = default, ServerEndpointCloudTieringStatus cloudTieringStatus = default, ServerEndpointRecallStatus recallStatus = default, InitialDownloadPolicy? initialDownloadPolicy = default, LocalCacheMode? localCacheMode = default, InitialUploadPolicy? initialUploadPolicy = default, string serverName = default, StorageSyncServerEndpointProvisioningStatus serverEndpointProvisioningStatus = default)
+        public static StorageSyncServerEndpointData StorageSyncServerEndpointData(string serverLocalPath = default, StorageSyncFeatureStatus? cloudTiering = default, int? volumeFreeSpacePercent = default, int? tierFilesOlderThanDays = default, string friendlyName = default, ResourceIdentifier serverResourceId = default, string provisioningState = default, string lastWorkflowId = default, string lastOperationName = default, ServerEndpointSyncStatus syncStatus = default, StorageSyncFeatureStatus? offlineDataTransfer = default, ResourceIdentifier offlineDataTransferStorageAccountResourceId = default, Guid? offlineDataTransferStorageAccountTenantId = default, string offlineDataTransferShareName = default, ServerEndpointCloudTieringStatus cloudTieringStatus = default, ServerEndpointRecallStatus recallStatus = default, InitialDownloadPolicy? initialDownloadPolicy = default, LocalCacheMode? localCacheMode = default, InitialUploadPolicy? initialUploadPolicy = default, string serverName = default, StorageSyncServerEndpointProvisioningStatus serverEndpointProvisioningStatus = default, string name = default)
         {
-            return new StorageSyncServerEndpointData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                serverLocalPath is null && cloudTiering is null && volumeFreeSpacePercent is null && tierFilesOlderThanDays is null && friendlyName is null && serverResourceId is null && provisioningState is null && lastWorkflowId is null && lastOperationName is null && syncStatus is null && offlineDataTransfer is null && offlineDataTransferStorageAccountResourceId is null && offlineDataTransferStorageAccountTenantId is null && offlineDataTransferShareName is null && cloudTieringStatus is null && recallStatus is null && initialDownloadPolicy is null && localCacheMode is null && initialUploadPolicy is null && serverName is null && serverEndpointProvisioningStatus is null ? default : new ServerEndpointProperties(
-                    serverLocalPath,
-                    cloudTiering,
-                    volumeFreeSpacePercent,
-                    tierFilesOlderThanDays,
-                    friendlyName,
-                    serverResourceId,
-                    provisioningState,
-                    lastWorkflowId,
-                    lastOperationName,
-                    syncStatus,
-                    offlineDataTransfer,
-                    offlineDataTransferStorageAccountResourceId,
-                    offlineDataTransferStorageAccountTenantId,
-                    offlineDataTransferShareName,
-                    cloudTieringStatus,
-                    recallStatus,
-                    initialDownloadPolicy,
-                    localCacheMode,
-                    initialUploadPolicy,
-                    serverName,
-                    serverEndpointProvisioningStatus,
-                    default),
-                default);
+            return new StorageSyncServerEndpointData(serverLocalPath is null && cloudTiering is null && volumeFreeSpacePercent is null && tierFilesOlderThanDays is null && friendlyName is null && serverResourceId is null && provisioningState is null && lastWorkflowId is null && lastOperationName is null && syncStatus is null && offlineDataTransfer is null && offlineDataTransferStorageAccountResourceId is null && offlineDataTransferStorageAccountTenantId is null && offlineDataTransferShareName is null && cloudTieringStatus is null && recallStatus is null && initialDownloadPolicy is null && localCacheMode is null && initialUploadPolicy is null && serverName is null && serverEndpointProvisioningStatus is null ? default : new ServerEndpointProperties(
+                serverLocalPath,
+                cloudTiering,
+                volumeFreeSpacePercent,
+                tierFilesOlderThanDays,
+                friendlyName,
+                serverResourceId,
+                provisioningState,
+                lastWorkflowId,
+                lastOperationName,
+                syncStatus,
+                offlineDataTransfer,
+                offlineDataTransferStorageAccountResourceId,
+                offlineDataTransferStorageAccountTenantId,
+                offlineDataTransferShareName,
+                cloudTieringStatus,
+                recallStatus,
+                initialDownloadPolicy,
+                localCacheMode,
+                initialUploadPolicy,
+                serverName,
+                serverEndpointProvisioningStatus,
+                default), name, default);
         }
 
         /// <summary> Server Endpoint sync status. </summary>
@@ -771,10 +723,6 @@ namespace Azure.ResourceManager.StorageSync.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="serverLocalPath"> Server Local path. </param>
         /// <param name="cloudTiering"> Cloud Tiering. </param>
         /// <param name="volumeFreeSpacePercent"> Level of free space to be maintained by Cloud Tiering if it is enabled. </param>
@@ -787,27 +735,21 @@ namespace Azure.ResourceManager.StorageSync.Models
         /// <param name="localCacheMode"> Policy for enabling follow-the-sun business models: link local cache to cloud behavior to pre-populate before local access. </param>
         /// <param name="initialUploadPolicy"> Policy for how the initial upload sync session is performed. </param>
         /// <returns> A new <see cref="Models.StorageSyncServerEndpointCreateOrUpdateContent"/> instance for mocking. </returns>
-        public static StorageSyncServerEndpointCreateOrUpdateContent StorageSyncServerEndpointCreateOrUpdateContent(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string serverLocalPath = default, StorageSyncFeatureStatus? cloudTiering = default, int? volumeFreeSpacePercent = default, int? tierFilesOlderThanDays = default, string friendlyName = default, ResourceIdentifier serverResourceId = default, StorageSyncFeatureStatus? offlineDataTransfer = default, string offlineDataTransferShareName = default, InitialDownloadPolicy? initialDownloadPolicy = default, LocalCacheMode? localCacheMode = default, InitialUploadPolicy? initialUploadPolicy = default)
+        public static StorageSyncServerEndpointCreateOrUpdateContent StorageSyncServerEndpointCreateOrUpdateContent(string serverLocalPath = default, StorageSyncFeatureStatus? cloudTiering = default, int? volumeFreeSpacePercent = default, int? tierFilesOlderThanDays = default, string friendlyName = default, ResourceIdentifier serverResourceId = default, StorageSyncFeatureStatus? offlineDataTransfer = default, string offlineDataTransferShareName = default, InitialDownloadPolicy? initialDownloadPolicy = default, LocalCacheMode? localCacheMode = default, InitialUploadPolicy? initialUploadPolicy = default)
         {
-            return new StorageSyncServerEndpointCreateOrUpdateContent(
-                id,
-                name,
-                resourceType,
-                systemData,
-                serverLocalPath is null && cloudTiering is null && volumeFreeSpacePercent is null && tierFilesOlderThanDays is null && friendlyName is null && serverResourceId is null && offlineDataTransfer is null && offlineDataTransferShareName is null && initialDownloadPolicy is null && localCacheMode is null && initialUploadPolicy is null ? default : new ServerEndpointCreateParametersProperties(
-                    serverLocalPath,
-                    cloudTiering,
-                    volumeFreeSpacePercent,
-                    tierFilesOlderThanDays,
-                    friendlyName,
-                    serverResourceId,
-                    offlineDataTransfer,
-                    offlineDataTransferShareName,
-                    initialDownloadPolicy,
-                    localCacheMode,
-                    initialUploadPolicy,
-                    default),
-                default);
+            return new StorageSyncServerEndpointCreateOrUpdateContent(serverLocalPath is null && cloudTiering is null && volumeFreeSpacePercent is null && tierFilesOlderThanDays is null && friendlyName is null && serverResourceId is null && offlineDataTransfer is null && offlineDataTransferShareName is null && initialDownloadPolicy is null && localCacheMode is null && initialUploadPolicy is null ? default : new ServerEndpointCreateParametersProperties(
+                serverLocalPath,
+                cloudTiering,
+                volumeFreeSpacePercent,
+                tierFilesOlderThanDays,
+                friendlyName,
+                serverResourceId,
+                offlineDataTransfer,
+                offlineDataTransferShareName,
+                initialDownloadPolicy,
+                localCacheMode,
+                initialUploadPolicy,
+                default), default);
         }
 
         /// <param name="cloudTiering"> Cloud Tiering. </param>
@@ -838,10 +780,6 @@ namespace Azure.ResourceManager.StorageSync.Models
             return new RecallActionContent(pattern, recallPath, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="serverCertificate"> Registered Server Certificate. </param>
         /// <param name="agentVersion"> Registered Server Agent Version. </param>
         /// <param name="agentVersionStatus"> Registered Server Agent Version Status. </param>
@@ -869,50 +807,41 @@ namespace Azure.ResourceManager.StorageSync.Models
         /// <param name="useIdentity"> Apply server with newly discovered ApplicationId if available. </param>
         /// <param name="latestApplicationId"> Latest Server Application Id discovered from the server. It is not yet applied. </param>
         /// <param name="activeAuthType"> Server auth type. </param>
+        /// <param name="name"> GUID identifying the on-premises server. </param>
         /// <returns> A new <see cref="StorageSync.StorageSyncRegisteredServerData"/> instance for mocking. </returns>
-        public static StorageSyncRegisteredServerData StorageSyncRegisteredServerData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, BinaryData serverCertificate = default, string agentVersion = default, RegisteredServerAgentVersionStatus? agentVersionStatus = default, DateTimeOffset? agentVersionExpireOn = default, string serverOSVersion = default, int? serverManagementErrorCode = default, string lastHeartbeat = default, string provisioningState = default, string serverRole = default, Guid? clusterId = default, string clusterName = default, Guid? serverId = default, Guid? storageSyncServiceUid = default, string lastWorkflowId = default, string lastOperationName = default, Uri discoveryEndpointUri = default, AzureLocation? resourceLocation = default, AzureLocation? serviceLocation = default, string friendlyName = default, Uri managementEndpointUri = default, Uri monitoringEndpointUri = default, string monitoringConfiguration = default, string serverName = default, Guid? applicationId = default, bool? useIdentity = default, Guid? latestApplicationId = default, StorageSyncServerAuthType? activeAuthType = default)
+        public static StorageSyncRegisteredServerData StorageSyncRegisteredServerData(BinaryData serverCertificate, string agentVersion, RegisteredServerAgentVersionStatus? agentVersionStatus, DateTimeOffset? agentVersionExpireOn = default, string serverOSVersion = default, int? serverManagementErrorCode = default, string lastHeartbeat = default, string provisioningState = default, string serverRole = default, Guid? clusterId = default, string clusterName = default, Guid? serverId = default, Guid? storageSyncServiceUid = default, string lastWorkflowId = default, string lastOperationName = default, Uri discoveryEndpointUri = default, AzureLocation? resourceLocation = default, AzureLocation? serviceLocation = default, string friendlyName = default, Uri managementEndpointUri = default, Uri monitoringEndpointUri = default, string monitoringConfiguration = default, string serverName = default, Guid? applicationId = default, bool? useIdentity = default, Guid? latestApplicationId = default, StorageSyncServerAuthType? activeAuthType = default, Guid name = default)
         {
-            return new StorageSyncRegisteredServerData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                serverCertificate is null && agentVersion is null && agentVersionStatus is null && agentVersionExpireOn is null && serverOSVersion is null && serverManagementErrorCode is null && lastHeartbeat is null && provisioningState is null && serverRole is null && clusterId is null && clusterName is null && serverId is null && storageSyncServiceUid is null && lastWorkflowId is null && lastOperationName is null && discoveryEndpointUri is null && resourceLocation is null && serviceLocation is null && friendlyName is null && managementEndpointUri is null && monitoringEndpointUri is null && monitoringConfiguration is null && serverName is null && applicationId is null && useIdentity is null && latestApplicationId is null && activeAuthType is null ? default : new RegisteredServerProperties(
-                    serverCertificate,
-                    agentVersion,
-                    agentVersionStatus,
-                    agentVersionExpireOn,
-                    serverOSVersion,
-                    serverManagementErrorCode,
-                    lastHeartbeat,
-                    provisioningState,
-                    serverRole,
-                    clusterId,
-                    clusterName,
-                    serverId,
-                    storageSyncServiceUid,
-                    lastWorkflowId,
-                    lastOperationName,
-                    discoveryEndpointUri,
-                    resourceLocation,
-                    serviceLocation,
-                    friendlyName,
-                    managementEndpointUri,
-                    monitoringEndpointUri,
-                    monitoringConfiguration,
-                    serverName,
-                    applicationId,
-                    useIdentity,
-                    latestApplicationId,
-                    activeAuthType,
-                    default),
-                default);
+            return new StorageSyncRegisteredServerData(serverCertificate is null && agentVersion is null && agentVersionStatus is null && agentVersionExpireOn is null && serverOSVersion is null && serverManagementErrorCode is null && lastHeartbeat is null && provisioningState is null && serverRole is null && clusterId is null && clusterName is null && serverId is null && storageSyncServiceUid is null && lastWorkflowId is null && lastOperationName is null && discoveryEndpointUri is null && resourceLocation is null && serviceLocation is null && friendlyName is null && managementEndpointUri is null && monitoringEndpointUri is null && monitoringConfiguration is null && serverName is null && applicationId is null && useIdentity is null && latestApplicationId is null && activeAuthType is null ? default : new RegisteredServerProperties(
+                serverCertificate,
+                agentVersion,
+                agentVersionStatus,
+                agentVersionExpireOn,
+                serverOSVersion,
+                serverManagementErrorCode,
+                lastHeartbeat,
+                provisioningState,
+                serverRole,
+                clusterId,
+                clusterName,
+                serverId,
+                storageSyncServiceUid,
+                lastWorkflowId,
+                lastOperationName,
+                discoveryEndpointUri,
+                resourceLocation,
+                serviceLocation,
+                friendlyName,
+                managementEndpointUri,
+                monitoringEndpointUri,
+                monitoringConfiguration,
+                serverName,
+                applicationId,
+                useIdentity,
+                latestApplicationId,
+                activeAuthType,
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="serverCertificate"> Registered Server Certificate. </param>
         /// <param name="agentVersion"> Registered Server Agent Version. </param>
         /// <param name="serverOSVersion"> Registered Server OS Version. </param>
@@ -925,45 +854,29 @@ namespace Azure.ResourceManager.StorageSync.Models
         /// <param name="applicationId"> Server ServicePrincipal Id. </param>
         /// <param name="useIdentity"> Apply server with newly discovered ApplicationId if available. </param>
         /// <returns> A new <see cref="Models.StorageSyncRegisteredServerCreateOrUpdateContent"/> instance for mocking. </returns>
-        public static StorageSyncRegisteredServerCreateOrUpdateContent StorageSyncRegisteredServerCreateOrUpdateContent(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, BinaryData serverCertificate = default, string agentVersion = default, string serverOSVersion = default, string lastHeartbeat = default, string serverRole = default, Guid? clusterId = default, string clusterName = default, Guid? serverId = default, string friendlyName = default, Guid? applicationId = default, bool? useIdentity = default)
+        public static StorageSyncRegisteredServerCreateOrUpdateContent StorageSyncRegisteredServerCreateOrUpdateContent(BinaryData serverCertificate = default, string agentVersion = default, string serverOSVersion = default, string lastHeartbeat = default, string serverRole = default, Guid? clusterId = default, string clusterName = default, Guid? serverId = default, string friendlyName = default, Guid? applicationId = default, bool? useIdentity = default)
         {
-            return new StorageSyncRegisteredServerCreateOrUpdateContent(
-                id,
-                name,
-                resourceType,
-                systemData,
-                serverCertificate is null && agentVersion is null && serverOSVersion is null && lastHeartbeat is null && serverRole is null && clusterId is null && clusterName is null && serverId is null && friendlyName is null && applicationId is null && useIdentity is null ? default : new RegisteredServerCreateParametersProperties(
-                    serverCertificate,
-                    agentVersion,
-                    serverOSVersion,
-                    lastHeartbeat,
-                    serverRole,
-                    clusterId,
-                    clusterName,
-                    serverId,
-                    friendlyName,
-                    applicationId,
-                    useIdentity,
-                    default),
-                default);
+            return new StorageSyncRegisteredServerCreateOrUpdateContent(serverCertificate is null && agentVersion is null && serverOSVersion is null && lastHeartbeat is null && serverRole is null && clusterId is null && clusterName is null && serverId is null && friendlyName is null && applicationId is null && useIdentity is null ? default : new RegisteredServerCreateParametersProperties(
+                serverCertificate,
+                agentVersion,
+                serverOSVersion,
+                lastHeartbeat,
+                serverRole,
+                clusterId,
+                clusterName,
+                serverId,
+                friendlyName,
+                applicationId,
+                useIdentity,
+                default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="useIdentity"> Apply server with newly discovered ApplicationId if available. </param>
         /// <param name="applicationId"> Apply server with new ServicePrincipal Id. </param>
         /// <returns> A new <see cref="Models.StorageSyncRegisteredServerPatch"/> instance for mocking. </returns>
-        public static StorageSyncRegisteredServerPatch StorageSyncRegisteredServerPatch(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, bool? useIdentity = default, Guid? applicationId = default)
+        public static StorageSyncRegisteredServerPatch StorageSyncRegisteredServerPatch(bool? useIdentity = default, Guid? applicationId = default)
         {
-            return new StorageSyncRegisteredServerPatch(
-                id,
-                name,
-                resourceType,
-                systemData,
-                useIdentity is null && applicationId is null ? default : new RegisteredServerUpdateProperties(useIdentity, applicationId, default),
-                default);
+            return new StorageSyncRegisteredServerPatch(useIdentity is null && applicationId is null ? default : new RegisteredServerUpdateProperties(useIdentity, applicationId, default), default);
         }
 
         /// <summary> Trigger Rollover Request. </summary>
@@ -974,10 +887,6 @@ namespace Azure.ResourceManager.StorageSync.Models
             return new TriggerRolloverContent(serverCertificate, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="lastStepName"> last step name. </param>
         /// <param name="status"> workflow status. </param>
         /// <param name="operation"> operation direction. </param>
@@ -986,25 +895,20 @@ namespace Azure.ResourceManager.StorageSync.Models
         /// <param name="commandName"> workflow command name. </param>
         /// <param name="createdOn"> workflow created timestamp. </param>
         /// <param name="lastStatusUpdatedOn"> workflow last status timestamp. </param>
+        /// <param name="name"> workflow Id. </param>
         /// <returns> A new <see cref="StorageSync.StorageSyncWorkflowData"/> instance for mocking. </returns>
-        public static StorageSyncWorkflowData StorageSyncWorkflowData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string lastStepName = default, StorageSyncWorkflowStatus? status = default, StorageSyncOperationDirection? operation = default, string steps = default, Guid? lastOperationId = default, string commandName = default, DateTimeOffset? createdOn = default, DateTimeOffset? lastStatusUpdatedOn = default)
+        public static StorageSyncWorkflowData StorageSyncWorkflowData(string lastStepName = default, StorageSyncWorkflowStatus? status = default, StorageSyncOperationDirection? operation = default, string steps = default, Guid? lastOperationId = default, string commandName = default, DateTimeOffset? createdOn = default, DateTimeOffset? lastStatusUpdatedOn = default, string name = default)
         {
-            return new StorageSyncWorkflowData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                lastStepName is null && status is null && operation is null && steps is null && lastOperationId is null && commandName is null && createdOn is null && lastStatusUpdatedOn is null ? default : new WorkflowProperties(
-                    lastStepName,
-                    status,
-                    operation,
-                    steps,
-                    lastOperationId,
-                    commandName,
-                    createdOn,
-                    lastStatusUpdatedOn,
-                    default),
-                default);
+            return new StorageSyncWorkflowData(lastStepName is null && status is null && operation is null && steps is null && lastOperationId is null && commandName is null && createdOn is null && lastStatusUpdatedOn is null ? default : new WorkflowProperties(
+                lastStepName,
+                status,
+                operation,
+                steps,
+                lastOperationId,
+                commandName,
+                createdOn,
+                lastStatusUpdatedOn,
+                default), name, default);
         }
 
         /// <summary> Parameters for a check name availability request. </summary>
@@ -1026,11 +930,332 @@ namespace Azure.ResourceManager.StorageSync.Models
             return new StorageSyncNameAvailabilityResult(isNameAvailable, reason, message, default);
         }
 
+        /// <summary> A private link resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="groupId"> The private link resource group id. </param>
+        /// <param name="requiredMembers"> The private link resource required member names. </param>
+        /// <param name="requiredZoneNames"> The private link resource private link DNS zone name. </param>
+        /// <returns> A new <see cref="Models.StorageSyncPrivateLinkResource"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static StorageSyncPrivateLinkResource StorageSyncPrivateLinkResource(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string groupId, IEnumerable<string> requiredMembers, IEnumerable<string> requiredZoneNames)
+        {
+            return new StorageSyncPrivateLinkResource(groupId is null && requiredMembers is null && requiredZoneNames is null ? default : new StorageSyncPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default), default);
+        }
+
+        /// <summary> The parameters used when creating a sync group. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The parameters used to create the sync group. </param>
+        /// <returns> A new <see cref="Models.StorageSyncGroupCreateOrUpdateContent"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static StorageSyncGroupCreateOrUpdateContent StorageSyncGroupCreateOrUpdateContent(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, BinaryData properties)
+        {
+            return new StorageSyncGroupCreateOrUpdateContent(properties, default);
+        }
+
         /// <summary> Cloud Endpoint object. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of Cloud Endpoint object. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="storageAccountResourceId"> Storage Account Resource Id. </param>
+        /// <param name="azureFileShareName"> Azure file share name. </param>
+        /// <param name="storageAccountTenantId"> Storage Account Tenant Id. </param>
+        /// <param name="partnershipId"> Partnership Id. </param>
+        /// <param name="friendlyName"> Friendly Name. </param>
+        /// <param name="isBackupEnabled"> Backup Enabled. </param>
+        /// <param name="provisioningState"> CloudEndpoint Provisioning State. </param>
+        /// <param name="lastWorkflowId"> CloudEndpoint lastWorkflowId. </param>
+        /// <param name="lastOperationName"> Resource Last Operation Name. </param>
+        /// <param name="changeEnumerationStatus"> Cloud endpoint change enumeration status. </param>
+        /// <param name="changeEnumerationIntervalDays"> The interval for enumerating changes on the cloud endpoint. </param>
+        /// <returns> A new <see cref="StorageSync.CloudEndpointData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CloudEndpointData CloudEndpointData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ResourceIdentifier storageAccountResourceId, string azureFileShareName, Guid? storageAccountTenantId, string partnershipId, string friendlyName, string isBackupEnabled, string provisioningState, string lastWorkflowId, string lastOperationName, CloudEndpointChangeEnumerationStatus changeEnumerationStatus, int? changeEnumerationIntervalDays)
+        {
+            return new CloudEndpointData(storageAccountResourceId is null && azureFileShareName is null && storageAccountTenantId is null && partnershipId is null && friendlyName is null && isBackupEnabled is null && provisioningState is null && lastWorkflowId is null && lastOperationName is null && changeEnumerationStatus is null && changeEnumerationIntervalDays is null ? default : new CloudEndpointProperties(
+                storageAccountResourceId,
+                azureFileShareName,
+                storageAccountTenantId,
+                partnershipId,
+                friendlyName,
+                isBackupEnabled,
+                provisioningState,
+                lastWorkflowId,
+                lastOperationName,
+                changeEnumerationStatus,
+                changeEnumerationIntervalDays,
+                default), name, default);
+        }
+
+        /// <summary> The parameters used when creating a cloud endpoint. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="storageAccountResourceId"> Storage Account Resource Id. </param>
+        /// <param name="azureFileShareName"> Azure file share name. </param>
+        /// <param name="storageAccountTenantId"> Storage Account Tenant Id. </param>
+        /// <param name="friendlyName"> Friendly Name. </param>
+        /// <param name="changeEnumerationIntervalDays"> The interval for enumerating changes on the cloud endpoint. </param>
+        /// <returns> A new <see cref="Models.CloudEndpointCreateOrUpdateContent"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CloudEndpointCreateOrUpdateContent CloudEndpointCreateOrUpdateContent(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ResourceIdentifier storageAccountResourceId, string azureFileShareName, Guid? storageAccountTenantId, string friendlyName, int? changeEnumerationIntervalDays)
+        {
+            return new CloudEndpointCreateOrUpdateContent(storageAccountResourceId is null && azureFileShareName is null && storageAccountTenantId is null && friendlyName is null && changeEnumerationIntervalDays is null ? default : new CloudEndpointCreateParametersProperties(
+                storageAccountResourceId,
+                azureFileShareName,
+                storageAccountTenantId,
+                friendlyName,
+                changeEnumerationIntervalDays,
+                default), default);
+        }
+
+        /// <summary> Server Endpoint object. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of Server Endpoint object. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="serverLocalPath"> Server Local path. </param>
+        /// <param name="cloudTiering"> Cloud Tiering. </param>
+        /// <param name="volumeFreeSpacePercent"> Level of free space to be maintained by Cloud Tiering if it is enabled. </param>
+        /// <param name="tierFilesOlderThanDays"> Tier files older than days. </param>
+        /// <param name="friendlyName"> Friendly Name. </param>
+        /// <param name="serverResourceId"> Server Resource Id. </param>
+        /// <param name="provisioningState"> ServerEndpoint Provisioning State. </param>
+        /// <param name="lastWorkflowId"> ServerEndpoint lastWorkflowId. </param>
+        /// <param name="lastOperationName"> Resource Last Operation Name. </param>
+        /// <param name="syncStatus"> Server Endpoint sync status. </param>
+        /// <param name="offlineDataTransfer"> Offline data transfer. </param>
+        /// <param name="offlineDataTransferStorageAccountResourceId"> Offline data transfer storage account resource ID. </param>
+        /// <param name="offlineDataTransferStorageAccountTenantId"> Offline data transfer storage account tenant ID. </param>
+        /// <param name="offlineDataTransferShareName"> Offline data transfer share name. </param>
+        /// <param name="cloudTieringStatus"> Cloud tiering status. Only populated if cloud tiering is enabled. </param>
+        /// <param name="recallStatus"> Recall status. Only populated if cloud tiering is enabled. </param>
+        /// <param name="initialDownloadPolicy"> Policy for how namespace and files are recalled during FastDr. </param>
+        /// <param name="localCacheMode"> Policy for enabling follow-the-sun business models: link local cache to cloud behavior to pre-populate before local access. </param>
+        /// <param name="initialUploadPolicy"> Policy for how the initial upload sync session is performed. </param>
+        /// <param name="serverName"> Server name. </param>
+        /// <param name="serverEndpointProvisioningStatus"> Server Endpoint provisioning status. </param>
+        /// <returns> A new <see cref="StorageSync.StorageSyncServerEndpointData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static StorageSyncServerEndpointData StorageSyncServerEndpointData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string serverLocalPath, StorageSyncFeatureStatus? cloudTiering, int? volumeFreeSpacePercent, int? tierFilesOlderThanDays, string friendlyName, ResourceIdentifier serverResourceId, string provisioningState, string lastWorkflowId, string lastOperationName, ServerEndpointSyncStatus syncStatus, StorageSyncFeatureStatus? offlineDataTransfer, ResourceIdentifier offlineDataTransferStorageAccountResourceId, Guid? offlineDataTransferStorageAccountTenantId, string offlineDataTransferShareName, ServerEndpointCloudTieringStatus cloudTieringStatus, ServerEndpointRecallStatus recallStatus, InitialDownloadPolicy? initialDownloadPolicy, LocalCacheMode? localCacheMode, InitialUploadPolicy? initialUploadPolicy, string serverName, StorageSyncServerEndpointProvisioningStatus serverEndpointProvisioningStatus)
+        {
+            return new StorageSyncServerEndpointData(serverLocalPath is null && cloudTiering is null && volumeFreeSpacePercent is null && tierFilesOlderThanDays is null && friendlyName is null && serverResourceId is null && provisioningState is null && lastWorkflowId is null && lastOperationName is null && syncStatus is null && offlineDataTransfer is null && offlineDataTransferStorageAccountResourceId is null && offlineDataTransferStorageAccountTenantId is null && offlineDataTransferShareName is null && cloudTieringStatus is null && recallStatus is null && initialDownloadPolicy is null && localCacheMode is null && initialUploadPolicy is null && serverName is null && serverEndpointProvisioningStatus is null ? default : new ServerEndpointProperties(
+                serverLocalPath,
+                cloudTiering,
+                volumeFreeSpacePercent,
+                tierFilesOlderThanDays,
+                friendlyName,
+                serverResourceId,
+                provisioningState,
+                lastWorkflowId,
+                lastOperationName,
+                syncStatus,
+                offlineDataTransfer,
+                offlineDataTransferStorageAccountResourceId,
+                offlineDataTransferStorageAccountTenantId,
+                offlineDataTransferShareName,
+                cloudTieringStatus,
+                recallStatus,
+                initialDownloadPolicy,
+                localCacheMode,
+                initialUploadPolicy,
+                serverName,
+                serverEndpointProvisioningStatus,
+                default), name, default);
+        }
+
+        /// <summary> The parameters used when creating a server endpoint. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="serverLocalPath"> Server Local path. </param>
+        /// <param name="cloudTiering"> Cloud Tiering. </param>
+        /// <param name="volumeFreeSpacePercent"> Level of free space to be maintained by Cloud Tiering if it is enabled. </param>
+        /// <param name="tierFilesOlderThanDays"> Tier files older than days. </param>
+        /// <param name="friendlyName"> Friendly Name. </param>
+        /// <param name="serverResourceId"> Server Resource Id. </param>
+        /// <param name="offlineDataTransfer"> Offline data transfer. </param>
+        /// <param name="offlineDataTransferShareName"> Offline data transfer share name. </param>
+        /// <param name="initialDownloadPolicy"> Policy for how namespace and files are recalled during FastDr. </param>
+        /// <param name="localCacheMode"> Policy for enabling follow-the-sun business models: link local cache to cloud behavior to pre-populate before local access. </param>
+        /// <param name="initialUploadPolicy"> Policy for how the initial upload sync session is performed. </param>
+        /// <returns> A new <see cref="Models.StorageSyncServerEndpointCreateOrUpdateContent"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static StorageSyncServerEndpointCreateOrUpdateContent StorageSyncServerEndpointCreateOrUpdateContent(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string serverLocalPath, StorageSyncFeatureStatus? cloudTiering, int? volumeFreeSpacePercent, int? tierFilesOlderThanDays, string friendlyName, ResourceIdentifier serverResourceId, StorageSyncFeatureStatus? offlineDataTransfer, string offlineDataTransferShareName, InitialDownloadPolicy? initialDownloadPolicy, LocalCacheMode? localCacheMode, InitialUploadPolicy? initialUploadPolicy)
+        {
+            return new StorageSyncServerEndpointCreateOrUpdateContent(serverLocalPath is null && cloudTiering is null && volumeFreeSpacePercent is null && tierFilesOlderThanDays is null && friendlyName is null && serverResourceId is null && offlineDataTransfer is null && offlineDataTransferShareName is null && initialDownloadPolicy is null && localCacheMode is null && initialUploadPolicy is null ? default : new ServerEndpointCreateParametersProperties(
+                serverLocalPath,
+                cloudTiering,
+                volumeFreeSpacePercent,
+                tierFilesOlderThanDays,
+                friendlyName,
+                serverResourceId,
+                offlineDataTransfer,
+                offlineDataTransferShareName,
+                initialDownloadPolicy,
+                localCacheMode,
+                initialUploadPolicy,
+                default), default);
+        }
+
+        /// <summary> Registered Server resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="serverCertificate"> Registered Server Certificate. </param>
+        /// <param name="agentVersion"> Registered Server Agent Version. </param>
+        /// <param name="agentVersionStatus"> Registered Server Agent Version Status. </param>
+        /// <param name="agentVersionExpireOn"></param>
+        /// <param name="serverOSVersion"> Registered Server OS Version. </param>
+        /// <param name="serverManagementErrorCode"> Registered Server Management Error Code. </param>
+        /// <param name="lastHeartbeat"> Registered Server last heart beat. </param>
+        /// <param name="provisioningState"> Registered Server Provisioning State. </param>
+        /// <param name="serverRole"> Registered Server serverRole. </param>
+        /// <param name="clusterId"> Registered Server clusterId. </param>
+        /// <param name="clusterName"> Registered Server clusterName. </param>
+        /// <param name="serverId"> Registered Server serverId. </param>
+        /// <param name="storageSyncServiceUid"> Registered Server storageSyncServiceUid. </param>
+        /// <param name="lastWorkflowId"> Registered Server lastWorkflowId. </param>
+        /// <param name="lastOperationName"> Resource Last Operation Name. </param>
+        /// <param name="discoveryEndpointUri"> Resource discoveryEndpointUri. </param>
+        /// <param name="resourceLocation"> Resource Location. </param>
+        /// <param name="serviceLocation"> Service Location. </param>
+        /// <param name="friendlyName"> Friendly Name. </param>
+        /// <param name="managementEndpointUri"> Management Endpoint Uri. </param>
+        /// <param name="monitoringEndpointUri"> Telemetry Endpoint Uri. </param>
+        /// <param name="monitoringConfiguration"> Monitoring Configuration. </param>
+        /// <param name="serverName"> Server name. </param>
+        /// <param name="applicationId"> Server Application Id. </param>
+        /// <param name="useIdentity"> Apply server with newly discovered ApplicationId if available. </param>
+        /// <param name="latestApplicationId"> Latest Server Application Id discovered from the server. It is not yet applied. </param>
+        /// <param name="activeAuthType"> Server auth type. </param>
+        /// <returns> A new <see cref="StorageSync.StorageSyncRegisteredServerData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static StorageSyncRegisteredServerData StorageSyncRegisteredServerData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, BinaryData serverCertificate, string agentVersion, RegisteredServerAgentVersionStatus? agentVersionStatus, DateTimeOffset? agentVersionExpireOn, string serverOSVersion, int? serverManagementErrorCode, string lastHeartbeat, string provisioningState, string serverRole, Guid? clusterId, string clusterName, Guid? serverId, Guid? storageSyncServiceUid, string lastWorkflowId, string lastOperationName, Uri discoveryEndpointUri, AzureLocation? resourceLocation, AzureLocation? serviceLocation, string friendlyName, Uri managementEndpointUri, Uri monitoringEndpointUri, string monitoringConfiguration, string serverName, Guid? applicationId, bool? useIdentity, Guid? latestApplicationId, StorageSyncServerAuthType? activeAuthType)
+        {
+            return new StorageSyncRegisteredServerData(serverCertificate is null && agentVersion is null && agentVersionStatus is null && serverOSVersion is null && serverManagementErrorCode is null && lastHeartbeat is null && provisioningState is null && serverRole is null && clusterId is null && clusterName is null && serverId is null && storageSyncServiceUid is null && lastWorkflowId is null && lastOperationName is null && discoveryEndpointUri is null && resourceLocation is null && serviceLocation is null && friendlyName is null && managementEndpointUri is null && monitoringEndpointUri is null && monitoringConfiguration is null && serverName is null && applicationId is null && useIdentity is null && latestApplicationId is null && activeAuthType is null ? default : new RegisteredServerProperties(
+                serverCertificate,
+                agentVersion,
+                agentVersionStatus,
+                default,
+                serverOSVersion,
+                serverManagementErrorCode,
+                lastHeartbeat,
+                provisioningState,
+                serverRole,
+                clusterId,
+                clusterName,
+                serverId,
+                storageSyncServiceUid,
+                lastWorkflowId,
+                lastOperationName,
+                discoveryEndpointUri,
+                resourceLocation,
+                serviceLocation,
+                friendlyName,
+                managementEndpointUri,
+                monitoringEndpointUri,
+                monitoringConfiguration,
+                serverName,
+                applicationId,
+                useIdentity,
+                latestApplicationId,
+                activeAuthType,
+                default), default, default);
+        }
+
+        /// <summary> The parameters used when creating a registered server. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="serverCertificate"> Registered Server Certificate. </param>
+        /// <param name="agentVersion"> Registered Server Agent Version. </param>
+        /// <param name="serverOSVersion"> Registered Server OS Version. </param>
+        /// <param name="lastHeartbeat"> Registered Server last heart beat. </param>
+        /// <param name="serverRole"> Registered Server serverRole. </param>
+        /// <param name="clusterId"> Registered Server clusterId. </param>
+        /// <param name="clusterName"> Registered Server clusterName. </param>
+        /// <param name="serverId"> Registered Server serverId. </param>
+        /// <param name="friendlyName"> Friendly Name. </param>
+        /// <param name="applicationId"> Server ServicePrincipal Id. </param>
+        /// <param name="useIdentity"> Apply server with newly discovered ApplicationId if available. </param>
+        /// <returns> A new <see cref="Models.StorageSyncRegisteredServerCreateOrUpdateContent"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static StorageSyncRegisteredServerCreateOrUpdateContent StorageSyncRegisteredServerCreateOrUpdateContent(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, BinaryData serverCertificate, string agentVersion, string serverOSVersion, string lastHeartbeat, string serverRole, Guid? clusterId, string clusterName, Guid? serverId, string friendlyName, Guid? applicationId, bool? useIdentity)
+        {
+            return new StorageSyncRegisteredServerCreateOrUpdateContent(serverCertificate is null && agentVersion is null && serverOSVersion is null && lastHeartbeat is null && serverRole is null && clusterId is null && clusterName is null && serverId is null && friendlyName is null && applicationId is null && useIdentity is null ? default : new RegisteredServerCreateParametersProperties(
+                serverCertificate,
+                agentVersion,
+                serverOSVersion,
+                lastHeartbeat,
+                serverRole,
+                clusterId,
+                clusterName,
+                serverId,
+                friendlyName,
+                applicationId,
+                useIdentity,
+                default), default);
+        }
+
+        /// <summary> The parameters used when updating a registered server. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="useIdentity"> Apply server with newly discovered ApplicationId if available. </param>
+        /// <param name="applicationId"> Apply server with new ServicePrincipal Id. </param>
+        /// <returns> A new <see cref="Models.StorageSyncRegisteredServerPatch"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static StorageSyncRegisteredServerPatch StorageSyncRegisteredServerPatch(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, bool? useIdentity, Guid? applicationId)
+        {
+            return new StorageSyncRegisteredServerPatch(useIdentity is null && applicationId is null ? default : new RegisteredServerUpdateProperties(useIdentity, applicationId, default), default);
+        }
+
+        /// <summary> Workflow resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> workflow Id. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="lastStepName"> last step name. </param>
+        /// <param name="status"> workflow status. </param>
+        /// <param name="operation"> operation direction. </param>
+        /// <param name="steps"> workflow steps. </param>
+        /// <param name="lastOperationId"> workflow last operation identifier. </param>
+        /// <param name="commandName"> workflow command name. </param>
+        /// <param name="createdOn"> workflow created timestamp. </param>
+        /// <param name="lastStatusUpdatedOn"> workflow last status timestamp. </param>
+        /// <returns> A new <see cref="StorageSync.StorageSyncWorkflowData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static StorageSyncWorkflowData StorageSyncWorkflowData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string lastStepName, StorageSyncWorkflowStatus? status, StorageSyncOperationDirection? operation, string steps, Guid? lastOperationId, string commandName, DateTimeOffset? createdOn, DateTimeOffset? lastStatusUpdatedOn)
+        {
+            return new StorageSyncWorkflowData(lastStepName is null && status is null && operation is null && steps is null && lastOperationId is null && commandName is null && createdOn is null && lastStatusUpdatedOn is null ? default : new WorkflowProperties(
+                lastStepName,
+                status,
+                operation,
+                steps,
+                lastOperationId,
+                commandName,
+                createdOn,
+                lastStatusUpdatedOn,
+                default), name, default);
+        }
+
+        /// <summary> Cloud Endpoint object. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of Cloud Endpoint object. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="storageAccountResourceId"> Storage Account Resource Id. </param>
         /// <param name="azureFileShareName"> Azure file share name. </param>
         /// <param name="storageAccountTenantId"> Storage Account Tenant Id. </param>
@@ -1045,32 +1270,26 @@ namespace Azure.ResourceManager.StorageSync.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static CloudEndpointData CloudEndpointData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ResourceIdentifier storageAccountResourceId, string azureFileShareName, Guid? storageAccountTenantId, string partnershipId, string friendlyName, string isBackupEnabled, string provisioningState, string lastWorkflowId, string lastOperationName, CloudEndpointChangeEnumerationStatus changeEnumerationStatus)
         {
-            return new CloudEndpointData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                storageAccountResourceId is null && azureFileShareName is null && storageAccountTenantId is null && partnershipId is null && friendlyName is null && isBackupEnabled is null && provisioningState is null && lastWorkflowId is null && lastOperationName is null && changeEnumerationStatus is null ? default : new CloudEndpointProperties(
-                    storageAccountResourceId,
-                    azureFileShareName,
-                    storageAccountTenantId,
-                    partnershipId,
-                    friendlyName,
-                    isBackupEnabled,
-                    provisioningState,
-                    lastWorkflowId,
-                    lastOperationName,
-                    changeEnumerationStatus,
-                    default,
-                    default),
-                default);
+            return new CloudEndpointData(storageAccountResourceId is null && azureFileShareName is null && storageAccountTenantId is null && partnershipId is null && friendlyName is null && isBackupEnabled is null && provisioningState is null && lastWorkflowId is null && lastOperationName is null && changeEnumerationStatus is null ? default : new CloudEndpointProperties(
+                storageAccountResourceId,
+                azureFileShareName,
+                storageAccountTenantId,
+                partnershipId,
+                friendlyName,
+                isBackupEnabled,
+                provisioningState,
+                lastWorkflowId,
+                lastOperationName,
+                changeEnumerationStatus,
+                default,
+                default), name, default);
         }
 
         /// <summary> The parameters used when creating a cloud endpoint. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="storageAccountResourceId"> Storage Account Resource Id. </param>
         /// <param name="azureFileShareName"> Azure file share name. </param>
         /// <param name="storageAccountTenantId"> Storage Account Tenant Id. </param>
@@ -1079,19 +1298,13 @@ namespace Azure.ResourceManager.StorageSync.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static CloudEndpointCreateOrUpdateContent CloudEndpointCreateOrUpdateContent(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ResourceIdentifier storageAccountResourceId, string azureFileShareName, Guid? storageAccountTenantId, string friendlyName)
         {
-            return new CloudEndpointCreateOrUpdateContent(
-                id,
-                name,
-                resourceType,
-                systemData,
-                storageAccountResourceId is null && azureFileShareName is null && storageAccountTenantId is null && friendlyName is null ? default : new CloudEndpointCreateParametersProperties(
-                    storageAccountResourceId,
-                    azureFileShareName,
-                    storageAccountTenantId,
-                    friendlyName,
-                    default,
-                    default),
-                default);
+            return new CloudEndpointCreateOrUpdateContent(storageAccountResourceId is null && azureFileShareName is null && storageAccountTenantId is null && friendlyName is null ? default : new CloudEndpointCreateParametersProperties(
+                storageAccountResourceId,
+                azureFileShareName,
+                storageAccountTenantId,
+                friendlyName,
+                default,
+                default), default);
         }
 
         /// <summary> Sync Session status object. </summary>

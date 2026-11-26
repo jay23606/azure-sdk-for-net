@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.Models;
 using Azure.ResourceManager.StorageMover.Models;
 
@@ -30,22 +29,23 @@ namespace Azure.ResourceManager.StorageMover
         }
 
         /// <summary> Initializes a new instance of <see cref="StorageMoverEndpointData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource specific properties for the Storage Mover resource. </param>
+        /// <param name="name"> The name of the Endpoint resource. </param>
         /// <param name="identity"> The managed service identity of the resource. This property is only available on the latest version. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal StorageMoverEndpointData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, EndpointBaseProperties properties, ManagedServiceIdentity identity, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal StorageMoverEndpointData(EndpointBaseProperties properties, string name, ManagedServiceIdentity identity, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             Identity = identity;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The resource specific properties for the Storage Mover resource. </summary>
         public EndpointBaseProperties Properties { get; set; }
+
+        /// <summary> The name of the Endpoint resource. </summary>
+        public string Name { get; }
 
         /// <summary> The managed service identity of the resource. This property is only available on the latest version. </summary>
         public ManagedServiceIdentity Identity { get; set; }

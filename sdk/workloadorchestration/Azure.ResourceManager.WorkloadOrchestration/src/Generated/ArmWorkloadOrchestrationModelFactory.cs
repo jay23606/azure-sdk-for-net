@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using Azure;
 using Azure.Core;
@@ -19,23 +20,14 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
     /// <summary> A factory class for creating instances of the models for mocking. </summary>
     public static partial class ArmWorkloadOrchestrationModelFactory
     {
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <summary> DynamicSchema Resource. </summary>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <param name="etag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
+        /// <param name="name"> The name of the DynamicSchema. </param>
+        /// <param name="eTag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
         /// <returns> A new <see cref="WorkloadOrchestration.EdgeDynamicSchemaData"/> instance for mocking. </returns>
-        public static EdgeDynamicSchemaData EdgeDynamicSchemaData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, EdgeDynamicSchemaProperties properties = default, ETag? etag = default)
+        public static EdgeDynamicSchemaData EdgeDynamicSchemaData(EdgeDynamicSchemaProperties properties = default, string name = default, ETag? eTag = default)
         {
-            return new EdgeDynamicSchemaData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                etag,
-                default);
+            return new EdgeDynamicSchemaData(properties, name, eTag, default);
         }
 
         /// <summary> DynamicSchema Properties. </summary>
@@ -48,28 +40,23 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
             return new EdgeDynamicSchemaProperties(configurationType, configurationModel, provisioningState, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <summary> Schema Resource. </summary>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <param name="etag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
+        /// <param name="name"> The name of the Schema. </param>
+        /// <param name="eTag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
         /// <returns> A new <see cref="WorkloadOrchestration.EdgeSchemaData"/> instance for mocking. </returns>
-        public static EdgeSchemaData EdgeSchemaData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, EdgeSchemaProperties properties = default, ETag? etag = default)
+        public static EdgeSchemaData EdgeSchemaData(IDictionary<string, string> tags = default, AzureLocation location = default, EdgeSchemaProperties properties = default, string name = default, ETag? eTag = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new EdgeSchemaData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 properties,
-                etag,
+                name,
+                eTag,
                 default);
         }
 
@@ -110,23 +97,14 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
             return new EdgeSchemaVersionWithUpdateType(updateType, version, schemaVersion, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <summary> Schema Version Resource. </summary>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <param name="etag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
+        /// <param name="name"> The name of the SchemaVersion. </param>
+        /// <param name="eTag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
         /// <returns> A new <see cref="WorkloadOrchestration.EdgeSchemaVersionData"/> instance for mocking. </returns>
-        public static EdgeSchemaVersionData EdgeSchemaVersionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, EdgeSchemaVersionProperties properties = default, ETag? etag = default)
+        public static EdgeSchemaVersionData EdgeSchemaVersionData(EdgeSchemaVersionProperties properties = default, string name = default, ETag? eTag = default)
         {
-            return new EdgeSchemaVersionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                etag,
-                default);
+            return new EdgeSchemaVersionData(properties, name, eTag, default);
         }
 
         /// <summary> Schema Version Properties. </summary>
@@ -154,25 +132,15 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
             return new RemoveVersionResult(status, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <summary> Solution Version Resource. It has the resolved configuration along with edge specification. </summary>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Name of the solution version. </param>
         /// <param name="extendedLocation"> The extended location of the resource. </param>
-        /// <param name="etag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
+        /// <param name="eTag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
         /// <returns> A new <see cref="WorkloadOrchestration.EdgeSolutionVersionData"/> instance for mocking. </returns>
-        public static EdgeSolutionVersionData EdgeSolutionVersionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, EdgeSolutionVersionProperties properties = default, ExtendedLocation extendedLocation = default, ETag? etag = default)
+        public static EdgeSolutionVersionData EdgeSolutionVersionData(EdgeSolutionVersionProperties properties = default, string name = default, ExtendedLocation extendedLocation = default, ETag? eTag = default)
         {
-            return new EdgeSolutionVersionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                extendedLocation,
-                etag,
-                default);
+            return new EdgeSolutionVersionData(properties, name, extendedLocation, eTag, default);
         }
 
         /// <summary> Solution Version Properties. </summary>
@@ -236,23 +204,14 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <summary> Job extension resource for tracking job execution and substatuses. </summary>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <param name="etag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
+        /// <param name="name"> The name of the Job. </param>
+        /// <param name="eTag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
         /// <returns> A new <see cref="WorkloadOrchestration.EdgeJobData"/> instance for mocking. </returns>
-        public static EdgeJobData EdgeJobData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, EdgeJobProperties properties = default, ETag? etag = default)
+        public static EdgeJobData EdgeJobData(EdgeJobProperties properties = default, string name = default, ETag? eTag = default)
         {
-            return new EdgeJobData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                etag,
-                default);
+            return new EdgeJobData(properties, name, eTag, default);
         }
 
         /// <summary> Properties of a Job resource, including type, status, parameters, steps, and error details. </summary>
@@ -358,29 +317,24 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
             return new DeployJobStepStatistics(EdgeJobType.Deploy, default, totalCount, successCount, failedCount);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <summary> Target Resource. Represents a resource to be deployed on the edge. </summary>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <param name="etag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
+        /// <param name="name"> Name of the target. </param>
+        /// <param name="eTag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
         /// <param name="extendedLocation"> The extended location of the resource. </param>
         /// <returns> A new <see cref="WorkloadOrchestration.EdgeTargetData"/> instance for mocking. </returns>
-        public static EdgeTargetData EdgeTargetData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, EdgeTargetProperties properties = default, ETag? etag = default, ExtendedLocation extendedLocation = default)
+        public static EdgeTargetData EdgeTargetData(IDictionary<string, string> tags = default, AzureLocation location = default, EdgeTargetProperties properties = default, string name = default, ETag? eTag = default, ExtendedLocation extendedLocation = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new EdgeTargetData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 properties,
-                etag,
+                name,
+                eTag,
                 extendedLocation,
                 default);
         }
@@ -580,42 +534,24 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
             return new UpdateExternalValidationStatusContent(solutionVersionId, errorDetails, externalValidationId, validationStatus, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <summary> Dynamic Schema Version Resource. </summary>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <param name="etag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
+        /// <param name="name"> The name of the DynamicSchemaVersion. </param>
+        /// <param name="eTag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
         /// <returns> A new <see cref="WorkloadOrchestration.EdgeDynamicSchemaVersionData"/> instance for mocking. </returns>
-        public static EdgeDynamicSchemaVersionData EdgeDynamicSchemaVersionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, EdgeSchemaVersionProperties properties = default, ETag? etag = default)
+        public static EdgeDynamicSchemaVersionData EdgeDynamicSchemaVersionData(EdgeSchemaVersionProperties properties = default, string name = default, ETag? eTag = default)
         {
-            return new EdgeDynamicSchemaVersionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                etag,
-                default);
+            return new EdgeDynamicSchemaVersionData(properties, name, eTag, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <summary> Schema Reference Resource. </summary>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <param name="etag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
+        /// <param name="name"> The name of the SchemaReference. </param>
+        /// <param name="eTag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
         /// <returns> A new <see cref="WorkloadOrchestration.EdgeSchemaReferenceData"/> instance for mocking. </returns>
-        public static EdgeSchemaReferenceData EdgeSchemaReferenceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, EdgeSchemaReferenceProperties properties = default, ETag? etag = default)
+        public static EdgeSchemaReferenceData EdgeSchemaReferenceData(EdgeSchemaReferenceProperties properties = default, string name = default, ETag? eTag = default)
         {
-            return new EdgeSchemaReferenceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                etag,
-                default);
+            return new EdgeSchemaReferenceData(properties, name, eTag, default);
         }
 
         /// <summary> Schema Reference Properties. </summary>
@@ -627,25 +563,15 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
             return new EdgeSchemaReferenceProperties(schemaId, provisioningState, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <summary> Solution Resource attached to a Target. </summary>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Name of the solution. </param>
         /// <param name="extendedLocation"> The extended location of the resource. </param>
-        /// <param name="etag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
+        /// <param name="eTag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
         /// <returns> A new <see cref="WorkloadOrchestration.EdgeSolutionData"/> instance for mocking. </returns>
-        public static EdgeSolutionData EdgeSolutionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, EdgeSolutionProperties properties = default, ExtendedLocation extendedLocation = default, ETag? etag = default)
+        public static EdgeSolutionData EdgeSolutionData(EdgeSolutionProperties properties = default, string name = default, ExtendedLocation extendedLocation = default, ETag? eTag = default)
         {
-            return new EdgeSolutionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                extendedLocation,
-                etag,
-                default);
+            return new EdgeSolutionData(properties, name, extendedLocation, eTag, default);
         }
 
         /// <summary> Solution Properties. </summary>
@@ -685,23 +611,14 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
             return new EdgeSolutionPatchProperties(default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <summary> Solution Template Version Resource. Contains configurations that use expressions which can be resolved hierarchically along with edge specifications. </summary>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <param name="etag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
+        /// <param name="name"> The name of the SolutionTemplateVersion. </param>
+        /// <param name="eTag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
         /// <returns> A new <see cref="WorkloadOrchestration.EdgeSolutionTemplateVersionData"/> instance for mocking. </returns>
-        public static EdgeSolutionTemplateVersionData EdgeSolutionTemplateVersionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, EdgeSolutionTemplateVersionProperties properties = default, ETag? etag = default)
+        public static EdgeSolutionTemplateVersionData EdgeSolutionTemplateVersionData(EdgeSolutionTemplateVersionProperties properties = default, string name = default, ETag? eTag = default)
         {
-            return new EdgeSolutionTemplateVersionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                etag,
-                default);
+            return new EdgeSolutionTemplateVersionData(properties, name, eTag, default);
         }
 
         /// <summary> Solution Template Version Properties. </summary>
@@ -757,28 +674,23 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
             return new BulkPublishTargetDetails(targetId, solutionInstanceName, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <summary> Solution Template Resource. Contains capabilities and operations for creating versions. </summary>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <param name="etag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
+        /// <param name="name"> The name of the SolutionTemplate. </param>
+        /// <param name="eTag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
         /// <returns> A new <see cref="WorkloadOrchestration.EdgeSolutionTemplateData"/> instance for mocking. </returns>
-        public static EdgeSolutionTemplateData EdgeSolutionTemplateData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, EdgeSolutionTemplateProperties properties = default, ETag? etag = default)
+        public static EdgeSolutionTemplateData EdgeSolutionTemplateData(IDictionary<string, string> tags = default, AzureLocation location = default, EdgeSolutionTemplateProperties properties = default, string name = default, ETag? eTag = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new EdgeSolutionTemplateData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 properties,
-                etag,
+                name,
+                eTag,
                 default);
         }
 
@@ -840,25 +752,15 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
             return new EdgeSolutionTemplateVersionWithUpdateType(updateType, version, solutionTemplateVersion, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <summary> Instance Resource. Represents a deployment object. </summary>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Name of the instance. </param>
         /// <param name="extendedLocation"> The extended location of the resource. </param>
-        /// <param name="etag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
+        /// <param name="eTag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
         /// <returns> A new <see cref="WorkloadOrchestration.EdgeDeploymentInstanceData"/> instance for mocking. </returns>
-        public static EdgeDeploymentInstanceData EdgeDeploymentInstanceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, EdgeDeploymentInstanceProperties properties = default, ExtendedLocation extendedLocation = default, ETag? etag = default)
+        public static EdgeDeploymentInstanceData EdgeDeploymentInstanceData(EdgeDeploymentInstanceProperties properties = default, string name = default, ExtendedLocation extendedLocation = default, ETag? eTag = default)
         {
-            return new EdgeDeploymentInstanceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                extendedLocation,
-                etag,
-                default);
+            return new EdgeDeploymentInstanceData(properties, name, extendedLocation, eTag, default);
         }
 
         /// <summary> Instance Properties. </summary>
@@ -894,25 +796,15 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
             return new InstanceReconciliationPolicy(state, interval, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <summary> InstanceHistory Resource. </summary>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Name of the instance history. </param>
         /// <param name="extendedLocation"> The extended location of the resource. </param>
-        /// <param name="etag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
+        /// <param name="eTag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
         /// <returns> A new <see cref="WorkloadOrchestration.EdgeDeploymentInstanceHistoryData"/> instance for mocking. </returns>
-        public static EdgeDeploymentInstanceHistoryData EdgeDeploymentInstanceHistoryData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, EdgeDeploymentInstanceHistoryProperties properties = default, ExtendedLocation extendedLocation = default, ETag? etag = default)
+        public static EdgeDeploymentInstanceHistoryData EdgeDeploymentInstanceHistoryData(EdgeDeploymentInstanceHistoryProperties properties = default, string name = default, ExtendedLocation extendedLocation = default, ETag? eTag = default)
         {
-            return new EdgeDeploymentInstanceHistoryData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                extendedLocation,
-                etag,
-                default);
+            return new EdgeDeploymentInstanceHistoryData(properties, name, extendedLocation, eTag, default);
         }
 
         /// <summary> Instance History Properties. </summary>
@@ -960,28 +852,23 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
             return new EdgeTargetSnapshot(targetId, targetSpecification ?? new ChangeTrackingDictionary<string, BinaryData>(), solutionScope, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <summary> Config Template Resource. Contains configuration expressions using the predefined expression language. </summary>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <param name="etag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
+        /// <param name="name"> The name of the ConfigTemplate. </param>
+        /// <param name="eTag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
         /// <returns> A new <see cref="WorkloadOrchestration.EdgeConfigTemplateData"/> instance for mocking. </returns>
-        public static EdgeConfigTemplateData EdgeConfigTemplateData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, EdgeConfigTemplateProperties properties = default, ETag? etag = default)
+        public static EdgeConfigTemplateData EdgeConfigTemplateData(IDictionary<string, string> tags = default, AzureLocation location = default, EdgeConfigTemplateProperties properties = default, string name = default, ETag? eTag = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new EdgeConfigTemplateData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 properties,
-                etag,
+                name,
+                eTag,
                 default);
         }
 
@@ -1016,23 +903,14 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
             return new ConfigTemplateVersionWithUpdateType(updateType, version, configTemplateVersion, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <summary> Config Template Version Resource. </summary>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <param name="etag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
+        /// <param name="name"> The name of the ConfigTemplateVersion. </param>
+        /// <param name="eTag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
         /// <returns> A new <see cref="WorkloadOrchestration.EdgeConfigTemplateVersionData"/> instance for mocking. </returns>
-        public static EdgeConfigTemplateVersionData EdgeConfigTemplateVersionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, EdgeConfigTemplateVersionProperties properties = default, ETag? etag = default)
+        public static EdgeConfigTemplateVersionData EdgeConfigTemplateVersionData(EdgeConfigTemplateVersionProperties properties = default, string name = default, ETag? eTag = default)
         {
-            return new EdgeConfigTemplateVersionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                etag,
-                default);
+            return new EdgeConfigTemplateVersionData(properties, name, eTag, default);
         }
 
         /// <summary> Config Template Version Properties. </summary>
@@ -1044,25 +922,15 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
             return new EdgeConfigTemplateVersionProperties(configurations, provisioningState, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <summary> Workflow Resource. </summary>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Name of the workflow. </param>
         /// <param name="extendedLocation"> The extended location of the resource. </param>
-        /// <param name="etag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
+        /// <param name="eTag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
         /// <returns> A new <see cref="WorkloadOrchestration.EdgeWorkflowData"/> instance for mocking. </returns>
-        public static EdgeWorkflowData EdgeWorkflowData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, EdgeWorkflowProperties properties = default, ExtendedLocation extendedLocation = default, ETag? etag = default)
+        public static EdgeWorkflowData EdgeWorkflowData(EdgeWorkflowProperties properties = default, string name = default, ExtendedLocation extendedLocation = default, ETag? eTag = default)
         {
-            return new EdgeWorkflowData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                extendedLocation,
-                etag,
-                default);
+            return new EdgeWorkflowData(properties, name, extendedLocation, eTag, default);
         }
 
         /// <summary> Workflow Properties. </summary>
@@ -1074,25 +942,15 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
             return new EdgeWorkflowProperties(workflowTemplateId, provisioningState, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <summary> Workflow Version Resource. </summary>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the workflowVersion. </param>
         /// <param name="extendedLocation"> The extended location of the resource. </param>
-        /// <param name="etag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
+        /// <param name="eTag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
         /// <returns> A new <see cref="WorkloadOrchestration.EdgeWorkflowVersionData"/> instance for mocking. </returns>
-        public static EdgeWorkflowVersionData EdgeWorkflowVersionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, EdgeWorkflowVersionProperties properties = default, ExtendedLocation extendedLocation = default, ETag? etag = default)
+        public static EdgeWorkflowVersionData EdgeWorkflowVersionData(EdgeWorkflowVersionProperties properties = default, string name = default, ExtendedLocation extendedLocation = default, ETag? eTag = default)
         {
-            return new EdgeWorkflowVersionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                extendedLocation,
-                etag,
-                default);
+            return new EdgeWorkflowVersionData(properties, name, extendedLocation, eTag, default);
         }
 
         /// <summary> Workflow Version Properties. </summary>
@@ -1164,25 +1022,15 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
             return new TaskErrorAction(mode, maxToleratedFailures, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <summary> Execution Resource. </summary>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the Execution. </param>
         /// <param name="extendedLocation"> The extended location of the resource. </param>
-        /// <param name="etag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
+        /// <param name="eTag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
         /// <returns> A new <see cref="WorkloadOrchestration.EdgeExecutionData"/> instance for mocking. </returns>
-        public static EdgeExecutionData EdgeExecutionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, EdgeExecutionProperties properties = default, ExtendedLocation extendedLocation = default, ETag? etag = default)
+        public static EdgeExecutionData EdgeExecutionData(EdgeExecutionProperties properties = default, string name = default, ExtendedLocation extendedLocation = default, ETag? eTag = default)
         {
-            return new EdgeExecutionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                extendedLocation,
-                etag,
-                default);
+            return new EdgeExecutionData(properties, name, extendedLocation, eTag, default);
         }
 
         /// <summary> Execution Properties. </summary>
@@ -1238,30 +1086,24 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="edgeDiagnosticProvisioningState"> The status of the last operation. </param>
+        /// <param name="name"> Name of Diagnostic. </param>
         /// <param name="extendedLocation"> The extended location of the resource. </param>
-        /// <param name="etag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
+        /// <param name="eTag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
         /// <returns> A new <see cref="WorkloadOrchestration.EdgeDiagnosticData"/> instance for mocking. </returns>
-        public static EdgeDiagnosticData EdgeDiagnosticData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, WorkloadOrchestrationProvisioningState? edgeDiagnosticProvisioningState = default, ExtendedLocation extendedLocation = default, ETag? etag = default)
+        public static EdgeDiagnosticData EdgeDiagnosticData(IDictionary<string, string> tags = default, AzureLocation location = default, WorkloadOrchestrationProvisioningState? edgeDiagnosticProvisioningState = default, string name = default, ExtendedLocation extendedLocation = default, ETag? eTag = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new EdgeDiagnosticData(
-                id,
-                name,
-                resourceType,
-                systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 edgeDiagnosticProvisioningState is null ? default : new EdgeDiagnosticProperties(edgeDiagnosticProvisioningState, default),
+                name,
                 extendedLocation,
-                etag,
+                eTag,
                 default);
         }
 
@@ -1284,27 +1126,16 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
         }
 
         /// <summary> Context Resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the Context. </param>
         /// <returns> A new <see cref="WorkloadOrchestration.EdgeContextData"/> instance for mocking. </returns>
-        public static EdgeContextData EdgeContextData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, EdgeContextProperties properties = default)
+        public static EdgeContextData EdgeContextData(IDictionary<string, string> tags = default, AzureLocation location = default, EdgeContextProperties properties = default, string name = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new EdgeContextData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                properties,
-                default);
+            return new EdgeContextData(tags ?? new ChangeTrackingDictionary<string, string>(), location, properties, name, default);
         }
 
         /// <summary> Context Properties. </summary>
@@ -1363,21 +1194,12 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
         }
 
         /// <summary> Site Reference Resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the SiteReference. </param>
         /// <returns> A new <see cref="WorkloadOrchestration.EdgeSiteReferenceData"/> instance for mocking. </returns>
-        public static EdgeSiteReferenceData EdgeSiteReferenceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, EdgeSiteReferenceProperties properties = default)
+        public static EdgeSiteReferenceData EdgeSiteReferenceData(EdgeSiteReferenceProperties properties = default, string name = default)
         {
-            return new EdgeSiteReferenceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new EdgeSiteReferenceData(properties, name, default);
         }
 
         /// <summary> Site Reference Properties. </summary>
@@ -1387,6 +1209,351 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
         public static EdgeSiteReferenceProperties EdgeSiteReferenceProperties(string siteId = default, WorkloadOrchestrationProvisioningState? provisioningState = default)
         {
             return new EdgeSiteReferenceProperties(siteId, provisioningState, default);
+        }
+
+        /// <summary> DynamicSchema Resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the DynamicSchema. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="etag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
+        /// <returns> A new <see cref="WorkloadOrchestration.EdgeDynamicSchemaData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static EdgeDynamicSchemaData EdgeDynamicSchemaData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, EdgeDynamicSchemaProperties properties, ETag? etag)
+        {
+            return new EdgeDynamicSchemaData(properties, name, etag, default);
+        }
+
+        /// <summary> Schema Resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the Schema. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="etag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
+        /// <returns> A new <see cref="WorkloadOrchestration.EdgeSchemaData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static EdgeSchemaData EdgeSchemaData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, EdgeSchemaProperties properties, ETag? etag)
+        {
+            return new EdgeSchemaData(
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                properties,
+                name,
+                etag,
+                default);
+        }
+
+        /// <summary> Schema Version Resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the SchemaVersion. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="etag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
+        /// <returns> A new <see cref="WorkloadOrchestration.EdgeSchemaVersionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static EdgeSchemaVersionData EdgeSchemaVersionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, EdgeSchemaVersionProperties properties, ETag? etag)
+        {
+            return new EdgeSchemaVersionData(properties, name, etag, default);
+        }
+
+        /// <summary> Solution Version Resource. It has the resolved configuration along with edge specification. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the solution version. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="extendedLocation"> The extended location of the resource. </param>
+        /// <param name="etag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
+        /// <returns> A new <see cref="WorkloadOrchestration.EdgeSolutionVersionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static EdgeSolutionVersionData EdgeSolutionVersionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, EdgeSolutionVersionProperties properties, ExtendedLocation extendedLocation, ETag? etag)
+        {
+            return new EdgeSolutionVersionData(properties, name, extendedLocation, etag, default);
+        }
+
+        /// <summary> Job extension resource for tracking job execution and substatuses. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the Job. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="etag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
+        /// <returns> A new <see cref="WorkloadOrchestration.EdgeJobData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static EdgeJobData EdgeJobData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, EdgeJobProperties properties, ETag? etag)
+        {
+            return new EdgeJobData(properties, name, etag, default);
+        }
+
+        /// <summary> Target Resource. Represents a resource to be deployed on the edge. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the target. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="etag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
+        /// <param name="extendedLocation"> The extended location of the resource. </param>
+        /// <returns> A new <see cref="WorkloadOrchestration.EdgeTargetData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static EdgeTargetData EdgeTargetData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, EdgeTargetProperties properties, ETag? etag, ExtendedLocation extendedLocation)
+        {
+            return new EdgeTargetData(
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                properties,
+                name,
+                etag,
+                extendedLocation,
+                default);
+        }
+
+        /// <summary> Dynamic Schema Version Resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the DynamicSchemaVersion. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="etag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
+        /// <returns> A new <see cref="WorkloadOrchestration.EdgeDynamicSchemaVersionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static EdgeDynamicSchemaVersionData EdgeDynamicSchemaVersionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, EdgeSchemaVersionProperties properties, ETag? etag)
+        {
+            return new EdgeDynamicSchemaVersionData(properties, name, etag, default);
+        }
+
+        /// <summary> Schema Reference Resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the SchemaReference. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="etag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
+        /// <returns> A new <see cref="WorkloadOrchestration.EdgeSchemaReferenceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static EdgeSchemaReferenceData EdgeSchemaReferenceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, EdgeSchemaReferenceProperties properties, ETag? etag)
+        {
+            return new EdgeSchemaReferenceData(properties, name, etag, default);
+        }
+
+        /// <summary> Solution Resource attached to a Target. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the solution. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="extendedLocation"> The extended location of the resource. </param>
+        /// <param name="etag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
+        /// <returns> A new <see cref="WorkloadOrchestration.EdgeSolutionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static EdgeSolutionData EdgeSolutionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, EdgeSolutionProperties properties, ExtendedLocation extendedLocation, ETag? etag)
+        {
+            return new EdgeSolutionData(properties, name, extendedLocation, etag, default);
+        }
+
+        /// <summary> Solution Template Version Resource. Contains configurations that use expressions which can be resolved hierarchically along with edge specifications. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the SolutionTemplateVersion. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="etag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
+        /// <returns> A new <see cref="WorkloadOrchestration.EdgeSolutionTemplateVersionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static EdgeSolutionTemplateVersionData EdgeSolutionTemplateVersionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, EdgeSolutionTemplateVersionProperties properties, ETag? etag)
+        {
+            return new EdgeSolutionTemplateVersionData(properties, name, etag, default);
+        }
+
+        /// <summary> Solution Template Resource. Contains capabilities and operations for creating versions. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the SolutionTemplate. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="etag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
+        /// <returns> A new <see cref="WorkloadOrchestration.EdgeSolutionTemplateData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static EdgeSolutionTemplateData EdgeSolutionTemplateData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, EdgeSolutionTemplateProperties properties, ETag? etag)
+        {
+            return new EdgeSolutionTemplateData(
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                properties,
+                name,
+                etag,
+                default);
+        }
+
+        /// <summary> Instance Resource. Represents a deployment object. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the instance. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="extendedLocation"> The extended location of the resource. </param>
+        /// <param name="etag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
+        /// <returns> A new <see cref="WorkloadOrchestration.EdgeDeploymentInstanceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static EdgeDeploymentInstanceData EdgeDeploymentInstanceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, EdgeDeploymentInstanceProperties properties, ExtendedLocation extendedLocation, ETag? etag)
+        {
+            return new EdgeDeploymentInstanceData(properties, name, extendedLocation, etag, default);
+        }
+
+        /// <summary> InstanceHistory Resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the instance history. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="extendedLocation"> The extended location of the resource. </param>
+        /// <param name="etag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
+        /// <returns> A new <see cref="WorkloadOrchestration.EdgeDeploymentInstanceHistoryData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static EdgeDeploymentInstanceHistoryData EdgeDeploymentInstanceHistoryData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, EdgeDeploymentInstanceHistoryProperties properties, ExtendedLocation extendedLocation, ETag? etag)
+        {
+            return new EdgeDeploymentInstanceHistoryData(properties, name, extendedLocation, etag, default);
+        }
+
+        /// <summary> Config Template Resource. Contains configuration expressions using the predefined expression language. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the ConfigTemplate. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="etag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
+        /// <returns> A new <see cref="WorkloadOrchestration.EdgeConfigTemplateData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static EdgeConfigTemplateData EdgeConfigTemplateData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, EdgeConfigTemplateProperties properties, ETag? etag)
+        {
+            return new EdgeConfigTemplateData(
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                properties,
+                name,
+                etag,
+                default);
+        }
+
+        /// <summary> Config Template Version Resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the ConfigTemplateVersion. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="etag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
+        /// <returns> A new <see cref="WorkloadOrchestration.EdgeConfigTemplateVersionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static EdgeConfigTemplateVersionData EdgeConfigTemplateVersionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, EdgeConfigTemplateVersionProperties properties, ETag? etag)
+        {
+            return new EdgeConfigTemplateVersionData(properties, name, etag, default);
+        }
+
+        /// <summary> Workflow Resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the workflow. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="extendedLocation"> The extended location of the resource. </param>
+        /// <param name="etag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
+        /// <returns> A new <see cref="WorkloadOrchestration.EdgeWorkflowData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static EdgeWorkflowData EdgeWorkflowData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, EdgeWorkflowProperties properties, ExtendedLocation extendedLocation, ETag? etag)
+        {
+            return new EdgeWorkflowData(properties, name, extendedLocation, etag, default);
+        }
+
+        /// <summary> Workflow Version Resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the workflowVersion. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="extendedLocation"> The extended location of the resource. </param>
+        /// <param name="etag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
+        /// <returns> A new <see cref="WorkloadOrchestration.EdgeWorkflowVersionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static EdgeWorkflowVersionData EdgeWorkflowVersionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, EdgeWorkflowVersionProperties properties, ExtendedLocation extendedLocation, ETag? etag)
+        {
+            return new EdgeWorkflowVersionData(properties, name, extendedLocation, etag, default);
+        }
+
+        /// <summary> Execution Resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the Execution. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="extendedLocation"> The extended location of the resource. </param>
+        /// <param name="etag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
+        /// <returns> A new <see cref="WorkloadOrchestration.EdgeExecutionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static EdgeExecutionData EdgeExecutionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, EdgeExecutionProperties properties, ExtendedLocation extendedLocation, ETag? etag)
+        {
+            return new EdgeExecutionData(properties, name, extendedLocation, etag, default);
+        }
+
+        /// <summary> A Diagnostic resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of Diagnostic. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="edgeDiagnosticProvisioningState"> The status of the last operation. </param>
+        /// <param name="extendedLocation"> The extended location of the resource. </param>
+        /// <param name="etag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
+        /// <returns> A new <see cref="WorkloadOrchestration.EdgeDiagnosticData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static EdgeDiagnosticData EdgeDiagnosticData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, WorkloadOrchestrationProvisioningState? edgeDiagnosticProvisioningState, ExtendedLocation extendedLocation, ETag? etag)
+        {
+            return new EdgeDiagnosticData(
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                edgeDiagnosticProvisioningState is null ? default : new EdgeDiagnosticProperties(edgeDiagnosticProvisioningState, default),
+                name,
+                extendedLocation,
+                etag,
+                default);
+        }
+
+        /// <summary> Context Resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the Context. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="WorkloadOrchestration.EdgeContextData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static EdgeContextData EdgeContextData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, EdgeContextProperties properties)
+        {
+            return new EdgeContextData(tags ?? new ChangeTrackingDictionary<string, string>(), location, properties, name, default);
+        }
+
+        /// <summary> Site Reference Resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the SiteReference. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="WorkloadOrchestration.EdgeSiteReferenceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static EdgeSiteReferenceData EdgeSiteReferenceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, EdgeSiteReferenceProperties properties)
+        {
+            return new EdgeSiteReferenceData(properties, name, default);
         }
     }
 }

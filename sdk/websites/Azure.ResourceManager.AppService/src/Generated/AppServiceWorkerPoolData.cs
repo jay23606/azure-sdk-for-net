@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.AppService.Models;
 using Azure.ResourceManager.Models;
 
@@ -25,17 +24,15 @@ namespace Azure.ResourceManager.AppService
         }
 
         /// <summary> Initializes a new instance of <see cref="AppServiceWorkerPoolData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Core resource properties. </param>
+        /// <param name="name"></param>
         /// <param name="sku"> Description of a SKU for a scalable resource. </param>
         /// <param name="kind"> Kind of resource. If the resource is an app, you can refer to https://github.com/Azure/app-service-linux-docs/blob/master/Things_You_Should_Know/kind_property.md#app-service-resource-kind-reference for details supported values for kind. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AppServiceWorkerPoolData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, WorkerPool properties, AppServiceSkuDescription sku, string kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal AppServiceWorkerPoolData(WorkerPool properties, string name, AppServiceSkuDescription sku, string kind, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             Sku = sku;
             Kind = kind;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -44,6 +41,10 @@ namespace Azure.ResourceManager.AppService
         /// <summary> Core resource properties. </summary>
         [WirePath("properties")]
         internal WorkerPool Properties { get; set; }
+
+        /// <summary> Gets the Name. </summary>
+        [WirePath("name")]
+        public string Name { get; }
 
         /// <summary> Description of a SKU for a scalable resource. </summary>
         [WirePath("sku")]

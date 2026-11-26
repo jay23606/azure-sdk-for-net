@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using Azure.Core;
 using Azure.ResourceManager.Models;
@@ -19,21 +20,12 @@ namespace Azure.ResourceManager.Subscription.Models
     {
 
         /// <summary> Subscription Information with the alias. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Subscription Alias response properties. </param>
+        /// <param name="name"> AliasName is the name for the subscription creation request. Note that this is not the same as subscription name and this doesn’t have any other lifecycle need beyond the request for subscription creation. </param>
         /// <returns> A new <see cref="Subscription.SubscriptionAliasData"/> instance for mocking. </returns>
-        public static SubscriptionAliasData SubscriptionAliasData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SubscriptionAliasProperties properties = default)
+        public static SubscriptionAliasData SubscriptionAliasData(SubscriptionAliasProperties properties = default, string name = default)
         {
-            return new SubscriptionAliasData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new SubscriptionAliasData(properties, name, default);
         }
 
         /// <summary> Put subscription creation result properties. </summary>
@@ -113,21 +105,12 @@ namespace Azure.ResourceManager.Subscription.Models
         }
 
         /// <summary> Tenant policy Information. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Tenant policy properties. </param>
+        /// <param name="name"></param>
         /// <returns> A new <see cref="Subscription.TenantPolicyData"/> instance for mocking. </returns>
-        public static TenantPolicyData TenantPolicyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, TenantPolicyProperties properties = default)
+        public static TenantPolicyData TenantPolicyData(TenantPolicyProperties properties = default, string name = default)
         {
-            return new TenantPolicyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new TenantPolicyData(properties, name, default);
         }
 
         /// <summary> Tenant policy. </summary>
@@ -156,21 +139,12 @@ namespace Azure.ResourceManager.Subscription.Models
         }
 
         /// <summary> Billing account policies information. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Billing account policies response properties. </param>
+        /// <param name="name"></param>
         /// <returns> A new <see cref="Subscription.BillingAccountPolicyData"/> instance for mocking. </returns>
-        public static BillingAccountPolicyData BillingAccountPolicyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, BillingAccountPolicyProperties properties = default)
+        public static BillingAccountPolicyData BillingAccountPolicyData(BillingAccountPolicyProperties properties = default, string name = default)
         {
-            return new BillingAccountPolicyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new BillingAccountPolicyData(properties, name, default);
         }
 
         /// <summary> Put billing account policies response properties. </summary>
@@ -194,21 +168,12 @@ namespace Azure.ResourceManager.Subscription.Models
         }
 
         /// <summary> Subscription Response for Changed Target Directory. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Subscription Changed Target Directory response properties. </param>
+        /// <param name="name"></param>
         /// <returns> A new <see cref="Subscription.TargetDirectoryResultData"/> instance for mocking. </returns>
-        public static TargetDirectoryResultData TargetDirectoryResultData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, TargetDirectoryResultProperties properties = default)
+        public static TargetDirectoryResultData TargetDirectoryResultData(TargetDirectoryResultProperties properties = default, string name = default)
         {
-            return new TargetDirectoryResultData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new TargetDirectoryResultData(properties, name, default);
         }
 
         /// <summary> Properties of subscription Response for Changed Target Directory. </summary>
@@ -330,6 +295,45 @@ namespace Azure.ResourceManager.Subscription.Models
                 displayName,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 default);
+        }
+
+        /// <summary> Subscription Information with the alias. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> AliasName is the name for the subscription creation request. Note that this is not the same as subscription name and this doesn’t have any other lifecycle need beyond the request for subscription creation. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Subscription Alias response properties. </param>
+        /// <returns> A new <see cref="Subscription.SubscriptionAliasData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SubscriptionAliasData SubscriptionAliasData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SubscriptionAliasProperties properties)
+        {
+            return new SubscriptionAliasData(properties, name, default);
+        }
+
+        /// <summary> Tenant policy Information. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Tenant policy properties. </param>
+        /// <returns> A new <see cref="Subscription.TenantPolicyData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static TenantPolicyData TenantPolicyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, TenantPolicyProperties properties)
+        {
+            return new TenantPolicyData(properties, name, default);
+        }
+
+        /// <summary> Billing account policies information. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Billing account policies response properties. </param>
+        /// <returns> A new <see cref="Subscription.BillingAccountPolicyData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static BillingAccountPolicyData BillingAccountPolicyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, BillingAccountPolicyProperties properties)
+        {
+            return new BillingAccountPolicyData(properties, name, default);
         }
     }
 }

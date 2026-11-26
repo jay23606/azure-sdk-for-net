@@ -85,24 +85,15 @@ namespace Azure.ResourceManager.WorkloadsSapMonitor.Models
             return new SapMonitorPatch(tags ?? new ChangeTrackingDictionary<string, string>(), identity, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> State of provisioning of the provider instance. </param>
         /// <param name="health"> Resource health details. </param>
         /// <param name="errors"> Defines the provider instance errors. </param>
         /// <param name="providerSettings"> Defines the provider specific properties. </param>
+        /// <param name="name"> Name of the provider instance. </param>
         /// <returns> A new <see cref="WorkloadsSapMonitor.SapProviderInstanceData"/> instance for mocking. </returns>
-        public static SapProviderInstanceData SapProviderInstanceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, WorkloadsSapMonitorProvisioningState? provisioningState = default, WorkloadsSapMonitorHealth health = default, ResponseError errors = default, SapProviderInstanceSpecificProperties providerSettings = default)
+        public static SapProviderInstanceData SapProviderInstanceData(WorkloadsSapMonitorProvisioningState? provisioningState = default, WorkloadsSapMonitorHealth health = default, ResponseError errors = default, SapProviderInstanceSpecificProperties providerSettings = default, string name = default)
         {
-            return new SapProviderInstanceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && health is null && errors is null && providerSettings is null ? default : new ProviderInstanceProperties(provisioningState, health, errors, providerSettings, default),
-                default);
+            return new SapProviderInstanceData(provisioningState is null && health is null && errors is null && providerSettings is null ? default : new ProviderInstanceProperties(provisioningState, health, errors, providerSettings, default), name, default);
         }
 
         /// <summary> Resource health details. </summary>
@@ -306,23 +297,14 @@ namespace Azure.ResourceManager.WorkloadsSapMonitor.Models
                 sslCertificateUri);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> State of provisioning of the SAP monitor. </param>
         /// <param name="grouping"> Gets or sets the SID groupings by landscape and Environment. </param>
         /// <param name="topMetricsThresholds"> Gets or sets the list Top Metric Thresholds for SAP Landscape Monitor Dashboard. </param>
+        /// <param name="name"> The name of the resource. </param>
         /// <returns> A new <see cref="WorkloadsSapMonitor.SapLandscapeMonitorData"/> instance for mocking. </returns>
-        public static SapLandscapeMonitorData SapLandscapeMonitorData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SapLandscapeMonitorProvisioningState? provisioningState = default, SapLandscapeMonitorPropertiesGrouping grouping = default, IEnumerable<SapLandscapeMonitorMetricThresholds> topMetricsThresholds = default)
+        public static SapLandscapeMonitorData SapLandscapeMonitorData(SapLandscapeMonitorProvisioningState? provisioningState = default, SapLandscapeMonitorPropertiesGrouping grouping = default, IEnumerable<SapLandscapeMonitorMetricThresholds> topMetricsThresholds = default, string name = default)
         {
-            return new SapLandscapeMonitorData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && grouping is null && topMetricsThresholds is null ? default : new SapLandscapeMonitorProperties(provisioningState, grouping, (topMetricsThresholds ?? new ChangeTrackingList<SapLandscapeMonitorMetricThresholds>()).ToList(), default),
-                default);
+            return new SapLandscapeMonitorData(provisioningState is null && grouping is null && topMetricsThresholds is null ? default : new SapLandscapeMonitorProperties(provisioningState, grouping, (topMetricsThresholds ?? new ChangeTrackingList<SapLandscapeMonitorMetricThresholds>()).ToList(), default), name, default);
         }
 
         /// <summary> Gets or sets the SID groupings by landscape and Environment. </summary>
@@ -360,21 +342,12 @@ namespace Azure.ResourceManager.WorkloadsSapMonitor.Models
         }
 
         /// <summary> A alert associated with SAP monitor. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Alert Instance properties. </param>
+        /// <param name="name"> Name of the SAP monitor alert resource. </param>
         /// <returns> A new <see cref="WorkloadsSapMonitor.SapMonitorAlertData"/> instance for mocking. </returns>
-        public static SapMonitorAlertData SapMonitorAlertData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SapMonitorAlertProperties properties = default)
+        public static SapMonitorAlertData SapMonitorAlertData(SapMonitorAlertProperties properties = default, string name = default)
         {
-            return new SapMonitorAlertData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new SapMonitorAlertData(properties, name, default);
         }
 
         /// <summary> Describes the properties of an Alert for SAP monitor. </summary>
@@ -448,21 +421,12 @@ namespace Azure.ResourceManager.WorkloadsSapMonitor.Models
         }
 
         /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Alert Template properties. </param>
+        /// <param name="name"> SAP monitor alert template resource name. </param>
         /// <returns> A new <see cref="WorkloadsSapMonitor.SapMonitorAlertTemplateData"/> instance for mocking. </returns>
-        public static SapMonitorAlertTemplateData SapMonitorAlertTemplateData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SapMonitorAlertTemplateProperties properties = default)
+        public static SapMonitorAlertTemplateData SapMonitorAlertTemplateData(SapMonitorAlertTemplateProperties properties = default, string name = default)
         {
-            return new SapMonitorAlertTemplateData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new SapMonitorAlertTemplateData(properties, name, default);
         }
 
         /// <summary> Describes the properties of an Alert Template for SAP monitor. </summary>

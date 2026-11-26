@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.AppService.Models;
 using Azure.ResourceManager.Models;
 
@@ -25,16 +24,14 @@ namespace Azure.ResourceManager.AppService
         }
 
         /// <summary> Initializes a new instance of <see cref="WebAppBackupData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> BackupItem resource specific properties. </param>
+        /// <param name="name"> ID of the backup. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal WebAppBackupData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, BackupItemProperties properties, string kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal WebAppBackupData(BackupItemProperties properties, string name, string kind, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             Kind = kind;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -42,6 +39,10 @@ namespace Azure.ResourceManager.AppService
         /// <summary> BackupItem resource specific properties. </summary>
         [WirePath("properties")]
         internal BackupItemProperties Properties { get; set; }
+
+        /// <summary> ID of the backup. </summary>
+        [WirePath("name")]
+        public string Name { get; }
 
         /// <summary> Kind of resource. </summary>
         [WirePath("kind")]

@@ -53,10 +53,6 @@ namespace Azure.ResourceManager.StorageMover.Models
             return new StorageMoverPatch(description is null ? default : new StorageMoverUpdateProperties(description, default), tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="description"> A description for the Agent. </param>
         /// <param name="agentVersion"> The Agent version. </param>
         /// <param name="arcResourceId"> The fully qualified resource ID of the Hybrid Compute resource for the Agent. </param>
@@ -71,31 +67,26 @@ namespace Azure.ResourceManager.StorageMover.Models
         /// <param name="errorDetails"> Gets the ErrorDetails. </param>
         /// <param name="provisioningState"> The provisioning state of this resource. </param>
         /// <param name="uploadLimitScheduleWeeklyRecurrences"> The set of weekly repeating recurrences of the WAN-link upload limit schedule. </param>
+        /// <param name="name"> The name of the Agent resource. </param>
         /// <returns> A new <see cref="StorageMover.StorageMoverAgentData"/> instance for mocking. </returns>
-        public static StorageMoverAgentData StorageMoverAgentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default, string agentVersion = default, string arcResourceId = default, string arcVmUuid = default, StorageMoverAgentStatus? agentStatus = default, DateTimeOffset? lastStatusUpdate = default, string localIPAddress = default, long? memoryInMB = default, long? numberOfCores = default, long? uptimeInSeconds = default, string timeZone = default, StorageMoverAgentPropertiesErrorDetails errorDetails = default, StorageMoverProvisioningState? provisioningState = default, IEnumerable<UploadLimitWeeklyRecurrence> uploadLimitScheduleWeeklyRecurrences = default)
+        public static StorageMoverAgentData StorageMoverAgentData(string description = default, string agentVersion = default, string arcResourceId = default, string arcVmUuid = default, StorageMoverAgentStatus? agentStatus = default, DateTimeOffset? lastStatusUpdate = default, string localIPAddress = default, long? memoryInMB = default, long? numberOfCores = default, long? uptimeInSeconds = default, string timeZone = default, StorageMoverAgentPropertiesErrorDetails errorDetails = default, StorageMoverProvisioningState? provisioningState = default, IEnumerable<UploadLimitWeeklyRecurrence> uploadLimitScheduleWeeklyRecurrences = default, string name = default)
         {
-            return new StorageMoverAgentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                description is null && agentVersion is null && arcResourceId is null && arcVmUuid is null && agentStatus is null && lastStatusUpdate is null && localIPAddress is null && memoryInMB is null && numberOfCores is null && uptimeInSeconds is null && timeZone is null && uploadLimitScheduleWeeklyRecurrences is null && errorDetails is null && provisioningState is null ? default : new AgentProperties(
-                    description,
-                    agentVersion,
-                    arcResourceId,
-                    arcVmUuid,
-                    agentStatus,
-                    lastStatusUpdate,
-                    localIPAddress,
-                    memoryInMB,
-                    numberOfCores,
-                    uptimeInSeconds,
-                    timeZone,
-                    uploadLimitScheduleWeeklyRecurrences is null ? default : new UploadLimitSchedule((uploadLimitScheduleWeeklyRecurrences ?? new ChangeTrackingList<UploadLimitWeeklyRecurrence>()).ToList(), default),
-                    errorDetails,
-                    provisioningState,
-                    default),
-                default);
+            return new StorageMoverAgentData(description is null && agentVersion is null && arcResourceId is null && arcVmUuid is null && agentStatus is null && lastStatusUpdate is null && localIPAddress is null && memoryInMB is null && numberOfCores is null && uptimeInSeconds is null && timeZone is null && uploadLimitScheduleWeeklyRecurrences is null && errorDetails is null && provisioningState is null ? default : new AgentProperties(
+                description,
+                agentVersion,
+                arcResourceId,
+                arcVmUuid,
+                agentStatus,
+                lastStatusUpdate,
+                localIPAddress,
+                memoryInMB,
+                numberOfCores,
+                uptimeInSeconds,
+                timeZone,
+                uploadLimitScheduleWeeklyRecurrences is null ? default : new UploadLimitSchedule((uploadLimitScheduleWeeklyRecurrences ?? new ChangeTrackingList<UploadLimitWeeklyRecurrence>()).ToList(), default),
+                errorDetails,
+                provisioningState,
+                default), name, default);
         }
 
         /// <summary> The weekly recurrence of the WAN-link upload limit schedule. The start time must be earlier in the day than the end time. The recurrence must not span across multiple days. </summary>
@@ -159,23 +150,13 @@ namespace Azure.ResourceManager.StorageMover.Models
         }
 
         /// <summary> The Endpoint resource, which contains information about file sources and targets. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource specific properties for the Storage Mover resource. </param>
+        /// <param name="name"> The name of the Endpoint resource. </param>
         /// <param name="identity"> The managed service identity of the resource. This property is only available on the latest version. </param>
         /// <returns> A new <see cref="StorageMover.StorageMoverEndpointData"/> instance for mocking. </returns>
-        public static StorageMoverEndpointData StorageMoverEndpointData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, EndpointBaseProperties properties = default, ManagedServiceIdentity identity = default)
+        public static StorageMoverEndpointData StorageMoverEndpointData(EndpointBaseProperties properties = default, string name = default, ManagedServiceIdentity identity = default)
         {
-            return new StorageMoverEndpointData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                identity,
-                default);
+            return new StorageMoverEndpointData(properties, name, identity, default);
         }
 
         /// <summary>
@@ -511,22 +492,13 @@ namespace Azure.ResourceManager.StorageMover.Models
             return new SmbMountEndpointUpdateProperties(EndpointType.SmbMount, description, default, credentials);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="description"> A description for the Project. </param>
         /// <param name="provisioningState"> The provisioning state of this resource. </param>
+        /// <param name="name"> The name of the Project resource. </param>
         /// <returns> A new <see cref="StorageMover.StorageMoverProjectData"/> instance for mocking. </returns>
-        public static StorageMoverProjectData StorageMoverProjectData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default, StorageMoverProvisioningState? provisioningState = default)
+        public static StorageMoverProjectData StorageMoverProjectData(string description = default, StorageMoverProvisioningState? provisioningState = default, string name = default)
         {
-            return new StorageMoverProjectData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                description is null && provisioningState is null ? default : new ProjectProperties(description, provisioningState, default),
-                default);
+            return new StorageMoverProjectData(description is null && provisioningState is null ? default : new ProjectProperties(description, provisioningState, default), name, default);
         }
 
         /// <param name="description"> A description for the Project. </param>
@@ -536,10 +508,6 @@ namespace Azure.ResourceManager.StorageMover.Models
             return new StorageMoverProjectPatch(description is null ? default : new ProjectUpdateProperties(description, default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="description"> A description for the Job Definition. OnPremToCloud is for migrating data from on-premises to cloud. CloudToCloud is for migrating data between cloud to cloud. </param>
         /// <param name="jobType"> The type of the Job. </param>
         /// <param name="copyMode"> Strategy to use for copy. </param>
@@ -579,42 +547,37 @@ namespace Azure.ResourceManager.StorageMover.Models
         /// <param name="syncMode"> The synchronization mode for the Job Definition. </param>
         /// <param name="moverSyncedUntil"> The last time the mover was synchronized. </param>
         /// <param name="sourceTargetMapValue"> Gets the Value. </param>
+        /// <param name="name"> The name of the Job Definition resource. </param>
         /// <returns> A new <see cref="StorageMover.JobDefinitionData"/> instance for mocking. </returns>
-        public static JobDefinitionData JobDefinitionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string description, JobType? jobType, StorageMoverCopyMode copyMode, string sourceName, ResourceIdentifier sourceResourceId, string sourceSubpath, string targetName, ResourceIdentifier targetResourceId, string targetSubpath, string latestJobRunName, ResourceIdentifier latestJobRunResourceId, JobRunStatus? latestJobRunStatus, string agentName, ResourceIdentifier agentResourceId, StorageMoverProvisioningState? provisioningState, IEnumerable<ResourceIdentifier> connections, StorageMoverScheduleInfo schedule, StorageMoverDataIntegrityValidation? dataIntegrityValidation = default, bool? isPermissionsPreserved = default, bool? isCrossTenantJob = default, string crossTenantEndpointTenantId = default, ResourceIdentifier crossTenantEndpointResourceId = default, string syncMode = default, DateTimeOffset? moverSyncedUntil = default, IEnumerable<SourceTargetMap> sourceTargetMapValue = default)
+        public static JobDefinitionData JobDefinitionData(string description, JobType? jobType, StorageMoverCopyMode copyMode, string sourceName = default, ResourceIdentifier sourceResourceId = default, string sourceSubpath = default, string targetName = default, ResourceIdentifier targetResourceId = default, string targetSubpath = default, string latestJobRunName = default, ResourceIdentifier latestJobRunResourceId = default, JobRunStatus? latestJobRunStatus = default, string agentName = default, ResourceIdentifier agentResourceId = default, StorageMoverProvisioningState? provisioningState = default, IEnumerable<ResourceIdentifier> connections = default, StorageMoverScheduleInfo schedule = default, StorageMoverDataIntegrityValidation? dataIntegrityValidation = default, bool? isPermissionsPreserved = default, bool? isCrossTenantJob = default, string crossTenantEndpointTenantId = default, ResourceIdentifier crossTenantEndpointResourceId = default, string syncMode = default, DateTimeOffset? moverSyncedUntil = default, IEnumerable<SourceTargetMap> sourceTargetMapValue = default, string name = default)
         {
-            return new JobDefinitionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                new JobDefinitionProperties(
-                    description,
-                    jobType,
-                    copyMode,
-                    sourceName,
-                    sourceResourceId,
-                    sourceSubpath,
-                    targetName,
-                    targetResourceId,
-                    targetSubpath,
-                    latestJobRunName,
-                    latestJobRunResourceId,
-                    latestJobRunStatus,
-                    agentName,
-                    agentResourceId,
-                    sourceTargetMapValue is null ? default : new JobDefinitionPropertiesSourceTargetMap((sourceTargetMapValue ?? new ChangeTrackingList<SourceTargetMap>()).ToList(), default),
-                    provisioningState,
-                    (connections ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
-                    schedule,
-                    dataIntegrityValidation,
-                    isPermissionsPreserved,
-                    isCrossTenantJob,
-                    crossTenantEndpointTenantId,
-                    crossTenantEndpointResourceId,
-                    syncMode,
-                    moverSyncedUntil,
-                    default),
-                default);
+            return new JobDefinitionData(new JobDefinitionProperties(
+                description,
+                jobType,
+                copyMode,
+                sourceName,
+                sourceResourceId,
+                sourceSubpath,
+                targetName,
+                targetResourceId,
+                targetSubpath,
+                latestJobRunName,
+                latestJobRunResourceId,
+                latestJobRunStatus,
+                agentName,
+                agentResourceId,
+                sourceTargetMapValue is null ? default : new JobDefinitionPropertiesSourceTargetMap((sourceTargetMapValue ?? new ChangeTrackingList<SourceTargetMap>()).ToList(), default),
+                provisioningState,
+                (connections ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
+                schedule,
+                dataIntegrityValidation,
+                isPermissionsPreserved,
+                isCrossTenantJob,
+                crossTenantEndpointTenantId,
+                crossTenantEndpointResourceId,
+                syncMode,
+                moverSyncedUntil,
+                default), name, default);
         }
 
         /// <param name="sourceEndpointProperties"> The properties of the cloud source endpoint to migrate. </param>
@@ -716,21 +679,12 @@ namespace Azure.ResourceManager.StorageMover.Models
         }
 
         /// <summary> The Connection resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Connection properties. </param>
+        /// <param name="name"> The name of the Connection resource. </param>
         /// <returns> A new <see cref="StorageMover.StorageMoverConnectionData"/> instance for mocking. </returns>
-        public static StorageMoverConnectionData StorageMoverConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, StorageMoverConnectionProperties properties = default)
+        public static StorageMoverConnectionData StorageMoverConnectionData(StorageMoverConnectionProperties properties = default, string name = default)
         {
-            return new StorageMoverConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new StorageMoverConnectionData(properties, name, default);
         }
 
         /// <summary> Properties of the Connection resource. </summary>
@@ -775,6 +729,165 @@ namespace Azure.ResourceManager.StorageMover.Models
         public static JobRunWarning JobRunWarning(string code = default, string message = default, string target = default)
         {
             return new JobRunWarning(code, message, target, default);
+        }
+
+        /// <summary> The Agent resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the Agent resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="description"> A description for the Agent. </param>
+        /// <param name="agentVersion"> The Agent version. </param>
+        /// <param name="arcResourceId"> The fully qualified resource ID of the Hybrid Compute resource for the Agent. </param>
+        /// <param name="arcVmUuid"> The VM UUID of the Hybrid Compute resource for the Agent. </param>
+        /// <param name="agentStatus"> The Agent status. </param>
+        /// <param name="lastStatusUpdate"> The last updated time of the Agent status. </param>
+        /// <param name="localIPAddress"> Local IP address reported by the Agent. </param>
+        /// <param name="memoryInMB"> Available memory reported by the Agent, in MB. </param>
+        /// <param name="numberOfCores"> Available compute cores reported by the Agent. </param>
+        /// <param name="uptimeInSeconds"> Uptime of the Agent in seconds. </param>
+        /// <param name="timeZone"> The agent's local time zone represented in Windows format. </param>
+        /// <param name="errorDetails"></param>
+        /// <param name="provisioningState"> The provisioning state of this resource. </param>
+        /// <param name="uploadLimitScheduleWeeklyRecurrences"> The set of weekly repeating recurrences of the WAN-link upload limit schedule. </param>
+        /// <returns> A new <see cref="StorageMover.StorageMoverAgentData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static StorageMoverAgentData StorageMoverAgentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string description, string agentVersion, string arcResourceId, string arcVmUuid, StorageMoverAgentStatus? agentStatus, DateTimeOffset? lastStatusUpdate, string localIPAddress, long? memoryInMB, long? numberOfCores, long? uptimeInSeconds, string timeZone, StorageMoverAgentPropertiesErrorDetails errorDetails, StorageMoverProvisioningState? provisioningState, IEnumerable<UploadLimitWeeklyRecurrence> uploadLimitScheduleWeeklyRecurrences)
+        {
+            return new StorageMoverAgentData(description is null && agentVersion is null && arcResourceId is null && arcVmUuid is null && agentStatus is null && lastStatusUpdate is null && localIPAddress is null && memoryInMB is null && numberOfCores is null && uptimeInSeconds is null && timeZone is null && uploadLimitScheduleWeeklyRecurrences is null && errorDetails is null && provisioningState is null ? default : new AgentProperties(
+                description,
+                agentVersion,
+                arcResourceId,
+                arcVmUuid,
+                agentStatus,
+                lastStatusUpdate,
+                localIPAddress,
+                memoryInMB,
+                numberOfCores,
+                uptimeInSeconds,
+                timeZone,
+                uploadLimitScheduleWeeklyRecurrences is null ? default : new UploadLimitSchedule((uploadLimitScheduleWeeklyRecurrences ?? new ChangeTrackingList<UploadLimitWeeklyRecurrence>()).ToList(), default),
+                errorDetails,
+                provisioningState,
+                default), name, default);
+        }
+
+        /// <summary> The Endpoint resource, which contains information about file sources and targets. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the Endpoint resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource specific properties for the Storage Mover resource. </param>
+        /// <param name="identity"> The managed service identity of the resource. This property is only available on the latest version. </param>
+        /// <returns> A new <see cref="StorageMover.StorageMoverEndpointData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static StorageMoverEndpointData StorageMoverEndpointData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, EndpointBaseProperties properties, ManagedServiceIdentity identity)
+        {
+            return new StorageMoverEndpointData(properties, name, identity, default);
+        }
+
+        /// <summary> The Project resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the Project resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="description"> A description for the Project. </param>
+        /// <param name="provisioningState"> The provisioning state of this resource. </param>
+        /// <returns> A new <see cref="StorageMover.StorageMoverProjectData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static StorageMoverProjectData StorageMoverProjectData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string description, StorageMoverProvisioningState? provisioningState)
+        {
+            return new StorageMoverProjectData(description is null && provisioningState is null ? default : new ProjectProperties(description, provisioningState, default), name, default);
+        }
+
+        /// <summary> The Job Definition resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the Job Definition resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="description"> A description for the Job Definition. OnPremToCloud is for migrating data from on-premises to cloud. CloudToCloud is for migrating data between cloud to cloud. </param>
+        /// <param name="jobType"> The type of the Job. </param>
+        /// <param name="copyMode"> Strategy to use for copy. </param>
+        /// <param name="sourceName"> The name of the source Endpoint. </param>
+        /// <param name="sourceResourceId"> Fully qualified resource ID of the source Endpoint. </param>
+        /// <param name="sourceSubpath"> The subpath to use when reading from the source Endpoint. </param>
+        /// <param name="targetName"> The name of the target Endpoint. </param>
+        /// <param name="targetResourceId"> Fully qualified resource ID of the target Endpoint. </param>
+        /// <param name="targetSubpath"> The subpath to use when writing to the target Endpoint. </param>
+        /// <param name="latestJobRunName"> The name of the Job Run in a non-terminal state, if exists. </param>
+        /// <param name="latestJobRunResourceId"> The fully qualified resource ID of the Job Run in a non-terminal state, if exists. </param>
+        /// <param name="latestJobRunStatus"> The current status of the Job Run in a non-terminal state, if exists. </param>
+        /// <param name="agentName"> Name of the Agent to assign for new Job Runs of this Job Definition. </param>
+        /// <param name="agentResourceId"> Fully qualified resource id of the Agent to assign for new Job Runs of this Job Definition. </param>
+        /// <param name="provisioningState"> The provisioning state of this resource. </param>
+        /// <param name="connections"> List of connections associated to this job. </param>
+        /// <param name="schedule"> Schedule information for the Job Definition. </param>
+        /// <param name="dataIntegrityValidation"> The checksum validation mode for the job definition. </param>
+        /// <param name="isPermissionsPreserved"> Boolean to preserve permissions or not. </param>
+        /// <param name="isCrossTenantJob">
+        /// Indicates that this Job Definition is a cross-tenant job where the
+        /// counterpart endpoint resides in a different Azure AD tenant. When true,
+        /// `crossTenantEndpointTenantId` and `crossTenantEndpointResourceId` must be
+        /// provided. Defaults to false. Cannot be modified after the Job Definition is
+        /// created.
+        /// </param>
+        /// <param name="crossTenantEndpointTenantId">
+        /// The Azure AD tenant ID of the cross-tenant source endpoint. Required when
+        /// `isCrossTenantJob` is true. Cannot be modified after the Job Definition is
+        /// created.
+        /// </param>
+        /// <param name="crossTenantEndpointResourceId">
+        /// Full ARM resource ID of the cross-tenant (foreign) endpoint. On the
+        /// source-tenant copy this is the TARGET endpoint; on the
+        /// target-tenant copy this is the SOURCE endpoint.
+        /// </param>
+        /// <param name="syncMode"> The synchronization mode for the Job Definition. </param>
+        /// <param name="moverSyncedUntil"> The last time the mover was synchronized. </param>
+        /// <param name="sourceTargetMapValue"></param>
+        /// <returns> A new <see cref="StorageMover.JobDefinitionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static JobDefinitionData JobDefinitionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string description, JobType? jobType, StorageMoverCopyMode copyMode, string sourceName, ResourceIdentifier sourceResourceId, string sourceSubpath, string targetName, ResourceIdentifier targetResourceId, string targetSubpath, string latestJobRunName, ResourceIdentifier latestJobRunResourceId, JobRunStatus? latestJobRunStatus, string agentName, ResourceIdentifier agentResourceId, StorageMoverProvisioningState? provisioningState, IEnumerable<ResourceIdentifier> connections, StorageMoverScheduleInfo schedule, StorageMoverDataIntegrityValidation? dataIntegrityValidation, bool? isPermissionsPreserved, bool? isCrossTenantJob, string crossTenantEndpointTenantId, ResourceIdentifier crossTenantEndpointResourceId, string syncMode, DateTimeOffset? moverSyncedUntil, IEnumerable<SourceTargetMap> sourceTargetMapValue)
+        {
+            return new JobDefinitionData(new JobDefinitionProperties(
+                description,
+                jobType,
+                copyMode,
+                sourceName,
+                sourceResourceId,
+                sourceSubpath,
+                targetName,
+                targetResourceId,
+                targetSubpath,
+                latestJobRunName,
+                latestJobRunResourceId,
+                latestJobRunStatus,
+                agentName,
+                agentResourceId,
+                sourceTargetMapValue is null ? default : new JobDefinitionPropertiesSourceTargetMap((sourceTargetMapValue ?? new ChangeTrackingList<SourceTargetMap>()).ToList(), default),
+                provisioningState,
+                (connections ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
+                schedule,
+                dataIntegrityValidation,
+                isPermissionsPreserved,
+                isCrossTenantJob,
+                crossTenantEndpointTenantId,
+                crossTenantEndpointResourceId,
+                syncMode,
+                moverSyncedUntil,
+                default), name, default);
+        }
+
+        /// <summary> The Connection resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the Connection resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Connection properties. </param>
+        /// <returns> A new <see cref="StorageMover.StorageMoverConnectionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static StorageMoverConnectionData StorageMoverConnectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, StorageMoverConnectionProperties properties)
+        {
+            return new StorageMoverConnectionData(properties, name, default);
         }
 
         /// <summary> The properties of Azure Storage blob container endpoint. </summary>
@@ -935,10 +1048,10 @@ namespace Azure.ResourceManager.StorageMover.Models
         }
 
         /// <summary> The Job Run resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the Job Run resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="status"> The state of the job execution. </param>
         /// <param name="scanStatus"> The status of Agent's scanning of source. </param>
         /// <param name="agentName"> Name of the Agent assigned to this run. </param>
@@ -974,45 +1087,39 @@ namespace Azure.ResourceManager.StorageMover.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static JobRunData JobRunData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, JobRunStatus? status, JobRunScanStatus? scanStatus, string agentName, ResourceIdentifier agentResourceId, DateTimeOffset? executionStartOn, DateTimeOffset? executionEndOn, StorageMoverJobTriggerType? triggerType, DateTimeOffset? scheduledExecutionOn, DateTimeOffset? lastStatusUpdate, long? itemsScanned, long? itemsExcluded, long? itemsUnsupported, long? itemsNoTransferNeeded, long? itemsFailed, long? itemsTransferred, long? bytesScanned, long? bytesExcluded, long? bytesUnsupported, long? bytesNoTransferNeeded, long? bytesFailed, long? bytesTransferred, string sourceName, ResourceIdentifier sourceResourceId, BinaryData sourceProperties, string targetName, ResourceIdentifier targetResourceId, BinaryData targetProperties, BinaryData jobDefinitionProperties, JobRunError error, IEnumerable<JobRunWarning> warnings, StorageMoverProvisioningState? provisioningState)
         {
-            return new JobRunData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                status is null && scanStatus is null && agentName is null && agentResourceId is null && triggerType is null && scheduledExecutionOn is null && lastStatusUpdate is null && itemsScanned is null && itemsExcluded is null && itemsUnsupported is null && itemsNoTransferNeeded is null && itemsFailed is null && itemsTransferred is null && bytesScanned is null && bytesExcluded is null && bytesUnsupported is null && bytesNoTransferNeeded is null && bytesFailed is null && bytesTransferred is null && sourceName is null && sourceResourceId is null && sourceProperties is null && targetName is null && targetResourceId is null && targetProperties is null && jobDefinitionProperties is null && error is null && warnings is null && provisioningState is null ? default : new JobRunProperties(
-                    status,
-                    scanStatus,
-                    agentName,
-                    agentResourceId,
-                    default,
-                    default,
-                    triggerType,
-                    scheduledExecutionOn,
-                    lastStatusUpdate,
-                    itemsScanned,
-                    itemsExcluded,
-                    itemsUnsupported,
-                    itemsNoTransferNeeded,
-                    itemsFailed,
-                    itemsTransferred,
-                    bytesScanned,
-                    bytesExcluded,
-                    bytesUnsupported,
-                    bytesNoTransferNeeded,
-                    bytesFailed,
-                    bytesTransferred,
-                    sourceName,
-                    sourceResourceId,
-                    sourceProperties,
-                    targetName,
-                    targetResourceId,
-                    targetProperties,
-                    jobDefinitionProperties,
-                    error,
-                    (warnings ?? new ChangeTrackingList<JobRunWarning>()).ToList(),
-                    provisioningState,
-                    default),
-                default);
+            return new JobRunData(status is null && scanStatus is null && agentName is null && agentResourceId is null && triggerType is null && scheduledExecutionOn is null && lastStatusUpdate is null && itemsScanned is null && itemsExcluded is null && itemsUnsupported is null && itemsNoTransferNeeded is null && itemsFailed is null && itemsTransferred is null && bytesScanned is null && bytesExcluded is null && bytesUnsupported is null && bytesNoTransferNeeded is null && bytesFailed is null && bytesTransferred is null && sourceName is null && sourceResourceId is null && sourceProperties is null && targetName is null && targetResourceId is null && targetProperties is null && jobDefinitionProperties is null && error is null && warnings is null && provisioningState is null ? default : new JobRunProperties(
+                status,
+                scanStatus,
+                agentName,
+                agentResourceId,
+                default,
+                default,
+                triggerType,
+                scheduledExecutionOn,
+                lastStatusUpdate,
+                itemsScanned,
+                itemsExcluded,
+                itemsUnsupported,
+                itemsNoTransferNeeded,
+                itemsFailed,
+                itemsTransferred,
+                bytesScanned,
+                bytesExcluded,
+                bytesUnsupported,
+                bytesNoTransferNeeded,
+                bytesFailed,
+                bytesTransferred,
+                sourceName,
+                sourceResourceId,
+                sourceProperties,
+                targetName,
+                targetResourceId,
+                targetProperties,
+                jobDefinitionProperties,
+                error,
+                (warnings ?? new ChangeTrackingList<JobRunWarning>()).ToList(),
+                provisioningState,
+                default), name, default);
         }
 
         /// <summary> The properties of Azure Storage blob container endpoint. </summary>

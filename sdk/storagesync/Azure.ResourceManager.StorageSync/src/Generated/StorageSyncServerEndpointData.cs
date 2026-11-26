@@ -25,20 +25,21 @@ namespace Azure.ResourceManager.StorageSync
         }
 
         /// <summary> Initializes a new instance of <see cref="StorageSyncServerEndpointData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Server Endpoint properties. </param>
+        /// <param name="name"> Name of Server Endpoint object. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal StorageSyncServerEndpointData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ServerEndpointProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal StorageSyncServerEndpointData(ServerEndpointProperties properties, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Server Endpoint properties. </summary>
         internal ServerEndpointProperties Properties { get; set; }
+
+        /// <summary> Name of Server Endpoint object. </summary>
+        public string Name { get; }
 
         /// <summary> Server Local path. </summary>
         public string ServerLocalPath

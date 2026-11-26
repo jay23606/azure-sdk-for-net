@@ -19,22 +19,13 @@ namespace Azure.ResourceManager.Support.Models
     public static partial class ArmSupportModelFactory
     {
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="displayName"> Localized name of the Azure service. </param>
-        /// <param name="resourceTypes"> ARM Resource types. </param>
+        /// <param name="armResourceTypes"> ARM Resource types. </param>
+        /// <param name="name"> Name of the Azure service. </param>
         /// <returns> A new <see cref="Support.SupportAzureServiceData"/> instance for mocking. </returns>
-        public static SupportAzureServiceData SupportAzureServiceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string displayName = default, IEnumerable<string> resourceTypes = default)
+        public static SupportAzureServiceData SupportAzureServiceData(string displayName = default, IEnumerable<string> armResourceTypes = default, string name = default)
         {
-            return new SupportAzureServiceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                displayName is null && resourceTypes is null ? default : new ServiceProperties(displayName, (resourceTypes ?? new ChangeTrackingList<string>()).ToList(), default),
-                default);
+            return new SupportAzureServiceData(displayName is null && armResourceTypes is null ? default : new ServiceProperties(displayName, (armResourceTypes ?? new ChangeTrackingList<string>()).ToList(), default), name, default);
         }
 
         /// <summary> Input to problem classification Classification API. </summary>
@@ -123,22 +114,13 @@ namespace Azure.ResourceManager.Support.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="displayName"> Localized name of problem classification. </param>
-        /// <param name="secondaryConsentEnabled"> This property indicates whether secondary consent is present for problem classification. </param>
+        /// <param name="secondaryConsentEnabledInfo"> This property indicates whether secondary consent is present for problem classification. </param>
+        /// <param name="name"> Name of problem classification. </param>
         /// <returns> A new <see cref="Support.ProblemClassificationData"/> instance for mocking. </returns>
-        public static ProblemClassificationData ProblemClassificationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string displayName = default, IEnumerable<SecondaryConsentEnabled> secondaryConsentEnabled = default)
+        public static ProblemClassificationData ProblemClassificationData(string displayName = default, IEnumerable<SecondaryConsentEnabled> secondaryConsentEnabledInfo = default, string name = default)
         {
-            return new ProblemClassificationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                displayName is null && secondaryConsentEnabled is null ? default : new ProblemClassificationProperties(displayName, (secondaryConsentEnabled ?? new ChangeTrackingList<SecondaryConsentEnabled>()).ToList(), default),
-                default);
+            return new ProblemClassificationData(displayName is null && secondaryConsentEnabledInfo is null ? default : new ProblemClassificationProperties(displayName, (secondaryConsentEnabledInfo ?? new ChangeTrackingList<SecondaryConsentEnabled>()).ToList(), default), name, default);
         }
 
         /// <summary> This property indicates whether secondary consent is present for problem classification. </summary>
@@ -150,33 +132,24 @@ namespace Azure.ResourceManager.Support.Models
             return new SecondaryConsentEnabled(description, secondaryConsentEnabledType, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="communicationType"> Communication type. </param>
         /// <param name="communicationDirection"> Direction of communication. </param>
         /// <param name="sender"> Email address of the sender. This property is required if called by a service principal. </param>
         /// <param name="subject"> Subject of the communication. </param>
         /// <param name="body"> Body of the communication. </param>
         /// <param name="createdOn"> Time in UTC (ISO 8601 format) when the communication was created. </param>
+        /// <param name="name"> Communication name. </param>
         /// <returns> A new <see cref="Support.SupportTicketCommunicationData"/> instance for mocking. </returns>
-        public static SupportTicketCommunicationData SupportTicketCommunicationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SupportTicketCommunicationType? communicationType = default, SupportTicketCommunicationDirection? communicationDirection = default, string sender = default, string subject = default, string body = default, DateTimeOffset? createdOn = default)
+        public static SupportTicketCommunicationData SupportTicketCommunicationData(SupportTicketCommunicationType? communicationType = default, SupportTicketCommunicationDirection? communicationDirection = default, string sender = default, string subject = default, string body = default, DateTimeOffset? createdOn = default, string name = default)
         {
-            return new SupportTicketCommunicationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                communicationType is null && communicationDirection is null && sender is null && subject is null && body is null && createdOn is null ? default : new CommunicationDetailsProperties(
-                    communicationType,
-                    communicationDirection,
-                    sender,
-                    subject,
-                    body,
-                    createdOn,
-                    default),
-                default);
+            return new SupportTicketCommunicationData(communicationType is null && communicationDirection is null && sender is null && subject is null && body is null && createdOn is null ? default : new CommunicationDetailsProperties(
+                communicationType,
+                communicationDirection,
+                sender,
+                subject,
+                body,
+                createdOn,
+                default), name, default);
         }
 
         /// <summary> Input of CheckNameAvailability API. </summary>
@@ -198,10 +171,6 @@ namespace Azure.ResourceManager.Support.Models
             return new SupportNameAvailabilityResult(isNameAvailable, reason, message, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="supportTicketId"> System generated support ticket Id that is unique. </param>
         /// <param name="description"> Detailed description of the question or issue. </param>
         /// <param name="problemClassificationId"> Each Azure service has its own set of issue categories, also known as problem classification. This parameter is the unique Id for the type of problem you are experiencing. </param>
@@ -233,48 +202,43 @@ namespace Azure.ResourceManager.Support.Models
         /// <param name="chatConversationStatus"> Status of the chat conversation associated with the support ticket. </param>
         /// <param name="supportEngineerEmailAddress"> Email address of the Azure Support engineer assigned to the support ticket. </param>
         /// <param name="technicalTicketDetailsResourceId"> This is the resource Id of the Azure service resource (For example: A virtual machine resource or an HDInsight resource) for which the support ticket is created. </param>
+        /// <param name="name"> Support ticket name. </param>
         /// <returns> A new <see cref="Support.SupportTicketData"/> instance for mocking. </returns>
-        public static SupportTicketData SupportTicketData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string supportTicketId = default, string description = default, string problemClassificationId = default, string problemClassificationDisplayName = default, SupportSeverityLevel severity = default, string enrollmentId = default, bool? require24X7Response = default, AdvancedDiagnosticConsent advancedDiagnosticConsent = default, string problemScopingQuestions = default, string supportPlanId = default, SupportContactProfile contactDetails = default, SupportServiceLevelAgreement serviceLevelAgreement = default, string supportPlanType = default, string supportPlanDisplayName = default, string title = default, DateTimeOffset? problemStartOn = default, string serviceId = default, string serviceDisplayName = default, string status = default, DateTimeOffset? createdOn = default, DateTimeOffset? modifiedOn = default, string fileWorkspaceName = default, IsTemporaryTicket? isTemporaryTicket = default, QuotaTicketDetails quotaTicketDetails = default, IEnumerable<SecondaryConsent> secondaryConsent = default, SupportDirectConnectEscalation directConnectEscalation = default, string communityForumPost = default, SupportChannel? supportChannel = default, ChatConversationStatus? chatConversationStatus = default, string supportEngineerEmailAddress = default, ResourceIdentifier technicalTicketDetailsResourceId = default)
+        public static SupportTicketData SupportTicketData(string supportTicketId = default, string description = default, string problemClassificationId = default, string problemClassificationDisplayName = default, SupportSeverityLevel severity = default, string enrollmentId = default, bool? require24X7Response = default, AdvancedDiagnosticConsent advancedDiagnosticConsent = default, string problemScopingQuestions = default, string supportPlanId = default, SupportContactProfile contactDetails = default, SupportServiceLevelAgreement serviceLevelAgreement = default, string supportPlanType = default, string supportPlanDisplayName = default, string title = default, DateTimeOffset? problemStartOn = default, string serviceId = default, string serviceDisplayName = default, string status = default, DateTimeOffset? createdOn = default, DateTimeOffset? modifiedOn = default, string fileWorkspaceName = default, IsTemporaryTicket? isTemporaryTicket = default, QuotaTicketDetails quotaTicketDetails = default, IEnumerable<SecondaryConsent> secondaryConsent = default, SupportDirectConnectEscalation directConnectEscalation = default, string communityForumPost = default, SupportChannel? supportChannel = default, ChatConversationStatus? chatConversationStatus = default, string supportEngineerEmailAddress = default, ResourceIdentifier technicalTicketDetailsResourceId = default, string name = default)
         {
-            return new SupportTicketData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                new SupportTicketDetailsProperties(
-                    supportTicketId,
-                    description,
-                    problemClassificationId,
-                    problemClassificationDisplayName,
-                    severity,
-                    enrollmentId,
-                    require24X7Response,
-                    advancedDiagnosticConsent,
-                    problemScopingQuestions,
-                    supportPlanId,
-                    contactDetails,
-                    serviceLevelAgreement,
-                    supportEngineerEmailAddress is null ? default : new SupportEngineer(supportEngineerEmailAddress, default),
-                    supportPlanType,
-                    supportPlanDisplayName,
-                    title,
-                    problemStartOn,
-                    serviceId,
-                    serviceDisplayName,
-                    status,
-                    createdOn,
-                    modifiedOn,
-                    fileWorkspaceName,
-                    isTemporaryTicket,
-                    technicalTicketDetailsResourceId is null ? default : new TechnicalTicketDetails(technicalTicketDetailsResourceId, default),
-                    quotaTicketDetails,
-                    (secondaryConsent ?? new ChangeTrackingList<SecondaryConsent>()).ToList(),
-                    directConnectEscalation,
-                    communityForumPost,
-                    supportChannel,
-                    chatConversationStatus,
-                    default),
-                default);
+            return new SupportTicketData(new SupportTicketDetailsProperties(
+                supportTicketId,
+                description,
+                problemClassificationId,
+                problemClassificationDisplayName,
+                severity,
+                enrollmentId,
+                require24X7Response,
+                advancedDiagnosticConsent,
+                problemScopingQuestions,
+                supportPlanId,
+                contactDetails,
+                serviceLevelAgreement,
+                supportEngineerEmailAddress is null ? default : new SupportEngineer(supportEngineerEmailAddress, default),
+                supportPlanType,
+                supportPlanDisplayName,
+                title,
+                problemStartOn,
+                serviceId,
+                serviceDisplayName,
+                status,
+                createdOn,
+                modifiedOn,
+                fileWorkspaceName,
+                isTemporaryTicket,
+                technicalTicketDetailsResourceId is null ? default : new TechnicalTicketDetails(technicalTicketDetailsResourceId, default),
+                quotaTicketDetails,
+                (secondaryConsent ?? new ChangeTrackingList<SecondaryConsent>()).ToList(),
+                directConnectEscalation,
+                communityForumPost,
+                supportChannel,
+                chatConversationStatus,
+                default), name, default);
         }
 
         /// <summary> Contact information associated with the support ticket. </summary>
@@ -424,22 +388,13 @@ namespace Azure.ResourceManager.Support.Models
             return new SupportLookUpResourceIdResult(resourceId, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="messages"> List of chat transcript communication resources. </param>
         /// <param name="startOn"> Time in UTC (ISO 8601 format) when the chat began. </param>
+        /// <param name="name"> ChatTranscript name. </param>
         /// <returns> A new <see cref="Support.ChatTranscriptDetailData"/> instance for mocking. </returns>
-        public static ChatTranscriptDetailData ChatTranscriptDetailData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<ChatTranscriptMessageProperties> messages = default, DateTimeOffset? startOn = default)
+        public static ChatTranscriptDetailData ChatTranscriptDetailData(IEnumerable<ChatTranscriptMessageProperties> messages = default, DateTimeOffset? startOn = default, string name = default)
         {
-            return new ChatTranscriptDetailData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                messages is null && startOn is null ? default : new ChatTranscriptDetailsProperties((messages ?? new ChangeTrackingList<ChatTranscriptMessageProperties>()).ToList(), startOn, default),
-                default);
+            return new ChatTranscriptDetailData(messages is null && startOn is null ? default : new ChatTranscriptDetailsProperties((messages ?? new ChangeTrackingList<ChatTranscriptMessageProperties>()).ToList(), startOn, default), name, default);
         }
 
         /// <summary> Describes the properties of a Message Details resource. </summary>
@@ -460,42 +415,24 @@ namespace Azure.ResourceManager.Support.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="createdOn"> Time in UTC (ISO 8601 format) when file workspace was created. </param>
         /// <param name="expireOn"> Time in UTC (ISO 8601 format) when file workspace is going to expire. </param>
+        /// <param name="name"> File Workspace Name. </param>
         /// <returns> A new <see cref="Support.FileWorkspaceDetailData"/> instance for mocking. </returns>
-        public static FileWorkspaceDetailData FileWorkspaceDetailData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DateTimeOffset? createdOn = default, DateTimeOffset? expireOn = default)
+        public static FileWorkspaceDetailData FileWorkspaceDetailData(DateTimeOffset? createdOn = default, DateTimeOffset? expireOn = default, string name = default)
         {
-            return new FileWorkspaceDetailData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                createdOn is null && expireOn is null ? default : new FileWorkspaceDetailsProperties(createdOn, expireOn, default),
-                default);
+            return new FileWorkspaceDetailData(createdOn is null && expireOn is null ? default : new FileWorkspaceDetailsProperties(createdOn, expireOn, default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="createdOn"> Time in UTC (ISO 8601 format) when file workspace was created. </param>
         /// <param name="chunkSize"> Size of each chunk. The size of each chunk should be provided in bytes and must not exceed 2.5 megabytes (MB). </param>
         /// <param name="fileSize"> Size of the file to be uploaded. The file size must not exceed 5 MB and should be provided in bytes. </param>
         /// <param name="numberOfChunks"> Number of chunks to be uploaded. The maximum number of allowed chunks is 2. </param>
+        /// <param name="name"> File Name. </param>
         /// <returns> A new <see cref="Support.SupportFileDetailData"/> instance for mocking. </returns>
-        public static SupportFileDetailData SupportFileDetailData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DateTimeOffset? createdOn = default, int? chunkSize = default, int? fileSize = default, int? numberOfChunks = default)
+        public static SupportFileDetailData SupportFileDetailData(DateTimeOffset? createdOn = default, int? chunkSize = default, int? fileSize = default, int? numberOfChunks = default, string name = default)
         {
-            return new SupportFileDetailData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                createdOn is null && chunkSize is null && fileSize is null && numberOfChunks is null ? default : new FileDetailsProperties(createdOn, chunkSize, fileSize, numberOfChunks, default),
-                default);
+            return new SupportFileDetailData(createdOn is null && chunkSize is null && fileSize is null && numberOfChunks is null ? default : new FileDetailsProperties(createdOn, chunkSize, fileSize, numberOfChunks, default), name, default);
         }
 
         /// <summary> File content associated with the file under a workspace. </summary>
@@ -507,11 +444,183 @@ namespace Azure.ResourceManager.Support.Models
             return new UploadFileContent(content, chunkIndex, default);
         }
 
+        /// <summary> Object that represents a Service resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the Azure service. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="displayName"> Localized name of the Azure service. </param>
+        /// <param name="resourceTypes"> ARM Resource types. </param>
+        /// <returns> A new <see cref="Support.SupportAzureServiceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SupportAzureServiceData SupportAzureServiceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string displayName, IEnumerable<string> resourceTypes)
+        {
+            return new SupportAzureServiceData(displayName is null && resourceTypes is null ? default : new ServiceProperties(displayName, (resourceTypes ?? new ChangeTrackingList<string>()).ToList(), default), name, default);
+        }
+
+        /// <summary> ProblemClassification resource object. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of problem classification. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="displayName"> Localized name of problem classification. </param>
+        /// <param name="secondaryConsentEnabled"> This property indicates whether secondary consent is present for problem classification. </param>
+        /// <returns> A new <see cref="Support.ProblemClassificationData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ProblemClassificationData ProblemClassificationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string displayName, IEnumerable<SecondaryConsentEnabled> secondaryConsentEnabled)
+        {
+            return new ProblemClassificationData(displayName is null && secondaryConsentEnabled is null ? default : new ProblemClassificationProperties(displayName, (secondaryConsentEnabled ?? new ChangeTrackingList<SecondaryConsentEnabled>()).ToList(), default), name, default);
+        }
+
+        /// <summary> Object that represents a Communication resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Communication name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="communicationType"> Communication type. </param>
+        /// <param name="communicationDirection"> Direction of communication. </param>
+        /// <param name="sender"> Email address of the sender. This property is required if called by a service principal. </param>
+        /// <param name="subject"> Subject of the communication. </param>
+        /// <param name="body"> Body of the communication. </param>
+        /// <param name="createdOn"> Time in UTC (ISO 8601 format) when the communication was created. </param>
+        /// <returns> A new <see cref="Support.SupportTicketCommunicationData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SupportTicketCommunicationData SupportTicketCommunicationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SupportTicketCommunicationType? communicationType, SupportTicketCommunicationDirection? communicationDirection, string sender, string subject, string body, DateTimeOffset? createdOn)
+        {
+            return new SupportTicketCommunicationData(communicationType is null && communicationDirection is null && sender is null && subject is null && body is null && createdOn is null ? default : new CommunicationDetailsProperties(
+                communicationType,
+                communicationDirection,
+                sender,
+                subject,
+                body,
+                createdOn,
+                default), name, default);
+        }
+
         /// <summary> Object that represents SupportTicketDetails resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Support ticket name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="supportTicketId"> System generated support ticket Id that is unique. </param>
+        /// <param name="description"> Detailed description of the question or issue. </param>
+        /// <param name="problemClassificationId"> Each Azure service has its own set of issue categories, also known as problem classification. This parameter is the unique Id for the type of problem you are experiencing. </param>
+        /// <param name="problemClassificationDisplayName"> Localized name of problem classification. </param>
+        /// <param name="severity"> A value that indicates the urgency of the case, which in turn determines the response time according to the service level agreement of the technical support plan you have with Azure. Note: 'Highest critical impact', also known as the 'Emergency - Severe impact' level in the Azure portal is reserved only for our Premium customers. </param>
+        /// <param name="enrollmentId"> Enrollment Id associated with the support ticket. </param>
+        /// <param name="require24X7Response"> Indicates if this requires a 24x7 response from Azure. </param>
+        /// <param name="advancedDiagnosticConsent"> Advanced diagnostic consent to be updated on the support ticket. </param>
+        /// <param name="problemScopingQuestions"> Problem scoping questions associated with the support ticket. </param>
+        /// <param name="supportPlanId"> Support plan id associated with the support ticket. </param>
+        /// <param name="contactDetails"> Contact information of the user requesting to create a support ticket. </param>
+        /// <param name="serviceLevelAgreement"> Service Level Agreement information for this support ticket. </param>
+        /// <param name="supportPlanType"> Support plan type associated with the support ticket. </param>
+        /// <param name="supportPlanDisplayName"> Support plan type associated with the support ticket. </param>
+        /// <param name="title"> Title of the support ticket. </param>
+        /// <param name="problemStartOn"></param>
+        /// <param name="serviceId"> This is the resource Id of the Azure service resource associated with the support ticket. </param>
+        /// <param name="serviceDisplayName"> Localized name of the Azure service. </param>
+        /// <param name="status"> Status of the support ticket. </param>
+        /// <param name="createdOn"> Time in UTC (ISO 8601 format) when the support ticket was created. </param>
+        /// <param name="modifiedOn"> Time in UTC (ISO 8601 format) when the support ticket was last modified. </param>
+        /// <param name="fileWorkspaceName"> File workspace name. </param>
+        /// <param name="isTemporaryTicket"> This property indicates if support ticket is a temporary ticket. </param>
+        /// <param name="quotaTicketDetails"> Additional ticket details associated with a quota support ticket request. </param>
+        /// <param name="secondaryConsent"> This property indicates secondary consents for the support ticket. </param>
+        /// <param name="directConnectEscalation"> Direct Connect Escalation details for a support ticket. </param>
+        /// <param name="communityForumPost"> Contains a link to the post on the community forum. </param>
+        /// <param name="supportChannel"> Support channel type for the support ticket. </param>
+        /// <param name="chatConversationStatus"> Status of the chat conversation associated with the support ticket. </param>
+        /// <param name="supportEngineerEmailAddress"> Email address of the Azure Support engineer assigned to the support ticket. </param>
+        /// <param name="technicalTicketDetailsResourceId"> This is the resource Id of the Azure service resource (For example: A virtual machine resource or an HDInsight resource) for which the support ticket is created. </param>
+        /// <returns> A new <see cref="Support.SupportTicketData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SupportTicketData SupportTicketData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string supportTicketId, string description, string problemClassificationId, string problemClassificationDisplayName, SupportSeverityLevel severity, string enrollmentId, bool? require24X7Response, AdvancedDiagnosticConsent advancedDiagnosticConsent, string problemScopingQuestions, string supportPlanId, SupportContactProfile contactDetails, SupportServiceLevelAgreement serviceLevelAgreement, string supportPlanType, string supportPlanDisplayName, string title, DateTimeOffset? problemStartOn, string serviceId, string serviceDisplayName, string status, DateTimeOffset? createdOn, DateTimeOffset? modifiedOn, string fileWorkspaceName, IsTemporaryTicket? isTemporaryTicket, QuotaTicketDetails quotaTicketDetails, IEnumerable<SecondaryConsent> secondaryConsent, SupportDirectConnectEscalation directConnectEscalation, string communityForumPost, SupportChannel? supportChannel, ChatConversationStatus? chatConversationStatus, string supportEngineerEmailAddress, ResourceIdentifier technicalTicketDetailsResourceId)
+        {
+            return new SupportTicketData(new SupportTicketDetailsProperties(
+                supportTicketId,
+                description,
+                problemClassificationId,
+                problemClassificationDisplayName,
+                severity,
+                enrollmentId,
+                require24X7Response,
+                advancedDiagnosticConsent,
+                problemScopingQuestions,
+                supportPlanId,
+                contactDetails,
+                serviceLevelAgreement,
+                supportEngineerEmailAddress is null ? default : new SupportEngineer(supportEngineerEmailAddress, default),
+                supportPlanType,
+                supportPlanDisplayName,
+                title,
+                default,
+                serviceId,
+                serviceDisplayName,
+                status,
+                createdOn,
+                modifiedOn,
+                fileWorkspaceName,
+                isTemporaryTicket,
+                technicalTicketDetailsResourceId is null ? default : new TechnicalTicketDetails(technicalTicketDetailsResourceId, default),
+                quotaTicketDetails,
+                (secondaryConsent ?? new ChangeTrackingList<SecondaryConsent>()).ToList(),
+                directConnectEscalation,
+                communityForumPost,
+                supportChannel,
+                chatConversationStatus,
+                default), name, default);
+        }
+
+        /// <summary> Object that represents a Chat Transcript resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> ChatTranscript name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="messages"> List of chat transcript communication resources. </param>
+        /// <param name="startOn"></param>
+        /// <returns> A new <see cref="Support.ChatTranscriptDetailData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ChatTranscriptDetailData ChatTranscriptDetailData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IEnumerable<ChatTranscriptMessageProperties> messages, DateTimeOffset? startOn)
+        {
+            return new ChatTranscriptDetailData(messages is null ? default : new ChatTranscriptDetailsProperties((messages ?? new ChangeTrackingList<ChatTranscriptMessageProperties>()).ToList(), default, default), name, default);
+        }
+
+        /// <summary> Object that represents FileWorkspaceDetails resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> File Workspace Name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="createdOn"> Time in UTC (ISO 8601 format) when file workspace was created. </param>
+        /// <param name="expireOn"></param>
+        /// <returns> A new <see cref="Support.FileWorkspaceDetailData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static FileWorkspaceDetailData FileWorkspaceDetailData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DateTimeOffset? createdOn, DateTimeOffset? expireOn)
+        {
+            return new FileWorkspaceDetailData(createdOn is null ? default : new FileWorkspaceDetailsProperties(createdOn, default, default), name, default);
+        }
+
+        /// <summary> Object that represents File Details resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> File Name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="createdOn"> Time in UTC (ISO 8601 format) when file workspace was created. </param>
+        /// <param name="chunkSize"> Size of each chunk. The size of each chunk should be provided in bytes and must not exceed 2.5 megabytes (MB). </param>
+        /// <param name="fileSize"> Size of the file to be uploaded. The file size must not exceed 5 MB and should be provided in bytes. </param>
+        /// <param name="numberOfChunks"> Number of chunks to be uploaded. The maximum number of allowed chunks is 2. </param>
+        /// <returns> A new <see cref="Support.SupportFileDetailData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SupportFileDetailData SupportFileDetailData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DateTimeOffset? createdOn, int? chunkSize, int? fileSize, int? numberOfChunks)
+        {
+            return new SupportFileDetailData(createdOn is null && chunkSize is null && fileSize is null && numberOfChunks is null ? default : new FileDetailsProperties(createdOn, chunkSize, fileSize, numberOfChunks, default), name, default);
+        }
+
+        /// <summary> Object that represents SupportTicketDetails resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Support ticket name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="supportTicketId"> System generated support ticket Id that is unique. </param>
         /// <param name="description"> Detailed description of the question or issue. </param>
         /// <param name="problemClassificationId"> Each Azure service has its own set of issue categories, also known as problem classification. This parameter is the unique Id for the type of problem you are experiencing. </param>
@@ -543,45 +652,39 @@ namespace Azure.ResourceManager.Support.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static SupportTicketData SupportTicketData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string supportTicketId, string description, string problemClassificationId, string problemClassificationDisplayName, SupportSeverityLevel severity, string enrollmentId, bool? require24X7Response, AdvancedDiagnosticConsent advancedDiagnosticConsent, string problemScopingQuestions, string supportPlanId, SupportContactProfile contactDetails, SupportServiceLevelAgreement serviceLevelAgreement, string supportEngineerEmailAddress, string supportPlanType, string supportPlanDisplayName, string title, DateTimeOffset? problemStartOn, string serviceId, string serviceDisplayName, string status, DateTimeOffset? createdOn, DateTimeOffset? modifiedOn, string fileWorkspaceName, IsTemporaryTicket? isTemporaryTicket, ResourceIdentifier technicalTicketDetailsResourceId, QuotaTicketDetails quotaTicketDetails, IEnumerable<SecondaryConsent> secondaryConsent)
         {
-            return new SupportTicketData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                new SupportTicketDetailsProperties(
-                    supportTicketId,
-                    description,
-                    problemClassificationId,
-                    problemClassificationDisplayName,
-                    severity,
-                    enrollmentId,
-                    require24X7Response,
-                    advancedDiagnosticConsent,
-                    problemScopingQuestions,
-                    supportPlanId,
-                    contactDetails,
-                    serviceLevelAgreement,
-                    supportEngineerEmailAddress is null ? default : new SupportEngineer(supportEngineerEmailAddress, default),
-                    supportPlanType,
-                    supportPlanDisplayName,
-                    title,
-                    default,
-                    serviceId,
-                    serviceDisplayName,
-                    status,
-                    createdOn,
-                    modifiedOn,
-                    fileWorkspaceName,
-                    isTemporaryTicket,
-                    technicalTicketDetailsResourceId is null ? default : new TechnicalTicketDetails(technicalTicketDetailsResourceId, default),
-                    quotaTicketDetails,
-                    (secondaryConsent ?? new ChangeTrackingList<SecondaryConsent>()).ToList(),
-                    default,
-                    default,
-                    default,
-                    default,
-                    default),
-                default);
+            return new SupportTicketData(new SupportTicketDetailsProperties(
+                supportTicketId,
+                description,
+                problemClassificationId,
+                problemClassificationDisplayName,
+                severity,
+                enrollmentId,
+                require24X7Response,
+                advancedDiagnosticConsent,
+                problemScopingQuestions,
+                supportPlanId,
+                contactDetails,
+                serviceLevelAgreement,
+                supportEngineerEmailAddress is null ? default : new SupportEngineer(supportEngineerEmailAddress, default),
+                supportPlanType,
+                supportPlanDisplayName,
+                title,
+                default,
+                serviceId,
+                serviceDisplayName,
+                status,
+                createdOn,
+                modifiedOn,
+                fileWorkspaceName,
+                isTemporaryTicket,
+                technicalTicketDetailsResourceId is null ? default : new TechnicalTicketDetails(technicalTicketDetailsResourceId, default),
+                quotaTicketDetails,
+                (secondaryConsent ?? new ChangeTrackingList<SecondaryConsent>()).ToList(),
+                default,
+                default,
+                default,
+                default,
+                default), name, default);
         }
 
         /// <summary> Describes the properties of a Message Details resource. </summary>
