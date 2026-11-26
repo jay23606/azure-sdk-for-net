@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using Azure.Core;
 using Azure.ResourceManager.Compute.Recommender;
@@ -18,21 +19,12 @@ namespace Azure.ResourceManager.Compute.Recommender.Models
     public static partial class ArmComputeRecommenderModelFactory
     {
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="computeRecommenderDiagnosticSupportedResourceTypes"> Describes the supported resource types for placement scoring. </param>
+        /// <param name="name"></param>
         /// <returns> A new <see cref="Recommender.ComputeRecommenderDiagnosticData"/> instance for mocking. </returns>
-        public static ComputeRecommenderDiagnosticData ComputeRecommenderDiagnosticData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<string> computeRecommenderDiagnosticSupportedResourceTypes = default)
+        public static ComputeRecommenderDiagnosticData ComputeRecommenderDiagnosticData(IEnumerable<string> computeRecommenderDiagnosticSupportedResourceTypes = default, string name = default)
         {
-            return new ComputeRecommenderDiagnosticData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                computeRecommenderDiagnosticSupportedResourceTypes is null ? default : new ComputeRecommenderPlacementScoresProperties((computeRecommenderDiagnosticSupportedResourceTypes ?? new ChangeTrackingList<string>()).ToList(), default),
-                default);
+            return new ComputeRecommenderDiagnosticData(computeRecommenderDiagnosticSupportedResourceTypes is null ? default : new ComputeRecommenderPlacementScoresProperties((computeRecommenderDiagnosticSupportedResourceTypes ?? new ChangeTrackingList<string>()).ToList(), default), name, default);
         }
 
         /// <summary> SpotPlacementScores API Input. </summary>
@@ -79,21 +71,12 @@ namespace Azure.ResourceManager.Compute.Recommender.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="computeRecommenderDiagnosticSupportedResourceTypes"> Describes the supported resource types for placement scoring. </param>
+        /// <param name="name"></param>
         /// <returns> A new <see cref="Recommender.ComputePlacementScoresData"/> instance for mocking. </returns>
-        public static ComputePlacementScoresData ComputePlacementScoresData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<string> computeRecommenderDiagnosticSupportedResourceTypes = default)
+        public static ComputePlacementScoresData ComputePlacementScoresData(IEnumerable<string> computeRecommenderDiagnosticSupportedResourceTypes = default, string name = default)
         {
-            return new ComputePlacementScoresData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                computeRecommenderDiagnosticSupportedResourceTypes is null ? default : new ComputeRecommenderPlacementScoresProperties((computeRecommenderDiagnosticSupportedResourceTypes ?? new ChangeTrackingList<string>()).ToList(), default),
-                default);
+            return new ComputePlacementScoresData(computeRecommenderDiagnosticSupportedResourceTypes is null ? default : new ComputeRecommenderPlacementScoresProperties((computeRecommenderDiagnosticSupportedResourceTypes ?? new ChangeTrackingList<string>()).ToList(), default), name, default);
         }
 
         /// <summary> ComputePlacementScores API Input. </summary>
@@ -132,21 +115,12 @@ namespace Azure.ResourceManager.Compute.Recommender.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="skuMixPlacementSupportedResourceTypes"> Describes what resource types are supported by the mix placement scoring service. </param>
+        /// <param name="name"> The name of the SkuMixPlacementBase. </param>
         /// <returns> A new <see cref="Recommender.ComputeSkuMixPlacementData"/> instance for mocking. </returns>
-        public static ComputeSkuMixPlacementData ComputeSkuMixPlacementData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<string> skuMixPlacementSupportedResourceTypes = default)
+        public static ComputeSkuMixPlacementData ComputeSkuMixPlacementData(IEnumerable<string> skuMixPlacementSupportedResourceTypes = default, string name = default)
         {
-            return new ComputeSkuMixPlacementData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                skuMixPlacementSupportedResourceTypes is null ? default : new SkuMixPlacementProperties((skuMixPlacementSupportedResourceTypes ?? new ChangeTrackingList<string>()).ToList(), default),
-                default);
+            return new ComputeSkuMixPlacementData(skuMixPlacementSupportedResourceTypes is null ? default : new SkuMixPlacementProperties((skuMixPlacementSupportedResourceTypes ?? new ChangeTrackingList<string>()).ToList(), default), name, default);
         }
 
         /// <param name="zones"> Optional logical zones to consider (e.g. ["1","2","3"]). Omitted or empty implies regional deployment. </param>
@@ -284,6 +258,19 @@ namespace Azure.ResourceManager.Compute.Recommender.Models
                 limit,
                 reason,
                 default);
+        }
+
+        /// <summary> Contains metadata of the Spot Placement Scores resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="computeRecommenderDiagnosticSupportedResourceTypes"> Describes the supported resource types for placement scoring. </param>
+        /// <returns> A new <see cref="Recommender.ComputeRecommenderDiagnosticData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ComputeRecommenderDiagnosticData ComputeRecommenderDiagnosticData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IEnumerable<string> computeRecommenderDiagnosticSupportedResourceTypes)
+        {
+            return new ComputeRecommenderDiagnosticData(computeRecommenderDiagnosticSupportedResourceTypes is null ? default : new ComputeRecommenderPlacementScoresProperties((computeRecommenderDiagnosticSupportedResourceTypes ?? new ChangeTrackingList<string>()).ToList(), default), name, default);
         }
     }
 }

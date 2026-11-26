@@ -591,41 +591,21 @@ namespace Azure.ResourceManager.Confluent.Models
         }
 
         /// <summary> Proxy Resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="saasId"> Id of the Marketplace SaaS Resource. </param>
         /// <returns> A new <see cref="Models.SaaSResourceDetailsResult"/> instance for mocking. </returns>
-        public static SaaSResourceDetailsResult SaaSResourceDetailsResult(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string saasId = default)
+        public static SaaSResourceDetailsResult SaaSResourceDetailsResult(string saasId = default)
         {
-            return new SaaSResourceDetailsResult(
-                id,
-                name,
-                resourceType,
-                systemData,
-                saasId,
-                default);
+            return new SaaSResourceDetailsResult(saasId, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> Confluent environment id. </param>
         /// <param name="kind"> Type of environment. </param>
         /// <param name="metadata"> Metadata of the record. </param>
         /// <param name="streamGovernanceConfigPackage"> Stream governance configuration. </param>
         /// <returns> A new <see cref="Confluent.SCEnvironmentRecordData"/> instance for mocking. </returns>
-        public static SCEnvironmentRecordData SCEnvironmentRecordData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string kind = default, SCMetadataEntity metadata = default, ConfluentPackage? streamGovernanceConfigPackage = default)
+        public static SCEnvironmentRecordData SCEnvironmentRecordData(string name = default, string kind = default, SCMetadataEntity metadata = default, ConfluentPackage? streamGovernanceConfigPackage = default)
         {
-            return new SCEnvironmentRecordData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                kind,
-                streamGovernanceConfigPackage is null && metadata is null ? default : new EnvironmentProperties(streamGovernanceConfigPackage is null ? default : new StreamGovernanceConfig(streamGovernanceConfigPackage, default), metadata, default),
-                default);
+            return new SCEnvironmentRecordData(name, kind, streamGovernanceConfigPackage is null && metadata is null ? default : new EnvironmentProperties(streamGovernanceConfigPackage is null ? default : new StreamGovernanceConfig(streamGovernanceConfigPackage, default), metadata, default), default);
         }
 
         /// <param name="kind"> Kind of the cluster. </param>
@@ -669,25 +649,15 @@ namespace Azure.ResourceManager.Confluent.Models
             return new SchemaRegistryClusterEnvironmentRegionEntity(id, related, resourceName, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> Confluent kafka or schema registry cluster id. </param>
         /// <param name="kind"> Type of cluster. </param>
         /// <param name="metadata"> Metadata of the record. </param>
         /// <param name="spec"> Specification of the cluster. </param>
         /// <param name="status"> Specification of the cluster status. </param>
         /// <returns> A new <see cref="Confluent.SCClusterRecordData"/> instance for mocking. </returns>
-        public static SCClusterRecordData SCClusterRecordData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string kind = default, SCMetadataEntity metadata = default, SCClusterSpecEntity spec = default, ClusterStatusEntity status = default)
+        public static SCClusterRecordData SCClusterRecordData(string name = default, string kind = default, SCMetadataEntity metadata = default, SCClusterSpecEntity spec = default, ClusterStatusEntity status = default)
         {
-            return new SCClusterRecordData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                kind,
-                metadata is null && spec is null && status is null ? default : new ClusterProperties(metadata, spec, status, default),
-                default);
+            return new SCClusterRecordData(name, kind, metadata is null && spec is null && status is null ? default : new ClusterProperties(metadata, spec, status, default), default);
         }
 
         /// <param name="name"> The name of the cluster. </param>
@@ -753,23 +723,14 @@ namespace Azure.ResourceManager.Confluent.Models
             return new ConfluentApiKeyCreateContent(name, description, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="connectorBasicInfo"> Connector Info Base. </param>
         /// <param name="connectorServiceTypeInfo"> Connector Service type info base properties. </param>
         /// <param name="partnerConnectorInfo"> The connection information consumed by applications. </param>
+        /// <param name="name"> Confluent connector name. </param>
         /// <returns> A new <see cref="Confluent.ConfluentConnectorData"/> instance for mocking. </returns>
-        public static ConfluentConnectorData ConfluentConnectorData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ConnectorInfoBase connectorBasicInfo = default, ConnectorServiceTypeInfoBase connectorServiceTypeInfo = default, PartnerInfoBase partnerConnectorInfo = default)
+        public static ConfluentConnectorData ConfluentConnectorData(ConnectorInfoBase connectorBasicInfo = default, ConnectorServiceTypeInfoBase connectorServiceTypeInfo = default, PartnerInfoBase partnerConnectorInfo = default, string name = default)
         {
-            return new ConfluentConnectorData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                connectorBasicInfo is null && connectorServiceTypeInfo is null && partnerConnectorInfo is null ? default : new ConnectorResourceProperties(connectorBasicInfo, connectorServiceTypeInfo, partnerConnectorInfo, default),
-                default);
+            return new ConfluentConnectorData(connectorBasicInfo is null && connectorServiceTypeInfo is null && partnerConnectorInfo is null ? default : new ConnectorResourceProperties(connectorBasicInfo, connectorServiceTypeInfo, partnerConnectorInfo, default), name, default);
         }
 
         /// <summary> Connector Info Base properties. </summary>
@@ -1056,10 +1017,6 @@ namespace Azure.ResourceManager.Confluent.Models
                 timeInterval);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="kind"> Type of topic. </param>
         /// <param name="topicId"> Topic Id returned by Confluent. </param>
         /// <param name="metadata"> Metadata of the record. </param>
@@ -1069,26 +1026,21 @@ namespace Azure.ResourceManager.Confluent.Models
         /// <param name="partitionsRelated"> Relationship of the topic. </param>
         /// <param name="configsRelated"> Relationship of the topic. </param>
         /// <param name="partitionsReassignmentsRelated"> Relationship of the topic. </param>
+        /// <param name="name"> Confluent kafka or schema registry topic name. </param>
         /// <returns> A new <see cref="Confluent.TopicRecordData"/> instance for mocking. </returns>
-        public static TopicRecordData TopicRecordData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string kind = default, string topicId = default, TopicMetadataEntity metadata = default, IEnumerable<TopicsInputConfig> inputConfigs = default, string partitionsCount = default, string replicationFactor = default, string partitionsRelated = default, string configsRelated = default, string partitionsReassignmentsRelated = default)
+        public static TopicRecordData TopicRecordData(string kind = default, string topicId = default, TopicMetadataEntity metadata = default, IEnumerable<TopicsInputConfig> inputConfigs = default, string partitionsCount = default, string replicationFactor = default, string partitionsRelated = default, string configsRelated = default, string partitionsReassignmentsRelated = default, string name = default)
         {
-            return new TopicRecordData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                kind is null && topicId is null && metadata is null && partitionsRelated is null && configsRelated is null && inputConfigs is null && partitionsReassignmentsRelated is null && partitionsCount is null && replicationFactor is null ? default : new TopicProperties(
-                    kind,
-                    topicId,
-                    metadata,
-                    partitionsRelated is null ? default : new TopicsRelatedLink(partitionsRelated, default),
-                    configsRelated is null ? default : new TopicsRelatedLink(configsRelated, default),
-                    (inputConfigs ?? new ChangeTrackingList<TopicsInputConfig>()).ToList(),
-                    partitionsReassignmentsRelated is null ? default : new TopicsRelatedLink(partitionsReassignmentsRelated, default),
-                    partitionsCount,
-                    replicationFactor,
-                    default),
-                default);
+            return new TopicRecordData(kind is null && topicId is null && metadata is null && partitionsRelated is null && configsRelated is null && inputConfigs is null && partitionsReassignmentsRelated is null && partitionsCount is null && replicationFactor is null ? default : new TopicProperties(
+                kind,
+                topicId,
+                metadata,
+                partitionsRelated is null ? default : new TopicsRelatedLink(partitionsRelated, default),
+                configsRelated is null ? default : new TopicsRelatedLink(configsRelated, default),
+                (inputConfigs ?? new ChangeTrackingList<TopicsInputConfig>()).ToList(),
+                partitionsReassignmentsRelated is null ? default : new TopicsRelatedLink(partitionsReassignmentsRelated, default),
+                partitionsCount,
+                replicationFactor,
+                default), name, default);
         }
 
         /// <summary> Metadata of the data record. </summary>
@@ -1110,21 +1062,12 @@ namespace Azure.ResourceManager.Confluent.Models
         }
 
         /// <summary> Details of network gateway record. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Network Gateway Properties. </param>
+        /// <param name="name"> Confluent network gateway id. </param>
         /// <returns> A new <see cref="Confluent.ConfluentNetworkGatewayData"/> instance for mocking. </returns>
-        public static ConfluentNetworkGatewayData ConfluentNetworkGatewayData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ConfluentNetworkGatewayProperties properties = default)
+        public static ConfluentNetworkGatewayData ConfluentNetworkGatewayData(ConfluentNetworkGatewayProperties properties = default, string name = default)
         {
-            return new ConfluentNetworkGatewayData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ConfluentNetworkGatewayData(properties, name, default);
         }
 
         /// <summary> Network Gateway Properties. </summary>
@@ -1157,21 +1100,12 @@ namespace Azure.ResourceManager.Confluent.Models
         }
 
         /// <summary> Details of access point record. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Access Point Properties. </param>
+        /// <param name="name"> Confluent access point id. </param>
         /// <returns> A new <see cref="Confluent.ConfluentAccessPointData"/> instance for mocking. </returns>
-        public static ConfluentAccessPointData ConfluentAccessPointData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ConfluentAccessPointProperties properties = default)
+        public static ConfluentAccessPointData ConfluentAccessPointData(ConfluentAccessPointProperties properties = default, string name = default)
         {
-            return new ConfluentAccessPointData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ConfluentAccessPointData(properties, name, default);
         }
 
         /// <summary> Access Point Properties. </summary>
@@ -1208,10 +1142,6 @@ namespace Azure.ResourceManager.Confluent.Models
             return new VNetInjectionDetails(virtualNetworkResourceId, subnetResourceId, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="publisher"> Publisher identifier string. </param>
         /// <param name="product"> Product identifier string. </param>
         /// <param name="plan"> Plan identifier string. </param>
@@ -1221,24 +1151,18 @@ namespace Azure.ResourceManager.Confluent.Models
         /// <param name="signature"> Terms signature. </param>
         /// <param name="isAccepted"> If any version of the terms have been accepted, otherwise false. </param>
         /// <returns> A new <see cref="Models.ConfluentAgreement"/> instance for mocking. </returns>
-        public static ConfluentAgreement ConfluentAgreement(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string publisher = default, string product = default, string plan = default, string licenseTextLink = default, string privacyPolicyLink = default, DateTimeOffset? retrieveOn = default, string signature = default, bool? isAccepted = default)
+        public static ConfluentAgreement ConfluentAgreement(string publisher = default, string product = default, string plan = default, string licenseTextLink = default, string privacyPolicyLink = default, DateTimeOffset? retrieveOn = default, string signature = default, bool? isAccepted = default)
         {
-            return new ConfluentAgreement(
-                id,
-                name,
-                resourceType,
-                systemData,
-                publisher is null && product is null && plan is null && licenseTextLink is null && privacyPolicyLink is null && retrieveOn is null && signature is null && isAccepted is null ? default : new ConfluentAgreementProperties(
-                    publisher,
-                    product,
-                    plan,
-                    licenseTextLink,
-                    privacyPolicyLink,
-                    retrieveOn,
-                    signature,
-                    isAccepted,
-                    default),
-                default);
+            return new ConfluentAgreement(publisher is null && product is null && plan is null && licenseTextLink is null && privacyPolicyLink is null && retrieveOn is null && signature is null && isAccepted is null ? default : new ConfluentAgreementProperties(
+                publisher,
+                product,
+                plan,
+                licenseTextLink,
+                privacyPolicyLink,
+                retrieveOn,
+                signature,
+                isAccepted,
+                default), default);
         }
 
         /// <summary> Validation response from the provider. </summary>
@@ -1249,6 +1173,35 @@ namespace Azure.ResourceManager.Confluent.Models
             info ??= new ChangeTrackingDictionary<string, string>();
 
             return new ConfluentOrganizationValidationResult(info ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
+        /// <summary> Agreement Terms definition. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="publisher"> Publisher identifier string. </param>
+        /// <param name="product"> Product identifier string. </param>
+        /// <param name="plan"> Plan identifier string. </param>
+        /// <param name="licenseTextLink"> Link to HTML with Microsoft and Publisher terms. </param>
+        /// <param name="privacyPolicyLink"> Link to the privacy policy of the publisher. </param>
+        /// <param name="retrieveOn"> Date and time in UTC of when the terms were accepted. This is empty if Accepted is false. </param>
+        /// <param name="signature"> Terms signature. </param>
+        /// <param name="isAccepted"> If any version of the terms have been accepted, otherwise false. </param>
+        /// <returns> A new <see cref="Models.ConfluentAgreement"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ConfluentAgreement ConfluentAgreement(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string publisher, string product, string plan, string licenseTextLink, string privacyPolicyLink, DateTimeOffset? retrieveOn, string signature, bool? isAccepted)
+        {
+            return new ConfluentAgreement(publisher is null && product is null && plan is null && licenseTextLink is null && privacyPolicyLink is null && retrieveOn is null && signature is null && isAccepted is null ? default : new ConfluentAgreementProperties(
+                publisher,
+                product,
+                plan,
+                licenseTextLink,
+                privacyPolicyLink,
+                retrieveOn,
+                signature,
+                isAccepted,
+                default), default);
         }
 
         /// <summary> Spec of the cluster record. </summary>

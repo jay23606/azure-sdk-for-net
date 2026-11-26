@@ -304,21 +304,12 @@ namespace Azure.ResourceManager.AppContainers.Models
         }
 
         /// <summary> A virtual network connection associated with a SandboxGroup. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the VnetConnection. </param>
         /// <returns> A new <see cref="AppContainers.SandboxGroupVnetConnectionData"/> instance for mocking. </returns>
-        public static SandboxGroupVnetConnectionData SandboxGroupVnetConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SandboxGroupVnetConnectionProperties properties = default)
+        public static SandboxGroupVnetConnectionData SandboxGroupVnetConnectionData(SandboxGroupVnetConnectionProperties properties = default, string name = default)
         {
-            return new SandboxGroupVnetConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new SandboxGroupVnetConnectionData(properties, name, default);
         }
 
         /// <summary> VnetConnection resource specific properties. </summary>
@@ -330,10 +321,6 @@ namespace Azure.ResourceManager.AppContainers.Models
             return new SandboxGroupVnetConnectionProperties(provisioningState, subnetId, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="operationState"> Current provisioning State of the operation. </param>
         /// <param name="repoUri"> The repo url which will be integrated to ContainerApp. </param>
         /// <param name="branch"> The branch which will trigger the auto deployment. </param>
@@ -342,16 +329,11 @@ namespace Azure.ResourceManager.AppContainers.Models
         /// defaults if user did not provide them. The defaults are populated
         /// as they were at the creation time
         /// </param>
+        /// <param name="name"> Name of the Container App SourceControl. </param>
         /// <returns> A new <see cref="AppContainers.ContainerAppSourceControlData"/> instance for mocking. </returns>
-        public static ContainerAppSourceControlData ContainerAppSourceControlData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ContainerAppSourceControlOperationState? operationState = default, Uri repoUri = default, string branch = default, ContainerAppGitHubActionConfiguration gitHubActionConfiguration = default)
+        public static ContainerAppSourceControlData ContainerAppSourceControlData(ContainerAppSourceControlOperationState? operationState = default, Uri repoUri = default, string branch = default, ContainerAppGitHubActionConfiguration gitHubActionConfiguration = default, string name = default)
         {
-            return new ContainerAppSourceControlData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                operationState is null && repoUri is null && branch is null && gitHubActionConfiguration is null ? default : new SourceControlProperties(operationState, repoUri, branch, gitHubActionConfiguration, default),
-                default);
+            return new ContainerAppSourceControlData(operationState is null && repoUri is null && branch is null && gitHubActionConfiguration is null ? default : new SourceControlProperties(operationState, repoUri, branch, gitHubActionConfiguration, default), name, default);
         }
 
         /// <summary> Configuration properties that define the mutable settings of a Container App SourceControl. </summary>
@@ -1132,37 +1114,24 @@ namespace Azure.ResourceManager.AppContainers.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="invokeUrlTemplate"> Invoke URL for the function. </param>
         /// <param name="triggerType"> Trigger type of the function. </param>
         /// <param name="language"> Programming language of the function. </param>
         /// <param name="isDisabled"> Indicates whether the function is disabled. This property is deprecated; use `state` instead. </param>
         /// <param name="state"> The state of the function. </param>
+        /// <param name="name"> Name of the Function. </param>
         /// <returns> A new <see cref="AppContainers.ContainerAppsFunctionData"/> instance for mocking. </returns>
-        public static ContainerAppsFunctionData ContainerAppsFunctionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, Uri invokeUrlTemplate = default, string triggerType = default, string language = default, bool? isDisabled = default, ContainerAppsFunctionState? state = default)
+        public static ContainerAppsFunctionData ContainerAppsFunctionData(Uri invokeUrlTemplate = default, string triggerType = default, string language = default, bool? isDisabled = default, ContainerAppsFunctionState? state = default, string name = default)
         {
-            return new ContainerAppsFunctionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                invokeUrlTemplate is null && triggerType is null && language is null && isDisabled is null && state is null ? default : new ContainerAppsFunctionProperties(
-                    invokeUrlTemplate,
-                    triggerType,
-                    language,
-                    isDisabled,
-                    state,
-                    default),
-                default);
+            return new ContainerAppsFunctionData(invokeUrlTemplate is null && triggerType is null && language is null && isDisabled is null && state is null ? default : new ContainerAppsFunctionProperties(
+                invokeUrlTemplate,
+                triggerType,
+                language,
+                isDisabled,
+                state,
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="createdOn">
         /// Timestamp describing when the revision was created
         /// by controller
@@ -1181,45 +1150,31 @@ namespace Azure.ResourceManager.AppContainers.Models
         /// <param name="healthState"> Current health State of the revision. </param>
         /// <param name="provisioningState"> Current provisioning State of the revision. </param>
         /// <param name="runningState"> Current running state of the revision. </param>
+        /// <param name="name"> Name of the Container App Revision. </param>
         /// <returns> A new <see cref="AppContainers.ContainerAppRevisionData"/> instance for mocking. </returns>
-        public static ContainerAppRevisionData ContainerAppRevisionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DateTimeOffset? createdOn = default, DateTimeOffset? lastActiveOn = default, string fqdn = default, ContainerAppTemplate template = default, bool? isActive = default, int? replicas = default, int? trafficWeight = default, string provisioningError = default, ContainerAppRevisionHealthState? healthState = default, ContainerAppRevisionProvisioningState? provisioningState = default, RevisionRunningState? runningState = default)
+        public static ContainerAppRevisionData ContainerAppRevisionData(DateTimeOffset? createdOn = default, DateTimeOffset? lastActiveOn = default, string fqdn = default, ContainerAppTemplate template = default, bool? isActive = default, int? replicas = default, int? trafficWeight = default, string provisioningError = default, ContainerAppRevisionHealthState? healthState = default, ContainerAppRevisionProvisioningState? provisioningState = default, RevisionRunningState? runningState = default, string name = default)
         {
-            return new ContainerAppRevisionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                createdOn is null && lastActiveOn is null && fqdn is null && template is null && isActive is null && replicas is null && trafficWeight is null && provisioningError is null && healthState is null && provisioningState is null && runningState is null ? default : new RevisionProperties(
-                    createdOn,
-                    lastActiveOn,
-                    fqdn,
-                    template,
-                    isActive,
-                    replicas,
-                    trafficWeight,
-                    provisioningError,
-                    healthState,
-                    provisioningState,
-                    runningState,
-                    default),
-                default);
+            return new ContainerAppRevisionData(createdOn is null && lastActiveOn is null && fqdn is null && template is null && isActive is null && replicas is null && trafficWeight is null && provisioningError is null && healthState is null && provisioningState is null && runningState is null ? default : new RevisionProperties(
+                createdOn,
+                lastActiveOn,
+                fqdn,
+                template,
+                isActive,
+                replicas,
+                trafficWeight,
+                provisioningError,
+                healthState,
+                provisioningState,
+                runningState,
+                default), name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="labelHistoryRecords"> List of label history records. </param>
+        /// <param name="name"> Name of the Container App label. </param>
         /// <returns> A new <see cref="AppContainers.LabelHistoryData"/> instance for mocking. </returns>
-        public static LabelHistoryData LabelHistoryData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<ContainerAppLabelHistoryRecordItem> labelHistoryRecords = default)
+        public static LabelHistoryData LabelHistoryData(IEnumerable<ContainerAppLabelHistoryRecordItem> labelHistoryRecords = default, string name = default)
         {
-            return new LabelHistoryData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                labelHistoryRecords is null ? default : new LabelHistoryProperties((labelHistoryRecords ?? new ChangeTrackingList<ContainerAppLabelHistoryRecordItem>()).ToList(), default),
-                default);
+            return new LabelHistoryData(labelHistoryRecords is null ? default : new LabelHistoryProperties((labelHistoryRecords ?? new ChangeTrackingList<ContainerAppLabelHistoryRecordItem>()).ToList(), default), name, default);
         }
 
         /// <summary> Container App Label History Item resource specific properties. </summary>
@@ -1233,31 +1188,22 @@ namespace Azure.ResourceManager.AppContainers.Models
             return new ContainerAppLabelHistoryRecordItem(revision, startedOn, stoppedOn, status, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="createdOn"> Timestamp describing when the pod was created by controller. </param>
         /// <param name="runningState"> Current running state of the replica. </param>
         /// <param name="runningStateDetails"> The details of replica current running state. </param>
         /// <param name="containers"> The containers collection under a replica. </param>
         /// <param name="initContainers"> The init containers collection under a replica. </param>
+        /// <param name="name"> Name of the Container App Revision Replica. </param>
         /// <returns> A new <see cref="AppContainers.ContainerAppReplicaData"/> instance for mocking. </returns>
-        public static ContainerAppReplicaData ContainerAppReplicaData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DateTimeOffset? createdOn = default, ContainerAppReplicaRunningState? runningState = default, string runningStateDetails = default, IEnumerable<ContainerAppReplicaContainer> containers = default, IEnumerable<ContainerAppReplicaContainer> initContainers = default)
+        public static ContainerAppReplicaData ContainerAppReplicaData(DateTimeOffset? createdOn = default, ContainerAppReplicaRunningState? runningState = default, string runningStateDetails = default, IEnumerable<ContainerAppReplicaContainer> containers = default, IEnumerable<ContainerAppReplicaContainer> initContainers = default, string name = default)
         {
-            return new ContainerAppReplicaData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                createdOn is null && runningState is null && runningStateDetails is null && containers is null && initContainers is null ? default : new ReplicaProperties(
-                    createdOn,
-                    runningState,
-                    runningStateDetails,
-                    (containers ?? new ChangeTrackingList<ContainerAppReplicaContainer>()).ToList(),
-                    (initContainers ?? new ChangeTrackingList<ContainerAppReplicaContainer>()).ToList(),
-                    default),
-                default);
+            return new ContainerAppReplicaData(createdOn is null && runningState is null && runningStateDetails is null && containers is null && initContainers is null ? default : new ReplicaProperties(
+                createdOn,
+                runningState,
+                runningStateDetails,
+                (containers ?? new ChangeTrackingList<ContainerAppReplicaContainer>()).ToList(),
+                (initContainers ?? new ChangeTrackingList<ContainerAppReplicaContainer>()).ToList(),
+                default), name, default);
         }
 
         /// <summary> Container object under Container App Revision Replica. </summary>
@@ -1288,24 +1234,15 @@ namespace Azure.ResourceManager.AppContainers.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="componentType"> Type of the .NET Component. </param>
         /// <param name="provisioningState"> Provisioning state of the .NET Component. </param>
         /// <param name="configurations"> List of .NET Components configuration properties. </param>
         /// <param name="serviceBinds"> List of .NET Components that are bound to the .NET component. </param>
+        /// <param name="name"> Name of the .NET Component. </param>
         /// <returns> A new <see cref="AppContainers.DotNetComponentData"/> instance for mocking. </returns>
-        public static DotNetComponentData DotNetComponentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DotNetComponentType? componentType = default, DotNetComponentProvisioningState? provisioningState = default, IEnumerable<DotNetComponentConfigurationProperty> configurations = default, IEnumerable<DotNetComponentServiceBind> serviceBinds = default)
+        public static DotNetComponentData DotNetComponentData(DotNetComponentType? componentType = default, DotNetComponentProvisioningState? provisioningState = default, IEnumerable<DotNetComponentConfigurationProperty> configurations = default, IEnumerable<DotNetComponentServiceBind> serviceBinds = default, string name = default)
         {
-            return new DotNetComponentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                componentType is null && provisioningState is null && configurations is null && serviceBinds is null ? default : new DotNetComponentProperties(componentType, provisioningState, (configurations ?? new ChangeTrackingList<DotNetComponentConfigurationProperty>()).ToList(), (serviceBinds ?? new ChangeTrackingList<DotNetComponentServiceBind>()).ToList(), default),
-                default);
+            return new DotNetComponentData(componentType is null && provisioningState is null && configurations is null && serviceBinds is null ? default : new DotNetComponentProperties(componentType, provisioningState, (configurations ?? new ChangeTrackingList<DotNetComponentConfigurationProperty>()).ToList(), (serviceBinds ?? new ChangeTrackingList<DotNetComponentServiceBind>()).ToList(), default), name, default);
         }
 
         /// <summary> Configuration properties for a .NET Component. </summary>
@@ -1327,21 +1264,12 @@ namespace Azure.ResourceManager.AppContainers.Models
         }
 
         /// <summary> Java Component. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Java Component resource specific properties. </param>
+        /// <param name="name"> Name of the Java Component. </param>
         /// <returns> A new <see cref="AppContainers.JavaComponentData"/> instance for mocking. </returns>
-        public static JavaComponentData JavaComponentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, JavaComponentProperties properties = default)
+        public static JavaComponentData JavaComponentData(JavaComponentProperties properties = default, string name = default)
         {
-            return new JavaComponentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new JavaComponentData(properties, name, default);
         }
 
         /// <summary>
@@ -1458,34 +1386,21 @@ namespace Azure.ResourceManager.AppContainers.Models
         }
 
         /// <summary> A logic app extension resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> Name of the Logic App, the extension resource. </param>
         /// <returns> A new <see cref="AppContainers.LogicAppData"/> instance for mocking. </returns>
-        public static LogicAppData LogicAppData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default)
+        public static LogicAppData LogicAppData(string name = default)
         {
-            return new LogicAppData(id, name, resourceType, systemData, default);
+            return new LogicAppData(name, default);
         }
 
         /// <summary> Schema for the workflow object. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Additional workflow properties. </param>
+        /// <param name="name"> Workflow name. </param>
         /// <param name="kind"> Gets the logic app hybrid workflow kind. </param>
         /// <returns> A new <see cref="AppContainers.LogicAppWorkflowEnvelopeData"/> instance for mocking. </returns>
-        public static LogicAppWorkflowEnvelopeData LogicAppWorkflowEnvelopeData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, LogicAppWorkflowEnvelopeProperties properties = default, LogicAppWorkflowKind? kind = default)
+        public static LogicAppWorkflowEnvelopeData LogicAppWorkflowEnvelopeData(LogicAppWorkflowEnvelopeProperties properties = default, string name = default, LogicAppWorkflowKind? kind = default)
         {
-            return new LogicAppWorkflowEnvelopeData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                kind,
-                default);
+            return new LogicAppWorkflowEnvelopeData(properties, name, kind, default);
         }
 
         /// <summary> Additional workflow properties. </summary>
@@ -1535,33 +1450,24 @@ namespace Azure.ResourceManager.AppContainers.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="platform"> The configuration settings of the platform of ContainerApp Service Authentication/Authorization. </param>
         /// <param name="globalValidation"> The configuration settings that determines the validation flow of users using  Service Authentication/Authorization. </param>
         /// <param name="identityProviders"> The configuration settings of each of the identity providers used to configure ContainerApp Service Authentication/Authorization. </param>
         /// <param name="login"> The configuration settings of the login flow of users using ContainerApp Service Authentication/Authorization. </param>
         /// <param name="httpSettings"> The configuration settings of the HTTP requests for authentication and authorization requests made against ContainerApp Service Authentication/Authorization. </param>
         /// <param name="encryptionSettings"> The configuration settings of the secrets references of encryption key and signing key for ContainerApp Service Authentication/Authorization. </param>
+        /// <param name="name"> Name of the Container App AuthConfig. </param>
         /// <returns> A new <see cref="AppContainers.ContainerAppAuthConfigData"/> instance for mocking. </returns>
-        public static ContainerAppAuthConfigData ContainerAppAuthConfigData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ContainerAppAuthPlatform platform = default, ContainerAppGlobalValidation globalValidation = default, ContainerAppIdentityProvidersConfiguration identityProviders = default, ContainerAppLogin login = default, ContainerAppHttpSettings httpSettings = default, EncryptionSettings encryptionSettings = default)
+        public static ContainerAppAuthConfigData ContainerAppAuthConfigData(ContainerAppAuthPlatform platform = default, ContainerAppGlobalValidation globalValidation = default, ContainerAppIdentityProvidersConfiguration identityProviders = default, ContainerAppLogin login = default, ContainerAppHttpSettings httpSettings = default, EncryptionSettings encryptionSettings = default, string name = default)
         {
-            return new ContainerAppAuthConfigData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                platform is null && globalValidation is null && identityProviders is null && login is null && httpSettings is null && encryptionSettings is null ? default : new AuthConfigProperties(
-                    platform,
-                    globalValidation,
-                    identityProviders,
-                    login,
-                    httpSettings,
-                    encryptionSettings,
-                    default),
-                default);
+            return new ContainerAppAuthConfigData(platform is null && globalValidation is null && identityProviders is null && login is null && httpSettings is null && encryptionSettings is null ? default : new AuthConfigProperties(
+                platform,
+                globalValidation,
+                identityProviders,
+                login,
+                httpSettings,
+                encryptionSettings,
+                default), name, default);
         }
 
         /// <summary> The configuration settings of the platform of ContainerApp Service Authentication/Authorization. </summary>
@@ -2372,24 +2278,15 @@ namespace Azure.ResourceManager.AppContainers.Models
             return new ManagedEnvironmentIngressConfiguration(workloadProfileName, terminationGracePeriodSeconds, headerCountLimit, requestIdleTimeout, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="groupIds"> The group ids for the private endpoint resource. </param>
         /// <param name="connectionState"> A collection of information about the state of the connection between service consumer and provider. </param>
         /// <param name="provisioningState"> The provisioning state of the private endpoint connection resource. </param>
         /// <param name="privateEndpointId"> The ARM identifier for Private Endpoint. </param>
+        /// <param name="name"> The name of the private endpoint connection associated with the Azure resource. </param>
         /// <returns> A new <see cref="AppContainers.ContainerAppPrivateEndpointConnectionData"/> instance for mocking. </returns>
-        public static ContainerAppPrivateEndpointConnectionData ContainerAppPrivateEndpointConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<string> groupIds = default, ContainerAppPrivateLinkServiceConnectionState connectionState = default, ContainerAppPrivateEndpointConnectionProvisioningState? provisioningState = default, ResourceIdentifier privateEndpointId = default)
+        public static ContainerAppPrivateEndpointConnectionData ContainerAppPrivateEndpointConnectionData(IEnumerable<string> groupIds = default, ContainerAppPrivateLinkServiceConnectionState connectionState = default, ContainerAppPrivateEndpointConnectionProvisioningState? provisioningState = default, ResourceIdentifier privateEndpointId = default, string name = default)
         {
-            return new ContainerAppPrivateEndpointConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                groupIds is null && privateEndpointId is null && connectionState is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties((groupIds ?? new ChangeTrackingList<string>()).ToList(), privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), connectionState, provisioningState, default),
-                default);
+            return new ContainerAppPrivateEndpointConnectionData(groupIds is null && privateEndpointId is null && connectionState is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties((groupIds ?? new ChangeTrackingList<string>()).ToList(), privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), connectionState, provisioningState, default), name, default);
         }
 
         /// <summary> A collection of information about the state of the connection between service consumer and provider. </summary>
@@ -2427,21 +2324,11 @@ namespace Azure.ResourceManager.AppContainers.Models
         }
 
         /// <summary> Collection of all the workload Profile States for a Managed Environment.. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Workload Profile resource specific properties. </param>
         /// <returns> A new <see cref="Models.ContainerAppWorkloadProfileState"/> instance for mocking. </returns>
-        public static ContainerAppWorkloadProfileState ContainerAppWorkloadProfileState(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ContainerAppWorkloadProfileStateProperties properties = default)
+        public static ContainerAppWorkloadProfileState ContainerAppWorkloadProfileState(ContainerAppWorkloadProfileStateProperties properties = default)
         {
-            return new ContainerAppWorkloadProfileState(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ContainerAppWorkloadProfileState(properties, default);
         }
 
         /// <summary> Workload Profile resource specific properties. </summary>
@@ -2491,10 +2378,6 @@ namespace Azure.ResourceManager.AppContainers.Models
             return new ContainerAppManagedEnvironmentMigrationEligibilityFailureReason(code, message, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="componentType"> Component type. </param>
         /// <param name="version"> Component version. </param>
         /// <param name="ignoreErrors"> Boolean describing if the component errors are ignores. </param>
@@ -2505,27 +2388,22 @@ namespace Azure.ResourceManager.AppContainers.Models
         /// <param name="scopes"> Names of container apps that can use this Dapr component. </param>
         /// <param name="provisioningState"> Provisioning state of the Connected Environment Dapr Component. </param>
         /// <param name="deploymentErrors"> Any errors that occurred during deployment or deployment validation. </param>
+        /// <param name="name"> Name of the Dapr Component. </param>
         /// <returns> A new <see cref="AppContainers.ContainerAppDaprComponentData"/> instance for mocking. </returns>
-        public static ContainerAppDaprComponentData ContainerAppDaprComponentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string componentType = default, string version = default, bool? ignoreErrors = default, string initTimeout = default, IEnumerable<ContainerAppWritableSecret> secrets = default, string secretStoreComponent = default, IEnumerable<ContainerAppDaprMetadata> metadata = default, IEnumerable<string> scopes = default, DaprComponentProvisioningState? provisioningState = default, string deploymentErrors = default)
+        public static ContainerAppDaprComponentData ContainerAppDaprComponentData(string componentType = default, string version = default, bool? ignoreErrors = default, string initTimeout = default, IEnumerable<ContainerAppWritableSecret> secrets = default, string secretStoreComponent = default, IEnumerable<ContainerAppDaprMetadata> metadata = default, IEnumerable<string> scopes = default, DaprComponentProvisioningState? provisioningState = default, string deploymentErrors = default, string name = default)
         {
-            return new ContainerAppDaprComponentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                componentType is null && version is null && ignoreErrors is null && initTimeout is null && secrets is null && secretStoreComponent is null && metadata is null && scopes is null && provisioningState is null && deploymentErrors is null ? default : new DaprComponentProperties(
-                    componentType,
-                    version,
-                    ignoreErrors,
-                    initTimeout,
-                    (secrets ?? new ChangeTrackingList<ContainerAppWritableSecret>()).ToList(),
-                    secretStoreComponent,
-                    (metadata ?? new ChangeTrackingList<ContainerAppDaprMetadata>()).ToList(),
-                    (scopes ?? new ChangeTrackingList<string>()).ToList(),
-                    provisioningState,
-                    deploymentErrors,
-                    default),
-                default);
+            return new ContainerAppDaprComponentData(componentType is null && version is null && ignoreErrors is null && initTimeout is null && secrets is null && secretStoreComponent is null && metadata is null && scopes is null && provisioningState is null && deploymentErrors is null ? default : new DaprComponentProperties(
+                componentType,
+                version,
+                ignoreErrors,
+                initTimeout,
+                (secrets ?? new ChangeTrackingList<ContainerAppWritableSecret>()).ToList(),
+                secretStoreComponent,
+                (metadata ?? new ChangeTrackingList<ContainerAppDaprMetadata>()).ToList(),
+                (scopes ?? new ChangeTrackingList<string>()).ToList(),
+                provisioningState,
+                deploymentErrors,
+                default), name, default);
         }
 
         /// <summary> Dapr component metadata. </summary>
@@ -2548,21 +2426,12 @@ namespace Azure.ResourceManager.AppContainers.Models
         }
 
         /// <summary> Storage resource for connectedEnvironment. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Storage properties. </param>
+        /// <param name="name"> Name of the storage. </param>
         /// <returns> A new <see cref="AppContainers.ContainerAppConnectedEnvironmentStorageData"/> instance for mocking. </returns>
-        public static ContainerAppConnectedEnvironmentStorageData ContainerAppConnectedEnvironmentStorageData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ConnectedEnvironmentStorageProperties properties = default)
+        public static ContainerAppConnectedEnvironmentStorageData ContainerAppConnectedEnvironmentStorageData(ConnectedEnvironmentStorageProperties properties = default, string name = default)
         {
-            return new ContainerAppConnectedEnvironmentStorageData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ContainerAppConnectedEnvironmentStorageData(properties, name, default);
         }
 
         /// <summary> Storage properties. </summary>
@@ -2654,41 +2523,22 @@ namespace Azure.ResourceManager.AppContainers.Models
             return new ContainerAppManagedCertificatePatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="groupId"> The private link resource group id. </param>
         /// <param name="requiredMembers"> The private link resource required member names. </param>
         /// <param name="requiredZoneNames"> The private link resource private link DNS zone name. </param>
         /// <returns> A new <see cref="Models.ContainerAppPrivateLink"/> instance for mocking. </returns>
-        public static ContainerAppPrivateLink ContainerAppPrivateLink(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string groupId = default, IEnumerable<string> requiredMembers = default, IEnumerable<string> requiredZoneNames = default)
+        public static ContainerAppPrivateLink ContainerAppPrivateLink(string groupId = default, IEnumerable<string> requiredMembers = default, IEnumerable<string> requiredZoneNames = default)
         {
-            return new ContainerAppPrivateLink(
-                id,
-                name,
-                resourceType,
-                systemData,
-                groupId is null && requiredMembers is null && requiredZoneNames is null ? default : new AppContainersPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default),
-                default);
+            return new ContainerAppPrivateLink(groupId is null && requiredMembers is null && requiredZoneNames is null ? default : new AppContainersPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="inboundPolicy"> The optional inbound component resiliency policy configuration. </param>
         /// <param name="outboundPolicy"> The optional outbound component resiliency policy configuration. </param>
+        /// <param name="name"> Name of the Dapr Component Resiliency Policy. </param>
         /// <returns> A new <see cref="AppContainers.DaprComponentResiliencyPolicyData"/> instance for mocking. </returns>
-        public static DaprComponentResiliencyPolicyData DaprComponentResiliencyPolicyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DaprComponentResiliencyPolicyConfiguration inboundPolicy = default, DaprComponentResiliencyPolicyConfiguration outboundPolicy = default)
+        public static DaprComponentResiliencyPolicyData DaprComponentResiliencyPolicyData(DaprComponentResiliencyPolicyConfiguration inboundPolicy = default, DaprComponentResiliencyPolicyConfiguration outboundPolicy = default, string name = default)
         {
-            return new DaprComponentResiliencyPolicyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                inboundPolicy is null && outboundPolicy is null ? default : new DaprComponentResiliencyPolicyProperties(inboundPolicy, outboundPolicy, default),
-                default);
+            return new DaprComponentResiliencyPolicyData(inboundPolicy is null && outboundPolicy is null ? default : new DaprComponentResiliencyPolicyProperties(inboundPolicy, outboundPolicy, default), name, default);
         }
 
         /// <param name="httpRetryPolicy"> The optional HTTP retry policy configuration. </param>
@@ -2728,21 +2578,12 @@ namespace Azure.ResourceManager.AppContainers.Models
             return new DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration(consecutiveErrors, timeoutInSeconds, intervalInSeconds, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="scheduledEntries"> List of maintenance schedules for a managed environment. </param>
+        /// <param name="name"> The name of the maintenance configuration. </param>
         /// <returns> A new <see cref="AppContainers.ContainerAppMaintenanceConfigurationData"/> instance for mocking. </returns>
-        public static ContainerAppMaintenanceConfigurationData ContainerAppMaintenanceConfigurationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<ManagedEnvironmentScheduledEntry> scheduledEntries = default)
+        public static ContainerAppMaintenanceConfigurationData ContainerAppMaintenanceConfigurationData(IEnumerable<ManagedEnvironmentScheduledEntry> scheduledEntries = default, string name = default)
         {
-            return new ContainerAppMaintenanceConfigurationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                scheduledEntries is null ? default : new ContainerAppMaintenanceScheduledEntries((scheduledEntries ?? new ChangeTrackingList<ManagedEnvironmentScheduledEntry>()).ToList(), default),
-                default);
+            return new ContainerAppMaintenanceConfigurationData(scheduledEntries is null ? default : new ContainerAppMaintenanceScheduledEntries((scheduledEntries ?? new ChangeTrackingList<ManagedEnvironmentScheduledEntry>()).ToList(), default), name, default);
         }
 
         /// <summary> Maintenance schedule entry for a managed environment. </summary>
@@ -2756,21 +2597,12 @@ namespace Azure.ResourceManager.AppContainers.Models
         }
 
         /// <summary> Storage resource for managedEnvironment. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Storage properties. </param>
+        /// <param name="name"> Name of the storage. </param>
         /// <returns> A new <see cref="AppContainers.ContainerAppManagedEnvironmentStorageData"/> instance for mocking. </returns>
-        public static ContainerAppManagedEnvironmentStorageData ContainerAppManagedEnvironmentStorageData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ManagedEnvironmentStorageProperties properties = default)
+        public static ContainerAppManagedEnvironmentStorageData ContainerAppManagedEnvironmentStorageData(ManagedEnvironmentStorageProperties properties = default, string name = default)
         {
-            return new ContainerAppManagedEnvironmentStorageData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ContainerAppManagedEnvironmentStorageData(properties, name, default);
         }
 
         /// <summary> Storage properties. </summary>
@@ -3030,10 +2862,6 @@ namespace Azure.ResourceManager.AppContainers.Models
             return new ContainerAppJobExecutions((value ?? new ChangeTrackingList<ContainerAppJobExecutionData>()).ToList(), nextLink, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="status"> Current running State of the job. </param>
         /// <param name="startOn"> Job execution start time. </param>
         /// <param name="endOn"> Job execution end time. </param>
@@ -3041,24 +2869,19 @@ namespace Azure.ResourceManager.AppContainers.Models
         /// <param name="reason"> Reason for the current condition of job execution. </param>
         /// <param name="message"> Human readable message indicating details about the current condition of the job execution. </param>
         /// <param name="detailedStatusReplicas"> Replicas in the execution. </param>
+        /// <param name="name"> Job execution name. </param>
         /// <returns> A new <see cref="AppContainers.ContainerAppJobExecutionData"/> instance for mocking. </returns>
-        public static ContainerAppJobExecutionData ContainerAppJobExecutionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, JobExecutionRunningState? status = default, DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, ContainerAppJobExecutionTemplate template = default, string reason = default, string message = default, IEnumerable<ContainerAppJobExecutionReplicaStatus> detailedStatusReplicas = default)
+        public static ContainerAppJobExecutionData ContainerAppJobExecutionData(JobExecutionRunningState? status = default, DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, ContainerAppJobExecutionTemplate template = default, string reason = default, string message = default, IEnumerable<ContainerAppJobExecutionReplicaStatus> detailedStatusReplicas = default, string name = default)
         {
-            return new ContainerAppJobExecutionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                status is null && startOn is null && endOn is null && template is null && detailedStatusReplicas is null && reason is null && message is null ? default : new JobExecutionProperties(
-                    status,
-                    startOn,
-                    endOn,
-                    template,
-                    detailedStatusReplicas is null ? default : new ExecutionStatus((detailedStatusReplicas ?? new ChangeTrackingList<ContainerAppJobExecutionReplicaStatus>()).ToList(), default),
-                    reason,
-                    message,
-                    default),
-                default);
+            return new ContainerAppJobExecutionData(status is null && startOn is null && endOn is null && template is null && detailedStatusReplicas is null && reason is null && message is null ? default : new JobExecutionProperties(
+                status,
+                startOn,
+                endOn,
+                template,
+                detailedStatusReplicas is null ? default : new ExecutionStatus((detailedStatusReplicas ?? new ChangeTrackingList<ContainerAppJobExecutionReplicaStatus>()).ToList(), default),
+                reason,
+                message,
+                default), name, default);
         }
 
         /// <summary> Container Apps Job execution replica status. </summary>
@@ -3084,21 +2907,12 @@ namespace Azure.ResourceManager.AppContainers.Models
         }
 
         /// <summary> Diagnostics data for a resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the Diagnostics. </param>
         /// <returns> A new <see cref="AppContainers.ContainerAppDiagnosticData"/> instance for mocking. </returns>
-        public static ContainerAppDiagnosticData ContainerAppDiagnosticData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ContainerAppDiagnosticsProperties properties = default)
+        public static ContainerAppDiagnosticData ContainerAppDiagnosticData(ContainerAppDiagnosticsProperties properties = default, string name = default)
         {
-            return new ContainerAppDiagnosticData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ContainerAppDiagnosticData(properties, name, default);
         }
 
         /// <summary> Diagnostics resource specific properties. </summary>
@@ -3115,10 +2929,6 @@ namespace Azure.ResourceManager.AppContainers.Models
         }
 
         /// <summary> C# compatibility replacement for diagnostics metadata. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="description"> Details of the diagnostics info. </param>
         /// <param name="author"> Authors' names of the detector. </param>
         /// <param name="category"> Category of the detector. </param>
@@ -3126,16 +2936,12 @@ namespace Azure.ResourceManager.AppContainers.Models
         /// <param name="analysisTypes"> List of analysis types. </param>
         /// <param name="score"> Authors' names of the detector. </param>
         /// <returns> A new <see cref="Models.ContainerAppDiagnosticsMetadata"/> instance for mocking. </returns>
-        public static ContainerAppDiagnosticsMetadata ContainerAppDiagnosticsMetadata(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default, string author = default, string category = default, IEnumerable<ContainerAppDiagnosticSupportTopic> supportTopicList = default, IEnumerable<string> analysisTypes = default, float? score = default)
+        public static ContainerAppDiagnosticsMetadata ContainerAppDiagnosticsMetadata(string description = default, string author = default, string category = default, IEnumerable<ContainerAppDiagnosticSupportTopic> supportTopicList = default, IEnumerable<string> analysisTypes = default, float? score = default)
         {
             supportTopicList ??= new ChangeTrackingList<ContainerAppDiagnosticSupportTopic>();
             analysisTypes ??= new ChangeTrackingList<string>();
 
             return new ContainerAppDiagnosticsMetadata(
-                id,
-                name,
-                resourceType,
-                systemData,
                 description,
                 author,
                 category,
@@ -3227,21 +3033,12 @@ namespace Azure.ResourceManager.AppContainers.Models
         }
 
         /// <summary> A set of host names and http request routing rules for a Container App Environment. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Http Route Config properties. </param>
+        /// <param name="name"> Name of the Http Route Config Resource. </param>
         /// <returns> A new <see cref="AppContainers.ContainerAppHttpRouteConfigData"/> instance for mocking. </returns>
-        public static ContainerAppHttpRouteConfigData ContainerAppHttpRouteConfigData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ContainerAppHttpRouteConfigProperties properties = default)
+        public static ContainerAppHttpRouteConfigData ContainerAppHttpRouteConfigData(ContainerAppHttpRouteConfigProperties properties = default, string name = default)
         {
-            return new ContainerAppHttpRouteConfigData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ContainerAppHttpRouteConfigData(properties, name, default);
         }
 
         /// <summary> Http Route Config properties. </summary>
@@ -3318,23 +3115,12 @@ namespace Azure.ResourceManager.AppContainers.Models
         }
 
         /// <summary> A workload profile with specific hardware configure to run container apps. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="location"> Region of the workload profile. </param>
         /// <param name="properties"> Revision resource specific properties. </param>
         /// <returns> A new <see cref="Models.ContainerAppAvailableWorkloadProfile"/> instance for mocking. </returns>
-        public static ContainerAppAvailableWorkloadProfile ContainerAppAvailableWorkloadProfile(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AzureLocation? location = default, ContainerAppAvailableWorkloadProfileProperties properties = default)
+        public static ContainerAppAvailableWorkloadProfile ContainerAppAvailableWorkloadProfile(AzureLocation? location = default, ContainerAppAvailableWorkloadProfileProperties properties = default)
         {
-            return new ContainerAppAvailableWorkloadProfile(
-                id,
-                name,
-                resourceType,
-                systemData,
-                location,
-                properties,
-                default);
+            return new ContainerAppAvailableWorkloadProfile(location, properties, default);
         }
 
         /// <summary> Revision resource specific properties. </summary>
@@ -3358,23 +3144,12 @@ namespace Azure.ResourceManager.AppContainers.Models
         }
 
         /// <summary> An environment mode available to the subscription. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="location"> The Azure region in which the environment mode is available. </param>
         /// <param name="properties"> The environment mode details. </param>
         /// <returns> A new <see cref="Models.ContainerAppAvailableEnvironmentMode"/> instance for mocking. </returns>
-        public static ContainerAppAvailableEnvironmentMode ContainerAppAvailableEnvironmentMode(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AzureLocation? location = default, ContainerAppAvailableEnvironmentModeProperties properties = default)
+        public static ContainerAppAvailableEnvironmentMode ContainerAppAvailableEnvironmentMode(AzureLocation? location = default, ContainerAppAvailableEnvironmentModeProperties properties = default)
         {
-            return new ContainerAppAvailableEnvironmentMode(
-                id,
-                name,
-                resourceType,
-                systemData,
-                location,
-                properties,
-                default);
+            return new ContainerAppAvailableEnvironmentMode(location, properties, default);
         }
 
         /// <summary> Details that describe an available environment mode. </summary>
@@ -3387,23 +3162,12 @@ namespace Azure.ResourceManager.AppContainers.Models
         }
 
         /// <summary> Billing meter. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="location"> Region for the billing meter. </param>
         /// <param name="properties"> Revision resource specific properties. </param>
         /// <returns> A new <see cref="Models.ContainerAppBillingMeter"/> instance for mocking. </returns>
-        public static ContainerAppBillingMeter ContainerAppBillingMeter(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AzureLocation? location = default, ContainerAppBillingMeterProperties properties = default)
+        public static ContainerAppBillingMeter ContainerAppBillingMeter(AzureLocation? location = default, ContainerAppBillingMeterProperties properties = default)
         {
-            return new ContainerAppBillingMeter(
-                id,
-                name,
-                resourceType,
-                systemData,
-                location,
-                properties,
-                default);
+            return new ContainerAppBillingMeter(location, properties, default);
         }
 
         /// <summary> Revision resource specific properties. </summary>
@@ -3436,42 +3200,494 @@ namespace Azure.ResourceManager.AppContainers.Models
             return new ContainerAppUsageName(value, localizedValue, default);
         }
 
+        /// <summary> A virtual network connection associated with a SandboxGroup. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the VnetConnection. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="AppContainers.SandboxGroupVnetConnectionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SandboxGroupVnetConnectionData SandboxGroupVnetConnectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SandboxGroupVnetConnectionProperties properties)
+        {
+            return new SandboxGroupVnetConnectionData(properties, name, default);
+        }
+
+        /// <summary> Container App SourceControl. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the Container App SourceControl. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="operationState"> Current provisioning State of the operation. </param>
+        /// <param name="repoUri"> The repo url which will be integrated to ContainerApp. </param>
+        /// <param name="branch"> The branch which will trigger the auto deployment. </param>
+        /// <param name="gitHubActionConfiguration">
+        /// Container App Revision Template with all possible settings and the
+        /// defaults if user did not provide them. The defaults are populated
+        /// as they were at the creation time
+        /// </param>
+        /// <returns> A new <see cref="AppContainers.ContainerAppSourceControlData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ContainerAppSourceControlData ContainerAppSourceControlData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ContainerAppSourceControlOperationState? operationState, Uri repoUri, string branch, ContainerAppGitHubActionConfiguration gitHubActionConfiguration)
+        {
+            return new ContainerAppSourceControlData(operationState is null && repoUri is null && branch is null && gitHubActionConfiguration is null ? default : new SourceControlProperties(operationState, repoUri, branch, gitHubActionConfiguration, default), name, default);
+        }
+
+        /// <summary> Container App Function. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the Function. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="invokeUrlTemplate"> Invoke URL for the function. </param>
+        /// <param name="triggerType"> Trigger type of the function. </param>
+        /// <param name="language"> Programming language of the function. </param>
+        /// <param name="isDisabled"> Indicates whether the function is disabled. This property is deprecated; use `state` instead. </param>
+        /// <param name="state"> The state of the function. </param>
+        /// <returns> A new <see cref="AppContainers.ContainerAppsFunctionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ContainerAppsFunctionData ContainerAppsFunctionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, Uri invokeUrlTemplate, string triggerType, string language, bool? isDisabled, ContainerAppsFunctionState? state)
+        {
+            return new ContainerAppsFunctionData(invokeUrlTemplate is null && triggerType is null && language is null && isDisabled is null && state is null ? default : new ContainerAppsFunctionProperties(
+                invokeUrlTemplate,
+                triggerType,
+                language,
+                isDisabled,
+                state,
+                default), name, default);
+        }
+
+        /// <summary> Container App Revision. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the Container App Revision. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="createdOn">
+        /// Timestamp describing when the revision was created
+        /// by controller
+        /// </param>
+        /// <param name="lastActiveOn"> Timestamp describing when the revision was last active. Only meaningful when revision is inactive. </param>
+        /// <param name="fqdn"> Fully qualified domain name of the revision. </param>
+        /// <param name="template">
+        /// Container App Revision Template with all possible settings and the
+        /// defaults if user did not provide them. The defaults are populated
+        /// as they were at the creation time
+        /// </param>
+        /// <param name="isActive"> Boolean describing if the Revision is Active. </param>
+        /// <param name="replicas"> Number of pods currently running for this revision. </param>
+        /// <param name="trafficWeight"> Traffic weight assigned to this revision. </param>
+        /// <param name="provisioningError"> Optional Field - Platform Error Message. </param>
+        /// <param name="healthState"> Current health State of the revision. </param>
+        /// <param name="provisioningState"> Current provisioning State of the revision. </param>
+        /// <param name="runningState"> Current running state of the revision. </param>
+        /// <returns> A new <see cref="AppContainers.ContainerAppRevisionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ContainerAppRevisionData ContainerAppRevisionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DateTimeOffset? createdOn, DateTimeOffset? lastActiveOn, string fqdn, ContainerAppTemplate template, bool? isActive, int? replicas, int? trafficWeight, string provisioningError, ContainerAppRevisionHealthState? healthState, ContainerAppRevisionProvisioningState? provisioningState, RevisionRunningState? runningState)
+        {
+            return new ContainerAppRevisionData(createdOn is null && lastActiveOn is null && fqdn is null && template is null && isActive is null && replicas is null && trafficWeight is null && provisioningError is null && healthState is null && provisioningState is null && runningState is null ? default : new RevisionProperties(
+                createdOn,
+                lastActiveOn,
+                fqdn,
+                template,
+                isActive,
+                replicas,
+                trafficWeight,
+                provisioningError,
+                healthState,
+                provisioningState,
+                runningState,
+                default), name, default);
+        }
+
+        /// <summary> Container App Label History. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the Container App label. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="labelHistoryRecords"> List of label history records. </param>
+        /// <returns> A new <see cref="AppContainers.LabelHistoryData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static LabelHistoryData LabelHistoryData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IEnumerable<ContainerAppLabelHistoryRecordItem> labelHistoryRecords)
+        {
+            return new LabelHistoryData(labelHistoryRecords is null ? default : new LabelHistoryProperties((labelHistoryRecords ?? new ChangeTrackingList<ContainerAppLabelHistoryRecordItem>()).ToList(), default), name, default);
+        }
+
+        /// <summary> Container App Revision Replica. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the Container App Revision Replica. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="createdOn"> Timestamp describing when the pod was created by controller. </param>
+        /// <param name="runningState"> Current running state of the replica. </param>
+        /// <param name="runningStateDetails"> The details of replica current running state. </param>
+        /// <param name="containers"> The containers collection under a replica. </param>
+        /// <param name="initContainers"> The init containers collection under a replica. </param>
+        /// <returns> A new <see cref="AppContainers.ContainerAppReplicaData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ContainerAppReplicaData ContainerAppReplicaData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DateTimeOffset? createdOn, ContainerAppReplicaRunningState? runningState, string runningStateDetails, IEnumerable<ContainerAppReplicaContainer> containers, IEnumerable<ContainerAppReplicaContainer> initContainers)
+        {
+            return new ContainerAppReplicaData(createdOn is null && runningState is null && runningStateDetails is null && containers is null && initContainers is null ? default : new ReplicaProperties(
+                createdOn,
+                runningState,
+                runningStateDetails,
+                (containers ?? new ChangeTrackingList<ContainerAppReplicaContainer>()).ToList(),
+                (initContainers ?? new ChangeTrackingList<ContainerAppReplicaContainer>()).ToList(),
+                default), name, default);
+        }
+
+        /// <summary> .NET Component. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the .NET Component. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="componentType"> Type of the .NET Component. </param>
+        /// <param name="provisioningState"> Provisioning state of the .NET Component. </param>
+        /// <param name="configurations"> List of .NET Components configuration properties. </param>
+        /// <param name="serviceBinds"> List of .NET Components that are bound to the .NET component. </param>
+        /// <returns> A new <see cref="AppContainers.DotNetComponentData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DotNetComponentData DotNetComponentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DotNetComponentType? componentType, DotNetComponentProvisioningState? provisioningState, IEnumerable<DotNetComponentConfigurationProperty> configurations, IEnumerable<DotNetComponentServiceBind> serviceBinds)
+        {
+            return new DotNetComponentData(componentType is null && provisioningState is null && configurations is null && serviceBinds is null ? default : new DotNetComponentProperties(componentType, provisioningState, (configurations ?? new ChangeTrackingList<DotNetComponentConfigurationProperty>()).ToList(), (serviceBinds ?? new ChangeTrackingList<DotNetComponentServiceBind>()).ToList(), default), name, default);
+        }
+
+        /// <summary> Java Component. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the Java Component. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Java Component resource specific properties. </param>
+        /// <returns> A new <see cref="AppContainers.JavaComponentData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static JavaComponentData JavaComponentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, JavaComponentProperties properties)
+        {
+            return new JavaComponentData(properties, name, default);
+        }
+
+        /// <summary> A logic app extension resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the Logic App, the extension resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <returns> A new <see cref="AppContainers.LogicAppData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static LogicAppData LogicAppData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData)
+        {
+            return new LogicAppData(name, default);
+        }
+
+        /// <summary> Schema for the workflow object. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Workflow name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Additional workflow properties. </param>
+        /// <param name="kind"> Gets the logic app hybrid workflow kind. </param>
+        /// <returns> A new <see cref="AppContainers.LogicAppWorkflowEnvelopeData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static LogicAppWorkflowEnvelopeData LogicAppWorkflowEnvelopeData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, LogicAppWorkflowEnvelopeProperties properties, LogicAppWorkflowKind? kind)
+        {
+            return new LogicAppWorkflowEnvelopeData(properties, name, kind, default);
+        }
+
+        /// <summary> Configuration settings for the Azure ContainerApp Service Authentication / Authorization feature. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the Container App AuthConfig. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="platform"> The configuration settings of the platform of ContainerApp Service Authentication/Authorization. </param>
+        /// <param name="globalValidation"> The configuration settings that determines the validation flow of users using  Service Authentication/Authorization. </param>
+        /// <param name="identityProviders"> The configuration settings of each of the identity providers used to configure ContainerApp Service Authentication/Authorization. </param>
+        /// <param name="login"> The configuration settings of the login flow of users using ContainerApp Service Authentication/Authorization. </param>
+        /// <param name="httpSettings"> The configuration settings of the HTTP requests for authentication and authorization requests made against ContainerApp Service Authentication/Authorization. </param>
+        /// <param name="encryptionSettings"> The configuration settings of the secrets references of encryption key and signing key for ContainerApp Service Authentication/Authorization. </param>
+        /// <returns> A new <see cref="AppContainers.ContainerAppAuthConfigData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ContainerAppAuthConfigData ContainerAppAuthConfigData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ContainerAppAuthPlatform platform, ContainerAppGlobalValidation globalValidation, ContainerAppIdentityProvidersConfiguration identityProviders, ContainerAppLogin login, ContainerAppHttpSettings httpSettings, EncryptionSettings encryptionSettings)
+        {
+            return new ContainerAppAuthConfigData(platform is null && globalValidation is null && identityProviders is null && login is null && httpSettings is null && encryptionSettings is null ? default : new AuthConfigProperties(
+                platform,
+                globalValidation,
+                identityProviders,
+                login,
+                httpSettings,
+                encryptionSettings,
+                default), name, default);
+        }
+
+        /// <summary> The Private Endpoint Connection resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the private endpoint connection associated with the Azure resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="groupIds"> The group ids for the private endpoint resource. </param>
+        /// <param name="connectionState"> A collection of information about the state of the connection between service consumer and provider. </param>
+        /// <param name="provisioningState"> The provisioning state of the private endpoint connection resource. </param>
+        /// <param name="privateEndpointId"> The ARM identifier for Private Endpoint. </param>
+        /// <returns> A new <see cref="AppContainers.ContainerAppPrivateEndpointConnectionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ContainerAppPrivateEndpointConnectionData ContainerAppPrivateEndpointConnectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IEnumerable<string> groupIds, ContainerAppPrivateLinkServiceConnectionState connectionState, ContainerAppPrivateEndpointConnectionProvisioningState? provisioningState, ResourceIdentifier privateEndpointId)
+        {
+            return new ContainerAppPrivateEndpointConnectionData(groupIds is null && privateEndpointId is null && connectionState is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties((groupIds ?? new ChangeTrackingList<string>()).ToList(), privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), connectionState, provisioningState, default), name, default);
+        }
+
+        /// <summary> Collection of all the workload Profile States for a Managed Environment.. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Workload Profile resource specific properties. </param>
+        /// <returns> A new <see cref="Models.ContainerAppWorkloadProfileState"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ContainerAppWorkloadProfileState ContainerAppWorkloadProfileState(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ContainerAppWorkloadProfileStateProperties properties)
+        {
+            return new ContainerAppWorkloadProfileState(properties, default);
+        }
+
+        /// <summary> Dapr Component. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the Dapr Component. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="componentType"> Component type. </param>
+        /// <param name="version"> Component version. </param>
+        /// <param name="ignoreErrors"> Boolean describing if the component errors are ignores. </param>
+        /// <param name="initTimeout"> Initialization timeout. </param>
+        /// <param name="secrets"> Collection of secrets used by a Dapr component. </param>
+        /// <param name="secretStoreComponent"> Name of a Dapr component to retrieve component secrets from. </param>
+        /// <param name="metadata"> Component metadata. </param>
+        /// <param name="scopes"> Names of container apps that can use this Dapr component. </param>
+        /// <param name="provisioningState"> Provisioning state of the Connected Environment Dapr Component. </param>
+        /// <param name="deploymentErrors"> Any errors that occurred during deployment or deployment validation. </param>
+        /// <returns> A new <see cref="AppContainers.ContainerAppDaprComponentData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ContainerAppDaprComponentData ContainerAppDaprComponentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string componentType, string version, bool? ignoreErrors, string initTimeout, IEnumerable<ContainerAppWritableSecret> secrets, string secretStoreComponent, IEnumerable<ContainerAppDaprMetadata> metadata, IEnumerable<string> scopes, DaprComponentProvisioningState? provisioningState, string deploymentErrors)
+        {
+            return new ContainerAppDaprComponentData(componentType is null && version is null && ignoreErrors is null && initTimeout is null && secrets is null && secretStoreComponent is null && metadata is null && scopes is null && provisioningState is null && deploymentErrors is null ? default : new DaprComponentProperties(
+                componentType,
+                version,
+                ignoreErrors,
+                initTimeout,
+                (secrets ?? new ChangeTrackingList<ContainerAppWritableSecret>()).ToList(),
+                secretStoreComponent,
+                (metadata ?? new ChangeTrackingList<ContainerAppDaprMetadata>()).ToList(),
+                (scopes ?? new ChangeTrackingList<string>()).ToList(),
+                provisioningState,
+                deploymentErrors,
+                default), name, default);
+        }
+
+        /// <summary> Storage resource for connectedEnvironment. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the storage. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Storage properties. </param>
+        /// <returns> A new <see cref="AppContainers.ContainerAppConnectedEnvironmentStorageData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ContainerAppConnectedEnvironmentStorageData ContainerAppConnectedEnvironmentStorageData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ConnectedEnvironmentStorageProperties properties)
+        {
+            return new ContainerAppConnectedEnvironmentStorageData(properties, name, default);
+        }
+
+        /// <summary> A private link resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="groupId"> The private link resource group id. </param>
+        /// <param name="requiredMembers"> The private link resource required member names. </param>
+        /// <param name="requiredZoneNames"> The private link resource private link DNS zone name. </param>
+        /// <returns> A new <see cref="Models.ContainerAppPrivateLink"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ContainerAppPrivateLink ContainerAppPrivateLink(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string groupId, IEnumerable<string> requiredMembers, IEnumerable<string> requiredZoneNames)
+        {
+            return new ContainerAppPrivateLink(groupId is null && requiredMembers is null && requiredZoneNames is null ? default : new AppContainersPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default), default);
+        }
+
+        /// <summary> Dapr Component Resiliency Policy. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the Dapr Component Resiliency Policy. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="inboundPolicy"> The optional inbound component resiliency policy configuration. </param>
+        /// <param name="outboundPolicy"> The optional outbound component resiliency policy configuration. </param>
+        /// <returns> A new <see cref="AppContainers.DaprComponentResiliencyPolicyData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DaprComponentResiliencyPolicyData DaprComponentResiliencyPolicyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DaprComponentResiliencyPolicyConfiguration inboundPolicy, DaprComponentResiliencyPolicyConfiguration outboundPolicy)
+        {
+            return new DaprComponentResiliencyPolicyData(inboundPolicy is null && outboundPolicy is null ? default : new DaprComponentResiliencyPolicyProperties(inboundPolicy, outboundPolicy, default), name, default);
+        }
+
+        /// <summary> Information about the Maintenance Configuration resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the maintenance configuration. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="scheduledEntries"> List of maintenance schedules for a managed environment. </param>
+        /// <returns> A new <see cref="AppContainers.ContainerAppMaintenanceConfigurationData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ContainerAppMaintenanceConfigurationData ContainerAppMaintenanceConfigurationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IEnumerable<ManagedEnvironmentScheduledEntry> scheduledEntries)
+        {
+            return new ContainerAppMaintenanceConfigurationData(scheduledEntries is null ? default : new ContainerAppMaintenanceScheduledEntries((scheduledEntries ?? new ChangeTrackingList<ManagedEnvironmentScheduledEntry>()).ToList(), default), name, default);
+        }
+
         /// <summary> Storage resource for managedEnvironment. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the storage. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Storage properties. </param>
+        /// <returns> A new <see cref="AppContainers.ContainerAppManagedEnvironmentStorageData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ContainerAppManagedEnvironmentStorageData ContainerAppManagedEnvironmentStorageData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ManagedEnvironmentStorageProperties properties)
+        {
+            return new ContainerAppManagedEnvironmentStorageData(properties, name, default);
+        }
+
+        /// <summary> Container Apps Job execution. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Job execution name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="status"> Current running State of the job. </param>
+        /// <param name="startOn"></param>
+        /// <param name="endOn"></param>
+        /// <param name="template"> Job's execution container. </param>
+        /// <param name="reason"> Reason for the current condition of job execution. </param>
+        /// <param name="message"> Human readable message indicating details about the current condition of the job execution. </param>
+        /// <param name="detailedStatusReplicas"> Replicas in the execution. </param>
+        /// <returns> A new <see cref="AppContainers.ContainerAppJobExecutionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ContainerAppJobExecutionData ContainerAppJobExecutionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, JobExecutionRunningState? status, DateTimeOffset? startOn, DateTimeOffset? endOn, ContainerAppJobExecutionTemplate template, string reason, string message, IEnumerable<ContainerAppJobExecutionReplicaStatus> detailedStatusReplicas)
+        {
+            return new ContainerAppJobExecutionData(status is null && template is null && detailedStatusReplicas is null && reason is null && message is null ? default : new JobExecutionProperties(
+                status,
+                default,
+                default,
+                template,
+                detailedStatusReplicas is null ? default : new ExecutionStatus((detailedStatusReplicas ?? new ChangeTrackingList<ContainerAppJobExecutionReplicaStatus>()).ToList(), default),
+                reason,
+                message,
+                default), name, default);
+        }
+
+        /// <summary> Diagnostics data for a resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the Diagnostics. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="AppContainers.ContainerAppDiagnosticData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ContainerAppDiagnosticData ContainerAppDiagnosticData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ContainerAppDiagnosticsProperties properties)
+        {
+            return new ContainerAppDiagnosticData(properties, name, default);
+        }
+
+        /// <summary> C# compatibility replacement for diagnostics metadata. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="description"> Details of the diagnostics info. </param>
+        /// <param name="author"> Authors' names of the detector. </param>
+        /// <param name="category"> Category of the detector. </param>
+        /// <param name="supportTopicList"> List of support topics. </param>
+        /// <param name="analysisTypes"> List of analysis types. </param>
+        /// <param name="score"> Authors' names of the detector. </param>
+        /// <returns> A new <see cref="Models.ContainerAppDiagnosticsMetadata"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ContainerAppDiagnosticsMetadata ContainerAppDiagnosticsMetadata(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string description, string author, string category, IEnumerable<ContainerAppDiagnosticSupportTopic> supportTopicList, IEnumerable<string> analysisTypes, float? score)
+        {
+            return new ContainerAppDiagnosticsMetadata(
+                description,
+                author,
+                category,
+                (supportTopicList ?? new ChangeTrackingList<ContainerAppDiagnosticSupportTopic>()).ToList(),
+                (analysisTypes ?? new ChangeTrackingList<string>()).ToList(),
+                score,
+                default);
+        }
+
+        /// <summary> A set of host names and http request routing rules for a Container App Environment. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the Http Route Config Resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Http Route Config properties. </param>
+        /// <returns> A new <see cref="AppContainers.ContainerAppHttpRouteConfigData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ContainerAppHttpRouteConfigData ContainerAppHttpRouteConfigData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ContainerAppHttpRouteConfigProperties properties)
+        {
+            return new ContainerAppHttpRouteConfigData(properties, name, default);
+        }
+
+        /// <summary> A workload profile with specific hardware configure to run container apps. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="location"> Region of the workload profile. </param>
+        /// <param name="properties"> Revision resource specific properties. </param>
+        /// <returns> A new <see cref="Models.ContainerAppAvailableWorkloadProfile"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ContainerAppAvailableWorkloadProfile ContainerAppAvailableWorkloadProfile(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AzureLocation? location, ContainerAppAvailableWorkloadProfileProperties properties)
+        {
+            return new ContainerAppAvailableWorkloadProfile(location, properties, default);
+        }
+
+        /// <summary> An environment mode available to the subscription. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="location"> The Azure region in which the environment mode is available. </param>
+        /// <param name="properties"> The environment mode details. </param>
+        /// <returns> A new <see cref="Models.ContainerAppAvailableEnvironmentMode"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ContainerAppAvailableEnvironmentMode ContainerAppAvailableEnvironmentMode(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AzureLocation? location, ContainerAppAvailableEnvironmentModeProperties properties)
+        {
+            return new ContainerAppAvailableEnvironmentMode(location, properties, default);
+        }
+
+        /// <summary> Billing meter. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="location"> Region for the billing meter. </param>
+        /// <param name="properties"> Revision resource specific properties. </param>
+        /// <returns> A new <see cref="Models.ContainerAppBillingMeter"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ContainerAppBillingMeter ContainerAppBillingMeter(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AzureLocation? location, ContainerAppBillingMeterProperties properties)
+        {
+            return new ContainerAppBillingMeter(location, properties, default);
+        }
+
+        /// <summary> Storage resource for managedEnvironment. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the storage. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="managedEnvironmentStorageAzureFile"> Azure file properties. </param>
         /// <returns> A new <see cref="AppContainers.ContainerAppManagedEnvironmentStorageData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static ContainerAppManagedEnvironmentStorageData ContainerAppManagedEnvironmentStorageData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ContainerAppAzureFileProperties managedEnvironmentStorageAzureFile)
         {
-            return new ContainerAppManagedEnvironmentStorageData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                managedEnvironmentStorageAzureFile is null ? default : new ManagedEnvironmentStorageProperties(managedEnvironmentStorageAzureFile, default, default),
-                default);
+            return new ContainerAppManagedEnvironmentStorageData(managedEnvironmentStorageAzureFile is null ? default : new ManagedEnvironmentStorageProperties(managedEnvironmentStorageAzureFile, default, default), name, default);
         }
 
         /// <summary> Storage resource for connectedEnvironment. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the storage. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="connectedEnvironmentStorageAzureFile"> Azure file properties. </param>
         /// <returns> A new <see cref="AppContainers.ContainerAppConnectedEnvironmentStorageData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static ContainerAppConnectedEnvironmentStorageData ContainerAppConnectedEnvironmentStorageData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ContainerAppAzureFileProperties connectedEnvironmentStorageAzureFile)
         {
-            return new ContainerAppConnectedEnvironmentStorageData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                connectedEnvironmentStorageAzureFile is null ? default : new ConnectedEnvironmentStorageProperties(default, default, connectedEnvironmentStorageAzureFile, default),
-                default);
+            return new ContainerAppConnectedEnvironmentStorageData(connectedEnvironmentStorageAzureFile is null ? default : new ConnectedEnvironmentStorageProperties(default, default, connectedEnvironmentStorageAzureFile, default), name, default);
         }
 
         /// <summary> An environment for Kubernetes cluster specialized for web workloads by Azure App Service. </summary>
@@ -3679,10 +3895,10 @@ namespace Azure.ResourceManager.AppContainers.Models
         }
 
         /// <summary> The Private Endpoint Connection resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the private endpoint connection associated with the Azure resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="groupIds"> The group ids for the private endpoint resource. </param>
         /// <param name="privateEndpointId"> The ARM identifier for Private Endpoint. </param>
         /// <param name="connectionState"> A collection of information about the state of the connection between service consumer and provider. </param>
@@ -3691,13 +3907,7 @@ namespace Azure.ResourceManager.AppContainers.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static ContainerAppPrivateEndpointConnectionData ContainerAppPrivateEndpointConnectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IEnumerable<string> groupIds, ResourceIdentifier privateEndpointId, ContainerAppPrivateLinkServiceConnectionState connectionState, ContainerAppPrivateEndpointConnectionProvisioningState? provisioningState)
         {
-            return new ContainerAppPrivateEndpointConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                groupIds is null && privateEndpointId is null && connectionState is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties((groupIds ?? new ChangeTrackingList<string>()).ToList(), privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), connectionState, provisioningState, default),
-                default);
+            return new ContainerAppPrivateEndpointConnectionData(groupIds is null && privateEndpointId is null && connectionState is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties((groupIds ?? new ChangeTrackingList<string>()).ToList(), privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), connectionState, provisioningState, default), name, default);
         }
 
         /// <summary> Container App Job. </summary>
@@ -3741,10 +3951,10 @@ namespace Azure.ResourceManager.AppContainers.Models
         }
 
         /// <summary> Container Apps Job execution. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Job execution name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="status"> Current running State of the job. </param>
         /// <param name="startOn"></param>
         /// <param name="endOn"></param>
@@ -3753,21 +3963,15 @@ namespace Azure.ResourceManager.AppContainers.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static ContainerAppJobExecutionData ContainerAppJobExecutionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, JobExecutionRunningState? status, DateTimeOffset? startOn, DateTimeOffset? endOn, ContainerAppJobExecutionTemplate template)
         {
-            return new ContainerAppJobExecutionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                status is null && template is null ? default : new JobExecutionProperties(
-                    status,
-                    default,
-                    default,
-                    template,
-                    default,
-                    default,
-                    default,
-                    default),
-                default);
+            return new ContainerAppJobExecutionData(status is null && template is null ? default : new JobExecutionProperties(
+                status,
+                default,
+                default,
+                template,
+                default,
+                default,
+                default,
+                default), name, default);
         }
 
         /// <summary> Container App session pool. </summary>
@@ -3820,24 +4024,17 @@ namespace Azure.ResourceManager.AppContainers.Models
         }
 
         /// <summary> Schema for the workflow object. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Workflow name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="kind"> Gets the logic app hybrid workflow kind. </param>
         /// <param name="properties"> Additional workflow properties. </param>
         /// <returns> A new <see cref="AppContainers.LogicAppWorkflowEnvelopeData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static LogicAppWorkflowEnvelopeData LogicAppWorkflowEnvelopeData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, LogicAppWorkflowKind? kind, LogicAppWorkflowEnvelopeProperties properties)
         {
-            return new LogicAppWorkflowEnvelopeData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                kind,
-                default);
+            return new LogicAppWorkflowEnvelopeData(properties, name, kind, default);
         }
 
         /// <summary> Certificate resource specific properties. </summary>
@@ -3875,10 +4072,10 @@ namespace Azure.ResourceManager.AppContainers.Models
         }
 
         /// <summary> Dapr Component. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the Dapr Component. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="componentType"> Component type. </param>
         /// <param name="version"> Component version. </param>
         /// <param name="ignoreErrors"> Boolean describing if the component errors are ignores. </param>
@@ -3891,24 +4088,18 @@ namespace Azure.ResourceManager.AppContainers.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static ContainerAppDaprComponentData ContainerAppDaprComponentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string componentType, string version, bool? ignoreErrors, string initTimeout, IEnumerable<ContainerAppWritableSecret> secrets, string secretStoreComponent, IEnumerable<ContainerAppDaprMetadata> metadata, IEnumerable<string> scopes)
         {
-            return new ContainerAppDaprComponentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                componentType is null && version is null && ignoreErrors is null && initTimeout is null && secrets is null && secretStoreComponent is null && metadata is null && scopes is null ? default : new DaprComponentProperties(
-                    componentType,
-                    version,
-                    ignoreErrors,
-                    initTimeout,
-                    (secrets ?? new ChangeTrackingList<ContainerAppWritableSecret>()).ToList(),
-                    secretStoreComponent,
-                    (metadata ?? new ChangeTrackingList<ContainerAppDaprMetadata>()).ToList(),
-                    (scopes ?? new ChangeTrackingList<string>()).ToList(),
-                    default,
-                    default,
-                    default),
-                default);
+            return new ContainerAppDaprComponentData(componentType is null && version is null && ignoreErrors is null && initTimeout is null && secrets is null && secretStoreComponent is null && metadata is null && scopes is null ? default : new DaprComponentProperties(
+                componentType,
+                version,
+                ignoreErrors,
+                initTimeout,
+                (secrets ?? new ChangeTrackingList<ContainerAppWritableSecret>()).ToList(),
+                secretStoreComponent,
+                (metadata ?? new ChangeTrackingList<ContainerAppDaprMetadata>()).ToList(),
+                (scopes ?? new ChangeTrackingList<string>()).ToList(),
+                default,
+                default,
+                default), name, default);
         }
 
         /// <summary> Container App. </summary>
@@ -4215,10 +4406,10 @@ namespace Azure.ResourceManager.AppContainers.Models
         }
 
         /// <summary> Configuration settings for the Azure ContainerApp Service Authentication / Authorization feature. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the Container App AuthConfig. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="platform"> The configuration settings of the platform of ContainerApp Service Authentication/Authorization. </param>
         /// <param name="globalValidation"> The configuration settings that determines the validation flow of users using  Service Authentication/Authorization. </param>
         /// <param name="identityProviders"> The configuration settings of each of the identity providers used to configure ContainerApp Service Authentication/Authorization. </param>
@@ -4228,20 +4419,14 @@ namespace Azure.ResourceManager.AppContainers.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static ContainerAppAuthConfigData ContainerAppAuthConfigData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ContainerAppAuthPlatform platform, ContainerAppGlobalValidation globalValidation, ContainerAppIdentityProvidersConfiguration identityProviders, ContainerAppLogin login, ContainerAppHttpSettings httpSettings)
         {
-            return new ContainerAppAuthConfigData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                platform is null && globalValidation is null && identityProviders is null && login is null && httpSettings is null ? default : new AuthConfigProperties(
-                    platform,
-                    globalValidation,
-                    identityProviders,
-                    login,
-                    httpSettings,
-                    default,
-                    default),
-                default);
+            return new ContainerAppAuthConfigData(platform is null && globalValidation is null && identityProviders is null && login is null && httpSettings is null ? default : new AuthConfigProperties(
+                platform,
+                globalValidation,
+                identityProviders,
+                login,
+                httpSettings,
+                default,
+                default), name, default);
         }
 
         /// <summary> An environment for hosting container apps. </summary>

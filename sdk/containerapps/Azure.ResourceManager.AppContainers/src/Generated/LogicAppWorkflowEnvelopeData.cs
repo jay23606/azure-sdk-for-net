@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.AppContainers.Models;
 using Azure.ResourceManager.Models;
 
@@ -25,16 +24,14 @@ namespace Azure.ResourceManager.AppContainers
         }
 
         /// <summary> Initializes a new instance of <see cref="LogicAppWorkflowEnvelopeData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Additional workflow properties. </param>
+        /// <param name="name"> Workflow name. </param>
         /// <param name="kind"> Gets the logic app hybrid workflow kind. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal LogicAppWorkflowEnvelopeData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, LogicAppWorkflowEnvelopeProperties properties, LogicAppWorkflowKind? kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal LogicAppWorkflowEnvelopeData(LogicAppWorkflowEnvelopeProperties properties, string name, LogicAppWorkflowKind? kind, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             Kind = kind;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -42,6 +39,10 @@ namespace Azure.ResourceManager.AppContainers
         /// <summary> Additional workflow properties. </summary>
         [WirePath("properties")]
         public LogicAppWorkflowEnvelopeProperties Properties { get; set; }
+
+        /// <summary> Workflow name. </summary>
+        [WirePath("name")]
+        public string Name { get; }
 
         /// <summary> Gets the logic app hybrid workflow kind. </summary>
         [WirePath("kind")]

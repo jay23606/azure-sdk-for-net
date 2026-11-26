@@ -25,17 +25,17 @@ namespace Azure.ResourceManager.Compute
         }
 
         /// <summary> Initializes a new instance of <see cref="VirtualMachineScaleSetVmExtensionData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Describes the properties of a Virtual Machine Extension. </param>
         /// <param name="location"> The location of the extension. </param>
+        /// <param name="type"> Resource type. </param>
+        /// <param name="name"> Resource name. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal VirtualMachineScaleSetVmExtensionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, VirtualMachineExtensionProperties properties, AzureLocation? location, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal VirtualMachineScaleSetVmExtensionData(VirtualMachineExtensionProperties properties, AzureLocation? location, string @type, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
             Location = location;
+            Type = @type;
+            Name = name;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -44,6 +44,12 @@ namespace Azure.ResourceManager.Compute
 
         /// <summary> The location of the extension. </summary>
         public AzureLocation? Location { get; set; }
+
+        /// <summary> Resource type. </summary>
+        public string Type { get; }
+
+        /// <summary> Resource name. </summary>
+        public string Name { get; }
 
         /// <summary> How the extension handler should be forced to update even if the extension configuration has not changed. </summary>
         public string ForceUpdateTag

@@ -28,10 +28,6 @@ namespace Azure.ResourceManager.Compute.BulkActions
         }
 
         /// <summary> Initializes a new instance of <see cref="LocationBasedBulkCreateData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <param name="location"> The location name. </param>
         /// <param name="zones"> Zones in which the BulkCreate is available. </param>
@@ -41,7 +37,7 @@ namespace Azure.ResourceManager.Compute.BulkActions
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <param name="plan"> Details of the resource plan. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal LocationBasedBulkCreateData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, BulkCreateProperties properties, AzureLocation location, IList<string> zones, ExtendedLocation extendedLocation, BulkActionsVirtualMachinePlacement placement, IDictionary<string, string> tags, ManagedServiceIdentity identity, ArmPlan plan, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal LocationBasedBulkCreateData(BulkCreateProperties properties, AzureLocation location, IList<string> zones, ExtendedLocation extendedLocation, BulkActionsVirtualMachinePlacement placement, IDictionary<string, string> tags, ManagedServiceIdentity identity, ArmPlan plan, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
             Location = location;

@@ -1701,10 +1701,8 @@ namespace Azure.ResourceManager.Compute.Models
             return new RollingUpgradeRunningStatus(code, startOn, lastAction, lastActionOn, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> The name of the extension. </param>
+        /// <param name="type"> Resource type. </param>
         /// <param name="forceUpdateTag"> If a value is provided and is different from the previous value, the extension handler will be forced to update even if the extension configuration has not changed. </param>
         /// <param name="publisher"> The name of the extension handler publisher. </param>
         /// <param name="extensionType"> Specifies the type of the extension; an example is "CustomScriptExtension". </param>
@@ -1718,46 +1716,31 @@ namespace Azure.ResourceManager.Compute.Models
         /// <param name="suppressFailures"> Indicates whether failures stemming from the extension will be suppressed (Operational failures such as not connecting to the VM will not be suppressed regardless of this value). The default is false. </param>
         /// <param name="keyVaultProtectedSettings"> The extensions protected settings that are passed by reference, and consumed from key vault. </param>
         /// <returns> A new <see cref="Models.VirtualMachineScaleSetExtensionPatch"/> instance for mocking. </returns>
-        public static VirtualMachineScaleSetExtensionPatch VirtualMachineScaleSetExtensionPatch(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string forceUpdateTag = default, string publisher = default, string extensionType = default, string typeHandlerVersion = default, bool? autoUpgradeMinorVersion = default, bool? enableAutomaticUpgrade = default, BinaryData settings = default, BinaryData protectedSettings = default, string provisioningState = default, IEnumerable<string> provisionAfterExtensions = default, bool? suppressFailures = default, KeyVaultSecretReference keyVaultProtectedSettings = default)
+        public static VirtualMachineScaleSetExtensionPatch VirtualMachineScaleSetExtensionPatch(string name = default, string @type = default, string forceUpdateTag = default, string publisher = default, string extensionType = default, string typeHandlerVersion = default, bool? autoUpgradeMinorVersion = default, bool? enableAutomaticUpgrade = default, BinaryData settings = default, BinaryData protectedSettings = default, string provisioningState = default, IEnumerable<string> provisionAfterExtensions = default, bool? suppressFailures = default, KeyVaultSecretReference keyVaultProtectedSettings = default)
         {
-            return new VirtualMachineScaleSetExtensionPatch(
-                id,
-                name,
-                resourceType,
-                systemData,
-                forceUpdateTag is null && publisher is null && extensionType is null && typeHandlerVersion is null && autoUpgradeMinorVersion is null && enableAutomaticUpgrade is null && settings is null && protectedSettings is null && provisioningState is null && provisionAfterExtensions is null && suppressFailures is null && keyVaultProtectedSettings is null ? default : new VirtualMachineScaleSetExtensionProperties(
-                    forceUpdateTag,
-                    publisher,
-                    extensionType,
-                    typeHandlerVersion,
-                    autoUpgradeMinorVersion,
-                    enableAutomaticUpgrade,
-                    settings,
-                    protectedSettings,
-                    provisioningState,
-                    (provisionAfterExtensions ?? new ChangeTrackingList<string>()).ToList(),
-                    suppressFailures,
-                    keyVaultProtectedSettings,
-                    default),
-                default);
+            return new VirtualMachineScaleSetExtensionPatch(name, @type, forceUpdateTag is null && publisher is null && extensionType is null && typeHandlerVersion is null && autoUpgradeMinorVersion is null && enableAutomaticUpgrade is null && settings is null && protectedSettings is null && provisioningState is null && provisionAfterExtensions is null && suppressFailures is null && keyVaultProtectedSettings is null ? default : new VirtualMachineScaleSetExtensionProperties(
+                forceUpdateTag,
+                publisher,
+                extensionType,
+                typeHandlerVersion,
+                autoUpgradeMinorVersion,
+                enableAutomaticUpgrade,
+                settings,
+                protectedSettings,
+                provisioningState,
+                (provisionAfterExtensions ?? new ChangeTrackingList<string>()).ToList(),
+                suppressFailures,
+                keyVaultProtectedSettings,
+                default), default);
         }
 
         /// <summary> Defines a virtual machine scale set lifecycle hook event. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Defines the virtual machine scale set lifecycle hook event properties. </param>
+        /// <param name="name"> The name of the VMScaleSetLifecycleHookEvent. </param>
         /// <returns> A new <see cref="Compute.VirtualMachineScaleSetLifecycleHookEventData"/> instance for mocking. </returns>
-        public static VirtualMachineScaleSetLifecycleHookEventData VirtualMachineScaleSetLifecycleHookEventData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, VirtualMachineScaleSetLifecycleHookEventProperties properties = default)
+        public static VirtualMachineScaleSetLifecycleHookEventData VirtualMachineScaleSetLifecycleHookEventData(VirtualMachineScaleSetLifecycleHookEventProperties properties = default, string name = default)
         {
-            return new VirtualMachineScaleSetLifecycleHookEventData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new VirtualMachineScaleSetLifecycleHookEventData(properties, name, default);
         }
 
         /// <param name="eventType"> Defines the type or scenario for sending a virtual machine scale set lifecycle hook event to the customer. </param>
@@ -2460,10 +2443,6 @@ namespace Azure.ResourceManager.Compute.Models
             return new VirtualMachineRunCommandResult((value ?? new ChangeTrackingList<InstanceViewStatus>()).ToList(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="forceUpdateTag"> How the extension handler should be forced to update even if the extension configuration has not changed. </param>
         /// <param name="publisher"> The name of the extension handler publisher. </param>
         /// <param name="extensionType"> Specifies the type of the extension; an example is "CustomScriptExtension". </param>
@@ -2478,37 +2457,30 @@ namespace Azure.ResourceManager.Compute.Models
         /// <param name="keyVaultProtectedSettings"> The extensions protected settings that are passed by reference, and consumed from key vault. </param>
         /// <param name="provisionAfterExtensions"> Collection of extension names after which this extension needs to be provisioned. </param>
         /// <param name="location"> The location of the extension. </param>
+        /// <param name="type"> Resource type. </param>
+        /// <param name="name"> Resource name. </param>
         /// <returns> A new <see cref="Compute.VirtualMachineScaleSetVmExtensionData"/> instance for mocking. </returns>
-        public static VirtualMachineScaleSetVmExtensionData VirtualMachineScaleSetVmExtensionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string forceUpdateTag = default, string publisher = default, string extensionType = default, string typeHandlerVersion = default, bool? autoUpgradeMinorVersion = default, bool? enableAutomaticUpgrade = default, BinaryData settings = default, BinaryData protectedSettings = default, string provisioningState = default, VirtualMachineExtensionInstanceView instanceView = default, bool? suppressFailures = default, KeyVaultSecretReference keyVaultProtectedSettings = default, IEnumerable<string> provisionAfterExtensions = default, AzureLocation? location = default)
+        public static VirtualMachineScaleSetVmExtensionData VirtualMachineScaleSetVmExtensionData(string forceUpdateTag = default, string publisher = default, string extensionType = default, string typeHandlerVersion = default, bool? autoUpgradeMinorVersion = default, bool? enableAutomaticUpgrade = default, BinaryData settings = default, BinaryData protectedSettings = default, string provisioningState = default, VirtualMachineExtensionInstanceView instanceView = default, bool? suppressFailures = default, KeyVaultSecretReference keyVaultProtectedSettings = default, IEnumerable<string> provisionAfterExtensions = default, AzureLocation? location = default, string @type = default, string name = default)
         {
-            return new VirtualMachineScaleSetVmExtensionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                forceUpdateTag is null && publisher is null && extensionType is null && typeHandlerVersion is null && autoUpgradeMinorVersion is null && enableAutomaticUpgrade is null && settings is null && protectedSettings is null && provisioningState is null && instanceView is null && suppressFailures is null && keyVaultProtectedSettings is null && provisionAfterExtensions is null ? default : new VirtualMachineExtensionProperties(
-                    forceUpdateTag,
-                    publisher,
-                    extensionType,
-                    typeHandlerVersion,
-                    autoUpgradeMinorVersion,
-                    enableAutomaticUpgrade,
-                    settings,
-                    protectedSettings,
-                    provisioningState,
-                    instanceView,
-                    suppressFailures,
-                    keyVaultProtectedSettings,
-                    (provisionAfterExtensions ?? new ChangeTrackingList<string>()).ToList(),
-                    default),
-                location,
-                default);
+            return new VirtualMachineScaleSetVmExtensionData(forceUpdateTag is null && publisher is null && extensionType is null && typeHandlerVersion is null && autoUpgradeMinorVersion is null && enableAutomaticUpgrade is null && settings is null && protectedSettings is null && provisioningState is null && instanceView is null && suppressFailures is null && keyVaultProtectedSettings is null && provisionAfterExtensions is null ? default : new VirtualMachineExtensionProperties(
+                forceUpdateTag,
+                publisher,
+                extensionType,
+                typeHandlerVersion,
+                autoUpgradeMinorVersion,
+                enableAutomaticUpgrade,
+                settings,
+                protectedSettings,
+                provisioningState,
+                instanceView,
+                suppressFailures,
+                keyVaultProtectedSettings,
+                (provisionAfterExtensions ?? new ChangeTrackingList<string>()).ToList(),
+                default), location, @type, name, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> The name of the extension. </param>
+        /// <param name="type"> Resource type. </param>
         /// <param name="forceUpdateTag"> How the extension handler should be forced to update even if the extension configuration has not changed. </param>
         /// <param name="publisher"> The name of the extension handler publisher. </param>
         /// <param name="extensionType"> Specifies the type of the extension; an example is "CustomScriptExtension". </param>
@@ -2520,26 +2492,20 @@ namespace Azure.ResourceManager.Compute.Models
         /// <param name="suppressFailures"> Indicates whether failures stemming from the extension will be suppressed (Operational failures such as not connecting to the VM will not be suppressed regardless of this value). The default is false. </param>
         /// <param name="keyVaultProtectedSettings"> The extensions protected settings that are passed by reference, and consumed from key vault. </param>
         /// <returns> A new <see cref="Models.VirtualMachineScaleSetVmExtensionPatch"/> instance for mocking. </returns>
-        public static VirtualMachineScaleSetVmExtensionPatch VirtualMachineScaleSetVmExtensionPatch(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string forceUpdateTag = default, string publisher = default, string extensionType = default, string typeHandlerVersion = default, bool? autoUpgradeMinorVersion = default, bool? enableAutomaticUpgrade = default, BinaryData settings = default, BinaryData protectedSettings = default, bool? suppressFailures = default, KeyVaultSecretReference keyVaultProtectedSettings = default)
+        public static VirtualMachineScaleSetVmExtensionPatch VirtualMachineScaleSetVmExtensionPatch(string name = default, string @type = default, string forceUpdateTag = default, string publisher = default, string extensionType = default, string typeHandlerVersion = default, bool? autoUpgradeMinorVersion = default, bool? enableAutomaticUpgrade = default, BinaryData settings = default, BinaryData protectedSettings = default, bool? suppressFailures = default, KeyVaultSecretReference keyVaultProtectedSettings = default)
         {
-            return new VirtualMachineScaleSetVmExtensionPatch(
-                id,
-                name,
-                resourceType,
-                systemData,
-                forceUpdateTag is null && publisher is null && extensionType is null && typeHandlerVersion is null && autoUpgradeMinorVersion is null && enableAutomaticUpgrade is null && settings is null && protectedSettings is null && suppressFailures is null && keyVaultProtectedSettings is null ? default : new VirtualMachineExtensionUpdateProperties(
-                    forceUpdateTag,
-                    publisher,
-                    extensionType,
-                    typeHandlerVersion,
-                    autoUpgradeMinorVersion,
-                    enableAutomaticUpgrade,
-                    settings,
-                    protectedSettings,
-                    suppressFailures,
-                    keyVaultProtectedSettings,
-                    default),
-                default);
+            return new VirtualMachineScaleSetVmExtensionPatch(name, @type, forceUpdateTag is null && publisher is null && extensionType is null && typeHandlerVersion is null && autoUpgradeMinorVersion is null && enableAutomaticUpgrade is null && settings is null && protectedSettings is null && suppressFailures is null && keyVaultProtectedSettings is null ? default : new VirtualMachineExtensionUpdateProperties(
+                forceUpdateTag,
+                publisher,
+                extensionType,
+                typeHandlerVersion,
+                autoUpgradeMinorVersion,
+                enableAutomaticUpgrade,
+                settings,
+                protectedSettings,
+                suppressFailures,
+                keyVaultProtectedSettings,
+                default), default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -3606,10 +3572,6 @@ namespace Azure.ResourceManager.Compute.Models
             return new RestorePointGroupSource(location, id, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="excludedDisks"> List of disk resource ids that the customer wishes to exclude from the restore point. If no disks are specified, all disks will be included. </param>
         /// <param name="sourceMetadata"> Gets the details of the VM captured at the time of the restore point creation. </param>
         /// <param name="provisioningState"> Gets the provisioning state of the restore point. </param>
@@ -3618,25 +3580,20 @@ namespace Azure.ResourceManager.Compute.Models
         /// <param name="instanceView"> The restore point instance view. </param>
         /// <param name="instantAccessDurationMinutes"> This property determines the time in minutes the snapshot is retained as instant access for restoring Premium SSD v2 or Ultra disk with fast restore performance in this restore point. </param>
         /// <param name="sourceRestorePointId"> The ARM resource id in the form of /subscriptions/{SubscriptionId}/resourceGroups/{ResourceGroupName}/... </param>
+        /// <param name="name"> The name of the restore point. </param>
         /// <returns> A new <see cref="Compute.RestorePointData"/> instance for mocking. </returns>
-        public static RestorePointData RestorePointData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<ComputeApiEntityReference> excludedDisks = default, RestorePointSourceMetadata sourceMetadata = default, string provisioningState = default, ConsistencyModeType? consistencyMode = default, DateTimeOffset? timeCreated = default, RestorePointInstanceView instanceView = default, int? instantAccessDurationMinutes = default, ResourceIdentifier sourceRestorePointId = default)
+        public static RestorePointData RestorePointData(IEnumerable<ComputeApiEntityReference> excludedDisks = default, RestorePointSourceMetadata sourceMetadata = default, string provisioningState = default, ConsistencyModeType? consistencyMode = default, DateTimeOffset? timeCreated = default, RestorePointInstanceView instanceView = default, int? instantAccessDurationMinutes = default, ResourceIdentifier sourceRestorePointId = default, string name = default)
         {
-            return new RestorePointData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                excludedDisks is null && sourceMetadata is null && provisioningState is null && consistencyMode is null && timeCreated is null && sourceRestorePointId is null && instanceView is null && instantAccessDurationMinutes is null ? default : new RestorePointProperties(
-                    (excludedDisks ?? new ChangeTrackingList<ComputeApiEntityReference>()).ToList(),
-                    sourceMetadata,
-                    provisioningState,
-                    consistencyMode,
-                    timeCreated,
-                    sourceRestorePointId is null ? default : new ComputeApiEntityReference(sourceRestorePointId, default),
-                    instanceView,
-                    instantAccessDurationMinutes,
-                    default),
-                default);
+            return new RestorePointData(excludedDisks is null && sourceMetadata is null && provisioningState is null && consistencyMode is null && timeCreated is null && sourceRestorePointId is null && instanceView is null && instantAccessDurationMinutes is null ? default : new RestorePointProperties(
+                (excludedDisks ?? new ChangeTrackingList<ComputeApiEntityReference>()).ToList(),
+                sourceMetadata,
+                provisioningState,
+                consistencyMode,
+                timeCreated,
+                sourceRestorePointId is null ? default : new ComputeApiEntityReference(sourceRestorePointId, default),
+                instanceView,
+                instantAccessDurationMinutes,
+                default), name, default);
         }
 
         /// <param name="hardwareProfile"> Gets the hardware profile. </param>
@@ -4858,23 +4815,14 @@ namespace Azure.ResourceManager.Compute.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="connectionState"> A collection of information about the state of the connection between DiskAccess and Virtual Network. </param>
         /// <param name="provisioningState"> The provisioning state of the private endpoint connection resource. </param>
         /// <param name="privateEndpointId"> The ARM identifier for Private Endpoint. </param>
+        /// <param name="name"> The name of the private endpoint connection. </param>
         /// <returns> A new <see cref="Compute.ComputePrivateEndpointConnectionData"/> instance for mocking. </returns>
-        public static ComputePrivateEndpointConnectionData ComputePrivateEndpointConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ComputePrivateLinkServiceConnectionState connectionState = default, ComputePrivateEndpointConnectionProvisioningState? provisioningState = default, ResourceIdentifier privateEndpointId = default)
+        public static ComputePrivateEndpointConnectionData ComputePrivateEndpointConnectionData(ComputePrivateLinkServiceConnectionState connectionState = default, ComputePrivateEndpointConnectionProvisioningState? provisioningState = default, ResourceIdentifier privateEndpointId = default, string name = default)
         {
-            return new ComputePrivateEndpointConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                privateEndpointId is null && connectionState is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), connectionState, provisioningState, default),
-                default);
+            return new ComputePrivateEndpointConnectionData(privateEndpointId is null && connectionState is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), connectionState, provisioningState, default), name, default);
         }
 
         /// <summary> A collection of information about the state of the connection between service consumer and provider. </summary>
@@ -4897,23 +4845,16 @@ namespace Azure.ResourceManager.Compute.Models
             return new DiskAccessPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="groupId"> The private link resource group id. </param>
         /// <param name="requiredMembers"> The private link resource required member names. </param>
         /// <param name="requiredZoneNames"> The private link resource DNS zone name. </param>
+        /// <param name="id"> private link resource Id. </param>
+        /// <param name="name"> private link resource name. </param>
+        /// <param name="type"> private link resource type. </param>
         /// <returns> A new <see cref="Models.ComputePrivateLinkResourceData"/> instance for mocking. </returns>
-        public static ComputePrivateLinkResourceData ComputePrivateLinkResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ResourceIdentifier groupId = default, IEnumerable<string> requiredMembers = default, IEnumerable<string> requiredZoneNames = default)
+        public static ComputePrivateLinkResourceData ComputePrivateLinkResourceData(ResourceIdentifier groupId = default, IEnumerable<string> requiredMembers = default, IEnumerable<string> requiredZoneNames = default, string id = default, string name = default, string @type = default)
         {
-            return new ComputePrivateLinkResourceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                groupId is null && requiredMembers is null && requiredZoneNames is null ? default : new ComputePrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default),
-                default);
+            return new ComputePrivateLinkResourceData(groupId is null && requiredMembers is null && requiredZoneNames is null ? default : new ComputePrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default), id, name, @type, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -4979,10 +4920,6 @@ namespace Azure.ResourceManager.Compute.Models
             return new DiskEncryptionSetPatch(encryptionType is null && activeKey is null && rotationToLatestKeyVersionEnabled is null && federatedClientId is null ? default : new DiskEncryptionSetUpdateProperties(encryptionType, activeKey, rotationToLatestKeyVersionEnabled, federatedClientId, default), tags ?? new ChangeTrackingDictionary<string, string>(), identity, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="timeCreated"> The timestamp of restorePoint creation. </param>
         /// <param name="sourceResourceId"> arm id of source disk or source disk restore point. </param>
         /// <param name="osType"> The Operating System type. </param>
@@ -5002,36 +4939,31 @@ namespace Azure.ResourceManager.Compute.Models
         /// <param name="securityProfile"> Contains the security related information for the resource. </param>
         /// <param name="logicalSectorSize"> Logical sector size in bytes for disk restore points of UltraSSD_LRS and PremiumV2_LRS disks. Supported values are 512 and 4096. 4096 is the default. </param>
         /// <param name="snapshotAccessState"> The state of snapshot which determines the access availability of the snapshot. </param>
+        /// <param name="name"> The name of the disk restore point created. </param>
         /// <returns> A new <see cref="Compute.DiskRestorePointData"/> instance for mocking. </returns>
-        public static DiskRestorePointData DiskRestorePointData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DateTimeOffset? timeCreated = default, ResourceIdentifier sourceResourceId = default, SupportedOperatingSystemType? osType = default, HyperVGeneration? hyperVGeneration = default, DiskPurchasePlan purchasePlan = default, SupportedCapabilities supportedCapabilities = default, string familyId = default, string sourceUniqueId = default, DiskEncryption encryption = default, bool? supportsHibernation = default, NetworkAccessPolicy? networkAccessPolicy = default, DiskPublicNetworkAccess? publicNetworkAccess = default, ResourceIdentifier diskAccessId = default, float? completionPercent = default, string replicationState = default, AzureLocation? sourceResourceLocation = default, DiskSecurityProfile securityProfile = default, int? logicalSectorSize = default, SnapshotAccessState? snapshotAccessState = default)
+        public static DiskRestorePointData DiskRestorePointData(DateTimeOffset? timeCreated = default, ResourceIdentifier sourceResourceId = default, SupportedOperatingSystemType? osType = default, HyperVGeneration? hyperVGeneration = default, DiskPurchasePlan purchasePlan = default, SupportedCapabilities supportedCapabilities = default, string familyId = default, string sourceUniqueId = default, DiskEncryption encryption = default, bool? supportsHibernation = default, NetworkAccessPolicy? networkAccessPolicy = default, DiskPublicNetworkAccess? publicNetworkAccess = default, ResourceIdentifier diskAccessId = default, float? completionPercent = default, string replicationState = default, AzureLocation? sourceResourceLocation = default, DiskSecurityProfile securityProfile = default, int? logicalSectorSize = default, SnapshotAccessState? snapshotAccessState = default, string name = default)
         {
-            return new DiskRestorePointData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                timeCreated is null && sourceResourceId is null && osType is null && hyperVGeneration is null && purchasePlan is null && supportedCapabilities is null && familyId is null && sourceUniqueId is null && encryption is null && supportsHibernation is null && networkAccessPolicy is null && publicNetworkAccess is null && diskAccessId is null && completionPercent is null && replicationState is null && sourceResourceLocation is null && securityProfile is null && logicalSectorSize is null && snapshotAccessState is null ? default : new DiskRestorePointProperties(
-                    timeCreated,
-                    sourceResourceId,
-                    osType,
-                    hyperVGeneration,
-                    purchasePlan,
-                    supportedCapabilities,
-                    familyId,
-                    sourceUniqueId,
-                    encryption,
-                    supportsHibernation,
-                    networkAccessPolicy,
-                    publicNetworkAccess,
-                    diskAccessId,
-                    completionPercent,
-                    replicationState,
-                    sourceResourceLocation,
-                    securityProfile,
-                    logicalSectorSize,
-                    snapshotAccessState,
-                    default),
-                default);
+            return new DiskRestorePointData(timeCreated is null && sourceResourceId is null && osType is null && hyperVGeneration is null && purchasePlan is null && supportedCapabilities is null && familyId is null && sourceUniqueId is null && encryption is null && supportsHibernation is null && networkAccessPolicy is null && publicNetworkAccess is null && diskAccessId is null && completionPercent is null && replicationState is null && sourceResourceLocation is null && securityProfile is null && logicalSectorSize is null && snapshotAccessState is null ? default : new DiskRestorePointProperties(
+                timeCreated,
+                sourceResourceId,
+                osType,
+                hyperVGeneration,
+                purchasePlan,
+                supportedCapabilities,
+                familyId,
+                sourceUniqueId,
+                encryption,
+                supportsHibernation,
+                networkAccessPolicy,
+                publicNetworkAccess,
+                diskAccessId,
+                completionPercent,
+                replicationState,
+                sourceResourceLocation,
+                securityProfile,
+                logicalSectorSize,
+                snapshotAccessState,
+                default), name, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -5313,10 +5245,6 @@ namespace Azure.ResourceManager.Compute.Models
             return new RegionalSharingStatus(region, state, details, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="description"> The description of this Shared Image Gallery resource. This property is updatable. </param>
         /// <param name="provisioningState"> The provisioning state, which only appears in the response. </param>
         /// <param name="sharingProfile"> Profile for gallery sharing to subscription or tenant. </param>
@@ -5326,26 +5254,18 @@ namespace Azure.ResourceManager.Compute.Models
         /// <param name="identity"> The identity of the gallery, if configured. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <returns> A new <see cref="Models.GalleryPatch"/> instance for mocking. </returns>
-        public static GalleryPatch GalleryPatch(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default, GalleryProvisioningState? provisioningState = default, SharingProfile sharingProfile = default, SoftDeletePolicy softDeletePolicy = default, SharingStatus sharingStatus = default, string identifierUniqueName = default, ManagedServiceIdentity identity = default, IDictionary<string, string> tags = default)
+        public static GalleryPatch GalleryPatch(string description = default, GalleryProvisioningState? provisioningState = default, SharingProfile sharingProfile = default, SoftDeletePolicy softDeletePolicy = default, SharingStatus sharingStatus = default, string identifierUniqueName = default, ManagedServiceIdentity identity = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new GalleryPatch(
-                id,
-                name,
-                resourceType,
-                systemData,
-                description is null && identifierUniqueName is null && provisioningState is null && sharingProfile is null && softDeletePolicy is null && sharingStatus is null ? default : new GalleryProperties(
-                    description,
-                    identifierUniqueName is null ? default : new GalleryIdentifier(identifierUniqueName, default),
-                    provisioningState,
-                    sharingProfile,
-                    softDeletePolicy,
-                    sharingStatus,
-                    default),
-                identity,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new GalleryPatch(description is null && identifierUniqueName is null && provisioningState is null && sharingProfile is null && softDeletePolicy is null && sharingStatus is null ? default : new GalleryProperties(
+                description,
+                identifierUniqueName is null ? default : new GalleryIdentifier(identifierUniqueName, default),
+                provisioningState,
+                sharingProfile,
+                softDeletePolicy,
+                sharingStatus,
+                default), identity, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> The security profile of a gallery image version. </summary>
@@ -5562,10 +5482,6 @@ namespace Azure.ResourceManager.Compute.Models
             return new GalleryImageFeature(name, value, startsAtVersion, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="description"> The description of this gallery image definition resource. This property is updatable. </param>
         /// <param name="eula"> The Eula agreement for the gallery image definition. </param>
         /// <param name="privacyStatementUri"> The privacy statement uri. </param>
@@ -5584,35 +5500,28 @@ namespace Azure.ResourceManager.Compute.Models
         /// <param name="disallowedDiskTypes"> A list of disk types. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <returns> A new <see cref="Models.GalleryImagePatch"/> instance for mocking. </returns>
-        public static GalleryImagePatch GalleryImagePatch(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default, string eula = default, Uri privacyStatementUri = default, Uri releaseNoteUri = default, SupportedOperatingSystemType? osType = default, OperatingSystemStateType? osState = default, HyperVGeneration? hyperVGeneration = default, DateTimeOffset? endOfLifeOn = default, GalleryImageIdentifier identifier = default, RecommendedMachineConfiguration recommended = default, ImagePurchasePlan purchasePlan = default, GalleryProvisioningState? provisioningState = default, IEnumerable<GalleryImageFeature> features = default, ArchitectureType? architecture = default, bool? allowUpdateImage = default, IEnumerable<string> disallowedDiskTypes = default, IDictionary<string, string> tags = default)
+        public static GalleryImagePatch GalleryImagePatch(string description = default, string eula = default, Uri privacyStatementUri = default, Uri releaseNoteUri = default, SupportedOperatingSystemType? osType = default, OperatingSystemStateType? osState = default, HyperVGeneration? hyperVGeneration = default, DateTimeOffset? endOfLifeOn = default, GalleryImageIdentifier identifier = default, RecommendedMachineConfiguration recommended = default, ImagePurchasePlan purchasePlan = default, GalleryProvisioningState? provisioningState = default, IEnumerable<GalleryImageFeature> features = default, ArchitectureType? architecture = default, bool? allowUpdateImage = default, IEnumerable<string> disallowedDiskTypes = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new GalleryImagePatch(
-                id,
-                name,
-                resourceType,
-                systemData,
-                description is null && eula is null && privacyStatementUri is null && releaseNoteUri is null && osType is null && osState is null && hyperVGeneration is null && endOfLifeOn is null && identifier is null && recommended is null && disallowedDiskTypes is null && purchasePlan is null && provisioningState is null && features is null && architecture is null && allowUpdateImage is null ? default : new GalleryImageProperties(
-                    description,
-                    eula,
-                    privacyStatementUri,
-                    releaseNoteUri,
-                    osType.GetValueOrDefault(),
-                    osState.GetValueOrDefault(),
-                    hyperVGeneration,
-                    endOfLifeOn,
-                    identifier,
-                    recommended,
-                    disallowedDiskTypes is null ? default : new Disallowed((disallowedDiskTypes ?? new ChangeTrackingList<string>()).ToList(), default),
-                    purchasePlan,
-                    provisioningState,
-                    (features ?? new ChangeTrackingList<GalleryImageFeature>()).ToList(),
-                    architecture,
-                    allowUpdateImage,
-                    default),
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new GalleryImagePatch(description is null && eula is null && privacyStatementUri is null && releaseNoteUri is null && osType is null && osState is null && hyperVGeneration is null && endOfLifeOn is null && identifier is null && recommended is null && disallowedDiskTypes is null && purchasePlan is null && provisioningState is null && features is null && architecture is null && allowUpdateImage is null ? default : new GalleryImageProperties(
+                description,
+                eula,
+                privacyStatementUri,
+                releaseNoteUri,
+                osType.GetValueOrDefault(),
+                osState.GetValueOrDefault(),
+                hyperVGeneration,
+                endOfLifeOn,
+                identifier,
+                recommended,
+                disallowedDiskTypes is null ? default : new Disallowed((disallowedDiskTypes ?? new ChangeTrackingList<string>()).ToList(), default),
+                purchasePlan,
+                provisioningState,
+                (features ?? new ChangeTrackingList<GalleryImageFeature>()).ToList(),
+                architecture,
+                allowUpdateImage,
+                default), tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -6006,10 +5915,6 @@ namespace Azure.ResourceManager.Compute.Models
             return new MetadataKeyValue(metadataKey, metadataValue, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="publishingProfile"> The publishing profile of a gallery image Version. </param>
         /// <param name="provisioningState"> The provisioning state, which only appears in the response. </param>
         /// <param name="storageProfile"> This is the storage profile of a Gallery Image Version. </param>
@@ -6021,28 +5926,21 @@ namespace Azure.ResourceManager.Compute.Models
         /// <param name="imageMetadataProfiles"> The image metadata profiles associated with the gallery image version. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <returns> A new <see cref="Models.GalleryImageVersionPatch"/> instance for mocking. </returns>
-        public static GalleryImageVersionPatch GalleryImageVersionPatch(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, GalleryImageVersionPublishingProfile publishingProfile = default, GalleryProvisioningState? provisioningState = default, GalleryImageVersionStorageProfile storageProfile = default, GalleryImageVersionSafetyProfile safetyProfile = default, ReplicationStatus replicationStatus = default, ImageVersionSecurityProfile securityProfile = default, bool? isRestoreEnabled = default, GalleryImageValidationsProfile validationsProfile = default, IEnumerable<ImageMetadataProfile> imageMetadataProfiles = default, IDictionary<string, string> tags = default)
+        public static GalleryImageVersionPatch GalleryImageVersionPatch(GalleryImageVersionPublishingProfile publishingProfile = default, GalleryProvisioningState? provisioningState = default, GalleryImageVersionStorageProfile storageProfile = default, GalleryImageVersionSafetyProfile safetyProfile = default, ReplicationStatus replicationStatus = default, ImageVersionSecurityProfile securityProfile = default, bool? isRestoreEnabled = default, GalleryImageValidationsProfile validationsProfile = default, IEnumerable<ImageMetadataProfile> imageMetadataProfiles = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new GalleryImageVersionPatch(
-                id,
-                name,
-                resourceType,
-                systemData,
-                publishingProfile is null && provisioningState is null && storageProfile is null && safetyProfile is null && replicationStatus is null && securityProfile is null && isRestoreEnabled is null && validationsProfile is null && imageMetadataProfiles is null ? default : new GalleryImageVersionProperties(
-                    publishingProfile,
-                    provisioningState,
-                    storageProfile,
-                    safetyProfile,
-                    replicationStatus,
-                    securityProfile,
-                    isRestoreEnabled,
-                    validationsProfile,
-                    (imageMetadataProfiles ?? new ChangeTrackingList<ImageMetadataProfile>()).ToList(),
-                    default),
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new GalleryImageVersionPatch(publishingProfile is null && provisioningState is null && storageProfile is null && safetyProfile is null && replicationStatus is null && securityProfile is null && isRestoreEnabled is null && validationsProfile is null && imageMetadataProfiles is null ? default : new GalleryImageVersionProperties(
+                publishingProfile,
+                provisioningState,
+                storageProfile,
+                safetyProfile,
+                replicationStatus,
+                securityProfile,
+                isRestoreEnabled,
+                validationsProfile,
+                (imageMetadataProfiles ?? new ChangeTrackingList<ImageMetadataProfile>()).ToList(),
+                default), tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -6113,10 +6011,6 @@ namespace Azure.ResourceManager.Compute.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="description"> The description of this gallery Application Definition resource. This property is updatable. </param>
         /// <param name="eula"> The Eula agreement for the gallery Application Definition. </param>
         /// <param name="privacyStatementUri"> The privacy statement uri. </param>
@@ -6126,26 +6020,19 @@ namespace Azure.ResourceManager.Compute.Models
         /// <param name="customActions"> A list of custom actions that can be performed with all of the Gallery Application Versions within this Gallery Application. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <returns> A new <see cref="Models.GalleryApplicationPatch"/> instance for mocking. </returns>
-        public static GalleryApplicationPatch GalleryApplicationPatch(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default, string eula = default, Uri privacyStatementUri = default, Uri releaseNoteUri = default, DateTimeOffset? endOfLifeOn = default, SupportedOperatingSystemType? supportedOSType = default, IEnumerable<GalleryApplicationCustomAction> customActions = default, IDictionary<string, string> tags = default)
+        public static GalleryApplicationPatch GalleryApplicationPatch(string description = default, string eula = default, Uri privacyStatementUri = default, Uri releaseNoteUri = default, DateTimeOffset? endOfLifeOn = default, SupportedOperatingSystemType? supportedOSType = default, IEnumerable<GalleryApplicationCustomAction> customActions = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new GalleryApplicationPatch(
-                id,
-                name,
-                resourceType,
-                systemData,
-                description is null && eula is null && privacyStatementUri is null && releaseNoteUri is null && endOfLifeOn is null && supportedOSType is null && customActions is null ? default : new GalleryApplicationProperties(
-                    description,
-                    eula,
-                    privacyStatementUri,
-                    releaseNoteUri,
-                    endOfLifeOn,
-                    supportedOSType.GetValueOrDefault(),
-                    (customActions ?? new ChangeTrackingList<GalleryApplicationCustomAction>()).ToList(),
-                    default),
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new GalleryApplicationPatch(description is null && eula is null && privacyStatementUri is null && releaseNoteUri is null && endOfLifeOn is null && supportedOSType is null && customActions is null ? default : new GalleryApplicationProperties(
+                description,
+                eula,
+                privacyStatementUri,
+                releaseNoteUri,
+                endOfLifeOn,
+                supportedOSType.GetValueOrDefault(),
+                (customActions ?? new ChangeTrackingList<GalleryApplicationCustomAction>()).ToList(),
+                default), tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -6254,28 +6141,17 @@ namespace Azure.ResourceManager.Compute.Models
             return new GalleryApplicationVersionSafetyProfile(allowDeletionOfReplicatedLocations, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="publishingProfile"> The publishing profile of a gallery image version. </param>
         /// <param name="provisioningState"> The provisioning state, which only appears in the response. </param>
         /// <param name="replicationStatus"> This is the replication status of the gallery image version. </param>
         /// <param name="allowDeletionOfReplicatedLocations"> Indicates whether or not removing this Gallery Image Version from replicated regions is allowed. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <returns> A new <see cref="Models.GalleryApplicationVersionPatch"/> instance for mocking. </returns>
-        public static GalleryApplicationVersionPatch GalleryApplicationVersionPatch(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, GalleryApplicationVersionPublishingProfile publishingProfile = default, GalleryProvisioningState? provisioningState = default, ReplicationStatus replicationStatus = default, bool? allowDeletionOfReplicatedLocations = default, IDictionary<string, string> tags = default)
+        public static GalleryApplicationVersionPatch GalleryApplicationVersionPatch(GalleryApplicationVersionPublishingProfile publishingProfile = default, GalleryProvisioningState? provisioningState = default, ReplicationStatus replicationStatus = default, bool? allowDeletionOfReplicatedLocations = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new GalleryApplicationVersionPatch(
-                id,
-                name,
-                resourceType,
-                systemData,
-                publishingProfile is null && allowDeletionOfReplicatedLocations is null && provisioningState is null && replicationStatus is null ? default : new GalleryApplicationVersionProperties(publishingProfile, allowDeletionOfReplicatedLocations is null ? default : new GalleryApplicationVersionSafetyProfile(allowDeletionOfReplicatedLocations, default), provisioningState, replicationStatus, default),
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new GalleryApplicationVersionPatch(publishingProfile is null && allowDeletionOfReplicatedLocations is null && provisioningState is null && replicationStatus is null ? default : new GalleryApplicationVersionProperties(publishingProfile, allowDeletionOfReplicatedLocations is null ? default : new GalleryApplicationVersionSafetyProfile(allowDeletionOfReplicatedLocations, default), provisioningState, replicationStatus, default), tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> Specifies information about the gallery Script Definition that you want to create or update. </summary>
@@ -6324,10 +6200,6 @@ namespace Azure.ResourceManager.Compute.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="description"> The description of this gallery script definition resource. This property is updatable. </param>
         /// <param name="eula"> The Eula agreement (End User License Agreement) for the gallery Script Definition. </param>
         /// <param name="privacyStatementUri"> The privacy statement uri. </param>
@@ -6337,26 +6209,19 @@ namespace Azure.ResourceManager.Compute.Models
         /// <param name="provisioningState"> The provisioning state, which only appears in the response. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <returns> A new <see cref="Models.GalleryScriptPatch"/> instance for mocking. </returns>
-        public static GalleryScriptPatch GalleryScriptPatch(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default, string eula = default, Uri privacyStatementUri = default, Uri releaseNoteUri = default, DateTimeOffset? endOfLifeOn = default, SupportedOperatingSystemType? supportedOSType = default, GalleryProvisioningState? provisioningState = default, IDictionary<string, string> tags = default)
+        public static GalleryScriptPatch GalleryScriptPatch(string description = default, string eula = default, Uri privacyStatementUri = default, Uri releaseNoteUri = default, DateTimeOffset? endOfLifeOn = default, SupportedOperatingSystemType? supportedOSType = default, GalleryProvisioningState? provisioningState = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new GalleryScriptPatch(
-                id,
-                name,
-                resourceType,
-                systemData,
-                description is null && eula is null && privacyStatementUri is null && releaseNoteUri is null && endOfLifeOn is null && supportedOSType is null && provisioningState is null ? default : new GalleryScriptProperties(
-                    description,
-                    eula,
-                    privacyStatementUri,
-                    releaseNoteUri,
-                    endOfLifeOn,
-                    supportedOSType.GetValueOrDefault(),
-                    provisioningState,
-                    default),
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new GalleryScriptPatch(description is null && eula is null && privacyStatementUri is null && releaseNoteUri is null && endOfLifeOn is null && supportedOSType is null && provisioningState is null ? default : new GalleryScriptProperties(
+                description,
+                eula,
+                privacyStatementUri,
+                releaseNoteUri,
+                endOfLifeOn,
+                supportedOSType.GetValueOrDefault(),
+                provisioningState,
+                default), tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> Concrete tracked resource types can be created by aliasing this type using a specific property type. </summary>
@@ -6480,28 +6345,17 @@ namespace Azure.ResourceManager.Compute.Models
             return new GalleryScriptVersionSafetyProfile(allowDeletionOfReplicatedLocations, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="publishingProfile"> The publishing profile of a gallery image version. </param>
         /// <param name="provisioningState"> The provisioning state, which only appears in the response. </param>
         /// <param name="replicationStatus"> This is the replication status of the gallery image version. </param>
         /// <param name="allowDeletionOfReplicatedLocations"> Indicates whether or not removing this Gallery Image Version from replicated regions is allowed. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <returns> A new <see cref="Models.GalleryScriptVersionPatch"/> instance for mocking. </returns>
-        public static GalleryScriptVersionPatch GalleryScriptVersionPatch(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, GalleryScriptVersionPublishingProfile publishingProfile = default, GalleryProvisioningState? provisioningState = default, ReplicationStatus replicationStatus = default, bool? allowDeletionOfReplicatedLocations = default, IDictionary<string, string> tags = default)
+        public static GalleryScriptVersionPatch GalleryScriptVersionPatch(GalleryScriptVersionPublishingProfile publishingProfile = default, GalleryProvisioningState? provisioningState = default, ReplicationStatus replicationStatus = default, bool? allowDeletionOfReplicatedLocations = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new GalleryScriptVersionPatch(
-                id,
-                name,
-                resourceType,
-                systemData,
-                publishingProfile is null && allowDeletionOfReplicatedLocations is null && provisioningState is null && replicationStatus is null ? default : new GalleryScriptVersionProperties(publishingProfile, allowDeletionOfReplicatedLocations is null ? default : new GalleryScriptVersionSafetyProfile(allowDeletionOfReplicatedLocations, default), provisioningState, replicationStatus, default),
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new GalleryScriptVersionPatch(publishingProfile is null && allowDeletionOfReplicatedLocations is null && provisioningState is null && replicationStatus is null ? default : new GalleryScriptVersionProperties(publishingProfile, allowDeletionOfReplicatedLocations is null ? default : new GalleryScriptVersionSafetyProfile(allowDeletionOfReplicatedLocations, default), provisioningState, replicationStatus, default), tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> Specifies information about the gallery inVMAccessControlProfile that you want to create or update. </summary>
@@ -6548,25 +6402,14 @@ namespace Azure.ResourceManager.Compute.Models
         }
 
         /// <summary> Specifies information about the gallery inVMAccessControlProfile that you want to update. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Describes the properties of a gallery inVMAccessControlProfile. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <returns> A new <see cref="Models.GalleryInVmAccessControlProfilePatch"/> instance for mocking. </returns>
-        public static GalleryInVmAccessControlProfilePatch GalleryInVmAccessControlProfilePatch(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, GalleryInVmAccessControlProfileProperties properties = default, IDictionary<string, string> tags = default)
+        public static GalleryInVmAccessControlProfilePatch GalleryInVmAccessControlProfilePatch(GalleryInVmAccessControlProfileProperties properties = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new GalleryInVmAccessControlProfilePatch(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new GalleryInVmAccessControlProfilePatch(properties, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -6676,10 +6519,6 @@ namespace Azure.ResourceManager.Compute.Models
             return new GalleryInVmAccessControlRulesRoleAssignment(role, (identities ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="targetLocations"> The target regions where the Resource Profile version is going to be replicated to. This property is updatable. </param>
         /// <param name="excludeFromLatest"> If set to true, Virtual Machines deployed from the latest version of the Resource Profile won't use this Profile version. </param>
         /// <param name="publishedOn"> The timestamp for when the Resource Profile Version is published. </param>
@@ -6690,27 +6529,20 @@ namespace Azure.ResourceManager.Compute.Models
         /// <param name="rules"> This is the Access Control Rules specification for an inVMAccessControlProfile version. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <returns> A new <see cref="Models.GalleryInVmAccessControlProfileVersionPatch"/> instance for mocking. </returns>
-        public static GalleryInVmAccessControlProfileVersionPatch GalleryInVmAccessControlProfileVersionPatch(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<TargetRegion> targetLocations = default, bool? excludeFromLatest = default, DateTimeOffset? publishedOn = default, GalleryProvisioningState? provisioningState = default, ReplicationStatus replicationStatus = default, GalleryInVmAccessControlRulesMode? mode = default, ComputeGalleryEndpointAccess? defaultAccess = default, GalleryInVmAccessControlRules rules = default, IDictionary<string, string> tags = default)
+        public static GalleryInVmAccessControlProfileVersionPatch GalleryInVmAccessControlProfileVersionPatch(IEnumerable<TargetRegion> targetLocations = default, bool? excludeFromLatest = default, DateTimeOffset? publishedOn = default, GalleryProvisioningState? provisioningState = default, ReplicationStatus replicationStatus = default, GalleryInVmAccessControlRulesMode? mode = default, ComputeGalleryEndpointAccess? defaultAccess = default, GalleryInVmAccessControlRules rules = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new GalleryInVmAccessControlProfileVersionPatch(
-                id,
-                name,
-                resourceType,
-                systemData,
-                targetLocations is null && excludeFromLatest is null && publishedOn is null && provisioningState is null && replicationStatus is null && mode is null && defaultAccess is null && rules is null ? default : new GalleryInVmAccessControlProfileVersionProperties(
-                    (targetLocations ?? new ChangeTrackingList<TargetRegion>()).ToList(),
-                    excludeFromLatest,
-                    publishedOn,
-                    provisioningState,
-                    replicationStatus,
-                    default,
-                    mode.GetValueOrDefault(),
-                    defaultAccess.GetValueOrDefault(),
-                    rules),
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new GalleryInVmAccessControlProfileVersionPatch(targetLocations is null && excludeFromLatest is null && publishedOn is null && provisioningState is null && replicationStatus is null && mode is null && defaultAccess is null && rules is null ? default : new GalleryInVmAccessControlProfileVersionProperties(
+                (targetLocations ?? new ChangeTrackingList<TargetRegion>()).ToList(),
+                excludeFromLatest,
+                publishedOn,
+                provisioningState,
+                replicationStatus,
+                default,
+                mode.GetValueOrDefault(),
+                defaultAccess.GetValueOrDefault(),
+                rules), tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <param name="name"> Resource name. </param>
@@ -7123,6 +6955,478 @@ namespace Azure.ResourceManager.Compute.Models
             return new ComputeResourceSkuRestrictionInfo((locations ?? new ChangeTrackingList<AzureLocation>()).ToList(), (zones ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
+        /// <summary> Describes a Virtual Machine Scale Set Extension. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the extension. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="forceUpdateTag"> If a value is provided and is different from the previous value, the extension handler will be forced to update even if the extension configuration has not changed. </param>
+        /// <param name="publisher"> The name of the extension handler publisher. </param>
+        /// <param name="extensionType"> Specifies the type of the extension; an example is "CustomScriptExtension". </param>
+        /// <param name="typeHandlerVersion"> Specifies the Major.Minor version of the script handler. Customer is able to specify only the Major.Minor version of an extension, Azure platform will deliver the latest Patch.Hotfix version in the Major.Minor series. </param>
+        /// <param name="autoUpgradeMinorVersion"> Indicates whether the extension should use a newer minor version if one is available at deployment time. Once deployed, however, the extension will not upgrade minor versions unless redeployed, even with this property set to true. </param>
+        /// <param name="enableAutomaticUpgrade"> Indicates whether the extension should be automatically upgraded by the platform if there is a newer version of the extension available. </param>
+        /// <param name="settings"> Json formatted public settings for the extension. </param>
+        /// <param name="protectedSettings"> The extension can contain either protectedSettings or protectedSettingsFromKeyVault or no protected settings at all. </param>
+        /// <param name="provisioningState"> The provisioning state, which only appears in the response. </param>
+        /// <param name="provisionAfterExtensions"> Collection of extension names after which this extension needs to be provisioned. </param>
+        /// <param name="suppressFailures"> Indicates whether failures stemming from the extension will be suppressed (Operational failures such as not connecting to the VM will not be suppressed regardless of this value). The default is false. </param>
+        /// <param name="keyVaultProtectedSettings"> The extensions protected settings that are passed by reference, and consumed from key vault. </param>
+        /// <returns> A new <see cref="Models.VirtualMachineScaleSetExtensionPatch"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static VirtualMachineScaleSetExtensionPatch VirtualMachineScaleSetExtensionPatch(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string forceUpdateTag, string publisher, string extensionType, string typeHandlerVersion, bool? autoUpgradeMinorVersion, bool? enableAutomaticUpgrade, BinaryData settings, BinaryData protectedSettings, string provisioningState, IEnumerable<string> provisionAfterExtensions, bool? suppressFailures, KeyVaultSecretReference keyVaultProtectedSettings)
+        {
+            return new VirtualMachineScaleSetExtensionPatch(name, default, forceUpdateTag is null && publisher is null && extensionType is null && typeHandlerVersion is null && autoUpgradeMinorVersion is null && enableAutomaticUpgrade is null && settings is null && protectedSettings is null && provisioningState is null && provisionAfterExtensions is null && suppressFailures is null && keyVaultProtectedSettings is null ? default : new VirtualMachineScaleSetExtensionProperties(
+                forceUpdateTag,
+                publisher,
+                extensionType,
+                typeHandlerVersion,
+                autoUpgradeMinorVersion,
+                enableAutomaticUpgrade,
+                settings,
+                protectedSettings,
+                provisioningState,
+                (provisionAfterExtensions ?? new ChangeTrackingList<string>()).ToList(),
+                suppressFailures,
+                keyVaultProtectedSettings,
+                default), default);
+        }
+
+        /// <summary> Defines a virtual machine scale set lifecycle hook event. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the VMScaleSetLifecycleHookEvent. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Defines the virtual machine scale set lifecycle hook event properties. </param>
+        /// <returns> A new <see cref="Compute.VirtualMachineScaleSetLifecycleHookEventData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static VirtualMachineScaleSetLifecycleHookEventData VirtualMachineScaleSetLifecycleHookEventData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, VirtualMachineScaleSetLifecycleHookEventProperties properties)
+        {
+            return new VirtualMachineScaleSetLifecycleHookEventData(properties, name, default);
+        }
+
+        /// <summary> Describes a VMSS VM Extension. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Resource name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="forceUpdateTag"> How the extension handler should be forced to update even if the extension configuration has not changed. </param>
+        /// <param name="publisher"> The name of the extension handler publisher. </param>
+        /// <param name="extensionType"> Specifies the type of the extension; an example is "CustomScriptExtension". </param>
+        /// <param name="typeHandlerVersion"> Specifies the Major.Minor version of the script handler. Customer is able to specify only the Major.Minor version of an extension, Azure platform will deliver the latest Patch.Hotfix version in the Major.Minor series. </param>
+        /// <param name="autoUpgradeMinorVersion"> Indicates whether the extension should use a newer minor version if one is available at deployment time. Once deployed, however, the extension will not upgrade minor versions unless redeployed, even with this property set to true. </param>
+        /// <param name="enableAutomaticUpgrade"> Indicates whether the extension should be automatically upgraded by the platform if there is a newer version of the extension available. </param>
+        /// <param name="settings"> Json formatted public settings for the extension. </param>
+        /// <param name="protectedSettings"> The extension can contain either protectedSettings or protectedSettingsFromKeyVault or no protected settings at all. </param>
+        /// <param name="provisioningState"> The provisioning state, which only appears in the response. </param>
+        /// <param name="instanceView"> The virtual machine extension instance view. </param>
+        /// <param name="suppressFailures"> Indicates whether failures stemming from the extension will be suppressed (Operational failures such as not connecting to the VM will not be suppressed regardless of this value). The default is false. </param>
+        /// <param name="keyVaultProtectedSettings"> The extensions protected settings that are passed by reference, and consumed from key vault. </param>
+        /// <param name="provisionAfterExtensions"> Collection of extension names after which this extension needs to be provisioned. </param>
+        /// <param name="location"> The location of the extension. </param>
+        /// <returns> A new <see cref="Compute.VirtualMachineScaleSetVmExtensionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static VirtualMachineScaleSetVmExtensionData VirtualMachineScaleSetVmExtensionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string forceUpdateTag, string publisher, string extensionType, string typeHandlerVersion, bool? autoUpgradeMinorVersion, bool? enableAutomaticUpgrade, BinaryData settings, BinaryData protectedSettings, string provisioningState, VirtualMachineExtensionInstanceView instanceView, bool? suppressFailures, KeyVaultSecretReference keyVaultProtectedSettings, IEnumerable<string> provisionAfterExtensions, AzureLocation? location)
+        {
+            return new VirtualMachineScaleSetVmExtensionData(forceUpdateTag is null && publisher is null && extensionType is null && typeHandlerVersion is null && autoUpgradeMinorVersion is null && enableAutomaticUpgrade is null && settings is null && protectedSettings is null && provisioningState is null && instanceView is null && suppressFailures is null && keyVaultProtectedSettings is null && provisionAfterExtensions is null ? default : new VirtualMachineExtensionProperties(
+                forceUpdateTag,
+                publisher,
+                extensionType,
+                typeHandlerVersion,
+                autoUpgradeMinorVersion,
+                enableAutomaticUpgrade,
+                settings,
+                protectedSettings,
+                provisioningState,
+                instanceView,
+                suppressFailures,
+                keyVaultProtectedSettings,
+                (provisionAfterExtensions ?? new ChangeTrackingList<string>()).ToList(),
+                default), location, default, name, default);
+        }
+
+        /// <summary> Describes a VMSS VM Extension. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the extension. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="forceUpdateTag"> How the extension handler should be forced to update even if the extension configuration has not changed. </param>
+        /// <param name="publisher"> The name of the extension handler publisher. </param>
+        /// <param name="extensionType"> Specifies the type of the extension; an example is "CustomScriptExtension". </param>
+        /// <param name="typeHandlerVersion"> Specifies the Major.Minor version of the script handler. Customer is able to specify only the Major.Minor version of an extension, Azure platform will deliver the latest Patch.Hotfix version in the Major.Minor series. </param>
+        /// <param name="autoUpgradeMinorVersion"> Indicates whether the extension should use a newer minor version if one is available at deployment time. Once deployed, however, the extension will not upgrade minor versions unless redeployed, even with this property set to true. </param>
+        /// <param name="enableAutomaticUpgrade"> Indicates whether the extension should be automatically upgraded by the platform if there is a newer version of the extension available. </param>
+        /// <param name="settings"> Json formatted public settings for the extension. </param>
+        /// <param name="protectedSettings"> The extension can contain either protectedSettings or protectedSettingsFromKeyVault or no protected settings at all. </param>
+        /// <param name="suppressFailures"> Indicates whether failures stemming from the extension will be suppressed (Operational failures such as not connecting to the VM will not be suppressed regardless of this value). The default is false. </param>
+        /// <param name="keyVaultProtectedSettings"> The extensions protected settings that are passed by reference, and consumed from key vault. </param>
+        /// <returns> A new <see cref="Models.VirtualMachineScaleSetVmExtensionPatch"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static VirtualMachineScaleSetVmExtensionPatch VirtualMachineScaleSetVmExtensionPatch(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string forceUpdateTag, string publisher, string extensionType, string typeHandlerVersion, bool? autoUpgradeMinorVersion, bool? enableAutomaticUpgrade, BinaryData settings, BinaryData protectedSettings, bool? suppressFailures, KeyVaultSecretReference keyVaultProtectedSettings)
+        {
+            return new VirtualMachineScaleSetVmExtensionPatch(name, default, forceUpdateTag is null && publisher is null && extensionType is null && typeHandlerVersion is null && autoUpgradeMinorVersion is null && enableAutomaticUpgrade is null && settings is null && protectedSettings is null && suppressFailures is null && keyVaultProtectedSettings is null ? default : new VirtualMachineExtensionUpdateProperties(
+                forceUpdateTag,
+                publisher,
+                extensionType,
+                typeHandlerVersion,
+                autoUpgradeMinorVersion,
+                enableAutomaticUpgrade,
+                settings,
+                protectedSettings,
+                suppressFailures,
+                keyVaultProtectedSettings,
+                default), default);
+        }
+
+        /// <summary> Restore Point details. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the restore point. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="excludedDisks"> List of disk resource ids that the customer wishes to exclude from the restore point. If no disks are specified, all disks will be included. </param>
+        /// <param name="sourceMetadata"> Gets the details of the VM captured at the time of the restore point creation. </param>
+        /// <param name="provisioningState"> Gets the provisioning state of the restore point. </param>
+        /// <param name="consistencyMode"> ConsistencyMode of the RestorePoint. Can be specified in the input while creating a restore point. For now, only CrashConsistent is accepted as a valid input. Please refer to https://aka.ms/RestorePoints for more details. </param>
+        /// <param name="timeCreated"> Gets the creation time of the restore point. </param>
+        /// <param name="instanceView"> The restore point instance view. </param>
+        /// <param name="instantAccessDurationMinutes"> This property determines the time in minutes the snapshot is retained as instant access for restoring Premium SSD v2 or Ultra disk with fast restore performance in this restore point. </param>
+        /// <param name="sourceRestorePointId"> The ARM resource id in the form of /subscriptions/{SubscriptionId}/resourceGroups/{ResourceGroupName}/... </param>
+        /// <returns> A new <see cref="Compute.RestorePointData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RestorePointData RestorePointData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IEnumerable<ComputeApiEntityReference> excludedDisks, RestorePointSourceMetadata sourceMetadata, string provisioningState, ConsistencyModeType? consistencyMode, DateTimeOffset? timeCreated, RestorePointInstanceView instanceView, int? instantAccessDurationMinutes, ResourceIdentifier sourceRestorePointId)
+        {
+            return new RestorePointData(excludedDisks is null && sourceMetadata is null && provisioningState is null && consistencyMode is null && timeCreated is null && sourceRestorePointId is null && instanceView is null && instantAccessDurationMinutes is null ? default : new RestorePointProperties(
+                (excludedDisks ?? new ChangeTrackingList<ComputeApiEntityReference>()).ToList(),
+                sourceMetadata,
+                provisioningState,
+                consistencyMode,
+                timeCreated,
+                sourceRestorePointId is null ? default : new ComputeApiEntityReference(sourceRestorePointId, default),
+                instanceView,
+                instantAccessDurationMinutes,
+                default), name, default);
+        }
+
+        /// <summary> The Private Endpoint Connection resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the private endpoint connection. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="connectionState"> A collection of information about the state of the connection between DiskAccess and Virtual Network. </param>
+        /// <param name="provisioningState"> The provisioning state of the private endpoint connection resource. </param>
+        /// <param name="privateEndpointId"> The ARM identifier for Private Endpoint. </param>
+        /// <returns> A new <see cref="Compute.ComputePrivateEndpointConnectionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ComputePrivateEndpointConnectionData ComputePrivateEndpointConnectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ComputePrivateLinkServiceConnectionState connectionState, ComputePrivateEndpointConnectionProvisioningState? provisioningState, ResourceIdentifier privateEndpointId)
+        {
+            return new ComputePrivateEndpointConnectionData(privateEndpointId is null && connectionState is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), connectionState, provisioningState, default), name, default);
+        }
+
+        /// <summary> A private link resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> private link resource name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="groupId"> The private link resource group id. </param>
+        /// <param name="requiredMembers"> The private link resource required member names. </param>
+        /// <param name="requiredZoneNames"> The private link resource DNS zone name. </param>
+        /// <returns> A new <see cref="Models.ComputePrivateLinkResourceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ComputePrivateLinkResourceData ComputePrivateLinkResourceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ResourceIdentifier groupId, IEnumerable<string> requiredMembers, IEnumerable<string> requiredZoneNames)
+        {
+            return new ComputePrivateLinkResourceData(groupId is null && requiredMembers is null && requiredZoneNames is null ? default : new ComputePrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default), default, name, default, default);
+        }
+
+        /// <summary> Properties of disk restore point. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the disk restore point created. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="timeCreated"> The timestamp of restorePoint creation. </param>
+        /// <param name="sourceResourceId"> arm id of source disk or source disk restore point. </param>
+        /// <param name="osType"> The Operating System type. </param>
+        /// <param name="hyperVGeneration"> The hypervisor generation of the Virtual Machine. Applicable to OS disks only. </param>
+        /// <param name="purchasePlan"> Purchase plan information for the the image from which the OS disk was created. </param>
+        /// <param name="supportedCapabilities"> List of supported capabilities for the image from which the OS disk was created. </param>
+        /// <param name="familyId"> id of the backing snapshot's MIS family. </param>
+        /// <param name="sourceUniqueId"> unique incarnation id of the source disk. </param>
+        /// <param name="encryption"> Encryption property can be used to encrypt data at rest with customer managed keys or platform managed keys. </param>
+        /// <param name="supportsHibernation"> Indicates the OS on a disk supports hibernation. </param>
+        /// <param name="networkAccessPolicy"> Policy for accessing the disk via network. </param>
+        /// <param name="publicNetworkAccess"> Policy for controlling export on the disk. </param>
+        /// <param name="diskAccessId"> ARM id of the DiskAccess resource for using private endpoints on disks. </param>
+        /// <param name="completionPercent"> Percentage complete for the background copy of disk restore point when source resource is from a different region. </param>
+        /// <param name="replicationState"> Replication state of disk restore point when source resource is from a different region. </param>
+        /// <param name="sourceResourceLocation"> Location of source disk or source disk restore point when source resource is from a different region. </param>
+        /// <param name="securityProfile"> Contains the security related information for the resource. </param>
+        /// <param name="logicalSectorSize"> Logical sector size in bytes for disk restore points of UltraSSD_LRS and PremiumV2_LRS disks. Supported values are 512 and 4096. 4096 is the default. </param>
+        /// <param name="snapshotAccessState"> The state of snapshot which determines the access availability of the snapshot. </param>
+        /// <returns> A new <see cref="Compute.DiskRestorePointData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DiskRestorePointData DiskRestorePointData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DateTimeOffset? timeCreated, ResourceIdentifier sourceResourceId, SupportedOperatingSystemType? osType, HyperVGeneration? hyperVGeneration, DiskPurchasePlan purchasePlan, SupportedCapabilities supportedCapabilities, string familyId, string sourceUniqueId, DiskEncryption encryption, bool? supportsHibernation, NetworkAccessPolicy? networkAccessPolicy, DiskPublicNetworkAccess? publicNetworkAccess, ResourceIdentifier diskAccessId, float? completionPercent, string replicationState, AzureLocation? sourceResourceLocation, DiskSecurityProfile securityProfile, int? logicalSectorSize, SnapshotAccessState? snapshotAccessState)
+        {
+            return new DiskRestorePointData(timeCreated is null && sourceResourceId is null && osType is null && hyperVGeneration is null && purchasePlan is null && supportedCapabilities is null && familyId is null && sourceUniqueId is null && encryption is null && supportsHibernation is null && networkAccessPolicy is null && publicNetworkAccess is null && diskAccessId is null && completionPercent is null && replicationState is null && sourceResourceLocation is null && securityProfile is null && logicalSectorSize is null && snapshotAccessState is null ? default : new DiskRestorePointProperties(
+                timeCreated,
+                sourceResourceId,
+                osType,
+                hyperVGeneration,
+                purchasePlan,
+                supportedCapabilities,
+                familyId,
+                sourceUniqueId,
+                encryption,
+                supportsHibernation,
+                networkAccessPolicy,
+                publicNetworkAccess,
+                diskAccessId,
+                completionPercent,
+                replicationState,
+                sourceResourceLocation,
+                securityProfile,
+                logicalSectorSize,
+                snapshotAccessState,
+                default), name, default);
+        }
+
+        /// <summary> Specifies information about the Shared Image Gallery that you want to update. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="description"> The description of this Shared Image Gallery resource. This property is updatable. </param>
+        /// <param name="provisioningState"> The provisioning state, which only appears in the response. </param>
+        /// <param name="sharingProfile"> Profile for gallery sharing to subscription or tenant. </param>
+        /// <param name="softDeletePolicy"> Contains information about the soft deletion policy of the gallery. </param>
+        /// <param name="sharingStatus"> Sharing status of current gallery. </param>
+        /// <param name="identifierUniqueName"> The unique name of the Shared Image Gallery. This name is generated automatically by Azure. </param>
+        /// <param name="identity"> The identity of the gallery, if configured. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <returns> A new <see cref="Models.GalleryPatch"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static GalleryPatch GalleryPatch(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string description, GalleryProvisioningState? provisioningState, SharingProfile sharingProfile, SoftDeletePolicy softDeletePolicy, SharingStatus sharingStatus, string identifierUniqueName, ManagedServiceIdentity identity, IDictionary<string, string> tags)
+        {
+            return new GalleryPatch(description is null && identifierUniqueName is null && provisioningState is null && sharingProfile is null && softDeletePolicy is null && sharingStatus is null ? default : new GalleryProperties(
+                description,
+                identifierUniqueName is null ? default : new GalleryIdentifier(identifierUniqueName, default),
+                provisioningState,
+                sharingProfile,
+                softDeletePolicy,
+                sharingStatus,
+                default), identity, tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
+        /// <summary> Specifies information about the gallery image definition that you want to update. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="description"> The description of this gallery image definition resource. This property is updatable. </param>
+        /// <param name="eula"> The Eula agreement for the gallery image definition. </param>
+        /// <param name="privacyStatementUri"> The privacy statement uri. </param>
+        /// <param name="releaseNoteUri"> The release note uri. </param>
+        /// <param name="osType"> This property allows you to specify the type of the OS that is included in the disk when creating a VM from a managed image. Possible values are: <b>Windows,</b> <b>Linux.</b>. </param>
+        /// <param name="osState"> This property allows the user to specify whether the virtual machines created under this image are 'Generalized' or 'Specialized'. </param>
+        /// <param name="hyperVGeneration"> The hypervisor generation of the Virtual Machine. Applicable to OS disks only. </param>
+        /// <param name="endOfLifeOn"> The end of life date of the gallery image definition. This property can be used for decommissioning purposes. This property is updatable. </param>
+        /// <param name="identifier"> This is the gallery image definition identifier. </param>
+        /// <param name="recommended"> The properties describe the recommended machine configuration for this Image Definition. These properties are updatable. </param>
+        /// <param name="purchasePlan"> Describes the gallery image definition purchase plan. This is used by marketplace images. </param>
+        /// <param name="provisioningState"> The provisioning state, which only appears in the response. </param>
+        /// <param name="features"> A list of gallery image features. </param>
+        /// <param name="architecture"> The architecture of the image. Applicable to OS disks only. </param>
+        /// <param name="allowUpdateImage"> Optional. Must be set to true if the gallery image features are being updated. </param>
+        /// <param name="disallowedDiskTypes"> A list of disk types. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <returns> A new <see cref="Models.GalleryImagePatch"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static GalleryImagePatch GalleryImagePatch(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string description, string eula, Uri privacyStatementUri, Uri releaseNoteUri, SupportedOperatingSystemType? osType, OperatingSystemStateType? osState, HyperVGeneration? hyperVGeneration, DateTimeOffset? endOfLifeOn, GalleryImageIdentifier identifier, RecommendedMachineConfiguration recommended, ImagePurchasePlan purchasePlan, GalleryProvisioningState? provisioningState, IEnumerable<GalleryImageFeature> features, ArchitectureType? architecture, bool? allowUpdateImage, IEnumerable<string> disallowedDiskTypes, IDictionary<string, string> tags)
+        {
+            return new GalleryImagePatch(description is null && eula is null && privacyStatementUri is null && releaseNoteUri is null && osType is null && osState is null && hyperVGeneration is null && endOfLifeOn is null && identifier is null && recommended is null && disallowedDiskTypes is null && purchasePlan is null && provisioningState is null && features is null && architecture is null && allowUpdateImage is null ? default : new GalleryImageProperties(
+                description,
+                eula,
+                privacyStatementUri,
+                releaseNoteUri,
+                osType.GetValueOrDefault(),
+                osState.GetValueOrDefault(),
+                hyperVGeneration,
+                endOfLifeOn,
+                identifier,
+                recommended,
+                disallowedDiskTypes is null ? default : new Disallowed((disallowedDiskTypes ?? new ChangeTrackingList<string>()).ToList(), default),
+                purchasePlan,
+                provisioningState,
+                (features ?? new ChangeTrackingList<GalleryImageFeature>()).ToList(),
+                architecture,
+                allowUpdateImage,
+                default), tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
+        /// <summary> Specifies information about the gallery image version that you want to update. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="publishingProfile"> The publishing profile of a gallery image Version. </param>
+        /// <param name="provisioningState"> The provisioning state, which only appears in the response. </param>
+        /// <param name="storageProfile"> This is the storage profile of a Gallery Image Version. </param>
+        /// <param name="safetyProfile"> This is the safety profile of the Gallery Image Version. </param>
+        /// <param name="replicationStatus"> This is the replication status of the gallery image version. </param>
+        /// <param name="securityProfile"> The security profile of a gallery image version. </param>
+        /// <param name="isRestoreEnabled"> Indicates if this is a soft-delete resource restoration request. </param>
+        /// <param name="validationsProfile"> This is the validations profile of a Gallery Image Version. </param>
+        /// <param name="imageMetadataProfiles"> The image metadata profiles associated with the gallery image version. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <returns> A new <see cref="Models.GalleryImageVersionPatch"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static GalleryImageVersionPatch GalleryImageVersionPatch(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, GalleryImageVersionPublishingProfile publishingProfile, GalleryProvisioningState? provisioningState, GalleryImageVersionStorageProfile storageProfile, GalleryImageVersionSafetyProfile safetyProfile, ReplicationStatus replicationStatus, ImageVersionSecurityProfile securityProfile, bool? isRestoreEnabled, GalleryImageValidationsProfile validationsProfile, IEnumerable<ImageMetadataProfile> imageMetadataProfiles, IDictionary<string, string> tags)
+        {
+            return new GalleryImageVersionPatch(publishingProfile is null && provisioningState is null && storageProfile is null && safetyProfile is null && replicationStatus is null && securityProfile is null && isRestoreEnabled is null && validationsProfile is null && imageMetadataProfiles is null ? default : new GalleryImageVersionProperties(
+                publishingProfile,
+                provisioningState,
+                storageProfile,
+                safetyProfile,
+                replicationStatus,
+                securityProfile,
+                isRestoreEnabled,
+                validationsProfile,
+                (imageMetadataProfiles ?? new ChangeTrackingList<ImageMetadataProfile>()).ToList(),
+                default), tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
+        /// <summary> Specifies information about the gallery Application Definition that you want to update. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="description"> The description of this gallery Application Definition resource. This property is updatable. </param>
+        /// <param name="eula"> The Eula agreement for the gallery Application Definition. </param>
+        /// <param name="privacyStatementUri"> The privacy statement uri. </param>
+        /// <param name="releaseNoteUri"> The release note uri. </param>
+        /// <param name="endOfLifeOn"> The end of life date of the gallery Application Definition. This property can be used for decommissioning purposes. This property is updatable. </param>
+        /// <param name="supportedOSType"> This property allows you to specify the supported type of the OS that application is built for. Possible values are: <b>Windows,</b> <b>Linux.</b>. </param>
+        /// <param name="customActions"> A list of custom actions that can be performed with all of the Gallery Application Versions within this Gallery Application. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <returns> A new <see cref="Models.GalleryApplicationPatch"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static GalleryApplicationPatch GalleryApplicationPatch(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string description, string eula, Uri privacyStatementUri, Uri releaseNoteUri, DateTimeOffset? endOfLifeOn, SupportedOperatingSystemType? supportedOSType, IEnumerable<GalleryApplicationCustomAction> customActions, IDictionary<string, string> tags)
+        {
+            return new GalleryApplicationPatch(description is null && eula is null && privacyStatementUri is null && releaseNoteUri is null && endOfLifeOn is null && supportedOSType is null && customActions is null ? default : new GalleryApplicationProperties(
+                description,
+                eula,
+                privacyStatementUri,
+                releaseNoteUri,
+                endOfLifeOn,
+                supportedOSType.GetValueOrDefault(),
+                (customActions ?? new ChangeTrackingList<GalleryApplicationCustomAction>()).ToList(),
+                default), tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
+        /// <summary> Specifies information about the gallery Application Version that you want to update. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="publishingProfile"> The publishing profile of a gallery image version. </param>
+        /// <param name="provisioningState"> The provisioning state, which only appears in the response. </param>
+        /// <param name="replicationStatus"> This is the replication status of the gallery image version. </param>
+        /// <param name="allowDeletionOfReplicatedLocations"> Indicates whether or not removing this Gallery Image Version from replicated regions is allowed. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <returns> A new <see cref="Models.GalleryApplicationVersionPatch"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static GalleryApplicationVersionPatch GalleryApplicationVersionPatch(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, GalleryApplicationVersionPublishingProfile publishingProfile, GalleryProvisioningState? provisioningState, ReplicationStatus replicationStatus, bool? allowDeletionOfReplicatedLocations, IDictionary<string, string> tags)
+        {
+            return new GalleryApplicationVersionPatch(publishingProfile is null && allowDeletionOfReplicatedLocations is null && provisioningState is null && replicationStatus is null ? default : new GalleryApplicationVersionProperties(publishingProfile, allowDeletionOfReplicatedLocations is null ? default : new GalleryApplicationVersionSafetyProfile(allowDeletionOfReplicatedLocations, default), provisioningState, replicationStatus, default), tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
+        /// <summary> Specifies information about the gallery Script Definition that you want to update. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="description"> The description of this gallery script definition resource. This property is updatable. </param>
+        /// <param name="eula"> The Eula agreement (End User License Agreement) for the gallery Script Definition. </param>
+        /// <param name="privacyStatementUri"> The privacy statement uri. </param>
+        /// <param name="releaseNoteUri"> The release note uri. </param>
+        /// <param name="endOfLifeOn"> The end of life date of the gallery Script Definition. This property can be used for decommissioning purposes. This property is updatable. </param>
+        /// <param name="supportedOSType"> This property allows you to specify the supported type of the OS that application is built for. Possible values are: <b>Windows,</b> <b>Linux.</b>. </param>
+        /// <param name="provisioningState"> The provisioning state, which only appears in the response. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <returns> A new <see cref="Models.GalleryScriptPatch"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static GalleryScriptPatch GalleryScriptPatch(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string description, string eula, Uri privacyStatementUri, Uri releaseNoteUri, DateTimeOffset? endOfLifeOn, SupportedOperatingSystemType? supportedOSType, GalleryProvisioningState? provisioningState, IDictionary<string, string> tags)
+        {
+            return new GalleryScriptPatch(description is null && eula is null && privacyStatementUri is null && releaseNoteUri is null && endOfLifeOn is null && supportedOSType is null && provisioningState is null ? default : new GalleryScriptProperties(
+                description,
+                eula,
+                privacyStatementUri,
+                releaseNoteUri,
+                endOfLifeOn,
+                supportedOSType.GetValueOrDefault(),
+                provisioningState,
+                default), tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
+        /// <summary> Specifies information about the gallery Script Version that you want to update. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="publishingProfile"> The publishing profile of a gallery image version. </param>
+        /// <param name="provisioningState"> The provisioning state, which only appears in the response. </param>
+        /// <param name="replicationStatus"> This is the replication status of the gallery image version. </param>
+        /// <param name="allowDeletionOfReplicatedLocations"> Indicates whether or not removing this Gallery Image Version from replicated regions is allowed. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <returns> A new <see cref="Models.GalleryScriptVersionPatch"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static GalleryScriptVersionPatch GalleryScriptVersionPatch(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, GalleryScriptVersionPublishingProfile publishingProfile, GalleryProvisioningState? provisioningState, ReplicationStatus replicationStatus, bool? allowDeletionOfReplicatedLocations, IDictionary<string, string> tags)
+        {
+            return new GalleryScriptVersionPatch(publishingProfile is null && allowDeletionOfReplicatedLocations is null && provisioningState is null && replicationStatus is null ? default : new GalleryScriptVersionProperties(publishingProfile, allowDeletionOfReplicatedLocations is null ? default : new GalleryScriptVersionSafetyProfile(allowDeletionOfReplicatedLocations, default), provisioningState, replicationStatus, default), tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
+        /// <summary> Specifies information about the gallery inVMAccessControlProfile that you want to update. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> Describes the properties of a gallery inVMAccessControlProfile. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <returns> A new <see cref="Models.GalleryInVmAccessControlProfilePatch"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static GalleryInVmAccessControlProfilePatch GalleryInVmAccessControlProfilePatch(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, GalleryInVmAccessControlProfileProperties properties, IDictionary<string, string> tags)
+        {
+            return new GalleryInVmAccessControlProfilePatch(properties, tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
+        /// <summary> Specifies information about the gallery inVMAccessControlProfile version that you want to update. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="targetLocations"> The target regions where the Resource Profile version is going to be replicated to. This property is updatable. </param>
+        /// <param name="excludeFromLatest"> If set to true, Virtual Machines deployed from the latest version of the Resource Profile won't use this Profile version. </param>
+        /// <param name="publishedOn"> The timestamp for when the Resource Profile Version is published. </param>
+        /// <param name="provisioningState"> The provisioning state, which only appears in the response. </param>
+        /// <param name="replicationStatus"> This is the replication status of the gallery image version. </param>
+        /// <param name="mode"> This property allows you to specify whether the access control rules are in Audit mode, in Enforce mode or Disabled. Possible values are: 'Audit', 'Enforce' or 'Disabled'. </param>
+        /// <param name="defaultAccess"> This property allows you to specify if the requests will be allowed to access the host endpoints. Possible values are: 'Allow', 'Deny'. </param>
+        /// <param name="rules"> This is the Access Control Rules specification for an inVMAccessControlProfile version. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <returns> A new <see cref="Models.GalleryInVmAccessControlProfileVersionPatch"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static GalleryInVmAccessControlProfileVersionPatch GalleryInVmAccessControlProfileVersionPatch(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IEnumerable<TargetRegion> targetLocations, bool? excludeFromLatest, DateTimeOffset? publishedOn, GalleryProvisioningState? provisioningState, ReplicationStatus replicationStatus, GalleryInVmAccessControlRulesMode? mode, ComputeGalleryEndpointAccess? defaultAccess, GalleryInVmAccessControlRules rules, IDictionary<string, string> tags)
+        {
+            return new GalleryInVmAccessControlProfileVersionPatch(targetLocations is null && excludeFromLatest is null && publishedOn is null && provisioningState is null && replicationStatus is null && mode is null && defaultAccess is null && rules is null ? default : new GalleryInVmAccessControlProfileVersionProperties(
+                (targetLocations ?? new ChangeTrackingList<TargetRegion>()).ToList(),
+                excludeFromLatest,
+                publishedOn,
+                provisioningState,
+                replicationStatus,
+                default,
+                mode.GetValueOrDefault(),
+                defaultAccess.GetValueOrDefault(),
+                rules), tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
         /// <summary> Describes a virtual machine scale set network profile's IP configuration. </summary>
         /// <param name="id"> Resource Id. </param>
         /// <param name="name"> The IP configuration name. </param>
@@ -7418,10 +7722,10 @@ namespace Azure.ResourceManager.Compute.Models
         }
 
         /// <summary> Specifies information about the Shared Image Gallery that you want to update. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="description"> The description of this Shared Image Gallery resource. This property is updatable. </param>
         /// <param name="provisioningState"> The provisioning state, which only appears in the response. </param>
         /// <param name="sharingProfile"> Profile for gallery sharing to subscription or tenant. </param>
@@ -7434,22 +7738,14 @@ namespace Azure.ResourceManager.Compute.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static GalleryPatch GalleryPatch(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string description, GalleryProvisioningState? provisioningState, SharingProfile sharingProfile, SharingStatus sharingStatus, string identifierUniqueName, bool? isSoftDeleteEnabled, ManagedServiceIdentity identity, IDictionary<string, string> tags)
         {
-            return new GalleryPatch(
-                id,
-                name,
-                resourceType,
-                systemData,
-                description is null && identifierUniqueName is null && provisioningState is null && sharingProfile is null && isSoftDeleteEnabled is null && sharingStatus is null ? default : new GalleryProperties(
-                    description,
-                    identifierUniqueName is null ? default : new GalleryIdentifier(identifierUniqueName, default),
-                    provisioningState,
-                    sharingProfile,
-                    isSoftDeleteEnabled is null ? default : new SoftDeletePolicy(isSoftDeleteEnabled, default, default, default),
-                    sharingStatus,
-                    default),
-                identity,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new GalleryPatch(description is null && identifierUniqueName is null && provisioningState is null && sharingProfile is null && isSoftDeleteEnabled is null && sharingStatus is null ? default : new GalleryProperties(
+                description,
+                identifierUniqueName is null ? default : new GalleryIdentifier(identifierUniqueName, default),
+                provisioningState,
+                sharingProfile,
+                isSoftDeleteEnabled is null ? default : new SoftDeletePolicy(isSoftDeleteEnabled, default, default, default),
+                sharingStatus,
+                default), identity, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> The details information of soft-deleted resource. </summary>
@@ -7534,10 +7830,10 @@ namespace Azure.ResourceManager.Compute.Models
         }
 
         /// <summary> Specifies information about the gallery image version that you want to update. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="publishingProfile"> The publishing profile of a gallery image Version. </param>
         /// <param name="provisioningState"> The provisioning state, which only appears in the response. </param>
         /// <param name="storageProfile"> This is the storage profile of a Gallery Image Version. </param>
@@ -7551,24 +7847,17 @@ namespace Azure.ResourceManager.Compute.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static GalleryImageVersionPatch GalleryImageVersionPatch(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, GalleryImageVersionPublishingProfile publishingProfile, GalleryProvisioningState? provisioningState, GalleryImageVersionStorageProfile storageProfile, GalleryImageVersionSafetyProfile safetyProfile, ReplicationStatus replicationStatus, bool? isRestoreEnabled, GalleryImageValidationsProfile validationsProfile, GalleryImageVersionUefiSettings securityUefiSettings, IDictionary<string, string> tags)
         {
-            return new GalleryImageVersionPatch(
-                id,
-                name,
-                resourceType,
-                systemData,
-                publishingProfile is null && provisioningState is null && storageProfile is null && safetyProfile is null && replicationStatus is null && securityUefiSettings is null && isRestoreEnabled is null && validationsProfile is null ? default : new GalleryImageVersionProperties(
-                    publishingProfile,
-                    provisioningState,
-                    storageProfile,
-                    safetyProfile,
-                    replicationStatus,
-                    securityUefiSettings is null ? default : new ImageVersionSecurityProfile(securityUefiSettings, default, default),
-                    isRestoreEnabled,
-                    validationsProfile,
-                    default,
-                    default),
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new GalleryImageVersionPatch(publishingProfile is null && provisioningState is null && storageProfile is null && safetyProfile is null && replicationStatus is null && securityUefiSettings is null && isRestoreEnabled is null && validationsProfile is null ? default : new GalleryImageVersionProperties(
+                publishingProfile,
+                provisioningState,
+                storageProfile,
+                safetyProfile,
+                replicationStatus,
+                securityUefiSettings is null ? default : new ImageVersionSecurityProfile(securityUefiSettings, default, default),
+                isRestoreEnabled,
+                validationsProfile,
+                default,
+                default), tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> Specifies information about the gallery image version that you want to create or update. </summary>
@@ -8652,10 +8941,10 @@ namespace Azure.ResourceManager.Compute.Models
         }
 
         /// <summary> Properties of disk restore point. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the disk restore point created. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="timeCreated"> The timestamp of restorePoint creation. </param>
         /// <param name="sourceResourceId"> arm id of source disk or source disk restore point. </param>
         /// <param name="osType"> The Operating System type. </param>
@@ -8678,33 +8967,27 @@ namespace Azure.ResourceManager.Compute.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static DiskRestorePointData DiskRestorePointData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DateTimeOffset? timeCreated, ResourceIdentifier sourceResourceId, SupportedOperatingSystemType? osType, HyperVGeneration? hyperVGeneration, DiskPurchasePlan purchasePlan, SupportedCapabilities supportedCapabilities, string familyId, string sourceUniqueId, DiskEncryption encryption, bool? supportsHibernation, NetworkAccessPolicy? networkAccessPolicy, DiskPublicNetworkAccess? publicNetworkAccess, ResourceIdentifier diskAccessId, float? completionPercent, string replicationState, AzureLocation? sourceResourceLocation, DiskSecurityProfile securityProfile, int? logicalSectorSize)
         {
-            return new DiskRestorePointData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                timeCreated is null && sourceResourceId is null && osType is null && hyperVGeneration is null && purchasePlan is null && supportedCapabilities is null && familyId is null && sourceUniqueId is null && encryption is null && supportsHibernation is null && networkAccessPolicy is null && publicNetworkAccess is null && diskAccessId is null && completionPercent is null && replicationState is null && sourceResourceLocation is null && securityProfile is null && logicalSectorSize is null ? default : new DiskRestorePointProperties(
-                    timeCreated,
-                    sourceResourceId,
-                    osType,
-                    hyperVGeneration,
-                    purchasePlan,
-                    supportedCapabilities,
-                    familyId,
-                    sourceUniqueId,
-                    encryption,
-                    supportsHibernation,
-                    networkAccessPolicy,
-                    publicNetworkAccess,
-                    diskAccessId,
-                    completionPercent,
-                    replicationState,
-                    sourceResourceLocation,
-                    securityProfile,
-                    logicalSectorSize,
-                    default,
-                    default),
-                default);
+            return new DiskRestorePointData(timeCreated is null && sourceResourceId is null && osType is null && hyperVGeneration is null && purchasePlan is null && supportedCapabilities is null && familyId is null && sourceUniqueId is null && encryption is null && supportsHibernation is null && networkAccessPolicy is null && publicNetworkAccess is null && diskAccessId is null && completionPercent is null && replicationState is null && sourceResourceLocation is null && securityProfile is null && logicalSectorSize is null ? default : new DiskRestorePointProperties(
+                timeCreated,
+                sourceResourceId,
+                osType,
+                hyperVGeneration,
+                purchasePlan,
+                supportedCapabilities,
+                familyId,
+                sourceUniqueId,
+                encryption,
+                supportsHibernation,
+                networkAccessPolicy,
+                publicNetworkAccess,
+                diskAccessId,
+                completionPercent,
+                replicationState,
+                sourceResourceLocation,
+                securityProfile,
+                logicalSectorSize,
+                default,
+                default), name, default);
         }
 
         /// <summary> Snapshot resource. </summary>
@@ -9858,10 +10141,10 @@ namespace Azure.ResourceManager.Compute.Models
         }
 
         /// <summary> Restore Point details. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the restore point. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="excludeDisks"></param>
         /// <param name="sourceMetadata"> Gets the details of the VM captured at the time of the restore point creation. </param>
         /// <param name="provisioningState"> Gets the provisioning state of the restore point. </param>
@@ -9874,22 +10157,16 @@ namespace Azure.ResourceManager.Compute.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static RestorePointData RestorePointData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IEnumerable<WritableSubResource> excludeDisks, RestorePointSourceMetadata sourceMetadata, string provisioningState, ConsistencyModeType? consistencyMode, DateTimeOffset? timeCreated, ResourceIdentifier sourceRestorePointId, RestorePointInstanceView instanceView, int? instantAccessDurationMinutes)
         {
-            return new RestorePointData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                sourceMetadata is null && provisioningState is null && consistencyMode is null && timeCreated is null && sourceRestorePointId is null && instanceView is null && instantAccessDurationMinutes is null ? default : new RestorePointProperties(
-                    default,
-                    sourceMetadata,
-                    provisioningState,
-                    consistencyMode,
-                    timeCreated,
-                    sourceRestorePointId is null ? default : new ComputeApiEntityReference(sourceRestorePointId, default),
-                    instanceView,
-                    instantAccessDurationMinutes,
-                    default),
-                default);
+            return new RestorePointData(sourceMetadata is null && provisioningState is null && consistencyMode is null && timeCreated is null && sourceRestorePointId is null && instanceView is null && instantAccessDurationMinutes is null ? default : new RestorePointProperties(
+                default,
+                sourceMetadata,
+                provisioningState,
+                consistencyMode,
+                timeCreated,
+                sourceRestorePointId is null ? default : new ComputeApiEntityReference(sourceRestorePointId, default),
+                instanceView,
+                instantAccessDurationMinutes,
+                default), name, default);
         }
 
         /// <summary> Specifies information about the availability set that the virtual machine should be assigned to. Only tags may be updated. </summary>
@@ -10186,10 +10463,10 @@ namespace Azure.ResourceManager.Compute.Models
         }
 
         /// <summary> Describes a VMSS VM Extension. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Resource name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="location"> The location of the extension. </param>
         /// <param name="forceUpdateTag"> How the extension handler should be forced to update even if the extension configuration has not changed. </param>
         /// <param name="publisher"> The name of the extension handler publisher. </param>
@@ -10208,28 +10485,21 @@ namespace Azure.ResourceManager.Compute.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static VirtualMachineScaleSetVmExtensionData VirtualMachineScaleSetVmExtensionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AzureLocation? location, string forceUpdateTag, string publisher, string extensionType, string typeHandlerVersion, bool? autoUpgradeMinorVersion, bool? enableAutomaticUpgrade, BinaryData settings, BinaryData protectedSettings, string provisioningState, VirtualMachineExtensionInstanceView instanceView, bool? suppressFailures, KeyVaultSecretReference keyVaultProtectedSettings, IEnumerable<string> provisionAfterExtensions)
         {
-            return new VirtualMachineScaleSetVmExtensionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                forceUpdateTag is null && publisher is null && extensionType is null && typeHandlerVersion is null && autoUpgradeMinorVersion is null && enableAutomaticUpgrade is null && settings is null && protectedSettings is null && provisioningState is null && instanceView is null && suppressFailures is null && keyVaultProtectedSettings is null && provisionAfterExtensions is null ? default : new VirtualMachineExtensionProperties(
-                    forceUpdateTag,
-                    publisher,
-                    extensionType,
-                    typeHandlerVersion,
-                    autoUpgradeMinorVersion,
-                    enableAutomaticUpgrade,
-                    settings,
-                    protectedSettings,
-                    provisioningState,
-                    instanceView,
-                    suppressFailures,
-                    keyVaultProtectedSettings,
-                    (provisionAfterExtensions ?? new ChangeTrackingList<string>()).ToList(),
-                    default),
-                location,
-                default);
+            return new VirtualMachineScaleSetVmExtensionData(forceUpdateTag is null && publisher is null && extensionType is null && typeHandlerVersion is null && autoUpgradeMinorVersion is null && enableAutomaticUpgrade is null && settings is null && protectedSettings is null && provisioningState is null && instanceView is null && suppressFailures is null && keyVaultProtectedSettings is null && provisionAfterExtensions is null ? default : new VirtualMachineExtensionProperties(
+                forceUpdateTag,
+                publisher,
+                extensionType,
+                typeHandlerVersion,
+                autoUpgradeMinorVersion,
+                enableAutomaticUpgrade,
+                settings,
+                protectedSettings,
+                provisioningState,
+                instanceView,
+                suppressFailures,
+                keyVaultProtectedSettings,
+                (provisionAfterExtensions ?? new ChangeTrackingList<string>()).ToList(),
+                default), location, default, name, default);
         }
 
         /// <summary> Describes a Virtual Machine Update. </summary>
@@ -10336,10 +10606,10 @@ namespace Azure.ResourceManager.Compute.Models
         }
 
         /// <summary> The Private Endpoint Connection resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the private endpoint connection. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="privateEndpointId"> The ARM identifier for Private Endpoint. </param>
         /// <param name="connectionState"> A collection of information about the state of the connection between DiskAccess and Virtual Network. </param>
         /// <param name="provisioningState"> The provisioning state of the private endpoint connection resource. </param>
@@ -10347,13 +10617,7 @@ namespace Azure.ResourceManager.Compute.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static ComputePrivateEndpointConnectionData ComputePrivateEndpointConnectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ResourceIdentifier privateEndpointId, ComputePrivateLinkServiceConnectionState connectionState, ComputePrivateEndpointConnectionProvisioningState? provisioningState)
         {
-            return new ComputePrivateEndpointConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                privateEndpointId is null && connectionState is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), connectionState, provisioningState, default),
-                default);
+            return new ComputePrivateEndpointConnectionData(privateEndpointId is null && connectionState is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), connectionState, provisioningState, default), name, default);
         }
 
         /// <summary> disk encryption set resource. </summary>
@@ -10861,10 +11125,10 @@ namespace Azure.ResourceManager.Compute.Models
         }
 
         /// <summary> Specifies information about the Shared Image Gallery that you want to update. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="identity"> The identity of the gallery, if configured. </param>
         /// <param name="description"> The description of this Shared Image Gallery resource. This property is updatable. </param>
         /// <param name="identifierUniqueName"> The unique name of the Shared Image Gallery. This name is generated automatically by Azure. </param>
@@ -10877,22 +11141,14 @@ namespace Azure.ResourceManager.Compute.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static GalleryPatch GalleryPatch(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ManagedServiceIdentity identity, string description, string identifierUniqueName, GalleryProvisioningState? provisioningState, SharingProfile sharingProfile, bool? isSoftDeleteEnabled, SharingStatus sharingStatus, IDictionary<string, string> tags)
         {
-            return new GalleryPatch(
-                id,
-                name,
-                resourceType,
-                systemData,
-                description is null && identifierUniqueName is null && provisioningState is null && sharingProfile is null && isSoftDeleteEnabled is null && sharingStatus is null ? default : new GalleryProperties(
-                    description,
-                    identifierUniqueName is null ? default : new GalleryIdentifier(identifierUniqueName, default),
-                    provisioningState,
-                    sharingProfile,
-                    isSoftDeleteEnabled is null ? default : new SoftDeletePolicy(isSoftDeleteEnabled, default, default, default),
-                    sharingStatus,
-                    default),
-                identity,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new GalleryPatch(description is null && identifierUniqueName is null && provisioningState is null && sharingProfile is null && isSoftDeleteEnabled is null && sharingStatus is null ? default : new GalleryProperties(
+                description,
+                identifierUniqueName is null ? default : new GalleryIdentifier(identifierUniqueName, default),
+                provisioningState,
+                sharingProfile,
+                isSoftDeleteEnabled is null ? default : new SoftDeletePolicy(isSoftDeleteEnabled, default, default, default),
+                sharingStatus,
+                default), identity, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> Specifies information about the gallery Application Version that you want to create or update. </summary>
@@ -10922,10 +11178,10 @@ namespace Azure.ResourceManager.Compute.Models
         }
 
         /// <summary> Specifies information about the gallery Application Version that you want to update. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="publishingProfile"> The publishing profile of a gallery image version. </param>
         /// <param name="allowDeletionOfReplicatedLocations"> Indicates whether or not removing this Gallery Image Version from replicated regions is allowed. </param>
         /// <param name="provisioningState"> The provisioning state, which only appears in the response. </param>
@@ -10935,14 +11191,7 @@ namespace Azure.ResourceManager.Compute.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static GalleryApplicationVersionPatch GalleryApplicationVersionPatch(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, GalleryApplicationVersionPublishingProfile publishingProfile, bool? allowDeletionOfReplicatedLocations, GalleryProvisioningState? provisioningState, ReplicationStatus replicationStatus, IDictionary<string, string> tags)
         {
-            return new GalleryApplicationVersionPatch(
-                id,
-                name,
-                resourceType,
-                systemData,
-                publishingProfile is null && allowDeletionOfReplicatedLocations is null && provisioningState is null && replicationStatus is null ? default : new GalleryApplicationVersionProperties(publishingProfile, allowDeletionOfReplicatedLocations is null ? default : new GalleryApplicationVersionSafetyProfile(allowDeletionOfReplicatedLocations, default), provisioningState, replicationStatus, default),
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new GalleryApplicationVersionPatch(publishingProfile is null && allowDeletionOfReplicatedLocations is null && provisioningState is null && replicationStatus is null ? default : new GalleryApplicationVersionProperties(publishingProfile, allowDeletionOfReplicatedLocations is null ? default : new GalleryApplicationVersionSafetyProfile(allowDeletionOfReplicatedLocations, default), provisioningState, replicationStatus, default), tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> Specifies information about the gallery image definition that you want to create or update. </summary>
@@ -11001,10 +11250,10 @@ namespace Azure.ResourceManager.Compute.Models
         }
 
         /// <summary> Specifies information about the gallery image definition that you want to update. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="description"> The description of this gallery image definition resource. This property is updatable. </param>
         /// <param name="eula"> The Eula agreement for the gallery image definition. </param>
         /// <param name="privacyStatementUri"> The privacy statement uri. </param>
@@ -11026,31 +11275,24 @@ namespace Azure.ResourceManager.Compute.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static GalleryImagePatch GalleryImagePatch(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string description, string eula, Uri privacyStatementUri, Uri releaseNoteUri, SupportedOperatingSystemType? osType, OperatingSystemStateType? osState, HyperVGeneration? hyperVGeneration, DateTimeOffset? endOfLifeOn, GalleryImageIdentifier identifier, RecommendedMachineConfiguration recommended, IEnumerable<string> disallowedDiskTypes, ImagePurchasePlan purchasePlan, GalleryProvisioningState? provisioningState, IEnumerable<GalleryImageFeature> features, ArchitectureType? architecture, bool? allowUpdateImage, IDictionary<string, string> tags)
         {
-            return new GalleryImagePatch(
-                id,
-                name,
-                resourceType,
-                systemData,
-                description is null && eula is null && privacyStatementUri is null && releaseNoteUri is null && osType is null && osState is null && hyperVGeneration is null && endOfLifeOn is null && identifier is null && recommended is null && disallowedDiskTypes is null && purchasePlan is null && provisioningState is null && features is null && architecture is null && allowUpdateImage is null ? default : new GalleryImageProperties(
-                    description,
-                    eula,
-                    privacyStatementUri,
-                    releaseNoteUri,
-                    osType.GetValueOrDefault(),
-                    osState.GetValueOrDefault(),
-                    hyperVGeneration,
-                    endOfLifeOn,
-                    identifier,
-                    recommended,
-                    disallowedDiskTypes is null ? default : new Disallowed((disallowedDiskTypes ?? new ChangeTrackingList<string>()).ToList(), default),
-                    purchasePlan,
-                    provisioningState,
-                    (features ?? new ChangeTrackingList<GalleryImageFeature>()).ToList(),
-                    architecture,
-                    allowUpdateImage,
-                    default),
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new GalleryImagePatch(description is null && eula is null && privacyStatementUri is null && releaseNoteUri is null && osType is null && osState is null && hyperVGeneration is null && endOfLifeOn is null && identifier is null && recommended is null && disallowedDiskTypes is null && purchasePlan is null && provisioningState is null && features is null && architecture is null && allowUpdateImage is null ? default : new GalleryImageProperties(
+                description,
+                eula,
+                privacyStatementUri,
+                releaseNoteUri,
+                osType.GetValueOrDefault(),
+                osState.GetValueOrDefault(),
+                hyperVGeneration,
+                endOfLifeOn,
+                identifier,
+                recommended,
+                disallowedDiskTypes is null ? default : new Disallowed((disallowedDiskTypes ?? new ChangeTrackingList<string>()).ToList(), default),
+                purchasePlan,
+                provisioningState,
+                (features ?? new ChangeTrackingList<GalleryImageFeature>()).ToList(),
+                architecture,
+                allowUpdateImage,
+                default), tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> Specifies information about the gallery image version that you want to create or update. </summary>
@@ -11094,10 +11336,10 @@ namespace Azure.ResourceManager.Compute.Models
         }
 
         /// <summary> Specifies information about the gallery image version that you want to update. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="publishingProfile"> The publishing profile of a gallery image Version. </param>
         /// <param name="provisioningState"> The provisioning state, which only appears in the response. </param>
         /// <param name="storageProfile"> This is the storage profile of a Gallery Image Version. </param>
@@ -11111,31 +11353,24 @@ namespace Azure.ResourceManager.Compute.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static GalleryImageVersionPatch GalleryImageVersionPatch(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, GalleryImageVersionPublishingProfile publishingProfile, GalleryProvisioningState? provisioningState, GalleryImageVersionStorageProfile storageProfile, GalleryImageVersionSafetyProfile safetyProfile, ReplicationStatus replicationStatus, GalleryImageVersionUefiSettings securityUefiSettings, bool? restore, GalleryImageValidationsProfile validationsProfile, IDictionary<string, string> tags)
         {
-            return new GalleryImageVersionPatch(
-                id,
-                name,
-                resourceType,
-                systemData,
-                publishingProfile is null && provisioningState is null && storageProfile is null && safetyProfile is null && replicationStatus is null && securityUefiSettings is null && restore is null && validationsProfile is null ? default : new GalleryImageVersionProperties(
-                    publishingProfile,
-                    provisioningState,
-                    storageProfile,
-                    safetyProfile,
-                    replicationStatus,
-                    securityUefiSettings is null ? default : new ImageVersionSecurityProfile(securityUefiSettings, default, default),
-                    restore,
-                    validationsProfile,
-                    default,
-                    default),
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new GalleryImageVersionPatch(publishingProfile is null && provisioningState is null && storageProfile is null && safetyProfile is null && replicationStatus is null && securityUefiSettings is null && restore is null && validationsProfile is null ? default : new GalleryImageVersionProperties(
+                publishingProfile,
+                provisioningState,
+                storageProfile,
+                safetyProfile,
+                replicationStatus,
+                securityUefiSettings is null ? default : new ImageVersionSecurityProfile(securityUefiSettings, default, default),
+                restore,
+                validationsProfile,
+                default,
+                default), tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> Specifies information about the gallery Script Version that you want to update. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="publishingProfile"> The publishing profile of a gallery image version. </param>
         /// <param name="allowDeletionOfReplicatedLocations"> Indicates whether or not removing this Gallery Image Version from replicated regions is allowed. </param>
         /// <param name="provisioningState"> The provisioning state, which only appears in the response. </param>
@@ -11145,14 +11380,7 @@ namespace Azure.ResourceManager.Compute.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static GalleryScriptVersionPatch GalleryScriptVersionPatch(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, GalleryScriptVersionPublishingProfile publishingProfile, bool? allowDeletionOfReplicatedLocations, GalleryProvisioningState? provisioningState, ReplicationStatus replicationStatus, IDictionary<string, string> tags)
         {
-            return new GalleryScriptVersionPatch(
-                id,
-                name,
-                resourceType,
-                systemData,
-                publishingProfile is null && allowDeletionOfReplicatedLocations is null && provisioningState is null && replicationStatus is null ? default : new GalleryScriptVersionProperties(publishingProfile, allowDeletionOfReplicatedLocations is null ? default : new GalleryScriptVersionSafetyProfile(allowDeletionOfReplicatedLocations, default), provisioningState, replicationStatus, default),
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new GalleryScriptVersionPatch(publishingProfile is null && allowDeletionOfReplicatedLocations is null && provisioningState is null && replicationStatus is null ? default : new GalleryScriptVersionProperties(publishingProfile, allowDeletionOfReplicatedLocations is null ? default : new GalleryScriptVersionSafetyProfile(allowDeletionOfReplicatedLocations, default), provisioningState, replicationStatus, default), tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> The publishing profile of a gallery image version. </summary>
@@ -11278,10 +11506,10 @@ namespace Azure.ResourceManager.Compute.Models
         }
 
         /// <summary> Restore Point details. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the restore point. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="excludeDisks"></param>
         /// <param name="sourceMetadata"> Gets the details of the VM captured at the time of the restore point creation. </param>
         /// <param name="provisioningState"> Gets the provisioning state of the restore point. </param>
@@ -11293,22 +11521,16 @@ namespace Azure.ResourceManager.Compute.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static RestorePointData RestorePointData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IEnumerable<WritableSubResource> excludeDisks, RestorePointSourceMetadata sourceMetadata, string provisioningState, ConsistencyModeType? consistencyMode, DateTimeOffset? timeCreated, ResourceIdentifier sourceRestorePointId, RestorePointInstanceView instanceView)
         {
-            return new RestorePointData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                sourceMetadata is null && provisioningState is null && consistencyMode is null && timeCreated is null && sourceRestorePointId is null && instanceView is null ? default : new RestorePointProperties(
-                    default,
-                    sourceMetadata,
-                    provisioningState,
-                    consistencyMode,
-                    timeCreated,
-                    sourceRestorePointId is null ? default : new ComputeApiEntityReference(sourceRestorePointId, default),
-                    instanceView,
-                    default,
-                    default),
-                default);
+            return new RestorePointData(sourceMetadata is null && provisioningState is null && consistencyMode is null && timeCreated is null && sourceRestorePointId is null && instanceView is null ? default : new RestorePointProperties(
+                default,
+                sourceMetadata,
+                provisioningState,
+                consistencyMode,
+                timeCreated,
+                sourceRestorePointId is null ? default : new ComputeApiEntityReference(sourceRestorePointId, default),
+                instanceView,
+                default,
+                default), name, default);
         }
 
         /// <summary> The instance view of a disk restore point. </summary>
@@ -12372,10 +12594,10 @@ namespace Azure.ResourceManager.Compute.Models
         }
 
         /// <summary> Specifies information about the Shared Image Gallery that you want to update. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="description"> The description of this Shared Image Gallery resource. This property is updatable. </param>
         /// <param name="identifierUniqueName"> The unique name of the Shared Image Gallery. This name is generated automatically by Azure. </param>
         /// <param name="provisioningState"> The provisioning state, which only appears in the response. </param>
@@ -12387,22 +12609,14 @@ namespace Azure.ResourceManager.Compute.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static GalleryPatch GalleryPatch(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string description, string identifierUniqueName, GalleryProvisioningState? provisioningState, SharingProfile sharingProfile, bool? isSoftDeleteEnabled, SharingStatus sharingStatus, IDictionary<string, string> tags)
         {
-            return new GalleryPatch(
-                id,
-                name,
-                resourceType,
-                systemData,
-                description is null && identifierUniqueName is null && provisioningState is null && sharingProfile is null && isSoftDeleteEnabled is null && sharingStatus is null ? default : new GalleryProperties(
-                    description,
-                    identifierUniqueName is null ? default : new GalleryIdentifier(identifierUniqueName, default),
-                    provisioningState,
-                    sharingProfile,
-                    isSoftDeleteEnabled is null ? default : new SoftDeletePolicy(isSoftDeleteEnabled, default, default, default),
-                    sharingStatus,
-                    default),
-                default,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new GalleryPatch(description is null && identifierUniqueName is null && provisioningState is null && sharingProfile is null && isSoftDeleteEnabled is null && sharingStatus is null ? default : new GalleryProperties(
+                description,
+                identifierUniqueName is null ? default : new GalleryIdentifier(identifierUniqueName, default),
+                provisioningState,
+                sharingProfile,
+                isSoftDeleteEnabled is null ? default : new SoftDeletePolicy(isSoftDeleteEnabled, default, default, default),
+                sharingStatus,
+                default), default, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> Specifies information about the gallery image definition that you want to create or update. </summary>
@@ -12460,10 +12674,10 @@ namespace Azure.ResourceManager.Compute.Models
         }
 
         /// <summary> Specifies information about the gallery image definition that you want to update. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="description"> The description of this gallery image definition resource. This property is updatable. </param>
         /// <param name="eula"> The Eula agreement for the gallery image definition. </param>
         /// <param name="privacyStatementUri"> The privacy statement uri. </param>
@@ -12484,31 +12698,24 @@ namespace Azure.ResourceManager.Compute.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static GalleryImagePatch GalleryImagePatch(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string description, string eula, Uri privacyStatementUri, Uri releaseNoteUri, SupportedOperatingSystemType? osType, OperatingSystemStateType? osState, HyperVGeneration? hyperVGeneration, DateTimeOffset? endOfLifeOn, GalleryImageIdentifier identifier, RecommendedMachineConfiguration recommended, IEnumerable<string> disallowedDiskTypes, ImagePurchasePlan purchasePlan, GalleryProvisioningState? provisioningState, IEnumerable<GalleryImageFeature> features, ArchitectureType? architecture, IDictionary<string, string> tags)
         {
-            return new GalleryImagePatch(
-                id,
-                name,
-                resourceType,
-                systemData,
-                description is null && eula is null && privacyStatementUri is null && releaseNoteUri is null && osType is null && osState is null && hyperVGeneration is null && endOfLifeOn is null && identifier is null && recommended is null && disallowedDiskTypes is null && purchasePlan is null && provisioningState is null && features is null && architecture is null ? default : new GalleryImageProperties(
-                    description,
-                    eula,
-                    privacyStatementUri,
-                    releaseNoteUri,
-                    osType.GetValueOrDefault(),
-                    osState.GetValueOrDefault(),
-                    hyperVGeneration,
-                    endOfLifeOn,
-                    identifier,
-                    recommended,
-                    disallowedDiskTypes is null ? default : new Disallowed((disallowedDiskTypes ?? new ChangeTrackingList<string>()).ToList(), default),
-                    purchasePlan,
-                    provisioningState,
-                    (features ?? new ChangeTrackingList<GalleryImageFeature>()).ToList(),
-                    architecture,
-                    default,
-                    default),
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new GalleryImagePatch(description is null && eula is null && privacyStatementUri is null && releaseNoteUri is null && osType is null && osState is null && hyperVGeneration is null && endOfLifeOn is null && identifier is null && recommended is null && disallowedDiskTypes is null && purchasePlan is null && provisioningState is null && features is null && architecture is null ? default : new GalleryImageProperties(
+                description,
+                eula,
+                privacyStatementUri,
+                releaseNoteUri,
+                osType.GetValueOrDefault(),
+                osState.GetValueOrDefault(),
+                hyperVGeneration,
+                endOfLifeOn,
+                identifier,
+                recommended,
+                disallowedDiskTypes is null ? default : new Disallowed((disallowedDiskTypes ?? new ChangeTrackingList<string>()).ToList(), default),
+                purchasePlan,
+                provisioningState,
+                (features ?? new ChangeTrackingList<GalleryImageFeature>()).ToList(),
+                architecture,
+                default,
+                default), tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> Specifies information about the gallery image version that you want to create or update. </summary>
@@ -12561,10 +12768,10 @@ namespace Azure.ResourceManager.Compute.Models
         }
 
         /// <summary> Specifies information about the gallery image version that you want to update. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="publishingProfile"> The publishing profile of a gallery image Version. </param>
         /// <param name="provisioningState"> The provisioning state, which only appears in the response. </param>
         /// <param name="storageProfile"> This is the storage profile of a Gallery Image Version. </param>
@@ -12576,24 +12783,17 @@ namespace Azure.ResourceManager.Compute.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static GalleryImageVersionPatch GalleryImageVersionPatch(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, GalleryImageVersionPublishingProfile publishingProfile, GalleryProvisioningState? provisioningState, GalleryImageVersionStorageProfile storageProfile, GalleryImageVersionSafetyProfile safetyProfile, ReplicationStatus replicationStatus, GalleryImageVersionUefiSettings securityUefiSettings, IDictionary<string, string> tags)
         {
-            return new GalleryImageVersionPatch(
-                id,
-                name,
-                resourceType,
-                systemData,
-                publishingProfile is null && provisioningState is null && storageProfile is null && safetyProfile is null && replicationStatus is null && securityUefiSettings is null ? default : new GalleryImageVersionProperties(
-                    publishingProfile,
-                    provisioningState,
-                    storageProfile,
-                    safetyProfile,
-                    replicationStatus,
-                    securityUefiSettings is null ? default : new ImageVersionSecurityProfile(securityUefiSettings, default, default),
-                    default,
-                    default,
-                    default,
-                    default),
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+            return new GalleryImageVersionPatch(publishingProfile is null && provisioningState is null && storageProfile is null && safetyProfile is null && replicationStatus is null && securityUefiSettings is null ? default : new GalleryImageVersionProperties(
+                publishingProfile,
+                provisioningState,
+                storageProfile,
+                safetyProfile,
+                replicationStatus,
+                securityUefiSettings is null ? default : new ImageVersionSecurityProfile(securityUefiSettings, default, default),
+                default,
+                default,
+                default,
+                default), tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> Specifies information about the availability set that the virtual machine should be assigned to. Virtual machines specified in the same availability set are allocated to different nodes to maximize availability. For more information about availability sets, see [Availability sets overview](https://docs.microsoft.com/azure/virtual-machines/availability-set-overview). For more information on Azure planned maintenance, see [Maintenance and updates for Virtual Machines in Azure](https://docs.microsoft.com/azure/virtual-machines/maintenance-and-updates). Currently, a VM can only be added to an availability set at creation time. An existing VM cannot be added to an availability set. </summary>
@@ -12657,10 +12857,10 @@ namespace Azure.ResourceManager.Compute.Models
         }
 
         /// <summary> Properties of disk restore point. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the disk restore point created. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="timeCreated"> The timestamp of restorePoint creation. </param>
         /// <param name="sourceResourceId"> arm id of source disk or source disk restore point. </param>
         /// <param name="osType"> The Operating System type. </param>
@@ -12682,33 +12882,27 @@ namespace Azure.ResourceManager.Compute.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static DiskRestorePointData DiskRestorePointData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DateTimeOffset? timeCreated, ResourceIdentifier sourceResourceId, SupportedOperatingSystemType? osType, HyperVGeneration? hyperVGeneration, DiskPurchasePlan purchasePlan, SupportedCapabilities supportedCapabilities, string familyId, string sourceUniqueId, DiskEncryption encryption, bool? supportsHibernation, NetworkAccessPolicy? networkAccessPolicy, DiskPublicNetworkAccess? publicNetworkAccess, ResourceIdentifier diskAccessId, float? completionPercent, string replicationState, AzureLocation? sourceResourceLocation, DiskSecurityProfile securityProfile)
         {
-            return new DiskRestorePointData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                timeCreated is null && sourceResourceId is null && osType is null && hyperVGeneration is null && purchasePlan is null && supportedCapabilities is null && familyId is null && sourceUniqueId is null && encryption is null && supportsHibernation is null && networkAccessPolicy is null && publicNetworkAccess is null && diskAccessId is null && completionPercent is null && replicationState is null && sourceResourceLocation is null && securityProfile is null ? default : new DiskRestorePointProperties(
-                    timeCreated,
-                    sourceResourceId,
-                    osType,
-                    hyperVGeneration,
-                    purchasePlan,
-                    supportedCapabilities,
-                    familyId,
-                    sourceUniqueId,
-                    encryption,
-                    supportsHibernation,
-                    networkAccessPolicy,
-                    publicNetworkAccess,
-                    diskAccessId,
-                    completionPercent,
-                    replicationState,
-                    sourceResourceLocation,
-                    securityProfile,
-                    default,
-                    default,
-                    default),
-                default);
+            return new DiskRestorePointData(timeCreated is null && sourceResourceId is null && osType is null && hyperVGeneration is null && purchasePlan is null && supportedCapabilities is null && familyId is null && sourceUniqueId is null && encryption is null && supportsHibernation is null && networkAccessPolicy is null && publicNetworkAccess is null && diskAccessId is null && completionPercent is null && replicationState is null && sourceResourceLocation is null && securityProfile is null ? default : new DiskRestorePointProperties(
+                timeCreated,
+                sourceResourceId,
+                osType,
+                hyperVGeneration,
+                purchasePlan,
+                supportedCapabilities,
+                familyId,
+                sourceUniqueId,
+                encryption,
+                supportsHibernation,
+                networkAccessPolicy,
+                publicNetworkAccess,
+                diskAccessId,
+                completionPercent,
+                replicationState,
+                sourceResourceLocation,
+                securityProfile,
+                default,
+                default,
+                default), name, default);
         }
 
         /// <summary> Describes the data disk to be attached. </summary>

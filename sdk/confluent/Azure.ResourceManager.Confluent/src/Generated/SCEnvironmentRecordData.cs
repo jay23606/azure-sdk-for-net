@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.Confluent.Models;
 using Azure.ResourceManager.Models;
 
@@ -25,19 +24,20 @@ namespace Azure.ResourceManager.Confluent
         }
 
         /// <summary> Initializes a new instance of <see cref="SCEnvironmentRecordData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> Confluent environment id. </param>
         /// <param name="kind"> Type of environment. </param>
         /// <param name="properties"> Environment properties. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SCEnvironmentRecordData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, EnvironmentProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal SCEnvironmentRecordData(string name, string kind, EnvironmentProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
+            Name = name;
             Kind = kind;
             Properties = properties;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
+
+        /// <summary> Confluent environment id. </summary>
+        public string Name { get; }
 
         /// <summary> Type of environment. </summary>
         public string Kind { get; set; }

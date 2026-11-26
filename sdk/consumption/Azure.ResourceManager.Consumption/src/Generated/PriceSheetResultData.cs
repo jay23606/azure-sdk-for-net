@@ -8,7 +8,6 @@
 using System;
 using System.Collections.Generic;
 using Azure;
-using Azure.Core;
 using Azure.ResourceManager.Consumption.Models;
 using Azure.ResourceManager.Models;
 
@@ -27,17 +26,15 @@ namespace Azure.ResourceManager.Consumption
         }
 
         /// <summary> Initializes a new instance of <see cref="PriceSheetResultData"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> price sheet result. It contains the pricesheet associated with billing period. </param>
+        /// <param name="name"></param>
         /// <param name="eTag"> eTag of the resource. To handle concurrent update scenario, this field will be used to determine whether the user is updating the latest version or not. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PriceSheetResultData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, PriceSheetModel properties, ETag? eTag, IReadOnlyDictionary<string, string> tags, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal PriceSheetResultData(PriceSheetModel properties, string name, ETag? eTag, IReadOnlyDictionary<string, string> tags, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
+            Name = name;
             ETag = eTag;
             Tags = tags;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -45,6 +42,9 @@ namespace Azure.ResourceManager.Consumption
 
         /// <summary> price sheet result. It contains the pricesheet associated with billing period. </summary>
         internal PriceSheetModel Properties { get; }
+
+        /// <summary> Gets the Name. </summary>
+        public string Name { get; }
 
         /// <summary> eTag of the resource. To handle concurrent update scenario, this field will be used to determine whether the user is updating the latest version or not. </summary>
         public ETag? ETag { get; }

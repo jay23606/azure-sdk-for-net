@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using Azure.Core;
 using Azure.ResourceManager.CommvaultContentStore;
@@ -279,39 +280,20 @@ namespace Azure.ResourceManager.CommvaultContentStore.Models
         }
 
         /// <summary> Marketplace SaaS resource details. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="saasResourceId"> Id of the Marketplace SaaS Resource. </param>
         /// <returns> A new <see cref="Models.SaasResourceDetailsData"/> instance for mocking. </returns>
-        public static SaasResourceDetailsData SaasResourceDetailsData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ResourceIdentifier saasResourceId = default)
+        public static SaasResourceDetailsData SaasResourceDetailsData(ResourceIdentifier saasResourceId = default)
         {
-            return new SaasResourceDetailsData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                saasResourceId,
-                default);
+            return new SaasResourceDetailsData(saasResourceId, default);
         }
 
         /// <summary> A Commvault Storage Resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Name of the Storage resource. </param>
         /// <returns> A new <see cref="CommvaultContentStore.CommvaultStorageData"/> instance for mocking. </returns>
-        public static CommvaultStorageData CommvaultStorageData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, CommvaultStorageProperties properties = default)
+        public static CommvaultStorageData CommvaultStorageData(CommvaultStorageProperties properties = default, string name = default)
         {
-            return new CommvaultStorageData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new CommvaultStorageData(properties, name, default);
         }
 
         /// <summary> The properties of Commvault Storage. </summary>
@@ -335,21 +317,12 @@ namespace Azure.ResourceManager.CommvaultContentStore.Models
         }
 
         /// <summary> A Commvault Plan Resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Name of the Plan resource. </param>
         /// <returns> A new <see cref="CommvaultContentStore.CommvaultPlanData"/> instance for mocking. </returns>
-        public static CommvaultPlanData CommvaultPlanData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, CommvaultPlanProperties properties = default)
+        public static CommvaultPlanData CommvaultPlanData(CommvaultPlanProperties properties = default, string name = default)
         {
-            return new CommvaultPlanData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new CommvaultPlanData(properties, name, default);
         }
 
         /// <param name="location"> Location of the Commvault Plan. </param>
@@ -439,21 +412,12 @@ namespace Azure.ResourceManager.CommvaultContentStore.Models
         }
 
         /// <summary> A Commvault Plan Resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> Name of the ProtectionGroup resource. </param>
         /// <returns> A new <see cref="CommvaultContentStore.ProtectionGroupData"/> instance for mocking. </returns>
-        public static ProtectionGroupData ProtectionGroupData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ProtectionGroupProperties properties = default)
+        public static ProtectionGroupData ProtectionGroupData(ProtectionGroupProperties properties = default, string name = default)
         {
-            return new ProtectionGroupData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ProtectionGroupData(properties, name, default);
         }
 
         /// <summary> The properties of Commvault Protection Group. </summary>
@@ -631,21 +595,12 @@ namespace Azure.ResourceManager.CommvaultContentStore.Models
         }
 
         /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The protectedItem Id, name of 2 protected items can be same under a PG if they belong to different resource group or even different data source types VM/DB/AKS, etc; and name is mandatory in Azure Typespec, hence using name parameter for id in Commvault In case of Vm it will be vmGuid. </param>
         /// <returns> A new <see cref="CommvaultContentStore.ProtectedItemData"/> instance for mocking. </returns>
-        public static ProtectedItemData ProtectedItemData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ProtectedItemProperties properties = default)
+        public static ProtectedItemData ProtectedItemData(ProtectedItemProperties properties = default, string name = default)
         {
-            return new ProtectedItemData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ProtectedItemData(properties, name, default);
         }
 
         /// <summary> The properties of Commvault Protected Item. </summary>
@@ -695,21 +650,12 @@ namespace Azure.ResourceManager.CommvaultContentStore.Models
         }
 
         /// <summary> A Commvault Role Mapping Resource. Singleton per Cloud Account - maps Entra security groups to Commvault roles for RBAC enforcement. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the RoleMapping. </param>
         /// <returns> A new <see cref="CommvaultContentStore.RoleMappingData"/> instance for mocking. </returns>
-        public static RoleMappingData RoleMappingData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, RoleMappingProperties properties = default)
+        public static RoleMappingData RoleMappingData(RoleMappingProperties properties = default, string name = default)
         {
-            return new RoleMappingData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new RoleMappingData(properties, name, default);
         }
 
         /// <summary> The properties of Commvault Role Mapping. </summary>
@@ -721,6 +667,84 @@ namespace Azure.ResourceManager.CommvaultContentStore.Models
             roleAssignments ??= new ChangeTrackingList<CommvaultRoleAssignment>();
 
             return new RoleMappingProperties((roleAssignments ?? new ChangeTrackingList<CommvaultRoleAssignment>()).ToList(), provisioningState, default);
+        }
+
+        /// <summary> Marketplace SaaS resource details. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="saasResourceId"> Id of the Marketplace SaaS Resource. </param>
+        /// <returns> A new <see cref="Models.SaasResourceDetailsData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SaasResourceDetailsData SaasResourceDetailsData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ResourceIdentifier saasResourceId)
+        {
+            return new SaasResourceDetailsData(saasResourceId, default);
+        }
+
+        /// <summary> A Commvault Storage Resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the Storage resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="CommvaultContentStore.CommvaultStorageData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CommvaultStorageData CommvaultStorageData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, CommvaultStorageProperties properties)
+        {
+            return new CommvaultStorageData(properties, name, default);
+        }
+
+        /// <summary> A Commvault Plan Resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the Plan resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="CommvaultContentStore.CommvaultPlanData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CommvaultPlanData CommvaultPlanData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, CommvaultPlanProperties properties)
+        {
+            return new CommvaultPlanData(properties, name, default);
+        }
+
+        /// <summary> A Commvault Plan Resource. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Name of the ProtectionGroup resource. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="CommvaultContentStore.ProtectionGroupData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ProtectionGroupData ProtectionGroupData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ProtectionGroupProperties properties)
+        {
+            return new ProtectionGroupData(properties, name, default);
+        }
+
+        /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The protectedItem Id, name of 2 protected items can be same under a PG if they belong to different resource group or even different data source types VM/DB/AKS, etc; and name is mandatory in Azure Typespec, hence using name parameter for id in Commvault In case of Vm it will be vmGuid. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="CommvaultContentStore.ProtectedItemData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ProtectedItemData ProtectedItemData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ProtectedItemProperties properties)
+        {
+            return new ProtectedItemData(properties, name, default);
+        }
+
+        /// <summary> A Commvault Role Mapping Resource. Singleton per Cloud Account - maps Entra security groups to Commvault roles for RBAC enforcement. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the RoleMapping. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="CommvaultContentStore.RoleMappingData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RoleMappingData RoleMappingData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, RoleMappingProperties properties)
+        {
+            return new RoleMappingData(properties, name, default);
         }
     }
 }

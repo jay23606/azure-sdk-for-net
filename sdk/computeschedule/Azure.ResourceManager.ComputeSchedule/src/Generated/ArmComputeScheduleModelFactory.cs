@@ -1465,21 +1465,12 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         }
 
         /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the Occurrence. </param>
         /// <returns> A new <see cref="ComputeSchedule.ScheduledActionOccurrenceData"/> instance for mocking. </returns>
-        public static ScheduledActionOccurrenceData ScheduledActionOccurrenceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ScheduledActionOccurrenceProperties properties = default)
+        public static ScheduledActionOccurrenceData ScheduledActionOccurrenceData(ScheduledActionOccurrenceProperties properties = default, string name = default)
         {
-            return new ScheduledActionOccurrenceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ScheduledActionOccurrenceData(properties, name, default);
         }
 
         /// <summary> Properties for an occurrence. </summary>
@@ -1514,21 +1505,12 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         }
 
         /// <summary> The scheduled action extension. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the ScheduledActionResources. </param>
         /// <returns> A new <see cref="Models.ScheduledActionResources"/> instance for mocking. </returns>
-        public static ScheduledActionResources ScheduledActionResources(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ScheduledActionsExtensionProperties properties = default)
+        public static ScheduledActionResources ScheduledActionResources(ScheduledActionsExtensionProperties properties = default, string name = default)
         {
-            return new ScheduledActionResources(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ScheduledActionResources(properties, name, default);
         }
 
         /// <summary> Scheduled action extension properties. </summary>
@@ -1601,21 +1583,12 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         }
 
         /// <summary> The scheduled action extension. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the OccurrenceProperties. </param>
         /// <returns> A new <see cref="Models.OccurrenceExtensionData"/> instance for mocking. </returns>
-        public static OccurrenceExtensionData OccurrenceExtensionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ScheduledActionOccurrenceExtensionProperties properties = default)
+        public static OccurrenceExtensionData OccurrenceExtensionData(ScheduledActionOccurrenceExtensionProperties properties = default, string name = default)
         {
-            return new OccurrenceExtensionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new OccurrenceExtensionData(properties, name, default);
         }
 
         /// <summary> The properties of the occurrence extension. </summary>

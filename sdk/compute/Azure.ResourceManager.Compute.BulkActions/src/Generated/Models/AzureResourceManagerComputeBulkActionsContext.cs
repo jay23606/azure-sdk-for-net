@@ -129,7 +129,6 @@ namespace Azure.ResourceManager.Compute.BulkActions
     [ModelReaderWriterBuildable(typeof(SshPublicKey))]
     [ModelReaderWriterBuildable(typeof(StartResourceOperationResult))]
     [ModelReaderWriterBuildable(typeof(StorageProfile))]
-    [ModelReaderWriterBuildable(typeof(SystemData))]
     [ModelReaderWriterBuildable(typeof(TerminateNotificationProfile))]
     [ModelReaderWriterBuildable(typeof(UefiSettings))]
     [ModelReaderWriterBuildable(typeof(UserAssignedIdentitiesValue))]

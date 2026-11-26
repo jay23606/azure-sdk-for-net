@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using Azure.Core;
 using Azure.ResourceManager.ComputeLimit;
@@ -18,21 +19,12 @@ namespace Azure.ResourceManager.ComputeLimit.Models
     public static partial class ArmComputeLimitModelFactory
     {
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="guestSubscriptionProvisioningState"> The provisioning state of the resource. </param>
+        /// <param name="name"> The name of the GuestSubscription. </param>
         /// <returns> A new <see cref="ComputeLimit.ComputeLimitGuestSubscriptionData"/> instance for mocking. </returns>
-        public static ComputeLimitGuestSubscriptionData ComputeLimitGuestSubscriptionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ComputeLimitResourceProvisioningState? guestSubscriptionProvisioningState = default)
+        public static ComputeLimitGuestSubscriptionData ComputeLimitGuestSubscriptionData(ComputeLimitResourceProvisioningState? guestSubscriptionProvisioningState = default, string name = default)
         {
-            return new ComputeLimitGuestSubscriptionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                guestSubscriptionProvisioningState is null ? default : new GuestSubscriptionProperties(guestSubscriptionProvisioningState, default),
-                default);
+            return new ComputeLimitGuestSubscriptionData(guestSubscriptionProvisioningState is null ? default : new GuestSubscriptionProperties(guestSubscriptionProvisioningState, default), name, default);
         }
 
         /// <summary>
@@ -41,32 +33,20 @@ namespace Azure.ResourceManager.ComputeLimit.Models
         /// not by itself associate the guest with a host. Guest-to-host association happens at
         /// check-in time, where a subscription can be a guest of at most one host per region.
         /// </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="name"> The name of the TrustedHostSubscription. </param>
         /// <returns> A new <see cref="ComputeLimit.TrustedHostSubscriptionData"/> instance for mocking. </returns>
-        public static TrustedHostSubscriptionData TrustedHostSubscriptionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default)
+        public static TrustedHostSubscriptionData TrustedHostSubscriptionData(string name = default)
         {
-            return new TrustedHostSubscriptionData(id, name, resourceType, systemData, default);
+            return new TrustedHostSubscriptionData(name, default);
         }
 
         /// <summary> Compute limits shared by the subscription. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the SharedLimit. </param>
         /// <returns> A new <see cref="ComputeLimit.ComputeLimitSharedLimitData"/> instance for mocking. </returns>
-        public static ComputeLimitSharedLimitData ComputeLimitSharedLimitData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ComputeLimitSharedLimitProperties properties = default)
+        public static ComputeLimitSharedLimitData ComputeLimitSharedLimitData(ComputeLimitSharedLimitProperties properties = default, string name = default)
         {
-            return new ComputeLimitSharedLimitData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ComputeLimitSharedLimitData(properties, name, default);
         }
 
         /// <summary> Properties of the compute shared limit. </summary>
@@ -90,21 +70,12 @@ namespace Azure.ResourceManager.ComputeLimit.Models
         }
 
         /// <summary> Compute limit feature. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the Feature. </param>
         /// <returns> A new <see cref="ComputeLimit.ComputeLimitFeatureData"/> instance for mocking. </returns>
-        public static ComputeLimitFeatureData ComputeLimitFeatureData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ComputeLimitFeatureProperties properties = default)
+        public static ComputeLimitFeatureData ComputeLimitFeatureData(ComputeLimitFeatureProperties properties = default, string name = default)
         {
-            return new ComputeLimitFeatureData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ComputeLimitFeatureData(properties, name, default);
         }
 
         /// <summary> Properties of the compute limit feature. </summary>
@@ -125,21 +96,12 @@ namespace Azure.ResourceManager.ComputeLimit.Models
         }
 
         /// <summary> VM family resource representing a virtual machine family and its category. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the VmFamily. </param>
         /// <returns> A new <see cref="ComputeLimit.ComputeLimitVmFamilyData"/> instance for mocking. </returns>
-        public static ComputeLimitVmFamilyData ComputeLimitVmFamilyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ComputeLimitVmFamilyProperties properties = default)
+        public static ComputeLimitVmFamilyData ComputeLimitVmFamilyData(ComputeLimitVmFamilyProperties properties = default, string name = default)
         {
-            return new ComputeLimitVmFamilyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new ComputeLimitVmFamilyData(properties, name, default);
         }
 
         /// <summary> Properties of a VM family resource. </summary>
@@ -157,21 +119,12 @@ namespace Azure.ResourceManager.ComputeLimit.Models
         /// readable by host and member subscriptions, but write operations (PUT/DELETE)
         /// are scoped to the caller's subscription as the host.
         /// </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the SharedLimitCap. </param>
         /// <returns> A new <see cref="ComputeLimit.SharedLimitCapData"/> instance for mocking. </returns>
-        public static SharedLimitCapData SharedLimitCapData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SharedLimitCapProperties properties = default)
+        public static SharedLimitCapData SharedLimitCapData(SharedLimitCapProperties properties = default, string name = default)
         {
-            return new SharedLimitCapData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new SharedLimitCapData(properties, name, default);
         }
 
         /// <summary> Properties of a shared limit cap resource. </summary>
@@ -237,21 +190,12 @@ namespace Azure.ResourceManager.ComputeLimit.Models
         /// Use this resource to read or modify a single member's cap without
         /// resending the entire `memberCapOverrides` array on the parent.
         /// </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="name"> The name of the MemberCapOverride. </param>
         /// <returns> A new <see cref="ComputeLimit.MemberCapOverrideData"/> instance for mocking. </returns>
-        public static MemberCapOverrideData MemberCapOverrideData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, MemberCapOverrideProperties properties = default)
+        public static MemberCapOverrideData MemberCapOverrideData(MemberCapOverrideProperties properties = default, string name = default)
         {
-            return new MemberCapOverrideData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
+            return new MemberCapOverrideData(properties, name, default);
         }
 
         /// <summary> Properties of a per-member cap override. </summary>
@@ -261,6 +205,110 @@ namespace Azure.ResourceManager.ComputeLimit.Models
         public static MemberCapOverrideProperties MemberCapOverrideProperties(int cap = default, ComputeLimitResourceProvisioningState? provisioningState = default)
         {
             return new MemberCapOverrideProperties(cap, provisioningState, default);
+        }
+
+        /// <summary> Guest subscription that consumes shared compute limits. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the GuestSubscription. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="guestSubscriptionProvisioningState"> The provisioning state of the resource. </param>
+        /// <returns> A new <see cref="ComputeLimit.ComputeLimitGuestSubscriptionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ComputeLimitGuestSubscriptionData ComputeLimitGuestSubscriptionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ComputeLimitResourceProvisioningState? guestSubscriptionProvisioningState)
+        {
+            return new ComputeLimitGuestSubscriptionData(guestSubscriptionProvisioningState is null ? default : new GuestSubscriptionProperties(guestSubscriptionProvisioningState, default), name, default);
+        }
+
+        /// <summary>
+        /// A host subscription that a guest subscription trusts for sharing compute limits.
+        /// A guest subscription can trust multiple host subscriptions; establishing trust does
+        /// not by itself associate the guest with a host. Guest-to-host association happens at
+        /// check-in time, where a subscription can be a guest of at most one host per region.
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the TrustedHostSubscription. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <returns> A new <see cref="ComputeLimit.TrustedHostSubscriptionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static TrustedHostSubscriptionData TrustedHostSubscriptionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData)
+        {
+            return new TrustedHostSubscriptionData(name, default);
+        }
+
+        /// <summary> Compute limits shared by the subscription. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the SharedLimit. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="ComputeLimit.ComputeLimitSharedLimitData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ComputeLimitSharedLimitData ComputeLimitSharedLimitData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ComputeLimitSharedLimitProperties properties)
+        {
+            return new ComputeLimitSharedLimitData(properties, name, default);
+        }
+
+        /// <summary> Compute limit feature. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the Feature. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="ComputeLimit.ComputeLimitFeatureData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ComputeLimitFeatureData ComputeLimitFeatureData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ComputeLimitFeatureProperties properties)
+        {
+            return new ComputeLimitFeatureData(properties, name, default);
+        }
+
+        /// <summary> VM family resource representing a virtual machine family and its category. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the VmFamily. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="ComputeLimit.ComputeLimitVmFamilyData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ComputeLimitVmFamilyData ComputeLimitVmFamilyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ComputeLimitVmFamilyProperties properties)
+        {
+            return new ComputeLimitVmFamilyData(properties, name, default);
+        }
+
+        /// <summary>
+        /// Shared limit cap configuration for a VM family, owned by a host subscription
+        /// and propagated to its member subscriptions. The same resource type is
+        /// readable by host and member subscriptions, but write operations (PUT/DELETE)
+        /// are scoped to the caller's subscription as the host.
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the SharedLimitCap. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="ComputeLimit.SharedLimitCapData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SharedLimitCapData SharedLimitCapData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SharedLimitCapProperties properties)
+        {
+            return new SharedLimitCapData(properties, name, default);
+        }
+
+        /// <summary>
+        /// Member cap override as a standalone child resource of `SharedLimitCap`.
+        /// Use this resource to read or modify a single member's cap without
+        /// resending the entire `memberCapOverrides` array on the parent.
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> The name of the MemberCapOverride. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="ComputeLimit.MemberCapOverrideData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static MemberCapOverrideData MemberCapOverrideData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, MemberCapOverrideProperties properties)
+        {
+            return new MemberCapOverrideData(properties, name, default);
         }
     }
 }
